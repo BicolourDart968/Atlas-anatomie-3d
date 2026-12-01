@@ -4083,7 +4083,21 @@ return p1Push(T.pos,T.v0,T.v1,(x,y,z,d)=>{let D=de(x,y,z);if(!D.length)return nu
 return p1Push(T.pos,T.v0,T.v1,(x,y,z,d)=>{let B=bi(x,y,z),b=br(x,y,z);if(!B.length&&!b.length)return null;return p1Gap(d,p1Merge(B,b),b.length?p1Top(b)+P1_M:-1/0,B.length?B[0][0]-P1_M:1/0,P1_M)},H.dir,H.depth,T.r,.012)}},
 // 1B. Medial cutaneous nerve of forearm, brachial veins: out of the biceps, at the nearest free place (the medial bicipital groove).
 ...["Medial antebrachial cutaneous nerve","Brachial veins"].map(id=>({id,refs:[P1_HU,...P1_BI,P1_BR,P1_CB],run(T,R){let H=p1Hum(R[P1_HU]),bi=H.ray(P1_BI.map(k=>R[k])),ot=H.ray([R[P1_BR],R[P1_CB]]);
-return p1Push(T.pos,T.v0,T.v1,(x,y,z,d)=>{let B=bi(x,y,z);return B.length?p1Gap(d,p1Merge(B,ot(x,y,z)),-1/0,1/0,P1_M):null},H.dir,H.depth,T.r,.012)}}))];
+return p1Push(T.pos,T.v0,T.v1,(x,y,z,d)=>{let B=bi(x,y,z);return B.length?p1Gap(d,p1Merge(B,ot(x,y,z)),-1/0,1/0,P1_M):null},H.dir,H.depth,T.r,.012)}})),
+// 1C. Median and ulnar nerves in the arm: with the brachial artery in the medial bicipital groove, medial to coracobrachialis and the
+// biceps (only the musculocutaneous nerve pierces coracobrachialis). In the model both nerves run 1.5 to 2 cm lateral to the artery,
+// inside the medial edge of the two muscles. Their stretch along the muscles is brought against the artery (centres 4.5 mm apart):
+// the median nerve in front of it, on its lateral side above and crossing to its medial side toward the elbow, as it already does;
+// the ulnar nerve behind and medial to it, down to mid-arm where it leaves for the posterior compartment. Each cross-section moves as
+// one, so the tube keeps its shape; the shift fades over 2.5 to 4 cm at both ends, where the model's own course is kept.
+// P1_BA: centre line of the model's left brachial artery (x mirrored on the right), so the nerves do not wait for the artery layer.
+...[["Median nerve",1.2,1.17,.3,.95,1],["Ulnar nerve",1.25,1.21,-.6,-.8,0]].map(([id,ya,yb,dx,dz,cross])=>({id,refs:[],run(T){let P=T.pos,sg=P[T.v0*3]<0?-1:1,B=new Map,st=(a,b,v)=>{let t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)},
+at=(L,y)=>{let i=1;for(;i<L.length-1&&L[i][1]>y;i++);let a=L[i-1],b=L[i],t=Math.min(1,Math.max(0,(a[1]-y)/(a[1]-b[1])));return[a[0]+(b[0]-a[0])*t,a[2]+(b[2]-a[2])*t]};
+for(let i=T.v0;i<T.v1;i++){let y=P[i*3+1];if(y<yb-.01||y>1.39)continue;let k=Math.round(y*100),b=B.get(k);b||B.set(k,b=[0,0,0,0]);b[0]+=P[i*3];b[1]+=y;b[2]+=P[i*3+2];b[3]++}
+let C=[...B.values()].map(b=>[b[0]/b[3],b[1]/b[3],b[2]/b[3]]).sort((a,b)=>b[1]-a[1]),tot=0,mx=0;if(C.length<2)return{tot:0,bad:0,max:0};
+for(let i=T.v0;i<T.v1;i++){let y=P[i*3+1],w=st(1.372,1.347,y)*st(yb,ya,y);if(!w)continue;let[ax,az]=at(P1_BA,y),[nx,nz]=at(C,y);ax*=sg;
+let l=cross?Math.min(1,Math.max(-1,(nx-ax)*sg/.008)):1,ux=sg*dx*l,L=Math.hypot(ux,dz),ex=(ax+ux/L*.0045-nx)*w,ez=(az+dz/L*.0045-nz)*w;P[i*3]+=ex;P[i*3+2]+=ez;tot++;mx=Math.max(mx,Math.hypot(ex,ez))}return{tot,bad:0,max:mx}}}))];
+var P1_BA=[[.136,1.366,-.012],[.138,1.36,-.012],[.142,1.35,-.012],[.146,1.34,-.013],[.149,1.33,-.015],[.151,1.32,-.017],[.155,1.31,-.019],[.159,1.3,-.02],[.163,1.29,-.021],[.167,1.28,-.023],[.169,1.27,-.024],[.171,1.261,-.024],[.173,1.25,-.025],[.174,1.24,-.025],[.176,1.23,-.025],[.177,1.22,-.025],[.179,1.209,-.024],[.181,1.2,-.024],[.183,1.19,-.023],[.186,1.18,-.022],[.19,1.17,-.019],[.194,1.16,-.016]];
 // 2. Abdominal wall: aponeurotic weight 0..1 per vertex (the muscle shader sharpens it with the fibre noise into pearly ivory), fleshy parts left as they are. Landmarks from the real geometry: the
 // linea semilunaris is the lateral border of rectus abdominis (per height), the anterior superior iliac spine is the bony landmark.
 // Transversus and internal oblique turn aponeurotic at the linea semilunaris. External oblique: its fleshy fibres end on a line from the
