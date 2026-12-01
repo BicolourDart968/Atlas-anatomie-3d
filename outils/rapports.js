@@ -23,7 +23,7 @@ function mesh(ids) {
   let m = { parts, lo, hi, ids }; MC.set(key, m); return m;
 }
 // Oublie les maillages en cache d'une structure (après l'avoir déplacée).
-function forget(id) { for (let k of [...MC.keys()]) (k === SD + '=' + id || k.slice(1).split('+').includes(id)) && MC.delete(k) }
+function forget(id) { for (let k of [...MC.keys()]) (k === SD + '=' + id || k === SD + '~' + id || k.slice(1).split('+').includes(id)) && MC.delete(k) }
 const ptp = (m, i) => [m.P[i * 3], m.P[i * 3 + 1], m.P[i * 3 + 2]];
 // Tous les sommets d'un maillage (toutes parts).
 function verts(m) { let L = []; for (let q of m.parts) for (let i = 0; i < q.n; i++) L.push(ptp(q, i)); return L }
@@ -125,14 +125,21 @@ const C = {
   // Part des points à l'intérieur du muscle : « traverse » si >= min.
   dans: (M, min = .05) => (id, w) => { let m = mesh(M), P = pts(id, w), f = P.filter(p => inside(m, p)).length / (P.length || 1); return { ok: P.length > 0 && f >= min, mes: pc(f) + ' dans (n=' + P.length + ')' } },
   hors: (M, max = .08) => (id, w) => { let m = mesh(M), P = pts(id, w), f = P.filter(p => dedans(m, p)).length / (P.length || 1); return { ok: P.length > 0 && f <= max, mes: pc(f) + ' dans (n=' + P.length + ')' } },
-  // Entre A et B : hors des deux, les deux à moins de R, et de part et d'autre (angle des deux plus proches points > 90°, ou au contact).
+  // Entre A et B : hors des deux, les deux à moins de R, et de part et d'autre (les deux plus proches points vus sous un angle > 60° : dans
+  // l'interstice ou au fond du sillon entre les deux muscles, et non posé à plat sur eux ; ou au contact).
   entre: (Aa, B, R = .02, min = .6) => (id, w) => { let a = mesh(Aa), b = mesh(B), P = pts(id, w), ok = 0, ia = 0, ib = 0, far = 0, da = 0, db = 0;
     for (let p of P) { let na = near(a, p), nb = near(b, p); da += na.d; db += nb.d; if (dedans(a, p)) { ia++; continue } if (dedans(b, p)) { ib++; continue } if (na.d > R || nb.d > R) { far++; continue }
-      let u = sub(na.q, p), v = sub(nb.q, p); (na.d < TOL || nb.d < TOL || dot(u, v) < 0) && ok++ }
+      let u = sub(na.q, p), v = sub(nb.q, p); (na.d < TOL || nb.d < TOL || dot(u, v) < .5 * len(u) * len(v)) && ok++ }
     let n = P.length || 1; return { ok: P.length >= 4 && ok / n >= min, mes: pc(ok / n) + ' entre, ' + pc(ia / n) + ' dans A, ' + pc(ib / n) + ' dans B, ' + pc(far / n) + ' loin (dA ' + mm(da / n) + ', dB ' + mm(db / n) + ', n=' + P.length + ')' } },
   // Sous M (M le recouvre) : un rayon vers la surface rencontre M, le point étant hors de M. « sur » = l'inverse (rayon vers la profondeur).
   sous: (M, dir, min = .6, R = .08) => (id, w) => cover(id, w, M, dir, 1, min, R),
   sur: (M, dir, min = .6, R = .08) => (id, w) => cover(id, w, M, dir, -1, min, R),
+  // Ne passe pas sur M (ex. « sort sous le piriforme » = ne passe ni au-dessus de lui, ni à travers) : au plus max des points posés
+  // dessus. sauf : direction dans laquelle M peut recouvrir le point sans qu'il compte (un point en avant d'un muscle oblique a ce
+  // muscle sous lui sans passer « au-dessus » de lui).
+  pasSur: (M, dir, max = .1, R = .04, sauf) => (id, w) => { let m = mesh(M), P = pts(id, w), d = out(dir, [0, 0, 0]).map(v => -v), e = sauf && ax(sauf), k = 0;
+    for (let p of P) { if (inside(m, p)) continue; hits(m, p, d).some(t => t <= R) && !(e && hits(m, p, e).some(t => t <= R)) && k++ }
+    return { ok: P.length > 0 && k / P.length <= max, mes: pc(k / (P.length || 1)) + ' posés dessus (n=' + P.length + ')' } },
   // Longe Y : part des points à moins de d de Y.
   longe: (Y, d = .01, min = .7) => (id, w) => { let m = mesh(Y), P = pts(id, w), s = 0, k = 0; for (let p of P) { let n = near(m, p); s += n.d; n.d <= d && k++ } let n = P.length || 1; return { ok: P.length > 0 && k / n >= min, mes: pc(k / n) + ' à moins de ' + mm(d) + ' (moy. ' + mm(s / n) + ', n=' + P.length + ')' } },
   // Du côté k de Y (ant, post, lat, med, sup, inf) : sur les points à moins de R de Y, part dont l'écart au plus proche point de Y va vers k.
@@ -158,9 +165,9 @@ const R = (id, src, txt, chk, w) => REL.push({ id, src, txt, chk, w });
 export { A, W, C, R, REL, squelette, dedans, mesh, pts, verts, near, inside, hits, axis, out, lm, forget, st, ax, sub, dot, len };
 export const cote = s => { SD = s }, charge = async () => { if (!LM) { let j = await (await fetch('data/index.json')).json(); LM = j.landmarks.map(l => ({ n: j.names[l[0]][0], s: j.structs[l[1]][0], p: [l[2], l[3], l[4]] })) } if (!REL.length) (await import('./rapports-liste.js')).default(R, C, W); return REL };
 
-// Charge les couches nécessaires et attend la fin des recalages de app.js (journal atlas.p1 stable pendant 2 s).
+// Charge les couches nécessaires et attend la fin des recalages de app.js (file vide et journal atlas.p1 stable pendant 2 s).
 export async function couches() { for (let k of ['skeletal', 'muscular', 'nervous', 'arteries', 'veins', 'joints', 'fascia']) await A.setSystem(A.SYS.find(s => s.key === k), true);
-  for (let n = -1, t = 0; t < 4; ) { await new Promise(r => setTimeout(r, 500)); A.p1.length === n ? t++ : (t = 0, n = A.p1.length) } }
+  for (let n = -1, t = 0; t < 4; ) { await new Promise(r => setTimeout(r, 500)); !A.p1Busy && A.p1.length === n ? t++ : (t = 0, n = A.p1.length) } }
 export async function rapports(o = {}) {
   SD = o.cote || 'l'; MC = new Map(); await charge();
   let res = [];
