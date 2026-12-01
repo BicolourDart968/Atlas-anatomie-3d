@@ -3835,7 +3835,7 @@ try{matchMedia("(pointer:fine)").matches&&!localStorage.atlasHint2&&setTimeout((
 // 3. The scene is drawn as usual (antialiasing and tone mapping untouched), then a full-screen quad multiplies it by the occlusion,
 //    blurred 4 x 4 (the size of the sample rotation pattern) between pixels of like depth. Shadows are warm, not grey. The canvas alpha is kept.
 // Skipped while a slow device draws at reduced resolution during a gesture; it comes back with the sharp frame.
-var FX={ao:!0},aoS=null;
+var FX={ao:!0,wet:!0},FXU={w:{value:1}},aoS=null;
 function aoInit(){let dt=new wa(1,1),D=new mi(1,1,{depthTexture:dt}),A=new mi(1,1,{depthBuffer:!1}),vs="varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}",
 mk=(fs,u,x)=>new $n(Object.assign({vertexShader:vs,fragmentShader:fs,uniforms:u,depthTest:!1,depthWrite:!1,toneMapped:!1},x)),
 mA=mk(`uniform sampler2D tD;uniform mat4 pI;uniform vec2 px;uniform float rad,prj,asp;varying vec2 vUv;
@@ -3853,7 +3853,7 @@ void main(){float d0=1.-textureLod(tD,vUv,0.).x;if(d0<=0.)discard;float s=0.,w=0
 for(int j=0;j<4;j++)for(int i=0;i<4;i++){vec2 u=vUv+(vec2(float(i),float(j))-1.5)*px;float k=max(.02,1.-abs((1.-textureLod(tD,u,0.).x)/d0-1.)*25.);s+=textureLod(tA,u,0.).x*k;w+=k;}
 gl_FragColor=vec4(mix(vec3(.30,.17,.16),vec3(1.),s/w),1.);}`,{tA:{value:A.texture},tD:{value:dt},px:{value:new pt}},{blending:5,blendSrc:200,blendDst:202,blendSrcAlpha:200,blendDstAlpha:201}),
 q=new ge(new Aa(2,2),mA);q.frustumCulled=!1;return{D,A,mA,mC,q,cam:new ur(-1,1,1,-1,0,1),dm:new wn({colorWrite:!1,side:Ve}),sz:new pt}}
-function aoDraw(){if(!FX.ao||Jh!==Lo){Ei.render(ji,_e);return}
+function aoDraw(){FXU.w.value=+FX.wet;if(!FX.ao||Jh!==Lo){Ei.render(ji,_e);return}
 aoS||(aoS=aoInit());let{D,A,mA,mC,q,cam,dm,sz}=aoS;Ei.getDrawingBufferSize(sz);let w=Math.max(1,sz.x>>1),h=Math.max(1,sz.y>>1),hid=[],u=mA.uniforms;
 (D.width!==w||D.height!==h)&&(D.setSize(w,h),A.setSize(w,h));
 for(let c of Oc)c.mesh.visible&&c.mesh.material.transparent&&(c.mesh.visible=!1,hid.push(c.mesh));Xn.visible&&(Xn.visible=!1,hid.push(Xn));
@@ -3867,8 +3867,18 @@ attribute float apw;
 varying vec4 vFib;
 varying float vApW;
 varying vec3 vObj;`).replace("#include <begin_vertex>",`#include <begin_vertex>
-vFib = fib; vApW = apw; vObj = position;`),t.uniforms.mAlb={value:fT.a},t.uniforms.mNor={value:fT.n},t.uniforms.tAlb={value:fT.ta},t.uniforms.tNor={value:fT.tn},t.fragmentShader=t.fragmentShader.replace("#include <common>",`#include <common>
+vFib = fib; vApW = apw; vObj = position;`),t.uniforms.mAlb={value:fT.a},t.uniforms.mNor={value:fT.n},t.uniforms.tAlb={value:fT.ta},t.uniforms.tNor={value:fT.tn},t.uniforms.fxW=FXU.w,t.fragmentShader=t.fragmentShader.replace("#include <common>",`#include <common>
 uniform sampler2D mAlb, mNor, tAlb, tNor;
+uniform float fxW;
+vec3 gFibB;
+// Wet surface, per light (L, colour C), view V, shaded normal N, geometric normal Ng, fibre direction B, fibre height ht.
+// (a) Fibres are smooth cylinders: a silky band stretched across them (strand highlight: brightest where the half vector is
+//     perpendicular to the fibre). (b) The film of fluid: small sharp glints on the smooth surface.
+vec3 fibWet(vec3 L, vec3 C, vec3 V, vec3 N, vec3 Ng, vec3 B, float ht) {
+  vec3 H = normalize(L + V);
+  float th = dot(B, H), nl = clamp(dot(N, L) * 1.5 + 0.1, 0.0, 1.0), nh = clamp(dot(Ng, H), 0.0, 1.0) * step(0.0, dot(Ng, L));
+  return C * (vec3(1.0, 0.86, 0.82) * pow(max(0.0, 1.0 - th * th), 32.0) * nl * 0.042 * (0.5 + ht) + vec3(pow(nh, 220.0) * 0.09)) * fxW;
+}
 varying vec4 vFib;
 varying float vApW;
 varying vec3 vObj;
@@ -3929,13 +3939,24 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
   vec2 xyA = mix(mix(mnA.xy, mcA.xy, 0.35), tnA.xy, aponMask), xyB = mix(mix(mnB.xy, mcB.xy, 0.35), tnB.xy, aponMask);
   float fns = mix(0.45, 0.4, aponMask) * fbf;
   normal = normalize(mix(fibPert(normal, fdx, fdy, uvA, fibTs(xyA, fns)), fibPert(normal, fdx, fdy, uvB, fibTs(xyB, fns)), fwB));
+  // Fibre direction in view space: the gradient of the along-fibre coordinate on the surface.
+  gFibB = normalize(cross(fdy, nonPerturbedNormal) * dFdx(uvA.y) + cross(nonPerturbedNormal, fdx) * dFdy(uvA.y) + vec3(1e-9));
   float fndv = abs(dot(normal, normalize(vViewPosition)));
   diffuseColor.rgb *= mix(vec3(0.74, 0.5, 0.45), vec3(1.0), mix(1.0, smoothstep(0.0, 0.5, fndv), fibM * (1.0 - 0.5 * aponMask)));`).replace("#include <opaque_fragment>",`  // Pseudo-SSS: the shadow side of flesh keeps a deep red instead of going grey, with a warmer band at the terminator (wrap lighting).
   float sssA = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)) + 1e-4;
   float sssL = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722)) / sssA;
   float sssB = smoothstep(0.02, 0.14, sssL) * (1.0 - smoothstep(0.14, 0.45, sssL));
   outgoingLight += diffuseColor.rgb * vec3(0.55, 0.07, 0.04) * (0.4 * sssB + 0.12 * (1.0 - smoothstep(0.0, 0.2, sssL))) * fibM * (1.0 - 0.5 * aponMask);
-#include <opaque_fragment>`)},i.customProgramCacheKey=()=>"fib",i),jh=i=>of?new Fa({vertexColors:!0,side:Ve,shininess:i.shine,specular:i.spec}):new _i({vertexColors:!0,side:Ve,roughness:i.rough,metalness:0}),GZ=i=>(i.onBeforeCompile=t=>{t.fragmentShader=t.fragmentShader.replace("#include <normal_fragment_maps>",`#include <normal_fragment_maps>
+  #if NUM_DIR_LIGHTS > 0
+  {
+    vec3 wV = normalize(vViewPosition), wS = fibWet(directionalLights[0].direction, directionalLights[0].color, wV, normal, nonPerturbedNormal, gFibB, fibHt);
+    #if NUM_DIR_LIGHTS > 1
+    wS += fibWet(directionalLights[1].direction, directionalLights[1].color, wV, normal, nonPerturbedNormal, gFibB, fibHt);
+    #endif
+    outgoingLight += wS * fibM * (1.0 - 0.6 * aponMask);
+  }
+  #endif
+#include <opaque_fragment>`)},i.customProgramCacheKey=()=>"fib2",i),jh=i=>of?new Fa({vertexColors:!0,side:Ve,shininess:i.shine,specular:i.spec}):new _i({vertexColors:!0,side:Ve,roughness:i.rough,metalness:0}),GZ=i=>(i.onBeforeCompile=t=>{t.fragmentShader=t.fragmentShader.replace("#include <normal_fragment_maps>",`#include <normal_fragment_maps>
   diffuseColor.rgb *= mix(0.6, 1.0, smoothstep(0.0, 0.65, abs(dot(normal, normalize(vViewPosition)))));`)},i.customProgramCacheKey=()=>"gz",i),fm={plain:GZ(jh({shine:28,spec:1842204,rough:.55})),bone:GZ(jh({shine:28,spec:1842204,rough:.55})),muscle:Object.assign(MS(jh({shine:55,spec:3815994,rough:.4})),{polygonOffset:!0,polygonOffsetFactor:1,polygonOffsetUnits:1})},Ps=jh({shine:40,spec:3355443,rough:.45});Ps.color.setRGB(1,.86,.66);Ps.emissive=new Mt(14964526);Ps.emissiveIntensity=.5;Ps.polygonOffset=!0;Ps.polygonOffsetFactor=-1;Ps.polygonOffsetUnits=-1;var Qh=new xn;ji.add(Qh);var tf=i=>qt.on?qt.show.has(i):!i.hidden,uf=()=>!qt.on&&ti&&!!Ie,SS=i=>!qt.on&&i!==Ie&&(uf()||Re[i.sys].xray),bS=i=>tf(i)&&!(uf()&&i!==Ie&&i.sys!==Ie.sys&&i.sys!==0);function hf(i){i.chunk&&(i.chunk.dirty=!0,Nr=!0,bn())}function Ur(){for(let i of Oc)i.dirty=!0;Nr=!0,bn()}function Ai(i){Ie=i,Qh.clear(),i&&i.meshes.length&&Qh.add(i.meshes[0]),Nr=!0,bn()}function TS(i){let t=0,e=0;for(let s of i.structs)tf(s)?t+=s.i1-s.i0:e+=s.i+1;if(e===i.sig||(i.sig=e,i.empty=t===0,i.empty))return;if(t===i.all.length){i.geo.setIndex(i.allAttr),i.geo.setDrawRange(0,1/0);return}i.draw||(i.draw=new Uint32Array(i.all.length),i.drawAttr=new Xt(i.draw,1));let n=0;for(let s of i.structs)tf(s)&&(i.draw.set(i.all.subarray(s.i0,s.i1),n),n+=s.i1-s.i0);i.drawAttr.needsUpdate=!0,i.geo.setIndex(i.drawAttr),i.geo.setDrawRange(0,t)}function AS(){Nr=!1;let i=uf(),s=Ei.clippingPlanes.length?Ve:yn;for(let m of[fm.bone,fm.muscle])m.side!==s&&(m.side=s,m.needsUpdate=!0);for(let t of Oc){t.dirty&&(TS(t),t.dirty=!1);let e=!qt.on&&(i||Re[t.sys].xray);t.mesh.visible=!t.empty&&!(i&&t.sys!==Ie.sys&&t.sys!==0),t.mesh.material=e?xS:t.mat,t.mesh.renderOrder=e?1:t.mat.p2ro||0}}function ES(i){return i.y>1.42?0:Math.abs(i.x)>.165&&i.y>.62&&i.y<1.45?i.x>0?1:2:i.y<.86?i.x>0?3:4:i.y>1.12?5:6}var wS=new Mt("#b4483f"),RS=new Mt("#e3ddd4"),dm=new Map,FBR=/^(Linea alba|.*(tendon|aponeuros|retinaculum|iliotibial|thoracolumbar|inguinal ligament|transverse metac|transverse metat))/i,FBX=/sheath|bursa|groove|synovial/i,FIV={r:Math.round(RS.r*255),g:Math.round(RS.g*255),b:Math.round(RS.b*255),amp:.2,fb:1};
 function CS(i,t){let e=dm.get(i);if(!e){let n=i.color.clone(),s=0,fb=0;t&&(/tendon/i.test(i.name)?(n.copy(RS),s=.2,fb=1):/ligament|bursa|cartilage|capsule/i.test(i.name)||(n.copy(wS).multiplyScalar(.94+[...i.name].reduce((h,c)=>h*31+c.charCodeAt(0)>>>0,7)%13/100),s=.2)),e={r:Math.round(n.r*255),g:Math.round(n.g*255),b:Math.round(n.b*255),amp:s,fb},dm.set(i,e)}return e}
 // Fibres set by hand where the data below gets them wrong (left side; x is mirrored on the right). Three numbers: their direction. A fourth
