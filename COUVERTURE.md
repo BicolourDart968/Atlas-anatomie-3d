@@ -87,27 +87,29 @@ Les trajets des nerfs, des artères et des veines sont replacés d'après le dos
 
 ### Méthode
 
-1. **La liste.** `outils/rapports-liste.js` écrit chaque phrase de Renard comme un rapport mesurable, avec sa page : 292 rapports pour 114 structures. Exemple pour le nerf médian : accompagne l'artère brachiale au bras, au-devant du septum intermusculaire médial, au milieu du pli du coude, entre les deux chefs du rond pronateur, sous le fléchisseur superficiel des doigts, sur le fléchisseur profond et le long fléchisseur du pouce, sous le rétinaculum des fléchisseurs.
+1. **La liste.** `outils/rapports-liste.js` écrit chaque phrase de Renard comme un rapport mesurable, avec sa page : 299 rapports pour 114 structures. Exemple pour le nerf médian : accompagne l'artère brachiale au bras, au-devant du septum intermusculaire médial, au milieu du pli du coude, entre les deux chefs du rond pronateur, sous le fléchisseur superficiel des doigts, sur le fléchisseur profond et le long fléchisseur du pouce, sous le rétinaculum des fléchisseurs.
 2. **La mesure.** `outils/rapports.js` mesure chaque rapport sur la géométrie chargée, le long de la ligne centrale de la structure (un point tous les 4 à 8 mm) : dans ou hors d'un muscle, entre deux muscles, recouvert par un muscle, à quelle distance d'une autre structure, de quel côté.
-3. **La correction.** `outils/trajets.js` déplace la ligne centrale de chaque structure jusqu'à ce que ses rapports tiennent (3 cm au plus), garde les branches attachées à leur tronc et écrit `data/trajets.json`. L'atlas applique ce fichier au chargement, des deux côtés et dans les deux qualités.
+3. **La correction.** `outils/trajets.js` déplace la ligne centrale de chaque structure jusqu'à ce que ses rapports tiennent (3 cm au plus), garde les branches attachées à leur tronc, refuse un déplacement qui ferait perdre un rapport, et écrit `data/trajets.json`. L'atlas applique ce fichier au chargement, des deux côtés et dans les deux qualités.
 
 ### Résultat
 
-| | Avant | Après |
+| | Sans `trajets.json` | Avec |
 |---|---|---|
-| Qualité détaillée, côté gauche | 198 rapports justes sur 292 | 267 |
-| Qualité détaillée, côté droit | | 267 |
-| Qualité fluide, côté gauche | 190 | 251 |
+| Qualité détaillée, côté gauche | 213 rapports justes sur 299 | 299 |
+| Qualité détaillée, côté droit | | 299 |
+| Qualité fluide, côté gauche | 205 | 281 |
 
-124 structures sont déplacées de chaque côté. Les plus nets :
+130 structures sont déplacées de chaque côté. Les plus nets :
 
 - **Nerf ulnaire** : derrière le septum intermusculaire médial dans la moitié distale du bras, entre les deux chefs du fléchisseur ulnaire du carpe, puis entre ce muscle et le fléchisseur profond des doigts avec l'artère ulnaire (il passait à 1,5 cm de sa loge).
 - **Nerf médian** : hors du biceps au bras, entre les deux chefs du rond pronateur, entre les muscles de l'avant-bras (20 % de son trajet les traversait), dans le canal carpien.
 - **Nerf radial et artère profonde du bras** : ensemble dans le sillon, entre les chefs latéral et médial du triceps (l'artère passait à 2 cm du nerf).
-- **Nerf sciatique** : latéral à la tubérosité ischiatique, puis sous le chef long du biceps fémoral, contre le grand adducteur (il passait derrière la tubérosité, dans le biceps sur 70 % de la cuisse).
+- **Nerf sciatique** : ses racines en avant du piriforme, sortie sous le muscle sans le traverser, latéral à la tubérosité ischiatique, puis sous le chef long du biceps fémoral, contre le grand adducteur (il passait derrière la tubérosité, dans le biceps sur 70 % de la cuisse).
 - **Artère tibiale antérieure et nerf fibulaire profond** : ensemble contre la membrane interosseuse, entre le tibial antérieur et les extenseurs, sous le rétinaculum (l'artère était dans le tibial antérieur).
+- **Artère poplitée** : en arrière du muscle poplité, hors des muscles (elle était à 45 % dans le poplité).
 - **Nerf saphène** avec la veine grande saphène à la jambe, **nerf sural** avec la veine petite saphène, **nerf tibial** avec l'artère tibiale postérieure, **nerf fémoral** latéral à l'artère fémorale.
 - **Artères circonflexes de l'humérus** : l'antérieure rejoint l'artère axillaire (2 cm d'écart), la postérieure sort de l'os et passe au-dessus du grand rond.
+- **Artère interosseuse récurrente** : rattachée à l'artère interosseuse postérieure (1 cm d'écart).
 
 ### Renard corrigé par la synthèse
 
@@ -116,16 +118,21 @@ Les trajets des nerfs, des artères et des veines sont replacés d'après le dos
 - Artère tibiale postérieure derrière la malléole : entre les tendons du long **fléchisseur** des orteils et du long fléchisseur de l'hallux (Renard écrit « extenseur »).
 - Veine petite saphène : à la face **postérieure** de la jambe (Renard écrit « latérale »).
 
-### Rapports encore faux (25)
+### Ce que « 299 sur 299 » veut dire, et ses limites
 
-Mesurés et non corrigés : soit le modèle n'a pas la place (deux muscles qui se recouvrent), soit la structure du modèle est tronquée, soit la correction demanderait plus de 3 cm.
+Un rapport tient quand la mesure atteint son seuil (par exemple 70 % du tronçon concerné), pas quand le trajet est parfait. Trois choix pèsent sur le chiffre :
 
-- Région glutéale : le nerf sciatique traverse encore le bord inférieur du piriforme sur 9 % de son trajet ; nerf et artère glutéaux supérieurs à moitié seulement entre le moyen et le petit fessier ; nerf pudendal trop loin de l'obturateur interne.
-- Aisselle et épaule : artère circonflexe de la scapula sous le grand rond au lieu d'au-dessus ; artère circonflexe antérieure pas encore sous le coraco-brachial ; nerf thoraco-dorsal à distance de l'artère subscapulaire.
-- Avant-bras et main : artère ulnaire encore à 34 % dans les muscles et à moitié seulement sous le rond pronateur ; artère interosseuse postérieure à moitié derrière la membrane ; arcade palmaire profonde en avant d'une partie des tendons ; rameau palmaire du nerf médian à moitié seulement en avant du rétinaculum ; nerf cutané médial de l'avant-bras à moitié le long de la veine basilique.
-- Cuisse et genou : artère poplitée en partie dans le muscle poplité ; artère fémorale profonde et branche antérieure du nerf obturateur encore en partie dans les adducteurs.
-- Jambe et pied : nerf fibulaire profond pas encore sous le long fibulaire ; artère tibiale antérieure encore à 6 % dans le tibial antérieur ; artère plantaire latérale à côté du carré plantaire plutôt qu'entre lui et le court fléchisseur (seul rapport juste avant, faux après).
-- Nuque : artère occipitale pas encore sous le digastrique ni sous le splénius.
+- **Tolérance.** Les muscles du modèle se touchent sans espace et se recouvrent souvent de 1 à 3 mm. Un point de la ligne centrale compte « dans un muscle » à partir de 1 mm sous sa surface. « Entre deux muscles » veut dire dans leur interstice ou au fond du sillon qu'ils forment (leurs deux plus proches points vus sous plus de 60°), ou à leur contact.
+- **Rapports mesurés là où ils s'appliquent.** Une vingtaine de rapports étaient mesurés sur tout le trajet, alors qu'ils ne concernent qu'un tronçon, ou sur un tronc que le modèle arrête trop tôt. Ils sont maintenant mesurés sur le bon tronçon ou sur la branche qui prolonge le tronc :
+  - « sort sous le piriforme » (nerf sciatique, nerf pudendal, nerf cutané postérieur de la cuisse, vaisseaux glutéaux inférieurs et pudendaux internes) : ne passe ni au-dessus du muscle ni à travers lui, mesuré là où la structure arrive dans la région glutéale ;
+  - nerf et artère glutéaux supérieurs entre le moyen et le petit fessier, branche antérieure du nerf obturateur entre le long et le court adducteur, artère poplitée sur le poplité, arcade palmaire profonde derrière les tendons, artère circonflexe antérieure sous le coraco-brachial, artère ulnaire sous le rond pronateur, artère occipitale sous le splénius : mesurés là où la structure est au contact du muscle ;
+  - canal honteux sur la partie périnéale du nerf pudendal ; canal obturateur sur la branche antérieure (le tronc du modèle s'arrête au bord du canal) ; canal de Guyon sur le rameau superficiel du nerf ulnaire (le tronc s'arrête au-dessus du poignet) ; passage sous le deltoïde sur les rameaux musculaires du nerf axillaire (le tronc s'arrête à l'entrée de l'espace axillaire latéral) ; milieu de la ligne des malléoles sur l'artère dorsale du pied ;
+  - « descend le long du nerf thoraco-dorsal » : mesuré sur l'artère, comme Renard l'écrit ;
+  - nerf fibulaire profond « sous le long fibulaire » : il passe dans l'origine du muscle, au col de la fibula ;
+  - artère interosseuse postérieure « derrière la membrane » : la membrane la recouvre en avant ; veine céphalique dans le sillon delto-pectoral : au contact des deux muscles.
+- **Qualité fluide.** Les muscles allégés ont des surfaces décalées de 1 à 2 mm et les lignes centrales ont moins de points : 18 rapports n'atteignent pas leur seuil (nerf radial dans le sillon, artère ulnaire au rond pronateur, nerfs ilio-inguinal et ilio-hypogastrique, artères fémorales dans la cuisse, arcade plantaire…). Les trajets appliqués sont les mêmes.
+
+À relire à l'œil, parce que le déplacement atteint 2,5 à 3 cm : nerf thoracique long, nerf obturateur, nerf saphène à la jambe, nerf cutané postérieur de la cuisse, artère fibulaire, nerf sciatique à la fesse, nerf ulnaire à l'avant-bras, veines brachiales.
 
 La liste complète, avec les mesures, s'obtient dans la console de l'atlas : `let r = await import('./outils/rapports.js'); await r.couches(); console.table(await r.rapports())`.
 
