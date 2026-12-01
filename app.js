@@ -3835,7 +3835,7 @@ try{matchMedia("(pointer:fine)").matches&&!localStorage.atlasHint2&&setTimeout((
 // 3. The scene is drawn as usual (antialiasing and tone mapping untouched), then a full-screen quad multiplies it by the occlusion,
 //    blurred 4 x 4 (the size of the sample rotation pattern) between pixels of like depth. Shadows are warm, not grey. The canvas alpha is kept.
 // Skipped while a slow device draws at reduced resolution during a gesture; it comes back with the sharp frame.
-var FX={ao:!0,wet:!0},FXU={w:{value:1}},aoS=null;
+var FX={ao:!0,wet:!0,film:!0},FXU={w:{value:1},f:{value:1}},aoS=null;
 function aoInit(){let dt=new wa(1,1),D=new mi(1,1,{depthTexture:dt}),A=new mi(1,1,{depthBuffer:!1}),vs="varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}",
 mk=(fs,u,x)=>new $n(Object.assign({vertexShader:vs,fragmentShader:fs,uniforms:u,depthTest:!1,depthWrite:!1,toneMapped:!1},x)),
 mA=mk(`uniform sampler2D tD;uniform mat4 pI;uniform vec2 px;uniform float rad,prj,asp;varying vec2 vUv;
@@ -3853,7 +3853,7 @@ void main(){float d0=1.-textureLod(tD,vUv,0.).x;if(d0<=0.)discard;float s=0.,w=0
 for(int j=0;j<4;j++)for(int i=0;i<4;i++){vec2 u=vUv+(vec2(float(i),float(j))-1.5)*px;float k=max(.02,1.-abs((1.-textureLod(tD,u,0.).x)/d0-1.)*25.);s+=textureLod(tA,u,0.).x*k;w+=k;}
 gl_FragColor=vec4(mix(vec3(.30,.17,.16),vec3(1.),s/w),1.);}`,{tA:{value:A.texture},tD:{value:dt},px:{value:new pt}},{blending:5,blendSrc:200,blendDst:202,blendSrcAlpha:200,blendDstAlpha:201}),
 q=new ge(new Aa(2,2),mA);q.frustumCulled=!1;return{D,A,mA,mC,q,cam:new ur(-1,1,1,-1,0,1),dm:new wn({colorWrite:!1,side:Ve}),sz:new pt}}
-function aoDraw(){FXU.w.value=+FX.wet;if(!FX.ao||Jh!==Lo){Ei.render(ji,_e);return}
+function aoDraw(){FXU.w.value=+FX.wet;FXU.f.value=+FX.film;if(!FX.ao||Jh!==Lo){Ei.render(ji,_e);return}
 aoS||(aoS=aoInit());let{D,A,mA,mC,q,cam,dm,sz}=aoS;Ei.getDrawingBufferSize(sz);let w=Math.max(1,sz.x>>1),h=Math.max(1,sz.y>>1),hid=[],u=mA.uniforms;
 (D.width!==w||D.height!==h)&&(D.setSize(w,h),A.setSize(w,h));
 for(let c of Oc)c.mesh.visible&&c.mesh.material.transparent&&(c.mesh.visible=!1,hid.push(c.mesh));Xn.visible&&(Xn.visible=!1,hid.push(Xn));
@@ -3867,17 +3867,19 @@ attribute float apw;
 varying vec4 vFib;
 varying float vApW;
 varying vec3 vObj;`).replace("#include <begin_vertex>",`#include <begin_vertex>
-vFib = fib; vApW = apw; vObj = position;`),t.uniforms.mAlb={value:fT.a},t.uniforms.mNor={value:fT.n},t.uniforms.tAlb={value:fT.ta},t.uniforms.tNor={value:fT.tn},t.uniforms.fxW=FXU.w,t.fragmentShader=t.fragmentShader.replace("#include <common>",`#include <common>
+vFib = fib; vApW = apw; vObj = position;`),t.uniforms.mAlb={value:fT.a},t.uniforms.mNor={value:fT.n},t.uniforms.tAlb={value:fT.ta},t.uniforms.tNor={value:fT.tn},t.uniforms.fxW=FXU.w,t.uniforms.fxF=FXU.f,t.fragmentShader=t.fragmentShader.replace("#include <common>",`#include <common>
 uniform sampler2D mAlb, mNor, tAlb, tNor;
-uniform float fxW;
+uniform float fxW, fxF;
 vec3 gFibB;
-// Wet surface, per light (L, colour C), view V, shaded normal N, geometric normal Ng, fibre direction B, fibre height ht.
+float gFilm;
+// Wet surface, per light (L, colour C), view V, shaded normal N, geometric normal Ng, fibre direction B, fibre height ht, fascia patch fp.
 // (a) Fibres are smooth cylinders: a silky band stretched across them (strand highlight: brightest where the half vector is
-//     perpendicular to the fibre). (b) The film of fluid: small sharp glints on the smooth surface.
-vec3 fibWet(vec3 L, vec3 C, vec3 V, vec3 N, vec3 Ng, vec3 B, float ht) {
+//     perpendicular to the fibre). (b) The film of fluid: small sharp glints on the smooth surface. (c) The epimysium, the thin fascia
+//     wrapping the muscle: a broad pearly sheen, in patches.
+vec3 fibWet(vec3 L, vec3 C, vec3 V, vec3 N, vec3 Ng, vec3 B, float ht, float fp) {
   vec3 H = normalize(L + V);
   float th = dot(B, H), nl = clamp(dot(N, L) * 1.5 + 0.1, 0.0, 1.0), nh = clamp(dot(Ng, H), 0.0, 1.0) * step(0.0, dot(Ng, L));
-  return C * (vec3(1.0, 0.86, 0.82) * pow(max(0.0, 1.0 - th * th), 32.0) * nl * 0.042 * (0.5 + ht) + vec3(pow(nh, 220.0) * 0.09)) * fxW;
+  return C * (vec3(1.0, 0.86, 0.82) * pow(max(0.0, 1.0 - th * th), 32.0) * nl * 0.042 * (0.5 + ht) * fxW + vec3(pow(nh, 220.0) * 0.09 * fxW) + vec3(0.93, 0.95, 1.0) * pow(nh, 14.0) * 0.05 * fp);
 }
 varying vec4 vFib;
 varying float vApW;
@@ -3930,6 +3932,10 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
   vec3 cM = texM * (cF / FL_B);
   float fibLm = clamp(dot(texM, vec3(0.2126, 0.7152, 0.0722)) / dot(FL_B, vec3(0.2126, 0.7152, 0.0722)), 0.6, 1.4);
   cM = mix(cM, mix(GLZ_A, GLZ_B, fibHt) * (0.8 + 0.2 * fibLm), 0.82 * smoothstep(0.10, 0.65, mT));
+  // Epimysium: whitish translucent patches, about 1.5 cm across the fibres and several cm along them (two noises from the fibre texture),
+  // none on the tendons. A faint veil on the colour here; its sheen comes with the lights (fibWet).
+  gFilm = fxF * fibM * (1.0 - aponMask) * smoothstep(0.6, 0.82, texture2D(mNor, vec2(uvA.x * 0.045, 0.23)).b * 0.6 + texture2D(mNor, vec2(uvA.y * 0.017, 0.81)).b * 0.6);
+  cM = mix(cM, vec3(0.80, 0.64, 0.60), 0.07 * gFilm);
   diffuseColor.rgb = mix(cF, mix(cM, texT, aponMask), fibM);`).replace("#include <roughnessmap_fragment>",`#include <roughnessmap_fragment>
   roughnessFactor = mix(roughnessFactor, mix(mix(0.74, 0.56, fibHt), mix(0.68, 0.55, tenHt), aponMask), fibM);`).replace("#include <specularmap_fragment>",`#include <specularmap_fragment>
   specularStrength = mix(specularStrength, mix(0.45 + 0.4 * fibHt, 0.45, aponMask), fibM);`).replace("#include <normal_fragment_maps>",`#include <normal_fragment_maps>
@@ -3949,9 +3955,9 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
   outgoingLight += diffuseColor.rgb * vec3(0.55, 0.07, 0.04) * (0.4 * sssB + 0.12 * (1.0 - smoothstep(0.0, 0.2, sssL))) * fibM * (1.0 - 0.5 * aponMask);
   #if NUM_DIR_LIGHTS > 0
   {
-    vec3 wV = normalize(vViewPosition), wS = fibWet(directionalLights[0].direction, directionalLights[0].color, wV, normal, nonPerturbedNormal, gFibB, fibHt);
+    vec3 wV = normalize(vViewPosition), wS = fibWet(directionalLights[0].direction, directionalLights[0].color, wV, normal, nonPerturbedNormal, gFibB, fibHt, gFilm);
     #if NUM_DIR_LIGHTS > 1
-    wS += fibWet(directionalLights[1].direction, directionalLights[1].color, wV, normal, nonPerturbedNormal, gFibB, fibHt);
+    wS += fibWet(directionalLights[1].direction, directionalLights[1].color, wV, normal, nonPerturbedNormal, gFibB, fibHt, gFilm);
     #endif
     outgoingLight += wS * fibM * (1.0 - 0.6 * aponMask);
   }
