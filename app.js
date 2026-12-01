@@ -4146,7 +4146,9 @@ function p1Run(F,S,P){let ids=(F.ids||[F.id]).filter(k=>S(k)&&S(k).chunk),R={},A
 let Ts=ids.map(P),n=Ts.reduce((s,t)=>s+t.v1-t.v0,0),T=Ts.length>1?{pos:new Float32Array(n*3),v0:0,v1:n,who:new Uint8Array(n),ids}:Ts[0],o=0,r=0;
 for(let[j,t]of Ts.entries())r+=p1Radius(t.pos,t.idx,t.i0,t.i1)/Ts.length,T!==t&&(T.pos.set(t.pos.subarray(t.v0*3,t.v1*3),o*3),T.who.fill(j,o,o+t.v1-t.v0),o+=t.v1-t.v0);T.r=F.r||r;
 let res=F.run(T,R,A);o=0;for(let t of Ts)T!==t&&(t.pos.set(T.pos.subarray(o*3,(o+t.v1-t.v0)*3),t.v0*3),o+=t.v1-t.v0);ids.forEach(k=>p1Done(S(k)));return{id:ids.join(" + "),...res}}
-var p1Log=[],p1Q=[],p1Busy=!1;function applyPhase1AnatomicalFixes(){for(let sd of["l","r"]){let S=k=>Em.get(k+"."+sd)||Em.get(k),P=k=>p1Part(S(k));
+// The muscles are loaded (hidden) with the nerves and vessels, so their corrected courses do not depend on the layers shown.
+var p1Log=[],p1Q=[],p1Busy=!1;function applyPhase1AnatomicalFixes(){if(Re.some(s=>/^(nervous|arteries|veins)$/.test(s.key)&&s.state!=="off")){let m=Re.find(s=>s.key==="muscular");m&&m.state==="off"&&!m.promise&&Lm(m).catch(()=>{})}
+for(let sd of["l","r"]){let S=k=>Em.get(k+"."+sd)||Em.get(k),P=k=>p1Part(S(k));
 p1Fix.forEach((F,fi)=>{let ids=F.ids||[F.id],sts=ids.map(S).filter(Boolean),key="p1c"+fi;if(!sts.length||sts.some(s=>!s.chunk)||sts.every(s=>s[key]===s.chunk)||F.refs.some(k=>!P(k)))return;
 sts.forEach(s=>s[key]=s.chunk);p1Q.push(()=>{if(sts.some(s=>s[key]!==s.chunk))return;let t=performance.now(),r=p1Run(F,S,P);p1Log.push({...r,id:r.id+"."+sd,ms:Math.round(performance.now()-t)})})});
 p3Gen.forEach(G=>{let st=S(G.id);if(!st||!st.chunk||st.p3||G.refs.some(k=>!P(k)))return;st.p3=1;p1Q.push(()=>{let R={},t=performance.now();for(let k of G.refs)R[k]=P(k);let g=G.gen(P(G.id),R);g&&p3Join(st,g);p1Log.push({id:st.id,gen:g?g.idx.length/3:0,ms:Math.round(performance.now()-t)})})});
