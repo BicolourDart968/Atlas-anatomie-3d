@@ -4098,6 +4098,30 @@ let C=[...B.values()].map(b=>[b[0]/b[3],b[1]/b[3],b[2]/b[3]]).sort((a,b)=>b[1]-a
 for(let i=T.v0;i<T.v1;i++){let y=P[i*3+1],w=st(1.372,1.347,y)*st(yb,ya,y);if(!w)continue;let[ax,az]=at(P1_BA,y),[nx,nz]=at(C,y);ax*=sg;
 let l=cross?Math.min(1,Math.max(-1,(nx-ax)*sg/.008)):1,ux=sg*dx*l,L=Math.hypot(ux,dz),ex=(ax+ux/L*.0045-nx)*w,ez=(az+dz/L*.0045-nz)*w;P[i*3]+=ex;P[i*3+2]+=ez;tot++;mx=Math.max(mx,Math.hypot(ex,ez))}return{tot,bad:0,max:mx}}}))];
 var P1_BA=[[.136,1.366,-.012],[.138,1.36,-.012],[.142,1.35,-.012],[.146,1.34,-.013],[.149,1.33,-.015],[.151,1.32,-.017],[.155,1.31,-.019],[.159,1.3,-.02],[.163,1.29,-.021],[.167,1.28,-.023],[.169,1.27,-.024],[.171,1.261,-.024],[.173,1.25,-.025],[.174,1.24,-.025],[.176,1.23,-.025],[.177,1.22,-.025],[.179,1.209,-.024],[.181,1.2,-.024],[.183,1.19,-.023],[.186,1.18,-.022],[.19,1.17,-.019],[.194,1.16,-.016]];
+// 3. Missing stretches of nerves, built from the neighbouring structures and merged into the loaded structure (same name, selection,
+// sheet). Musculocutaneous nerve: the model's nerve starts under the biceps, 8 cm below the plexus, and never meets coracobrachialis.
+// Its first part is added: from the lateral cord (the model has no separate cord: the first stretch of the median nerve stands for it),
+// obliquely down and out through coracobrachialis (course: « perfore le muscle coraco-brachial »), to the loaded nerve, which then runs
+// between biceps and brachialis. It enters the deep medial face of the muscle about 4 cm below the tip of the coracoid process.
+// A tube along a Catmull-Rom curve through C[1]..C[n-2] (C[0] and C[n-1] only shape the ends), radius r, 8 sides, normals outward.
+function p3Tube(C,r){let L=[],cr=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
+for(let s=1;s<C.length-2;s++)for(let k=0;k<(s===C.length-3?11:10);k++)L.push([0,1,2].map(j=>cr(C[s-1][j],C[s][j],C[s+1][j],C[s+2][j],k/10)));
+let N=null,F=L.map((p,i)=>{let a=L[Math.max(0,i-1)],b=L[Math.min(L.length-1,i+1)],T=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=Math.hypot(...T)||1;T=T.map(v=>v/l);N=N||[1,0,0];
+let d=N[0]*T[0]+N[1]*T[1]+N[2]*T[2];N=N.map((v,j)=>v-d*T[j]);l=Math.hypot(...N)||1;N=N.map(v=>v/l);return[p,N,[T[1]*N[2]-T[2]*N[1],T[2]*N[0]-T[0]*N[2],T[0]*N[1]-T[1]*N[0]]]});
+return p2Grid(9,L.length,(u,v)=>{let[p,n,b]=F[Math.round(v*(L.length-1))],c=Math.cos(u*2*Math.PI)*r,s=Math.sin(u*2*Math.PI)*r;return[p[0]+n[0]*c+b[0]*s,p[1]+n[1]*c+b[1]*s,p[2]+n[2]*c+b[2]*s]})}
+// Centre of the vertices of part p within h of height y (null if none).
+function p3Mid(p,y,h){let c=[0,0,0],n=0,P=p.pos;for(let i=p.v0;i<p.v1;i++)if(Math.abs(P[i*3+1]-y)<h){c[0]+=P[i*3];c[1]+=P[i*3+1];c[2]+=P[i*3+2];n++}return n?c.map(v=>v/n):null}
+var p3Gen=[{id:"Musculocutaneous nerve",refs:[P1_CB,"Median nerve",P1_HU,...P1_BI,P1_BR],gen(T,R){let y1=-1/0;for(let i=T.v0;i<T.v1;i++)y1=Math.max(y1,T.pos[i*3+1]);
+let cb=R[P1_CB],me=R["Median nerve"],C=[p3Mid(me,y1+.075,.004),p3Mid(me,y1+.062,.004),p3Mid(cb,y1+.028,.004),p3Mid(cb,y1+.012,.004),p3Mid(T,y1-.002,.003),p3Mid(T,y1-.014,.004)];
+return C.every(Boolean)?p3Tube(C,p1Radius(T.pos,T.idx,T.i0,T.i1)):null}}];
+// Add the mesh g {pos, idx} to a loaded structure: the structure is rebuilt in a chunk of its own (its vertices + g) and leaves the
+// shared chunk's draw list; the fixes already applied keep their marks (they follow the new chunk).
+function p3Join(st,g){let c=st.chunk,n=st.v1-st.v0,ni=st.i1-st.i0,pos=new Float32Array(n*3+g.pos.length),idx=new Uint32Array(ni+g.idx.length),col=c.geo.attributes.color.array,sy=Re[st.sys];
+pos.set(c.pos.subarray(st.v0*3,st.v1*3));pos.set(g.pos,n*3);for(let t=0;t<ni;t++)idx[t]=c.all[st.i0+t]-st.v0;for(let t=0;t<g.idx.length;t++)idx[ni+t]=g.idx[t]+n;
+let G=new De;G.setAttribute("position",new Xt(pos,3)),G.setIndex(new Xt(idx,1)),G.computeVertexNormals(),G.computeBoundingBox();
+let me=new ge(G,{color:new Mt().setRGB(col[st.v0*3]/255,col[st.v0*3+1]/255,col[st.v0*3+2]/255),name:"p3"});me.updateMatrixWorld();
+c.structs.splice(c.structs.indexOf(st),1);c.sig=-1;c.dirty=!0;sy.meshes.splice(sy.meshes.indexOf(st.meshes[0]),1);st.box=G.boundingBox.clone();IS([{st,parts:[me]}]);
+for(let k in st)/^p[12]c/.test(k)&&st[k]===c&&(st[k]=st.chunk);bvAdd(st.meshes);Ie===st&&Ai(st);Nr=!0}
 // 2. Abdominal wall: aponeurotic weight 0..1 per vertex (the muscle shader sharpens it with the fibre noise into pearly ivory), fleshy parts left as they are. Landmarks from the real geometry: the
 // linea semilunaris is the lateral border of rectus abdominis (per height), the anterior superior iliac spine is the bony landmark.
 // Transversus and internal oblique turn aponeurotic at the linea semilunaris. External oblique: its fleshy fibres end on a line from the
@@ -4125,6 +4149,7 @@ let res=F.run(T,R,A);o=0;for(let t of Ts)T!==t&&(t.pos.set(T.pos.subarray(o*3,(o
 var p1Log=[],p1Q=[],p1Busy=!1;function applyPhase1AnatomicalFixes(){for(let sd of["l","r"]){let S=k=>Em.get(k+"."+sd)||Em.get(k),P=k=>p1Part(S(k));
 p1Fix.forEach((F,fi)=>{let ids=F.ids||[F.id],sts=ids.map(S).filter(Boolean),key="p1c"+fi;if(!sts.length||sts.some(s=>!s.chunk)||sts.every(s=>s[key]===s.chunk)||F.refs.some(k=>!P(k)))return;
 sts.forEach(s=>s[key]=s.chunk);p1Q.push(()=>{if(sts.some(s=>s[key]!==s.chunk))return;let t=performance.now(),r=p1Run(F,S,P);p1Log.push({...r,id:r.id+"."+sd,ms:Math.round(performance.now()-t)})})});
+p3Gen.forEach(G=>{let st=S(G.id);if(!st||!st.chunk||st.p3||G.refs.some(k=>!P(k)))return;st.p3=1;p1Q.push(()=>{let R={},t=performance.now();for(let k of G.refs)R[k]=P(k);let g=G.gen(P(G.id),R);g&&p3Join(st,g);p1Log.push({id:st.id,gen:g?g.idx.length/3:0,ms:Math.round(performance.now()-t)})})});
 let ra=S("Rectus abdominis muscle"),hip=$h.find(l=>In[l.n][0]==="Anterior superior iliac spine"&&(l.p[0]>0)===(sd==="l"));if(!ra||!ra.chunk||!hip)continue;
 for(let id of P1_APO){let st=S(id);if(!st||!st.chunk||st.p1a===st.chunk)continue;let g=st.chunk.geo.attributes;p1Apo(p1Part(st),p1Part(ra),hip.p,id===P1_APO[0],g.apw.array);{let w=g.apw.array.slice(st.v0,st.v1);twSmooth(w,st.v0,st.chunk.all,st.i0,st.i1,10);g.apw.array.set(w,st.v0)}g.apw.needsUpdate=!0;st.p1a=st.chunk;p1Log.push({id:st.id,apo:1})}}
 for(let sd of["l","r"]){let S=k=>Em.get(k+"."+sd)||Em.get(k);applyPhase2FasciaFixes(sd,S,k=>p1Part(S(k)))}
