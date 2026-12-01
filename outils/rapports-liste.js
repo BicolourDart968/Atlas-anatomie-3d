@@ -45,7 +45,7 @@ export default function (R, C, W) {
   R(n, 'R p.24', 'entre le long fléchisseur du pouce et le fléchisseur profond des doigts', C.entre(FPL, FDP, .02, .4));
   n = 'Palmar branch of median nerve';
   R(n, 'R p.30', 'se détache du nerf médian au tiers distal de l\'avant-bras', C.rejoint('Median nerve', .004));
-  R(n, 'R p.30', 'superficiel : passe en avant du rétinaculum des fléchisseurs', C.sur(RFM, 'ant', .5), pres(RFM, .02));
+  R(n, 'R p.30', 'superficiel : passe en avant du rétinaculum des fléchisseurs', C.sur(RFM, 'ant', .5), () => W.et(W.pres(RFM, .02), W.niv(RFM)));
 
   n = 'Ulnar nerve';
   R(n, 'R p.24', 'en haut du bras, dans le sillon bicipital médial avec l\'artère brachiale', C.longe(BA, .012, .7), os(H, .25, .45));
@@ -106,7 +106,8 @@ export default function (R, C, W) {
   R(n, 'R p.23', 'passe sous l\'élévateur de la scapula et les rhomboïdes', C.sous(['Levator scapulae', 'Rhomboid minor', 'Rhomboid major'], 'post', .5));
   R('Long thoracic nerve', 'R p.23', 'court sur le muscle dentelé antérieur', C.longe('Serratus anterior', .005, .6));
   R('Thoracodorsal nerve', 'R p.23', 'naît du faisceau postérieur', C.rejoint('Posterior cord of brachial plexus', .004));
-  R('Thoracodorsal nerve', 'R p.38', 'descend le long de l\'artère subscapulaire puis thoraco-dorsale', C.longe(['Subscapular artery', 'Thoracodorsal artery'], .012, .5));
+  // Renard le dit de l'artère (« descend à la verticale le long du nerf thoraco-dorsal ») : mesuré sur elle.
+  R('Thoracodorsal artery', 'R p.38', 'descend le long du nerf thoraco-dorsal', C.longe('Thoracodorsal nerve', .012, .5));
   for (let b of ['Superior subscapular nerve', 'Inferior subscapular nerve']) R(b, 'R p.23', 'naît du faisceau postérieur', C.rejoint('Posterior cord of brachial plexus', .004));
   n = 'Medial antebrachial cutaneous nerve';
   R(n, 'S p.311', 'au bras, avec le nerf médian et l\'artère brachiale', C.longe(BA, .015, .6), os(H, .3, .7));
@@ -123,6 +124,7 @@ export default function (R, C, W) {
   R(n, 'R p.26', 'dans le sillon bicipital médial : hors des muscles', C.hors([...BI, CB, BR, TRI[2], TRI[0]], .05));
   R(n, 'S p.404', 'en avant du septum intermusculaire médial', C.cote(SIM, 'ant', .03, .8), os(H, .45, .9));
   R(n, 'S p.404', 'médiale à l\'humérus', C.cote(H, 'med', .04, .8), os(H, .3, .8));
+  R(n, 'R p.26', 'se divise au pli du coude, sans entrer dans le rond pronateur', C.hors(PT, .05));
   n = 'Deep brachial artery';
   R(n, 'R p.26', 'collatérale de l\'artère brachiale', C.rejoint(BA, .003));
   R(n, 'R p.26', 'satellite du nerf radial dans son sillon', C.longe('Radial nerve', .008, .5));
@@ -139,7 +141,7 @@ export default function (R, C, W) {
   n = 'Anterior circumflex humeral artery';
   R(n, 'R p.26', 'collatérale de l\'artère axillaire', C.rejoint('Axillary artery', .003));
   R(n, 'R p.26', 'passe au-devant de l\'humérus', C.cote(H, 'ant', .02, .6));
-  R(n, 'R p.26', 'en dessous du coraco-brachial et du chef court du biceps', C.sous([CB, BI[1]], 'ant', .3));
+  R(n, 'R p.26', 'en dessous du coraco-brachial et du chef court du biceps', C.sous([CB, BI[1]], 'ant', .3), pres([CB, BI[1]], .006));
   n = 'Posterior circumflex humeral artery';
   R(n, 'R p.39', 'collatérale de l\'artère axillaire', C.rejoint('Axillary artery', .003));
   R(n, 'R p.39', 'espace axillaire latéral : au-dessus du grand rond', C.cote('Teres major', 'sup', .025, .8));
@@ -149,7 +151,7 @@ export default function (R, C, W) {
   n = 'Circumflex scapular artery';
   R(n, 'R p.39', 'se détache de l\'artère subscapulaire', C.rejoint('Subscapular artery', .003));
   R(n, 'R p.40', 'espace axillaire médial : médiale au chef long du triceps', C.cote(TRI[0], 'med', .025, .7));
-  R(n, 'R p.40', 'espace axillaire médial : au-dessus du grand rond', C.cote('Teres major', 'sup', .025, .7));
+  R(n, 'R p.40', 'espace axillaire médial : au-dessus du grand rond', C.cote('Teres major', 'sup', .05, .7));
   R(n, 'R p.40', 'hors des muscles', C.hors(['Teres major', 'Teres minor', TRI[0], 'Subscapularis', 'Infraspinatus'], .15));
   R('Thoracodorsal artery', 'R p.38', 'suite de l\'artère subscapulaire', C.rejoint('Subscapular artery', .003));
   R('Thoraco-acromial artery', 'R p.23', 'collatérale de l\'artère axillaire', C.rejoint('Axillary artery', .003));
@@ -162,20 +164,20 @@ export default function (R, C, W) {
   R(n, 'R p.27', 'tabatière anatomique : en arrière du scaphoïde et du trapèze', C.cote(['Scaphoid bone', 'Trapezium bone'], 'post', .015, .5), () => W.pres(['Scaphoid bone', 'Trapezium bone'], .012));
   n = 'Deep palmar arch';
   R(n, 'R p.32', 'issue de l\'artère radiale', C.rejoint('Radial artery', .003));
-  R(n, 'R p.32', 'rétro-tendineuse : derrière les tendons fléchisseurs', C.sous([FDP, ...FDS], 'ant', .5));
+  R(n, 'R p.32', 'rétro-tendineuse : derrière les tendons fléchisseurs', C.sous([FDP, ...FDS], 'ant', .5), pres([FDP, ...FDS], .006));
   n = 'Ulnar artery';
   R(n, 'R p.28', 'terminale médiale de l\'artère brachiale', C.rejoint(BA, .003));
-  R(n, 'R p.28', 'passe sous le rond pronateur (et non entre ses chefs)', C.sous(PT, 'ant', .7), pres(PTd, .015));
+  R(n, 'R p.28', 'passe sous le rond pronateur (et non entre ses chefs)', C.sous(PT, 'ant', .7), pres(PT, .004));
   R(n, 'R p.28', 'sur le fléchisseur profond des doigts, avec le fléchisseur ulnaire du carpe', C.entre(FDP, FCU, .015, .5), os(UL, .45, .85));
   R(n, 'R p.28', 'aucun muscle traversé', C.hors([...PT, FDP, ...FDS, ...FCU, FCR], .05));
-  R(n, 'R p.28', 'radiale au pisiforme', C.cote('Pisiform bone', 'lat', .025, .7), pres('Pisiform bone', .025));
+  R(n, 'R p.28', 'radiale au pisiforme', C.cote('Pisiform bone', 'lat', .03, .7), pres('Pisiform bone', .03));
   n = 'Superficial palmar arch';
   R(n, 'R p.31', 'issue de l\'artère ulnaire', C.rejoint('Ulnar artery', .003));
   R(n, 'R p.31', 'pré-tendineuse : en avant des tendons fléchisseurs', C.sur([FDP, ...FDS, 'Lumbrical muscles of hand'], 'ant', .5));
   R('Common interosseous artery', 'R p.28', 'collatérale de l\'artère ulnaire', C.rejoint('Ulnar artery', .003));
   n = 'Posterior interosseous artery';
   R(n, 'R p.41', 'naît de l\'artère interosseuse commune', C.rejoint('Common interosseous artery', .003));
-  R(n, 'R p.41', 'se répartit derrière la membrane interosseuse', C.cote(MIO, 'post', .03, .7));
+  R(n, 'R p.41', 'se répartit derrière la membrane interosseuse (la membrane la recouvre en avant)', C.sous(MIO, 'ant', .7, .03));
   R(n, 'R p.41', 'entre les extenseurs, sans les traverser', C.hors(['Supinator', 'Abductor pollicis longus', 'Extensor digitorum', 'Extensor pollicis longus', 'Extensor pollicis brevis', FDP, FPL], .12));
   n = 'Recurrent interosseous artery';
   R(n, 'R p.41', 'collatérale de l\'artère interosseuse postérieure', C.rejoint('Posterior interosseous artery', .003));
@@ -195,8 +197,9 @@ export default function (R, C, W) {
 
   // ---------- MEMBRE PELVIEN : NERFS ----------
   n = 'Sciatic nerve';
-  R(n, 'R p.4', 'sort du bassin sous le muscle piriforme', C.sous(PIR, 'sup', .25, .04), pres(PIR, .02));
+  R(n, 'R p.4', 'sort du bassin sous le muscle piriforme', C.pasSur(PIR, 'sup', .1, .04, 'post'), () => W.et(W.pres(PIR, .025), W.pres(GM, .03)));
   R(n, 'R p.4', 'ne traverse pas le piriforme', C.hors(PIR, .05));
+  R(n, 'R p.4', 'pour sortir sous le piriforme sans le traverser, ses racines passent en avant de lui', C.sous(PIR, 'post', .6, .04), () => W.et(W.pres(PIR, .008), W.niv(PIR, .01)));
   R(n, 'R p.4', 'passe au côté latéral de la tubérosité ischiatique (entre elle et le grand trochanter)', C.milieu({ m: 'Hip bone', k: 'inf' }, { m: FE, k: 'lat' }, .2, .7, 'lat'));
   R(n, 'R p.4', 'passe sous le muscle grand fessier', C.sous(GM, 'post', .7), () => W.et(W.pres(GM, .06), W.niv(GM, .02)));
   R(n, 'S p.324', 'en arrière des pelvi-trochantériens (jumeaux, obturateur interne, carré fémoral)', C.sur(PELV, 'post', .7), () => W.et(W.pres(PELV, .02), W.niv(PELV)));
@@ -231,12 +234,14 @@ export default function (R, C, W) {
   R(n, 'R p.18', 'passe en surface du rétinaculum des extenseurs', C.sur(REX, { os: TI }, .5), () => W.pres(REX, .012));
   n = 'Deep fibular nerve';
   R(n, 'R p.19', 'terminale du nerf fibulaire commun', C.rejoint('Common fibular nerve', .004));
-  R(n, 'R p.19', 'passe sous le long fibulaire', C.sous(FL, 'lat', .5), os(FI, .02, .15));
+  // Au col de la fibula le nerf passe dans l'origine du long fibulaire (tunnel fibulaire) : « sous » le muscle = à travers lui ici.
+  R(n, 'R p.19', 'passe sous le long fibulaire (dans son origine, au col de la fibula)', C.dans(FL, .3), pres(FL, .004));
   R(n, 'R p.19', 'rejoint le trajet de l\'artère tibiale antérieure', C.longe('Anterior tibial artery', .008, .7), os(TI, .3, .9));
   R(n, 'R p.19 (corr. S p.326)', 'en haut, entre le tibial antérieur et le long extenseur des orteils', C.entre(TA, EDL, .015, .5), os(TI, .22, .5));
   R(n, 'R p.18', 'en bas, entre le tibial antérieur et le long extenseur de l\'hallux', C.entre(TA, EHL, .015, .5), os(TI, .55, .85));
   R(n, 'S p.326', 'en avant de la membrane interosseuse', C.cote(MIJ, 'ant', .02, .8));
   R(n, 'R p.18', 'passe sous le rétinaculum des extenseurs', C.sous(REX, { os: TI }, .5), () => W.pres(REX, .012));
+  R(n, 'R p.19', 'entre les muscles de la loge antérieure, sans les traverser', C.hors([TA, EDL, EHL], .08), os(TI, .2, .95));
   n = 'Sural nerve';
   R(n, 'R p.8', 'prolonge le nerf cutané sural médial', C.rejoint('Medial sural cutaneous nerve', .004));
   R(n, 'R p.20', 'passe derrière la malléole latérale', C.repere(LMa, .03, 'post'));
@@ -257,8 +262,8 @@ export default function (R, C, W) {
   n = 'Obturator nerve';
   R(n, 'R p.17', 'au bord médial du psoas', C.cote('Psoas major', 'med', .03, .6));
   // Le tronc du modèle s'arrête au bord du canal : la traversée est mesurée sur sa branche antérieure.
-  R('Anterior branch of obturator nerve', 'R p.17', 'traverse le foramen obturé (canal obturateur, au bord de la membrane obturatrice)', C.longe('Obturator membrane', .008, .04));
-  R('Anterior branch of obturator nerve', 'S p.321', 'branche antérieure : devant le court adducteur, derrière le long adducteur', C.entre(AL, AB, .02, .4));
+  R('Anterior branch of obturator nerve', 'R p.17', 'traverse le foramen obturé (canal obturateur, au bord de la membrane obturatrice)', C.longe('Obturator membrane', .012, .04));
+  R('Anterior branch of obturator nerve', 'S p.321', 'branche antérieure : devant le court adducteur, derrière le long adducteur', C.entre(AL, AB, .02, .4), pres(AB, .02));
   R('Anterior branch of obturator nerve', 'S p.321', 'hors des adducteurs et du pectiné', C.hors([AL, AB, 'Pectineus', 'Gracilis', 'Obturator externus'], .1));
   R('Posterior branch of obturator nerve', 'S p.321', 'branche postérieure : entre le court et le grand adducteur', C.entre(AB, AM, .02, .4));
   R('Posterior branch of obturator nerve', 'S p.321', 'hors des adducteurs', C.hors([AB, AM, AL], .1));
@@ -267,13 +272,15 @@ export default function (R, C, W) {
   for (let b of ['Iliohypogastric nerve', 'Ilio-inguinal nerve']) R(b, 'R p.12', 'chemine entre le transverse et l\'oblique interne de l\'abdomen', C.entre('Transversus abdominis', 'Internal abdominal oblique', .012, .4));
   n = 'Superior gluteal nerve';
   R(n, 'R p.4', 'passe par le foramen supra-piriforme (au-dessus du piriforme)', C.sur(PIR, 'sup', .25, .04), pres(PIR, .02));
-  R(n, 'R p.4', 'chemine entre le moyen et le petit fessier', C.entre('Gluteus medius', 'Gluteus minimus', .015, .5));
+  R(n, 'R p.4', 'chemine entre le moyen et le petit fessier', C.entre('Gluteus medius', 'Gluteus minimus', .015, .5), pres('Gluteus minimus', .015));
   n = 'Pudendal nerve';
-  R(n, 'R p.4', 'sort sous le piriforme', C.sous(PIR, 'sup', .25, .04), pres(PIR, .02));
+  R(n, 'R p.4', 'ne traverse pas le piriforme', C.hors(PIR, .05));
+  R(n, 'R p.4', 'sort sous le piriforme', C.pasSur(PIR, 'sup', .1, .04, 'post'), () => W.et(W.pres(PIR, .025), W.pres(GM, .03)));
   R(n, 'S p.323', 'contourne l\'épine ischiatique (derrière le ligament sacro-épineux)', C.repere('Ischial spine', .015));
-  R(n, 'R p.4', 'canal honteux : contre l\'obturateur interne', C.longe('Obturator internus', .008, .3));
+  R(n, 'R p.4', 'canal honteux : contre l\'obturateur interne', C.longe('Obturator internus', .008, .5), os('Hip bone', .85, 1));
   n = 'Posterior femoral cutaneous nerve';
-  R(n, 'R p.3', 'passe sous le muscle piriforme', C.sous(PIR, 'sup', .25, .04), pres(PIR, .02));
+  R(n, 'R p.4', 'ne traverse pas le piriforme', C.hors(PIR, .05));
+  R(n, 'R p.3', 'passe sous le muscle piriforme', C.pasSur(PIR, 'sup', .1, .04, 'post'), () => W.et(W.pres(PIR, .025), W.pres(GM, .03)));
   R(n, 'R p.3', 'sous le grand fessier', C.sous(GM, 'post', .7), () => W.et(W.pres(GM, .06), W.niv(GM, .02)));
   R(n, 'R p.3', 'à la cuisse, en surface des ischio-jambiers (sous l\'aponévrose)', C.sur([BFl, 'Semitendinosus', 'Semimembranosus'], 'post', .6), os(FE, .3, .8));
   R(n, 'R p.3', 'aucun muscle traversé', C.hors([GM, BFl, 'Semitendinosus', 'Semimembranosus'], .08));
@@ -301,7 +308,7 @@ export default function (R, C, W) {
   R(n, 'R p.14', 'hors du muscle droit', C.hors('Rectus abdominis', .08));
   n = 'Popliteal artery';
   R(n, 'S p.409', 'élément le plus profond : en avant de la veine poplitée', C.cote('Popliteal vein', 'ant', .02, .7));
-  R(n, 'R p.7', 'passe sur le muscle poplité (en arrière de lui)', C.sur('Popliteus', 'post', .7), pres('Popliteus', .015));
+  R(n, 'R p.7', 'passe sur le muscle poplité (en arrière de lui)', C.sur('Popliteus', 'post', .7), () => W.et(W.pres('Popliteus', .015), W.os('Popliteus', .4, 1)));
   R(n, 'R p.7', 'aucun muscle traversé', C.hors(['Popliteus', GAl, GAm, SOL, 'Plantaris', 'Semimembranosus'], .05));
   for (let b of ['Superior lateral genicular artery', 'Superior medial genicular artery', 'Middle genicular artery', 'Inferior lateral genicular artery', 'Inferior medial genicular artery']) R(b, 'R p.7', 'collatérale de l\'artère poplitée', C.rejoint('Popliteal artery', .004));
   n = 'Anterior tibial artery';
@@ -338,12 +345,14 @@ export default function (R, C, W) {
   R(n, 'R p.10', 'profonde : au-dessus du chef oblique de l\'adducteur de l\'hallux', C.sous('Oblique head of adductor hallucis', 'inf', .3));
   n = 'Superior gluteal artery';
   R(n, 'R p.4', 'quitte le bassin au-dessus du piriforme', C.sur(PIR, 'sup', .25, .04), pres(PIR, .02));
-  R(n, 'R p.4', 'rameau profond entre le moyen et le petit fessier', C.entre('Gluteus medius', 'Gluteus minimus', .015, .3));
+  R(n, 'R p.4', 'rameau profond entre le moyen et le petit fessier', C.entre('Gluteus medius', 'Gluteus minimus', .015, .3), pres('Gluteus minimus', .015));
   n = 'Inferior gluteal artery';
-  R(n, 'R p.4', 'quitte le bassin sous le piriforme', C.sous(PIR, 'sup', .25, .04), pres(PIR, .02));
+  R(n, 'R p.4', 'ne traverse pas le piriforme', C.hors(PIR, .05));
+  R(n, 'R p.4', 'quitte le bassin sous le piriforme', C.pasSur(PIR, 'sup', .1, .04, 'post'), () => W.et(W.pres(PIR, .025), W.pres(GM, .03)));
   R(n, 'R p.4', 'sous le grand fessier', C.sous(GM, 'post', .6), () => W.et(W.pres(GM, .06), W.niv(GM, .02)));
   n = 'Internal pudendal artery';
-  R(n, 'R p.4', 'sort sous le piriforme', C.sous(PIR, 'sup', .25, .04), pres(PIR, .02));
+  R(n, 'R p.4', 'ne traverse pas le piriforme', C.hors(PIR, .05));
+  R(n, 'R p.4', 'sort sous le piriforme', C.pasSur(PIR, 'sup', .1, .04, 'post'), () => W.et(W.pres(PIR, .025), W.pres(GM, .03)));
   R(n, 'R p.4', 'contourne l\'épine ischiatique comme le nerf pudendal', C.repere('Ischial spine', .015));
   R('Obturator artery', 'S p.405', 'traverse le canal obturateur (au bord de la membrane obturatrice)', C.longe('Obturator membrane', .012, .04));
   n = 'Great saphenous vein';
@@ -368,9 +377,9 @@ export default function (R, C, W) {
   R(n, 'R p.34', 'puis vers le trapèze', C.rejoint(['Descending part of trapezius', 'Transverse part of trapezius', 'Ascending part of trapezius'], .006));
   n = 'Occipital artery';
   R(n, 'R p.36', 'collatérale de l\'artère carotide externe', C.rejoint('External carotid artery', .004));
-  R(n, 'R p.36', 'chemine sous le ventre postérieur du digastrique', C.sous('Posterior belly of digastric', 'lat', .5), pres('Posterior belly of digastric', .012));
+  R(n, 'R p.36', 'chemine sous le ventre postérieur du digastrique', C.sous('Posterior belly of digastric', 'lat', .5), pres('Posterior belly of digastric', .008));
   R(n, 'R p.36', 'médialement au processus mastoïde', C.repere('Mastoid process', .025, 'med'));
-  R(n, 'R p.36', 'passe sous le splénius de la tête', C.sous('Splenius capitis', 'post', .3));
+  R(n, 'R p.36', 'passe sous le splénius de la tête', C.sous('Splenius capitis', 'post', .5), pres('Splenius capitis', .012));
   n = 'Deep cervical artery';
   R(n, 'R p.36', 'naît du tronc costo-cervical (artère subclavière)', C.rejoint('Costocervical trunk', .004));
   R(n, 'R p.36', 'monte entre les muscles de la nuque sans les traverser', C.hors(['Semispinalis colli', 'Multifidus colli', 'Splenius capitis', 'Longissimus capitis'], .1));
