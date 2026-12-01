@@ -4386,7 +4386,10 @@ zm(m),Ct.on&&t&&($("#quizMode").textContent+=" \xB7 "+t.t)}
 function fq(){let P=cKf.filter(f=>!Ct.th||Ct.th.has(f.k));P.length<4&&(P=cKf);let f;do f=P[Math.random()*P.length|0];while(Ct.cur&&Ct.cur.k===f.k);
 Object.assign(Ct,{cur:f,tries:0,lock:!1}),$("#quizScore").textContent=`${Ct.score} / ${Ct.total}`;
 let T=[["n","Innervation"],["a","Action"],["o","Origine"],["i","Terminaison"],["w",""]][Math.random()*5|0],e=$("#quizPrompt"),n=$("#quizChoices");n.textContent="",e.textContent="";
-let st=Qn.filter(s=>s.n===f.k&&s.meshes.length&&!s.hidden),s0=st.find(s=>s.side!==2)||st[0],show=()=>{s0&&(ti=!0,Ai(s0),Ur(),Do(s0,2.6))},opts;
+let st=Qn.filter(s=>s.n===f.k&&s.meshes.length&&!s.hidden);
+// A whole muscle the atlas only has in heads or parts (biceps, deltoid, trapezius): show one of them; none: clear the last highlight.
+if(!st.length){let b=" of "+In[f.k][0].replace(/ muscle$/,"").toLowerCase();st=Qn.filter(s=>Re[s.sys].key==="muscular"&&s.meshes.length&&!s.hidden&&!/bursa/i.test(s.id)&&In[s.n][0].toLowerCase().includes(b))}
+let s0=st.find(s=>s.side!==2)||st[0],show=()=>{s0?(ti=!0,Ai(s0),Ur(),Do(s0,2.6)):(ti=!1,Ai(null),Ur())},opts;
 if(T[0]==="w"){e.append("Quel muscle ?",Tt("small","","Origine : "+f.o+" \xB7 Terminaison : "+f.i)),ti=!1,Ai(null),Ur();let o=[],seen=new Set([Ti(f.k)]);for(let x of Ir([...P,...cKf]))!seen.has(Ti(x.k))&&o.length<3&&(seen.add(Ti(x.k)),o.push(x));opts=Ir([[Ti(f.k),!0],...o.map(x=>[Ti(x.k),!1])])}
 else{e.append(T[1]+" : "+Ti(f.k)+" ?"),show();let o=[],seen=new Set([f[T[0]]]);for(let x of Ir([...P,...cKf]))!seen.has(x[T[0]])&&o.length<3&&(seen.add(x[T[0]]),o.push(x[T[0]]));opts=Ir([[f[T[0]],!0],...o.map(v=>[v,!1])])}
 let right;for(let[v,good]of opts){let h=Tt("button","btn",v);good&&(right=h),h.onclick=()=>{if(Ct.lock)return;Ct.lock=!0,Ct.total++,good&&Ct.score++,h.classList.add(good?"ok":"bad"),right.classList.add("ok");
