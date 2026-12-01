@@ -30,6 +30,7 @@ puis ouvrir http://localhost:8765/. Sous Windows, `Lancer (Windows).bat` fait la
 - `models/`, `lite/` : modèles 3D complets et allégés (glb compressé Draco, encodé en base64 dans du JSON).
 - `data/` : index des structures, fiches et descriptions.
 - `draco/` : décodeur Draco.
+- `outils/` : outils de développement. `rapports-liste.js` liste les rapports anatomiques du dossier de TP (entre quels muscles passe chaque nerf, chaque vaisseau), `rapports.js` les mesure sur le modèle, `trajets.js` replace les trajets et produit `data/trajets.json`. Voir `COUVERTURE.md`.
 
 ## Licence et attribution
 
