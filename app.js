@@ -4011,7 +4011,9 @@ P1_DE=["Clavicular part of deltoid muscle","Acromial part of deltoid muscle"],P1
 P1_PX=["Roots of brachial plexus","Superior trunk of brachial plexus","Middle trunk of brachial plexus","Inferior trunk of brachial plexus","Anterior division of superior trunk of brachial plexus","Anterior division of middle trunk of brachial plexus","Anterior division of inferior trunk of brachial plexus","Posterior division of superior trunk of brachial plexus","Posterior division of middle trunk of brachial plexus","Posterior division of inferior trunk of brachial plexus"],
 P1_SN=["Superior subscapular nerve","Inferior subscapular nerve"];
 // Ray structures are built once per muscle set and projection, shared by every fix that uses them, and dropped when the queue is done.
-var p1RC=new Map;function p1C(key,L,proj,dir,open){let k=key+(open?"o"+open:"")+"|"+L.map(p=>p.pos.length+":"+p.v0+":"+p.i0).join(","),r=p1RC.get(k);r||p1RC.set(k,r=p1Ray(L,proj,dir,P1_C,open));return r}
+// The key carries the side (sign of x of the first vertex): the left and right limbs are mirrored chunks with the same layout, and
+// without it the right arm reused the left arm's rays (its fixes then did nothing).
+var p1RC=new Map;function p1C(key,L,proj,dir,open){let k=key+(open?"o"+open:"")+"|"+L.map(p=>p.pos.length+":"+p.v0+":"+p.i0+(p.pos[p.v0*3]<0?"r":"")).join(","),r=p1RC.get(k);r||p1RC.set(k,r=p1Ray(L,proj,dir,P1_C,open));return r}
 var p1Top=I=>I.length?I[I.length-1][1]:-1/0;
 // Pectoral region: rays front to back (depth = z).
 var p1Pec=R=>[p1C("front",P1_PM.map(k=>R[k]),p1Front,P1_ZF),p1C("front",[R[P1_pm]],p1Front,P1_ZF)];
