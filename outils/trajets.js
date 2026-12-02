@@ -12,7 +12,7 @@
 // déplacement est lissé, borné à 3 cm, et s'éteint en quelques centimètres hors des zones corrigées. Les extrémités restent
 // attachées à leur tronc, les branches suivent. Un déplacement qui fait perdre un rapport sans en gagner davantage est refusé
 // (x.journal le dit). Le maillage suit ses nœuds (app.js, p4Move).
-import { A, squelette as sq0, mesh, near, inside, hits, out, lm, forget, st, ax, sub, dot, len, cote, charge, rapports } from './rapports.js';
+import { A, squelette as sq0, mesh, near, inside, hits, out, lm, forget, st, ax, sub, dot, len, surAxe, cote, charge, rapports } from './rapports.js';
 
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k], unit = a => { let l = len(a) || 1; return mul(a, 1 / l) };
 const VASC = /^(nervous|arteries|veins)$/, sysOf = s => A.SYS[s.sys].key;
@@ -47,7 +47,7 @@ function cible(c, p, r, dirs) { let m = r + .0006, a = c.a;
   if (c.t === 'dans') { let M = mesh(a[0]); if (inside(M, p)) return null; let n = near(M, p); return add(n.q, mul(unit(sub(n.q, p)), r + .001)) }
   if (c.t === 'repere') { let q = lm(a[0]), d = a[1] || .015, e = sub(p, q), l = len(e); let t = a[2] ? add(q, mul(unit(add(unit(e), mul(ax(a[2]), 1.5))), Math.min(l, d * .6))) : l > d * .7 ? add(q, mul(unit(e), d * .6)) : null; return t }
   if (c.t === 'milieu') { let A0 = lm(a[0]), u = sub(lm(a[1]), A0); if (a[4]) u = mul(ax(a[4]), dot(u, ax(a[4]))); let f = dot(sub(p, A0), u) / dot(u, u), f0 = a[2] ?? .3, f1 = a[3] ?? .7, g = Math.min(Math.max(f, f0 + .06), f1 - .06); return g === f ? null : add(p, mul(u, g - f)) }
-  if (c.t === 'rejoint') { let n = near(mesh(a[0]), p); return n.d <= (a[1] || .004) * .5 ? p : n.q }
+  if (c.t === 'rejoint') { if (a[2]) return surAxe(a[0], p); let n = near(mesh(a[0]), p); return n.d <= (a[1] || .004) * .5 ? p : n.q }
   return null }
 
 // Nœuds sur lesquels un rapport agit.
