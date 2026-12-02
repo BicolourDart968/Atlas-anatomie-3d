@@ -4148,8 +4148,8 @@ return p1Push(T.pos,T.v0,T.v1,(x,y,z,d)=>{let D=de(x,y,z);if(!D.length)return nu
 // « chemine entre le muscle brachial et le muscle biceps brachial »).
 {id:"Musculocutaneous nerve",refs:[P1_HU,...P1_BI,P1_BR],run(T,R){let H=p1Hum(R[P1_HU]),bi=H.ray(P1_BI.map(k=>R[k])),br=H.ray([R[P1_BR]]);
 return p1Push(T.pos,T.v0,T.v1,(x,y,z,d)=>{let B=bi(x,y,z),b=br(x,y,z);if(!B.length&&!b.length)return null;return p1Gap(d,p1Merge(B,b),b.length?p1Top(b)+P1_M:-1/0,B.length?B[0][0]-P1_M:1/0,P1_M)},H.dir,H.depth,T.r,.012)}},
-// 1B. Medial cutaneous nerve of forearm, brachial veins: out of the biceps, at the nearest free place (the medial bicipital groove).
-...["Medial antebrachial cutaneous nerve","Brachial veins"].map(id=>({id,refs:[P1_HU,...P1_BI,P1_BR,P1_CB],run(T,R){let H=p1Hum(R[P1_HU]),bi=H.ray(P1_BI.map(k=>R[k])),ot=H.ray([R[P1_BR],R[P1_CB]]);
+// 1B. Medial cutaneous nerve of forearm: out of the biceps, at the nearest free place (the medial bicipital groove).
+...["Medial antebrachial cutaneous nerve"].map(id=>({id,refs:[P1_HU,...P1_BI,P1_BR,P1_CB],run(T,R){let H=p1Hum(R[P1_HU]),bi=H.ray(P1_BI.map(k=>R[k])),ot=H.ray([R[P1_BR],R[P1_CB]]);
 return p1Push(T.pos,T.v0,T.v1,(x,y,z,d)=>{let B=bi(x,y,z);return B.length?p1Gap(d,p1Merge(B,ot(x,y,z)),-1/0,1/0,P1_M):null},H.dir,H.depth,T.r,.012)}})),
 // 1C. Median and ulnar nerves in the arm: with the brachial artery in the medial bicipital groove, medial to coracobrachialis and the
 // biceps (only the musculocutaneous nerve pierces coracobrachialis). In the model both nerves run 1.5 to 2 cm lateral to the artery,
@@ -4180,11 +4180,27 @@ return p2Grid(9,L.length,(u,v)=>{let[p,n,b]=F[Math.round(v*(L.length-1))],c=Math
 function p3Mid(p,y,h){let c=[0,0,0],n=0,P=p.pos;for(let i=p.v0;i<p.v1;i++)if(Math.abs(P[i*3+1]-y)<h){c[0]+=P[i*3];c[1]+=P[i*3+1];c[2]+=P[i*3+2];n++}return n?c.map(v=>v/n):null}
 var p3Gen=[{id:"Musculocutaneous nerve",refs:[P1_CB,"Median nerve",P1_HU,...P1_BI,P1_BR],gen(T,R){let y1=-1/0;for(let i=T.v0;i<T.v1;i++)y1=Math.max(y1,T.pos[i*3+1]);
 let cb=R[P1_CB],me=R["Median nerve"],C=[p3Mid(me,y1+.075,.004),p3Mid(me,y1+.062,.004),p3Mid(cb,y1+.028,.004),p3Mid(cb,y1+.012,.004),p3Mid(T,y1-.002,.003),p3Mid(T,y1-.014,.004)];
-return C.every(Boolean)?p3Tube(C,p1Radius(T.pos,T.idx,T.i0,T.i1)):null}}];
-// Add the mesh g {pos, idx} to a loaded structure: the structure is rebuilt in a chunk of its own (its vertices + g) and leaves the
+return C.every(Boolean)?p3Tube(C,p1Radius(T.pos,T.idx,T.i0,T.i1)):null}},
+// Brachial veins: the model's mesh is one flattened ribbon, 1.5 to 2 cm lateral to and behind the artery, with a 3 cm sideways hook
+// at mid-arm that no move can straighten. It is replaced (rep) by the two brachial veins of the course (« deux veines satellites de
+// l'artère brachiale »), 3 mm across, against the artery: both begin at the union of the radial and ulnar veins at the elbow. The medial
+// one climbs on the medial side of the artery and ends in the basilic vein where the basilic comes alongside the artery (mid-arm). The
+// lateral one starts on the lateral side; from mid-arm biceps and brachialis lie against the artery's lateral side in the model, so it
+// turns onto the front of the artery, under the biceps, and ends in the basilic vein near the lower border of teres major, where the
+// axillary vein begins. Points (left side, x mirrored on the right) placed on the model as corrected (data/trajets.json applied), clear
+// of the muscles, the nerves and the artery (no centre point inside any of them).
+{id:"Brachial veins",refs:[],gen(T){let sg=T.pos[T.v0*3]<0?-1:1,t=C=>p3Tube(C.map(p=>[p[0]*sg,p[1],p[2]]),.0015),a=t(P3_BV[0]),b=t(P3_BV[1]),
+pos=new Float32Array(a.pos.length+b.pos.length),idx=new Uint32Array(a.idx.length+b.idx.length);
+pos.set(a.pos);pos.set(b.pos,a.pos.length);idx.set(a.idx);for(let k=0;k<b.idx.length;k++)idx[a.idx.length+k]=b.idx[k]+a.pos.length/3;return{pos,idx,rep:1}}}];
+var P3_BV=[[[.232,1.064,-.016],[.23,1.074,-.0148],[.2245,1.087,-.0118],[.2178,1.1,-.008],[.2159,1.11,-.0093],[.2123,1.12,-.0098],[.2063,1.13,-.0089],[.1989,1.14,-.0081],[.192,1.15,-.01],
+[.1862,1.16,-.014],[.1796,1.17,-.0182],[.176,1.18,-.0213],[.1748,1.188,-.0245],[.1755,1.196,-.0277],[.1745,1.206,-.029]],
+[[.232,1.064,-.016],[.23,1.074,-.0148],[.228,1.087,-.0105],[.2252,1.1,-.0067],[.2232,1.11,-.008],[.2197,1.12,-.0085],[.2136,1.13,-.0076],[.2067,1.14,-.0068],[.1995,1.15,-.0073],[.1932,1.16,-.0111],
+[.1869,1.17,-.0147],[.1826,1.18,-.0175],[.1799,1.19,-.0189],[.1768,1.2,-.0204],[.1742,1.21,-.0211],[.1737,1.22,-.0224],[.1723,1.23,-.0229],[.1712,1.24,-.0227],[.1697,1.25,-.0222],[.1679,1.26,-.0216],
+[.1661,1.27,-.0204],[.1637,1.28,-.0185],[.1595,1.29,-.017],[.1555,1.297,-.0095],[.1532,1.303,-.004],[.1515,1.312,-.0015]]];
+// Add the mesh g {pos, idx} to a loaded structure (or put it in place of its own mesh if g.rep): the structure is rebuilt in a chunk of its own (its vertices + g) and leaves the
 // shared chunk's draw list; the fixes already applied keep their marks (they follow the new chunk).
-function p3Join(st,g){let c=st.chunk,n=st.v1-st.v0,ni=st.i1-st.i0,pos=new Float32Array(n*3+g.pos.length),idx=new Uint32Array(ni+g.idx.length),col=c.geo.attributes.color.array,sy=Re[st.sys];
-pos.set(c.pos.subarray(st.v0*3,st.v1*3));pos.set(g.pos,n*3);for(let t=0;t<ni;t++)idx[t]=c.all[st.i0+t]-st.v0;for(let t=0;t<g.idx.length;t++)idx[ni+t]=g.idx[t]+n;
+function p3Join(st,g){let c=st.chunk,n=g.rep?0:st.v1-st.v0,ni=g.rep?0:st.i1-st.i0,pos=new Float32Array(n*3+g.pos.length),idx=new Uint32Array(ni+g.idx.length),col=c.geo.attributes.color.array,sy=Re[st.sys];
+pos.set(c.pos.subarray(st.v0*3,st.v0*3+n*3));pos.set(g.pos,n*3);for(let t=0;t<ni;t++)idx[t]=c.all[st.i0+t]-st.v0;for(let t=0;t<g.idx.length;t++)idx[ni+t]=g.idx[t]+n;
 let G=new De;G.setAttribute("position",new Xt(pos,3)),G.setIndex(new Xt(idx,1)),G.computeVertexNormals(),G.computeBoundingBox();
 let me=new ge(G,{color:new Mt().setRGB(col[st.v0*3]/255,col[st.v0*3+1]/255,col[st.v0*3+2]/255),name:"p3"});me.updateMatrixWorld();
 c.structs.splice(c.structs.indexOf(st),1);c.sig=-1;c.dirty=!0;sy.meshes.splice(sy.meshes.indexOf(st.meshes[0]),1);st.box=G.boundingBox.clone();IS([{st,parts:[me]}]);
