@@ -4180,20 +4180,20 @@ let cb=R[P1_CB],me=R["Median nerve"],C=[p3Mid(me,y1+.075,.004),p3Mid(me,y1+.062,
 return C.every(Boolean)?p3Tube(C,p1Radius(T.pos,T.idx,T.i0,T.i1)):null}},
 // Brachial veins: the model's mesh is one flattened ribbon, 1.5 to 2 cm lateral to and behind the artery, with a 3 cm sideways hook
 // at mid-arm that no move can straighten. It is replaced (rep) by the two brachial veins of the course (« deux veines satellites de
-// l'artère brachiale »), 3 mm across, against the artery: both begin at the union of the radial and ulnar veins at the elbow. The medial
-// one climbs on the medial side of the artery and ends in the basilic vein where the basilic comes alongside the artery (mid-arm). The
-// lateral one starts on the lateral side; from mid-arm biceps and brachialis lie against the artery's lateral side in the model, so it
-// turns onto the front of the artery, under the biceps, and ends in the basilic vein near the lower border of teres major, where the
-// axillary vein begins. Points (left side, x mirrored on the right) placed on the model as corrected (data/trajets.json applied), clear
-// of the muscles, the nerves and the artery (no centre point inside any of them).
+// l'artère brachiale »), 3 mm across, against the artery: both begin at the union of the radial and ulnar veins at the elbow, the
+// medial one on the medial side of the artery, the lateral one on its anterolateral side. In the lower third of the arm the lateral one
+// crosses in front of the artery and ends in the medial one; the medial one ends in the basilic vein where the basilic comes alongside
+// the artery, behind the median nerve, which crosses to the front of the artery there. Above, the model has no room for them: the biceps
+// lies against the front and lateral side of the artery, the median nerve in front of it, the basilic vein medial to it, the ulnar nerve
+// behind; the basilic vein carries the blood on to the axillary vein. Points (left side, x mirrored on the right) placed on the model as
+// corrected (data/trajets.json applied), clear of the muscles, the nerves, the basilic vein and the artery.
 {id:"Brachial veins",refs:[],gen(T){let sg=T.pos[T.v0*3]<0?-1:1,t=C=>p3Tube(C.map(p=>[p[0]*sg,p[1],p[2]]),.0015),a=t(P3_BV[0]),b=t(P3_BV[1]),
 pos=new Float32Array(a.pos.length+b.pos.length),idx=new Uint32Array(a.idx.length+b.idx.length);
 pos.set(a.pos);pos.set(b.pos,a.pos.length);idx.set(a.idx);for(let k=0;k<b.idx.length;k++)idx[a.idx.length+k]=b.idx[k]+a.pos.length/3;return{pos,idx,rep:1}}}];
-var P3_BV=[[[.232,1.064,-.016],[.23,1.074,-.0148],[.2245,1.087,-.0118],[.2178,1.1,-.008],[.2159,1.11,-.0093],[.2123,1.12,-.0098],[.2063,1.13,-.0089],[.1989,1.14,-.0081],[.192,1.15,-.01],
-[.1862,1.16,-.014],[.1796,1.17,-.0182],[.176,1.18,-.0213],[.1748,1.188,-.0245],[.1755,1.196,-.0277],[.1745,1.206,-.029]],
-[[.232,1.064,-.016],[.23,1.074,-.0148],[.228,1.087,-.0105],[.2252,1.1,-.0067],[.2232,1.11,-.008],[.2197,1.12,-.0085],[.2136,1.13,-.0076],[.2067,1.14,-.0068],[.1995,1.15,-.0073],[.1932,1.16,-.0111],
-[.1869,1.17,-.0147],[.1826,1.18,-.0175],[.1799,1.19,-.0189],[.1768,1.2,-.0204],[.1742,1.21,-.0211],[.1737,1.22,-.0224],[.1723,1.23,-.0229],[.1712,1.24,-.0227],[.1697,1.25,-.0222],[.1679,1.26,-.0216],
-[.1661,1.27,-.0204],[.1637,1.28,-.0185],[.1595,1.29,-.017],[.1555,1.297,-.0095],[.1532,1.303,-.004],[.1515,1.312,-.0015]]];
+var P3_BV=[[[.232,1.064,-.016],[.23,1.074,-.0148],[.2305,1.078,-.01],[.2268,1.081,-.0062],[.2205,1.087,-.0075],[.2185,1.094,-.009],[.2182,1.1,-.0097],[.2161,1.11,-.0106],[.2125,1.12,-.0111],[.2065,1.13,-.0102],[.1992,1.14,-.0096],[.1918,1.15,-.0125],
+[.1867,1.16,-.0174],[.1822,1.17,-.0225],[.1805,1.177,-.0245],[.1774,1.185,-.027]],
+[[.232,1.064,-.016],[.23,1.074,-.0148],[.2318,1.083,-.0105],[.2312,1.092,-.0062],[.2262,1.1,-.0047],[.2226,1.11,-.0068],[.218,1.12,-.0065],[.2107,1.13,-.0052],[.2025,1.14,-.0044],[.1949,1.15,-.0065],[.1885,1.155,-.0104],
+[.1867,1.16,-.0174],[.1845,1.166,-.02]]];
 // Add the mesh g {pos, idx} to a loaded structure (or put it in place of its own mesh if g.rep): the structure is rebuilt in a chunk of its own (its vertices + g) and leaves the
 // shared chunk's draw list; the fixes already applied keep their marks (they follow the new chunk).
 function p3Join(st,g){let c=st.chunk,n=g.rep?0:st.v1-st.v0,ni=g.rep?0:st.i1-st.i0,pos=new Float32Array(n*3+g.pos.length),idx=new Uint32Array(ni+g.idx.length),col=c.geo.attributes.color.array,sy=Re[st.sys];
