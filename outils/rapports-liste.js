@@ -33,6 +33,7 @@ export default function (R, C, W) {
   R(n, 'R p.24', 'au bras, accompagne l\'artère brachiale', C.longe(BA, .01, .8), os(H, .3, .85));
   R(n, 'R p.24', 'au bras, au-devant du septum intermusculaire médial', C.cote(SIM, 'ant', .03, .8), os(H, .45, .9));
   R(n, 'R p.24', 'au bras, hors du biceps, du coraco-brachial et du brachial', C.hors([...BI, CB, BR], .05), os(H, .1, .97));
+  R(n, 'R p.24', 'au bras, contre l\'artère brachiale sans se confondre avec elle', C.hors(BA, 0), os(H, .1, .97));
   R(n, 'R p.24', 'au milieu du pli du coude', C.milieu('Medial epicondyle of humerus', 'Lateral epicondyle of humerus', .25, .6, 'lat'));
   R(n, 'R p.24', 'passe entre les deux chefs du rond pronateur', C.entre(PTs, PTd, .015, .6), pres(PTd, .012));
   R(n, 'R p.28', 'passe sous le fléchisseur superficiel des doigts (arcade)', C.sous(FDS, 'ant', .7), os(RA, .25, .75));
@@ -112,6 +113,7 @@ export default function (R, C, W) {
   n = 'Medial antebrachial cutaneous nerve';
   R(n, 'S p.311', 'au bras, avec le nerf médian et l\'artère brachiale', C.longe(BA, .015, .6), os(H, .3, .7));
   R(n, 'R p.24', 'hors des muscles du bras', C.hors([...BI, CB, BR, ...TRI], .05));
+  R(n, 'R p.24', 'au bras, ne traverse pas l\'artère brachiale', C.hors(BA, 0), os(H, .1, .97));
   R('Anterior branch of medial antebrachial cutaneous nerve', 'R p.24', 'accompagne la veine basilique à l\'avant-bras', C.longe('Basilic vein', .012, .5), os(UL, .1, .6));
 
   // ---------- MEMBRE THORACIQUE : ARTÈRES ET VEINES ----------
@@ -192,6 +194,7 @@ export default function (R, C, W) {
   n = 'Basilic vein';
   R(n, 'R p.26', 'au bras, dans le sillon bicipital médial', C.cote(BI, 'med', .04, .7), os(H, .5, .9));
   R(n, 'R p.26', 's\'abouche dans la veine brachiale', C.rejoint(['Brachial veins', 'Axillary vein'], .004));
+  R(n, 'R p.26', 'au bras, ne traverse pas l\'artère brachiale', C.hors(BA, 0), os(H, .1, .97));
   R(n, 'R p.26', 'superficielle : hors des muscles', C.hors([...BI, BR, ...PT, ...FCU, TRI[2]], .05));
   R('Brachial veins', 'S p.404', 'satellites de l\'artère brachiale', C.longe(BA, .008, .7));
 

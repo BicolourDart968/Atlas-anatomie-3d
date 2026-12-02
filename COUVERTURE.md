@@ -75,7 +75,12 @@ Relecture complète après les remarques d'un étudiant (« il manque le coraco-
 
 - **Nerf musculo-cutané.** Le muscle coraco-brachial existait, mais le nerf du modèle commençait sous le biceps, 8 cm sous le plexus, sans jamais le toucher. Son premier segment est maintenant généré : il quitte le faisceau latéral, entre dans le coraco-brachial par sa face médiale 4 cm sous le processus coracoïde, le traverse obliquement sur 3 cm et rejoint le nerf existant entre biceps et brachial.
 - **Nerfs médian et ulnaire au bras.** Ils passaient 1,5 à 2 cm trop en dehors, dans le bord médial du coraco-brachial et du biceps. Ils longent maintenant l'artère brachiale dans le sillon bicipital médial : le médian devant elle (latéral en haut, médial vers le coude), l'ulnaire en arrière et en dedans jusqu'à mi-bras.
-- **Bras droit.** Les recalages du bras (musculo-cutané, veines brachiales, cutané médial de l'avant-bras, circonflexes humérales) ne s'appliquaient qu'à gauche : le cache des rayons confondait les deux membres, symétriques. Les deux côtés sont maintenant identiques.
+- **Veines brachiales.** Le modèle n'en avait qu'une, aplatie en ruban, 1,5 à 2 cm en dehors et en arrière de l'artère, avec un crochet latéral de 3 cm à mi-bras et un bout coupé au-dessus du coude : aucun déplacement ne pouvait la redresser. Elle est remplacée par les deux veines brachiales générées (3 mm de diamètre), satellites de l'artère : elles naissent de l'union des veines radiales et ulnaires au coude, la médiale en dedans de l'artère, la latérale en avant et en dehors. Au tiers inférieur du bras, la latérale passe devant l'artère et se jette dans la médiale, qui se jette dans la veine basilique là où celle-ci rejoint l'artère, en arrière du nerf médian. Plus haut, le modèle ne leur laisse pas de place (biceps contre la face antérieure et latérale de l'artère, nerf médian devant, basilique en dedans, nerf ulnaire en arrière) : c'est la basilique qui mène le sang jusqu'à la veine axillaire. Aucun point de leur ligne centrale n'est dans un muscle, un nerf ou une artère.
+- **Nerf médian contre l'artère brachiale.** Après la correction des trajets, sa ligne centrale passait dans l'artère, de mi-bras au bord inférieur du grand rond : les deux se confondaient. Il est maintenant à côté d'elle (environ 1 mm entre les deux surfaces), en dedans au tiers inférieur puis devant et en dedans.
+- **Veine basilique.** Superficielle au coude, elle rejoint l'artère à mi-bras comme il faut, mais y entrait d'environ 1 mm : elle est maintenant contre elle, sans la toucher.
+- **Fin de l'artère brachiale.** Elle s'arrêtait sur une face plate, 1,5 mm à côté du départ des artères radiale et ulnaire : une marche visible au coude. Sa fin est maintenant centrée dans leur départ commun et la bifurcation forme un Y continu.
+- **Nerf cutané médial de l'avant-bras.** Le recalage qui le sortait du biceps déplaçait chaque tranche séparément et dessinait des créneaux le long de l'artère (les « cadres » jaunes du bras). Ce recalage est retiré : le correcteur de trajets le garde hors des muscles et de l'artère, en ligne lisse.
+- **Bras droit.** Les recalages du bras (musculo-cutané, circonflexes humérales) ne s'appliquaient qu'à gauche : le cache des rayons confondait les deux membres, symétriques. Les deux côtés sont maintenant identiques.
 - **Trapèze.** Les parties « ascendante » et « descendante » étaient inversées dans les données d'origine (le faisceau supérieur, occipital, s'appelait « ascendant »). Noms, fiches et insertions sont remis dans le bon sens.
 - **Chapitres des quiz.** Ils venaient d'une recherche de mots dans le texte du cours : le chapitre « Myologie · membre supérieur » n'avait ni biceps, ni triceps, ni deltoïde, ni grand pectoral (découpés en chefs dans l'atlas) mais contenait des muscles du pied ; l'ostéologie du membre inférieur contenait l'humérus et la scapula ; l'appareil respiratoire contenait l'estomac et pas les poumons. Tous les chapitres sont refaits, et les 95 fiches musculaires sont chacune rangées dans leur chapitre.
 - **Fiches.** Les 229 fiches muscles (origine, terminaison, action, innervation), les 95 fiches en français, 75 nerfs, 145 vaisseaux, 46 os et 32 fascias ont été relus. Une erreur : les intertransversaires latéraux des lombes (partie dorsale) sont innervés par les rameaux ventraux, pas dorsaux.
@@ -87,7 +92,7 @@ Les trajets des nerfs, des artères et des veines sont replacés d'après le dos
 
 ### Méthode
 
-1. **La liste.** `outils/rapports-liste.js` écrit chaque phrase de Renard comme un rapport mesurable, avec sa page : 299 rapports pour 114 structures. Exemple pour le nerf médian : accompagne l'artère brachiale au bras, au-devant du septum intermusculaire médial, au milieu du pli du coude, entre les deux chefs du rond pronateur, sous le fléchisseur superficiel des doigts, sur le fléchisseur profond et le long fléchisseur du pouce, sous le rétinaculum des fléchisseurs.
+1. **La liste.** `outils/rapports-liste.js` écrit chaque phrase de Renard comme un rapport mesurable, avec sa page : 302 rapports pour 114 structures (dont 3 ajoutés en décembre 2026 : le nerf médian, le nerf cutané médial de l'avant-bras et la veine basilique ne traversent pas l'artère brachiale). Exemple pour le nerf médian : accompagne l'artère brachiale au bras, au-devant du septum intermusculaire médial, au milieu du pli du coude, entre les deux chefs du rond pronateur, sous le fléchisseur superficiel des doigts, sur le fléchisseur profond et le long fléchisseur du pouce, sous le rétinaculum des fléchisseurs.
 2. **La mesure.** `outils/rapports.js` mesure chaque rapport sur la géométrie chargée, le long de la ligne centrale de la structure (un point tous les 4 à 8 mm) : dans ou hors d'un muscle, entre deux muscles, recouvert par un muscle, à quelle distance d'une autre structure, de quel côté.
 3. **La correction.** `outils/trajets.js` déplace la ligne centrale de chaque structure jusqu'à ce que ses rapports tiennent (3 cm au plus), garde les branches attachées à leur tronc, refuse un déplacement qui ferait perdre un rapport, et écrit `data/trajets.json`. L'atlas applique ce fichier au chargement, des deux côtés et dans les deux qualités.
 
@@ -95,9 +100,9 @@ Les trajets des nerfs, des artères et des veines sont replacés d'après le dos
 
 | | Sans `trajets.json` | Avec |
 |---|---|---|
-| Qualité détaillée, côté gauche | 213 rapports justes sur 299 | 299 |
-| Qualité détaillée, côté droit | | 299 |
-| Qualité fluide, côté gauche | 205 | 281 |
+| Qualité détaillée, côté gauche | 213 rapports justes sur 299 | 302 sur 302 |
+| Qualité détaillée, côté droit | | 302 sur 302 |
+| Qualité fluide, côté gauche | 205 | 281 sur 299 (pas remesuré avec les 3 rapports ajoutés) |
 
 130 structures sont déplacées de chaque côté. Les plus nets :
 
@@ -118,7 +123,7 @@ Les trajets des nerfs, des artères et des veines sont replacés d'après le dos
 - Artère tibiale postérieure derrière la malléole : entre les tendons du long **fléchisseur** des orteils et du long fléchisseur de l'hallux (Renard écrit « extenseur »).
 - Veine petite saphène : à la face **postérieure** de la jambe (Renard écrit « latérale »).
 
-### Ce que « 299 sur 299 » veut dire, et ses limites
+### Ce que « 302 sur 302 » veut dire, et ses limites
 
 Un rapport tient quand la mesure atteint son seuil (par exemple 70 % du tronçon concerné), pas quand le trajet est parfait. Trois choix pèsent sur le chiffre :
 
@@ -132,7 +137,7 @@ Un rapport tient quand la mesure atteint son seuil (par exemple 70 % du tronçon
   - artère interosseuse postérieure « derrière la membrane » : la membrane la recouvre en avant ; veine céphalique dans le sillon delto-pectoral : au contact des deux muscles.
 - **Qualité fluide.** Les muscles allégés ont des surfaces décalées de 1 à 2 mm et les lignes centrales ont moins de points : 18 rapports n'atteignent pas leur seuil (nerf radial dans le sillon, artère ulnaire au rond pronateur, nerfs ilio-inguinal et ilio-hypogastrique, artères fémorales dans la cuisse, arcade plantaire…). Les trajets appliqués sont les mêmes.
 
-À relire à l'œil, parce que le déplacement atteint 2,5 à 3 cm : nerf thoracique long, nerf obturateur, nerf saphène à la jambe, nerf cutané postérieur de la cuisse, artère fibulaire, nerf sciatique à la fesse, nerf ulnaire à l'avant-bras, veines brachiales.
+À relire à l'œil, parce que le déplacement atteint 2,5 à 3 cm : nerf thoracique long, nerf obturateur, nerf saphène à la jambe, nerf cutané postérieur de la cuisse, artère fibulaire, nerf sciatique à la fesse, nerf ulnaire à l'avant-bras.
 
 La liste complète, avec les mesures, s'obtient dans la console de l'atlas : `let r = await import('./outils/rapports.js'); await r.couches(); console.table(await r.rapports())`.
 
