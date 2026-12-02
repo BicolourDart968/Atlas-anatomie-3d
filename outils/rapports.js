@@ -144,8 +144,9 @@ const C = {
   longe: (Y, d = .01, min = .7) => (id, w) => { let m = mesh(Y), P = pts(id, w), s = 0, k = 0; for (let p of P) { let n = near(m, p); s += n.d; n.d <= d && k++ } let n = P.length || 1; return { ok: P.length > 0 && k / n >= min, mes: pc(k / n) + ' à moins de ' + mm(d) + ' (moy. ' + mm(s / n) + ', n=' + P.length + ')' } },
   // Du côté k de Y (ant, post, lat, med, sup, inf) : sur les points à moins de R de Y, part dont l'écart au plus proche point de Y va vers k.
   cote: (Y, k, R = .03, min = .7) => (id, w) => { let m = mesh(Y), P = pts(id, w), a = ax(k), g = 0, n = 0, s = 0; for (let p of P) { let q = near(m, p); if (q.d > R) continue; n++; let e = dot(sub(p, q.q), a); s += e; e > 0 && g++ } return { ok: n >= 2 && g / n >= min, mes: pc(g / (n || 1)) + ' côté ' + k + ' (écart moy. ' + mm(s / (n || 1)) + ', n=' + n + ')' } },
-  // Rejoint Y : plus petite distance entre les deux structures.
-  rejoint: (Y, d = .004) => (id, w) => { let m = mesh(Y), P = pts(id, w), b = 1e9; for (let p of P) b = Math.min(b, near(m, p).d); return { ok: b <= d, mes: 'écart ' + mm(b) } },
+  // Rejoint Y : plus petite distance entre les deux structures. bout : une extrémité de la structure doit arriver à moins de d de la ligne
+  // centrale de Y (abouchement franc, pas deux tubes qui se frôlent côte à côte).
+  rejoint: (Y, d = .004, bout) => (id, w) => { if (bout) { let b = Math.min(...squelette(id).filter(n => n.nb.length === 1).map(n => len(sub(n.p, surAxe(Y, n.p))))); return { ok: b <= d, mes: 'extrémité à ' + mm(b) + ' de l’axe' } } let m = mesh(Y), P = pts(id, w), b = 1e9; for (let p of P) b = Math.min(b, near(m, p).d); return { ok: b <= d, mes: 'écart ' + mm(b) } },
   // Passe à moins de d du repère, et (option) du côté k de lui au plus près.
   repere: (name, d = .015, k) => (id, w) => { let q = lm(name), P = pts(id, w), b = 1e9, bp = null; for (let p of P) { let l = len(sub(p, q)); l < b && (b = l, bp = p) } let side = !k || (bp && dot(sub(bp, q), ax(k)) > 0); return { ok: b <= d && side, mes: 'à ' + mm(b) + (k ? (side ? ', côté ' + k : ', pas côté ' + k) : '') } },
   // Position entre deux repères (0 = au premier, 1 = au second) au point de la structure le plus proche de leur segment : attendu
@@ -154,6 +155,10 @@ const C = {
     for (let p of P) { let f = Math.min(1, Math.max(0, dot(sub(p, a), u) / l2)), q = [a[0] + u[0] * f, a[1] + u[1] * f, a[2] + u[2] * f], d = len(sub(p, q)); d < best && (best = d, bf = e ? dot(sub(p, a), e) / dot(u, e) : dot(sub(p, a), u) / l2) }
     return { ok: best < .05 && bf >= f0 && bf <= f1, mes: 'position ' + bf.toFixed(2) + ' (à ' + mm(best) + ' du segment)' } }
 };
+// Point de la ligne centrale de Y (segments entre nœuds voisins) le plus proche de p.
+function surAxe(Y, p) { let N = squelette(Y), best = null, bd = 1e9;
+  for (let a of N) for (let j of a.nb) { let u = sub(N[j].p, a.p), f = Math.min(1, Math.max(0, dot(sub(p, a.p), u) / (dot(u, u) || 1))), q = a.p.map((v, c) => v + u[c] * f), d = len(sub(p, q)); d < bd && (bd = d, best = q) }
+  return best }
 function cover(id, w, M, dir, sg, min, R) { let m = mesh(M), P = pts(id, w), ok = 0, ins = 0; for (let p of P) { if (dedans(m, p)) { ins++; continue } let d = out(dir, p).map(v => v * sg), q = inside(m, p) ? p.map((v, k) => v - d[k] * 2 * TOL) : p, h = hits(m, q, d); h.some(t => t <= R) && ok++ }
   let n = P.length || 1; return { ok: P.length >= 3 && ok / n >= min, mes: pc(ok / n) + (sg > 0 ? ' recouverts' : ' posés dessus') + ', ' + pc(ins / n) + ' dedans (n=' + P.length + ')' } }
 
@@ -162,7 +167,7 @@ for (let k of Object.keys(C)) { let f = C[k]; C[k] = (...a) => Object.assign(f(.
 let REL = [];
 // R(structure, source, énoncé, contrôle, fenêtre)
 const R = (id, src, txt, chk, w) => REL.push({ id, src, txt, chk, w });
-export { A, W, C, R, REL, squelette, dedans, mesh, pts, verts, near, inside, hits, axis, out, lm, forget, st, ax, sub, dot, len };
+export { A, W, C, R, REL, surAxe, squelette, dedans, mesh, pts, verts, near, inside, hits, axis, out, lm, forget, st, ax, sub, dot, len };
 export const cote = s => { SD = s }, charge = async () => { if (!LM) { let j = await (await fetch('data/index.json')).json(); LM = j.landmarks.map(l => ({ n: j.names[l[0]][0], s: j.structs[l[1]][0], p: [l[2], l[3], l[4]] })) } if (!REL.length) (await import('./rapports-liste.js')).default(R, C, W); return REL };
 
 // Charge les couches nécessaires et attend la fin des recalages de app.js (file vide et journal atlas.p1 stable pendant 2 s).

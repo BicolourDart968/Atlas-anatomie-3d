@@ -191,9 +191,12 @@ export default function (R, C, W) {
   R(n, 'R p.23', 'passe dans le sillon delto-pectoral : au contact du grand pectoral', C.longe('Clavicular head of pectoralis major', .008, .5), os(H, .02, .22));
   R(n, 'R p.23', 'rejoint la veine axillaire', C.rejoint('Axillary vein', .004));
   R(n, 'R p.23', 'superficielle : hors des muscles', C.hors([...BI, ...DEL, 'Clavicular head of pectoralis major', BRD, BR], .05));
+  R('Common interosseous artery', 'R p.28', 'naît du tronc de l’artère ulnaire', C.rejoint('Ulnar artery', .0015, 'bout'));
+  R('Ulnar veins', 'anat.', 'accompagnent l’artère ulnaire sans la traverser', C.hors(['Ulnar artery', 'Common interosseous artery'], 0));
   n = 'Basilic vein';
   R(n, 'R p.26', 'au bras, dans le sillon bicipital médial', C.cote(BI, 'med', .04, .7), os(H, .5, .9));
   R(n, 'R p.26', 's\'abouche dans la veine brachiale', C.rejoint(['Brachial veins', 'Axillary vein'], .004));
+  R(n, 'R p.26', 'se continue par la veine axillaire', C.rejoint('Axillary vein', .0015, 'bout'));
   R(n, 'R p.26', 'au bras, ne traverse pas l\'artère brachiale', C.hors(BA, 0), os(H, .1, .97));
   R(n, 'R p.26', 'superficielle : hors des muscles', C.hors([...BI, BR, ...PT, ...FCU, TRI[2]], .05));
   R('Brachial veins', 'S p.404', 'satellites de l\'artère brachiale', C.longe(BA, .008, .7));
@@ -368,7 +371,12 @@ export default function (R, C, W) {
   R(n, 'R p.7 (corr. S p.418)', 'monte à la face postérieure de la jambe, en surface du gastrocnémien', C.sur([GAl, GAm, SOL], 'post', .6), os(TI, .1, .7));
   R(n, 'R p.7', 'se jette dans la veine poplitée', C.rejoint('Popliteal vein', .004));
   R(n, 'R p.7', 'superficielle : hors des muscles', C.hors([GAl, GAm, SOL], .03));
-  R('Femoral vein', 'R p.14', 'satellite de l\'artère fémorale', C.longe('Femoral artery', .012, .7));
+  n = 'Femoral vein';
+  R(n, 'R p.14', 'satellite de l’artère fémorale', C.longe('Femoral artery', .014, .7));
+  R(n, 'anat.', 'ne traverse pas l’artère fémorale', C.hors('Femoral artery', 0));
+  R(n, 'R p.14', 'triangle fémoral : médiale à l’artère', C.cote('Femoral artery', 'med', .02, .8), os(FE, -.05, .15));
+  R(n, 'anat.', 'plus bas, passe en arrière de l’artère', C.cote('Femoral artery', 'post', .025, .8), os(FE, .25, .65));
+  R(n, 'anat.', 'aucun muscle traversé', C.hors(['Sartorius', 'Vastus medialis', AL, 'Pectineus', 'Iliacus', 'Psoas major'], .08));
   R('Popliteal vein', 'R p.7', 'satellite de l\'artère poplitée', C.longe('Popliteal artery', .01, .7));
   R('Posterior tibial veins', 'R p.9', 'satellites de l\'artère tibiale postérieure', C.longe('Posterior tibial artery', .008, .7));
   R('Anterior tibial veins', 'R p.8', 'satellites de l\'artère tibiale antérieure', C.longe('Anterior tibial artery', .008, .7));
