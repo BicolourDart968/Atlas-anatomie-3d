@@ -92,7 +92,7 @@ Les trajets des nerfs, des artères et des veines sont replacés d'après le dos
 
 ### Méthode
 
-1. **La liste.** `outils/rapports-liste.js` écrit chaque phrase de Renard comme un rapport mesurable, avec sa page : 302 rapports pour 114 structures (dont 3 ajoutés en décembre 2026 : le nerf médian, le nerf cutané médial de l'avant-bras et la veine basilique ne traversent pas l'artère brachiale). Exemple pour le nerf médian : accompagne l'artère brachiale au bras, au-devant du septum intermusculaire médial, au milieu du pli du coude, entre les deux chefs du rond pronateur, sous le fléchisseur superficiel des doigts, sur le fléchisseur profond et le long fléchisseur du pouce, sous le rétinaculum des fléchisseurs.
+1. **La liste.** `outils/rapports-liste.js` écrit chaque phrase de Renard comme un rapport mesurable, avec sa page : 309 rapports (dont 7 ajoutés ensuite sur la veine fémorale, les veines ulnaires, la veine basilique et l'artère interosseuse commune, qui se traversaient ou se raccordaient mal) (dont 3 ajoutés en décembre 2026 : le nerf médian, le nerf cutané médial de l'avant-bras et la veine basilique ne traversent pas l'artère brachiale). Exemple pour le nerf médian : accompagne l'artère brachiale au bras, au-devant du septum intermusculaire médial, au milieu du pli du coude, entre les deux chefs du rond pronateur, sous le fléchisseur superficiel des doigts, sur le fléchisseur profond et le long fléchisseur du pouce, sous le rétinaculum des fléchisseurs.
 2. **La mesure.** `outils/rapports.js` mesure chaque rapport sur la géométrie chargée, le long de la ligne centrale de la structure (un point tous les 4 à 8 mm) : dans ou hors d'un muscle, entre deux muscles, recouvert par un muscle, à quelle distance d'une autre structure, de quel côté.
 3. **La correction.** `outils/trajets.js` déplace la ligne centrale de chaque structure jusqu'à ce que ses rapports tiennent (3 cm au plus), garde les branches attachées à leur tronc, refuse un déplacement qui ferait perdre un rapport, et écrit `data/trajets.json`. L'atlas applique ce fichier au chargement, des deux côtés et dans les deux qualités.
 
@@ -100,9 +100,9 @@ Les trajets des nerfs, des artères et des veines sont replacés d'après le dos
 
 | | Sans `trajets.json` | Avec |
 |---|---|---|
-| Qualité détaillée, côté gauche | 213 rapports justes sur 299 | 302 sur 302 |
-| Qualité détaillée, côté droit | | 302 sur 302 |
-| Qualité fluide, côté gauche | 205 | 281 sur 299 (pas remesuré avec les 3 rapports ajoutés) |
+| Qualité détaillée, côté gauche | 213 rapports justes sur 299 | 308 sur 309 |
+| Qualité détaillée, côté droit | | 308 sur 309 |
+| Qualité fluide, côté gauche | 205 | 281 sur 299 (pas remesuré avec les 10 rapports ajoutés ni les derniers trajets) |
 
 130 structures sont déplacées de chaque côté. Les plus nets :
 
@@ -123,7 +123,7 @@ Les trajets des nerfs, des artères et des veines sont replacés d'après le dos
 - Artère tibiale postérieure derrière la malléole : entre les tendons du long **fléchisseur** des orteils et du long fléchisseur de l'hallux (Renard écrit « extenseur »).
 - Veine petite saphène : à la face **postérieure** de la jambe (Renard écrit « latérale »).
 
-### Ce que « 302 sur 302 » veut dire, et ses limites
+### Ce que « 308 sur 309 » veut dire, et ses limites
 
 Un rapport tient quand la mesure atteint son seuil (par exemple 70 % du tronçon concerné), pas quand le trajet est parfait. Trois choix pèsent sur le chiffre :
 
@@ -136,6 +136,8 @@ Un rapport tient quand la mesure atteint son seuil (par exemple 70 % du tronçon
   - nerf fibulaire profond « sous le long fibulaire » : il passe dans l'origine du muscle, au col de la fibula ;
   - artère interosseuse postérieure « derrière la membrane » : la membrane la recouvre en avant ; veine céphalique dans le sillon delto-pectoral : au contact des deux muscles.
 - **Qualité fluide.** Les muscles allégés ont des surfaces décalées de 1 à 2 mm et les lignes centrales ont moins de points : 18 rapports n'atteignent pas leur seuil (nerf radial dans le sillon, artère ulnaire au rond pronateur, nerfs ilio-inguinal et ilio-hypogastrique, artères fémorales dans la cuisse, arcade plantaire…). Les trajets appliqués sont les mêmes.
+
+Le rapport qui ne tient pas : la veine fémorale, écartée de l'artère fémorale qu'elle traversait, passe en partie dans un muscle voisin (28 % de sa ligne centrale), et les deux parois se mordent encore par endroits. Quatre retouches de `data/trajets.json` ont été faites à la main, hors correcteur : repli de l'artère ulnaire lissé, un nœud de l'artère interosseuse postérieure reculé, haut de la veine basilique aligné sur la veine axillaire, veine fémorale éloignée de l'artère. Un nouveau calcul complet depuis `?brut` ne les reproduirait pas.
 
 À relire à l'œil, parce que le déplacement atteint 2,5 à 3 cm : nerf thoracique long, nerf obturateur, nerf saphène à la jambe, nerf cutané postérieur de la cuisse, artère fibulaire, nerf sciatique à la fesse, nerf ulnaire à l'avant-bras.
 
