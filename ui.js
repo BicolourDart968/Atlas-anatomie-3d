@@ -1,0 +1,141 @@
+// ---- Interface behaviour that app.js does not have: the mode switch (Explorer / Quiz / Examen), the docked layers panel, the help,
+// settings and view menus, view presets, shortcuts and the grouping of the layer list. Loaded after app.js, which keeps owning its
+// elements: it finds them by id, toggles their hidden attribute and aria-expanded, and wires their onclick. Nothing here replaces
+// those handlers; this file only reads the state app.js leaves in the DOM (through one MutationObserver on a few panels, never on
+// the pins or the canvas, which change every frame) and clicks app.js's own buttons when it needs an action.
+// Each part is independent and runs in its own try: the atlas must stay usable if one of them breaks.
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const body = document.body, menu = $("#quizMenu"), layers = $("#layers"), results = $("#results"), quiz = $("#quiz"), exam = $("#exam");
+const pops = [$("#help"), $("#settings"), $("#viewMenu")];
+// From 1200 px the layers panel is docked beside the 3D view (see the stylesheet): app.js's hidden attribute on it is then ignored.
+const wide = matchMedia("(min-width: 1200px)");
+const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } };
+
+// Only when open: writing hidden on an already hidden panel still wakes the observer below, which calls this again, without end.
+function closePops() { for (const p of pops) p.hidden || (p.hidden = true) }
+// What app.js's own Cs() does: its three overlays never stay open under another panel.
+function closeOverlays() { results.hidden = true, menu.hidden = true, layers.hidden = true, $("#btnLayers").setAttribute("aria-expanded", "false") }
+function setDock(on) { body.classList.toggle("dock-off", !on), $("#btnDock").setAttribute("aria-pressed", on), store.set("atlas-dock", on ? "1" : "0") }
+function toggleLayers() { wide.matches ? setDock(body.classList.contains("dock-off")) : $("#btnLayers").click() }
+
+// ---- State shown by the shell. The mode is what app.js is running (its #quiz or #exam panel is visible); body[data-mode] lets the
+// stylesheet hide what must not be used during an exam (layers: ticking one there would drop it from the clipped region; app.js
+// already hides the search). Quiz and exam setup share #quizMenu, data-tab says which one shows.
+function sync() {
+  const mode = !exam.hidden ? "exam" : !quiz.hidden ? "quiz" : "explore", tab = menu.hidden ? "" : menu.dataset.tab;
+  body.dataset.mode = mode;
+  for (const [id, m] of [["#mExplore", "explore"], ["#btnQuiz", "quiz"], ["#btnExam", "exam"]]) $(id).setAttribute("aria-pressed", mode === m);
+  $("#btnQuiz").setAttribute("aria-expanded", tab === "quiz"), $("#btnExam").setAttribute("aria-expanded", tab === "exam");
+  // Starting a quiz from inside an exam would leave both running in app.js: the two are locked until the exam is left.
+  $("#btnQuiz").disabled = $("#btnExam").disabled = mode === "exam";
+  // app.js opened one of its overlays (search results, layers sheet, quiz menu): the menus of this file give way.
+  (!results.hidden || !menu.hidden || !layers.hidden && !wide.matches) && closePops();
+  for (const b of $$("[data-pop][aria-expanded]")) b.setAttribute("aria-expanded", !$("#" + b.dataset.pop).hidden);
+}
+
+function modes() {
+  menu.dataset.tab = "quiz";
+  const o = new MutationObserver(sync);
+  for (const el of [quiz, exam, menu, layers, results, ...pops]) o.observe(el, { attributes: !0, attributeFilter: ["hidden", "data-tab"] });
+  // #btnQuiz toggles #quizMenu in app.js. Before that handler runs (capture, from the document): show the quiz tab, and when the
+  // menu is open on the exam tab close it first, so that the toggle reopens it on the quiz instead of closing it.
+  document.addEventListener("click", e => {
+    if (!(e.target instanceof Element) || !e.target.closest("#btnQuiz")) return;
+    menu.dataset.tab === "exam" && (menu.hidden = !0), menu.dataset.tab = "quiz";
+  }, !0);
+  $("#btnExam").addEventListener("click", () => {
+    const open = !menu.hidden && menu.dataset.tab === "exam";
+    closeOverlays(), closePops(), open || (menu.dataset.tab = "exam", menu.hidden = !1);
+  });
+  // Explorer: back to the model. Leaves the quiz or the exam through app.js's own quit buttons.
+  $("#mExplore").addEventListener("click", () => {
+    // An exam not yet corrected loses its typed answers: ask first.
+    if (!exam.hidden && $("#examRes").hidden && !confirm("Quitter l'examen en cours ? Vos réponses seront perdues.")) return;
+    closeOverlays(), closePops(), !exam.hidden ? $("#exQuit").click() : !quiz.hidden && $("#qQuit").click();
+  });
+  sync();
+}
+
+// ---- Menus of this file (help, settings, view presets): a button with data-pop="id" toggles the panel with that id, data-close
+// closes the panel it is in. Like app.js's overlays they close on a press on the 3D view and on Escape.
+function menus() {
+  for (const b of $$("[data-pop]")) b.addEventListener("click", () => {
+    const p = $("#" + b.dataset.pop), open = !p.hidden;
+    closeOverlays(), closePops(), p.hidden = open;
+  });
+  for (const b of $$("[data-close]")) b.addEventListener("click", () => { b.closest(".pop").hidden = !0 });
+  $("#view").addEventListener("pointerdown", () => { viewAnim++ });
+  // A press anywhere outside a menu and outside the buttons that toggle them closes the menus.
+  document.addEventListener("pointerdown", e => { pops.some(p => p.contains(e.target)) || e.target.closest?.("[data-pop]") || closePops() });
+}
+
+function dock() {
+  setDock(store.get("atlas-dock") !== "0");
+  $("#btnDock").addEventListener("click", toggleLayers);
+  $("#layersClose").addEventListener("click", toggleLayers);
+}
+
+// ---- View presets. The camera turns around the current orbit target at its current distance, so a preset also works zoomed in
+// on a region. Directions are from the target to the camera: the body faces +z and its left side is at +x (app.js mirrors the
+// left-side data to the right with x -> -x). The move is an arc around the target, not app.js's straight-line tween, which would
+// cross the body between face and dos. OrbitControls picks the new position up on its next update and asks for the redraw.
+const VIEWS = { face: [0, 0, 1], dos: [0, 0, -1], gauche: [1, 0, 0], droite: [-1, 0, 0], dessus: [0, 1, .001] };
+let viewAnim = 0;
+function setView(name) {
+  const a = window.atlas, d = VIEWS[name];
+  if (!a || !d) return;
+  const pos = a.camera.position, t = a.controls.target, from = pos.clone().sub(t), dist = from.length();
+  if (!dist) return;
+  from.normalize();
+  const to = from.clone().set(d[0], d[1], d[2]).normalize(), angle = from.angleTo(to), axis = from.clone().crossVectors(from, to);
+  // Opposite directions have no shortest arc: turn around the vertical.
+  axis.lengthSq() < 1e-8 ? axis.set(0, 1, 0) : axis.normalize();
+  const dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 320, t0 = performance.now(), id = ++viewAnim;
+  const step = now => {
+    if (id !== viewAnim) return;
+    const k = dur ? Math.min(1, Math.max(0, (now - t0) / dur)) : 1, e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    pos.copy(t).addScaledVector(from.clone().applyAxisAngle(axis, angle * e), dist);
+    k < 1 && requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function views() {
+  for (const b of $$("[data-view]")) b.addEventListener("click", () => { setView(b.dataset.view), closePops() });
+}
+
+// ---- Shortcuts. app.js owns the arrows, + = - _, R and Home (and the wheel on the canvas); none of those is used here. Digits are
+// read by key position (e.code), so the top row works without Shift on an AZERTY keyboard.
+function keys() {
+  addEventListener("keydown", e => {
+    if (e.key === "Escape") { closePops(), closeOverlays(); return }
+    if (e.repeat || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || e.altKey || e.metaKey) return;
+    const mode = body.dataset.mode, k = e.key.toLowerCase(), v = /^(?:Digit|Numpad)([1-5])$/.exec(e.code);
+    if (e.ctrlKey) { k === "z" && mode === "explore" && ($("#tUndo").click(), e.preventDefault()); return }
+    if (k === "/") $("#bar").hidden || (e.preventDefault(), $("#q").focus());
+    else if (k === "?") $("#btnHelp").click();
+    else if (v) setView(Object.keys(VIEWS)[v[1] - 1]);
+    else if (k === "c") mode !== "exam" && toggleLayers();
+    else if (k === "d") mode === "explore" && $("#tDissect").click();
+  });
+}
+
+// ---- Layer list. app.js appends its 13 rows flat, in data order, once the index is loaded. They are regrouped under headings
+// (moving a row keeps the checkbox and progress bar app.js holds on to). Keys not listed here land under "Autres".
+const GROUPS = [["Appareil locomoteur", ["skeletal", "joints", "muscular", "insertions", "fascia"]], ["Vaisseaux", ["arteries", "veins", "heart", "lymphoid"]],
+  ["Nerfs et viscères", ["nervous", "visceral"]], ["Repères", ["regions", "reference"]]];
+function groupLayers() {
+  const list = $("#layerList"), rows = new Map;
+  for (const r of list.querySelectorAll(".layer")) { const c = r.querySelector('input[type="checkbox"]'); rows.set(c ? c.id.replace("layer-", "") : r, r) }
+  if (!rows.size || list.querySelector(".lgroup")) return !1;
+  const add = (title, rs) => { if (!rs.length) return; const h = document.createElement("h3"); h.className = "lgroup", h.textContent = title, list.append(h, ...rs) };
+  for (const [title, ks] of GROUPS) add(title, ks.filter(k => rows.has(k)).map(k => { const r = rows.get(k); return rows.delete(k), r }));
+  add("Autres", [...rows.values()]);
+  return !0;
+}
+function layerList() {
+  if (groupLayers()) return;
+  const o = new MutationObserver(() => { groupLayers() && o.disconnect() });
+  o.observe($("#layerList"), { childList: !0 });
+}
+
+for (const part of [modes, menus, dock, views, keys, layerList]) try { part() } catch (e) { console.error("ui.js", part.name, e) }
