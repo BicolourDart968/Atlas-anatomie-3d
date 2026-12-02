@@ -26,7 +26,7 @@ puis ouvrir http://localhost:8765/. Sous Windows, `Lancer (Windows).bat` fait la
 
 ## Contenu du dépôt
 
-- `index.html`, `app.js` : l'application (three.js inclus dans `app.js`).
+- `index.html`, `app.js`, `ui.js` : l'application (three.js inclus dans `app.js`, comportement de l'interface dans `ui.js`).
 - `models/`, `lite/` : modèles 3D complets et allégés (glb compressé Draco, encodé en base64 dans du JSON).
 - `data/` : index des structures, fiches et descriptions.
 - `draco/` : décodeur Draco.

@@ -8,294 +8,624 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Mise en page : la vue 3D occupe tout l'écran, les panneaux flottent par-dessus
-   (barre en haut, fiche en bas sur téléphone, à droite sur grand écran). */
+/* Mise en page : une coque d'application où chaque chose a sa place.
+   Grand écran : barre du haut (nom, couches, recherche, modes, aide, réglages), panneau « Couches » ancré à gauche, scène 3D,
+   et à droite, posés sur la scène, la fiche de la structure, le quiz ou l'examen.
+   Téléphone : barre du haut (recherche), scène, barre de navigation en bas (sous le pouce) ; tout le reste monte du bas en feuille.
+   La scène (#stage) porte le canvas, les épingles et le repère : app.js calcule leurs positions dans le repère du canvas, ils
+   doivent donc partager sa boîte.
+   Largeurs : app.js (fonction cf) décale la vue vers le haut dès que le canvas fait moins de 900 px de large, en supposant une
+   feuille en bas. Le panneau ancré n'existe donc qu'à partir de 1200 px (1200 - 296 = 904 px de canvas) : ne pas élargir
+   --dock-w ni abaisser ce seuil sans revoir cf.
+   Performance : le canvas est redessiné jusqu'en 2400 x 1350 sur une carte intégrée. Rien de flou ni d'animé au-dessus de lui
+   (pas de backdrop-filter, pas de fondu de panneau), les panneaux apparaissent d'un coup ; la seule transition est le curseur
+   des interrupteurs (transform). Le panneau ancré et les barres réduisent la surface du canvas au lieu de la recouvrir. */
 :root {
   color-scheme: dark;
-  --ink: #10161d;
-  --panel: #18212b;
-  --panel-2: #1f2a36;
-  --line: #2c3a49;
-  --bone: #ece4d3;
-  --muted: #93a0ad;
+  /* Couleurs, par rôle */
+  --bg: #0d1217;        /* fond de l'application, creux des champs */
+  --surface: #151c24;   /* barres et panneaux */
+  --raised: #1d2731;    /* boutons, lignes actives */
+  --hover: #263240;
+  --line: #2a3745;
+  --line-2: #3b4b5d;
+  --text: #ece6d8;
+  --text-2: #9ba8b5;    /* texte secondaire */
+  --text-3: #7d8a97;    /* indices, icônes au repos */
   --accent: #e4572e;
+  --accent-2: #f0734f;
+  --accent-soft: color-mix(in srgb, var(--accent) 20%, var(--surface));
   --ok: #4caf7d;
   --bad: #e05263;
   --display: "Fraunces", Georgia, "Times New Roman", serif;
   --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Espacements : 4, 8, 12, 16, 24. Rayons : 6 (petits contrôles), 10 (boutons, champs), 14 (panneaux). */
+  --r1: 6px; --r2: 10px; --r3: 14px;
+  /* Corps : 11 (étiquettes d'icône), 12.5 (secondaire), 14 (interface), 15 (lecture), 18 et 21 (titres, Fraunces) */
+  --ctl: 40px;          /* hauteur des contrôles : 40 px au doigt, 34 px à la souris (plus bas) */
+  --top: 48px; --nav: 56px; --dock: 0px; --dock-w: 296px;
+  --shadow: 0 10px 30px rgba(0,0,0,.45);
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body {
-  background: var(--ink); color: var(--bone); font: 15px/1.45 var(--body);
+  background: var(--bg); color: var(--text); font: 14px/1.45 var(--body);
   overflow: hidden; -webkit-tap-highlight-color: transparent; overscroll-behavior: none;
 }
-button, input { font: inherit; color: inherit; }
+button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 [hidden] { display: none !important; }
+h2, h3 { margin: 0; }
+kbd { font: 500 11px/1 var(--body); padding: 3px 5px; border: 1px solid var(--line-2); border-bottom-width: 2px;
+  border-radius: 5px; color: var(--text-2); background: var(--raised); white-space: nowrap; }
+.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75;
+  stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+#top, #toolbar, #actions, .phead { user-select: none; -webkit-user-select: none; }
 
+/* Contrôles communs. États : survol (souris seulement), enfoncé, actif (aria-pressed), focus (ci-dessus), désactivé. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--ctl); padding: 4px 12px;
+  background: var(--raised); border: 1px solid var(--line); border-radius: var(--r2); font-weight: 500; white-space: nowrap; }
+.btn:active { background: var(--bg); }
+.btn[aria-pressed="true"], .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: .4; }
+.btn.sm { min-height: 32px; padding: 2px 10px; font-size: 13px; }
+.iconb { display: inline-grid; place-items: center; width: var(--ctl); height: var(--ctl); flex: none; padding: 0;
+  background: none; border: 0; border-radius: var(--r2); color: var(--text-2); }
+.iconb:active, .iconb[aria-expanded="true"] { background: var(--raised); color: var(--text); }
+.chip { border: 1px solid var(--line); background: var(--raised); border-radius: 999px; padding: 4px 10px;
+  font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--c, var(--text-2)); }
+@media (hover: hover) {
+  .btn:hover:not(:disabled) { background: var(--hover); border-color: var(--line-2); }
+  .btn[aria-pressed="true"]:hover:not(:disabled), .btn.primary:hover:not(:disabled) { background: var(--accent-2); border-color: var(--accent-2); }
+  .iconb:hover, .tool:hover:not(:disabled):not([aria-pressed="true"]), .menu button:hover, .act:hover,
+  .res:hover, .opt:hover, .link:is(button):hover, .layer .xr:hover { background: var(--raised); color: var(--text); }
+  .seg button:hover:not(:disabled), .navb:hover { color: var(--text); }
+}
+
+/* Barre du haut */
+#top { position: absolute; top: 0; left: 0; right: 0; height: var(--top); z-index: 20; display: flex; align-items: center;
+  gap: 8px; padding: 0 4px 0 10px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; flex: none; }
+.brand-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--accent);
+  color: #fff; font: 600 17px/1 var(--display); }
+.brand-name { display: none; font: 600 16px/1 var(--display); white-space: nowrap; }
+.brand-name b { color: var(--accent-2); font-weight: 600; }
+body[data-mode="exam"] .brand-name { display: block; }
+#btnDock { display: none; }
+.util { display: flex; flex: none; margin-left: auto; }
+
+/* Recherche : #bar est masqué par app.js pendant l'examen, il ne contient donc que la recherche et ses résultats. */
+#bar { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; }
+#bar > .ic { position: absolute; left: 10px; color: var(--text-3); }
+#q { width: 100%; height: 40px; padding: 0 10px 0 34px; background: var(--bg); border: 1px solid var(--line);
+  border-radius: var(--r2); font-size: 16px; }
+#q::placeholder { color: var(--text-3); }
+#q:focus-visible { outline-offset: -1px; }
+#bar > kbd { display: none; position: absolute; right: 9px; pointer-events: none; }
+#results { position: fixed; top: calc(var(--top) + 4px); left: 8px; right: 8px; max-height: min(64%, 560px); overflow: auto;
+  overscroll-behavior: contain; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r3);
+  box-shadow: var(--shadow); }
+#sysFilter { display: flex; gap: 6px; padding: 10px; overflow-x: auto; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; background: var(--surface); }
+#sysFilter .chip { min-height: 32px; }
+.res { display: flex; gap: 10px; align-items: baseline; width: 100%; min-height: 44px; text-align: left; background: none;
+  border: 0; border-bottom: 1px solid var(--line); padding: 10px 14px; }
+.res:last-child { border-bottom: 0; }
+.res small { color: var(--text-2); display: block; font-style: italic; }
+.res .tag { margin-left: auto; color: var(--text-3); font-size: 12px; white-space: nowrap; }
+.hint { padding: 14px; color: var(--text-2); margin: 0; }
+
+/* Navigation : couches et modes. Une seule liste de boutons, en barre du bas sur téléphone, dissoute dans la barre du haut
+   sur grand écran (display: contents). Le mode en cours porte aria-pressed, le panneau ouvert aria-expanded (ui.js). */
+#nav { position: fixed; left: 0; right: 0; bottom: 0; height: var(--nav); z-index: 20; display: flex;
+  background: var(--surface); border-top: 1px solid var(--line); }
+body[data-mode="exam"] { --nav: 0px; }
+body[data-mode="exam"] #nav { display: none; }
+.seg { display: contents; }
+.navb { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  background: none; border: 0; color: var(--text-2); font-size: 11px; font-weight: 500; }
+.navb .ic { width: 22px; height: 22px; }
+.navb:active { background: var(--raised); }
+.navb[aria-expanded="true"] { color: var(--text); }
+.navb[aria-pressed="true"] { color: var(--text); box-shadow: inset 0 2px 0 var(--accent); }
+.navb[aria-pressed="true"] .ic { color: var(--accent-2); }
+.navb:disabled { opacity: .45; }
+.navb[aria-pressed="true"]:disabled { opacity: 1; }
+body[data-mode="exam"] #btnLayers { display: none; }
+
+/* Scène */
+#stage { position: absolute; top: var(--top); left: var(--dock); right: 0; bottom: var(--nav); overflow: hidden; z-index: 0; }
 #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none;
   background: radial-gradient(ellipse at 50% 35%, #223040 0%, #141c25 55%, #0c1116 100%); }
-
-#bar { position: absolute; top: 0; left: 0; right: 0; display: flex; gap: 8px; padding: 10px 12px;
-  align-items: center; z-index: 5; }
-.btn { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 9px 13px;
-  white-space: nowrap; font-weight: 500; }
-.btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn:disabled { opacity: .4; cursor: default; }
-#q { flex: 1; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
-  padding: 9px 12px; }
-#q::placeholder { color: var(--muted); }
-
-#results { position: absolute; top: 58px; left: 12px; right: 12px; max-width: 520px; margin: 0 auto;
-  max-height: min(60%, 520px); overflow: auto; background: var(--panel); border: 1px solid var(--line);
-  border-radius: 12px; z-index: 6; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
-#sysFilter { display: flex; gap: 6px; padding: 10px; overflow-x: auto; border-bottom: 1px solid var(--line);
-  position: sticky; top: 0; background: var(--panel); }
-.chip { border: 1px solid var(--line); background: var(--panel-2); border-radius: 999px; padding: 4px 10px;
-  font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
-.chip[aria-pressed="true"] { border-color: var(--bone); }
-.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--c, var(--muted)); }
-.res { display: flex; gap: 10px; align-items: baseline; width: 100%; text-align: left; background: none;
-  border: 0; border-bottom: 1px solid var(--line); padding: 10px 12px; }
-.res:last-child { border-bottom: 0; }
-.res small { color: var(--muted); display: block; font-style: italic; }
-.res .tag { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
-.hint { padding: 14px 12px; color: var(--muted); margin: 0; }
-
-#layers { position: absolute; top: 58px; left: 12px; width: min(360px, calc(100% - 24px));
-  max-height: calc(100% - 70px); overflow: auto; background: var(--panel); border: 1px solid var(--line);
-  border-radius: 12px; z-index: 6; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
-#layers h2, #quizMenu h2 { font: 600 19px/1.2 var(--display); margin: 0; padding: 14px 14px 6px; }
-.layer { display: grid; grid-template-columns: auto 1fr auto auto; gap: 10px; align-items: center;
-  padding: 10px 14px; border-top: 1px solid var(--line); position: relative; }
-.layer small { display: block; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.layer .xr { font-size: 12px; padding: 4px 8px; border-radius: 8px; background: none; border: 1px solid var(--line); }
-.layer .xr[aria-pressed="true"] { border-color: var(--bone); background: var(--panel-2); }
-.layer input { width: 22px; height: 22px; accent-color: var(--accent); }
-.layer .op { grid-column: 2 / -1; width: 100%; height: 18px; accent-color: var(--accent); }
-.layer .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--accent); width: 0; }
-#quality { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; padding: 4px 14px 12px; }
-#quality span { color: var(--muted); font-size: 13.5px; margin-right: 4px; }
-#quality small { flex-basis: 100%; color: var(--muted); font-size: 12px; }
-#quality .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-.note { color: var(--muted); font-size: 12.5px; padding: 10px 14px 14px; margin: 0; border-top: 1px solid var(--line); }
-.note a { color: var(--bone); }
-
-#tools { position: absolute; right: 12px; top: 64px; display: flex; flex-direction: column; gap: 8px; z-index: 4; }
-#tools .btn { padding: 8px 10px; font-size: 13px; }
-#hiddenChip { position: absolute; left: 12px; top: 64px; z-index: 4; font-size: 13px; padding: 7px 11px; }
-
-#sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 46%; display: flex; flex-direction: column;
-  background: var(--panel); border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; z-index: 5;
-  box-shadow: 0 -10px 40px rgba(0,0,0,.45); }
-#sheet.mini #sheetBody { display: none; }
-#sheetHead { flex: none; padding: 12px 14px 10px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; }
-#sName { font: 600 21px/1.2 var(--display); margin: 0; text-wrap: balance; }
-#sSub { color: var(--muted); grid-column: 1; margin: 0; font-size: 13.5px; }
-#sSub i { font-family: var(--display); font-size: 14.5px; }
-#sheetBtns { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 6px; align-items: start; }
-#sheetBtns .btn { padding: 5px 10px; font-size: 13px; }
-#actions { flex: none; display: flex; gap: 6px; padding: 0 14px 10px; overflow-x: auto; }
-#actions .btn { padding: 6px 11px; font-size: 13.5px; }
-#sheetBody { overflow: auto; padding: 4px 14px 18px; border-top: 1px solid var(--line); }
-#sheetBody h3 { font: 600 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
-  margin: 16px 0 6px; }
-#sheetBody h4 { font: 600 15px/1.3 var(--display); margin: 14px 0 4px; }
-#sheetBody p { margin: 0 0 8px; max-width: 65ch; }
-#sheetBody dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
-#sheetBody dt { color: var(--muted); }
-#sheetBody dd { margin: 0; }
-.crumbs { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
-.links { display: flex; flex-wrap: wrap; gap: 6px; }
-.link { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; font-size: 13.5px; }
-.en { color: var(--muted); font-size: 12px; }
-
-#quizMenu { position: absolute; top: 58px; right: 12px; width: min(340px, calc(100% - 24px)); background: var(--panel);
-  border: 1px solid var(--line); border-radius: 12px; z-index: 6; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
-#quizMenu { max-height: calc(100% - 70px); overflow: auto; }
-#quizMenu h2 + p { border: 0; }
-#quizMenu h2.sep { border-top: 1px solid var(--line); padding-top: 16px; }
-.form { display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: center; padding: 4px 14px 14px; }
-.form label { color: var(--muted); font-size: 13.5px; }
-.form select { font: inherit; color: inherit; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px;
-  padding: 7px 8px; min-width: 0; width: 100%; }
-.form .btn { grid-column: 1 / -1; background: var(--accent); border-color: var(--accent); color: #fff; }
-#quizMenu p { color: var(--muted); margin: 0; padding: 0 14px 10px; font-size: 13.5px; }
-#quizMenu .opt { display: block; width: 100%; text-align: left; background: none; border: 0;
-  border-top: 1px solid var(--line); padding: 12px 14px; }
-#quizMenu .opt b { display: block; font-weight: 600; }
-#quizMenu .opt span { color: var(--muted); font-size: 13px; }
-
-#quiz { position: absolute; left: 0; right: 0; bottom: 0; background: var(--panel); border-top: 2px solid var(--accent);
-  border-radius: 16px 16px 0 0; padding: 12px 14px 16px; z-index: 7; }
-#quizTop { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px;
-  font-variant-numeric: tabular-nums; }
-#quizPrompt { font: 600 20px/1.25 var(--display); margin: 6px 0 10px; text-wrap: balance; }
-#quizPrompt small { display: block; font: 400 13px var(--body); color: var(--muted); }
-#quizChoices { display: grid; gap: 6px; }
-#quizChoices .btn { text-align: left; white-space: normal; }
-#quizChoices dl { margin: 4px 0 0; font-size: 13.5px; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; }
-#quizChoices dt { color: var(--muted); }
-#quizChoices dd { margin: 0; }
-#quiz { max-height: 70%; overflow: auto; }
-#quizChoices .btn.ok, #quiz.ok { border-color: var(--ok); }
-#quizChoices .btn.ok { background: color-mix(in srgb, var(--ok) 25%, var(--panel)); }
-#quizChoices .btn.bad { background: color-mix(in srgb, var(--bad) 25%, var(--panel)); border-color: var(--bad); }
-#quizBtns { display: flex; gap: 6px; margin-top: 10px; }
-#quizBtns .btn { font-size: 13.5px; padding: 6px 11px; }
-
-#exam { position: absolute; left: 0; right: 0; bottom: 0; max-height: 58%; display: flex; flex-direction: column;
-  background: var(--panel); border-top: 2px solid var(--accent); border-radius: 16px 16px 0 0; padding: 12px 14px 14px; z-index: 7; }
-#examTop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; color: var(--muted); font-size: 13px;
-  font-variant-numeric: tabular-nums; margin-bottom: 8px; }
-#examCount { color: var(--bone); font-weight: 600; }
-#exAns { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
-#examBtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-#examBtns .btn, .endBtns .btn { font-size: 13.5px; padding: 6px 11px; }
-#exEnd { background: var(--accent); border-color: var(--accent); color: #fff; }
-#examRes { overflow: auto; }
-#examRes .row { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: start; padding: 9px 0;
-  border-top: 1px solid var(--line); }
-#examRes .row.cur { background: var(--panel-2); margin: 0 -14px; padding: 9px 14px; }
-#examRes .num { font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; border-radius: 50%; width: 24px; height: 24px;
-  line-height: 24px; font-size: 13px; color: var(--ink); background: var(--bad); }
-#examRes .row.ok .num { background: var(--ok); }
-#examRes .what { text-align: left; background: none; border: 0; padding: 0; }
-#examRes .what small { display: block; color: var(--muted); font-size: 12.5px; }
-#examRes .yours { display: block; font-size: 13px; margin-top: 2px; }
-#examRes .verdict { border: 1px solid var(--bad); color: var(--bad); background: none; border-radius: 8px; padding: 4px 9px; font-size: 13px; }
-#examRes .row.ok .verdict { border-color: var(--ok); color: var(--ok); }
-.endBtns { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
 #pins { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
-.pin { position: absolute; left: 0; top: 0; will-change: transform; transform: translate(-50%, -50%); width: 24px; height: 24px; border-radius: 50%; padding: 0;
-  background: var(--bone); color: var(--ink); border: 2px solid var(--ink); font: 600 12px/1 var(--body);
-  font-variant-numeric: tabular-nums; pointer-events: auto; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+.pin { position: absolute; left: 0; top: 0; will-change: transform; transform: translate(-50%, -50%); width: 26px; height: 26px;
+  border-radius: 50%; padding: 0; background: var(--text); color: var(--bg); border: 2px solid var(--bg);
+  font: 600 12px/1 var(--body); font-variant-numeric: tabular-nums; pointer-events: auto; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
 .pin.filled { background: #b9c4cf; }
 .pin.ok { background: var(--ok); }
 .pin.bad { background: var(--bad); }
-.pin.cur { background: var(--accent); color: #fff; border-color: #fff; width: 28px; height: 28px; z-index: 1; }
-#toast { position: absolute; left: 50%; top: 112px; transform: translateX(-50%); background: var(--bone); color: var(--ink);
-  padding: 8px 14px; border-radius: 999px; font-weight: 500; z-index: 9; max-width: calc(100% - 32px); text-align: center;
-  pointer-events: none; }
-#mark { position: absolute; left: 0; top: 0; will-change: transform; z-index: 3; transform: translate(10px, -50%); background: var(--accent); color: #fff;
-  padding: 2px 8px; border-radius: 6px; font-size: 13px; pointer-events: none; white-space: nowrap; }
-#fatal { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; z-index: 20;
-  background: var(--ink); }
+.pin.cur { background: var(--accent); color: #fff; border-color: #fff; width: 30px; height: 30px; z-index: 1; }
+#mark { position: absolute; left: 0; top: 0; will-change: transform; z-index: 3; transform: translate(10px, -50%);
+  background: var(--accent); color: #fff; padding: 2px 8px; border-radius: var(--r1); font-size: 13px; pointer-events: none;
+  white-space: nowrap; }
+#toast { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 9; background: var(--text);
+  color: var(--bg); padding: 8px 14px; border-radius: 18px; font-weight: 500; max-width: calc(100% - 24px); text-align: center;
+  pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+#fatal { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; z-index: 100;
+  background: var(--bg); font-size: 16px; }
 
-@media (min-width: 900px) {
-  #sheet { left: auto; right: 12px; bottom: 12px; top: 64px; width: 390px; max-height: none; border-radius: 14px;
-    border: 1px solid var(--line); }
-  #sheet.mini #sheetBody { display: block; }
-  #sToggle { display: none; }
-  #tools { right: 414px; }
-  #quiz { left: 50%; right: auto; transform: translateX(-50%); width: 520px; bottom: 12px; border-radius: 14px;
-    border: 1px solid var(--line); border-top: 2px solid var(--accent); }
-  #quizMenu { right: 12px; }
-  #exam { left: 50%; right: auto; transform: translateX(-50%); width: 560px; bottom: 12px; border-radius: 14px;
-    border: 1px solid var(--line); border-top: 2px solid var(--accent); }
+/* Barre d'outils de la vue : icône et nom. #tools (dissection, annuler) est masqué par app.js pendant quiz et examen ;
+   recentrer et les vues restent. À droite sous le pouce sur téléphone, à gauche sur grand écran (la droite reçoit la fiche). */
+#toolbar { position: absolute; top: 8px; right: 8px; z-index: 4; display: flex; flex-direction: column; padding: 3px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.tgroup { display: flex; flex-direction: column; gap: 2px; }
+#tools:not([hidden]) + .tgroup { border-top: 1px solid var(--line); margin-top: 3px; padding-top: 3px; }
+.tool { width: 60px; min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; padding: 4px 0; background: none; border: 0; border-radius: 9px; color: var(--text-2);
+  font-size: 10.5px; font-weight: 500; line-height: 1.1; }
+.tool .ic { width: 20px; height: 20px; }
+.tool:active, .tool[aria-expanded="true"] { background: var(--raised); color: var(--text); }
+.tool[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.tool:disabled { opacity: .38; }
+.menu { position: absolute; top: 0; right: calc(100% + 8px); min-width: 184px; padding: 4px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.menu h3 { font: 600 11px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); padding: 9px 10px 7px; }
+.menu button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: var(--ctl);
+  padding: 0 10px; background: none; border: 0; border-radius: 8px; text-align: left; }
+.menu button:active { background: var(--raised); }
+#hiddenChip { position: absolute; top: 8px; left: 8px; z-index: 4; min-height: var(--ctl); padding: 4px 14px; background: var(--surface);
+  border-color: var(--line-2); font-weight: 500; }
+
+/* Panneaux. Feuilles du bas sur téléphone ; sur grand écran, « Couches » s'ancre à gauche et les autres se posent en haut à droite. */
+.phead { display: flex; align-items: center; gap: 8px; flex: none; padding: 8px 8px 8px 16px; position: sticky; top: 0; z-index: 1;
+  background: var(--surface); border-radius: 16px 16px 0 0; }
+.phead h2 { flex: 1; font: 600 18px/1.2 var(--display); }
+.note { color: var(--text-2); font-size: 12.5px; padding: 0 16px; margin: 0 0 12px; }
+.note a, .textlink { color: var(--text); }
+.textlink { background: none; border: 0; padding: 8px 0; margin: -8px 0; font-size: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+#layers { position: absolute; left: 0; right: 0; bottom: var(--nav); z-index: 10; max-height: min(46%, 600px); display: flex;
+  flex-direction: column; background: var(--surface); border-top: 1px solid var(--line); border-radius: 16px 16px 0 0;
+  box-shadow: var(--shadow); }
+body[data-mode="exam"] #layers { display: none !important; }  /* cocher une couche pendant l'examen la ferait disparaître de la région */
+.pscroll { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+#layerList { padding-bottom: 8px; }
+#layerList + .note { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; }
+#layerList:empty::before { content: "Chargement des couches…"; display: block; padding: 12px 16px; color: var(--text-2); }
+.lgroup { font: 600 11px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3);
+  padding: 16px 16px 6px; }
+.lgroup:first-child { padding-top: 6px; }
+/* Une couche : pastille de couleur, nom (toute la ligne bascule la couche), interrupteur. « Transparent » et l'opacité des
+   fascias n'apparaissent qu'une fois la couche affichée. La barre du bas de ligne suit le chargement. */
+.layer { display: grid; grid-template-columns: 10px auto minmax(0, 1fr) auto; column-gap: 10px; align-items: center;
+  padding: 5px 16px; position: relative; }
+.layer .dot { grid-area: 1 / 1; }
+.layer .lname { grid-area: 1 / 2 / 2 / 4; cursor: pointer; font-weight: 500; line-height: 1.25; padding: 3px 0; }
+.layer small { display: block; color: var(--text-3); font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; margin-top: 1px; }
+.layer input[type="checkbox"] { grid-area: 1 / 4; appearance: none; -webkit-appearance: none; margin: 0; width: 38px; height: 22px;
+  border-radius: 11px; background: var(--line-2); position: relative; cursor: pointer; }
+.layer input[type="checkbox"]::before { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--text); transition: transform .12s; }
+.layer input[type="checkbox"]:checked { background: var(--accent); }
+.layer input[type="checkbox"]:checked::before { transform: translateX(16px); }
+.layer .xr { grid-area: 2 / 2; justify-self: start; min-height: 30px; margin: 2px 0 4px; padding: 2px 10px; font-size: 12.5px;
+  border-radius: 15px; background: none; border: 1px solid var(--line-2); color: var(--text-2); }
+.layer .xr[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.layer .op { grid-area: 2 / 3 / 3 / 5; width: 100%; height: 20px; margin: 0; accent-color: var(--accent); }
+.layer:not(:has(input:checked)) :is(.xr, .op) { display: none; }
+.layer .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--accent); width: 0; }
+
+.pop { position: absolute; left: 0; right: 0; bottom: var(--nav); z-index: 30; max-height: min(74%, 640px); overflow: auto;
+  overscroll-behavior: contain; background: var(--surface); border-top: 1px solid var(--line); border-radius: 16px 16px 0 0;
+  box-shadow: var(--shadow); }
+.pop p { color: var(--text-2); margin: 0 16px 12px; font-size: 13.5px; }
+.pop h3 { font: 600 11px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin: 16px 16px 8px; }
+.pop .phead + h3, .pop .phead + div > h3:first-child { margin-top: 4px; }
+/* Quiz et examen partagent #quizMenu : ui.js y pose data-tab pour n'en montrer qu'un. Sans ui.js, les deux se suivent. */
+#quizMenu[data-tab="quiz"] [data-pane="exam"], #quizMenu[data-tab="exam"] [data-pane="quiz"] { display: none; }
+#quizMenu:not([data-tab]) [data-pane="exam"] { border-top: 1px solid var(--line); }
+.form { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; padding: 0 16px 14px; }
+.form label { color: var(--text-2); font-size: 13.5px; }
+.form select { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r2); height: var(--ctl); padding: 0 8px;
+  min-width: 0; width: 100%; font-size: 16px; }
+.form .btn { grid-column: 1 / -1; margin-top: 4px; }
+.opt { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; text-align: left; background: none; border: 0;
+  border-top: 1px solid var(--line); padding: 10px 16px; }
+.opt:active { background: var(--raised); }
+.opt > .ic { width: 22px; height: 22px; color: var(--accent-2); }
+.opt b { display: block; font-weight: 600; }
+.opt small { display: block; color: var(--text-2); font-size: 13px; }
+.keys { display: grid; grid-template-columns: 42% 1fr; gap: 8px 14px; align-items: baseline; margin: 0 16px 8px; font-size: 13.5px; }
+.keys dt { margin: 0; }
+.keys dd { margin: 0; color: var(--text-2); }
+#help .phead ~ p b { color: var(--text); font-weight: 600; }
+#quality { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 0 16px 4px; }
+#quality > span { flex: 1; font-weight: 500; }
+#quality small { flex-basis: 100%; color: var(--text-2); font-size: 12.5px; }
+.seg2 { display: flex; padding: 2px; gap: 2px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r2); }
+.seg2 button { min-height: var(--ctl); padding: 0 14px; background: none; border: 0; border-radius: 8px;
+  color: var(--text-2); font-weight: 500; }
+.seg2 button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+/* Fiche de la structure. #sheet défile en entier et #sheetBody se dissout (display: contents) : la pastille du système et le
+   fil d'Ariane, qu'app.js écrit dans le corps, remontent ainsi au-dessus des actions. Ordre : nom, latin, système et
+   emplacement, actions, puis le contenu. Sur téléphone la fiche s'ouvre réduite (.mini : nom et actions). */
+#sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; max-height: 46%; display: flex; flex-direction: column;
+  overflow: auto; overscroll-behavior: contain; background: var(--surface); border-top: 1px solid var(--line);
+  border-radius: 16px 16px 0 0; box-shadow: var(--shadow); }
+#sheet > *, #sheetBody > * { flex: none; }
+#sheetHead { position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px;
+  padding: 12px 8px 10px 16px; background: var(--surface); border-radius: 16px 16px 0 0; }
+#sName { font: 600 21px/1.2 var(--display); margin: 0; text-wrap: balance; align-self: end; }
+#sSub { grid-column: 1; margin: 0; color: var(--text-2); font-size: 13.5px; }
+#sSub i { font-family: var(--display); font-size: 14.5px; }
+#sheetBtns { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 4px; align-items: center; align-self: start; }
+#actions { order: 2; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 0 12px 10px; }
+.act { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px;
+  padding: 6px 0; background: none; border: 1px solid var(--line); border-radius: var(--r2); color: var(--text-2);
+  font-size: 11.5px; font-weight: 500; line-height: 1.1; }
+.act .ic { width: 20px; height: 20px; }
+.act:active { background: var(--raised); color: var(--text); }
+.act[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+#sheetBody { display: contents; font-size: 15px; }
+#sheet.mini #sheetBody { display: none; }
+#sheetBody > * { order: 3; margin-left: 16px; margin-right: 16px; }
+#sheetBody > :last-child { margin-bottom: 18px; }
+#sheetBody > .chip { order: 1; align-self: flex-start; margin-bottom: 6px; background: none; }
+#sheetBody > .crumbs { order: 1; }
+#sheetBody h3 { font: 600 11px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3);
+  margin-top: 14px; margin-bottom: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+#sheetBody div > h3 { margin-left: 0; margin-right: 0; }
+#sheetBody h4 { font: 600 15px/1.3 var(--display); margin: 14px 0 4px; }
+#sheetBody p { margin-top: 0; margin-bottom: 8px; max-width: 65ch; font-size: 15px; line-height: 1.55; }
+#sheetBody dl { margin-top: 0; margin-bottom: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14px; }
+#sheetBody dt { color: var(--text-2); }
+#sheetBody dd { margin: 0; }
+#sheetBody .crumbs { color: var(--text-2); font-size: 12.5px; line-height: 1.4; margin-bottom: 10px; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; }
+.link { background: var(--raised); border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; font-size: 13.5px; }
+button.link { min-height: 30px; }
+#sheetBody .en { color: var(--text-3); font-size: 12px; margin-top: 8px; }
+
+/* Quiz et examen en cours : un panneau à bandeau orangé, en bas sur téléphone, à droite sur grand écran. Le modèle reste visible. */
+#quiz, #exam { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--surface);
+  border-top: 3px solid var(--accent); border-radius: 16px 16px 0 0; padding: 12px 16px 14px; box-shadow: var(--shadow); }
+#quiz { max-height: 70%; overflow: auto; overscroll-behavior: contain; }
+#exam { max-height: 58%; display: flex; flex-direction: column; }
+#quizTop, #examTop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; color: var(--text-2);
+  font-size: 12.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
+#quizMode::before { content: "Quiz · "; color: var(--accent-2); }
+#examTitle::before { content: "Examen · "; color: var(--accent-2); }
+#quizScore, #examCount { color: var(--text); font-weight: 600; }
+#quizPrompt { font: 600 20px/1.25 var(--display); margin: 8px 0 12px; text-wrap: balance; }
+#quizPrompt small { display: block; font: 400 13px var(--body); color: var(--text-2); margin-top: 4px; }
+#quizChoices { display: grid; gap: 6px; }
+#quizChoices .btn { justify-content: flex-start; text-align: left; white-space: normal; padding: 8px 12px; }
+#quizChoices > b { margin-top: 8px; font: 600 16px/1.3 var(--display); }
+#quizChoices dl { margin: 2px 0 6px; font-size: 13.5px; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
+#quizChoices dt { color: var(--text-2); }
+#quizChoices dd { margin: 0; }
+#quizChoices .btn.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 25%, var(--surface)); }
+#quizChoices .btn.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 25%, var(--surface)); }
+#quizBtns, #examBtns, .endBtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+#quizBtns .btn, #examBtns .btn, .endBtns .btn { font-size: 13.5px; }
+#qQuit, #exQuit { margin-left: auto; background: none; color: var(--text-2); }
+#examTop { margin-bottom: 10px; }
+#exAns { width: 100%; height: 44px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r2); padding: 0 12px;
+  font-size: 16px; }
+#exAns:focus-visible { outline-offset: -1px; }
+#examRes { overflow: auto; overscroll-behavior: contain; min-height: 0; margin: 0 -16px; padding: 0 16px; }
+#examRes .row { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: start; padding: 9px 0;
+  border-top: 1px solid var(--line); }
+#examRes .row.cur { background: var(--raised); margin: 0 -16px; padding: 9px 16px; }
+#examRes .num { font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; border-radius: 50%; width: 24px;
+  height: 24px; line-height: 24px; font-size: 13px; color: var(--bg); background: var(--bad); }
+#examRes .row.ok .num { background: var(--ok); }
+#examRes .what { text-align: left; background: none; border: 0; padding: 0; }
+#examRes .what small { display: block; color: var(--text-2); font-size: 12.5px; }
+#examRes .yours { display: block; font-size: 13px; margin-top: 2px; }
+#examRes .verdict { border: 1px solid var(--bad); color: var(--bad); background: none; border-radius: 8px; min-height: 32px;
+  padding: 4px 10px; font-size: 13px; }
+#examRes .row.ok .verdict { border-color: var(--ok); color: var(--ok); }
+#examRes .en { color: var(--text-3); font-size: 12px; margin: 10px 0 0; }
+.endBtns { padding-top: 0; }
+
+/* Au doigt, les petits contrôles gardent leur taille mais répondent sur 40 px de haut au moins. */
+@media (pointer: coarse) {
+  .layer .xr, #sysFilter .chip, #examRes .verdict, button.link, .btn.sm { position: relative; }
+  :is(.layer .xr, #sysFilter .chip, #examRes .verdict, button.link, .btn.sm, .pin)::after { content: ""; position: absolute; inset: -7px -2px; }
+  .layer input[type="checkbox"]::after { content: ""; position: absolute; inset: -10px -6px; }
+  .menu kbd, .only-fine { display: none; }  /* ni souris ni clavier : leurs raccourcis ne sont pas montrés */
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Téléphone couché : la scène est basse, les feuilles peuvent en prendre une plus grande part (cf recentre le modèle au-dessus). */
+@media (max-width: 899px) and (max-height: 480px) {
+  #sheet { max-height: 64%; }
+  #quiz, #exam { max-height: 82%; }
+}
+
+/* Grand écran */
+@media (min-width: 900px) {
+  :root { --nav: 0px; --ctl: 34px; }
+  #top { padding: 0 8px 0 12px; }
+  #nav { display: contents; }
+  body[data-mode="exam"] #nav { display: contents; }
+  .brand { order: 0; }
+  #btnDock, #btnLayers { order: 1; }
+  #bar { order: 2; flex: 0 1 440px; margin: 0 auto; }
+  body[data-mode="exam"] .seg { margin-left: auto; }
+  .seg { order: 3; display: flex; flex: none; padding: 2px; gap: 2px; background: var(--bg); border: 1px solid var(--line);
+    border-radius: var(--r2); }
+  .util { order: 4; margin-left: 0; }
+  #q { height: 34px; font-size: 14px; padding-right: 34px; }
+  .seg2 button { min-height: 28px; }
+  #results { position: absolute; top: calc(100% + 6px); left: 50%; right: auto; width: max(100%, 440px); transform: translateX(-50%);
+    max-height: min(70vh, 600px); }
+  .res { min-height: 0; padding: 9px 14px; }
+  .navb { flex: none; flex-direction: row; gap: 6px; height: 28px; padding: 0 10px; border-radius: 8px; font-size: 13.5px; }
+  .navb .ic { width: 16px; height: 16px; }
+  .navb[aria-expanded="true"] { background: var(--raised); }
+  .navb[aria-pressed="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+  #btnLayers, #btnDock { height: 34px; padding: 0 12px; background: var(--raised); border: 1px solid var(--line);
+    border-radius: var(--r2); color: var(--text); }
+  #btnLayers[aria-expanded="true"], #btnDock[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent);
+    box-shadow: none; }
+
+  #toolbar { top: 12px; left: 12px; right: auto; }
+  .tool { width: 64px; min-height: 50px; }
+  .menu { right: auto; left: calc(100% + 8px); }
+  #hiddenChip { top: 12px; left: 94px; }
+  #toast { top: 12px; }
+
+  .phead, #sheetHead { border-radius: var(--r3) var(--r3) 0 0; }
+  #layers { top: calc(var(--top) + 8px); left: 8px; right: auto; bottom: 8px; width: 320px; max-height: none;
+    border: 1px solid var(--line); border-radius: var(--r3); }
+  .pop { top: calc(var(--top) + 8px); left: auto; right: 8px; bottom: auto; width: 384px; max-height: calc(100% - var(--top) - 16px);
+    border: 1px solid var(--line); border-radius: var(--r3); }
+  .form select { font-size: 14px; }
+  .opt { min-height: 0; }
+
+  #sheet, #quiz, #exam { left: auto; top: 12px; right: 12px; bottom: auto; width: 372px; max-height: calc(100% - 24px);
+    border: 1px solid var(--line); border-radius: var(--r3); }
+  #quiz, #exam { border-top: 3px solid var(--accent); }
+  #sheet.mini #sheetBody { display: contents; }
+  #sToggle { display: none; }
+  #exAns { height: 38px; font-size: 14px; }
+}
+@media (min-width: 900px) and (pointer: fine) {
+  #bar > kbd { display: block; }
+  #q:focus ~ kbd, #q:not(:placeholder-shown) ~ kbd { display: none; }
+}
+@media (min-width: 1100px) { .brand-name { display: block; } }
+/* Panneau « Couches » ancré : il reste ouvert pendant qu'on manipule le modèle. app.js referme #layers (attribut hidden) à chaque
+   appui sur le canvas ; ici cet attribut est donc ignoré et c'est ui.js (classe dock-off sur body, bouton #btnDock) qui replie. */
+@media (min-width: 1200px) {
+  :root { --dock: var(--dock-w); }
+  body.dock-off, body[data-mode="exam"] { --dock: 0px; }
+  #btnLayers { display: none; }
+  #btnDock { display: flex; }
+  body[data-mode="exam"] #btnDock { display: none; }
+  #layers, #layers[hidden] { display: flex !important; top: var(--top); left: 0; bottom: 0; width: var(--dock-w); border: 0;
+    border-right: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+  body.dock-off #layers { display: none !important; }
+  #layers .phead { border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
 </style>
 </head>
-<body>
-<canvas id="view" aria-label="Vue 3D du corps humain"></canvas>
+<body data-mode="explore">
+<script>try { localStorage.getItem("atlas-dock") === "0" && document.body.classList.add("dock-off") } catch (e) {}</script>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-explore" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/></symbol>
+  <symbol id="i-exam" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.1.9-1.1 1.7"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-scalpel" viewBox="0 0 24 24"><path d="m3 21 8-8"/><path d="m11 13 9-10c.8 4.5-.8 8.7-5 12l-4-2Z"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9l8 4.5 8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.4 1-1.2 2.3-2.4 3.5M6.5 6.6C4.4 8 3 10.2 2.5 12c1 2.5 4.5 7 9.5 7 1.6 0 3-.4 4.3-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-isolate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9" stroke-dasharray="3 3.3"/></symbol>
+  <symbol id="i-fade" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2 3"/><path d="M8 8 4 12l4 4M16 8l4 4-4 4"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>
+</svg>
 
-<header id="bar">
-  <button class="btn" id="btnLayers" aria-expanded="false" aria-controls="layers">Couches</button>
-  <input id="q" type="search" placeholder="Chercher un os, un muscle, un nerf…" autocomplete="off" aria-label="Rechercher une structure">
-  <button class="btn" id="btnQuiz" aria-expanded="false" aria-controls="quizMenu">Quiz</button>
+<header id="top">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-name">Atlas d'anatomie <b>3D</b></span></div>
+  <button class="navb" id="btnDock" aria-pressed="true" aria-controls="layers" title="Afficher ou replier le panneau des couches (C)"><svg class="ic"><use href="#i-panel"/></svg><span>Couches</span></button>
+  <nav id="nav" aria-label="Couches et modes">
+    <button class="navb" id="btnLayers" aria-expanded="false" aria-controls="layers" title="Couches (C)"><svg class="ic"><use href="#i-layers"/></svg><span>Couches</span></button>
+    <div class="seg" role="group" aria-label="Mode">
+      <button class="navb" id="mExplore" aria-pressed="true" title="Explorer librement le modèle"><svg class="ic"><use href="#i-explore"/></svg><span>Explorer</span></button>
+      <button class="navb" id="btnQuiz" aria-pressed="false" aria-expanded="false" aria-controls="quizMenu" title="Quiz : localiser, nommer, fiches musculaires"><svg class="ic"><use href="#i-cards"/></svg><span>Quiz</span></button>
+      <button class="navb" id="btnExam" aria-pressed="false" aria-expanded="false" aria-controls="quizMenu" title="Examen de dissection : épingles à nommer"><svg class="ic"><use href="#i-exam"/></svg><span>Examen</span></button>
+    </div>
+  </nav>
+  <div id="bar" role="search">
+    <svg class="ic"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Os, muscle, nerf…" autocomplete="off" aria-label="Rechercher une structure">
+    <kbd>/</kbd>
+    <div id="results" hidden></div>
+  </div>
+  <div class="util">
+    <button class="iconb" id="btnHelp" data-pop="help" aria-expanded="false" aria-controls="help" aria-label="Aide" title="Aide : souris, tactile, clavier (?)"><svg class="ic"><use href="#i-help"/></svg></button>
+    <button class="iconb" id="btnSettings" data-pop="settings" aria-expanded="false" aria-controls="settings" aria-label="Réglages" title="Réglages et crédits"><svg class="ic"><use href="#i-settings"/></svg></button>
+  </div>
 </header>
 
-<div id="results" hidden></div>
-
-<aside id="layers" hidden>
-  <h2>Couches</h2>
-  <div id="quality">
-    <span>Qualité</span>
-    <button class="chip" data-q="fluide" aria-pressed="false">Fluide</button>
-    <button class="chip" data-q="detaille" aria-pressed="false">Détaillée</button>
-    <small>Fluide : modèles allégés, conseillé sur téléphone. Le changement recharge la page.</small>
+<aside id="layers" hidden aria-label="Couches">
+  <div class="phead">
+    <h2>Couches</h2>
+    <button class="iconb" id="layersClose" aria-label="Replier le panneau des couches" title="Replier (C)"><svg class="ic"><use href="#i-close"/></svg></button>
   </div>
-  <div id="layerList"></div>
-  <p class="note">Sur téléphone, évitez d'activer toutes les couches en même temps : l'ensemble reste lourd même en qualité fluide. Artères, veines et cœur s'affichent séparément.</p>
-  <p class="note">Modèles 3D : « BodyParts3D, © The Database Center for Life Science », licence CC BY-SA 2.1 Japon, modifiés par Z-Anatomy (CC BY-SA 4.0). Textes descriptifs : Wikipédia en anglais (CC BY-SA). Outil de révision, pas un avis médical.</p>
+  <div class="pscroll">
+    <div id="layerList"></div>
+    <p class="note">Sur téléphone, évitez d'activer toutes les couches en même temps : l'ensemble reste lourd même en qualité fluide. Artères, veines et cœur s'affichent séparément.</p>
+    <p class="note">Modèles 3D : BodyParts3D et Z-Anatomy, CC BY-SA. <button class="textlink" data-pop="settings">Crédits et licences</button></p>
+  </div>
 </aside>
 
-<div id="quizMenu" hidden>
-  <h2>Quiz</h2>
-  <p>Choisissez un chapitre du cours : les couches utiles s'affichent et les questions ne portent que sur ses structures.</p>
-  <div class="form"><label for="qTheme">Chapitre</label><select id="qTheme"><option value="">Couches affichées à l'écran</option></select></div>
-  <button class="opt" data-mode="find"><b>Localiser</b><span>Un nom est donné, touchez la structure sur le modèle.</span></button>
-  <button class="opt" data-mode="name"><b>Nommer</b><span>Une structure est mise en évidence, choisissez son nom.</span></button>
-  <button class="opt" data-mode="fiche"><b>Fiches musculaires</b><span>Origine, terminaison, action et innervation des muscles du TP.</span></button>
-  <h2 class="sep">Examen de dissection</h2>
-  <p>Épingles numérotées dans une région du TP, sur les structures que le dossier de TP demande. Écrivez le nom de chaque structure, la correction vient à la fin.</p>
-  <div class="form">
-    <label for="exRegion">Région</label><select id="exRegion"></select>
-    <label for="exView">Vue</label><select id="exView"></select>
-    <label for="exPlan">Plan</label>
-    <select id="exPlan"><option value="0">Superficiel</option><option value="1">Profond, muscles superficiels retirés</option></select>
-    <button class="btn" id="exStart">Commencer l'examen</button>
-  </div>
-</div>
+<main id="stage">
+  <canvas id="view" aria-label="Vue 3D du corps humain"></canvas>
+  <div id="pins"></div>
+  <div id="mark" hidden></div>
 
-<div id="tools">
-  <button class="btn" id="tDissect" aria-pressed="false" title="Chaque structure touchée est masquée">Dissection</button>
-  <button class="btn" id="tUndo" disabled>Annuler</button>
-  <button class="btn" id="tReset">Recentrer</button>
-</div>
-<button class="btn" id="hiddenChip" hidden></button>
-
-<section id="sheet" class="mini" hidden aria-live="polite">
-  <div id="sheetHead">
-    <h1 id="sName"></h1>
-    <p id="sSub"></p>
-    <div id="sheetBtns">
-      <button class="btn" id="sToggle" aria-expanded="false">Fiche</button>
-      <button class="btn" id="sClose" aria-label="Fermer la fiche">✕</button>
+  <div id="toolbar" role="toolbar" aria-label="Outils de la vue" aria-orientation="vertical">
+    <div id="tools" class="tgroup">
+      <button class="tool" id="tDissect" aria-pressed="false" title="Dissection : chaque structure touchée est retirée (D)"><svg class="ic"><use href="#i-scalpel"/></svg><span>Dissection</span></button>
+      <button class="tool" id="tUndo" disabled title="Remettre les dernières structures retirées (Ctrl + Z)"><svg class="ic"><use href="#i-undo"/></svg><span>Annuler</span></button>
+    </div>
+    <div class="tgroup">
+      <button class="tool" id="tReset" title="Recentrer sur le corps entier (R)"><svg class="ic"><use href="#i-frame"/></svg><span>Recentrer</span></button>
+      <button class="tool" id="btnViews" data-pop="viewMenu" aria-expanded="false" aria-controls="viewMenu" title="Vues : face, dos, profils, dessus"><svg class="ic"><use href="#i-cube"/></svg><span>Vues</span></button>
+    </div>
+    <div id="viewMenu" class="menu" hidden role="group" aria-label="Vues prédéfinies">
+      <h3>Vues</h3>
+      <button data-view="face"><span>Face</span><kbd>1</kbd></button>
+      <button data-view="dos"><span>Dos</span><kbd>2</kbd></button>
+      <button data-view="gauche"><span>Profil gauche</span><kbd>3</kbd></button>
+      <button data-view="droite"><span>Profil droit</span><kbd>4</kbd></button>
+      <button data-view="dessus"><span>Dessus</span><kbd>5</kbd></button>
     </div>
   </div>
-  <div id="actions">
-    <button class="btn" id="aHide">Masquer</button>
-    <button class="btn" id="aIsolate">Isoler</button>
-    <button class="btn" id="aFade" aria-pressed="false">Estomper le reste</button>
-    <button class="btn" id="aFocus">Centrer</button>
-    <button class="btn" id="aOther">Autre côté</button>
+  <button class="chip" id="hiddenChip" hidden title="Réafficher toutes les structures masquées"></button>
+
+  <section id="sheet" class="mini" hidden aria-live="polite" aria-label="Fiche de la structure">
+    <div id="sheetHead">
+      <h1 id="sName"></h1>
+      <p id="sSub"></p>
+      <div id="sheetBtns">
+        <button class="btn sm" id="sToggle" aria-expanded="false">Fiche</button>
+        <button class="iconb" id="sClose" aria-label="Fermer la fiche" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+    <div id="actions" role="group" aria-label="Actions sur la structure">
+      <button class="act" id="aHide" title="Masquer cette structure"><svg class="ic"><use href="#i-eye-off"/></svg><span>Masquer</span></button>
+      <button class="act" id="aIsolate" title="Masquer tout le reste"><svg class="ic"><use href="#i-isolate"/></svg><span>Isoler</span></button>
+      <button class="act" id="aFade" aria-pressed="false" title="Estomper le reste du corps"><svg class="ic"><use href="#i-fade"/></svg><span>Estomper</span></button>
+      <button class="act" id="aFocus" title="Centrer la vue sur cette structure"><svg class="ic"><use href="#i-target"/></svg><span>Centrer</span></button>
+      <button class="act" id="aOther" title="Passer à la même structure de l'autre côté"><svg class="ic"><use href="#i-flip"/></svg><span>Autre côté</span></button>
+    </div>
+    <div id="sheetBody"></div>
+  </section>
+
+  <div id="quiz" hidden>
+    <div id="quizTop"><span id="quizMode"></span><span id="quizScore"></span></div>
+    <p id="quizPrompt"></p>
+    <div id="quizChoices"></div>
+    <div id="quizBtns">
+      <button class="btn" id="qReveal">Montrer la réponse</button>
+      <button class="btn" id="qSkip">Passer</button>
+      <button class="btn" id="qQuit">Quitter</button>
+    </div>
   </div>
-  <div id="sheetBody"></div>
+
+  <div id="exam" hidden>
+    <div id="examTop"><span id="examTitle"></span><span id="examCount"></span></div>
+    <div id="examAsk">
+      <input id="exAns" type="text" placeholder="Nom de la structure épinglée" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Votre réponse pour l'épingle en cours">
+      <div id="examBtns">
+        <button class="btn" id="exPrev">Précédente</button>
+        <button class="btn" id="exNext">Suivante</button>
+        <button class="btn primary" id="exEnd">Terminer et corriger</button>
+        <button class="btn" id="exQuit">Quitter</button>
+      </div>
+    </div>
+    <div id="examRes" hidden></div>
+  </div>
+
+  <div id="toast" hidden role="status"></div>
+</main>
+
+<div id="quizMenu" class="pop" hidden>
+  <section data-pane="quiz">
+    <div class="phead"><h2>Quiz</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <p>Choisissez un chapitre du cours : les couches utiles s'affichent et les questions ne portent que sur ses structures.</p>
+    <div class="form"><label for="qTheme">Chapitre</label><select id="qTheme"><option value="">Couches affichées à l'écran</option></select></div>
+    <button class="opt" data-mode="find"><svg class="ic"><use href="#i-target"/></svg><span><b>Localiser</b><small>Un nom est donné, touchez la structure sur le modèle.</small></span></button>
+    <button class="opt" data-mode="name"><svg class="ic"><use href="#i-tag"/></svg><span><b>Nommer</b><small>Une structure est mise en évidence, choisissez son nom.</small></span></button>
+    <button class="opt" data-mode="fiche"><svg class="ic"><use href="#i-cards"/></svg><span><b>Fiches musculaires</b><small>Origine, terminaison, action et innervation des muscles du TP.</small></span></button>
+  </section>
+  <section data-pane="exam">
+    <div class="phead"><h2>Examen de dissection</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <p>Épingles numérotées dans une région du TP, sur les structures que le dossier de TP demande. Écrivez le nom de chaque structure, la correction vient à la fin.</p>
+    <div class="form">
+      <label for="exRegion">Région</label><select id="exRegion"></select>
+      <label for="exView">Vue</label><select id="exView"></select>
+      <label for="exPlan">Plan</label>
+      <select id="exPlan"><option value="0">Superficiel</option><option value="1">Profond, muscles superficiels retirés</option></select>
+      <button class="btn primary" id="exStart">Commencer l'examen</button>
+    </div>
+  </section>
+</div>
+
+<section id="help" class="pop" hidden aria-label="Aide">
+  <div class="phead"><h2>Aide</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="only-fine">
+  <h3>Souris</h3>
+  <dl class="keys">
+    <dt>Glisser</dt><dd>Tourner le modèle</dd>
+    <dt>Clic droit ou <kbd>Maj</kbd> + glisser</dt><dd>Déplacer</dd>
+    <dt>Molette</dt><dd>Zoomer vers le pointeur</dd>
+    <dt>Clic</dt><dd>Sélectionner une structure ; dans le vide, fermer la fiche</dd>
+    <dt><kbd>Alt</kbd> + clic</dt><dd>Sélectionner un fascia translucide</dd>
+  </dl>
+  <h3>Clavier</h3>
+  <dl class="keys">
+    <dt><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd></dt><dd>Tourner ; avec <kbd>Maj</kbd>, déplacer</dd>
+    <dt><kbd>+</kbd> <kbd>−</kbd></dt><dd>Zoomer, dézoomer</dd>
+    <dt><kbd>R</kbd></dt><dd>Recentrer sur le corps entier</dd>
+    <dt><kbd>1</kbd> à <kbd>5</kbd></dt><dd>Vues : face, dos, profil gauche, profil droit, dessus</dd>
+    <dt><kbd>/</kbd></dt><dd>Rechercher</dd>
+    <dt><kbd>C</kbd></dt><dd>Panneau des couches</dd>
+    <dt><kbd>D</kbd></dt><dd>Dissection</dd>
+    <dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Annuler le dernier retrait</dd>
+    <dt><kbd>?</kbd> · <kbd>Échap</kbd></dt><dd>Ouvrir l'aide · fermer les panneaux</dd>
+  </dl>
+  </div>
+  <h3>Écran tactile</h3>
+  <dl class="keys">
+    <dt>Un doigt</dt><dd>Tourner le modèle</dd>
+    <dt>Deux doigts</dt><dd>Déplacer ; pincer pour zoomer</dd>
+    <dt>Toucher</dt><dd>Sélectionner une structure ; dans le vide, fermer la fiche</dd>
+  </dl>
+  <h3>Modes et outils</h3>
+  <p><b>Explorer</b> : touchez une structure pour ouvrir sa fiche, puis masquez-la, isolez-la ou estompez le reste.</p>
+  <p><b>Dissection</b> : chaque structure touchée est retirée, pour descendre plan par plan. « Annuler » la remet.</p>
+  <p><b>Quiz</b> : localiser, nommer ou réviser les fiches musculaires, sur les couches affichées ou un chapitre du cours.</p>
+  <p><b>Examen</b> : des épingles numérotées dans une région, à nommer par écrit, corrigées à la fin.</p>
 </section>
 
-<div id="quiz" hidden>
-  <div id="quizTop"><span id="quizMode"></span><span id="quizScore"></span></div>
-  <p id="quizPrompt"></p>
-  <div id="quizChoices"></div>
-  <div id="quizBtns">
-    <button class="btn" id="qReveal">Montrer la réponse</button>
-    <button class="btn" id="qSkip">Passer</button>
-    <button class="btn" id="qQuit">Quitter</button>
-  </div>
-</div>
-
-<div id="exam" hidden>
-  <div id="examTop"><span id="examTitle"></span><span id="examCount"></span></div>
-  <div id="examAsk">
-    <input id="exAns" type="text" placeholder="Nom de la structure épinglée" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Votre réponse pour l'épingle en cours">
-    <div id="examBtns">
-      <button class="btn" id="exPrev">Précédente</button>
-      <button class="btn" id="exNext">Suivante</button>
-      <button class="btn" id="exEnd">Terminer et corriger</button>
-      <button class="btn" id="exQuit">Quitter</button>
+<section id="settings" class="pop" hidden aria-label="Réglages">
+  <div class="phead"><h2>Réglages</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <h3>Affichage</h3>
+  <div id="quality">
+    <span>Qualité</span>
+    <div class="seg2" role="group" aria-label="Qualité d'affichage">
+      <button data-q="fluide" aria-pressed="false">Fluide</button>
+      <button data-q="detaille" aria-pressed="false">Détaillée</button>
     </div>
+    <small>Fluide : modèles allégés, conseillé sur téléphone. Le changement recharge la page.</small>
   </div>
-  <div id="examRes" hidden></div>
-</div>
-<div id="pins"></div>
-<div id="mark" hidden></div>
-<div id="toast" hidden role="status"></div>
+  <h3>Crédits et licences</h3>
+  <p>Modèles 3D : « BodyParts3D, © The Database Center for Life Science », licence CC BY-SA 2.1 Japon, modifiés par Z-Anatomy (CC BY-SA 4.0). Textes descriptifs : Wikipédia en anglais (CC BY-SA).</p>
+  <p>Outil de révision, pas un avis médical.</p>
+</section>
+
 <div id="fatal" hidden></div>
 
 <script type="module" src="app.js"></script>
+<script type="module" src="ui.js"></script>
 </body>
 </html>
