@@ -4148,9 +4148,6 @@ return p1Push(T.pos,T.v0,T.v1,(x,y,z,d)=>{let D=de(x,y,z);if(!D.length)return nu
 // « chemine entre le muscle brachial et le muscle biceps brachial »).
 {id:"Musculocutaneous nerve",refs:[P1_HU,...P1_BI,P1_BR],run(T,R){let H=p1Hum(R[P1_HU]),bi=H.ray(P1_BI.map(k=>R[k])),br=H.ray([R[P1_BR]]);
 return p1Push(T.pos,T.v0,T.v1,(x,y,z,d)=>{let B=bi(x,y,z),b=br(x,y,z);if(!B.length&&!b.length)return null;return p1Gap(d,p1Merge(B,b),b.length?p1Top(b)+P1_M:-1/0,B.length?B[0][0]-P1_M:1/0,P1_M)},H.dir,H.depth,T.r,.012)}},
-// 1B. Medial cutaneous nerve of forearm: out of the biceps, at the nearest free place (the medial bicipital groove).
-...["Medial antebrachial cutaneous nerve"].map(id=>({id,refs:[P1_HU,...P1_BI,P1_BR,P1_CB],run(T,R){let H=p1Hum(R[P1_HU]),bi=H.ray(P1_BI.map(k=>R[k])),ot=H.ray([R[P1_BR],R[P1_CB]]);
-return p1Push(T.pos,T.v0,T.v1,(x,y,z,d)=>{let B=bi(x,y,z);return B.length?p1Gap(d,p1Merge(B,ot(x,y,z)),-1/0,1/0,P1_M):null},H.dir,H.depth,T.r,.012)}})),
 // 1C. Median and ulnar nerves in the arm: with the brachial artery in the medial bicipital groove, medial to coracobrachialis and the
 // biceps (only the musculocutaneous nerve pierces coracobrachialis). In the model both nerves run 1.5 to 2 cm lateral to the artery,
 // inside the medial edge of the two muscles. Their stretch along the muscles is brought against the artery (centres 4.5 mm apart):
