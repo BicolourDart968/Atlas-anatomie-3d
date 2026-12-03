@@ -1,0 +1,63 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Vomer",
+ "maillages": [
+  "Vomer"
+ ],
+ "reliefs": {
+  "ailes_vomer": {
+   "hauteur": 0.0005,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.00489,
+     1.5715,
+     0.025,
+     0.004
+    ],
+    [
+     0.00411,
+     1.5735,
+     0.031,
+     0.0035
+    ]
+   ],
+   "symetrique": true,
+   "type": "processus",
+   "nom": "ailes du vomer",
+   "parent": null
+  },
+  "canal_vomero_nasal": {
+   "largeur": 0.0015,
+   "hauteur": -0.0004,
+   "forme": "courbe",
+   "points": [
+    [
+     0.00158,
+     1.5665,
+     0.058
+    ],
+    [
+     0.00118,
+     1.5655,
+     0.064
+    ],
+    [
+     0.00139,
+     1.5643,
+     0.07
+    ],
+    [
+     0.00146,
+     1.563,
+     0.076
+    ]
+   ],
+   "symetrique": true,
+   "type": "sillon",
+   "nom": "canal voméro-nasal",
+   "parent": null
+  }
+ }
+}
