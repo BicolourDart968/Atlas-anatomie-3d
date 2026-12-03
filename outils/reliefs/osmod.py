@@ -145,3 +145,48 @@ class Os:
         if len(off) >= 5:
             off = np.convolve(np.r_[off[:2], off, off[-2:]], np.ones(5) / 5, 'valid')
         return self.S.projeter(pts + off[:, None] * e)[0]
+
+    # ---- os plats et irréguliers (crâne, coxal, vertèbres) ----
+    def axes(self, masque=None):
+        """Repère propre : centre et axes principaux (lignes, du plus long au plus court) des sommets du masque."""
+        P = self.P if masque is None else self.P[masque]
+        c = P.mean(0)
+        return c, np.linalg.svd(P - c, full_matrices=False)[2]
+
+    def projeter(self, pts):
+        """Point de surface le plus proche de chaque point (repère placé à la main, point d'un autre os…)."""
+        return self.S.projeter(np.asarray(pts, float))[0]
+
+    def coupe_plan(self, origine, normale):
+        """Points de la coupe de l'os par un plan quelconque (non ordonnés)."""
+        return geo.coupe(self.P, self.I, np.asarray(origine, float), geo.unit(np.asarray(normale, float)))
+
+    def drape(self, pts, dehors=None, pas=.002):
+        """Polyligne reposée sur la surface, rééchantillonnée tous les `pas` mètres. Sans `dehors`, chaque
+        point va au plus proche ; avec `dehors` (direction vers l'extérieur de la face voulue : un vecteur, ou
+        un par point de contrôle), il est tiré depuis l'extérieur. Utile sur un os mince (pariétal, aile
+        iliaque), où le plus proche peut tomber sur l'autre face."""
+        pts = np.asarray(pts, float)
+        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
+        u = np.linspace(0, s[-1], max(2, int(np.ceil(s[-1] / pas)) + 1))
+        q = np.array([np.interp(u, s, pts[:, k]) for k in range(3)]).T
+        if dehors is None:
+            return self.projeter(q)
+        d = np.asarray(dehors, float)
+        d = np.array([np.interp(u, s, d[:, k]) for k in range(3)]).T if d.ndim == 2 else np.tile(d, (len(q), 1))
+        d = geo.unit(d)
+        return np.array([self.tir(p + di * .03, -di) for p, di in zip(q, d)])
+
+
+def r3(p):
+    return [round(float(x), 5) for x in p]
+
+
+def courbe(pts, **profil):
+    """Primitive « courbe » (points de contrôle, lissés en Catmull-Rom à la cuisson)."""
+    return dict(forme='courbe', points=[r3(p) for p in pts], **profil)
+
+
+def zone(spheres, **profil):
+    """Primitive « zone » : union de sphères [(centre, rayon), ...]."""
+    return dict(forme='zone', spheres=[r3(c) + [round(float(r), 4)] for c, r in spheres], **profil)

@@ -94,8 +94,10 @@ class Surface:
         n = unit((vn * w[..., None]).sum(1))
         return q, f, n
 
-    def rayons(self, orig, dirs, tmin=1e-5):
-        """Distance du premier impact de chaque rayon (inf si aucun). Brute force par paquets."""
+    def rayons(self, orig, dirs, tmin=1e-5, sortie=False):
+        """Distance du premier impact de chaque rayon (inf si aucun). Brute force par paquets.
+        sortie : ne compter que les faces par lesquelles le rayon sort (normale dans le sens du rayon),
+        pour mesurer une épaisseur sans s'arrêter sur une coque intérieure en double."""
         orig, dirs = np.atleast_2d(orig), unit(np.atleast_2d(dirs))
         a, e1, e2 = self.tri[:, 0], self.tri[:, 1] - self.tri[:, 0], self.tri[:, 2] - self.tri[:, 0]
         out = np.full(len(orig), np.inf)
@@ -110,7 +112,7 @@ class Surface:
             qv = np.cross(sv, e1)
             v = (d * qv).sum(-1) * inv
             t = (e2 * qv).sum(-1) * inv
-            hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > tmin)
+            hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > tmin) & (~sortie | (det < 0))
             out[s:s + 64] = np.where(hit, t, np.inf).min(1)
         return out
 

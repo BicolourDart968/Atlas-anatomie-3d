@@ -10,22 +10,43 @@ installé (seulement pour son compresseur Draco, `extern_draco.dll`, chargé dir
 
 - `origine/` : couches du squelette d'origine (avant toute cuisson). La cuisson repart toujours d'elles.
   Pour passer à un maillage plus dense de la même source (mêmes `extras.zid`, même repère), remplacer ces
-  deux fichiers et relancer `cuire.py` : les reliefs sont décrits dans le repère monde, ils retombent au même
-  endroit (les points de contrôle peuvent aussi être recalculés avec `placer.py`).
-- `data/reliefs-geo.json` : géométrie des reliefs, repère monde du modèle, côté gauche (x > 0), mètres.
-  Le côté droit est le miroir en x du gauche (le fémur droit partage le maillage du gauche).
-- `placer.py` : aides de placement, une fonction par os (`PLACEURS`), qui écrit `reliefs-geo.json`.
+  deux fichiers et lancer `cuire.py --tout` : les reliefs sont décrits dans le repère monde, ils retombent au
+  même endroit (les points de contrôle peuvent aussi être recalculés avec `placer.py`).
+- `data/reliefs-geo/<os>.json` : géométrie des reliefs d'un os (clé de `data/reliefs.json`), repère monde
+  du modèle, côté gauche (x > 0), mètres. Le côté droit est le miroir en x du gauche.
+  `data/reliefs-geo/index.json` : liste des os, régénérée par `cuire.py`, lue par l'application.
+- `placeurs/<os>.py` : placement d'un os, une fonction `placer(js, b)` qui renvoie `{clé: primitive}`.
+  `placer.py --os <os>` la charge et écrit `data/reliefs-geo/<os>.json`.
 - `cuire.py` : subdivision locale, déplacement, normales, creux par sommet, export Draco.
-- `osmod.py`, `geo.py`, `glb.py`, `decoder.cjs` : outillage commun.
+- `osmod.py`, `geo.py`, `glb.py`, `decoder.cjs` : outillage commun ; `test_reliefs.py` : contrôle rapide
+  de la répartition des reliefs entre maillages.
 
-## Format de `reliefs-geo.json`
+## Travail en parallèle (un agent par région)
+
+Chaque agent ne touche que les fichiers de ses os :
+
+- `outils/reliefs/placeurs/<os>.py`
+- `data/reliefs-geo/<os>.json`
+
+Il lance `cuire.py` pour tester en local, mais ne commite jamais `models/*.json`, `lite/*.json`,
+`data/index.json` ni `data/reliefs-geo/index.json`. À la fusion, une seule personne lance
+`python outils/reliefs/cuire.py --tout` (cache vidé, tout le squelette recuit depuis `origine/`) et commite
+ces quatre fichiers. Si un outil commun (`osmod.py`, `cuire.py`…) doit changer, le demander plutôt que de
+le modifier dans sa branche.
+
+## Format de `data/reliefs-geo/<os>.json`
 
 ```
-os.<clé de l'os>.noeud       nœud de référence (côté gauche), ex. "Femur.l"
-os.<clé>.maillages           nœuds concernés, ex. ["Femur.l", "Femur.r"]
-os.<clé>.reliefs.<clé>       un relief (clé de data/reliefs.json) :
+noeud        nœud de référence (côté gauche ou médian), ex. "Femur.l"
+maillages    nœuds de l'os et ceux des reliefs qui débordent sur d'autres os, ex. ["Femur.l", "Femur.r"]
+maillages_os nœuds de l'os seul, quand ils diffèrent de maillages (reliefs sans maillages propres)
+reliefs.<clé>  un relief (clé de data/reliefs.json) :
+  maillages  repris de data/reliefs.json quand le relief les déclare (fosse temporale : temporal, pariétal,
+             frontal, sphénoïde) ; il ne s'applique alors qu'à eux
   forme      "courbe" (points : polyligne de contrôle, lissée en Catmull-Rom) ou
              "zone" (spheres : [[x, y, z, rayon], ...], union de sphères)
+  elements   à la place de forme/points/spheres : liste de primitives pour un même relief présent sur
+             plusieurs maillages (ex. processus épineux de T1 à T12) ; chacune hérite des champs du relief
   largeur    courbe : largeur totale du profil (m)
   hauteur    + saillie, - creux (m) ; 0 = zone de sélection seulement (surfaces articulaires, trochanters…)
   rugosite   0..1 : bruit dans la zone (géométrie si hauteur ≠ 0) et grain plus fort dans le matériau
@@ -35,21 +56,75 @@ os.<clé>.reliefs.<clé>       un relief (clé de data/reliefs.json) :
   nom, parent  nom affiché et relief dont il fait partie (sélection « ligne âpre — lèvre médiale »)
 ```
 
-Ordres de grandeur : lignes 4 mm × 0,6-0,8 mm, crêtes 8-16 mm × 1,2-2 mm, fosses -1 à -1,5 mm.
+Les profils par défaut selon le type viennent de `PROFILS` dans `placer.py`. Ordres de grandeur : lignes
+4 mm × 0,6-0,8 mm, crêtes 8-16 mm × 1,2-2 mm, fosses -1 à -1,5 mm. Un maillage cité par deux os (vertèbre
+type et vertèbres thoraciques, carpe et scaphoïde) reçoit les reliefs des deux.
+
+Côtés : un os pair se décrit côté gauche seulement (x > 0) ; son maillage droit est cuit en miroir. Un os
+médian (frontal, sphénoïde, vertèbre, sternum) se décrit tel qu'il est, des deux côtés s'il le faut. Seule
+exception automatique : un relief d'un os pair qui déborde sur un os médian (fosse temporale sur le frontal
+et le sphénoïde) y est appliqué deux fois, tel quel et en miroir ; la sélection fait de même.
+
+## Aides de placement (`osmod.Os`)
+
+`Os(js, b, "<nœud gauche ou médian>")` charge l'os dans le repère monde : `P` (sommets), `I` (triangles),
+`cartilage()` (masque des sommets de cartilage articulaire).
+
+- Tous les os : `tir(origine, direction)` (premier point touché par un rayon : depuis l'extérieur, c'est la
+  face visible), `projeter(points)` (point de surface le plus proche), `extreme(masque, direction)` (sommet
+  le plus avancé), `coupe_plan(origine, normale)` (coupe par un plan quelconque), `axes(masque)` (centre et
+  axes principaux, pour un os sans diaphyse : vertèbre, os du carpe), `drape(points, dehors)` (polyligne
+  reposée sur la surface ; avec `dehors`, tirée depuis l'extérieur pour rester sur la bonne face d'un os
+  mince), `suivre(points, rayon, signe)` (glisse une courbe sur la crête, ou le creux si `signe=-1`, déjà
+  visible dans le maillage).
+- Os longs : `axe_diaphyse()` donne `t` (0 en bas, 1 en haut) et les directions `post`, `med` ;
+  `au_angle(t, angle)` (point de surface d'une coupe, 0° postérieur, +90° médial), `rayon_angle(t)`.
+- Primitives : `courbe(points, **profil)`, `zone([(centre, rayon), ...], **profil)`.
+
+Repère du modèle : y vers le haut, z vers l'avant, x vers la gauche du sujet.
+
+## Exemple : os plat (pariétal)
+
+`outils/reliefs/placeurs/parietal.py` :
+
+```python
+"""Pariétal : ligne temporale supérieure, angle sphénoïdal."""
+import numpy as np
+
+import geo
+from osmod import Os, courbe, zone
+
+
+def placer(js, b):
+    o = Os(js, b, 'Parietal bone.l')
+    P = o.P
+    (y0, z0), (y1, z1) = P[:, 1:].min(0), P[:, 1:].max(0)
+    x_dehors = P[:, 0].max() + .05
+    # ligne : arc sur la face latérale, chaque point tiré depuis le dehors (+x) pour rester sur la face externe
+    f = np.linspace(.1, .9, 7)
+    h = y0 + (y1 - y0) * (.35 + .12 * np.sin(np.pi * f))
+    pts = [o.tir([x_dehors, hi, z1 - fi * (z1 - z0)], [-1, 0, 0]) for fi, hi in zip(f, h)]
+    out = {'ligne_temporale_superieure': courbe(pts)}           # profil « ligne » par défaut
+    # zone : sphère autour du sommet antéro-inférieur (sélection seulement)
+    coin = o.extreme(~o.cartilage(), geo.unit(np.array([0, -1, 1.])))
+    out['angle_sphenoidal'] = zone([(coin, .012)], hauteur=0)
+    return out
+```
+
+```
+python outils/reliefs/placer.py --os parietal     # écrit data/reliefs-geo/parietal.json
+python outils/reliefs/cuire.py --os parietal      # test local (models/, lite/ : ne pas commiter)
+```
 
 ## Ajouter ou corriger un os
 
-1. Écrire `placer_<os>(js, b)` dans `placer.py` (modèle : `placer_femur`) et l'ajouter à `PLACEURS`, ou
-   écrire les points à la main dans `reliefs-geo.json` avec `"fige": true`. Aides de `osmod.Os` :
-   `axe_diaphyse()` (repère d'os long : `t` 0 en bas, 1 en haut ; angles 0° postérieur, +90° médial),
-   `au_angle(t, angle)` (point de surface d'une coupe), `rayon_angle(t)` (contour d'une coupe),
-   `tir(origine, direction)` (premier point touché), `extreme(masque, direction)`,
-   `suivre(points, rayon)` (glisse une courbe sur la crête déjà présente dans le maillage).
+1. Écrire `placeurs/<os>.py` (modèles : `placeurs/femur.py`, l'exemple ci-dessus), ou écrire les points à
+   la main dans `data/reliefs-geo/<os>.json` avec `"fige": true`.
 2. `python outils/reliefs/placer.py --os <os>`
-3. Contrôle sans navigateur possible : tracer les courbes sur le maillage (voir `osmod.Os`, `geo.catmull_rom`).
-4. `python outils/reliefs/cuire.py --os <os>` : recuit tout le squelette (seuls les maillages modifiés sont
-   recalculés, les autres viennent de `cache/`), écrit models/ et lite/, met à jour la taille dans
-   `data/index.json`, relit le résultat avec le décodeur de l'application.
+3. Contrôle sans navigateur possible : tracer les courbes sur le maillage (`geo.catmull_rom`, matplotlib).
+4. `python outils/reliefs/cuire.py --os <os>` : recuit le squelette (seuls les maillages modifiés sont
+   recalculés, les autres viennent de `cache/`), écrit models/ et lite/, relit le résultat avec le décodeur
+   de l'application.
 5. Recharger l'application sans cache (`#detaille` ou `#fluide`) et vérifier au clic que les noms tombent juste.
 
-Un premier passage complet (cache vide) prend environ deux minutes.
+Un passage complet (cache vide, `--tout`) prend environ deux minutes.

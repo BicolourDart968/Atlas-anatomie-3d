@@ -1,0 +1,862 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Femur.l",
+ "maillages": [
+  "Femur.l",
+  "Femur.r"
+ ],
+ "reliefs": {
+  "tete_femur": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.08378,
+     0.86024,
+     -0.00509,
+     0.0239
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "tête",
+   "parent": null
+  },
+  "fovea_capitis": {
+   "hauteur": -0.0012,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.06405,
+     0.87065,
+     -0.00758,
+     0.005
+    ]
+   ],
+   "cartilage": true,
+   "type": "fosse",
+   "nom": "fovéa capitis",
+   "parent": "tete_femur"
+  },
+  "col_femur": {
+   "largeur": 0.032,
+   "hauteur": 0,
+   "forme": "courbe",
+   "points": [
+    [
+     0.09712,
+     0.8421,
+     -0.00504
+    ],
+    [
+     0.10453,
+     0.83202,
+     -0.00502
+    ],
+    [
+     0.11193,
+     0.82194,
+     -0.00499
+    ]
+   ],
+   "selection_seule": true,
+   "type": "crete",
+   "nom": "col",
+   "parent": null
+  },
+  "grand_trochanter": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.13085,
+     0.84022,
+     -0.01449,
+     0.024
+    ]
+   ],
+   "rugosite": 0.3,
+   "type": "processus",
+   "nom": "grand trochanter",
+   "parent": null
+  },
+  "fosse_trochanterique": {
+   "hauteur": -0.0015,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.11467,
+     0.84013,
+     -0.01993,
+     0.007
+    ]
+   ],
+   "type": "fosse",
+   "nom": "fosse trochantérique",
+   "parent": "grand_trochanter"
+  },
+  "petit_trochanter": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.0955,
+     0.79489,
+     -0.02632,
+     0.012
+    ]
+   ],
+   "rugosite": 0.4,
+   "type": "processus",
+   "nom": "petit trochanter",
+   "parent": null
+  },
+  "ligne_intertrochanterique": {
+   "largeur": 0.004,
+   "hauteur": 0.0007,
+   "forme": "courbe",
+   "points": [
+    [
+     0.12804,
+     0.84213,
+     0.00654
+    ],
+    [
+     0.12477,
+     0.83162,
+     0.00455
+    ],
+    [
+     0.12183,
+     0.8209,
+     0.00189
+    ],
+    [
+     0.11796,
+     0.81057,
+     0.00082
+    ],
+    [
+     0.115,
+     0.79991,
+     0.00055
+    ],
+    [
+     0.1106,
+     0.78979,
+     0.00152
+    ]
+   ],
+   "type": "ligne",
+   "nom": "ligne intertrochantérique",
+   "parent": null
+  },
+  "crete_intertrochanterique": {
+   "largeur": 0.008,
+   "hauteur": 0.0012,
+   "forme": "courbe",
+   "points": [
+    [
+     0.1224,
+     0.84871,
+     -0.03667
+    ],
+    [
+     0.11849,
+     0.83989,
+     -0.03529
+    ],
+    [
+     0.11438,
+     0.83061,
+     -0.0348
+    ],
+    [
+     0.11047,
+     0.82216,
+     -0.02827
+    ],
+    [
+     0.10638,
+     0.81388,
+     -0.02924
+    ],
+    [
+     0.10192,
+     0.80576,
+     -0.02937
+    ],
+    [
+     0.0963,
+     0.7979,
+     -0.03146
+    ]
+   ],
+   "type": "crete",
+   "nom": "crête intertrochantérique",
+   "parent": null
+  },
+  "ligne_apre": {
+   "largeur": 0.016,
+   "hauteur": 0.002,
+   "forme": "courbe",
+   "points": [
+    [
+     0.09483,
+     0.56283,
+     -0.02187
+    ],
+    [
+     0.09423,
+     0.58577,
+     -0.02068
+    ],
+    [
+     0.09497,
+     0.60858,
+     -0.01977
+    ],
+    [
+     0.09666,
+     0.63129,
+     -0.01878
+    ],
+    [
+     0.0991,
+     0.65394,
+     -0.01772
+    ],
+    [
+     0.10218,
+     0.67652,
+     -0.01681
+    ],
+    [
+     0.10576,
+     0.69905,
+     -0.01575
+    ],
+    [
+     0.11063,
+     0.72145,
+     -0.01598
+    ],
+    [
+     0.11965,
+     0.74344,
+     -0.01845
+    ]
+   ],
+   "type": "crete",
+   "nom": "ligne âpre",
+   "parent": null
+  },
+  "levre_mediale": {
+   "largeur": 0.004,
+   "hauteur": 0.0006,
+   "forme": "courbe",
+   "points": [
+    [
+     0.08933,
+     0.56795,
+     -0.02085
+    ],
+    [
+     0.08986,
+     0.58963,
+     -0.01997
+    ],
+    [
+     0.09126,
+     0.61123,
+     -0.0191
+    ],
+    [
+     0.09321,
+     0.63278,
+     -0.01844
+    ],
+    [
+     0.09568,
+     0.65427,
+     -0.01734
+    ],
+    [
+     0.09846,
+     0.67574,
+     -0.01687
+    ],
+    [
+     0.10148,
+     0.69718,
+     -0.01622
+    ],
+    [
+     0.10552,
+     0.71851,
+     -0.01712
+    ],
+    [
+     0.11174,
+     0.73964,
+     -0.01817
+    ]
+   ],
+   "type": "ligne",
+   "nom": "lèvre médiale",
+   "parent": "ligne_apre"
+  },
+  "levre_laterale": {
+   "largeur": 0.004,
+   "hauteur": 0.0006,
+   "forme": "courbe",
+   "points": [
+    [
+     0.09886,
+     0.56702,
+     -0.01862
+    ],
+    [
+     0.09798,
+     0.58884,
+     -0.01805
+    ],
+    [
+     0.09845,
+     0.61053,
+     -0.01759
+    ],
+    [
+     0.09969,
+     0.63215,
+     -0.01642
+    ],
+    [
+     0.10188,
+     0.65367,
+     -0.01546
+    ],
+    [
+     0.10494,
+     0.67511,
+     -0.01481
+    ],
+    [
+     0.10905,
+     0.69644,
+     -0.01419
+    ],
+    [
+     0.11604,
+     0.71749,
+     -0.01543
+    ],
+    [
+     0.12267,
+     0.73857,
+     -0.01494
+    ]
+   ],
+   "type": "ligne",
+   "nom": "lèvre latérale",
+   "parent": "ligne_apre"
+  },
+  "interstice_ligne_apre": {
+   "largeur": 0.003,
+   "hauteur": -0.00025,
+   "forme": "courbe",
+   "points": [
+    [
+     0.09427,
+     0.57661,
+     -0.02108
+    ],
+    [
+     0.09467,
+     0.60251,
+     -0.02
+    ],
+    [
+     0.09639,
+     0.62827,
+     -0.01893
+    ],
+    [
+     0.0991,
+     0.65394,
+     -0.01772
+    ],
+    [
+     0.10263,
+     0.67952,
+     -0.01666
+    ],
+    [
+     0.10691,
+     0.70504,
+     -0.01576
+    ],
+    [
+     0.11341,
+     0.73033,
+     -0.01659
+    ]
+   ],
+   "type": "sillon",
+   "nom": "interstice de la ligne âpre",
+   "parent": "ligne_apre"
+  },
+  "crete_mediale_spirale": {
+   "largeur": 0.004,
+   "hauteur": 0.0006,
+   "forme": "courbe",
+   "points": [
+    [
+     0.10655,
+     0.72642,
+     -0.01786
+    ],
+    [
+     0.09761,
+     0.74561,
+     -0.0149
+    ],
+    [
+     0.0954,
+     0.76186,
+     -0.00812
+    ],
+    [
+     0.09753,
+     0.77802,
+     -0.00174
+    ],
+    [
+     0.10365,
+     0.78429,
+     0.00135
+    ],
+    [
+     0.10817,
+     0.79071,
+     0.0016
+    ]
+   ],
+   "type": "ligne",
+   "nom": "crête médiale",
+   "parent": null
+  },
+  "ligne_pectinee": {
+   "largeur": 0.004,
+   "hauteur": 0.0007,
+   "forme": "courbe",
+   "points": [
+    [
+     0.10944,
+     0.72608,
+     -0.01707
+    ],
+    [
+     0.10887,
+     0.73635,
+     -0.01849
+    ],
+    [
+     0.10738,
+     0.74657,
+     -0.01988
+    ],
+    [
+     0.10647,
+     0.75697,
+     -0.02107
+    ],
+    [
+     0.10424,
+     0.76727,
+     -0.0219
+    ],
+    [
+     0.10074,
+     0.77767,
+     -0.02443
+    ]
+   ],
+   "type": "ligne",
+   "nom": "ligne pectinée",
+   "parent": null
+  },
+  "tuberosite_gluteale": {
+   "largeur": 0.012,
+   "hauteur": 0.0012,
+   "rugosite": 0.6,
+   "forme": "courbe",
+   "points": [
+    [
+     0.11783,
+     0.72074,
+     -0.01503
+    ],
+    [
+     0.12155,
+     0.73411,
+     -0.01525
+    ],
+    [
+     0.12447,
+     0.74755,
+     -0.01408
+    ],
+    [
+     0.12591,
+     0.76114,
+     -0.01155
+    ],
+    [
+     0.12772,
+     0.7747,
+     -0.00877
+    ],
+    [
+     0.12741,
+     0.78847,
+     -0.00543
+    ],
+    [
+     0.1273,
+     0.80221,
+     -0.00224
+    ]
+   ],
+   "type": "tuberosite",
+   "nom": "tubérosité glutéale",
+   "parent": null
+  },
+  "ligne_supracondylaire_mediale": {
+   "largeur": 0.004,
+   "hauteur": 0.0006,
+   "forme": "courbe",
+   "points": [
+    [
+     0.03992,
+     0.47887,
+     -0.03351
+    ],
+    [
+     0.0527,
+     0.48277,
+     -0.03186
+    ],
+    [
+     0.05586,
+     0.49804,
+     -0.02104
+    ],
+    [
+     0.0615,
+     0.51305,
+     -0.01606
+    ],
+    [
+     0.06623,
+     0.52814,
+     -0.01567
+    ],
+    [
+     0.0725,
+     0.54308,
+     -0.0168
+    ],
+    [
+     0.08084,
+     0.55781,
+     -0.01852
+    ],
+    [
+     0.08976,
+     0.57248,
+     -0.02067
+    ]
+   ],
+   "type": "ligne",
+   "nom": "ligne supracondylaire médiale",
+   "parent": null
+  },
+  "ligne_supracondylaire_laterale": {
+   "largeur": 0.004,
+   "hauteur": 0.0006,
+   "forme": "courbe",
+   "points": [
+    [
+     0.10724,
+     0.47952,
+     -0.03276
+    ],
+    [
+     0.10122,
+     0.49533,
+     -0.02881
+    ],
+    [
+     0.09863,
+     0.51079,
+     -0.02589
+    ],
+    [
+     0.09816,
+     0.52604,
+     -0.02379
+    ],
+    [
+     0.09859,
+     0.54121,
+     -0.02151
+    ],
+    [
+     0.09901,
+     0.55637,
+     -0.01963
+    ],
+    [
+     0.09892,
+     0.57159,
+     -0.01809
+    ]
+   ],
+   "type": "ligne",
+   "nom": "ligne supracondylaire latérale",
+   "parent": null
+  },
+  "surface_poplitee": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.07997,
+     0.48115,
+     -0.03029,
+     0.0219
+    ],
+    [
+     0.08007,
+     0.51191,
+     -0.0254,
+     0.0154
+    ],
+    [
+     0.08555,
+     0.54213,
+     -0.02289,
+     0.0106
+    ]
+   ],
+   "type": "fosse",
+   "nom": "surface poplitée",
+   "parent": null
+  },
+  "trochlee_femur": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.09055,
+     0.45365,
+     0.00225,
+     0.0248
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "trochlée",
+   "parent": null
+  },
+  "gorge_trochlee": {
+   "largeur": 0.006,
+   "hauteur": 0,
+   "forme": "courbe",
+   "points": [
+    [
+     0.07273,
+     0.45145,
+     -0.00067
+    ],
+    [
+     0.07699,
+     0.45262,
+     -0.00129
+    ],
+    [
+     0.07331,
+     0.45569,
+     -4e-05
+    ],
+    [
+     0.07389,
+     0.45964,
+     4e-05
+    ],
+    [
+     0.07655,
+     0.46223,
+     -0.00039
+    ]
+   ],
+   "type": "sillon",
+   "nom": "gorge de la trochlée",
+   "parent": "trochlee_femur"
+  },
+  "versants_trochlee": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.10025,
+     0.45423,
+     0.00245,
+     0.008
+    ],
+    [
+     0.06345,
+     0.45081,
+     0.00187,
+     0.008
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "versants latéral et médial",
+   "parent": "trochlee_femur"
+  },
+  "condyle_lateral_femur": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.09592,
+     0.44188,
+     -0.02937,
+     0.0275
+    ],
+    [
+     0.09206,
+     0.46379,
+     -0.04201,
+     0.0275
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "condyle latéral",
+   "parent": null
+  },
+  "condyle_medial_femur": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.05379,
+     0.43811,
+     -0.03357,
+     0.0274
+    ],
+    [
+     0.05413,
+     0.46166,
+     -0.04698,
+     0.017
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "condyle médial",
+   "parent": null
+  },
+  "tubercule_adducteur": {
+   "hauteur": 0.0012,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.03566,
+     0.47757,
+     -0.03406,
+     0.006
+    ]
+   ],
+   "type": "tubercule",
+   "nom": "tubercule abducteur",
+   "parent": null
+  },
+  "epicondyle_lateral_femur": {
+   "hauteur": 0.0008,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.11613,
+     0.45806,
+     -0.03175,
+     0.008
+    ]
+   ],
+   "type": "tubercule",
+   "nom": "épicondyle latéral",
+   "parent": null
+  },
+  "epicondyle_medial_femur": {
+   "hauteur": 0.0008,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.03194,
+     0.46501,
+     -0.0353,
+     0.01
+    ]
+   ],
+   "type": "tubercule",
+   "nom": "épicondyle médial",
+   "parent": null
+  },
+  "fosse_intercondylaire": {
+   "hauteur": -0.0008,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.07167,
+     0.45926,
+     -0.038,
+     0.008
+    ],
+    [
+     0.07065,
+     0.44885,
+     -0.03258,
+     0.009
+    ]
+   ],
+   "type": "fosse",
+   "nom": "fosse intercondylaire",
+   "parent": null
+  },
+  "ligne_intercondylaire": {
+   "largeur": 0.004,
+   "hauteur": 0.0006,
+   "forme": "courbe",
+   "points": [
+    [
+     0.083,
+     0.46475,
+     -0.04234
+    ],
+    [
+     0.0724,
+     0.46728,
+     -0.0378
+    ],
+    [
+     0.06143,
+     0.46756,
+     -0.04678
+    ]
+   ],
+   "type": "ligne",
+   "nom": "ligne intercondylaire",
+   "parent": null
+  }
+ }
+}

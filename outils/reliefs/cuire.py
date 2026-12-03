@@ -1,14 +1,17 @@
 """Cuisson des reliefs osseux : régénère models/skeletal.json et lite/skeletal.json à partir des
-fichiers d'origine (outils/reliefs/origine/) et de data/reliefs-geo.json.
+fichiers d'origine (outils/reliefs/origine/) et de tous les fichiers data/reliefs-geo/<os>.json.
 
-    python outils/reliefs/cuire.py              # tout le squelette, détaillé et fluide
+    python outils/reliefs/cuire.py              # test local : tout le squelette, avec le cache
     python outils/reliefs/cuire.py --os femur   # idem, avec le compte rendu détaillé du fémur
+    python outils/reliefs/cuire.py --tout       # cache vidé, tout recuit depuis origine/ (fusion)
 
 Chaque maillage cuit est mis en cache (outils/reliefs/cache/) avec l'empreinte de ses données
-d'origine et de ses reliefs : seuls les os modifiés sont recalculés.
+d'origine et de ses reliefs : seuls les os modifiés sont recalculés. Écrit aussi
+data/reliefs-geo/index.json (liste des os, lue par l'application) et la taille de la couche dans
+data/index.json.
 
 Pour chaque maillage :
-- os listés dans reliefs-geo.json : subdivision locale autour des reliefs (arête ~ largeur / 3),
+- os décrits dans data/reliefs-geo/ : subdivision locale autour des reliefs (arête ~ largeur / 3),
   déplacement des sommets le long de la normale selon le profil, normales recalculées à partir du
   champ de déplacement (crête douce sans arête de polygone) ; bords des primitives (contact avec le
   cartilage articulaire) bloqués ; jamais plus d'un quart de l'épaisseur locale de l'os.
@@ -19,6 +22,7 @@ import subprocess
 import hashlib
 import json
 import os
+import time
 
 import numpy as np
 from scipy.spatial import cKDTree
@@ -27,7 +31,7 @@ import geo
 import glb
 from osmod import ICI, RACINE, cache_glb
 
-VERSION = 6  # à incrémenter quand l'algorithme change (invalide le cache)
+VERSION = 7  # à incrémenter quand l'algorithme change (invalide le cache)
 QUALITES = {  # quantification Draco (position, normale, uv) et arête minimale de subdivision
     'models': dict(q=(14, 10, 8), arete_min=.0013),
     'lite': dict(q=(12, 10, 8), arete_min=.0018),
@@ -35,6 +39,7 @@ QUALITES = {  # quantification Draco (position, normale, uv) et arête minimale 
 BLOCAGE = .004       # distance au bord d'une primitive sur laquelle le déplacement revient à zéro
 RUG_AMP = .00035     # amplitude du bruit géométrique d'une rugosité 1
 RUG_ECHELLE = .004   # taille des bosses de ce bruit
+GEO = os.path.join(RACINE, 'data', 'reliefs-geo')
 
 
 # ---------------------------------------------------------------------------------------------
@@ -70,12 +75,24 @@ def bruit(p, echelle):
     return y0 * (1 - f[:, 2]) + y1 * f[:, 2]
 
 
+def deplier(reliefs):
+    """(clé, primitive) pour chaque primitive : un relief à "elements" (même relief sur plusieurs maillages,
+    ex. les vertèbres) donne une primitive par élément, qui hérite des champs du relief."""
+    for cle, r in reliefs.items():
+        if 'elements' in r:
+            base = {k: v for k, v in r.items() if k != 'elements'}
+            for e in r['elements']:
+                yield cle, {**base, **e}
+        else:
+            yield cle, r
+
+
 class Champ:
     """Champ de déplacement des reliefs d'un os, évaluable en tout point (repère monde gauche)."""
 
     def __init__(self, reliefs, surface, cartilage):
         self.items = []
-        for cle, r in reliefs.items():
+        for cle, r in deplier(reliefs):
             if bool(r.get('cartilage')) != cartilage:
                 continue
             it = dict(cle=cle, h=float(r.get('hauteur', 0)), rug=float(r.get('rugosite', 0)),
@@ -125,22 +142,43 @@ class Champ:
             w = np.maximum(w, profil(np.linalg.norm(p - s[:3], axis=1) / s[3], it['forme']))
         return w
 
-    def arete_cible(self, p, arete_min):
-        """Longueur d'arête visée en p (inf hors des reliefs à sculpter)."""
+    def arete_cible(self, p, arete_min, seg=None):
+        """Longueur d'arête visée en p (inf hors des reliefs à sculpter). seg = (a, b) : p est le milieu de
+        l'arête ab, et l'arête compte aussi si elle passe près du relief sans que son milieu y soit (longue
+        arête d'un maillage grossier qui traverse une ligne étroite)."""
         e = np.full(len(p), np.inf)
+        if seg is not None:
+            a, ab = seg[0], seg[1] - seg[0]
+            ab2 = np.maximum((ab * ab).sum(1), 1e-18)
+            def sur_seg(q, k=slice(None)):  # point du segment le plus proche de q
+                return a[k] + np.clip(((q - a[k]) * ab[k]).sum(1) / ab2[k], 0, 1)[:, None] * ab[k]
+            demi = np.sqrt(ab2) / 2
         for it in self.items:
             if it['h'] == 0:
                 continue
             cible = max(arete_min, it['hw'] * 2 / 3)  # largeur / 3
             if it['rug']:
                 cible = min(cible, max(arete_min, RUG_ECHELLE / 2))
+            bande = it['hw'] + cible / 2
             if 'c' in it:
-                d, _ = it['arbre'].query(p, distance_upper_bound=it['hw'] + cible / 2)
+                d, _ = it['arbre'].query(p, distance_upper_bound=bande)
                 m = np.isfinite(d)
+                if seg is not None:
+                    # projections alternées courbe <-> segment : converge vers le croisement
+                    k = np.flatnonzero(~m)
+                    d, j = it['arbre'].query(p[k], distance_upper_bound=bande + demi.max())
+                    proche = d < bande + demi[k]
+                    k, j = k[proche], j[proche]
+                    for _ in range(3):
+                        q = sur_seg(it['c'][j], k)
+                        j = it['arbre'].query(q)[1]
+                    m[k[np.linalg.norm(it['c'][j] - q, axis=1) < bande]] = True
             else:
                 m = np.zeros(len(p), bool)
                 for s in it['sp']:
                     m |= np.linalg.norm(p - s[:3], axis=1) < s[3] + cible / 2
+                    if seg is not None:
+                        m |= np.linalg.norm(sur_seg(np.broadcast_to(s[:3], p.shape)) - s[:3], axis=1) < s[3] + cible / 2
             e[m] = np.minimum(e[m], cible)
         return e
 
@@ -159,7 +197,7 @@ def subdiviser(pos, nrm, idx, champ, arete_min, bloque):
         d = pb - pa
         mid = (pa + pb) / 2 - ((d * na).sum(1)[:, None] * na - (d * nb).sum(1)[:, None] * nb) / 8
         L = np.linalg.norm(d, axis=1)
-        cible = champ.arete_cible(mid, arete_min)
+        cible = champ.arete_cible(mid, arete_min, (pa, pb))
         # bissection de l'arête la plus longue (triangles de bonne forme)
         tl = L[inv]
         plus_longue = np.zeros(len(u), bool)
@@ -231,7 +269,7 @@ def sculpter(prims, reliefs, arete_min, rapport=None):
         # bornes : jamais plus d'un quart de l'épaisseur (rayon vers l'intérieur)
         if actif.any():
             i = np.flatnonzero(actif)
-            ep = surf.rayons(pos[i] - nrm[i] * 2e-5, -nrm[i])
+            ep = surf.rayons(pos[i] - nrm[i] * 2e-5, -nrm[i], sortie=True)
             lim = np.where(np.isfinite(ep), ep * .25, .002)
             h[i] = np.clip(h[i], -lim, lim)
         k = np.where(actif, h, 0) * bloc
@@ -275,28 +313,72 @@ def empreinte(*objs):
     return h.hexdigest()[:16]
 
 
+def lire_geo():
+    """Tous les fichiers data/reliefs-geo/<os>.json ; régénère index.json (liste lue par l'application)."""
+    noms = sorted(f[:-5] for f in os.listdir(GEO) if f.endswith('.json') and f != 'index.json')
+    geo_ = {k: json.load(open(os.path.join(GEO, k + '.json'), encoding='utf8')) for k in noms}
+    with open(os.path.join(GEO, 'index.json'), 'w', encoding='utf8', newline='\n') as f:
+        json.dump({'os': noms}, f)
+    return geo_
+
+
+def miroir_x(r):
+    """Copie d'un relief symétrisée (x -> -x)."""
+    x = lambda v: [-v[0]] + list(v[1:])
+    s = {k: v for k, v in r.items()}
+    for k in ('points', 'spheres'):
+        if k in s:
+            s[k] = [x(v) for v in s[k]]
+    if 'elements' in s:
+        s['elements'] = [miroir_x(e) for e in s['elements']]
+    return s
+
+
+def reliefs_du_maillage(geo_, info, noms):
+    """Reliefs qui s'appliquent à un maillage (noms : ses nœuds) : ceux dont les maillages (du relief s'il les
+    déclare, sinon de l'os) le citent. Un maillage médian (frontal, sphénoïde) qui reçoit un relief d'un os
+    pair (fosse temporale) le reçoit aussi en miroir, pour le côté droit."""
+    cles, ref, _ = info
+    median = not ref.endswith(('.l', '.r'))
+    rel = {}
+    for c in cles:
+        o = geo_[c]
+        for k, r in o['reliefs'].items():
+            if not set(r.get('maillages') or o.get('maillages_os') or o['maillages']) & noms:
+                continue
+            rel[f'{c}/{k}'] = r
+            if median and o['noeud'].endswith('.l'):
+                rel[f'{c}/{k}~'] = miroir_x(r)
+    return rel
+
+
 def cuire(qualite, geo_, details):
     cfg = QUALITES[qualite]
     js, b = cache_glb(qualite)
     W = glb.matrices_monde(js)
     zid = glb.noeuds_par_zid(js)
-    # maillage -> (os, nœud de référence, miroir)
+    # maillage -> (os qui le décrivent, nœud de référence, miroir). Les reliefs sont dans le repère monde du
+    # côté gauche : on préfère un nœud gauche ou médian ; un maillage propre au côté droit est mis en miroir.
     par_mesh = {}
-    for cle, o in geo_['os'].items():
+    for cle, o in geo_.items():
         for nom in o['maillages']:
             if nom not in zid:
                 print(f'  {qualite} : nœud absent {nom}')
                 continue
             m = js['nodes'][zid[nom]]['mesh']
-            miroir = nom != o['noeud'] and nom.endswith('.r') and o['noeud'].endswith('.l')
-            if m not in par_mesh or (par_mesh[m][2] and not miroir):
-                par_mesh[m] = (cle, nom, miroir)
+            cles, ref, miroir = par_mesh.get(m, ([], nom, nom.endswith('.r')))
+            if miroir and not nom.endswith('.r'):
+                ref, miroir = nom, False
+            par_mesh[m] = (cles + [cle] if cle not in cles else cles, ref, miroir)
+    noms_mesh = {}
+    for nom, n in zid.items():
+        noms_mesh.setdefault(js['nodes'][n].get('mesh'), set()).add(nom)
     sortie = []
     for m, mesh in enumerate(js['meshes']):
         prims = glb.primitives(js, b, m)
         for p, pd in zip(prims, mesh['primitives']):
             p['cartilage'] = 'artilage' in js['materials'][pd['material']]['name'] if pd.get('material') is not None else False
-        rel = geo_['os'][par_mesh[m][0]]['reliefs'] if m in par_mesh else {}
+        rel = reliefs_du_maillage(geo_, par_mesh[m], noms_mesh[m]) if m in par_mesh else {}
         rel_geo = {k: {kk: v for kk, v in r.items() if kk not in ('nom', 'parent', 'type')} for k, r in rel.items()}
         cle_cache = empreinte(*[p['pos'] for p in prims], rel_geo, cfg['arete_min'], par_mesh.get(m, ''))
         fic = os.path.join(ICI, 'cache', f'cuit-{qualite}-{m}.npz')
@@ -308,7 +390,7 @@ def cuire(qualite, geo_, details):
         rapport = [] if m in par_mesh else None
         rugs = [np.zeros(len(p['pos'])) for p in prims]
         if m in par_mesh:
-            cle, nom, miroir = par_mesh[m]
+            _, nom, miroir = par_mesh[m]
             M = W[zid[nom]].copy()
             if miroir:
                 M = np.diag([-1., 1, 1, 1]) @ M
@@ -336,7 +418,7 @@ def cuire(qualite, geo_, details):
             n = len(p['pos'])
             res.append(dict(pos=p['pos'], nrm=p['nrm'], idx=p['idx'], uv=np.c_[cv[o:o + n], rg]))
             o += n
-        if rapport is not None and (not details or par_mesh[m][0] in details):
+        if rapport is not None and (not details or set(par_mesh[m][0]) & set(details)):
             print(f'  {qualite} maillage {m} ({par_mesh[m][1]}) :')
             print('\n'.join(rapport))
         np.savez_compressed(fic, cle=cle_cache, prims=np.array(res, dtype=object))
@@ -359,8 +441,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--os', action='append', help='afficher le compte rendu de cet os (répétable)')
     ap.add_argument('--qualite', choices=list(QUALITES), action='append', help='models ou lite (défaut : les deux)')
+    ap.add_argument('--tout', action='store_true', help='vider le cache et tout recuire depuis origine/ (fusion)')
     args = ap.parse_args()
-    geo_ = json.load(open(os.path.join(RACINE, 'data', 'reliefs-geo.json'), encoding='utf8'))
+    t0 = time.time()
+    if args.tout:
+        cache = os.path.join(ICI, 'cache')
+        for f in os.listdir(cache) if os.path.isdir(cache) else []:
+            if f.startswith('cuit-') or f.endswith('.glb'):
+                os.remove(os.path.join(cache, f))
+    geo_ = lire_geo()
     for q in args.qualite or list(QUALITES):
         n = cuire(q, geo_, args.os)
         if q == 'models':
@@ -373,6 +462,10 @@ def main():
             if ancien != n:
                 txt = txt.replace('"bytes":[%d]' % ancien, '"bytes":[%d]' % n, 1)
                 open(ip, 'w', encoding='utf8').write(txt)
+    print(f'{len(geo_)} os à reliefs, {time.time() - t0:.0f} s')
+    if not args.tout:
+        print('Test local : ne pas commiter models/, lite/, data/index.json ni data/reliefs-geo/index.json '
+              '(régénérés par cuire.py --tout à la fusion).')
 
 
 if __name__ == '__main__':
