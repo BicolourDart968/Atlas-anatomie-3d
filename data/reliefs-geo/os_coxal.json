@@ -1,0 +1,1150 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Hip bone.l",
+ "maillages": [
+  "Hip bone.l",
+  "Hip bone.r"
+ ],
+ "reliefs": {
+  "crete_iliaque": {
+   "largeur": 0.013,
+   "hauteur": 0.002,
+   "forme": "courbe",
+   "points": [
+    [
+     0.12026,
+     0.95366,
+     0.05456
+    ],
+    [
+     0.123,
+     0.96851,
+     0.04277
+    ],
+    [
+     0.12423,
+     0.98164,
+     0.03089
+    ],
+    [
+     0.1239,
+     0.99194,
+     0.01881
+    ],
+    [
+     0.12108,
+     1.0001,
+     0.00694
+    ],
+    [
+     0.11553,
+     1.00629,
+     -0.00503
+    ],
+    [
+     0.1064,
+     1.01021,
+     -0.01684
+    ],
+    [
+     0.09366,
+     1.01097,
+     -0.02846
+    ],
+    [
+     0.08064,
+     1.00738,
+     -0.0416
+    ],
+    [
+     0.06849,
+     0.99892,
+     -0.05296
+    ],
+    [
+     0.06014,
+     0.98805,
+     -0.06472
+    ],
+    [
+     0.05332,
+     0.9764,
+     -0.07728
+    ],
+    [
+     0.04626,
+     0.95946,
+     -0.08678
+    ]
+   ],
+   "type": "crete",
+   "nom": "crête iliaque",
+   "parent": null
+  },
+  "tubercule_gluteal": {
+   "hauteur": 0.0022,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.12973,
+     0.98613,
+     0.02093,
+     0.01
+    ]
+   ],
+   "rugosite": 0.3,
+   "type": "tubercule",
+   "nom": "tubercule glutéal de Buisson",
+   "parent": "crete_iliaque"
+  },
+  "eias": {
+   "hauteur": 0.0015,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.12026,
+     0.95366,
+     0.05456,
+     0.008
+    ]
+   ],
+   "type": "epine",
+   "nom": "épine iliaque antéro-supérieure",
+   "parent": null
+  },
+  "eiai": {
+   "hauteur": 0.0015,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.09638,
+     0.90326,
+     0.03019,
+     0.008
+    ]
+   ],
+   "type": "epine",
+   "nom": "épine iliaque antéro-inférieure",
+   "parent": null
+  },
+  "eips": {
+   "hauteur": 0.0015,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.04626,
+     0.95946,
+     -0.08678,
+     0.008
+    ]
+   ],
+   "type": "epine",
+   "nom": "épine iliaque postéro-supérieure",
+   "parent": null
+  },
+  "eipi": {
+   "hauteur": 0.001,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.04872,
+     0.9196,
+     -0.06053,
+     0.006
+    ]
+   ],
+   "type": "epine",
+   "nom": "épine iliaque postéro-inférieure",
+   "parent": null
+  },
+  "surface_gluteale": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.0995,
+     0.891,
+     0.004,
+     0.008
+    ],
+    [
+     0.09595,
+     0.893,
+     -0.014,
+     0.008
+    ],
+    [
+     0.12567,
+     0.955,
+     0.044,
+     0.008
+    ],
+    [
+     0.13235,
+     0.97,
+     0.03,
+     0.008
+    ]
+   ],
+   "type": "fosse",
+   "nom": "surface glutéale",
+   "parent": null
+  },
+  "ligne_gluteale_anterieure": {
+   "largeur": 0.006,
+   "hauteur": 0.0011,
+   "forme": "courbe",
+   "points": [
+    [
+     0.13117,
+     0.98617,
+     0.01702
+    ],
+    [
+     0.13409,
+     0.97963,
+     0.01286
+    ],
+    [
+     0.12878,
+     0.9731,
+     0.0087
+    ],
+    [
+     0.12365,
+     0.96928,
+     0.0042
+    ],
+    [
+     0.1173,
+     0.96602,
+     -0.00037
+    ],
+    [
+     0.11253,
+     0.96276,
+     -0.00494
+    ],
+    [
+     0.10492,
+     0.95936,
+     -0.00912
+    ],
+    [
+     0.09896,
+     0.95591,
+     -0.01319
+    ],
+    [
+     0.09407,
+     0.95247,
+     -0.01726
+    ],
+    [
+     0.08908,
+     0.94848,
+     -0.02129
+    ],
+    [
+     0.08396,
+     0.94408,
+     -0.02529
+    ],
+    [
+     0.07869,
+     0.93955,
+     -0.02931
+    ],
+    [
+     0.07641,
+     0.93343,
+     -0.0336
+    ],
+    [
+     0.07305,
+     0.92725,
+     -0.03722
+    ],
+    [
+     0.06901,
+     0.921,
+     -0.04
+    ]
+   ],
+   "type": "ligne",
+   "nom": "ligne glutéale antérieure",
+   "parent": null
+  },
+  "ligne_gluteale_posterieure": {
+   "largeur": 0.006,
+   "hauteur": 0.0011,
+   "forme": "courbe",
+   "points": [
+    [
+     0.06856,
+     0.9876,
+     -0.05762
+    ],
+    [
+     0.06649,
+     0.98039,
+     -0.05909
+    ],
+    [
+     0.06516,
+     0.97318,
+     -0.06056
+    ],
+    [
+     0.0655,
+     0.96577,
+     -0.061
+    ],
+    [
+     0.06591,
+     0.95828,
+     -0.061
+    ],
+    [
+     0.0664,
+     0.9508,
+     -0.06056
+    ],
+    [
+     0.06548,
+     0.94333,
+     -0.06002
+    ],
+    [
+     0.0644,
+     0.93604,
+     -0.05884
+    ],
+    [
+     0.06285,
+     0.92888,
+     -0.05729
+    ],
+    [
+     0.06069,
+     0.922,
+     -0.055
+    ]
+   ],
+   "type": "ligne",
+   "nom": "ligne glutéale postérieure",
+   "parent": null
+  },
+  "ligne_gluteale_inferieure": {
+   "largeur": 0.006,
+   "hauteur": 0.001,
+   "forme": "courbe",
+   "points": [
+    [
+     0.10311,
+     0.89926,
+     0.02219
+    ],
+    [
+     0.10242,
+     0.90154,
+     0.01476
+    ],
+    [
+     0.10201,
+     0.90368,
+     0.00729
+    ],
+    [
+     0.10142,
+     0.90556,
+     -0.00024
+    ],
+    [
+     0.09864,
+     0.90639,
+     -0.00669
+    ],
+    [
+     0.09295,
+     0.9069,
+     -0.01281
+    ],
+    [
+     0.08695,
+     0.90745,
+     -0.01849
+    ],
+    [
+     0.08162,
+     0.90802,
+     -0.02405
+    ],
+    [
+     0.07597,
+     0.91,
+     -0.029
+    ]
+   ],
+   "type": "ligne",
+   "nom": "ligne glutéale inférieure",
+   "parent": null
+  },
+  "surface_gluteale_anterieure": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.11753,
+     0.95,
+     0.02,
+     0.013
+    ],
+    [
+     0.10743,
+     0.935,
+     0.0,
+     0.013
+    ],
+    [
+     0.08392,
+     0.921,
+     -0.02,
+     0.013
+    ],
+    [
+     0.11816,
+     0.937,
+     0.036,
+     0.013
+    ]
+   ],
+   "type": "fosse",
+   "nom": "surface glutéale antérieure",
+   "parent": null
+  },
+  "surface_gluteale_moyenne": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.07693,
+     0.975,
+     -0.04,
+     0.013
+    ],
+    [
+     0.07116,
+     0.951,
+     -0.046,
+     0.013
+    ],
+    [
+     0.1013,
+     0.987,
+     -0.022,
+     0.013
+    ],
+    [
+     0.06714,
+     0.932,
+     -0.05,
+     0.013
+    ]
+   ],
+   "type": "fosse",
+   "nom": "surface glutéale moyenne",
+   "parent": null
+  },
+  "surface_gluteale_posterieure": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.06506,
+     0.965,
+     -0.073,
+     0.011
+    ],
+    [
+     0.06439,
+     0.948,
+     -0.068,
+     0.011
+    ]
+   ],
+   "type": "fosse",
+   "nom": "surface glutéale postérieure",
+   "parent": null
+  },
+  "acetabulum": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.09365,
+     0.8508,
+     -0.00029,
+     0.0303
+    ]
+   ],
+   "type": "fosse",
+   "nom": "acétabulum",
+   "parent": null
+  },
+  "facies_lunata": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.09589,
+     0.88237,
+     0.00651,
+     0.007
+    ],
+    [
+     0.08053,
+     0.87478,
+     0.01468,
+     0.007
+    ],
+    [
+     0.06728,
+     0.86887,
+     0.00818,
+     0.007
+    ],
+    [
+     0.06287,
+     0.8531,
+     0.00978,
+     0.007
+    ],
+    [
+     0.06739,
+     0.8565,
+     -0.01794,
+     0.007
+    ],
+    [
+     0.07617,
+     0.85941,
+     -0.02541,
+     0.007
+    ],
+    [
+     0.08572,
+     0.86906,
+     -0.0266,
+     0.007
+    ],
+    [
+     0.0901,
+     0.87913,
+     -0.01698,
+     0.007
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "faciès lunata",
+   "parent": "acetabulum"
+  },
+  "fosse_acetabulaire": {
+   "hauteur": -0.0012,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.06496,
+     0.87328,
+     -0.01468,
+     0.009
+    ]
+   ],
+   "rugosite": 0.4,
+   "type": "fosse",
+   "nom": "fosse acétabulaire",
+   "parent": "acetabulum"
+  },
+  "incisure_acetabulaire": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.05684,
+     0.85151,
+     0.00318,
+     0.009
+    ]
+   ],
+   "type": "incisure",
+   "nom": "incisure acétabulaire",
+   "parent": "acetabulum"
+  },
+  "bord_acetabulaire": {
+   "largeur": 0.009,
+   "hauteur": 0.0018,
+   "forme": "courbe",
+   "points": [
+    [
+     0.06366,
+     0.84112,
+     -0.01791
+    ],
+    [
+     0.07069,
+     0.84149,
+     -0.02564
+    ],
+    [
+     0.07758,
+     0.84796,
+     -0.03268
+    ],
+    [
+     0.08341,
+     0.85626,
+     -0.03521
+    ],
+    [
+     0.08682,
+     0.86446,
+     -0.03377
+    ],
+    [
+     0.09055,
+     0.87477,
+     -0.02963
+    ],
+    [
+     0.09551,
+     0.88154,
+     -0.02217
+    ],
+    [
+     0.09948,
+     0.88503,
+     -0.01549
+    ],
+    [
+     0.1009,
+     0.88898,
+     0.00198
+    ],
+    [
+     0.09813,
+     0.88551,
+     0.01156
+    ],
+    [
+     0.09508,
+     0.88226,
+     0.01551
+    ],
+    [
+     0.09142,
+     0.88097,
+     0.01858
+    ],
+    [
+     0.07784,
+     0.87148,
+     0.02251
+    ],
+    [
+     0.07477,
+     0.86662,
+     0.02368
+    ],
+    [
+     0.0694,
+     0.85577,
+     0.02175
+    ],
+    [
+     0.06592,
+     0.85198,
+     0.01773
+    ]
+   ],
+   "type": "crete",
+   "nom": "bord acétabulaire",
+   "parent": null
+  },
+  "foramen_obture": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.03312,
+     0.828,
+     0.0059,
+     0.022
+    ]
+   ],
+   "type": "foramen",
+   "nom": "foramen obturé",
+   "parent": null
+  },
+  "canal_obturateur": {
+   "largeur": 0.006,
+   "hauteur": -0.0009,
+   "forme": "courbe",
+   "points": [
+    [
+     0.05416,
+     0.84876,
+     -0.00256
+    ],
+    [
+     0.05566,
+     0.8503,
+     0.00347
+    ],
+    [
+     0.05943,
+     0.84893,
+     0.01468
+    ],
+    [
+     0.03692,
+     0.84832,
+     0.0208
+    ]
+   ],
+   "type": "sillon",
+   "nom": "canal obturateur",
+   "parent": "foramen_obture"
+  },
+  "corps_pubis": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.02025,
+     0.8537,
+     0.04156,
+     0.014
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "corps du pubis",
+   "parent": null
+  },
+  "surface_symphysaire": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.00852,
+     0.84703,
+     0.04707,
+     0.01
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "surface symphysaire",
+   "parent": "corps_pubis"
+  },
+  "tubercule_pubien": {
+   "hauteur": 0.0022,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.02583,
+     0.8469,
+     0.05134,
+     0.006
+    ]
+   ],
+   "type": "tubercule",
+   "nom": "tubercule pubien",
+   "parent": null
+  },
+  "pecten": {
+   "largeur": 0.006,
+   "hauteur": 0.0015,
+   "forme": "courbe",
+   "points": [
+    [
+     0.06677,
+     0.88653,
+     0.01811
+    ],
+    [
+     0.0504,
+     0.87755,
+     0.01273
+    ],
+    [
+     0.04635,
+     0.87075,
+     0.02574
+    ],
+    [
+     0.03522,
+     0.85893,
+     0.02457
+    ],
+    [
+     0.02545,
+     0.85358,
+     0.03267
+    ],
+    [
+     0.02583,
+     0.8469,
+     0.05134
+    ]
+   ],
+   "type": "crete",
+   "nom": "pecten du pubis",
+   "parent": null
+  },
+  "eminence_ilio_pubienne": {
+   "hauteur": 0.0012,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.06453,
+     0.88665,
+     0.01686,
+     0.009
+    ]
+   ],
+   "type": "tubercule",
+   "nom": "éminence ilio-pubienne",
+   "parent": null
+  },
+  "branche_superieure_pubis": {
+   "largeur": 0.02,
+   "hauteur": 0,
+   "forme": "courbe",
+   "points": [
+    [
+     0.06797,
+     0.86702,
+     0.01381
+    ],
+    [
+     0.05543,
+     0.85701,
+     0.01581
+    ],
+    [
+     0.04648,
+     0.85838,
+     0.02615
+    ],
+    [
+     0.03408,
+     0.84914,
+     0.02856
+    ],
+    [
+     0.02472,
+     0.8454,
+     0.037
+    ]
+   ],
+   "selection_seule": true,
+   "type": "crete",
+   "nom": "branche supérieure du pubis",
+   "parent": null
+  },
+  "branche_ischio_pubienne": {
+   "largeur": 0.018,
+   "hauteur": 0,
+   "forme": "courbe",
+   "points": [
+    [
+     0.01316,
+     0.81761,
+     0.0196
+    ],
+    [
+     0.01861,
+     0.81252,
+     0.0092
+    ],
+    [
+     0.02527,
+     0.80869,
+     -0.0012
+    ],
+    [
+     0.03069,
+     0.80982,
+     -0.0116
+    ],
+    [
+     0.03462,
+     0.80696,
+     -0.022
+    ]
+   ],
+   "selection_seule": true,
+   "type": "crete",
+   "nom": "branche du pubis et de l'ischium",
+   "parent": null
+  },
+  "tuberosite_ischiatique": {
+   "largeur": 0.012,
+   "hauteur": 0.0016,
+   "rugosite": 0.8,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.05649,
+     0.80892,
+     -0.05267,
+     0.013
+    ],
+    [
+     0.06245,
+     0.82573,
+     -0.05809,
+     0.011
+    ]
+   ],
+   "type": "tuberosite",
+   "nom": "tubérosité ischiatique",
+   "parent": null
+  },
+  "epine_sciatique": {
+   "hauteur": 0.0012,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.04378,
+     0.86632,
+     -0.05271,
+     0.006
+    ]
+   ],
+   "type": "epine",
+   "nom": "épine sciatique",
+   "parent": null
+  },
+  "grande_echancrure": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.05524,
+     0.884,
+     -0.04189,
+     0.008
+    ],
+    [
+     0.06338,
+     0.893,
+     -0.03825,
+     0.008
+    ],
+    [
+     0.06738,
+     0.902,
+     -0.0343,
+     0.008
+    ],
+    [
+     0.06601,
+     0.91,
+     -0.03256,
+     0.008
+    ],
+    [
+     0.05,
+     0.91452,
+     -0.04765,
+     0.008
+    ]
+   ],
+   "type": "incisure",
+   "nom": "grande échancrure sciatique",
+   "parent": null
+  },
+  "petite_echancrure": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.05608,
+     0.856,
+     -0.04885,
+     0.007
+    ]
+   ],
+   "type": "incisure",
+   "nom": "petite échancrure sciatique",
+   "parent": null
+  },
+  "fosse_iliaque": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.11114,
+     0.96,
+     0.015,
+     0.016
+    ],
+    [
+     0.10582,
+     0.975,
+     -0.005,
+     0.016
+    ],
+    [
+     0.11044,
+     0.945,
+     0.03,
+     0.016
+    ],
+    [
+     0.09643,
+     0.94,
+     0.0,
+     0.016
+    ],
+    [
+     0.11978,
+     0.972,
+     0.035,
+     0.016
+    ]
+   ],
+   "type": "fosse",
+   "nom": "fosse iliaque",
+   "parent": null
+  },
+  "ligne_arquee": {
+   "largeur": 0.007,
+   "hauteur": 0.0015,
+   "forme": "courbe",
+   "points": [
+    [
+     0.05495,
+     0.92018,
+     -0.02178
+    ],
+    [
+     0.05784,
+     0.91557,
+     -0.01576
+    ],
+    [
+     0.0605,
+     0.90996,
+     -0.01038
+    ],
+    [
+     0.06305,
+     0.90543,
+     -0.0042
+    ],
+    [
+     0.06324,
+     0.90083,
+     0.00107
+    ],
+    [
+     0.06459,
+     0.89693,
+     0.0069
+    ],
+    [
+     0.06484,
+     0.89174,
+     0.01176
+    ],
+    [
+     0.06656,
+     0.88729,
+     0.01722
+    ]
+   ],
+   "type": "ligne",
+   "nom": "ligne arquée",
+   "parent": null
+  },
+  "surface_quadrilatere": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.05684,
+     0.888,
+     -0.015,
+     0.013
+    ],
+    [
+     0.05314,
+     0.874,
+     -0.022,
+     0.013
+    ],
+    [
+     0.05233,
+     0.878,
+     -0.003,
+     0.013
+    ]
+   ],
+   "type": "fosse",
+   "nom": "surface quadrilatère",
+   "parent": null
+  },
+  "tuberosite_iliaque": {
+   "largeur": 0.012,
+   "hauteur": 0.0012,
+   "rugosite": 0.7,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.03744,
+     0.955,
+     -0.072,
+     0.011
+    ],
+    [
+     0.048,
+     0.97,
+     -0.063,
+     0.011
+    ]
+   ],
+   "type": "tuberosite",
+   "nom": "tubérosité iliaque",
+   "parent": null
+  },
+  "surface_auriculaire": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.04513,
+     0.92195,
+     -0.04547,
+     0.01
+    ],
+    [
+     0.0592,
+     0.9309,
+     -0.02732,
+     0.01
+    ],
+    [
+     0.0547,
+     0.9503,
+     -0.04464,
+     0.01
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "surface auriculaire",
+   "parent": null
+  }
+ }
+}
