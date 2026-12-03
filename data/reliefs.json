@@ -5433,8 +5433,7 @@
       {
        "type": "fait_partie_de",
        "cibles": [
-        "tubercule_anterieur_transverse",
-        "tubercule_posterieur_transverse"
+        "vertebre_type/processus_transverse"
        ]
       }
      ],
