@@ -8055,14 +8055,7 @@
       "intensite": "nette",
       "description": "coin épais qui porte la cavité glénoïde"
      },
-     "relations": [
-      {
-       "type": "fait_partie_de",
-       "cibles": [
-        "cavite_glenoide"
-       ]
-      }
-     ],
+     "relations": [],
      "repere_existant": {
       "landmark": 541,
       "nom": "Angle latéral de la scapula"
@@ -8236,6 +8229,12 @@
       "description": "surface articulaire peu profonde en poire"
      },
      "relations": [
+      {
+       "type": "fait_partie_de",
+       "cibles": [
+        "angle_lateral_scapula"
+       ]
+      },
       {
        "type": "s_articule_avec",
        "cibles": [

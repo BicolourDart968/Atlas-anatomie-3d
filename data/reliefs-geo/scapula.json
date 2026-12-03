@@ -504,7 +504,7 @@
    ],
    "type": "processus",
    "nom": "angle latéral",
-   "parent": "cavite_glenoide"
+   "parent": null
   },
   "col_scapula": {
    "largeur": 0.006,
@@ -998,7 +998,7 @@
    ],
    "type": "surface_articulaire",
    "nom": "cavité glénoïde",
-   "parent": null
+   "parent": "angle_lateral_scapula"
   },
   "bourrelet_glenoidal": {
    "largeur": 0.004,
