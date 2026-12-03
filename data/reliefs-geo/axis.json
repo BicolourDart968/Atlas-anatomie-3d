@@ -1,0 +1,290 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Axis (C2)",
+ "maillages": [
+  "Axis (C2)"
+ ],
+ "reliefs": {
+  "dent": {
+   "hauteur": 0,
+   "elements": [
+    {
+     "forme": "zone",
+     "spheres": [
+      [
+       2e-05,
+       1.53689,
+       -0.00816,
+       0.0085
+      ],
+      [
+       2e-05,
+       1.5402,
+       -0.00699,
+       0.0074
+      ],
+      [
+       6e-05,
+       1.54343,
+       -0.00716,
+       0.0081
+      ],
+      [
+       0.0,
+       1.5466,
+       -0.00822,
+       0.0086
+      ],
+      [
+       2e-05,
+       1.54973,
+       -0.00979,
+       0.0058
+      ]
+     ]
+    }
+   ],
+   "type": "processus",
+   "nom": "processus odontoïde",
+   "parent": null
+  },
+  "facette_articulaire_anterieure_dent": {
+   "hauteur": 0,
+   "elements": [
+    {
+     "forme": "zone",
+     "spheres": [
+      [
+       2e-05,
+       1.54415,
+       -0.00944,
+       0.0081
+      ]
+     ]
+    }
+   ],
+   "type": "surface_articulaire",
+   "nom": "surface articulaire antérieure",
+   "parent": "dent"
+  },
+  "col_dent": {
+   "largeur": 0.003,
+   "hauteur": -0.0004,
+   "elements": [
+    {
+     "forme": "courbe",
+     "points": [
+      [
+       2e-05,
+       1.5402,
+       -0.00242
+      ],
+      [
+       -0.00181,
+       1.5402,
+       -0.00384
+      ],
+      [
+       -0.00349,
+       1.5402,
+       -0.00497
+      ],
+      [
+       -0.00444,
+       1.5402,
+       -0.00699
+      ],
+      [
+       -0.00424,
+       1.5402,
+       -0.00945
+      ],
+      [
+       -0.00288,
+       1.5402,
+       -0.012
+      ],
+      [
+       2e-05,
+       1.5402,
+       -0.01312
+      ],
+      [
+       0.00291,
+       1.5402,
+       -0.012
+      ],
+      [
+       0.00427,
+       1.5402,
+       -0.00945
+      ],
+      [
+       0.00448,
+       1.5402,
+       -0.00699
+      ],
+      [
+       0.00352,
+       1.5402,
+       -0.00497
+      ],
+      [
+       0.00184,
+       1.5402,
+       -0.00384
+      ],
+      [
+       2e-05,
+       1.5402,
+       -0.00242
+      ]
+     ]
+    }
+   ],
+   "type": "sillon",
+   "nom": "col de la dent",
+   "parent": "dent"
+  },
+  "processus_articulaire_superieur_axis": {
+   "hauteur": 0,
+   "elements": [
+    {
+     "forme": "zone",
+     "spheres": [
+      [
+       0.01502,
+       1.53214,
+       -0.01114,
+       0.0114
+      ]
+     ]
+    },
+    {
+     "forme": "zone",
+     "spheres": [
+      [
+       -0.01502,
+       1.53214,
+       -0.01114,
+       0.0114
+      ]
+     ]
+    }
+   ],
+   "type": "surface_articulaire",
+   "nom": "processus articulaire supérieur",
+   "parent": null
+  },
+  "processus_articulaire_inferieur_axis": {
+   "hauteur": 0,
+   "elements": [
+    {
+     "forme": "zone",
+     "spheres": [
+      [
+       0.01945,
+       1.52025,
+       -0.02594,
+       0.0089
+      ]
+     ]
+    },
+    {
+     "forme": "zone",
+     "spheres": [
+      [
+       -0.01945,
+       1.52025,
+       -0.02594,
+       0.0089
+      ]
+     ]
+    }
+   ],
+   "type": "surface_articulaire",
+   "nom": "processus articulaire inférieur",
+   "parent": null
+  },
+  "processus_epineux_axis": {
+   "hauteur": 0,
+   "elements": [
+    {
+     "forme": "zone",
+     "spheres": [
+      [
+       0.00025,
+       1.51894,
+       -0.0399,
+       0.0077
+      ],
+      [
+       0.00019,
+       1.51738,
+       -0.04215,
+       0.0082
+      ],
+      [
+       3e-05,
+       1.51588,
+       -0.04443,
+       0.0087
+      ],
+      [
+       -0.00026,
+       1.51355,
+       -0.04622,
+       0.0072
+      ],
+      [
+       2e-05,
+       1.51186,
+       -0.04837,
+       0.0058
+      ],
+      [
+       4e-05,
+       1.51032,
+       -0.05063,
+       0.0046
+      ]
+     ]
+    }
+   ],
+   "type": "processus",
+   "nom": "processus épineux",
+   "parent": null
+  },
+  "foramen_transversaire_axis": {
+   "hauteur": 0,
+   "elements": [
+    {
+     "forme": "zone",
+     "spheres": [
+      [
+       0.02051,
+       1.52295,
+       -0.01302,
+       0.0031
+      ]
+     ]
+    },
+    {
+     "forme": "zone",
+     "spheres": [
+      [
+       -0.02051,
+       1.52295,
+       -0.01302,
+       0.0031
+      ]
+     ]
+    }
+   ],
+   "type": "foramen",
+   "nom": "foramen transversaire",
+   "parent": null
+  }
+ }
+}
