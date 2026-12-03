@@ -25,15 +25,16 @@ def placer(js, b):
     theta = lambda ti: float(np.polyval(fit, ti))
     rayon = lambda ti: float(np.linalg.norm((o.au_angle(ti, theta(ti)) - o.centre(ti)) - ((o.au_angle(ti, theta(ti)) - o.centre(ti)) @ o.a) * o.a))
     tl = np.linspace(.30, .70, 9)
-    out['ligne_apre'] = courbe([o.au_angle(ti, theta(ti)) for ti in tl], largeur=.016, hauteur=.002)
+    # Crête saillante : profil de 13 mm portant les deux lèvres ; l'interstice creuse le sommet entre elles.
+    out['ligne_apre'] = courbe([o.au_angle(ti, theta(ti)) for ti in tl], largeur=.013, hauteur=.0036)
     out['interstice_ligne_apre'] = courbe([o.au_angle(ti, theta(ti)) for ti in np.linspace(.33, .67, 7)],
-                                          largeur=.003, hauteur=-.00025)
-    # lèvres : écart de 6 mm au milieu, 10 mm aux extrémités
+                                          largeur=.004, hauteur=-.0013)
+    # lèvres : écart de 7 mm au milieu, 11 mm aux extrémités
     ecart = lambda ti: .007 + .004 * ((ti - .5) / .2) ** 2
     dth = lambda ti: np.degrees(ecart(ti) / 2 / rayon(ti))
     tl2 = np.linspace(.31, .69, 9)
-    out['levre_mediale'] = courbe([o.au_angle(ti, theta(ti) + dth(ti)) for ti in tl2], largeur=.004, hauteur=.0006)
-    out['levre_laterale'] = courbe([o.au_angle(ti, theta(ti) - dth(ti)) for ti in tl2], largeur=.004, hauteur=.0006)
+    out['levre_mediale'] = courbe([o.au_angle(ti, theta(ti) + dth(ti)) for ti in tl2], largeur=.005, hauteur=.0014)
+    out['levre_laterale'] = courbe([o.au_angle(ti, theta(ti) - dth(ti)) for ti in tl2], largeur=.005, hauteur=.0014)
 
     # Extrémité proximale : petit et grand trochanters, tête.
     hautes = os_ & (t > .72) & (t < .88)
@@ -73,40 +74,40 @@ def placer(js, b):
         tg_th.append(g[m][rs[m].argmax()])
     f2 = np.polyfit(tg_t, tg_th, 2)
     out['tuberosite_gluteale'] = courbe([o.au_angle(ti, np.polyval(f2, ti)) for ti in np.linspace(.65, .83, 7)],
-                                        largeur=.012, hauteur=.0012, rugosite=.6)
+                                        largeur=.014, hauteur=.0026, rugosite=.7)
     # Ligne pectinée : du haut de la ligne âpre vers la base du petit trochanter.
     tp = np.linspace(.66, t_lt - .035, 6)
     thp = np.interp(tp, [.66, t_lt - .035], [theta(.66) + dth(.66) * .5, th_lt - 12])
     out['ligne_pectinee'] = courbe(o.suivre([o.au_angle(a_, b_) for a_, b_ in zip(tp, thp)], .003),
-                                   largeur=.004, hauteur=.0007)
+                                   largeur=.005, hauteur=.0011)
     # Crête médiale (ligne spirale) : de la lèvre médiale, sous le petit trochanter, vers l'avant.
     tsp = [.66, .70, .735, t_lt - .035, t_lt - .02, t_lt - .005]
     thsp = [theta(.66) + dth(.66) + 4, 40, 75, 105, 135, 160]
     spir = [o.au_angle(a_, b_) for a_, b_ in zip(tsp, thsp)]
-    out['crete_mediale_spirale'] = courbe(spir, largeur=.004, hauteur=.0006)
+    out['crete_mediale_spirale'] = courbe(spir, largeur=.005, hauteur=.0011)
     # Ligne intertrochantérique : du tubercule antéro-supérieur du grand trochanter au bout de la spirale.
     lit = [gt_ant + (spir[-1] - gt_ant) * f for f in np.linspace(0, 1, 6)]
     lit = [o.tir(p - o.post * .06, o.post) for p in lit]
-    out['ligne_intertrochanterique'] = courbe(o.suivre(lit, .005), largeur=.004, hauteur=.0007)
+    out['ligne_intertrochanterique'] = courbe(o.suivre(lit, .005), largeur=.005, hauteur=.001)
     # Crête intertrochantérique : de l'angle postéro-supérieur du grand trochanter au petit trochanter.
     cit = [gt_post + (lt - gt_post) * f for f in np.linspace(0, .92, 7)]
     cit = [o.tir(p + o.post * .06, -o.post) for p in cit]
-    out['crete_intertrochanterique'] = courbe(o.suivre(cit, .006), largeur=.008, hauteur=.0012)
+    out['crete_intertrochanterique'] = courbe(o.suivre(cit, .006), largeur=.011, hauteur=.0026)
     # Fosse trochantérique : creux le plus marqué de la face médiale du grand trochanter.
     cav = geo.cavite(P, o.S.vn, .008)
     fm = os_ & (t > .86) & ((P - o.c0) @ lat > ((C - o.c0) @ lat) + .02) & ((P - gt_c) @ o.post > -.01)
     i = np.flatnonzero(fm)
     ft = P[i[cav[i].argmax()]]
-    out['fosse_trochanterique'] = zone([(ft, .007)], hauteur=-.0015)
+    out['fosse_trochanterique'] = zone([(ft, .0085)], hauteur=-.0026)
 
     # Extrémité distale.
     epi_m = o.extreme(os_ & (t < .14), o.med)
     epi_l = o.extreme(os_ & (t < .14), lat)
-    out['epicondyle_medial_femur'] = zone([(epi_m, .010)], hauteur=.0008)
-    out['epicondyle_lateral_femur'] = zone([(epi_l, .008)], hauteur=.0008)
+    out['epicondyle_medial_femur'] = zone([(epi_m, .011)], hauteur=.0012)
+    out['epicondyle_lateral_femur'] = zone([(epi_l, .009)], hauteur=.0012)
     t_em = float(((epi_m - o.c0) @ o.a - o.smin) / o.L)
     tad = o.extreme(os_ & (t > t_em + .025) & (t < t_em + .06), geo.unit(o.med + .35 * o.post))
-    out['tubercule_adducteur'] = zone([(tad, .006)], hauteur=.0012)
+    out['tubercule_adducteur'] = zone([(tad, .007)], hauteur=.0018)
     # Lignes supracondylaires : arêtes postéro-médiale et postéro-latérale de la diaphyse distale
     # (maxima locaux du rayon), depuis le bas des lèvres.
     t_ad = float(((tad - o.c0) @ o.a - o.smin) / o.L)
@@ -125,8 +126,8 @@ def placer(js, b):
         pts = [o.au_angle(ti, np.polyval(f3, ti) if ti < .27 else np.interp(ti, [.27, .32], [np.polyval(f3, .27), th_haut]))
                for ti in np.linspace(tbas, .32, 7)]
         sc[nom] = pts
-    out['ligne_supracondylaire_mediale'] = courbe([tad + (sc['mediale'][0] - tad) * .25] + sc['mediale'], largeur=.004, hauteur=.0006)
-    out['ligne_supracondylaire_laterale'] = courbe(sc['laterale'], largeur=.004, hauteur=.0006)
+    out['ligne_supracondylaire_mediale'] = courbe([tad + (sc['mediale'][0] - tad) * .25] + sc['mediale'], largeur=.005, hauteur=.0009)
+    out['ligne_supracondylaire_laterale'] = courbe(sc['laterale'], largeur=.005, hauteur=.0009)
     # Fosse intercondylaire : entre les condyles, en arrière et en bas (sommets d'os entre les deux cartilages).
     cb = cart & (t < .15)
     trochlee = cb & ((P - o.c0) @ o.post < -.005) & (t > .04)
@@ -143,13 +144,13 @@ def placer(js, b):
     for ti in (t_haut_fosse - .012, t_haut_fosse - .035):
         c = o.centre(ti) + o.med * (m_n - (o.centre(ti) - o.c0) @ o.med)
         f_pts.append(o.tir(c + o.post * .08, -o.post))
-    out['fosse_intercondylaire'] = zone([(f_pts[0], .008), (f_pts[1], .009)], hauteur=-.0008)
+    out['fosse_intercondylaire'] = zone([(f_pts[0], .008), (f_pts[1], .009)], hauteur=-.0016)
     li = []
     for dm in (-.011, 0, .011):
         ti = t_haut_fosse + .004
         c = o.centre(ti) + o.med * (m_n + dm - (o.centre(ti) - o.c0) @ o.med)
         li.append(o.tir(c + o.post * .08, -o.post))
-    out['ligne_intercondylaire'] = courbe(o.suivre(li, .004), largeur=.004, hauteur=.0006)
+    out['ligne_intercondylaire'] = courbe(o.suivre(li, .004), largeur=.005, hauteur=.0009)
     # Surface poplitée : entre les lignes supracondylaires, au-dessus de la ligne intercondylaire.
     sp = []
     for ti in np.linspace(t_haut_fosse + .03, .25, 3):

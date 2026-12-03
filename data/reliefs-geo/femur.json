@@ -81,14 +81,14 @@
    "parent": null
   },
   "fosse_trochanterique": {
-   "hauteur": -0.0015,
+   "hauteur": -0.0026,
    "forme": "zone",
    "spheres": [
     [
      0.11467,
      0.84013,
      -0.01993,
-     0.007
+     0.0085
     ]
    ],
    "type": "fosse",
@@ -112,8 +112,8 @@
    "parent": null
   },
   "ligne_intertrochanterique": {
-   "largeur": 0.004,
-   "hauteur": 0.0007,
+   "largeur": 0.005,
+   "hauteur": 0.001,
    "forme": "courbe",
    "points": [
     [
@@ -152,8 +152,8 @@
    "parent": null
   },
   "crete_intertrochanterique": {
-   "largeur": 0.008,
-   "hauteur": 0.0012,
+   "largeur": 0.011,
+   "hauteur": 0.0026,
    "forme": "courbe",
    "points": [
     [
@@ -197,8 +197,8 @@
    "parent": null
   },
   "ligne_apre": {
-   "largeur": 0.016,
-   "hauteur": 0.002,
+   "largeur": 0.013,
+   "hauteur": 0.0036,
    "forme": "courbe",
    "points": [
     [
@@ -252,8 +252,8 @@
    "parent": null
   },
   "levre_mediale": {
-   "largeur": 0.004,
-   "hauteur": 0.0006,
+   "largeur": 0.005,
+   "hauteur": 0.0014,
    "forme": "courbe",
    "points": [
     [
@@ -307,8 +307,8 @@
    "parent": "ligne_apre"
   },
   "levre_laterale": {
-   "largeur": 0.004,
-   "hauteur": 0.0006,
+   "largeur": 0.005,
+   "hauteur": 0.0014,
    "forme": "courbe",
    "points": [
     [
@@ -362,8 +362,8 @@
    "parent": "ligne_apre"
   },
   "interstice_ligne_apre": {
-   "largeur": 0.003,
-   "hauteur": -0.00025,
+   "largeur": 0.004,
+   "hauteur": -0.0013,
    "forme": "courbe",
    "points": [
     [
@@ -407,8 +407,8 @@
    "parent": "ligne_apre"
   },
   "crete_mediale_spirale": {
-   "largeur": 0.004,
-   "hauteur": 0.0006,
+   "largeur": 0.005,
+   "hauteur": 0.0011,
    "forme": "courbe",
    "points": [
     [
@@ -447,8 +447,8 @@
    "parent": null
   },
   "ligne_pectinee": {
-   "largeur": 0.004,
-   "hauteur": 0.0007,
+   "largeur": 0.005,
+   "hauteur": 0.0011,
    "forme": "courbe",
    "points": [
     [
@@ -487,9 +487,9 @@
    "parent": null
   },
   "tuberosite_gluteale": {
-   "largeur": 0.012,
-   "hauteur": 0.0012,
-   "rugosite": 0.6,
+   "largeur": 0.014,
+   "hauteur": 0.0026,
+   "rugosite": 0.7,
    "forme": "courbe",
    "points": [
     [
@@ -533,8 +533,8 @@
    "parent": null
   },
   "ligne_supracondylaire_mediale": {
-   "largeur": 0.004,
-   "hauteur": 0.0006,
+   "largeur": 0.005,
+   "hauteur": 0.0009,
    "forme": "courbe",
    "points": [
     [
@@ -583,8 +583,8 @@
    "parent": null
   },
   "ligne_supracondylaire_laterale": {
-   "largeur": 0.004,
-   "hauteur": 0.0006,
+   "largeur": 0.005,
+   "hauteur": 0.0009,
    "forme": "courbe",
    "points": [
     [
@@ -768,14 +768,14 @@
    "parent": null
   },
   "tubercule_adducteur": {
-   "hauteur": 0.0012,
+   "hauteur": 0.0018,
    "forme": "zone",
    "spheres": [
     [
      0.03566,
      0.47757,
      -0.03406,
-     0.006
+     0.007
     ]
    ],
    "type": "tubercule",
@@ -783,14 +783,14 @@
    "parent": null
   },
   "epicondyle_lateral_femur": {
-   "hauteur": 0.0008,
+   "hauteur": 0.0012,
    "forme": "zone",
    "spheres": [
     [
      0.11613,
      0.45806,
      -0.03175,
-     0.008
+     0.009
     ]
    ],
    "type": "tubercule",
@@ -798,14 +798,14 @@
    "parent": null
   },
   "epicondyle_medial_femur": {
-   "hauteur": 0.0008,
+   "hauteur": 0.0012,
    "forme": "zone",
    "spheres": [
     [
      0.03194,
      0.46501,
      -0.0353,
-     0.01
+     0.011
     ]
    ],
    "type": "tubercule",
@@ -813,7 +813,7 @@
    "parent": null
   },
   "fosse_intercondylaire": {
-   "hauteur": -0.0008,
+   "hauteur": -0.0016,
    "forme": "zone",
    "spheres": [
     [
@@ -834,8 +834,8 @@
    "parent": null
   },
   "ligne_intercondylaire": {
-   "largeur": 0.004,
-   "hauteur": 0.0006,
+   "largeur": 0.005,
+   "hauteur": 0.0009,
    "forme": "courbe",
    "points": [
     [
