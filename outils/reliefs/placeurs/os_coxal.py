@@ -134,7 +134,22 @@ def placer(js, b):
     fo = np.array([.045, .828, .0059])
     jante = (pubis | ischium) & (np.hypot(y_ - fo[1], z_ - fo[2]) < .034)
     fo[0] = P[jante, 0].mean()
-    out['foramen_obture'] = zone([(fo, .022)], hauteur=0)
+    # centre du trou : centroïde des rayons latéraux qui passent sans toucher l'os
+    gy, gz = np.meshgrid(np.arange(.819, .853, .002), np.arange(-.028, .017, .002))
+    q = np.stack([np.full(gy.size, .3), gy.ravel(), gz.ravel()], 1)
+    libre = ~np.isfinite(o.S.rayons(q, np.tile(-DEHORS, (len(q), 1))))
+    fc = np.array([fo[0], *q[libre, 1:].mean(0)])
+    # sélection par le pourtour : dans chaque direction, premier rayon latéral qui touche l'os
+    tour = []
+    for th in np.radians(np.arange(0, 360, 20)):
+        for r in np.arange(.002, .04, .001):
+            q = np.array([.3, fc[1] + r * np.sin(th), fc[2] + r * np.cos(th)])
+            s = o.S.rayons(q, -DEHORS)[0]
+            if np.isfinite(s):
+                tour.append(q - DEHORS * s)
+                break
+    out['foramen_obture'] = dict(elements=[zone([(fc, .018)]), courbe(tour + tour[:1], selection_seule=True)],
+                                 largeur=.008, hauteur=0)
     sym = car & (P[:, 0] < .03)
     cs = P[sym].mean(0)
     dr = geo.unit(cs - C)  # direction de la branche supérieure
@@ -194,7 +209,7 @@ def placer(js, b):
     def axe(pts_de_coupe):
         return [qq.mean(0) for qq in pts_de_coupe if len(qq)]
     bs = []
-    for f in np.linspace(.25, .8, 5):
+    for f in np.linspace(.45, .85, 5):  # commence hors de la cupule
         c0 = C + (cs - C) * f
         qq = o.coupe_plan(c0, dr)
         bs.append(qq[np.linalg.norm(qq - c0, axis=1) < .02])
