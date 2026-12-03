@@ -1,0 +1,61 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Trapezium bone.l",
+ "maillages": [
+  "Trapezium bone.l",
+  "Trapezium bone.r"
+ ],
+ "reliefs": {
+  "tubercule_trapeze": {
+   "hauteur": 0.0012,
+   "forme": "courbe",
+   "points": [
+    [
+     0.27562,
+     0.85242,
+     0.03257
+    ],
+    [
+     0.27738,
+     0.85153,
+     0.03348
+    ],
+    [
+     0.27903,
+     0.85065,
+     0.03343
+    ],
+    [
+     0.28064,
+     0.84971,
+     0.03305
+    ],
+    [
+     0.28214,
+     0.84848,
+     0.03264
+    ]
+   ],
+   "largeur": 0.006,
+   "type": "tubercule",
+   "nom": "tubercule",
+   "parent": null
+  },
+  "surface_en_selle_trapeze": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.28741,
+     0.84365,
+     0.02863,
+     0.0055
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "surface articulaire en selle",
+   "parent": null
+  }
+ }
+}
