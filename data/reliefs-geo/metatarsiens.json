@@ -1,0 +1,117 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "First metatarsal bone.l",
+ "maillages": [
+  "First metatarsal bone.l",
+  "First metatarsal bone.r",
+  "Second metatarsal bone.l",
+  "Second metatarsal bone.r",
+  "Third metatarsal bone.l",
+  "Third metatarsal bone.r",
+  "Fourth metatarsal bone.l",
+  "Fourth metatarsal bone.r",
+  "Fifth metatarsal bone.l",
+  "Fifth metatarsal bone.r"
+ ],
+ "reliefs": {
+  "base_metatarsien": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.07276,
+     0.04652,
+     0.02803,
+     0.0136
+    ],
+    [
+     0.08871,
+     0.0527,
+     0.0217,
+     0.0103
+    ],
+    [
+     0.09711,
+     0.04558,
+     0.02002,
+     0.0114
+    ],
+    [
+     0.1027,
+     0.03876,
+     0.01246,
+     0.0104
+    ],
+    [
+     0.11103,
+     0.03079,
+     -0.00447,
+     0.0134
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "base",
+   "parent": null
+  },
+  "tete_metatarsien": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.07036,
+     0.0217,
+     0.07724,
+     0.0112
+    ],
+    [
+     0.09224,
+     0.02084,
+     0.07699,
+     0.0087
+    ],
+    [
+     0.10586,
+     0.02027,
+     0.07299,
+     0.0086
+    ],
+    [
+     0.11539,
+     0.01867,
+     0.06477,
+     0.0088
+    ],
+    [
+     0.12862,
+     0.01594,
+     0.05225,
+     0.0094
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "tête",
+   "parent": null
+  },
+  "processus_styloide_m5": {
+   "hauteur": 0.001,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.11442,
+     0.02628,
+     -0.0099,
+     0.0075
+    ]
+   ],
+   "rugosite": 0.45,
+   "type": "processus",
+   "nom": "processus styloïde",
+   "parent": null,
+   "maillages": [
+    "Fifth metatarsal bone.l",
+    "Fifth metatarsal bone.r"
+   ]
+  }
+ }
+}
