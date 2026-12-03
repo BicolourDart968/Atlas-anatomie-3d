@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Cuboid bone.l",
+ "maillages": [
+  "Cuboid bone.l",
+  "Cuboid bone.r"
+ ],
+ "reliefs": {
+  "tuberosite_cuboide": {
+   "largeur": 0.008,
+   "hauteur": 0.0013,
+   "rugosite": 0.5,
+   "forme": "courbe",
+   "points": [
+    [
+     0.10742,
+     0.03294,
+     -0.0115
+    ],
+    [
+     0.09931,
+     0.03149,
+     -0.01282
+    ],
+    [
+     0.09394,
+     0.03043,
+     -0.00991
+    ]
+   ],
+   "type": "tuberosite",
+   "nom": "tubérosité du cuboïde",
+   "parent": null
+  },
+  "sillon_long_fibulaire": {
+   "largeur": 0.007,
+   "hauteur": -0.0014,
+   "forme": "courbe",
+   "points": [
+    [
+     0.10711,
+     0.02974,
+     -0.00864
+    ],
+    [
+     0.10479,
+     0.03012,
+     -0.00222
+    ],
+    [
+     0.09946,
+     0.03253,
+     0.00034
+    ],
+    [
+     0.09258,
+     0.03464,
+     -0.00038
+    ]
+   ],
+   "type": "sillon",
+   "nom": "sillon du long fibulaire",
+   "parent": null
+  }
+ }
+}
