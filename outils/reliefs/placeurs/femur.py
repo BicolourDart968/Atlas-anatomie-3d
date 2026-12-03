@@ -25,16 +25,23 @@ def placer(js, b):
     theta = lambda ti: float(np.polyval(fit, ti))
     rayon = lambda ti: float(np.linalg.norm((o.au_angle(ti, theta(ti)) - o.centre(ti)) - ((o.au_angle(ti, theta(ti)) - o.centre(ti)) @ o.a) * o.a))
     tl = np.linspace(.30, .70, 9)
-    # Crête saillante : profil de 13 mm portant les deux lèvres ; l'interstice creuse le sommet entre elles.
-    out['ligne_apre'] = courbe([o.au_angle(ti, theta(ti)) for ti in tl], largeur=.013, hauteur=.0036)
-    out['interstice_ligne_apre'] = courbe([o.au_angle(ti, theta(ti)) for ti in np.linspace(.33, .67, 7)],
-                                          largeur=.004, hauteur=-.0013)
-    # lèvres : écart de 7 mm au milieu, 11 mm aux extrémités
-    ecart = lambda ti: .007 + .004 * ((ti - .5) / .2) ** 2
+    # Une seule crête large (12 mm, 3,5 mm de haut) ; au milieu, les lèvres n'en marquent que les bords et
+    # l'interstice n'est qu'un léger sillon ; elles ne se séparent nettement qu'aux deux extrémités.
+    out['ligne_apre'] = courbe([o.au_angle(ti, theta(ti)) for ti in tl], largeur=.012, hauteur=.0035)
+    out['interstice_ligne_apre'] = courbe([o.au_angle(ti, theta(ti)) for ti in np.linspace(.36, .64, 7)],
+                                          largeur=.003, hauteur=-.0004)
+    # lèvres : écart de 6 mm au milieu, 16 mm aux extrémités ; trois tronçons qui se recouvrent sur la
+    # longueur de leurs fondus (somme constante), plus marqués aux extrémités
+    ecart = lambda ti: .006 + .010 * ((ti - .5) / .21) ** 2
     dth = lambda ti: np.degrees(ecart(ti) / 2 / rayon(ti))
-    tl2 = np.linspace(.31, .69, 9)
-    out['levre_mediale'] = courbe([o.au_angle(ti, theta(ti) + dth(ti)) for ti in tl2], largeur=.005, hauteur=.0014)
-    out['levre_laterale'] = courbe([o.au_angle(ti, theta(ti) - dth(ti)) for ti in tl2], largeur=.005, hauteur=.0014)
+    def levre(sgn):
+        el = []
+        for t0, t1, h, w in ((.29, .42, .0013, .006), (.40, .60, .0004, .005), (.58, .72, .0013, .006)):
+            pts = [o.au_angle(ti, theta(ti) + sgn * dth(ti)) for ti in np.linspace(t0, t1, 6)]
+            el.append(dict(courbe(pts), hauteur=h, largeur=w))
+        return dict(elements=el, largeur=.006, hauteur=.0013)
+    out['levre_mediale'] = levre(1)
+    out['levre_laterale'] = levre(-1)
 
     # Extrémité proximale : petit et grand trochanters, tête.
     hautes = os_ & (t > .72) & (t < .88)
@@ -73,8 +80,8 @@ def placer(js, b):
         m = (g >= lo - 15) & (g <= min(lo + 15, theta(.7)))
         tg_th.append(g[m][rs[m].argmax()])
     f2 = np.polyfit(tg_t, tg_th, 2)
-    out['tuberosite_gluteale'] = courbe([o.au_angle(ti, np.polyval(f2, ti)) for ti in np.linspace(.65, .83, 7)],
-                                        largeur=.014, hauteur=.0026, rugosite=.7)
+    out['tuberosite_gluteale'] = courbe([o.au_angle(ti, np.polyval(f2, ti)) for ti in np.linspace(.66, .79, 7)],
+                                        largeur=.016, hauteur=.003, rugosite=.8)
     # Ligne pectinée : du haut de la ligne âpre vers la base du petit trochanter.
     tp = np.linspace(.66, t_lt - .035, 6)
     thp = np.interp(tp, [.66, t_lt - .035], [theta(.66) + dth(.66) * .5, th_lt - 12])
@@ -92,7 +99,10 @@ def placer(js, b):
     # Crête intertrochantérique : de l'angle postéro-supérieur du grand trochanter au petit trochanter.
     cit = [gt_post + (lt - gt_post) * f for f in np.linspace(0, .92, 7)]
     cit = [o.tir(p + o.post * .06, -o.post) for p in cit]
-    out['crete_intertrochanterique'] = courbe(o.suivre(cit, .006), largeur=.011, hauteur=.0026)
+    cit = o.suivre(cit, .006)
+    # tubercule carré : renflement au tiers supérieur de la crête
+    out['crete_intertrochanterique'] = dict(elements=[courbe(cit), zone([(cit[2], .007)], hauteur=.0012)],
+                                            largeur=.012, hauteur=.0035)
     # Fosse trochantérique : creux le plus marqué de la face médiale du grand trochanter.
     cav = geo.cavite(P, o.S.vn, .008)
     fm = os_ & (t > .86) & ((P - o.c0) @ lat > ((C - o.c0) @ lat) + .02) & ((P - gt_c) @ o.post > -.01)
@@ -113,8 +123,8 @@ def placer(js, b):
     t_ad = float(((tad - o.c0) @ o.a - o.smin) / o.L)
     t_el = float(((epi_l - o.c0) @ o.a - o.smin) / o.L)
     sc = {}
-    for nom, sgn, tbas in (('mediale', 1, t_ad + .015), ('laterale', -1, t_el + .045)):
-        tt = np.linspace(tbas, .32, 9)
+    for nom, sgn, tbas in (('mediale', 1, t_ad + .015), ('laterale', -1, t_el + .02)):
+        tt = np.linspace(tbas, .31, 9)
         thv = []
         for ti in tt:
             g, rg = o.rayon_angle(ti, 1.0)
@@ -123,11 +133,16 @@ def placer(js, b):
             thv.append(g[m][rs[m].argmax()])
         f3 = np.polyfit(tt, thv, 2)
         th_haut = theta(.31) + sgn * dth(.31)
-        pts = [o.au_angle(ti, np.polyval(f3, ti) if ti < .27 else np.interp(ti, [.27, .32], [np.polyval(f3, .27), th_haut]))
-               for ti in np.linspace(tbas, .32, 7)]
+        pts = [o.au_angle(ti, np.polyval(f3, ti) if ti < .25 else np.interp(ti, [.25, .31], [np.polyval(f3, .25), th_haut]))
+               for ti in np.linspace(tbas, .31, 9)]
         sc[nom] = pts
-    out['ligne_supracondylaire_mediale'] = courbe([tad + (sc['mediale'][0] - tad) * .25] + sc['mediale'], largeur=.005, hauteur=.0009)
-    out['ligne_supracondylaire_laterale'] = courbe(sc['laterale'], largeur=.005, hauteur=.0009)
+    med_ = [tad + (sc['mediale'][0] - tad) * .25] + sc['mediale']
+    t_med = [((p - o.c0) @ o.a - o.smin) / o.L for p in med_]
+    hiatus = .215  # hiatus de l'adducteur : la ligne médiale s'y efface
+    bas = [p for p, ti in zip(med_, t_med) if ti < hiatus - .01]
+    haut = [p for p, ti in zip(med_, t_med) if ti > hiatus + .02]
+    out['ligne_supracondylaire_mediale'] = dict(elements=[courbe(bas), courbe(haut)], largeur=.009, hauteur=.0012)
+    out['ligne_supracondylaire_laterale'] = courbe(sc['laterale'], largeur=.009, hauteur=.0013)
     # Fosse intercondylaire : entre les condyles, en arrière et en bas (sommets d'os entre les deux cartilages).
     cb = cart & (t < .15)
     trochlee = cb & ((P - o.c0) @ o.post < -.005) & (t > .04)
