@@ -1,0 +1,155 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Clavicle.l",
+ "maillages": [
+  "Clavicle.l",
+  "Clavicle.r"
+ ],
+ "reliefs": {
+  "surface_articulaire_sternale": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.01715,
+     1.40051,
+     0.03867,
+     0.0137
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "surface articulaire sternale",
+   "parent": null
+  },
+  "surface_articulaire_acromiale": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.1512,
+     1.41665,
+     -0.03503,
+     0.0091
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "surface articulaire acromiale",
+   "parent": null
+  },
+  "tubercule_conoide": {
+   "hauteur": 0.002,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.13094,
+     1.41414,
+     -0.05131,
+     0.008
+    ]
+   ],
+   "rugosite": 0.4,
+   "type": "tubercule",
+   "nom": "tubercule conoïde",
+   "parent": null
+  },
+  "ligne_trapezoide": {
+   "largeur": 0.007,
+   "hauteur": 0.0011,
+   "forme": "courbe",
+   "points": [
+    [
+     0.13469,
+     1.41177,
+     -0.0478
+    ],
+    [
+     0.13644,
+     1.41205,
+     -0.04405
+    ],
+    [
+     0.1385,
+     1.41299,
+     -0.04041
+    ],
+    [
+     0.14033,
+     1.41378,
+     -0.0365
+    ],
+    [
+     0.14239,
+     1.41437,
+     -0.03309
+    ],
+    [
+     0.14424,
+     1.41542,
+     -0.02919
+    ]
+   ],
+   "rugosite": 0.5,
+   "type": "ligne",
+   "nom": "radiations trapézoïdes",
+   "parent": null
+  },
+  "sillon_subclavier": {
+   "largeur": 0.006,
+   "hauteur": -0.0008,
+   "forme": "courbe",
+   "points": [
+    [
+     0.05923,
+     1.39924,
+     0.03355
+    ],
+    [
+     0.06912,
+     1.39981,
+     0.02772
+    ],
+    [
+     0.07748,
+     1.40397,
+     0.01744
+    ],
+    [
+     0.08754,
+     1.408,
+     0.0062
+    ],
+    [
+     0.09569,
+     1.41149,
+     -0.01173
+    ],
+    [
+     0.1045,
+     1.41186,
+     -0.02509
+    ]
+   ],
+   "type": "sillon",
+   "nom": "sillon subclavier",
+   "parent": null
+  },
+  "tuberosite_costo_claviculaire": {
+   "largeur": 0.012,
+   "hauteur": 0.0012,
+   "rugosite": 0.7,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.02454,
+     1.39537,
+     0.03869,
+     0.009
+    ]
+   ],
+   "type": "tuberosite",
+   "nom": "empreinte du ligament costo-claviculaire",
+   "parent": null
+  }
+ }
+}
