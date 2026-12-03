@@ -115,7 +115,7 @@
     ]
    ],
    "type": "tubercule",
-   "nom": "tubercules antérieur et postérieur",
+   "nom": "tubercules intercondylaires médial et latéral",
    "parent": "eminence_intercondylaire"
   },
   "tta": {
@@ -167,7 +167,7 @@
    ],
    "rugosite": 0.55,
    "type": "tubercule",
-   "nom": "tubercule de Gerdi",
+   "nom": "tubercule de Gerdy",
    "parent": null
   },
   "incisure_fibulaire_proximale": {

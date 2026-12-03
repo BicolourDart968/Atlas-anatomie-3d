@@ -12812,7 +12812,7 @@
     },
     {
      "cle": "tubercules_intercondylaires",
-     "nom": "tubercules antérieur et postérieur",
+     "nom": "tubercules intercondylaires médial et latéral",
      "latin": null,
      "type": "tubercule",
      "page": 82,
@@ -12877,7 +12877,7 @@
     },
     {
      "cle": "tubercule_gerdy",
-     "nom": "tubercule de Gerdi",
+     "nom": "tubercule de Gerdy",
      "latin": null,
      "type": "tubercule",
      "page": 83,
@@ -13847,6 +13847,12 @@
         "surface_posterolaterale_talus",
         "surface_anteromediale_talus"
        ]
+      },
+      {
+       "type": "fait_partie_de",
+       "cibles": [
+        "calcaneus/sinus_tarse"
+       ]
       }
      ],
      "repere_existant": {
@@ -14165,7 +14171,14 @@
       "intensite": "nette",
       "description": "gouttière supérieure qui forme avec le sillon du talus le sinus du tarse"
      },
-     "relations": [],
+     "relations": [
+      {
+       "type": "fait_partie_de",
+       "cibles": [
+        "sinus_tarse"
+       ]
+      }
+     ],
      "repere_existant": {
       "landmark": 224,
       "nom": "Sillon calcanéen"
@@ -14190,15 +14203,7 @@
       "intensite": "nette",
       "description": "tunnel entre talus et calcanéus, ouvert en dehors"
      },
-     "relations": [
-      {
-       "type": "fait_partie_de",
-       "cibles": [
-        "sillon_calcaneen",
-        "talus/sillon_talus"
-       ]
-      }
-     ],
+     "relations": [],
      "repere_existant": {
       "landmark": 1034,
       "nom": "Sinus du tarse"

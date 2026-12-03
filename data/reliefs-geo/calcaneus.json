@@ -167,7 +167,7 @@
    ],
    "type": "sillon",
    "nom": "sillon calcanéen",
-   "parent": null
+   "parent": "sinus_tarse"
   },
   "sinus_tarse": {
    "hauteur": -0.0016,
@@ -188,7 +188,7 @@
    ],
    "type": "fosse",
    "nom": "sinus du tarse",
-   "parent": "sillon_calcaneen"
+   "parent": null
   },
   "trochlee_fibulaire": {
    "hauteur": 0.0015,
