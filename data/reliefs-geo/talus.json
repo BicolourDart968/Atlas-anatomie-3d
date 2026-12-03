@@ -1,0 +1,262 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Talus.l",
+ "maillages": [
+  "Talus.l",
+  "Talus.r"
+ ],
+ "reliefs": {
+  "trochlee_talus": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.07155,
+     0.08207,
+     -0.0312,
+     0.0138
+    ],
+    [
+     0.07012,
+     0.07877,
+     -0.05037,
+     0.0136
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "trochlée",
+   "parent": null
+  },
+  "joue_malleolaire_mediale": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.05838,
+     0.07656,
+     -0.04003,
+     0.016
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "joue malléolaire médiale",
+   "parent": null
+  },
+  "joue_malleolaire_laterale": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.09064,
+     0.07487,
+     -0.03426,
+     0.006
+    ],
+    [
+     0.08975,
+     0.07339,
+     -0.04677,
+     0.01
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "joue malléolaire latérale",
+   "parent": null
+  },
+  "tete_talus": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.07143,
+     0.06732,
+     -0.01137,
+     0.015
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "tête",
+   "parent": null
+  },
+  "col_talus": {
+   "largeur": 0.008,
+   "hauteur": -0.0009,
+   "forme": "courbe",
+   "points": [
+    [
+     0.05968,
+     0.0698,
+     -0.01894
+    ],
+    [
+     0.06524,
+     0.07506,
+     -0.01708
+    ],
+    [
+     0.07081,
+     0.07738,
+     -0.01792
+    ],
+    [
+     0.07637,
+     0.0762,
+     -0.01958
+    ],
+    [
+     0.08194,
+     0.07559,
+     -0.02108
+    ]
+   ],
+   "type": "sillon",
+   "nom": "col",
+   "parent": null
+  },
+  "surface_posterolaterale_talus": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.06952,
+     0.05821,
+     -0.05057,
+     0.0119
+    ],
+    [
+     0.08657,
+     0.05703,
+     -0.05056,
+     0.011
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "surface inférieure postéro-latérale",
+   "parent": null
+  },
+  "surface_anteromediale_talus": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.0723,
+     0.05505,
+     -0.02963,
+     0.0063
+    ],
+    [
+     0.06128,
+     0.05724,
+     -0.0327,
+     0.0056
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "surface inférieure antéro-médiale",
+   "parent": null
+  },
+  "sillon_talus": {
+   "largeur": 0.006,
+   "hauteur": -0.0014,
+   "forme": "courbe",
+   "points": [
+    [
+     0.064,
+     0.06375,
+     -0.04421
+    ],
+    [
+     0.06883,
+     0.05697,
+     -0.04145
+    ],
+    [
+     0.07483,
+     0.05804,
+     -0.03841
+    ],
+    [
+     0.08031,
+     0.05989,
+     -0.03498
+    ],
+    [
+     0.08524,
+     0.06351,
+     -0.03211
+    ]
+   ],
+   "type": "sillon",
+   "nom": "sillon du talus",
+   "parent": null
+  },
+  "processus_posterieur_talus": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.0744,
+     0.06086,
+     -0.0601,
+     0.01
+    ]
+   ],
+   "type": "processus",
+   "nom": "processus postérieur",
+   "parent": null
+  },
+  "tubercules_talus": {
+   "hauteur": 0.0011,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.07763,
+     0.06182,
+     -0.06523,
+     0.0045
+    ],
+    [
+     0.05789,
+     0.06637,
+     -0.05725,
+     0.004
+    ]
+   ],
+   "rugosite": 0.35,
+   "type": "tubercule",
+   "nom": "tubercules médial et latéral",
+   "parent": "processus_posterieur_talus"
+  },
+  "sillon_lfh_talus": {
+   "largeur": 0.005,
+   "hauteur": -0.0012,
+   "forme": "courbe",
+   "points": [
+    [
+     0.06772,
+     0.06853,
+     -0.05974
+    ],
+    [
+     0.06578,
+     0.06555,
+     -0.06001
+    ],
+    [
+     0.06578,
+     0.06255,
+     -0.06008
+    ],
+    [
+     0.06517,
+     0.05932,
+     -0.05998
+    ]
+   ],
+   "type": "sillon",
+   "nom": "sillon du long fléchisseur de l'hallux",
+   "parent": null
+  }
+ }
+}
