@@ -10,11 +10,20 @@ def unit(v):
     return v / np.where(n > 0, n, 1)
 
 
-def souder(pos, tol=1e-7):
-    """Indice du représentant de chaque sommet (sommets confondus à tol près)."""
-    q = np.round(pos / tol).astype(np.int64)
-    _, first, inv = np.unique(q, axis=0, return_index=True, return_inverse=True)
-    return first[inv.reshape(-1)]
+SOUDURE = 1e-4  # 0,1 mm : chaque primitive est quantifiée par Draco sur sa propre boîte, une jonction
+                # entre primitives a donc des sommets voisins à un pas de quantification près
+
+
+def souder(pos, tol=SOUDURE):
+    """Indice du représentant (le plus petit) de chaque sommet parmi ses voisins à moins de tol."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    pr = cKDTree(pos).query_pairs(tol, output_type='ndarray')
+    n = len(pos)
+    _, lab = connected_components(coo_matrix((np.ones(len(pr)), (pr[:, 0], pr[:, 1])), shape=(n, n)), directed=False)
+    premier = np.full(lab.max() + 1, n)
+    np.minimum.at(premier, lab, np.arange(n))
+    return premier[lab]
 
 
 def normales(pos, idx):

@@ -47,6 +47,8 @@ reliefs.<clé>  un relief (clé de data/reliefs.json) :
              "zone" (spheres : [[x, y, z, rayon], ...], union de sphères)
   elements   à la place de forme/points/spheres : liste de primitives pour un même relief présent sur
              plusieurs maillages (ex. processus épineux de T1 à T12) ; chacune hérite des champs du relief
+  symetrique true : relief d'un os médian tracé côté gauche seulement (x > 0), appliqué aussi en miroir
+             (ligne mylo-hyoïdienne, ligne oblique de la mandibule) ; cuisson et sélection
   largeur    courbe : largeur totale du profil (m)
   hauteur    + saillie, - creux (m) ; 0 = zone de sélection seulement (surfaces articulaires, trochanters…)
   rugosite   0..1 : bruit dans la zone (géométrie si hauteur ≠ 0) et grain plus fort dans le matériau
@@ -61,9 +63,14 @@ Les profils par défaut selon le type viennent de `PROFILS` dans `placer.py`. Or
 type et vertèbres thoraciques, carpe et scaphoïde) reçoit les reliefs des deux.
 
 Côtés : un os pair se décrit côté gauche seulement (x > 0) ; son maillage droit est cuit en miroir. Un os
-médian (frontal, sphénoïde, vertèbre, sternum) se décrit tel qu'il est, des deux côtés s'il le faut. Seule
-exception automatique : un relief d'un os pair qui déborde sur un os médian (fosse temporale sur le frontal
-et le sphénoïde) y est appliqué deux fois, tel quel et en miroir ; la sélection fait de même.
+médian (mandibule, frontal, vomer, vertèbre) se décrit tel qu'il est : un relief médian (crête, protubérance)
+directement, un relief pair avec `"symetrique": true` (tracé à gauche, miroir automatique). Un relief d'un os
+pair qui déborde sur un os médian (fosse temporale sur le frontal et le sphénoïde) y est aussi appliqué en
+miroir sans rien ajouter. La sélection suit les mêmes règles.
+
+Jonctions : les primitives d'os d'un maillage (os du coxal, bandes ZP_Suture de la face et du crâne) sont
+cuites ensemble, sommets confondus soudés (à 0,1 mm près, écart de quantification) : un relief traverse une
+jonction sans fente ni chute. Seul le contact avec le cartilage articulaire bloque le relief (sur 4 mm).
 
 ## Aides de placement (`osmod.Os`)
 

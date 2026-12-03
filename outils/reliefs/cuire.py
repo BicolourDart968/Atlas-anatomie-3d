@@ -31,7 +31,7 @@ import geo
 import glb
 from osmod import ICI, RACINE, cache_glb
 
-VERSION = 7  # à incrémenter quand l'algorithme change (invalide le cache)
+VERSION = 9  # à incrémenter quand l'algorithme change (invalide le cache)
 QUALITES = {  # quantification Draco (position, normale, uv) et arête minimale de subdivision
     'models': dict(q=(14, 10, 8), arete_min=.0013),
     'lite': dict(q=(12, 10, 8), arete_min=.0018),
@@ -184,41 +184,54 @@ class Champ:
 
 
 # ---------------------------------------------------------------------------------------------
-def subdiviser(pos, nrm, idx, champ, arete_min, bloque):
+def subdiviser(pos, nrm, idx, champ, arete_min, bloque, orig, rep=None):
     """Subdivision conforme des arêtes trop longues dans la zone des reliefs (milieux posés sur la
     courbe de Bézier qu'imposent les normales, comme les triangles PN). bloque : sommets dont les
-    arêtes ne sont jamais coupées (bord de la primitive)."""
+    arêtes ne sont jamais coupées (contact avec le cartilage). orig : étiquette par triangle (primitive
+    d'origine), transmise aux triangles issus de sa découpe. rep : représentant de chaque sommet parmi
+    ses doubles confondus (jonction entre primitives, couture) ; la décision de couper se prend sur
+    l'arête soudée, mais chaque copie de l'arête reçoit son propre milieu (même position, même normale) :
+    les jonctions restent fermées et chaque primitive garde la topologie de l'origine."""
+    rep = np.arange(len(pos)) if rep is None else rep
     for _ in range(30):
         e = np.sort(np.concatenate([idx[:, [0, 1]], idx[:, [1, 2]], idx[:, [2, 0]]]), 1)
         u, inv = np.unique(e, axis=0, return_inverse=True)
         inv = inv.reshape(3, -1).T
-        a, b = u[:, 0], u[:, 1]
+        uw, winv = np.unique(np.sort(rep[u], 1), axis=0, return_inverse=True)
+        winv = winv.reshape(-1)
+        a, b = uw[:, 0], uw[:, 1]
         pa, pb, na, nb = pos[a], pos[b], nrm[a], nrm[b]
         d = pb - pa
         mid = (pa + pb) / 2 - ((d * na).sum(1)[:, None] * na - (d * nb).sum(1)[:, None] * nb) / 8
         L = np.linalg.norm(d, axis=1)
         cible = champ.arete_cible(mid, arete_min, (pa, pb))
         # bissection de l'arête la plus longue (triangles de bonne forme)
-        tl = L[inv]
-        plus_longue = np.zeros(len(u), bool)
-        plus_longue[inv[np.arange(len(inv)), tl.argmax(1)]] = True
-        coupe = (L > cible * 1.2) & plus_longue & ~(bloque[a] & bloque[b])
+        tw = winv[inv]
+        tl = L[tw]
+        plus_longue = np.zeros(len(uw), bool)
+        plus_longue[tw[np.arange(len(tw)), tl.argmax(1)]] = True
+        coupe_w = (L > cible * 1.2) & plus_longue & ~(bloque[a] & bloque[b])
+        coupe = coupe_w[winv]
         if not coupe.any():
             break
         nouv = np.full(len(u), -1)
         nouv[coupe] = len(pos) + np.arange(coupe.sum())
-        pos = np.vstack([pos, mid[coupe]])
-        nrm = np.vstack([nrm, geo.unit(na[coupe] + nb[coupe])])
+        ws = winv[coupe]
+        premier = np.full(len(uw), -1)
+        premier[ws[::-1]] = nouv[coupe][::-1]  # première copie de chaque arête soudée coupée
+        rep = np.r_[rep, premier[ws]]
+        pos = np.vstack([pos, mid[ws]])
+        nrm = np.vstack([nrm, geo.unit(na[ws] + nb[ws])])
         bloque = np.r_[bloque, np.zeros(coupe.sum(), bool)]
         m = nouv[inv]  # milieux des arêtes (0,1), (1,2), (2,0) de chaque triangle
         k = (m >= 0).sum(1)
-        tris = [idx[k == 0]]
+        tris, ori = [idx[k == 0]], [orig[k == 0]]
         # rotation pour amener le motif dans une forme canonique
         for nb_ in (1, 2, 3):
             sel = np.flatnonzero(k == nb_)
             if not len(sel):
                 continue
-            t, mm = idx[sel], m[sel]
+            t, mm, o = idx[sel], m[sel], orig[sel]
             if nb_ == 1:
                 r = np.argmax(mm >= 0, 1)  # arête coupée r : (r, r+1)
             elif nb_ == 2:
@@ -232,6 +245,7 @@ def subdiviser(pos, nrm, idx, champ, arete_min, bloque):
             m0, m1, m2 = mm[:, 0], mm[:, 1], mm[:, 2]
             if nb_ == 1:
                 tris += [np.c_[A, m0, C], np.c_[m0, B, C]]
+                ori += [o, o]
             elif nb_ == 2:
                 tris += [np.c_[m0, B, m1]]
                 # quadrilatère A m0 m1 C coupé par sa plus courte diagonale
@@ -239,30 +253,52 @@ def subdiviser(pos, nrm, idx, champ, arete_min, bloque):
                 d2 = np.linalg.norm(pos[m0] - pos[C], axis=1)
                 q = d1 < d2
                 tris += [np.c_[A, m0, m1][q], np.c_[A, m1, C][q], np.c_[A, m0, C][~q], np.c_[m0, m1, C][~q]]
+                ori += [o, o[q], o[q], o[~q], o[~q]]
             else:
                 tris += [np.c_[A, m0, m2], np.c_[m0, B, m1], np.c_[m2, m1, C], np.c_[m0, m1, m2]]
-        idx = np.vstack(tris)
-    return pos, nrm, idx
+                ori += [o] * 4
+        idx, orig = np.vstack(tris), np.concatenate(ori)
+    return pos, nrm, idx, orig
 
 
 def sculpter(prims, reliefs, arete_min, rapport=None):
     """prims : primitives d'un maillage dans le repère monde gauche (triangles orientés vers l'extérieur).
+    Les primitives d'os d'un maillage (os et bandes de suture du crâne) sont sculptées ensemble, sommets
+    confondus soudés (normale commune, même déplacement) : leurs jonctions restent sans fente. Le cartilage
+    est traité à part, et seuls les bords en contact avec l'autre matière sont bloqués.
     Modifie les primitives en place ; renvoie le masque de rugosité par primitive."""
     surf = geo.Surface(np.vstack([p['pos'] for p in prims]),
                        np.vstack([p['idx'] + o for p, o in zip(prims, np.cumsum([0] + [len(p['pos']) for p in prims[:-1]]))]))
-    rugs = []
-    for p in prims:
-        champ = Champ(reliefs, surf, p['cartilage'])
-        n0 = len(p['idx'])
-        if not champ.items:
-            rugs.append(np.zeros(len(p['pos'])))
+    rugs = [np.zeros(len(p['pos'])) for p in prims]
+    for cartilage in (False, True):
+        ks = [k for k, p in enumerate(prims) if p['cartilage'] == cartilage]
+        autres = [p['pos'] for p in prims if p['cartilage'] != cartilage]
+        champ = Champ(reliefs, surf, cartilage)
+        if not ks or not champ.items:
             continue
-        bord = geo.sommets_de_bord(p['idx'])
-        bord = np.r_[bord, np.zeros(len(p['pos']) - len(bord), bool)]
-        pos, nrm, idx = subdiviser(p['pos'], p['nrm'], p['idx'], champ, arete_min, bord)
+        # primitives du groupe mises bout à bout ; sommets confondus : même normale (moyenne), même représentant
+        pos = np.vstack([prims[k]['pos'] for k in ks])
+        dec = np.cumsum([0] + [len(prims[k]['pos']) for k in ks[:-1]])
+        idx = np.vstack([prims[k]['idx'] + o for k, o in zip(ks, dec)])
+        orig = np.concatenate([np.full(len(prims[k]['idx']), j) for j, k in enumerate(ks)])
+        rep = geo.souder(pos)
+        pos = pos[rep]  # jonctions refermées avant la cuisson (écart d'un pas de quantification)
+        nrm = np.zeros_like(pos)
+        np.add.at(nrm, rep, np.vstack([prims[k]['nrm'] for k in ks]))
+        nrm = geo.unit(nrm[rep])
+        n0 = len(idx)
+        # bords bloqués : ceux de la surface soudée qui touchent l'autre matière (os <-> cartilage)
+        bord = geo.sommets_de_bord(idx, rep)
+        bord = np.r_[bord, np.zeros(len(pos) - len(bord), bool)][rep]
+        if autres:
+            bord &= cKDTree(np.vstack(autres)).query(pos)[0] < geo.SOUDURE
+        else:
+            bord[:] = False
+        pos0_bord = pos[bord]
+        pos, nrm, idx, orig = subdiviser(pos, nrm, idx, champ, arete_min, bord, orig, rep)
         bloc = np.ones(len(pos))
-        if bord.any():
-            d, _ = cKDTree(p['pos'][bord]).query(pos)
+        if len(pos0_bord):
+            d, _ = cKDTree(pos0_bord).query(pos)
             bloc = smoothstep(0, BLOCAGE, d)
         h, rug = champ.eval(pos, nrm)
         actif = np.abs(h) > 1e-7
@@ -290,11 +326,19 @@ def sculpter(prims, reliefs, arete_min, rapport=None):
             g -= (g * n).sum(1)[:, None] * n
             nrm[i] = geo.unit(n - g)
         pos = pos + n_dep * k[:, None]
-        p.update(pos=pos, nrm=nrm, idx=idx)
-        rugs.append(rug * bloc)
+        rg = rug * bloc
+        # retour aux primitives d'origine (les sommets d'une jonction sont dupliqués, à l'identique)
+        for j, kp in enumerate(ks):
+            t = idx[orig == j]
+            us = np.unique(t)
+            ren = np.full(len(pos), -1)
+            ren[us] = np.arange(len(us))
+            prims[kp].update(pos=pos[us], nrm=nrm[us], idx=ren[t])
+            rugs[kp] = rg[us]
         if rapport is not None:
-            rapport.append(f"  primitive {'cartilage' if p['cartilage'] else 'os'} : {n0} -> {len(idx)} triangles, "
-                           f"déplacement max +{k.max() * 1000:.2f} / {k.min() * 1000:.2f} mm")
+            rapport.append(f"  {'cartilage' if cartilage else 'os'} ({len(ks)} primitive{'s' if len(ks) > 1 else ''}) : "
+                           f"{n0} -> {len(idx)} triangles, déplacement max +{k.max() * 1000:.2f} / {k.min() * 1000:.2f} mm, "
+                           f"{(np.abs(k) > 1e-5).sum()} sommets déplacés")
     return rugs
 
 
@@ -337,7 +381,8 @@ def miroir_x(r):
 def reliefs_du_maillage(geo_, info, noms):
     """Reliefs qui s'appliquent à un maillage (noms : ses nœuds) : ceux dont les maillages (du relief s'il les
     déclare, sinon de l'os) le citent. Un maillage médian (frontal, sphénoïde) qui reçoit un relief d'un os
-    pair (fosse temporale) le reçoit aussi en miroir, pour le côté droit."""
+    pair (fosse temporale) le reçoit aussi en miroir, pour le côté droit ; de même un relief "symetrique"
+    (ligne mylo-hyoïdienne de la mandibule, tracée à gauche seulement)."""
     cles, ref, _ = info
     median = not ref.endswith(('.l', '.r'))
     rel = {}
@@ -347,7 +392,7 @@ def reliefs_du_maillage(geo_, info, noms):
             if not set(r.get('maillages') or o.get('maillages_os') or o['maillages']) & noms:
                 continue
             rel[f'{c}/{k}'] = r
-            if median and o['noeud'].endswith('.l'):
+            if r.get('symetrique') or (median and o['noeud'].endswith('.l')):
                 rel[f'{c}/{k}~'] = miroir_x(r)
     return rel
 
