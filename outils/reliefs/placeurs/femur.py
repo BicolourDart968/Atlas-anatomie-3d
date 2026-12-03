@@ -29,7 +29,7 @@ def placer(js, b):
     # l'interstice n'est qu'un léger sillon ; elles ne se séparent nettement qu'aux deux extrémités.
     out['ligne_apre'] = courbe([o.au_angle(ti, theta(ti)) for ti in tl], largeur=.012, hauteur=.0035)
     out['interstice_ligne_apre'] = courbe([o.au_angle(ti, theta(ti)) for ti in np.linspace(.36, .64, 7)],
-                                          largeur=.003, hauteur=-.0004)
+                                          largeur=.007, hauteur=-.0004)  # large : reste cliquable sur la crête cuite
     # lèvres : écart de 6 mm au milieu, 16 mm aux extrémités ; trois tronçons qui se recouvrent sur la
     # longueur de leurs fondus (somme constante), plus marqués aux extrémités
     ecart = lambda ti: .006 + .010 * ((ti - .5) / .21) ** 2
@@ -97,7 +97,7 @@ def placer(js, b):
     lit = [o.tir(p - o.post * .06, o.post) for p in lit]
     out['ligne_intertrochanterique'] = courbe(o.suivre(lit, .005), largeur=.005, hauteur=.001)
     # Crête intertrochantérique : de l'angle postéro-supérieur du grand trochanter au petit trochanter.
-    cit = [gt_post + (lt - gt_post) * f for f in np.linspace(0, .92, 7)]
+    cit = [gt_post + (lt - gt_post) * f for f in np.linspace(.06, .8, 7)]  # s'arrête avant le petit trochanter
     cit = [o.tir(p + o.post * .06, -o.post) for p in cit]
     cit = o.suivre(cit, .006)
     # tubercule carré : renflement au tiers supérieur de la crête
