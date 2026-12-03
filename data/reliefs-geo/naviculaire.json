@@ -1,0 +1,28 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Navicular bone.l",
+ "maillages": [
+  "Navicular bone.l",
+  "Navicular bone.r"
+ ],
+ "reliefs": {
+  "tuberosite_naviculaire": {
+   "largeur": 0.012,
+   "hauteur": 0.0016,
+   "rugosite": 0.6,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.05577,
+     0.05692,
+     -0.00895,
+     0.0075
+    ]
+   ],
+   "type": "tuberosite",
+   "nom": "tubérosité du naviculaire",
+   "parent": null
+  }
+ }
+}
