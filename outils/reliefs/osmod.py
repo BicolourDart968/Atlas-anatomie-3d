@@ -10,7 +10,6 @@ import glb
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.normpath(os.path.join(ICI, '..', '..'))
-QUALITES = {'models': 'models', 'lite': 'lite'}
 
 
 def cache_glb(qualite):
