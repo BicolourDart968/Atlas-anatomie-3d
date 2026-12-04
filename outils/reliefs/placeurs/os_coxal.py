@@ -56,6 +56,9 @@ def placer(js, b):
         d = d if d >= 0 else s[-1] + d
         return np.array([np.interp(d, s, crete[:, k]) for k in range(3)])
 
+    def crete_z(z):  # point de la crête au niveau z (de l'avant vers l'arrière)
+        return np.array([np.interp(-z, -crete[:, 2], crete[:, k]) for k in range(3)])
+
     # tubercule glutéal : lèvre externe, 5 cm derrière l'EIAS
     tg = sur_crete(.05)
     out['tubercule_gluteal'] = zone([(o.tir(tg + np.array([.03, -.004, 0]), np.array([-1, 0, 0])), .010)],
@@ -66,17 +69,21 @@ def placer(js, b):
     out['eipi'] = zone([(eipi, .006)], hauteur=.001)
 
     # ---- face glutéale ----
-    a0, p0 = sur_crete(.055), sur_crete(-.05)
-    # antérieure : arc convexe en haut et en arrière, de la crête (derrière le tubercule) au toit de l'échancrure
-    ant = [(a0[2], a0[1] - .007), (.008, .972), (-.006, .962), (-.019, .951), (-.029, .940), (-.036, .930),
-           (-.040, .921)]
+    a0, p0 = crete_z(eias[2] - .04), sur_crete(-.05)
+    # antérieure : arc convexe en haut et en arrière, de la crête (4 cm derrière l'EIAS) au haut de la
+    # grande échancrure ; flèche de 12 mm sur la corde
+    A, B = np.array([a0[2], a0[1] - .007]), np.array([-.040, .921])
+    nub = geo.unit(np.array([-(B - A)[1], (B - A)[0]]))
+    nub = nub if nub[1] > 0 else -nub  # côté haut et arrière
+    ant = [tuple(A + (B - A) * t + nub * .012 * np.sin(np.pi * t)) for t in np.linspace(0, 1, 8)]
     post = [(p0[2], p0[1] - .007), (-.061, .971), (-.061, .957), (-.060, .943), (-.058, .931), (-.055, .922)]
     # inférieure : arc au-dessus du sourcil du cotyle, de derrière l'EIAI vers l'échancrure
     inf = [(eiai[2] - .008, eiai[1] - .004), (.010, .903), (-.002, .906), (-.014, .907), (-.024, .908),
            (-.029, .910)]
-    out['ligne_gluteale_anterieure'] = courbe(o.drape(lignes(ant), DEHORS, .008), largeur=.006, hauteur=.0011)
-    out['ligne_gluteale_posterieure'] = courbe(o.drape(lignes(post), DEHORS, .008), largeur=.006, hauteur=.0011)
-    out['ligne_gluteale_inferieure'] = courbe(o.drape(lignes(inf), DEHORS, .008), largeur=.006, hauteur=.001)
+    # lignes mousses : 5 mm de large, 1 mm de haut
+    for k, zy in (('anterieure', ant), ('posterieure', post), ('inferieure', inf)):
+        out['ligne_gluteale_' + k] = courbe(o.drape(lignes(zy), DEHORS, .008), largeur=.005, hauteur=.001)
+
     # surfaces : petit fessier (antérieure), moyen fessier (moyenne), grand fessier (postérieure) ;
     # « surface glutéale » seule : bande sous la ligne inférieure et bord antérieur de l'aile
     out['surface_gluteale_posterieure'] = zone(boules([(-.073, .965), (-.068, .948)], .011), hauteur=0)
