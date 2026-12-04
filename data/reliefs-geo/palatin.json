@@ -1,0 +1,162 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Palatine bone.l",
+ "maillages": [
+  "Palatine bone.l",
+  "Palatine bone.r"
+ ],
+ "reliefs": {
+  "lame_horizontale": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.004,
+     1.54836,
+     0.046,
+     0.0045
+    ],
+    [
+     0.005,
+     1.54876,
+     0.053,
+     0.0045
+    ],
+    [
+     0.0115,
+     1.54749,
+     0.0465,
+     0.004
+    ]
+   ],
+   "type": "processus",
+   "nom": "lame horizontale",
+   "parent": null
+  },
+  "epine_nasale_posterieure": {
+   "hauteur": 0.0012,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.00251,
+     1.54965,
+     0.03887,
+     0.0025
+    ]
+   ],
+   "type": "epine",
+   "nom": "épine nasale postérieure",
+   "parent": "lame_horizontale"
+  },
+  "lame_perpendiculaire_palatin": {
+   "largeur": 0.01,
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.01273,
+     1.5625,
+     0.044,
+     0.005
+    ],
+    [
+     0.01185,
+     1.567,
+     0.047,
+     0.0045
+    ],
+    [
+     0.00952,
+     1.5665,
+     0.039,
+     0.004
+    ]
+   ],
+   "type": "crete",
+   "nom": "lame perpendiculaire",
+   "parent": null
+  },
+  "processus_pyramidal": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.02191,
+     1.54986,
+     0.03966,
+     0.0045
+    ]
+   ],
+   "type": "processus",
+   "nom": "processus pyramidal",
+   "parent": null
+  },
+  "processus_orbitaire": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.01386,
+     1.57935,
+     0.03891,
+     0.004
+    ]
+   ],
+   "type": "processus",
+   "nom": "processus orbitaire",
+   "parent": null
+  },
+  "processus_sphenoidal": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.0061,
+     1.57287,
+     0.03032,
+     0.0035
+    ]
+   ],
+   "type": "processus",
+   "nom": "processus sphénoïdal",
+   "parent": null
+  },
+  "foramen_spheno_palatin": {
+   "hauteur": -0.0008,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.01,
+     1.5715,
+     0.038,
+     0.003
+    ]
+   ],
+   "type": "foramen",
+   "nom": "foramen sphéno-palatin",
+   "parent": null
+  },
+  "canaux_palatins": {
+   "hauteur": -0.0008,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.0115,
+     1.5485,
+     0.0405,
+     0.003
+    ],
+    [
+     0.0185,
+     1.54501,
+     0.041,
+     0.0018
+    ]
+   ],
+   "type": "foramen",
+   "nom": "canaux palatins",
+   "parent": null
+  }
+ }
+}

@@ -1,0 +1,669 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Mandible",
+ "maillages": [
+  "Mandible"
+ ],
+ "reliefs": {
+  "protuberance_mentonniere": {
+   "hauteur": 0.001,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.0,
+     1.502,
+     0.08163,
+     0.009
+    ]
+   ],
+   "type": "tubercule",
+   "nom": "protubérance mentonnière",
+   "parent": null
+  },
+  "tubercule_mentonnier": {
+   "hauteur": 0.0008,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.01225,
+     1.49896,
+     0.07358,
+     0.0035
+    ]
+   ],
+   "symetrique": true,
+   "type": "tubercule",
+   "nom": "tubercules mentonniers",
+   "parent": null
+  },
+  "foramen_mentonnier": {
+   "hauteur": -0.002,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.02072,
+     1.51039,
+     0.06844,
+     0.003
+    ]
+   ],
+   "symetrique": true,
+   "type": "foramen",
+   "nom": "foramen mentonnier",
+   "parent": null
+  },
+  "base_mandibule": {
+   "largeur": 0.009,
+   "hauteur": 0.0007,
+   "forme": "courbe",
+   "points": [
+    [
+     -0.03805,
+     1.51949,
+     0.02202
+    ],
+    [
+     -0.03547,
+     1.51427,
+     0.03295
+    ],
+    [
+     -0.03165,
+     1.51034,
+     0.03991
+    ],
+    [
+     -0.02744,
+     1.50602,
+     0.0476
+    ],
+    [
+     -0.0275,
+     1.50469,
+     0.05281
+    ],
+    [
+     -0.01896,
+     1.49958,
+     0.06053
+    ],
+    [
+     -0.0158,
+     1.49816,
+     0.06425
+    ],
+    [
+     -0.01166,
+     1.49765,
+     0.07074
+    ],
+    [
+     0.0013,
+     1.4967,
+     0.07618
+    ],
+    [
+     0.01166,
+     1.49765,
+     0.07074
+    ],
+    [
+     0.0158,
+     1.49816,
+     0.06425
+    ],
+    [
+     0.01896,
+     1.49958,
+     0.06053
+    ],
+    [
+     0.0275,
+     1.50469,
+     0.05281
+    ],
+    [
+     0.02744,
+     1.50602,
+     0.0476
+    ],
+    [
+     0.03165,
+     1.51034,
+     0.03991
+    ],
+    [
+     0.03547,
+     1.51427,
+     0.03295
+    ],
+    [
+     0.03805,
+     1.51949,
+     0.02202
+    ]
+   ],
+   "type": "crete",
+   "nom": "bord basilaire",
+   "parent": null
+  },
+  "processus_alveolaire_mandibule": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.04406,
+     1.56231,
+     0.04008,
+     0.007
+    ],
+    [
+     0.04289,
+     1.56731,
+     0.04523,
+     0.007
+    ],
+    [
+     0.0319,
+     1.52782,
+     0.05198,
+     0.007
+    ],
+    [
+     0.02775,
+     1.52467,
+     0.05882,
+     0.007
+    ],
+    [
+     0.01684,
+     1.523,
+     0.06535,
+     0.007
+    ],
+    [
+     0.01342,
+     1.52141,
+     0.07231,
+     0.007
+    ],
+    [
+     0.0036,
+     1.52144,
+     0.07989,
+     0.007
+    ]
+   ],
+   "symetrique": true,
+   "type": "processus",
+   "nom": "processus alvéolaire",
+   "parent": null
+  },
+  "ligne_oblique": {
+   "largeur": 0.0055,
+   "hauteur": 0.001,
+   "forme": "courbe",
+   "points": [
+    [
+     0.01465,
+     1.5005,
+     0.07223
+    ],
+    [
+     0.02129,
+     1.50516,
+     0.06628
+    ],
+    [
+     0.02728,
+     1.51046,
+     0.06106
+    ],
+    [
+     0.03092,
+     1.51574,
+     0.05625
+    ],
+    [
+     0.03361,
+     1.5207,
+     0.05204
+    ],
+    [
+     0.03609,
+     1.52602,
+     0.04857
+    ],
+    [
+     0.03816,
+     1.53251,
+     0.04617
+    ],
+    [
+     0.03926,
+     1.54,
+     0.0452
+    ]
+   ],
+   "symetrique": true,
+   "type": "ligne",
+   "nom": "ligne oblique",
+   "parent": null
+  },
+  "ligne_mylo_hyoidienne": {
+   "largeur": 0.005,
+   "hauteur": 0.0008,
+   "forme": "courbe",
+   "points": [
+    [
+     0.02992,
+     1.5313,
+     0.0321
+    ],
+    [
+     0.02621,
+     1.52914,
+     0.0358
+    ],
+    [
+     0.02331,
+     1.52675,
+     0.03974
+    ],
+    [
+     0.02141,
+     1.52466,
+     0.04398
+    ],
+    [
+     0.01956,
+     1.52215,
+     0.04797
+    ],
+    [
+     0.01765,
+     1.5194,
+     0.05194
+    ],
+    [
+     0.01612,
+     1.51594,
+     0.05612
+    ],
+    [
+     0.01435,
+     1.51136,
+     0.0603
+    ],
+    [
+     0.01141,
+     1.50691,
+     0.06448
+    ],
+    [
+     0.00724,
+     1.50385,
+     0.06718
+    ]
+   ],
+   "symetrique": true,
+   "type": "ligne",
+   "nom": "ligne mylo-hyoïdienne",
+   "parent": null
+  },
+  "epines_geni": {
+   "hauteur": 0.0015,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.0,
+     1.5095,
+     0.07103,
+     0.0025
+    ],
+    [
+     0.0,
+     1.5035,
+     0.06965,
+     0.0025
+    ]
+   ],
+   "type": "epine",
+   "nom": "épines géni",
+   "parent": null
+  },
+  "fosse_sublinguale": {
+   "hauteur": -0.0006,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.01441,
+     1.5175,
+     0.0615,
+     0.005
+    ]
+   ],
+   "symetrique": true,
+   "type": "fosse",
+   "nom": "fosse sublinguale",
+   "parent": null
+  },
+  "fosse_submandibulaire": {
+   "hauteur": -0.0006,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.02435,
+     1.515,
+     0.0435,
+     0.0075
+    ]
+   ],
+   "symetrique": true,
+   "type": "fosse",
+   "nom": "fosse submandibulaire",
+   "parent": null
+  },
+  "fosse_digastrique": {
+   "hauteur": -0.001,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.009,
+     1.49717,
+     0.0702,
+     0.0045
+    ]
+   ],
+   "symetrique": true,
+   "type": "fosse",
+   "nom": "fosse digastrique",
+   "parent": null
+  },
+  "sillon_mylo_hyoidien": {
+   "largeur": 0.003,
+   "hauteur": -0.0006,
+   "forme": "courbe",
+   "points": [
+    [
+     0.0343,
+     1.53635,
+     0.02423
+    ],
+    [
+     0.03204,
+     1.531,
+     0.029
+    ],
+    [
+     0.02966,
+     1.5255,
+     0.03378
+    ],
+    [
+     0.0263,
+     1.52106,
+     0.03863
+    ]
+   ],
+   "symetrique": true,
+   "type": "sillon",
+   "nom": "sillon mylo-hyoïdien",
+   "parent": null
+  },
+  "condyle": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.04942,
+     1.57186,
+     0.00592,
+     0.006
+    ],
+    [
+     0.04528,
+     1.57365,
+     0.00588,
+     0.0065
+    ],
+    [
+     0.04113,
+     1.57544,
+     0.00584,
+     0.006
+    ]
+   ],
+   "symetrique": true,
+   "type": "surface_articulaire",
+   "nom": "processus condylaire",
+   "parent": null
+  },
+  "col_condyle": {
+   "largeur": 0.012,
+   "hauteur": 0,
+   "forme": "courbe",
+   "points": [
+    [
+     0.04488,
+     1.56663,
+     0.00808
+    ],
+    [
+     0.04405,
+     1.56195,
+     0.01355
+    ],
+    [
+     0.04455,
+     1.55642,
+     0.01363
+    ]
+   ],
+   "symetrique": true,
+   "type": "crete",
+   "nom": "col",
+   "parent": "condyle"
+  },
+  "fovea_pterygoidienne": {
+   "hauteur": -0.0012,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.04201,
+     1.56563,
+     0.0133,
+     0.0035
+    ]
+   ],
+   "symetrique": true,
+   "type": "fosse",
+   "nom": "fovéa ptérygoïdienne",
+   "parent": "col_condyle"
+  },
+  "processus_coronoide": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.04289,
+     1.56731,
+     0.04523,
+     0.005
+    ],
+    [
+     0.04289,
+     1.56031,
+     0.04323,
+     0.006
+    ]
+   ],
+   "symetrique": true,
+   "type": "processus",
+   "nom": "processus coronoïde",
+   "parent": null
+  },
+  "incisure_mandibulaire": {
+   "hauteur": 0,
+   "forme": "courbe",
+   "points": [
+    [
+     0.04546,
+     1.56684,
+     0.015
+    ],
+    [
+     0.04385,
+     1.56306,
+     0.01892
+    ],
+    [
+     0.04353,
+     1.56063,
+     0.02309
+    ],
+    [
+     0.04226,
+     1.55888,
+     0.02653
+    ],
+    [
+     0.04289,
+     1.55811,
+     0.03087
+    ],
+    [
+     0.04353,
+     1.55908,
+     0.03566
+    ],
+    [
+     0.04406,
+     1.56231,
+     0.04008
+    ]
+   ],
+   "largeur": 0.008,
+   "symetrique": true,
+   "type": "incisure",
+   "nom": "incisure mandibulaire",
+   "parent": null
+  },
+  "angle_mandibule": {
+   "largeur": 0.008,
+   "hauteur": 0.0006,
+   "forme": "courbe",
+   "points": [
+    [
+     0.03757,
+     1.53539,
+     0.00989
+    ],
+    [
+     0.03741,
+     1.53006,
+     0.01078
+    ],
+    [
+     0.03773,
+     1.52588,
+     0.01267
+    ],
+    [
+     0.03805,
+     1.52426,
+     0.0139
+    ],
+    [
+     0.03902,
+     1.52214,
+     0.01654
+    ],
+    [
+     0.03902,
+     1.5185,
+     0.02364
+    ]
+   ],
+   "rugosite": 0.4,
+   "symetrique": true,
+   "type": "crete",
+   "nom": "angle",
+   "parent": null
+  },
+  "lingula": {
+   "hauteur": 0.0014,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.0344,
+     1.54262,
+     0.02538,
+     0.0028
+    ]
+   ],
+   "symetrique": true,
+   "type": "epine",
+   "nom": "lingula",
+   "parent": null
+  },
+  "foramen_mandibulaire": {
+   "hauteur": -0.002,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.03759,
+     1.53912,
+     0.02238,
+     0.003
+    ]
+   ],
+   "symetrique": true,
+   "type": "foramen",
+   "nom": "foramen mandibulaire",
+   "parent": null
+  },
+  "canal_mandibulaire": {
+   "hauteur": 0,
+   "forme": "courbe",
+   "points": [
+    [
+     0.03913,
+     1.53912,
+     0.02438
+    ],
+    [
+     0.03512,
+     1.528,
+     0.033
+    ],
+    [
+     0.03023,
+     1.519,
+     0.043
+    ],
+    [
+     0.02501,
+     1.5115,
+     0.053
+    ],
+    [
+     0.02001,
+     1.5095,
+     0.062
+    ],
+    [
+     0.01935,
+     1.51021,
+     0.06903
+    ]
+   ],
+   "largeur": 0.003,
+   "symetrique": true,
+   "type": "foramen",
+   "nom": "canal mandibulaire",
+   "parent": null
+  }
+ }
+}
