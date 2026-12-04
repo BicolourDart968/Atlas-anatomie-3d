@@ -70,7 +70,10 @@ def placer(js, b):
     i = np.flatnonzero(os_ & (np.linalg.norm(P - f0, axis=1) < .005))
     fio = P[i[cav[i].argmax()]]
     out['foramen_infra_orbitaire'] = zone([(fio, .003)], hauteur=-.002)
-    out['fosse_face_anterieure'] = zone([(devant(.024, 1.5535), .0065), (devant(.020, 1.557), .005)], hauteur=-.001)
+    # fosse canine : cuvette de 15 x 10 mm au-dessus des prémolaires, en dehors de l'éminence canine ; un tracé
+    # horizontal large (profil en cosinus, extrémités adoucies) plutôt que des sphères, pour n'avoir aucune arête
+    out['fosse_face_anterieure'] = courbe([devant(x, 1.555) for x in np.linspace(.0185, .0305, 5)],
+                                          largeur=.010, hauteur=-.0012)
     m = os_ & (P[:, 0] < .004) & (P[:, 1] > 1.548) & (P[:, 1] < 1.565)
     ena = o.extreme(m, np.array(AVANT, float))
     out['epine_nasale_anterieure'] = zone([(ena, .003), (ena + np.array([-.0005, 0, -.003]), .0025)], hauteur=.002)
