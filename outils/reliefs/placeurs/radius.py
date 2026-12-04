@@ -55,9 +55,9 @@ def placer(js, b):
     # 1 à 2,5 cm au-dessus de la surface carpienne ; points tirés depuis l'arrière.
     c = P[carp].mean(0)
     dos = lambda dz, dx: o.tir(c + o.a * dz + lat * dx + o.post * .06, -o.post)
-    out['tubercule_dorsal'] = courbe([dos(dz, .005) for dz in (.026, .018, .010)], largeur=.007, hauteur=.0022)
+    out['tubercule_dorsal'] = courbe([dos(dz, .005) for dz in (.026, .019, .013)], largeur=.009, hauteur=.0018)
     # Gouttières des extenseurs : deux sillons verticaux de part et d'autre du tubercule (radiaux en dehors,
     # long extenseur du pouce et extenseur des doigts en dedans).
-    out['gouttieres_extenseurs'] = dict(elements=[courbe([dos(dz, dx) for dz in (.030, .018, .006)]) for dx in (.0115, -.0015)],
-                                        largeur=.005, hauteur=-.0010)
+    out['gouttieres_extenseurs'] = dict(elements=[courbe([dos(dz, dx) for dz in (.032, .025, .019)]) for dx in (.0125, -.0025)],
+                                        largeur=.006, hauteur=-.0006)
     return out
