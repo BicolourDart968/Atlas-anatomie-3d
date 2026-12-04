@@ -1722,7 +1722,15 @@
       }
      ],
      "repere_existant": null,
-     "doute": "nommé dans la légende p.20 seulement"
+     "doute": "nommé dans la légende p.20 seulement",
+     "maillages": [
+      "Sphenoid bone",
+      "Frontal bone",
+      "Parietal bone.l",
+      "Parietal bone.r",
+      "Temporal bone.l",
+      "Temporal bone.r"
+     ]
     }
    ]
   },
