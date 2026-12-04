@@ -38,7 +38,29 @@
    ],
    "type": "surface_articulaire",
    "nom": "plateaux",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.214,
+     0.963,
+     -0.162
+    ],
+    [
+     -0.261,
+     0.843,
+     -0.47
+    ],
+    [
+     -0.215,
+     0.938,
+     0.272
+    ],
+    [
+     -0.017,
+     0.982,
+     -0.186
+    ]
+   ]
   },
   "condyle_medial_tibia": {
    "hauteur": 0,
@@ -59,7 +81,19 @@
    ],
    "type": "processus",
    "nom": "condyle médial",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.648,
+     -0.296,
+     0.702
+    ],
+    [
+     -0.683,
+     -0.462,
+     -0.566
+    ]
+   ]
   },
   "condyle_lateral_tibia": {
    "hauteur": 0,
@@ -80,7 +114,19 @@
    ],
    "type": "processus",
    "nom": "condyle latéral",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.863,
+     -0.375,
+     0.339
+    ],
+    [
+     0.292,
+     0.304,
+     0.907
+    ]
+   ]
   },
   "eminence_intercondylaire": {
    "hauteur": 0,
@@ -95,7 +141,14 @@
    ],
    "type": "processus",
    "nom": "éminence intercondylaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.044,
+     0.999,
+     -0.023
+    ]
+   ]
   },
   "tubercules_intercondylaires": {
    "hauteur": 0.0008,
@@ -116,7 +169,19 @@
    ],
    "type": "tubercule",
    "nom": "tubercules intercondylaires médial et latéral",
-   "parent": "eminence_intercondylaire"
+   "parent": "eminence_intercondylaire",
+   "normales": [
+    [
+     0.208,
+     0.968,
+     0.14
+    ],
+    [
+     0.202,
+     0.966,
+     -0.164
+    ]
+   ]
   },
   "tta": {
    "largeur": 0.012,
@@ -139,7 +204,19 @@
    ],
    "type": "tuberosite",
    "nom": "tubérosité tibiale antérieure",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.007,
+     -0.042,
+     0.999
+    ],
+    [
+     0.004,
+     -0.046,
+     0.999
+    ]
+   ]
   },
   "tubercule_gerdy": {
    "hauteur": 0.0018,
@@ -155,7 +232,14 @@
    "rugosite": 0.55,
    "type": "tubercule",
    "nom": "tubercule de Gerdy",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.407,
+     0.168,
+     0.898
+    ]
+   ]
   },
   "incisure_fibulaire_proximale": {
    "hauteur": 0,
@@ -170,7 +254,14 @@
    ],
    "type": "surface_articulaire",
    "nom": "surface articulaire fibulaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.642,
+     -0.598,
+     -0.48
+    ]
+   ]
   },
   "gouttiere_semi_membraneux": {
    "largeur": 0.005,
@@ -205,7 +296,34 @@
    ],
    "type": "sillon",
    "nom": "gouttière du semi-membraneux",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.725,
+     -0.465,
+     -0.507
+    ],
+    [
+     -0.915,
+     -0.34,
+     -0.215
+    ],
+    [
+     -0.925,
+     -0.366,
+     -0.104
+    ],
+    [
+     -0.922,
+     -0.376,
+     0.089
+    ],
+    [
+     -0.89,
+     -0.383,
+     0.248
+    ]
+   ]
   },
   "crete_tibiale": {
    "largeur": 0.008,
@@ -275,7 +393,69 @@
    ],
    "type": "crete",
    "nom": "crête tibiale antérieure",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.397,
+     -0.05,
+     0.917
+    ],
+    [
+     0.385,
+     -0.093,
+     0.918
+    ],
+    [
+     0.389,
+     -0.094,
+     0.916
+    ],
+    [
+     0.397,
+     -0.094,
+     0.913
+    ],
+    [
+     0.409,
+     -0.095,
+     0.908
+    ],
+    [
+     0.605,
+     -0.095,
+     0.791
+    ],
+    [
+     0.05,
+     -0.106,
+     0.993
+    ],
+    [
+     -0.097,
+     -0.127,
+     0.987
+    ],
+    [
+     0.219,
+     -0.114,
+     0.969
+    ],
+    [
+     -0.03,
+     -0.054,
+     0.998
+    ],
+    [
+     -0.033,
+     -0.014,
+     0.999
+    ],
+    [
+     -0.149,
+     0.122,
+     0.981
+    ]
+   ]
   },
   "bord_interosseux_tibia": {
    "largeur": 0.008,
@@ -345,7 +525,69 @@
    ],
    "type": "crete",
    "nom": "bord interosseux",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.309,
+     -0.048,
+     -0.95
+    ],
+    [
+     0.75,
+     -0.097,
+     -0.654
+    ],
+    [
+     0.73,
+     -0.05,
+     -0.682
+    ],
+    [
+     0.753,
+     -0.02,
+     -0.657
+    ],
+    [
+     0.822,
+     -0.002,
+     -0.569
+    ],
+    [
+     0.822,
+     -0.001,
+     -0.57
+    ],
+    [
+     0.715,
+     0.002,
+     -0.699
+    ],
+    [
+     0.793,
+     0.004,
+     -0.609
+    ],
+    [
+     0.914,
+     0.032,
+     -0.404
+    ],
+    [
+     0.917,
+     0.053,
+     -0.395
+    ],
+    [
+     0.79,
+     0.067,
+     -0.609
+    ],
+    [
+     0.637,
+     0.131,
+     -0.759
+    ]
+   ]
   },
   "bord_dorso_medial": {
    "largeur": 0.007,
@@ -405,7 +647,59 @@
    ],
    "type": "crete",
    "nom": "bord dorso-médial",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.893,
+     0.006,
+     -0.45
+    ],
+    [
+     -0.875,
+     0.021,
+     -0.484
+    ],
+    [
+     -0.709,
+     0.062,
+     -0.703
+    ],
+    [
+     -0.658,
+     0.084,
+     -0.748
+    ],
+    [
+     -0.779,
+     0.075,
+     -0.622
+    ],
+    [
+     -0.795,
+     0.091,
+     -0.599
+    ],
+    [
+     -0.881,
+     0.092,
+     -0.465
+    ],
+    [
+     -0.88,
+     0.106,
+     -0.463
+    ],
+    [
+     -0.587,
+     0.16,
+     -0.794
+    ],
+    [
+     -0.414,
+     0.174,
+     -0.893
+    ]
+   ]
   },
   "crete_longitudinale_tibia": {
    "largeur": 0.006,
@@ -450,7 +744,44 @@
    ],
    "type": "crete",
    "nom": "petite crête longitudinale",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.217,
+     -0.034,
+     -0.975
+    ],
+    [
+     0.324,
+     -0.045,
+     -0.945
+    ],
+    [
+     0.261,
+     -0.039,
+     -0.964
+    ],
+    [
+     -0.011,
+     -0.043,
+     -0.999
+    ],
+    [
+     -0.187,
+     -0.005,
+     -0.982
+    ],
+    [
+     -0.172,
+     -0.008,
+     -0.985
+    ],
+    [
+     -0.058,
+     0.078,
+     -0.995
+    ]
+   ]
   },
   "crete_poplitee": {
    "largeur": 0.005,
@@ -501,7 +832,49 @@
    "rugosite": 0.7,
    "type": "ligne",
    "nom": "crête poplitée",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.631,
+     -0.278,
+     -0.724
+    ],
+    [
+     0.667,
+     -0.142,
+     -0.731
+    ],
+    [
+     0.324,
+     -0.052,
+     -0.945
+    ],
+    [
+     0.164,
+     -0.023,
+     -0.986
+    ],
+    [
+     -0.017,
+     -0.047,
+     -0.999
+    ],
+    [
+     -0.401,
+     -0.053,
+     -0.915
+    ],
+    [
+     -0.765,
+     -0.036,
+     -0.643
+    ],
+    [
+     -0.867,
+     -0.015,
+     -0.498
+    ]
+   ]
   },
   "surface_poplitee_tibia": {
    "hauteur": -0.0013,
@@ -541,7 +914,34 @@
    "rugosite": 0.3,
    "type": "fosse",
    "nom": "surface poplitée",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.677,
+     -0.146,
+     -0.722
+    ],
+    [
+     -0.411,
+     -0.171,
+     -0.895
+    ],
+    [
+     0.034,
+     -0.074,
+     -0.997
+    ],
+    [
+     0.316,
+     -0.326,
+     -0.891
+    ],
+    [
+     0.508,
+     -0.544,
+     -0.668
+    ]
+   ]
   },
   "malleole_mediale": {
    "hauteur": 0,
@@ -556,7 +956,14 @@
    ],
    "type": "processus",
    "nom": "malléole médiale",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.957,
+     0.13,
+     0.261
+    ]
+   ]
   },
   "surface_articulaire_inferieure_tibia": {
    "hauteur": 0,
@@ -577,7 +984,19 @@
    ],
    "type": "surface_articulaire",
    "nom": "surface articulaire inférieure",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.069,
+     -0.992,
+     0.108
+    ],
+    [
+     0.264,
+     -0.957,
+     -0.122
+    ]
+   ]
   },
   "surface_malleolaire_tibia": {
    "hauteur": 0,
@@ -592,7 +1011,14 @@
    ],
    "type": "surface_articulaire",
    "nom": "surface articulaire de la malléole",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.877,
+     -0.474,
+     -0.08
+    ]
+   ]
   },
   "incisure_fibulaire_distale": {
    "hauteur": -0.0005,
@@ -619,7 +1045,24 @@
    ],
    "type": "incisure",
    "nom": "incisure fibulaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.731,
+     0.08,
+     -0.678
+    ],
+    [
+     0.978,
+     0.205,
+     0.029
+    ],
+    [
+     0.988,
+     0.047,
+     0.144
+    ]
+   ]
   },
   "tubercule_posterieur_tibia": {
    "hauteur": 0.0011,
@@ -635,7 +1078,14 @@
    "rugosite": 0.35,
    "type": "tubercule",
    "nom": "tubercule postérieur",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.398,
+     0.08,
+     -0.914
+    ]
+   ]
   },
   "gouttiere_tubercule_posterieur": {
    "largeur": 0.007,
@@ -670,7 +1120,34 @@
    ],
    "type": "sillon",
    "nom": "gouttière du tubercule postérieur",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.833,
+     0.253,
+     -0.492
+    ],
+    [
+     -0.746,
+     0.354,
+     -0.565
+    ],
+    [
+     -0.681,
+     0.495,
+     -0.539
+    ],
+    [
+     -0.433,
+     0.077,
+     -0.898
+    ],
+    [
+     -0.242,
+     -0.084,
+     -0.967
+    ]
+   ]
   }
  }
 }
