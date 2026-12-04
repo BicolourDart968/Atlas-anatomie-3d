@@ -56,7 +56,7 @@ def placer(js, b):
     ap = a0 + (a1 - a0) * (u - .06 * np.sin(np.pi * u))
     pop = [o.au_angle(ti, ai) for ti, ai in zip(tp, ap)]
     pop = o.suivre(pop, .002)
-    out['crete_poplitee'] = courbe(pop, largeur=.012, hauteur=.0028, rugosite=.7)
+    out['crete_poplitee'] = courbe(pop, largeur=.005, hauteur=.0012, rugosite=.7)
 
     # Surface poplitée : triangle concave au-dessus de la crête, sous les condyles, en dedans de la facette fibulaire.
     # Sphères entre la crête et la limite médiale, sans recouvrir la crête.

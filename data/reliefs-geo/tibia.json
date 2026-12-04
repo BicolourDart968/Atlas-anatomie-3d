@@ -453,8 +453,8 @@
    "parent": null
   },
   "crete_poplitee": {
-   "largeur": 0.012,
-   "hauteur": 0.0028,
+   "largeur": 0.005,
+   "hauteur": 0.0012,
    "forme": "courbe",
    "points": [
     [
