@@ -20,7 +20,8 @@ def placer(js, b):
     def lat(y, z):
         return o.tir([.2, y, z], [-1, 0, 0])
 
-    out['face_laterale_zygomatique'] = zone([(lat(1.568, .057), .008), (lat(1.576, .061), .0065)], hauteur=0)
+    # face latérale : sphères tenues à plus de 9 mm du foramen zygomatico-facial, pour qu'il l'emporte au clic
+    out['face_laterale_zygomatique'] = zone([(lat(1.566, .056), .008), (lat(1.563, .063), .006)], hauteur=0)
     out['face_temporale_zygomatique'] = zone([(tir(o, CORPS + [0, -.002, -.004], (-.5, 0, -1)), .007),
                                               (tir(o, CORPS + [0, .012, .004], (-.6, 0, -1)), .005)], hauteur=0)
     out['face_orbitaire_zygomatique'] = zone([(tir(o, [.042, 1.582, .054], (-1, .3, .6)), .006)], hauteur=0)
@@ -35,5 +36,5 @@ def placer(js, b):
         hauteur=0)
     out['processus_maxillaire_zygomatique'] = zone([bout(os_ & (P[:, 2] > .064) & (P[:, 1] < 1.578), .006)], hauteur=0)
     # petit orifice de la face latérale, à la jonction du corps et du processus frontal
-    out['foramen_zygomatico_facial'] = zone([(lat(1.5745, .0605), .002)], hauteur=-.0012)
+    out['foramen_zygomatico_facial'] = zone([(lat(1.5745, .0605), .0025)], hauteur=-.0008)
     return out
