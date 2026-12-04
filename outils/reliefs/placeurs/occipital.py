@@ -38,7 +38,9 @@ def placer(js, b):
     out['ligne_nuchale_supreme'] = courbe(K.lisser(sp, 3), largeur=.004, hauteur=.0005, **sym)
 
     # Protubérance occipitale externe au départ médian de la ligne supérieure ; crête externe jusqu'au foramen.
-    poe = K.externe(o, [[0, sup[0][1] + .001, -.1]])[0]
+    # sommet de la saillie : point médian le plus en arrière au niveau de la ligne supérieure
+    m = (np.abs(o.P[:, 0]) < .004) & (np.abs(o.P[:, 1] - sup[0][1]) < .012)
+    poe = o.extreme(m, np.array([0, 0, -1.]))
     out['protuberance_occipitale_externe'] = zone([(poe, .009)], hauteur=.0028)
     # Foramen magnum : dans chaque secteur autour de l'axe vertical du trou, sommet le plus proche de l'axe.
     P = o.P[(np.abs(o.P[:, 0]) < .03) & (o.P[:, 1] < 1.575) & (o.P[:, 2] > -.065) & (o.P[:, 2] < .005)]
