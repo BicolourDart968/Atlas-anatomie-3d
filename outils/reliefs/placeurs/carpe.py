@@ -1,5 +1,7 @@
 """Carpe (ensemble) : gouttière carpienne. La concavité palmaire existe déjà dans le maillage ; on marque pour
-la sélection les parois qui la bordent (maillages de la fiche : scaphoïde, trapèze, pisiforme, hamatum)."""
+la sélection les parois qui la bordent (scaphoïde, trapèze, pisiforme, hamatum) et son fond (capitatum,
+trapézoïde, lunatum, triquetrum). Le fond ne répond que si ces maillages figurent dans la fiche
+(data/reliefs.json, os « carpe »)."""
 import numpy as np
 
 from osmod import Os, zone
@@ -16,4 +18,7 @@ def placer(js, b):
     for o in oss.values():
         p = o.projeter(C[None])[0]
         spheres.append((p + (C - p) * .25, .005))
+    for n in ('Capitate', 'Trapezoid', 'Lunate', 'Triquetrum'):
+        p = Os(js, b, n + ' bone.l').projeter(C[None])[0]
+        spheres.append((p, .005))
     return {'gouttiere_carpienne': zone(spheres, hauteur=0)}
