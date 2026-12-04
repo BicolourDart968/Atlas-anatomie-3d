@@ -39,9 +39,10 @@ def placer(js, b):
     # Processus coronoïde : saillie antérieure sous l'incisure ; bec = sa pointe.
     pointe = o.extreme(os_ & (t > t_bas - .03) & (t < t_bas + .05), geo.unit(-o.post + .3 * o.a))
     t_pc = t_de(o, pointe)
-    out['processus_coronoide_ulna'] = zone([(o.projeter((pointe + o.post * .008 - o.a * .006)[None])[0], .010)], hauteur=0)
-    # centre un peu en retrait de la pointe : un clic sur l'extrémité même manque souvent le maillage
-    out['bec_coronoide'] = zone([(o.projeter((pointe + o.post * .003 - o.a * .001)[None])[0], .005)], hauteur=0)
+    # Corps : face antérieure, 7 mm sous la pointe ; bec : centre un peu en retrait de la pointe, un clic sur
+    # l'extrémité même manquant souvent le maillage. Les deux zones ne se chevauchent pas.
+    out['processus_coronoide_ulna'] = zone([(o.tir(pointe - o.a * .007 - o.post * .06, o.post), .006)], hauteur=0)
+    out['bec_coronoide'] = zone([(o.projeter((pointe + o.post * .003 - o.a * .001)[None])[0], .0035)], hauteur=0)
 
     # Crête longitudinale de l'incisure trochléaire : ligne la plus proche de l'axe de la poulie, à mi-largeur.
     Q = P[troch]
@@ -60,10 +61,9 @@ def placer(js, b):
             crete.append(Q[k].mean(0))
     out['crete_incisure_trochleaire'] = courbe(o.projeter(np.array(crete)), largeur=.005, hauteur=.0007, cartilage=True)
 
-    # Tubérosité : sous le coronoïde, face antérieure.
-    a_tu = angle_de(o, pointe)
-    out['tuberosite_ulnaire'] = courbe(au([(t_pc - .03, a_tu), (t_pc - .055, a_tu - 4), (t_pc - .08, a_tu - 8)]),
-                                       largeur=.010, hauteur=.0013, rugosite=.7)
+    # Tubérosité : 15 × 8 mm sur la face antérieure, sous le corps du coronoïde (de 16 à 31 mm sous la pointe).
+    out['tuberosite_ulnaire'] = courbe([o.tir(pointe - o.a * dz - o.post * .06, o.post) for dz in (.020, .0235, .027)],
+                                       largeur=.008, hauteur=.0013, rugosite=.7)
 
     # ---- Diaphyse : bords ----
     bi = arete(o, np.linspace(.14, .70, 12), -130, 25)
