@@ -132,5 +132,8 @@ def placer(js, b):
     # sillon malléolaire (gouttière du tubercule postérieur) : face postérieure de la malléole médiale
     gs = [o.au_angle(ti, 52) for ti in np.linspace(.13, .04, 5)]
     out['gouttiere_tubercule_posterieur'] = courbe(o.suivre(gs, .003, signe=-1), largeur=.007, hauteur=-.0013)
-    out['tubercule_posterieur_tibia'] = zone([(o.au_angle(.075, 25), .007)], hauteur=.0011, rugosite=.35)
+    # tubercule postérieur : bord postérieur du pilon, juste au-dessus du cartilage (prioritaire au clic sur ce bord)
+    bp = Pd[inf][np.argmax(Pd[inf] @ o.post)]
+    out['tubercule_posterieur_tibia'] = zone([(o.au_angle(t_de(o, bp) + 5e-3 / o.L, angle_de(o, bp)), .007)],
+                                             hauteur=.0011, rugosite=.35)
     return out
