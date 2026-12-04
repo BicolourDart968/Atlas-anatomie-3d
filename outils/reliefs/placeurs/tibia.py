@@ -97,15 +97,14 @@ def placer(js, b):
     out['eminence_intercondylaire'] = zone([(em - o.a * .004, .011)], hauteur=0)
     out['tubercules_intercondylaires'] = zone([(t1_, .0045), (t2_, .0045)], hauteur=.0008)
 
-    # TTA : éminence rugueuse allongée (environ 30 × 22 mm, 4 mm de haut), dont le haut est 2 cm sous le rebord
-    # antérieur des plateaux ; trois sphères alignées sur l'axe pour une saillie large et non un bouton
+    # TTA : la saillie existe déjà dans le maillage ; une seule bosse gaussienne large (environ 3 cm) l'accentue
+    # sans la bosseler ; son haut reste 2 cm sous le rebord antérieur des plateaux
     tta = o.extreme(os_ & (t > .84) & (t < .94), -o.post)
     a_tta = angle_de(o, tta)
     ang = np.array([angle_de(o, p) for p in P])
     rebord = t[os_ & (np.abs((ang - a_tta + 180) % 360 - 180) < 12)].max()
     mm = 1e-3 / o.L
-    out['tta'] = zone([(o.au_angle(rebord - d_ * mm, a_tta), .011) for d_ in (31, 37, 43)],
-                      hauteur=.004, rugosite=.8)
+    out['tta'] = zone([(o.au_angle(rebord - 38 * mm, a_tta), .012)], hauteur=.0025, rugosite=.4, profil='gauss')
 
     # Tubercule de Gerdy : face antéro-latérale du condyle latéral
     g = o.au_angle(.945, -128)
