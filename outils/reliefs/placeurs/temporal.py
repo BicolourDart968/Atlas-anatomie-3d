@@ -33,20 +33,21 @@ def fosse_temporale(js, b, T):
     Q = np.array([0, 1.60])
     d = pts[:, [2, 1]] - Q
     a, r = np.arctan2(d[:, 1], d[:, 0]), np.linalg.norm(d, axis=1)
-    za, zp = pts[0, 2] - .006, pts[-1, 2] + .006
+    za, zp = pts[0, 2] - .009, pts[-1, 2] + .009
     out = []
-    for y in np.arange(1.590, 1.67, .007):
-        for z in np.arange(-.06, .06, .007):
+    # grille serrée devant le rayon : le creux (maximum des sphères) reste plat à 15 % près
+    for y in np.arange(1.598, 1.67, .005):
+        for z in np.arange(-.06, .06, .005):
             # en arrière de la racine du zygoma, la fosse s'arrête au-dessus de la crête supramastoïdienne
-            if y < np.interp(z, [-.042, -.01, 0], [1.610, 1.598, 1.590]):
+            if y < np.interp(z, [-.042, -.01, 0], [1.616, 1.604, 1.598]):
                 continue
             v = np.array([z, y]) - Q
             t = np.arctan2(v[1], v[0])
-            dedans = (np.linalg.norm(v) < np.interp(t, a, r) - .005) if a[0] <= t <= a[-1] else (zp < z < za)
+            dedans = (np.linalg.norm(v) < np.interp(t, a, r) - .008) if a[0] <= t <= a[-1] else (zp < z < za)
             if dedans:
                 p = lateral(osl, [[y, z]])[0]
                 if p is not None:
-                    out.append((p, .009))
+                    out.append((p, .014))
     return out
 
 
@@ -102,7 +103,7 @@ def placer(js, b):
     pointe = dessous(T, [(.057, -.022)])[0]
     out['processus_mastoide'] = zone([(m636, .009), (pointe, .006)], hauteur=0)
     out['incisure_mastoidienne'] = courbe(dessous(T, [(.048, -.014), (.048, -.022), (.047, -.030)]), largeur=.004, hauteur=-.001)
-    out['foramen_mastoidien'] = zone([(K.depuis(T, [[.061, 1.579, -.042]], [1, 0, -.6])[0], .0025)], hauteur=-.0015)
+    out['foramen_mastoidien'] = zone([(K.depuis(T, [[.061, 1.579, -.042]], [1, 0, -.6])[0], .002)], hauteur=-.0008)
     sty = [np.array([.0405, 1.5615, -.003]) + (np.array([.039, 1.5487, .0011]) - [.0405, 1.5615, -.003]) * f
            for f in (0, .35, .7, 1)]
     out['processus_styloide'] = zone([(T.projeter(p[None])[0], .003) for p in sty], hauteur=0)
