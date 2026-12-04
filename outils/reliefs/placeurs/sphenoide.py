@@ -11,6 +11,21 @@ from placeurs import _crane as K
 DESSUS, DEVANT, DEHORS, DESSOUS = [0, 1, 0], [0, 0, 1], [1, 0, 0], [0, -1, 0]
 
 
+def pterion(js, b):
+    """Ptérion en H de 15 x 10 mm (côté gauche) : barre sphéno-pariétale horizontale centrée sur le contact
+    grande aile / pariétal, barres verticales en avant (coronale, sphéno-frontale) et en arrière (squameuse,
+    sphéno-squameuse). Points touchés de dehors sur les quatre os, le centre en premier."""
+    S, Pl = K.charger(js, b, 'Sphenoid bone'), K.charger(js, b, 'Parietal bone.l')
+    osl = [S, Pl, K.charger(js, b, 'Frontal bone'), K.charger(js, b, 'Temporal bone.l')]
+    G = S.P[(S.prim == 0) & (S.P[:, 0] > 0)]
+    c = G[cKDTree(Pl.P).query(G)[0].argmin()]
+    yz = [(0, 0)] + [(0, dz) for dz in np.arange(-.0075, .0076, .0025)]
+    yz += [(dy, dz) for dz in (-.0075, .0075) for dy in np.arange(-.005, .0051, .0025)]
+    O = np.array([[.12, c[1] + dy, c[2] + dz] for dy, dz in yz])
+    s = np.min([o.S.rayons(O, np.broadcast_to([-1., 0, 0], O.shape)) for o in osl], axis=0)
+    return np.vstack([[c], (O - np.c_[s, 0 * s, 0 * s])[np.isfinite(s)][1:]])
+
+
 def placer(js, b):
     S = K.charger(js, b, 'Sphenoid bone')
     Pl = K.charger(js, b, 'Parietal bone.l')
@@ -71,8 +86,6 @@ def placer(js, b):
     out['incisure_pterygoidienne'] = zone([(S.projeter(np.array([[.018, 1.556, .036]]))[0], .0035)], hauteur=0, **sym)
     out['canal_pterygoidien'] = zone([(K.depuis(S, [[.012, 1.574, .03]], DEVANT)[0], .0025)], hauteur=-.001, **sym)
 
-    # Ptérion : sommet de la grande aile au contact du pariétal (contact quasi ponctuel dans ce modèle).
-    G = S.P[(S.prim == 0) & (S.P[:, 0] > 0)]
-    pt = G[cKDTree(Pl.P).query(G)[0].argmin()]
-    out['pterion'] = zone([(pt, .010)], hauteur=0, **sym)
+    # Ptérion : zone en H autour du contact grande aile / pariétal (quasi ponctuel dans ce modèle).
+    out['pterion'] = zone([(p, .006) for p in pterion(js, b)], hauteur=0, **sym)
     return out
