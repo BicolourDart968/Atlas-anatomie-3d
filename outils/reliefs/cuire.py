@@ -44,8 +44,9 @@ GEO = os.path.join(RACINE, 'data', 'reliefs-geo')
 # dépasse LISSAGE_SEUIL ; une arête est coupée tant que les normales de ses bouts s'écartent de plus de
 # `angle` et qu'elle dépasse `arete_min` ; `tours` de bissection au plus (2 tours ~ un niveau de Loop).
 LISSAGE_SEUIL = 8.
+# lite (fluide, téléphones) : pas de lissage des os grossiers, il doublait presque le surcoût en triangles
 LISSAGE = {'models': dict(angle=20, arete_min=.0012, tours=1),
-           'lite': dict(angle=25, arete_min=.002, tours=1)}
+           'lite': None}
 ECART_MAX = .0005    # écart maximal à la forme d'origine (calage des insertions musculaires)
 # cartilage articulaire (têtes, condyles) : facettes plus visibles sous la lumière, lissé plus finement
 LISSAGE_CARTILAGE = {'models': dict(angle=12, arete_min=.0012, tours=2),
@@ -538,7 +539,7 @@ def cuire(qualite, geo_, details, detail_lissage=False):
         lissages[m] = None
         if n_ is not None:
             ech = abs(np.linalg.det(W[n_][:3, :3])) ** (1 / 3)
-            res = [] if js['nodes'][n_].get('name', '').startswith(LISSAGE_EXCLUS) else [lisser(prims, LISSAGE[qualite], ech)]
+            res = [] if not LISSAGE[qualite] or js['nodes'][n_].get('name', '').startswith(LISSAGE_EXCLUS) else [lisser(prims, LISSAGE[qualite], ech)]
             res.append(lisser(prims, LISSAGE_CARTILAGE[qualite], ech, cartilage=True))
             res = [x for x in res if x]
             if res:
