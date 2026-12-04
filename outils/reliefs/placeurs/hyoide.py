@@ -20,8 +20,9 @@ def placer(js, b):
     def devant(x, y):
         return o.tir([x, y, .08], -AVANT)
 
-    out['corps_hyoide'] = zone([(devant(0, 1.4975), .006), (devant(.0075, 1.4975), .005),
-                                (mx(devant(.0075, 1.4975)), .005)], hauteur=0)
+    # première sphère hors de la crête cruciforme : point de la fiche
+    out['corps_hyoide'] = zone([(devant(.0095, 1.4935), .004), (devant(0, 1.4975), .006),
+                                (devant(.0075, 1.4975), .005), (mx(devant(.0075, 1.4975)), .005)], hauteur=0)
     # crête en croix : branche verticale médiane et branche transversale, deux courbes d'un même relief
     vert = courbe([devant(0, y) for y in (1.4935, 1.4960, 1.4985, 1.5010)])
     trans = courbe([devant(x, 1.4985) for x in (-.009, -.0045, 0, .0045, .009)])
