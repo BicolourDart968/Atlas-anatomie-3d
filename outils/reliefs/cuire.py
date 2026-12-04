@@ -37,8 +37,8 @@ QUALITES = {  # quantification Draco (position, normale, uv) et arête minimale 
     'lite': dict(q=(12, 10, 8), arete_min=.0018),
 }
 BLOCAGE = .004       # distance au bord d'une primitive sur laquelle le déplacement revient à zéro
-RUG_AMP = .00035     # amplitude du bruit géométrique d'une rugosité 1
-RUG_ECHELLE = .004   # taille des bosses de ce bruit
+# Rugosité : plus de bruit géométrique (sur un maillage de 1 à 2 mm il plissait la surface en papier froissé) ;
+# le grain fin (0,5 à 1,5 mm) est rendu par la normale du matériau des os, selon l'attribut de rugosité.
 GEO = os.path.join(RACINE, 'data', 'reliefs-geo')
 # Lissage des os grossiers (avant les reliefs) : un os est lissé si l'angle médian entre ses faces voisines
 # dépasse LISSAGE_SEUIL ; une arête est coupée tant que les normales de ses bouts s'écartent de plus de
@@ -60,26 +60,6 @@ def profil(u, forme):
 def smoothstep(e0, e1, x):
     t = np.clip((x - e0) / (e1 - e0), 0, 1)
     return t * t * (3 - 2 * t)
-
-
-def bruit(p, echelle):
-    """Bruit de valeur 3D déterministe, moyenne nulle, environ dans [-1, 1]."""
-    q = p / echelle
-    i = np.floor(q).astype(np.int64)
-    f = q - i
-    f = f * f * f * (f * (f * 6 - 15) + 10)
-
-    def h(di, dj, dk):
-        n = ((i[:, 0] + di) * 73856093) ^ ((i[:, 1] + dj) * 19349663) ^ ((i[:, 2] + dk) * 83492791)
-        n = (n ^ (n >> 13)) * 1274126177 & 0xffffffff
-        return (n & 0xffff) / 32767.5 - 1
-    x0 = h(0, 0, 0) * (1 - f[:, 0]) + h(1, 0, 0) * f[:, 0]
-    x1 = h(0, 1, 0) * (1 - f[:, 0]) + h(1, 1, 0) * f[:, 0]
-    x2 = h(0, 0, 1) * (1 - f[:, 0]) + h(1, 0, 1) * f[:, 0]
-    x3 = h(0, 1, 1) * (1 - f[:, 0]) + h(1, 1, 1) * f[:, 0]
-    y0 = x0 * (1 - f[:, 1]) + x1 * f[:, 1]
-    y1 = x2 * (1 - f[:, 1]) + x3 * f[:, 1]
-    return y0 * (1 - f[:, 2]) + y1 * f[:, 2]
 
 
 def deplier(reliefs):
@@ -119,7 +99,7 @@ class Champ:
                 it.update(sp=sp, ns=ns, hw=float(sp[:, 3].min()))
             self.items.append(it)
 
-    def eval(self, p, n, avec_rug=True):
+    def eval(self, p, n):
         """Déplacement h (m) et masque de rugosité aux points p de normale n."""
         h = np.zeros(len(p))
         rug = np.zeros(len(p))
@@ -128,9 +108,6 @@ class Champ:
             h += it['h'] * w
             if it['rug']:
                 rug = np.maximum(rug, it['rug'] * w)
-        if avec_rug:
-            g = rug * (bruit(p, RUG_ECHELLE) * .7 + bruit(p, RUG_ECHELLE / 2.3) * .3)
-            h += RUG_AMP * g * (np.abs(h) > 0)
         return h, rug
 
     def _poids(self, it, p, n):
@@ -188,8 +165,6 @@ class Champ:
             if it['h'] == 0:
                 continue
             cible = max(arete_min, it['hw'] * 2 / 3)  # largeur / 3
-            if it['rug']:
-                cible = min(cible, max(arete_min, RUG_ECHELLE / 2))
             bande = it['hw'] + cible / 2
             if 'c' in it:
                 d, _ = it['arbre'].query(p, distance_upper_bound=bande)
