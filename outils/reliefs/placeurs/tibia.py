@@ -56,7 +56,7 @@ def placer(js, b):
     ap = a0 + (a1 - a0) * (u - .06 * np.sin(np.pi * u))
     pop = [o.au_angle(ti, ai) for ti, ai in zip(tp, ap)]
     pop = o.suivre(pop, .002)
-    out['crete_poplitee'] = courbe(pop, largeur=.012, hauteur=.0028, rugosite=.7)
+    out['crete_poplitee'] = courbe(pop, largeur=.005, hauteur=.0012, rugosite=.7)
 
     # Surface poplitée : triangle concave au-dessus de la crête, sous les condyles, en dedans de la facette fibulaire.
     # Sphères entre la crête et la limite médiale, sans recouvrir la crête.
@@ -97,22 +97,25 @@ def placer(js, b):
     out['eminence_intercondylaire'] = zone([(em - o.a * .004, .011)], hauteur=0)
     out['tubercules_intercondylaires'] = zone([(t1_, .0045), (t2_, .0045)], hauteur=.0008)
 
-    # TTA : relief rugueux antérieur, du bas des plateaux au début de la crête tibiale
-    tta_m = os_ & (t > .84) & (t < .94)
-    tta = o.extreme(tta_m, -o.post)
-    t_tta = t_de(o, tta)
+    # TTA : saillie rugueuse de 25 × 20 mm, 4,5 mm de haut, dont le haut est 22 mm sous le rebord antérieur des plateaux
+    tta = o.extreme(os_ & (t > .84) & (t < .94), -o.post)
     a_tta = angle_de(o, tta)
-    tt = le_long(o, np.linspace(t_tta + .035, t_tta - .04, 5), lambda ti: a_tta)
-    out['tta'] = courbe(o.suivre(tt, .004), largeur=.020, hauteur=.0020, rugosite=.8)
+    ang = np.array([angle_de(o, p) for p in P])
+    rebord = t[os_ & (np.abs((ang - a_tta + 180) % 360 - 180) < 12)].max()
+    mm = 1e-3 / o.L
+    out['tta'] = zone([(o.au_angle(rebord - 32 * mm, a_tta), .010), (o.au_angle(rebord - 37 * mm, a_tta), .010)],
+                      hauteur=.0045, rugosite=.8)
 
     # Tubercule de Gerdy : face antéro-latérale du condyle latéral
     g = o.au_angle(.945, -128)
     out['tubercule_gerdy'] = zone([(g, .009)], hauteur=.0018, rugosite=.55)
 
-    # Gouttière du semi-membraneux : transversale, face postéro-médiale du condyle médial, sous le rebord
+    # Gouttière du semi-membraneux : sillon horizontal de 20 × 5 mm, face postéro-médiale du condyle médial, sous le rebord
     tg = t[pl_med].min() - .016
-    out['gouttiere_semi_membraneux'] = courbe([o.au_angle(tg, a) for a in np.linspace(45, 115, 6)],
-                                              largeur=.007, hauteur=-.0012)
+    R = np.linalg.norm(o.au_angle(tg, 60) - o.centre(tg))
+    d = np.degrees(.0075 / R)                   # 15 mm d'axe + 5 mm de largeur = 20 mm
+    out['gouttiere_semi_membraneux'] = courbe([o.au_angle(tg, a) for a in np.linspace(60 - d, 60 + d, 5)],
+                                              largeur=.005, hauteur=-.0012)
 
     # Extrémité distale.
     nd = o.S.vn[distal]
@@ -129,5 +132,8 @@ def placer(js, b):
     # sillon malléolaire (gouttière du tubercule postérieur) : face postérieure de la malléole médiale
     gs = [o.au_angle(ti, 52) for ti in np.linspace(.13, .04, 5)]
     out['gouttiere_tubercule_posterieur'] = courbe(o.suivre(gs, .003, signe=-1), largeur=.007, hauteur=-.0013)
-    out['tubercule_posterieur_tibia'] = zone([(o.au_angle(.075, 25), .007)], hauteur=.0011, rugosite=.35)
+    # tubercule postérieur : bord postérieur du pilon, juste au-dessus du cartilage (prioritaire au clic sur ce bord)
+    bp = Pd[inf][np.argmax(Pd[inf] @ o.post)]
+    out['tubercule_posterieur_tibia'] = zone([(o.au_angle(t_de(o, bp) + 5e-3 / o.L, angle_de(o, bp)), .007)],
+                                             hauteur=.0011, rugosite=.35)
     return out
