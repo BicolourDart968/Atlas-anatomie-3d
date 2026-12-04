@@ -46,7 +46,9 @@ def placer(js, b):
     out['bord_supra_orbitaire'] = courbe(rb, largeur=.006, hauteur=.0006, **sym)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(rb, axis=0), axis=1))]
     inc = np.array([np.interp(s[-1] * .33, s, rb[:, k]) for k in range(3)])
-    out['foramen_supra_orbitaire'] = zone([(o.projeter(inc[None])[0], .0032)], hauteur=-.0016, **sym)
+    # encoche de 5 mm de large et 2 mm de creux, en travers du bord (du toit de l'orbite au front)
+    enc = o.projeter(np.array([inc + [0, .001, -.004], inc, inc + [0, .004, .001]]))
+    out['foramen_supra_orbitaire'] = courbe(enc, largeur=.005, hauteur=-.002, **sym)
     med = rb[s < s[-1] * .55]
     arc = K.externe(o, med + np.c_[np.zeros(len(med)), np.linspace(.0095, .0075, len(med)), np.full(len(med), -.002)])
     arc = np.vstack([K.externe(o, [[.006, arc[0][1] - .001, arc[0][2]]]), arc])

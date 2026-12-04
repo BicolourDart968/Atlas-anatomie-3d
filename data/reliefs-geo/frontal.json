@@ -160,16 +160,26 @@
    "parent": null
   },
   "foramen_supra_orbitaire": {
-   "hauteur": -0.0016,
-   "forme": "zone",
-   "spheres": [
+   "hauteur": -0.002,
+   "forme": "courbe",
+   "points": [
+    [
+     0.02613,
+     1.61434,
+     0.07765
+    ],
     [
      0.0254,
      1.61622,
-     0.08106,
-     0.0032
+     0.08106
+    ],
+    [
+     0.02559,
+     1.61998,
+     0.08262
     ]
    ],
+   "largeur": 0.005,
    "symetrique": true,
    "type": "foramen",
    "nom": "incisure supra-orbitaire",
