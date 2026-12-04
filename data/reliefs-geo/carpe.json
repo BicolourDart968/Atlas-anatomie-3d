@@ -10,7 +10,15 @@
   "Pisiform bone.l",
   "Pisiform bone.r",
   "Hamate bone.l",
-  "Hamate bone.r"
+  "Hamate bone.r",
+  "Capitate bone.l",
+  "Capitate bone.r",
+  "Trapezoid bone.l",
+  "Trapezoid bone.r",
+  "Lunate bone.l",
+  "Lunate bone.r",
+  "Triquetrum bone.l",
+  "Triquetrum bone.r"
  ],
  "reliefs": {
   "gouttiere_carpienne": {
