@@ -21,7 +21,9 @@ def placer(js, b):
         el['pedicule'] += paire([(x.ped, x.ped_r)])
         el['incisure_vertebrale_superieure'] += paire([(x.inc_sup, .004)])
         el['incisure_vertebrale_inferieure'] += paire([(x.inc_inf, .0045)])
-        el['foramen_vertebral'].append(zone([(x.cc, x.rc + .0025)]))
+        # en tête, la paroi antérieure du canal (point de la fiche : le centre du canal est dans le vide)
+        paroi = x.tir(x.cc, x.ant)
+        el['foramen_vertebral'].append(zone(([(paroi, .003)] if paroi is not None else []) + [(x.cc, x.rc + .0025)]))
         # foramen intervertébral : entre l'incisure inférieure de cette vertèbre et la supérieure de la suivante
         bas = V[TOUTES[i + 1]].inc_sup if i + 1 < len(TOUTES) else x.inc_inf - x.a * .01
         c = (x.inc_inf + bas) / 2

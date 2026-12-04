@@ -35,7 +35,9 @@ def placer(js, b):
     out = {}
     ml = (sup['c'] - sup['n'] * .004 + inf['c'] - inf['n'] * .004) / 2
     rml = float(np.linalg.norm(sup['c'] - inf['c'])) / 2 + .004
-    out['masse_laterale'] = dict(elements=paire([(ml, rml)]), hauteur=0)
+    # première sphère sur la face antérieure, hors des facettes : point de la fiche
+    av = o.tir(ml + Z * .03 - Y * .003, -Z)
+    out['masse_laterale'] = dict(elements=paire([(av - Z * .002, .004), (ml, rml)]), hauteur=0)
     for cle, c in (('cavite_glenoide_atlas', sup), ('surface_articulaire_inferieure_atlas', inf)):
         # facette allongée : deux sphères le long de son grand axe
         q = c['P']
@@ -57,7 +59,10 @@ def placer(js, b):
     fd = o.tir(cen, Z)
     out['surface_articulaire_dent'] = dict(elements=[zone([(fd, .0045)])], hauteur=-.0005)
     xp = float(ml[0]) * 1.1
-    out['arc_posterieur'] = dict(elements=[zone(chapelet(P, np.linspace(-xp, xp, 9), post))], hauteur=0)
+    # en tête, une sphère sur la face inférieure, loin du sillon et du tubercule : point de la fiche
+    arc_p = chapelet(P, np.linspace(-xp, xp, 9), post)
+    dessous = o.tir(arc_p[len(arc_p) // 4][0] - Y * .02, Y)
+    out['arc_posterieur'] = dict(elements=[zone([(dessous + Y * .001, .003)] + arc_p)], hauteur=0)
     tp = o.extreme(post & (np.abs(P[:, 0]) < .004), -Z)
     out['tubercule_posterieur_atlas'] = dict(elements=[zone([(tp, .005)])], hauteur=.001)
     # sillon de l'artère vertébrale : face supérieure de l'arc postérieur, derrière la masse latérale
@@ -68,14 +73,14 @@ def placer(js, b):
                                              largeur=.006, hauteur=-.0009)
     # processus transverse : de la masse latérale à l'extrémité latérale
     tip = P[P[:, 0].argmax()]
-    tr = [(ml + (tip - ml) * f, None) for f in np.linspace(.45, .95, 4)]
+    tr = [(ml + (tip - ml) * f, None) for f in np.linspace(.6, .95, 4)]
     sph = []
     for c, _ in tr:
         q = P[np.linalg.norm(P - c, axis=1) < .007]
         if len(q) >= 3:
             m = q.mean(0)
-            sph.append((m, float(np.percentile(np.linalg.norm(q - m, axis=1), 85)) + .0015))
-    out['processus_transverse_atlas'] = dict(elements=paire(sph), hauteur=0)
+            sph.append((m, min(.005, float(np.percentile(np.linalg.norm(q - m, axis=1), 85)) + .001)))
+    out['processus_transverse_atlas'] = dict(elements=paire(sph[::-1]), hauteur=0)  # pointe d'abord
     # foramen transversaire : trou de la silhouette vue de dessus, en dehors de la masse latérale
     garde = P[:, 0] > ml[0] + .003
     t = trous(P, o.I, garde, X, Z)
@@ -83,7 +88,7 @@ def placer(js, b):
         (u, v), r = max(t, key=lambda h: h[1])
         near = garde & (np.linalg.norm(P[:, [0, 2]] - [u, v], axis=1) < r + .003)
         c = np.array([u, float(np.median(P[near, 1])), v])
-        out['foramen_transversaire_atlas'] = dict(elements=paire([(c, r + .002)]), hauteur=0)
+        out['foramen_transversaire_atlas'] = dict(elements=paire([(c, .004)]), hauteur=0)
     else:
         print('  atlas : pas de foramen transversaire dans le maillage')
     return out
