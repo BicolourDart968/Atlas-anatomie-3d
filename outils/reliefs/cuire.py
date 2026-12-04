@@ -31,7 +31,7 @@ import geo
 import glb
 from osmod import ICI, RACINE, cache_glb
 
-VERSION = 11  # à incrémenter quand l'algorithme change (invalide le cache)
+VERSION = 12  # à incrémenter quand l'algorithme change (invalide le cache)
 QUALITES = {  # quantification Draco (position, normale, uv) et arête minimale de subdivision
     'models': dict(q=(14, 10, 8), arete_min=.0013),
     'lite': dict(q=(12, 10, 8), arete_min=.0018),
@@ -108,7 +108,11 @@ class Champ:
                 c = geo.catmull_rom(r['points'], .0005)
                 _, _, nc = surface.projeter(c)
                 s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))]
-                it.update(c=c, nc=nc, s=s, Lc=s[-1], arbre=cKDTree(c), hw=float(r['largeur']) / 2)
+                larg = float(r['largeur'])
+                # crête en dos d'âne mousse : la largeur est celle à mi-hauteur, le pied s'étale sur le double
+                # (pente moitié moindre, plus de bourrelet en cordon ni d'ombre en trait sur son flanc)
+                hw = larg if it['h'] > 0 and it['forme'] == 'cos' else larg / 2
+                it.update(c=c, nc=nc, s=s, Lc=s[-1], arbre=cKDTree(c), hw=hw)
             else:
                 sp = np.array(r['spheres'], float)
                 _, _, ns = surface.projeter(sp[:, :3])  # normale de surface au centre (test de face)
@@ -136,13 +140,30 @@ class Champ:
             w = np.zeros(len(p))
             if not ok.any():
                 return w
-            jj = j[ok]
-            dv = p[ok] - it['c'][jj]
-            on = (dv * it['nc'][jj]).sum(1)
-            dt = np.linalg.norm(dv - on[:, None] * it['nc'][jj], axis=1)
+            c, pk = it['c'], p[ok]
+            # pied sur la courbe : projection sur le segment voisin le plus proche (distance continue le
+            # long de la courbe ; au point échantillonné le plus proche, le flanc se hérissait de dents)
+            best = None
+            for j0 in (np.clip(j[ok] - 1, 0, len(c) - 2), np.clip(j[ok], 0, len(c) - 2)):
+                a, ab = c[j0], c[j0 + 1] - c[j0]
+                t = np.clip(((pk - a) * ab).sum(1) / np.maximum((ab * ab).sum(1), 1e-18), 0, 1)
+                q = a + t[:, None] * ab
+                dq = np.linalg.norm(pk - q, axis=1)
+                if best is None:
+                    best = [dq, q, j0, t]
+                else:
+                    m = dq < best[0]
+                    for v, nv in zip(best, (dq, q, j0, t)):
+                        v[m] = nv[m]
+            _, q, j0, t = best
+            nc = geo.unit(it['nc'][j0] * (1 - t)[:, None] + it['nc'][j0 + 1] * t[:, None])
+            sc = it['s'][j0] * (1 - t) + it['s'][j0 + 1] * t
+            dv = pk - q
+            on = (dv * nc).sum(1)
+            dt = np.linalg.norm(dv - on[:, None] * nc, axis=1)
             tap = min(.25 * it['Lc'], .012)
-            fin = smoothstep(0, tap, np.minimum(it['s'][jj], it['Lc'] - it['s'][jj])) if tap > 0 else 1
-            face = np.clip(((n[ok] * it['nc'][jj]).sum(1) - .3) / .4, 0, 1)
+            fin = smoothstep(0, tap, np.minimum(sc, it['Lc'] - sc)) if tap > 0 else 1
+            face = np.clip(((n[ok] * nc).sum(1) - .3) / .4, 0, 1)
             w[ok] = profil(dt / it['hw'], it['forme']) * fin * face * np.exp(-(on / .004) ** 2)
             return w
         w = np.zeros(len(p))
