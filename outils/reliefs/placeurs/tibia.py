@@ -110,10 +110,12 @@ def placer(js, b):
     g = o.au_angle(.945, -128)
     out['tubercule_gerdy'] = zone([(g, .009)], hauteur=.0018, rugosite=.55)
 
-    # Gouttière du semi-membraneux : transversale, face postéro-médiale du condyle médial, sous le rebord
+    # Gouttière du semi-membraneux : sillon horizontal de 20 × 5 mm, face postéro-médiale du condyle médial, sous le rebord
     tg = t[pl_med].min() - .016
-    out['gouttiere_semi_membraneux'] = courbe([o.au_angle(tg, a) for a in np.linspace(45, 115, 6)],
-                                              largeur=.007, hauteur=-.0012)
+    R = np.linalg.norm(o.au_angle(tg, 60) - o.centre(tg))
+    d = np.degrees(.0075 / R)                   # 15 mm d'axe + 5 mm de largeur = 20 mm
+    out['gouttiere_semi_membraneux'] = courbe([o.au_angle(tg, a) for a in np.linspace(60 - d, 60 + d, 5)],
+                                              largeur=.005, hauteur=-.0012)
 
     # Extrémité distale.
     nd = o.S.vn[distal]
