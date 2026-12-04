@@ -24,10 +24,13 @@ def placer(js, b):
     fit = np.polyfit(ts, th, 2)
     theta = lambda ti: float(np.polyval(fit, ti))
     rayon = lambda ti: float(np.linalg.norm((o.au_angle(ti, theta(ti)) - o.centre(ti)) - ((o.au_angle(ti, theta(ti)) - o.centre(ti)) @ o.a) * o.a))
-    tl = np.linspace(.30, .70, 9)
-    # Une seule crête large (12 mm, 3,5 mm de haut) ; au milieu, les lèvres n'en marquent que les bords et
+    # Une seule crête saillante (11 mm de large, 2,5 mm de haut au tiers moyen) ; ses bouts s'abaissent sur
+    # 5 cm (tronçons qui se recouvrent) pour finir sans marche ; les lèvres n'en marquent que les bords et
     # l'interstice n'est qu'un léger sillon ; elles ne se séparent nettement qu'aux deux extrémités.
-    out['ligne_apre'] = courbe([o.au_angle(ti, theta(ti)) for ti in tl], largeur=.012, hauteur=.0035)
+    def crete_ap(t0, t1, h):
+        return dict(courbe([o.au_angle(ti, theta(ti)) for ti in np.linspace(t0, t1, 7)]), hauteur=h)
+    out['ligne_apre'] = dict(elements=[crete_ap(.26, .40, .0012), crete_ap(.36, .64, .0025), crete_ap(.60, .72, .0012)],
+                             largeur=.011, hauteur=.0025)
     out['interstice_ligne_apre'] = courbe([o.au_angle(ti, theta(ti)) for ti in np.linspace(.36, .64, 7)],
                                           largeur=.007, hauteur=-.0004)  # large : reste cliquable sur la crête cuite
     # lèvres : écart de 6 mm au milieu, 16 mm aux extrémités ; trois tronçons qui se recouvrent sur la
@@ -36,10 +39,13 @@ def placer(js, b):
     dth = lambda ti: np.degrees(ecart(ti) / 2 / rayon(ti))
     def levre(sgn):
         el = []
-        for t0, t1, h, w in ((.29, .42, .0013, .006), (.40, .60, .0004, .005), (.58, .72, .0013, .006)):
-            pts = [o.au_angle(ti, theta(ti) + sgn * dth(ti)) for ti in np.linspace(t0, t1, 6)]
+        for t0, t1, h, w in ((.29, .42, .001, .005), (.40, .60, .0005, .004), (.58, .72, .001, .005)):
+            # en haut, la lèvre médiale rejoint la ligne spirale (bord médial) au lieu de filer vers le milieu
+            ang = lambda ti: (theta(ti) + sgn * dth(ti) if sgn < 0 or ti <= .64 else
+                              np.interp(ti, [.64, .72], [theta(.64) + dth(.64), theta(.66) + dth(.66) + 30]))
+            pts = [o.au_angle(ti, ang(ti)) for ti in np.linspace(t0, t1, 6)]
             el.append(dict(courbe(pts), hauteur=h, largeur=w))
-        return dict(elements=el, largeur=.006, hauteur=.0013)
+        return dict(elements=el, largeur=.005, hauteur=.001)
     out['levre_mediale'] = levre(1)
     out['levre_laterale'] = levre(-1)
 
@@ -65,8 +71,9 @@ def placer(js, b):
     out['col_femur'] = courbe([C + (o.centre(t_lt + .06) - C) * f for f in (.45, .7, .95)], largeur=.032, hauteur=0,
                               selection_seule=True)
     # fovéa : sur la tête, à l'opposé du col, un peu en arrière et en bas
-    dcol = geo.unit(C - (gt_c + lt) / 2)
-    dfo = geo.unit(dcol + .4 * o.post - .5 * o.a)
+    # depuis le pôle de la surface articulaire, un peu en bas et en arrière
+    pole = geo.unit(tete.mean(0) - C)
+    dfo = geo.unit(pole - .3 * o.a + .3 * o.post)
     fo = o.tir(C + dfo * .08, -dfo)
     out['fovea_capitis'] = zone([(fo, .005)], hauteur=-.0012, cartilage=True)
 
@@ -80,8 +87,9 @@ def placer(js, b):
         m = (g >= lo - 15) & (g <= min(lo + 15, theta(.7)))
         tg_th.append(g[m][rs[m].argmax()])
     f2 = np.polyfit(tg_t, tg_th, 2)
-    out['tuberosite_gluteale'] = courbe([o.au_angle(ti, np.polyval(f2, ti)) for ti in np.linspace(.66, .79, 7)],
-                                        largeur=.016, hauteur=.003, rugosite=.8)
+    # éminence allongée de 50 × 10 mm, saillie de 2 mm
+    out['tuberosite_gluteale'] = courbe([o.au_angle(ti, np.polyval(f2, ti)) for ti in np.linspace(.665, .78, 7)],
+                                        largeur=.010, hauteur=.002, rugosite=.8)
     # Ligne pectinée : du haut de la ligne âpre vers la base du petit trochanter.
     tp = np.linspace(.66, t_lt - .035, 6)
     thp = np.interp(tp, [.66, t_lt - .035], [theta(.66) + dth(.66) * .5, th_lt - 12])
@@ -167,13 +175,16 @@ def placer(js, b):
         li.append(o.tir(c + o.post * .08, -o.post))
     out['ligne_intercondylaire'] = courbe(o.suivre(li, .004), largeur=.005, hauteur=.0009)
     # Surface poplitée : entre les lignes supracondylaires, au-dessus de la ligne intercondylaire.
+    # couvre tout le triangle : grille de sphères de 6 mm entre les deux lignes
     sp = []
-    for ti in np.linspace(t_haut_fosse + .03, .25, 3):
-        a_ = np.array(sc['mediale']); b_ = np.array(sc['laterale'])
-        pm = a_[np.argmin(np.abs([((p - o.c0) @ o.a - o.smin) / o.L - ti for p in a_]))]
-        pl = b_[np.argmin(np.abs([((p - o.c0) @ o.a - o.smin) / o.L - ti for p in b_]))]
-        mid = o.tir((pm + pl) / 2 + o.post * .06, -o.post)
-        sp.append((mid, max(.008, np.linalg.norm(pm - pl) * .4)))
+    a_ = np.array(sc['mediale']); b_ = np.array(sc['laterale'])
+    ta_ = ((a_ - o.c0) @ o.a - o.smin) / o.L; tb_ = ((b_ - o.c0) @ o.a - o.smin) / o.L
+    for ti in np.arange(t_haut_fosse + .02, .275, .012):
+        pm = np.array([np.interp(ti, ta_, a_[:, k]) for k in range(3)])
+        pl = np.array([np.interp(ti, tb_, b_[:, k]) for k in range(3)])
+        nf = max(2, int(np.linalg.norm(pm - pl) / .007))
+        for f in np.linspace(.12, .88, nf):
+            sp.append((o.tir(pm + (pl - pm) * f + o.post * .06, -o.post), .006))
     out['surface_poplitee'] = zone(sp, hauteur=0)
     # Condyles, trochlée, gorge et versants : zones de sélection sur le cartilage.
     def spheres_de(m, n=2):

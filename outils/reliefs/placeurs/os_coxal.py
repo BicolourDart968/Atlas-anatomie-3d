@@ -56,35 +56,70 @@ def placer(js, b):
         d = d if d >= 0 else s[-1] + d
         return np.array([np.interp(d, s, crete[:, k]) for k in range(3)])
 
-    # tubercule glutéal : lèvre externe, 5 cm derrière l'EIAS
-    tg = sur_crete(.05)
-    out['tubercule_gluteal'] = zone([(o.tir(tg + np.array([.03, -.004, 0]), np.array([-1, 0, 0])), .010)],
-                                    hauteur=.0022, rugosite=.3)
+    def crete_z(z):  # point de la crête au niveau z (de l'avant vers l'arrière)
+        return np.array([np.interp(-z, -crete[:, 2], crete[:, k]) for k in range(3)])
+
+    # tubercule glutéal : saillie de 15 × 8 mm sur la lèvre externe, 5 cm derrière l'EIAS
+    # posé sur la face externe, hors de la bande de la crête (sinon les deux reliefs se replient)
+    tub = [o.tir(crete_z(eias[2] - .05 + dz) + np.array([.03, -.012, 0]), -DEHORS) for dz in (.0075, 0, -.0075)]
+    out['tubercule_gluteal'] = courbe(tub, largeur=.008, hauteur=.0015, rugosite=.3)
     out['eias'] = zone([(eias, .008)], hauteur=.0015)
     out['eips'] = zone([(eips, .008)], hauteur=.0015)
     out['eiai'] = zone([(eiai, .008)], hauteur=.0015)
     out['eipi'] = zone([(eipi, .006)], hauteur=.001)
 
     # ---- face glutéale ----
-    a0, p0 = sur_crete(.055), sur_crete(-.05)
-    # antérieure : arc convexe en haut et en arrière, de la crête (derrière le tubercule) au toit de l'échancrure
-    ant = [(a0[2], a0[1] - .007), (.008, .972), (-.006, .962), (-.019, .951), (-.029, .940), (-.036, .930),
-           (-.040, .921)]
+    a0, p0 = crete_z(eias[2] - .04), sur_crete(-.05)
+    # antérieure : arc convexe en haut et en arrière, de la crête (4 cm derrière l'EIAS) au haut de la
+    # grande échancrure ; flèche de 12 mm sur la corde
+    A, B = np.array([a0[2], a0[1] - .007]), np.array([-.040, .921])
+    nub = geo.unit(np.array([-(B - A)[1], (B - A)[0]]))
+    nub = nub if nub[1] > 0 else -nub  # côté haut et arrière
+    ant = [tuple(A + (B - A) * t + nub * .012 * np.sin(np.pi * t)) for t in np.linspace(0, 1, 8)]
     post = [(p0[2], p0[1] - .007), (-.061, .971), (-.061, .957), (-.060, .943), (-.058, .931), (-.055, .922)]
     # inférieure : arc au-dessus du sourcil du cotyle, de derrière l'EIAI vers l'échancrure
     inf = [(eiai[2] - .008, eiai[1] - .004), (.010, .903), (-.002, .906), (-.014, .907), (-.024, .908),
            (-.029, .910)]
-    out['ligne_gluteale_anterieure'] = courbe(o.drape(lignes(ant), DEHORS, .008), largeur=.006, hauteur=.0011)
-    out['ligne_gluteale_posterieure'] = courbe(o.drape(lignes(post), DEHORS, .008), largeur=.006, hauteur=.0011)
-    out['ligne_gluteale_inferieure'] = courbe(o.drape(lignes(inf), DEHORS, .008), largeur=.006, hauteur=.001)
-    # surfaces : petit fessier (antérieure), moyen fessier (moyenne), grand fessier (postérieure) ;
-    # « surface glutéale » seule : bande sous la ligne inférieure et bord antérieur de l'aile
-    out['surface_gluteale_posterieure'] = zone(boules([(-.073, .965), (-.068, .948)], .011), hauteur=0)
-    out['surface_gluteale_moyenne'] = zone(boules([(-.040, .975), (-.046, .951), (-.022, .987), (-.050, .932)], .013),
-                                           hauteur=0)
-    out['surface_gluteale_anterieure'] = zone(boules([(.020, .950), (.000, .935), (-.020, .921), (.036, .937)], .013),
-                                              hauteur=0)
-    out['surface_gluteale'] = zone(boules([(.004, .891), (-.014, .893), (.044, .955), (.030, .970)], .008), hauteur=0)
+    # lignes mousses : 5 mm de large, 1 mm de haut
+    for k, zy in (('anterieure', ant), ('posterieure', post), ('inferieure', inf)):
+        out['ligne_gluteale_' + k] = courbe(o.drape(lignes(zy), DEHORS, .008), largeur=.005, hauteur=.001)
+
+    # surfaces : petit fessier (antérieure), moyen fessier (moyenne), grand fessier (postérieure), couvertes
+    # en entier entre leurs lignes ; « surface glutéale » seule : bande sous la ligne inférieure
+    def cote_de(zy, poly):  # signe du côté de la polyligne (z, y), segment le plus proche
+        a, b = poly[:-1], poly[1:]
+        t = np.clip(((zy - a) * (b - a)).sum(1) / ((b - a) ** 2).sum(1), 0, 1)
+        i = np.linalg.norm(a + (b - a) * t[:, None] - zy, axis=1).argmin()
+        d = b[i] - a[i]
+        return np.sign(d[0] * (zy[1] - a[i][1]) - d[1] * (zy[0] - a[i][0]))
+    zy_l = {k: np.array(out['ligne_gluteale_' + k]['points'])[:, [2, 1]] for k in ('anterieure', 'posterieure', 'inferieure')}
+    ref = {'anterieure': cote_de(np.array([-.040, .975]), zy_l['anterieure']),  # côté moyen
+           'posterieure': cote_de(np.array([-.073, .965]), zy_l['posterieure']),  # côté postérieur
+           'inferieure': cote_de(np.array([.0, .935]), zy_l['inferieure'])}  # au-dessus
+    lignes_pts = np.vstack([geo.catmull_rom(out['ligne_gluteale_' + k]['points'], .002) for k in zy_l])
+    surf = {'anterieure': [], 'moyenne': [], 'posterieure': [], '': []}
+    for z in np.arange(-.095, .07, .007):
+        cz = crete_z(z)
+        for y in np.arange(.885, cz[1] - .006, .007):
+            q = o.S.rayons(np.array([.3, y, z]), -DEHORS)[0]
+            if not np.isfinite(q):
+                continue
+            p = np.array([.3 - q, y, z])
+            n = o.S.projeter(p[None])[2][0]
+            if n[0] < .35 or np.linalg.norm(lignes_pts - p, axis=1).min() < .004:
+                continue  # hors de la face glutéale, ou sur une ligne
+            zy = np.array([z, y])
+            if cote_de(zy, zy_l['inferieure']) != ref['inferieure']:
+                k = ''
+            elif cote_de(zy, zy_l['posterieure']) == ref['posterieure']:
+                k = 'posterieure'
+            elif cote_de(zy, zy_l['anterieure']) == ref['anterieure']:
+                k = 'moyenne'
+            else:
+                k = 'anterieure'
+            surf[k].append((p, .006))
+    for k, sph in surf.items():
+        out['surface_gluteale' + ('_' + k if k else '')] = zone(sph, hauteur=0)
 
     # ---- acétabulum : sphère ajustée sur le faciès lunata ----
     lun = car & (y_ < .905) & (P[:, 0] > .06)
@@ -195,7 +230,10 @@ def placer(js, b):
         qq = qq[np.linalg.norm(qq - c0, axis=1) < .02]
         pec.append(qq[(qq @ dp).argmax()])
     pec = o.suivre(np.array([arc[-1]] + pec + [tp]), .003)
-    out['pecten'] = courbe(pec, largeur=.006, hauteur=.0015)
+    # crête fine ; un tracé de sélection plus large la fait passer avant la branche supérieure au clic
+    # (il s'arrête avant le tubercule pubien, qui garde son clic)
+    out['pecten'] = dict(elements=[courbe(pec[:-1]), courbe(pec[:-2], largeur=.014, hauteur=0, selection_seule=True)],
+                         largeur=.006, hauteur=.0015)
     out['fosse_iliaque'] = zone(boules([(.015, .960), (-.005, .975), (.030, .945), (.000, .940), (.035, .972)], .016,
                                        med), hauteur=0)
     out['surface_quadrilatere'] = zone(boules([(-.015, .888), (-.022, .874), (-.003, .878)], .013, med), hauteur=0)
