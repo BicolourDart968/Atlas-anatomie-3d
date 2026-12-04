@@ -24,6 +24,23 @@ def rebord_orbitaire(o):
     return K.lisser(np.array(pts), 3)
 
 
+def frontale(L, cle, apres=.014):
+    """Tronçon frontal d'une ligne temporale, seul puis prolongé de `apres` sur le pariétal : l'effilement
+    du bout d'une courbe (12 mm) tombe ainsi hors de l'os, sans marche au bord coronal."""
+    p, m = L[cle], L[cle + '_os'] == 'frontal'
+    a = c = np.flatnonzero(m)[0]
+    while c + 1 < len(p) and m[c + 1]:
+        c += 1
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
+    return p[a:c + 1], K.reechantillonner(p[a:np.searchsorted(s, s[c] + apres) + 1], .003)
+
+
+def uniforme(q, n):
+    """n points également espacés le long de la polyligne q."""
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]
+    return np.array([np.interp(np.linspace(0, s[-1], n), s, q[:, k]) for k in range(3)]).T
+
+
 def placer(js, b):
     o = K.charger(js, b, 'Frontal bone')
     Pl = K.charger(js, b, 'Parietal bone.l')
@@ -33,20 +50,30 @@ def placer(js, b):
     sym = dict(symetrique=True)
     out = {}
 
-    # Ligne temporale : départ commun des deux lignes, tronçon porté par le frontal.
+    # Ligne temporale : une seule crête mousse depuis le processus zygomatique ; 14 mm avant le bord coronal,
+    # deux branches rejoignent les lignes pariétales et les prolongent avec leurs profils.
     L = lignes_temporales(js, b)
-    inf = K.troncon(L['inf'], L['inf_os'] == 'frontal', marge=1)
-    sup = K.troncon(L['sup'], L['sup_os'] == 'frontal', marge=1)
-    out['ligne_temporale_frontal'] = K.elements(courbe(K.externe(o, K.reechantillonner(inf, .006))),
-                                                courbe(K.externe(o, K.reechantillonner(sup, .006))),
-                                                largeur=.007, hauteur=.001, **sym)
+    (inf, inf_p), (sup, sup_p) = frontale(L, 'inf'), frontale(L, 'sup')
+    moy = K.externe(o, (uniforme(inf, 25) + uniforme(sup, 25)) / 2)
+    pas = np.linalg.norm(np.diff(moy, axis=0), axis=1).mean()
+    kf = 24 - int(round(.014 / pas))
+    kb = max(0, kf - int(round(.012 / pas)))
+
+    def branche(q):  # du tronc 12 mm avant la division jusqu'à la ligne, au-delà de 5 mm de la division
+        j = np.linalg.norm(q - moy[kf], axis=1).argmin()
+        return np.vstack([moy[kb:kb + 1], q[j:][np.linalg.norm(q[j:] - moy[kf], axis=1) > .005]])
+    out['ligne_temporale_frontal'] = K.elements(courbe(moy[:kf + 1], largeur=.008, hauteur=.001),
+                                                courbe(branche(inf_p), largeur=.007, hauteur=.0009),
+                                                courbe(branche(sup_p), largeur=.006, hauteur=.0007), **sym)
 
     # Bord supra-orbitaire, incisure au tiers médial, arcade sourcilière au-dessus de sa moitié médiale.
     rb = rebord_orbitaire(o)
     out['bord_supra_orbitaire'] = courbe(rb, largeur=.006, hauteur=.0006, **sym)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(rb, axis=0), axis=1))]
     inc = np.array([np.interp(s[-1] * .33, s, rb[:, k]) for k in range(3)])
-    out['foramen_supra_orbitaire'] = zone([(o.projeter(inc[None])[0], .0032)], hauteur=-.0016, **sym)
+    # encoche de 5 mm de large et 2 mm de creux, en travers du bord (du toit de l'orbite au front)
+    enc = o.projeter(np.array([inc + [0, .001, -.004], inc, inc + [0, .004, .001]]))
+    out['foramen_supra_orbitaire'] = courbe(enc, largeur=.005, hauteur=-.002, **sym)
     med = rb[s < s[-1] * .55]
     arc = K.externe(o, med + np.c_[np.zeros(len(med)), np.linspace(.0095, .0075, len(med)), np.full(len(med), -.002)])
     arc = np.vstack([K.externe(o, [[.006, arc[0][1] - .001, arc[0][2]]]), arc])
@@ -68,8 +95,9 @@ def placer(js, b):
     met = K.externe(o, [K.CENTRE + [0, np.sin(a), np.cos(a)] for a in np.linspace(a0, a1, 14)[:-1]])
     met = np.vstack([met, bregma * [0, 1, 1]])
     out['suture_frontale'] = courbe(K.lisser(met, 3), largeur=.006, hauteur=0)
-    out['suture_coronale'] = courbe(cor, largeur=.010, hauteur=0)
-    out['bord_parietal'] = courbe(K.decaler(o, cor, .002, [0, 1.65, .09]), largeur=.008, hauteur=0)
+    # suture large au clic (hauteur nulle) ; le bord pariétal n'en est que la lisière frontale, 4 mm en avant
+    out['suture_coronale'] = courbe(cor, largeur=.016, hauteur=0)
+    out['bord_parietal'] = courbe(K.decaler(o, cor, .004, [0, 1.65, .09]), largeur=.003, hauteur=0)
 
     # Partie nasale, bord nasal (os nasaux et processus frontaux des maxillaires), épine nasale.
     bn = K.suture(o, nez, pas=.003, axe=[1, 0, 0])

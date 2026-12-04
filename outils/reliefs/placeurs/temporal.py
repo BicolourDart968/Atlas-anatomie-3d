@@ -7,6 +7,7 @@ from scipy.spatial import cKDTree
 from osmod import courbe, zone
 from placeurs import _crane as K
 from placeurs.parietal import lignes_temporales
+from placeurs.sphenoide import pterion
 
 DEHORS, DESSOUS = [1, 0, 0], [0, -1, 0]
 
@@ -24,10 +25,12 @@ def dessous(o, xz):
     return K.depuis(o, [[x, 1.55, z] for x, z in xz], DESSOUS)
 
 
-def fosse_temporale(js, b, T):
+def fosse_temporale(js, b, T, evite=None, marge=.005):
     """Sphères régulières sous la ligne temporale inférieure, au-dessus de l'arcade et de la crête
     supramastoïdienne : appliquées au temporal, au pariétal, au frontal et à la grande aile du sphénoïde
-    (miroir automatique sur les os médians)."""
+    (miroir automatique sur les os médians). Pas de centre à moins de `marge` des points `evite` (sutures,
+    ptérion) : au clic, la sphère la plus proche l'emporterait sur ces lignes."""
+    loin = (lambda p: True) if evite is None else (lambda p, a=cKDTree(evite): a.query(p)[0] > marge)
     osl = [T] + [K.charger(js, b, n) for n in ('Parietal bone.l', 'Frontal bone', 'Sphenoid bone')]
     pts, _ = K.contour_temporal()
     Q = np.array([0, 1.60])
@@ -46,7 +49,7 @@ def fosse_temporale(js, b, T):
             dedans = (np.linalg.norm(v) < np.interp(t, a, r) - .008) if a[0] <= t <= a[-1] else (zp < z < za)
             if dedans:
                 p = lateral(osl, [[y, z]])[0]
-                if p is not None:
+                if p is not None and loin(p):
                     out.append((p, .014))
     return out
 
@@ -60,7 +63,10 @@ def placer(js, b):
     out = {}
 
     # Fosse temporale : creux léger bordé en haut par la ligne temporale inférieure.
-    out['fosse_temporale'] = zone(fosse_temporale(js, b, T), hauteur=-.001)
+    F = K.charger(js, b, 'Frontal bone')
+    squ = K.reechantillonner(K.suture(T, {'p': Pl}), .002)
+    cor = K.bord(F, {'p': Pl})
+    out['fosse_temporale'] = zone(fosse_temporale(js, b, T, np.vstack([squ, cor, pterion(js, b)])), hauteur=-.001)
     sq = [p for p in lateral([T], [[y, z] for y in (1.598, 1.61) for z in np.arange(-.03, .031, .015)]) if p is not None]
     out['partie_squameuse'] = zone([(p, .012) for p in sq], hauteur=0)
 
@@ -90,10 +96,15 @@ def placer(js, b):
     out['fosse_mandibulaire'] = zone([(p, .0055) for p in dessous(T, [(.055, .003), (.049, .005)])], hauteur=0)
     out['tubercule_articulaire'] = zone([(p, .0045) for p in dessous(T, [(.052, .017), (.045, .017)])], hauteur=0)
     meat = np.array([.063, 1.579, -.006])
-    # le centre est dans le trou : on ajoute le rebord (points touchés de dehors, au bord latéral)
-    rebord = [p for p in lateral([T], [[meat[1] + np.sin(t) * .006, meat[2] + np.cos(t) * .006]
-                                       for t in np.radians(np.arange(0, 360, 45))]) if p is not None and p[0] > .055]
-    out['meat_acoustique_externe'] = zone([(meat, .0045)] + [(p, .003) for p in rebord], hauteur=0)
+    # Pourtour de l'orifice (ovale d'environ 9 x 10 mm) : dans chaque direction, le rebord est où la paroi
+    # vue de dehors ressort le plus vite. Bande de clic d'environ 3 mm, le point affiché en haut du rebord.
+    rebord = []
+    for t in np.radians(np.arange(90, 450, 20)):
+        r = np.arange(.0025, .0081, .0005)
+        q = lateral([T], [[meat[1] + np.sin(t) * u, meat[2] + np.cos(t) * u] for u in r])
+        x = np.array([np.nan if p is None else p[0] for p in q])
+        rebord.append(q[np.nanargmax(np.diff(x)) + 1])
+    out['meat_acoustique_externe'] = zone([(p, .002) for p in rebord] + [(meat, .0045)], hauteur=0)
     ang = np.radians(np.linspace(200, 340, 6))
     ty = K.depuis(T, [meat + [0, np.sin(t) * .0055, np.cos(t) * .0055] for t in ang], DEHORS)
     out['os_tympanal'] = courbe(ty, largeur=.004, hauteur=.0005)
@@ -104,7 +115,10 @@ def placer(js, b):
     # Mastoïde, styloïde et trous voisins.
     m636 = T.projeter(K.repere(636)[None])[0]
     pointe = dessous(T, [(.057, -.022)])[0]
-    out['processus_mastoide'] = zone([(m636, .009), (pointe, .006)], hauteur=0)
+    # pointe accentuée en bas et en avant (+1,5 mm) : la saillie du maillage est faible
+    bout = [pointe, pointe + [0, .004, .003]]
+    out['processus_mastoide'] = K.elements(zone([(m636, .009), (pointe, .006)], hauteur=0),
+                                           zone([(p, .005) for p in bout], hauteur=.0015))
     out['incisure_mastoidienne'] = courbe(dessous(T, [(.048, -.014), (.048, -.022), (.047, -.030)]), largeur=.004, hauteur=-.001)
     out['foramen_mastoidien'] = zone([(K.depuis(T, [[.061, 1.579, -.042]], [1, 0, -.6])[0], .002)], hauteur=-.0008)
     sty = [np.array([.0405, 1.5615, -.003]) + (np.array([.039, 1.5487, .0011]) - [.0405, 1.5615, -.003]) * f
@@ -138,5 +152,6 @@ def placer(js, b):
     mm = K.interne(T, [[.045, 1.586, .012], [.052, 1.595, .006], [.056, 1.604, -.002], [.058, 1.612, -.012]])
     out['sillon_artere_meningee'] = courbe(mm, largeur=.003, hauteur=-.0007)
 
-    out['suture_squameuse'] = courbe(K.suture(T, {'p': Pl}), largeur=.010, hauteur=0)
+    # large au clic (hauteur nulle, sans effet sur la forme) : bande continue face à la fosse temporale
+    out['suture_squameuse'] = courbe(squ, largeur=.016, hauteur=0)
     return out
