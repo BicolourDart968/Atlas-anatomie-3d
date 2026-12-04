@@ -115,7 +115,10 @@ def placer(js, b):
     # Mastoïde, styloïde et trous voisins.
     m636 = T.projeter(K.repere(636)[None])[0]
     pointe = dessous(T, [(.057, -.022)])[0]
-    out['processus_mastoide'] = zone([(m636, .009), (pointe, .006)], hauteur=0)
+    # pointe accentuée en bas et en avant (+1,5 mm) : la saillie du maillage est faible
+    bout = [pointe, pointe + [0, .004, .003]]
+    out['processus_mastoide'] = K.elements(zone([(m636, .009), (pointe, .006)], hauteur=0),
+                                           zone([(p, .005) for p in bout], hauteur=.0015))
     out['incisure_mastoidienne'] = courbe(dessous(T, [(.048, -.014), (.048, -.022), (.047, -.030)]), largeur=.004, hauteur=-.001)
     out['foramen_mastoidien'] = zone([(K.depuis(T, [[.061, 1.579, -.042]], [1, 0, -.6])[0], .002)], hauteur=-.0008)
     sty = [np.array([.0405, 1.5615, -.003]) + (np.array([.039, 1.5487, .0011]) - [.0405, 1.5615, -.003]) * f
