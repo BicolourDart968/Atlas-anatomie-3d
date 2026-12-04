@@ -1,0 +1,125 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Scaphoid bone.l",
+ "maillages": [
+  "Scaphoid bone.l",
+  "Scaphoid bone.r",
+  "Trapezium bone.l",
+  "Trapezium bone.r",
+  "Pisiform bone.l",
+  "Pisiform bone.r",
+  "Hamate bone.l",
+  "Hamate bone.r",
+  "Capitate bone.l",
+  "Capitate bone.r",
+  "Trapezoid bone.l",
+  "Trapezoid bone.r",
+  "Lunate bone.l",
+  "Lunate bone.r",
+  "Triquetrum bone.l",
+  "Triquetrum bone.r"
+ ],
+ "reliefs": {
+  "gouttiere_carpienne": {
+   "largeur": 0.003,
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.27163,
+     0.84805,
+     0.02424,
+     0.005
+    ],
+    [
+     0.27174,
+     0.84614,
+     0.02691,
+     0.005
+    ],
+    [
+     0.25243,
+     0.84477,
+     0.03106,
+     0.005
+    ],
+    [
+     0.2601,
+     0.84269,
+     0.02406,
+     0.005
+    ],
+    [
+     0.26633,
+     0.84366,
+     0.02643,
+     0.005
+    ],
+    [
+     0.27099,
+     0.84217,
+     0.02498,
+     0.005
+    ],
+    [
+     0.26026,
+     0.85143,
+     0.0245,
+     0.005
+    ],
+    [
+     0.24922,
+     0.84724,
+     0.0238,
+     0.005
+    ]
+   ],
+   "type": "sillon",
+   "nom": "gouttière carpienne",
+   "parent": null,
+   "normales": [
+    [
+     0.878,
+     0.092,
+     0.469
+    ],
+    [
+     -0.418,
+     0.328,
+     0.847
+    ],
+    [
+     -0.386,
+     0.873,
+     0.298
+    ],
+    [
+     -0.668,
+     -0.195,
+     0.718
+    ],
+    [
+     -0.046,
+     0.21,
+     0.977
+    ],
+    [
+     -0.693,
+     0.272,
+     0.667
+    ],
+    [
+     0.603,
+     -0.581,
+     0.546
+    ],
+    [
+     0.943,
+     -0.191,
+     0.273
+    ]
+   ]
+  }
+ }
+}

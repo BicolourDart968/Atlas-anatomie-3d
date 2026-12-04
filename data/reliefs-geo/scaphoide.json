@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Scaphoid bone.l",
+ "maillages": [
+  "Scaphoid bone.l",
+  "Scaphoid bone.r"
+ ],
+ "reliefs": {
+  "tubercule_scaphoide": {
+   "hauteur": 0.0016,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.27753,
+     0.85445,
+     0.02601,
+     0.004
+    ]
+   ],
+   "type": "tubercule",
+   "nom": "tubercule",
+   "parent": null,
+   "normales": [
+    [
+     -0.269,
+     0.143,
+     0.952
+    ]
+   ]
+  },
+  "col_scaphoide": {
+   "largeur": 0.003,
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.27367,
+     0.86034,
+     0.01406,
+     0.003
+    ],
+    [
+     0.27394,
+     0.85627,
+     0.01284,
+     0.003
+    ],
+    [
+     0.2735,
+     0.85313,
+     0.01322,
+     0.003
+    ],
+    [
+     0.27236,
+     0.8505,
+     0.01515,
+     0.003
+    ]
+   ],
+   "type": "sillon",
+   "nom": "col",
+   "parent": null,
+   "normales": [
+    [
+     0.489,
+     0.717,
+     -0.498
+    ],
+    [
+     0.424,
+     -0.197,
+     -0.884
+    ],
+    [
+     0.22,
+     -0.486,
+     -0.846
+    ],
+    [
+     -0.117,
+     -0.598,
+     -0.793
+    ]
+   ]
+  },
+  "tete_scaphoide": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.27896,
+     0.851,
+     0.02291,
+     0.006
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "tête",
+   "parent": null,
+   "normales": [
+    [
+     0.611,
+     -0.565,
+     0.554
+    ]
+   ]
+  }
+ }
+}

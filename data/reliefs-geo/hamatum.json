@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Hamate bone.l",
+ "maillages": [
+  "Hamate bone.l",
+  "Hamate bone.r"
+ ],
+ "reliefs": {
+  "hamulus": {
+   "hauteur": 0.001,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.2544,
+     0.84014,
+     0.03201,
+     0.005
+    ],
+    [
+     0.25307,
+     0.83988,
+     0.03087,
+     0.0045
+    ]
+   ],
+   "type": "processus",
+   "nom": "crochet de l'hamatum",
+   "parent": null,
+   "normales": [
+    [
+     0.958,
+     0.137,
+     -0.25
+    ],
+    [
+     -0.792,
+     -0.159,
+     0.589
+    ]
+   ]
+  }
+ }
+}

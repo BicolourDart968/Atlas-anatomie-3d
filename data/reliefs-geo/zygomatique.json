@@ -1,0 +1,209 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Zygomatic bone.l",
+ "maillages": [
+  "Zygomatic bone.l",
+  "Zygomatic bone.r"
+ ],
+ "reliefs": {
+  "face_laterale_zygomatique": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.05153,
+     1.566,
+     0.056,
+     0.008
+    ],
+    [
+     0.04591,
+     1.563,
+     0.063,
+     0.006
+    ]
+   ],
+   "type": "fosse",
+   "nom": "face latérale",
+   "parent": null,
+   "normales": [
+    [
+     0.832,
+     -0.156,
+     0.532
+    ],
+    [
+     0.728,
+     -0.178,
+     0.662
+    ]
+   ]
+  },
+  "face_temporale_zygomatique": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.0483,
+     1.57,
+     0.05159,
+     0.007
+    ],
+    [
+     0.04503,
+     1.584,
+     0.05405,
+     0.005
+    ]
+   ],
+   "type": "fosse",
+   "nom": "face temporale",
+   "parent": null,
+   "normales": [
+    [
+     -0.656,
+     0.133,
+     -0.743
+    ],
+    [
+     0.254,
+     -0.215,
+     -0.943
+    ]
+   ]
+  },
+  "face_orbitaire_zygomatique": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.0403,
+     1.58251,
+     0.05502,
+     0.006
+    ]
+   ],
+   "type": "fosse",
+   "nom": "face orbitaire",
+   "parent": null,
+   "normales": [
+    [
+     -0.635,
+     0.295,
+     0.714
+    ]
+   ]
+  },
+  "processus_frontal_zygomatique": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.04649,
+     1.60485,
+     0.06002,
+     0.006
+    ],
+    [
+     0.04587,
+     1.59256,
+     0.05241,
+     0.006
+    ]
+   ],
+   "type": "processus",
+   "nom": "processus frontal",
+   "parent": null,
+   "normales": [
+    [
+     -0.948,
+     0.255,
+     0.192
+    ],
+    [
+     0.165,
+     -0.075,
+     -0.983
+    ]
+   ]
+  },
+  "processus_temporal_zygomatique": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.05845,
+     1.57076,
+     0.03484,
+     0.005
+    ],
+    [
+     0.05604,
+     1.57475,
+     0.04235,
+     0.006
+    ]
+   ],
+   "type": "processus",
+   "nom": "processus temporal",
+   "parent": null,
+   "normales": [
+    [
+     -0.972,
+     0.026,
+     -0.232
+    ],
+    [
+     -0.878,
+     0.084,
+     -0.471
+    ]
+   ]
+  },
+  "processus_maxillaire_zygomatique": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.03521,
+     1.56651,
+     0.06816,
+     0.006
+    ]
+   ],
+   "type": "processus",
+   "nom": "processus maxillaire",
+   "parent": null,
+   "normales": [
+    [
+     -0.689,
+     -0.532,
+     -0.492
+    ]
+   ]
+  },
+  "foramen_zygomatico_facial": {
+   "hauteur": -0.0008,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.04976,
+     1.5745,
+     0.0605,
+     0.0025
+    ]
+   ],
+   "type": "foramen",
+   "nom": "foramen zygomatico-facial",
+   "parent": null,
+   "normales": [
+    [
+     0.827,
+     -0.026,
+     0.562
+    ]
+   ]
+  }
+ }
+}

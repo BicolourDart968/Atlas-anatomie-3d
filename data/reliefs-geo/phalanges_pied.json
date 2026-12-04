@@ -1,0 +1,380 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Proximal phalanx of first finger of foot.l",
+ "maillages": [
+  "Proximal phalanx of first finger of foot.l",
+  "Proximal phalanx of first finger of foot.r",
+  "Proximal phalanx of second finger of foot.l",
+  "Proximal phalanx of second finger of foot.r",
+  "Proximal phalanx of third finger of foot.l",
+  "Proximal phalanx of third finger of foot.r",
+  "Proximal phalanx of fourth finger of foot.l",
+  "Proximal phalanx of fourth finger of foot.r",
+  "Proximal phalanx of fifth finger of foot.l",
+  "Proximal phalanx of fifth finger of foot.r",
+  "Middle phalanx of second finger of foot.l",
+  "Middle phalanx of second finger of foot.r",
+  "Middle phalanx of third finger of foot.l",
+  "Middle phalanx of third finger of foot.r",
+  "Middle phalanx of fourth finger of foot.l",
+  "Middle phalanx of fourth finger of foot.r",
+  "Middle phalanx of fifth finger of foot.l",
+  "Middle phalanx of fifth finger of foot.r",
+  "Distal phalanx of first finger of foot.l",
+  "Distal phalanx of first finger of foot.r",
+  "Distal phalanx of second finger of foot.l",
+  "Distal phalanx of second finger of foot.r",
+  "Distal phalanx of third finger of foot.l",
+  "Distal phalanx of third finger of foot.r",
+  "Distal phalanx of fourth finger of foot.l",
+  "Distal phalanx of fourth finger of foot.r",
+  "Distal phalanx of fifth finger of foot.l",
+  "Distal phalanx of fifth finger of foot.r"
+ ],
+ "reliefs": {
+  "base_phalange_pied": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.06724,
+     0.01992,
+     0.08321,
+     0.0099
+    ],
+    [
+     0.09133,
+     0.02147,
+     0.08459,
+     0.007
+    ],
+    [
+     0.10818,
+     0.01825,
+     0.07923,
+     0.006
+    ],
+    [
+     0.11979,
+     0.01784,
+     0.07132,
+     0.006
+    ],
+    [
+     0.13355,
+     0.01361,
+     0.05838,
+     0.0068
+    ],
+    [
+     0.10032,
+     0.01707,
+     0.11119,
+     0.0051
+    ],
+    [
+     0.11565,
+     0.01563,
+     0.10541,
+     0.0044
+    ],
+    [
+     0.12825,
+     0.01318,
+     0.0936,
+     0.0044
+    ],
+    [
+     0.13792,
+     0.01153,
+     0.08168,
+     0.003
+    ],
+    [
+     0.07796,
+     0.015,
+     0.11175,
+     0.0087
+    ],
+    [
+     0.1044,
+     0.01339,
+     0.12491,
+     0.0038
+    ],
+    [
+     0.11986,
+     0.01326,
+     0.11965,
+     0.0034
+    ],
+    [
+     0.13219,
+     0.01378,
+     0.10547,
+     0.0041
+    ],
+    [
+     0.14273,
+     0.01225,
+     0.08667,
+     0.0033
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "base",
+   "parent": null,
+   "normales": [
+    [
+     0.177,
+     0.402,
+     -0.898
+    ],
+    [
+     -0.112,
+     0.016,
+     -0.994
+    ],
+    [
+     -0.38,
+     0.456,
+     -0.805
+    ],
+    [
+     -0.464,
+     0.057,
+     -0.884
+    ],
+    [
+     -0.256,
+     0.281,
+     -0.925
+    ],
+    [
+     0.146,
+     -0.341,
+     0.929
+    ],
+    [
+     -0.236,
+     0.331,
+     -0.914
+    ],
+    [
+     0.073,
+     0.405,
+     -0.911
+    ],
+    [
+     0.25,
+     -0.315,
+     0.916
+    ],
+    [
+     -0.305,
+     0.63,
+     -0.714
+    ],
+    [
+     -0.147,
+     0.234,
+     -0.961
+    ],
+    [
+     -0.271,
+     0.413,
+     -0.87
+    ],
+    [
+     -0.678,
+     0.205,
+     -0.705
+    ],
+    [
+     0.247,
+     -0.147,
+     0.958
+    ]
+   ]
+  },
+  "trochlee_phalange_pied": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.07996,
+     0.01613,
+     0.1092,
+     0.0086
+    ],
+    [
+     0.09849,
+     0.01614,
+     0.10903,
+     0.0055
+    ],
+    [
+     0.11457,
+     0.01499,
+     0.10322,
+     0.0046
+    ],
+    [
+     0.12813,
+     0.01407,
+     0.09187,
+     0.0047
+    ],
+    [
+     0.13962,
+     0.01251,
+     0.07999,
+     0.0046
+    ],
+    [
+     0.10251,
+     0.01442,
+     0.12438,
+     0.0043
+    ],
+    [
+     0.11662,
+     0.01353,
+     0.11934,
+     0.0045
+    ],
+    [
+     0.13094,
+     0.01433,
+     0.10465,
+     0.0034
+    ],
+    [
+     0.1445,
+     0.01242,
+     0.08548,
+     0.003
+    ]
+   ],
+   "type": "surface_articulaire",
+   "nom": "trochlée",
+   "parent": null,
+   "normales": [
+    [
+     -0.151,
+     0.594,
+     -0.79
+    ],
+    [
+     -0.162,
+     0.217,
+     -0.963
+    ],
+    [
+     0.24,
+     -0.891,
+     0.386
+    ],
+    [
+     -0.372,
+     -0.508,
+     0.777
+    ],
+    [
+     -0.16,
+     0.327,
+     -0.931
+    ],
+    [
+     0.242,
+     -0.465,
+     0.851
+    ],
+    [
+     0.299,
+     -0.417,
+     0.858
+    ],
+    [
+     0.499,
+     -0.312,
+     0.809
+    ],
+    [
+     0.25,
+     0.222,
+     -0.942
+    ]
+   ]
+  },
+  "tuberosite_phalange_distale_pied": {
+   "largeur": 0.012,
+   "hauteur": 0.0005,
+   "rugosite": 0.5,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.08518,
+     0.01274,
+     0.13136,
+     0.005
+    ],
+    [
+     0.10451,
+     0.01171,
+     0.13551,
+     0.0027
+    ],
+    [
+     0.11959,
+     0.01102,
+     0.12923,
+     0.0027
+    ],
+    [
+     0.13387,
+     0.01005,
+     0.11409,
+     0.0027
+    ],
+    [
+     0.14294,
+     0.01062,
+     0.09557,
+     0.0027
+    ]
+   ],
+   "type": "tuberosite",
+   "nom": "tubérosité phalangienne",
+   "parent": null,
+   "normales": [
+    [
+     0.093,
+     -0.868,
+     0.487
+    ],
+    [
+     0.301,
+     -0.508,
+     0.807
+    ],
+    [
+     -0.081,
+     -0.697,
+     0.712
+    ],
+    [
+     -0.032,
+     -0.893,
+     0.448
+    ],
+    [
+     -0.178,
+     -0.642,
+     0.746
+    ]
+   ]
+  }
+ }
+}

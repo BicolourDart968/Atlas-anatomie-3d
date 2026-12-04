@@ -1,0 +1,33 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Capitate bone.l",
+ "maillages": [
+  "Capitate bone.l",
+  "Capitate bone.r"
+ ],
+ "reliefs": {
+  "tubercule_capitatum": {
+   "hauteur": 0.0007,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.2666,
+     0.83853,
+     0.02538,
+     0.004
+    ]
+   ],
+   "type": "tubercule",
+   "nom": "tubercule",
+   "parent": null,
+   "normales": [
+    [
+     -0.37,
+     -0.17,
+     0.913
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Lacrimal bone.l",
+ "maillages": [
+  "Lacrimal bone.l",
+  "Lacrimal bone.r"
+ ],
+ "reliefs": {
+  "fosse_sac_lacrymal": {
+   "hauteur": -0.0008,
+   "forme": "courbe",
+   "points": [
+    [
+     0.01206,
+     1.5775,
+     0.0725
+    ],
+    [
+     0.01208,
+     1.581,
+     0.0725
+    ],
+    [
+     0.01196,
+     1.5845,
+     0.0725
+    ],
+    [
+     0.01241,
+     1.588,
+     0.0725
+    ],
+    [
+     0.01238,
+     1.5915,
+     0.0725
+    ]
+   ],
+   "largeur": 0.005,
+   "type": "fosse",
+   "nom": "fosse du sac lacrymal",
+   "parent": null,
+   "normales": [
+    [
+     0.893,
+     -0.151,
+     0.423
+    ],
+    [
+     0.978,
+     -0.025,
+     0.207
+    ],
+    [
+     0.944,
+     -0.06,
+     0.325
+    ],
+    [
+     0.987,
+     0.019,
+     0.161
+    ],
+    [
+     0.975,
+     0.093,
+     0.204
+    ]
+   ]
+  }
+ }
+}

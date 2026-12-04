@@ -1,0 +1,263 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Manubrium of sternum",
+ "maillages": [
+  "Manubrium of sternum",
+  "Body of sternum",
+  "Xiphoid process"
+ ],
+ "reliefs": {
+  "incisure_jugulaire": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     -0.00276,
+     1.39982,
+     0.04594,
+     0.009
+    ]
+   ],
+   "type": "incisure",
+   "nom": "incisure jugulaire",
+   "parent": null,
+   "maillages": [
+    "Manubrium of sternum"
+   ],
+   "normales": [
+    [
+     0.057,
+     0.969,
+     0.24
+    ]
+   ]
+  },
+  "incisure_claviculaire": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.02312,
+     1.39256,
+     0.04422,
+     0.008
+    ]
+   ],
+   "symetrique": true,
+   "type": "surface_articulaire",
+   "nom": "incisure claviculaire",
+   "parent": null,
+   "maillages": [
+    "Manubrium of sternum"
+   ],
+   "normales": [
+    [
+     -0.124,
+     0.855,
+     -0.504
+    ]
+   ]
+  },
+  "angle_sternal": {
+   "largeur": 0.014,
+   "hauteur": 0.0015,
+   "forme": "courbe",
+   "points": [
+    [
+     -0.014,
+     1.35444,
+     0.08132
+    ],
+    [
+     -0.00933,
+     1.35444,
+     0.08459
+    ],
+    [
+     -0.00467,
+     1.35444,
+     0.08498
+    ],
+    [
+     0.0,
+     1.35444,
+     0.08502
+    ],
+    [
+     0.00467,
+     1.35444,
+     0.08498
+    ],
+    [
+     0.00933,
+     1.35444,
+     0.08459
+    ],
+    [
+     0.014,
+     1.35444,
+     0.08107
+    ]
+   ],
+   "type": "crete",
+   "nom": "angle de Louis",
+   "parent": null,
+   "maillages": [
+    "Manubrium of sternum",
+    "Body of sternum"
+   ],
+   "normales": [
+    [
+     -0.697,
+     0.064,
+     0.715
+    ],
+    [
+     -0.188,
+     0.377,
+     0.907
+    ],
+    [
+     -0.052,
+     0.192,
+     0.98
+    ],
+    [
+     -0.0,
+     0.084,
+     0.996
+    ],
+    [
+     0.052,
+     0.192,
+     0.98
+    ],
+    [
+     0.188,
+     0.377,
+     0.907
+    ],
+    [
+     0.775,
+     0.06,
+     0.629
+    ]
+   ]
+  },
+  "incisures_costales": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.02568,
+     1.38425,
+     0.04739,
+     0.008
+    ],
+    [
+     0.01472,
+     1.34863,
+     0.07782,
+     0.007
+    ],
+    [
+     0.01773,
+     1.32231,
+     0.08594,
+     0.008
+    ],
+    [
+     0.01927,
+     1.29858,
+     0.09158,
+     0.008
+    ],
+    [
+     0.02173,
+     1.27168,
+     0.09986,
+     0.008
+    ],
+    [
+     0.01849,
+     1.25416,
+     0.10544,
+     0.008
+    ],
+    [
+     0.01283,
+     1.24427,
+     0.10547,
+     0.007
+    ]
+   ],
+   "symetrique": true,
+   "type": "incisure",
+   "nom": "incisures costales",
+   "parent": null,
+   "normales": [
+    [
+     0.981,
+     0.187,
+     -0.048
+    ],
+    [
+     0.947,
+     0.307,
+     0.092
+    ],
+    [
+     0.997,
+     0.014,
+     -0.075
+    ],
+    [
+     0.997,
+     -0.061,
+     -0.055
+    ],
+    [
+     0.997,
+     -0.078,
+     -0.026
+    ],
+    [
+     0.937,
+     -0.349,
+     0.008
+    ],
+    [
+     0.5,
+     -0.866,
+     -0.002
+    ]
+   ]
+  },
+  "orifice_xiphoide": {
+   "hauteur": -0.0012,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.0,
+     1.23111,
+     0.10609,
+     0.0025
+    ]
+   ],
+   "type": "foramen",
+   "nom": "orifice du processus xiphoïde",
+   "parent": null,
+   "maillages": [
+    "Xiphoid process"
+   ],
+   "normales": [
+    [
+     -0.0,
+     0.006,
+     1.0
+    ]
+   ]
+  }
+ }
+}

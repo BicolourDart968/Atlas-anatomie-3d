@@ -1,0 +1,453 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Ethmoid bone",
+ "maillages": [
+  "Ethmoid bone",
+  "Anterior cells of ethmoid bone.l",
+  "Anterior cells of ethmoid bone.r",
+  "Middle cells of ethmoid bone.l",
+  "Middle cells of ethmoid bone.r",
+  "Posterior cells of ethmoid bone.l",
+  "Posterior cells of ethmoid bone.r"
+ ],
+ "reliefs": {
+  "lame_criblee": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.004,
+     1.59385,
+     0.045,
+     0.005
+    ],
+    [
+     0.004,
+     1.59441,
+     0.055,
+     0.005
+    ],
+    [
+     0.004,
+     1.59686,
+     0.065,
+     0.005
+    ]
+   ],
+   "symetrique": true,
+   "type": "foramen",
+   "nom": "lame criblée",
+   "parent": null,
+   "maillages": [
+    "Ethmoid bone"
+   ],
+   "normales": [
+    [
+     -0.077,
+     0.993,
+     0.095
+    ],
+    [
+     -0.671,
+     0.702,
+     -0.24
+    ],
+    [
+     -0.369,
+     0.926,
+     0.078
+    ]
+   ]
+  },
+  "crista_galli": {
+   "hauteur": 0,
+   "forme": "courbe",
+   "points": [
+    [
+     0.00038,
+     1.60006,
+     0.0559
+    ],
+    [
+     -0.0,
+     1.60479,
+     0.06285
+    ],
+    [
+     -0.00132,
+     1.60126,
+     0.06836
+    ]
+   ],
+   "largeur": 0.005,
+   "type": "processus",
+   "nom": "crista galli",
+   "parent": null,
+   "maillages": [
+    "Ethmoid bone"
+   ],
+   "normales": [
+    [
+     0.944,
+     0.164,
+     -0.286
+    ],
+    [
+     0.0,
+     0.862,
+     0.507
+    ],
+    [
+     0.475,
+     0.249,
+     0.844
+    ]
+   ]
+  },
+  "lame_perpendiculaire": {
+   "largeur": 0.01,
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     -0.00121,
+     1.575,
+     0.045,
+     0.008
+    ],
+    [
+     -0.00113,
+     1.57494,
+     0.06005,
+     0.008
+    ],
+    [
+     -0.00098,
+     1.585,
+     0.07009,
+     0.008
+    ]
+   ],
+   "type": "crete",
+   "nom": "lame perpendiculaire",
+   "parent": null,
+   "maillages": [
+    "Ethmoid bone"
+   ],
+   "normales": [
+    [
+     -1.0,
+     -0.02,
+     -0.011
+    ],
+    [
+     -0.998,
+     -0.053,
+     0.026
+    ],
+    [
+     -0.993,
+     -0.024,
+     0.113
+    ]
+   ]
+  },
+  "lame_orbitaire": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.01488,
+     1.588,
+     0.045,
+     0.008
+    ],
+    [
+     0.01289,
+     1.588,
+     0.058,
+     0.008
+    ]
+   ],
+   "symetrique": true,
+   "type": "fosse",
+   "nom": "lame orbitaire",
+   "parent": null,
+   "normales": [
+    [
+     0.959,
+     0.279,
+     0.052
+    ],
+    [
+     0.938,
+     0.13,
+     0.321
+    ]
+   ]
+  },
+  "cellules_ethmoidales": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.00865,
+     1.58773,
+     0.05887,
+     0.006
+    ],
+    [
+     0.00965,
+     1.58767,
+     0.05142,
+     0.006
+    ],
+    [
+     0.00969,
+     1.58801,
+     0.04454,
+     0.006
+    ]
+   ],
+   "symetrique": true,
+   "type": "fosse",
+   "nom": "cellules ethmoïdales",
+   "parent": null,
+   "normales": [
+    [
+     -0.005,
+     -1.0,
+     -0.003
+    ],
+    [
+     1.0,
+     -0.005,
+     0.002
+    ],
+    [
+     -0.501,
+     0.858,
+     -0.113
+    ]
+   ]
+  },
+  "cornet_superieur": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.00321,
+     1.587,
+     0.04,
+     0.005
+    ],
+    [
+     0.00321,
+     1.586,
+     0.047,
+     0.005
+    ]
+   ],
+   "symetrique": true,
+   "type": "processus",
+   "nom": "cornet nasal supérieur",
+   "parent": null,
+   "maillages": [
+    "Ethmoid bone"
+   ],
+   "normales": [
+    [
+     -0.997,
+     0.005,
+     -0.076
+    ],
+    [
+     -1.0,
+     -0.0,
+     0.0
+    ]
+   ]
+  },
+  "cornet_moyen": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.00321,
+     1.575,
+     0.046,
+     0.005
+    ],
+    [
+     0.00321,
+     1.574,
+     0.055,
+     0.005
+    ],
+    [
+     0.00542,
+     1.57584,
+     0.06358,
+     0.005
+    ]
+   ],
+   "symetrique": true,
+   "type": "processus",
+   "nom": "cornet nasal moyen",
+   "parent": null,
+   "maillages": [
+    "Ethmoid bone"
+   ],
+   "normales": [
+    [
+     -0.998,
+     0.038,
+     -0.044
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.283,
+     -0.873,
+     0.398
+    ]
+   ]
+  },
+  "bulle_ethmoidale": {
+   "hauteur": 0.0004,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.00996,
+     1.57937,
+     0.05184,
+     0.004
+    ]
+   ],
+   "symetrique": true,
+   "type": "tubercule",
+   "nom": "bulle ethmoïdale",
+   "parent": null,
+   "maillages": [
+    "Ethmoid bone"
+   ],
+   "normales": [
+    [
+     0.607,
+     -0.795,
+     -0.012
+    ]
+   ]
+  },
+  "processus_uncine": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.01224,
+     1.57707,
+     0.06118,
+     0.004
+    ]
+   ],
+   "symetrique": true,
+   "type": "processus",
+   "nom": "processus unciné",
+   "parent": null,
+   "maillages": [
+    "Ethmoid bone"
+   ],
+   "normales": [
+    [
+     -0.592,
+     -0.717,
+     0.368
+    ]
+   ]
+  },
+  "infundibulum": {
+   "largeur": 0.002,
+   "hauteur": -0.0004,
+   "forme": "courbe",
+   "points": [
+    [
+     0.01069,
+     1.57909,
+     0.058
+    ],
+    [
+     0.0116,
+     1.57738,
+     0.05796
+    ],
+    [
+     0.0116,
+     1.57738,
+     0.05796
+    ]
+   ],
+   "symetrique": true,
+   "type": "sillon",
+   "nom": "infundibulum",
+   "parent": null,
+   "maillages": [
+    "Ethmoid bone"
+   ],
+   "normales": [
+    [
+     -0.833,
+     -0.539,
+     0.128
+    ],
+    [
+     -0.256,
+     -0.871,
+     -0.42
+    ],
+    [
+     -0.256,
+     -0.871,
+     -0.42
+    ]
+   ]
+  },
+  "foramens_ethmoidaux": {
+   "hauteur": -0.001,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.01095,
+     1.59712,
+     0.05996,
+     0.0025
+    ],
+    [
+     0.01239,
+     1.59533,
+     0.04435,
+     0.0025
+    ]
+   ],
+   "symetrique": true,
+   "type": "foramen",
+   "nom": "foramens ethmoïdaux antérieur et postérieur",
+   "parent": null,
+   "normales": [
+    [
+     0.97,
+     0.196,
+     0.147
+    ],
+    [
+     0.882,
+     0.462,
+     0.091
+    ]
+   ]
+  }
+ }
+}
