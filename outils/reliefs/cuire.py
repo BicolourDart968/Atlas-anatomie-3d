@@ -31,7 +31,7 @@ import geo
 import glb
 from osmod import ICI, RACINE, cache_glb
 
-VERSION = 12  # à incrémenter quand l'algorithme change (invalide le cache)
+VERSION = 13  # à incrémenter quand l'algorithme change (invalide le cache)
 QUALITES = {  # quantification Draco (position, normale, uv) et arête minimale de subdivision
     'models': dict(q=(14, 10, 8), arete_min=.0013),
     'lite': dict(q=(12, 10, 8), arete_min=.0018),
@@ -196,7 +196,7 @@ class Champ:
 
 
 # ---------------------------------------------------------------------------------------------
-def subdiviser(pos, nrm, idx, besoin, bloque, orig, rep=None, triangle=False, tours=30):
+def subdiviser(pos, nrm, idx, besoin, bloque, orig, rep=None, triangle=False, tours=30, ecart=None):
     """Subdivision conforme par bissection de l'arête la plus longue (triangles de bonne forme), milieux
     posés sur la courbe de Bézier qu'imposent les normales, comme les triangles PN : la surface est
     interpolée, pas rétrécie. besoin(pa, pb, na, nb, milieu, L) : arêtes à couper. Sans `triangle`, une
@@ -206,7 +206,8 @@ def subdiviser(pos, nrm, idx, besoin, bloque, orig, rep=None, triangle=False, to
     (primitive d'origine), transmise aux triangles issus de sa découpe. rep : représentant de chaque
     sommet parmi ses doubles confondus (jonction entre primitives, couture) ; la décision de couper se
     prend sur l'arête soudée, mais chaque copie de l'arête reçoit son propre milieu (même position, même
-    normale) : les jonctions restent fermées et chaque primitive garde la topologie de l'origine."""
+    normale) : les jonctions restent fermées et chaque primitive garde la topologie de l'origine. ecart :
+    bombé maximal d'un milieu par rapport au milieu de la corde (lissage : écart à la forme d'origine borné)."""
     rep = np.arange(len(pos)) if rep is None else rep
     for _ in range(tours):
         e = np.sort(np.concatenate([idx[:, [0, 1]], idx[:, [1, 2]], idx[:, [2, 0]]]), 1)
@@ -218,6 +219,10 @@ def subdiviser(pos, nrm, idx, besoin, bloque, orig, rep=None, triangle=False, to
         pa, pb, na, nb = pos[a], pos[b], nrm[a], nrm[b]
         d = pb - pa
         mid = (pa + pb) / 2 - ((d * na).sum(1)[:, None] * na - (d * nb).sum(1)[:, None] * nb) / 8
+        if ecart is not None:
+            bo = mid - (pa + pb) / 2
+            lb = np.linalg.norm(bo, axis=1)
+            mid = (pa + pb) / 2 + bo * np.minimum(1, ecart / np.maximum(lb, 1e-12))[:, None]
         L = np.linalg.norm(d, axis=1)
         b_ = besoin(pa, pb, na, nb, mid, L)
         tw = winv[inv]
@@ -356,15 +361,12 @@ def lisser(prims, cfg, echelle=1., cartilage=False):
     bord = cKDTree(np.vstack(autres)).query(pos)[0] < tol if autres else np.zeros(len(pos), bool)
     cos_max, lmin = np.cos(np.radians(cfg['angle'])), cfg['arete_min'] / echelle
     besoin = lambda pa, pb, na, nb, mid, L: ((na * nb).sum(1) < cos_max) & (L > lmin)
-    surf = geo.Surface(pos, idx)
-    pos, nrm, idx, orig = subdiviser(pos, nrm, idx, besoin, bord, orig, rep, triangle=True, tours=cfg['tours'])
-    # écart à la forme d'origine borné (calage des insertions musculaires)
-    q, _, _ = surf.projeter(pos)
-    ec = pos - q
-    d = np.linalg.norm(ec, axis=1)
-    lim = ECART_MAX / echelle
-    trop = d > lim
-    pos[trop] = q[trop] + ec[trop] * (lim / d[trop])[:, None]
+    # écart à la forme d'origine borné (calage des insertions musculaires) : bombé de chaque milieu borné à
+    # sa création, partagé entre les passes. Pas de projection sur la surface d'origine : sur un pli du
+    # maillage (fosse du maxillaire), le point le plus proche était sur l'autre feuillet et la projection
+    # tirait un sommet de 2 mm, d'où une fente.
+    pos, nrm, idx, orig = subdiviser(pos, nrm, idx, besoin, bord, orig, rep, triangle=True, tours=cfg['tours'],
+                                     ecart=ECART_MAX / echelle / cfg['tours'])
     degrouper(prims, ks, pos, nrm, idx, orig)
     for k in ks:
         prims[k]['soudure'] = tol * echelle  # longueur monde
