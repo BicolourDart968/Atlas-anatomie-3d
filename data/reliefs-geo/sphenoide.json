@@ -20,7 +20,14 @@
    ],
    "type": "fosse",
    "nom": "selle turcique",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.0,
+     0.893,
+     0.45
+    ]
+   ]
   },
   "tubercule_selle": {
    "hauteur": 0.0005,
@@ -35,7 +42,14 @@
    ],
    "type": "tubercule",
    "nom": "tubercule de la selle",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.0,
+     0.256,
+     -0.967
+    ]
+   ]
   },
   "dos_selle": {
    "largeur": 0.005,
@@ -60,7 +74,24 @@
    ],
    "type": "crete",
    "nom": "dos de la selle",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.017,
+     0.949,
+     0.314
+    ],
+    [
+     0.0,
+     0.927,
+     0.374
+    ],
+    [
+     -0.017,
+     0.949,
+     0.314
+    ]
+   ]
   },
   "processus_clinoide_anterieur": {
    "hauteur": 0,
@@ -76,7 +107,14 @@
    "symetrique": true,
    "type": "processus",
    "nom": "processus clinoïde antérieur",
-   "parent": "petite_aile"
+   "parent": "petite_aile",
+   "normales": [
+    [
+     0.139,
+     0.778,
+     -0.613
+    ]
+   ]
   },
   "processus_clinoide_posterieur": {
    "hauteur": 0,
@@ -92,7 +130,14 @@
    "symetrique": true,
    "type": "processus",
    "nom": "processus clinoïde postérieur",
-   "parent": "dos_selle"
+   "parent": "dos_selle",
+   "normales": [
+    [
+     -0.045,
+     0.63,
+     -0.775
+    ]
+   ]
   },
   "sillon_chiasmatique": {
    "largeur": 0.004,
@@ -117,7 +162,24 @@
    ],
    "type": "sillon",
    "nom": "sillon chiasmatique",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.164,
+     0.946,
+     -0.28
+    ],
+    [
+     -0.0,
+     0.904,
+     -0.427
+    ],
+    [
+     0.165,
+     0.946,
+     -0.28
+    ]
+   ]
   },
   "jugum": {
    "largeur": 0.005,
@@ -142,7 +204,24 @@
    ],
    "type": "crete",
    "nom": "jugum sphénoïdal",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.272,
+     0.962,
+     0.005
+    ],
+    [
+     0.0,
+     0.995,
+     0.097
+    ],
+    [
+     -0.272,
+     0.962,
+     0.005
+    ]
+   ]
   },
   "petite_aile": {
    "hauteur": 0,
@@ -170,7 +249,24 @@
    "symetrique": true,
    "type": "processus",
    "nom": "petite aile",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.093,
+     0.938,
+     -0.333
+    ],
+    [
+     -0.33,
+     0.893,
+     -0.307
+    ],
+    [
+     -0.534,
+     0.844,
+     0.055
+    ]
+   ]
   },
   "canal_optique": {
    "hauteur": 0,
@@ -186,7 +282,14 @@
    "symetrique": true,
    "type": "foramen",
    "nom": "conduit optique",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.113,
+     -0.08,
+     0.99
+    ]
+   ]
   },
   "fissure_orbitaire_superieure": {
    "hauteur": 0,
@@ -217,7 +320,29 @@
    "symetrique": true,
    "type": "incisure",
    "nom": "fissure orbitaire supérieure",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.983,
+     0.131,
+     0.127
+    ],
+    [
+     -0.614,
+     0.152,
+     0.775
+    ],
+    [
+     -0.571,
+     0.424,
+     -0.702
+    ],
+    [
+     -0.41,
+     0.898,
+     0.158
+    ]
+   ]
   },
   "grande_aile": {
    "hauteur": 0,
@@ -251,7 +376,29 @@
    "symetrique": true,
    "type": "processus",
    "nom": "grande aile",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.655,
+     -0.314,
+     0.687
+    ],
+    [
+     0.061,
+     -0.811,
+     0.581
+    ],
+    [
+     -0.459,
+     0.255,
+     0.851
+    ],
+    [
+     0.316,
+     0.882,
+     -0.349
+    ]
+   ]
   },
   "surface_temporale_grande_aile": {
    "hauteur": 0,
@@ -285,7 +432,29 @@
    "symetrique": true,
    "type": "fosse",
    "nom": "surface temporale",
-   "parent": "grande_aile"
+   "parent": "grande_aile",
+   "normales": [
+    [
+     0.858,
+     -0.102,
+     0.503
+    ],
+    [
+     0.655,
+     -0.314,
+     0.687
+    ],
+    [
+     0.747,
+     -0.218,
+     0.629
+    ],
+    [
+     0.946,
+     -0.265,
+     -0.189
+    ]
+   ]
   },
   "surface_infratemporale_grande_aile": {
    "hauteur": 0,
@@ -307,7 +476,19 @@
    "symetrique": true,
    "type": "fosse",
    "nom": "surface infratemporale",
-   "parent": "grande_aile"
+   "parent": "grande_aile",
+   "normales": [
+    [
+     0.061,
+     -0.811,
+     0.581
+    ],
+    [
+     -0.31,
+     -0.818,
+     0.484
+    ]
+   ]
   },
   "crete_infratemporale": {
    "largeur": 0.006,
@@ -338,7 +519,29 @@
    "symetrique": true,
    "type": "crete",
    "nom": "crête infratemporale",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.906,
+     -0.25,
+     -0.343
+    ],
+    [
+     0.238,
+     -0.625,
+     0.743
+    ],
+    [
+     0.799,
+     -0.581,
+     0.155
+    ],
+    [
+     0.827,
+     -0.385,
+     -0.411
+    ]
+   ]
   },
   "surface_orbitaire_grande_aile": {
    "hauteur": 0,
@@ -360,7 +563,19 @@
    "symetrique": true,
    "type": "fosse",
    "nom": "surface orbitaire",
-   "parent": "grande_aile"
+   "parent": "grande_aile",
+   "normales": [
+    [
+     -0.459,
+     0.255,
+     0.851
+    ],
+    [
+     -0.617,
+     -0.015,
+     0.787
+    ]
+   ]
   },
   "surface_cerebrale_grande_aile": {
    "hauteur": 0,
@@ -382,7 +597,19 @@
    "symetrique": true,
    "type": "fosse",
    "nom": "surface cérébrale",
-   "parent": "grande_aile"
+   "parent": "grande_aile",
+   "normales": [
+    [
+     0.346,
+     0.863,
+     -0.368
+    ],
+    [
+     0.316,
+     0.882,
+     -0.349
+    ]
+   ]
   },
   "foramen_rond": {
    "hauteur": -0.0012,
@@ -398,7 +625,14 @@
    "symetrique": true,
    "type": "foramen",
    "nom": "foramen rond",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.003,
+     -0.156,
+     0.988
+    ]
+   ]
   },
   "foramen_ovale": {
    "hauteur": -0.0012,
@@ -414,7 +648,14 @@
    "symetrique": true,
    "type": "foramen",
    "nom": "foramen ovale",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.324,
+     0.823,
+     -0.467
+    ]
+   ]
   },
   "foramen_epineux": {
    "hauteur": -0.001,
@@ -430,7 +671,14 @@
    "symetrique": true,
    "type": "foramen",
    "nom": "foramen épineux",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.373,
+     0.925,
+     -0.076
+    ]
+   ]
   },
   "crete_sphenoidale": {
    "largeur": 0.004,
@@ -455,7 +703,24 @@
    ],
    "type": "crete",
    "nom": "crête sphénoïdale",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.804,
+     -0.253,
+     0.539
+    ],
+    [
+     0.0,
+     -0.446,
+     0.895
+    ],
+    [
+     -0.011,
+     -0.325,
+     0.946
+    ]
+   ]
   },
   "orifice_sinus_sphenoidal": {
    "hauteur": -0.001,
@@ -471,7 +736,14 @@
    "symetrique": true,
    "type": "foramen",
    "nom": "orifice du sinus sphénoïdal",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.015,
+     -0.168,
+     0.986
+    ]
+   ]
   },
   "processus_pterygoide": {
    "hauteur": 0,
@@ -499,7 +771,24 @@
    "symetrique": true,
    "type": "processus",
    "nom": "processus ptérygoïde",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.566,
+     -0.731,
+     -0.381
+    ],
+    [
+     -0.411,
+     -0.454,
+     -0.79
+    ],
+    [
+     -0.419,
+     -0.473,
+     -0.775
+    ]
+   ]
   },
   "lame_laterale": {
    "largeur": 0.006,
@@ -535,7 +824,34 @@
    "symetrique": true,
    "type": "crete",
    "nom": "lame latérale",
-   "parent": "processus_pterygoide"
+   "parent": "processus_pterygoide",
+   "normales": [
+    [
+     0.804,
+     0.392,
+     0.447
+    ],
+    [
+     0.78,
+     0.402,
+     0.479
+    ],
+    [
+     0.821,
+     0.255,
+     0.511
+    ],
+    [
+     0.816,
+     0.209,
+     0.54
+    ],
+    [
+     0.101,
+     -0.979,
+     0.179
+    ]
+   ]
   },
   "lame_mediale": {
    "largeur": 0.005,
@@ -571,7 +887,34 @@
    "symetrique": true,
    "type": "crete",
    "nom": "lame médiale",
-   "parent": "processus_pterygoide"
+   "parent": "processus_pterygoide",
+   "normales": [
+    [
+     -0.998,
+     -0.015,
+     0.061
+    ],
+    [
+     -0.385,
+     0.046,
+     0.922
+    ],
+    [
+     0.023,
+     -0.319,
+     0.948
+    ],
+    [
+     0.837,
+     -0.099,
+     0.538
+    ],
+    [
+     0.953,
+     -0.058,
+     0.296
+    ]
+   ]
   },
   "fosse_pterygoide": {
    "hauteur": 0,
@@ -587,7 +930,14 @@
    "symetrique": true,
    "type": "fosse",
    "nom": "fosse ptérygoïde",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.425,
+     -0.387,
+     -0.818
+    ]
+   ]
   },
   "incisure_pterygoidienne": {
    "hauteur": 0,
@@ -603,7 +953,14 @@
    "symetrique": true,
    "type": "incisure",
    "nom": "incisure ptérygoïdienne",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.531,
+     -0.845,
+     0.062
+    ]
+   ]
   },
   "hamulus": {
    "hauteur": 0,
@@ -619,7 +976,14 @@
    "symetrique": true,
    "type": "processus",
    "nom": "hamulus ptérygoïde",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.085,
+     -0.991,
+     0.106
+    ]
+   ]
   },
   "canal_pterygoidien": {
    "hauteur": -0.001,
@@ -635,7 +999,14 @@
    "symetrique": true,
    "type": "foramen",
    "nom": "conduit ptérygoïdien",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.976,
+     -0.196,
+     0.098
+    ]
+   ]
   },
   "pterion": {
    "largeur": 0.002,
@@ -754,7 +1125,99 @@
    "symetrique": true,
    "type": "suture",
    "nom": "ptérion",
-   "parent": "grande_aile"
+   "parent": "grande_aile",
+   "normales": [
+    [
+     0.956,
+     -0.161,
+     0.245
+    ],
+    [
+     0.371,
+     -0.256,
+     -0.893
+    ],
+    [
+     0.894,
+     -0.055,
+     -0.445
+    ],
+    [
+     0.538,
+     0.201,
+     -0.819
+    ],
+    [
+     0.956,
+     -0.161,
+     0.245
+    ],
+    [
+     0.833,
+     -0.196,
+     0.517
+    ],
+    [
+     0.827,
+     -0.163,
+     0.538
+    ],
+    [
+     0.77,
+     -0.219,
+     0.599
+    ],
+    [
+     0.525,
+     0.124,
+     -0.842
+    ],
+    [
+     0.371,
+     -0.256,
+     -0.893
+    ],
+    [
+     0.371,
+     -0.256,
+     -0.893
+    ],
+    [
+     0.939,
+     0.027,
+     -0.342
+    ],
+    [
+     0.939,
+     0.027,
+     -0.342
+    ],
+    [
+     0.746,
+     -0.216,
+     0.63
+    ],
+    [
+     0.746,
+     -0.209,
+     0.633
+    ],
+    [
+     0.77,
+     -0.219,
+     0.599
+    ],
+    [
+     0.774,
+     -0.2,
+     0.601
+    ],
+    [
+     0.863,
+     0.072,
+     0.499
+    ]
+   ]
   }
  }
 }

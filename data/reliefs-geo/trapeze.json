@@ -40,7 +40,34 @@
    "largeur": 0.006,
    "type": "tubercule",
    "nom": "tubercule",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.917,
+     0.056,
+     0.395
+    ],
+    [
+     0.005,
+     0.2,
+     0.98
+    ],
+    [
+     0.313,
+     0.285,
+     0.906
+    ],
+    [
+     0.37,
+     0.308,
+     0.876
+    ],
+    [
+     0.384,
+     0.281,
+     0.879
+    ]
+   ]
   },
   "surface_en_selle_trapeze": {
    "hauteur": 0,
@@ -55,7 +82,14 @@
    ],
    "type": "surface_articulaire",
    "nom": "surface articulaire en selle",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.578,
+     -0.762,
+     0.292
+    ]
+   ]
   }
  }
 }

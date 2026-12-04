@@ -19,7 +19,14 @@
    ],
    "type": "tubercule",
    "nom": "protubérance mentonnière",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.001,
+     -0.189,
+     0.982
+    ]
+   ]
   },
   "tubercule_mentonnier": {
    "hauteur": 0.0008,
@@ -35,7 +42,14 @@
    "symetrique": true,
    "type": "tubercule",
    "nom": "tubercules mentonniers",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.619,
+     -0.625,
+     0.475
+    ]
+   ]
   },
   "foramen_mentonnier": {
    "hauteur": -0.002,
@@ -51,7 +65,14 @@
    "symetrique": true,
    "type": "foramen",
    "nom": "foramen mentonnier",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.914,
+     0.128,
+     -0.386
+    ]
+   ]
   },
   "base_mandibule": {
    "largeur": 0.009,
@@ -146,7 +167,94 @@
    ],
    "type": "crete",
    "nom": "bord basilaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.427,
+     -0.776,
+     -0.465
+    ],
+    [
+     0.021,
+     -0.894,
+     -0.447
+    ],
+    [
+     -0.178,
+     -0.896,
+     -0.407
+    ],
+    [
+     -0.346,
+     -0.886,
+     -0.309
+    ],
+    [
+     -0.515,
+     -0.844,
+     -0.146
+    ],
+    [
+     -0.163,
+     -0.96,
+     -0.229
+    ],
+    [
+     -0.251,
+     -0.968,
+     -0.01
+    ],
+    [
+     -0.489,
+     -0.836,
+     0.248
+    ],
+    [
+     -0.128,
+     -0.992,
+     0.006
+    ],
+    [
+     0.489,
+     -0.836,
+     0.248
+    ],
+    [
+     0.251,
+     -0.968,
+     -0.01
+    ],
+    [
+     0.163,
+     -0.96,
+     -0.229
+    ],
+    [
+     0.515,
+     -0.844,
+     -0.146
+    ],
+    [
+     0.346,
+     -0.886,
+     -0.309
+    ],
+    [
+     0.178,
+     -0.896,
+     -0.407
+    ],
+    [
+     -0.021,
+     -0.894,
+     -0.447
+    ],
+    [
+     -0.427,
+     -0.776,
+     -0.465
+    ]
+   ]
   },
   "processus_alveolaire_mandibule": {
    "hauteur": 0,
@@ -198,7 +306,44 @@
    "symetrique": true,
    "type": "processus",
    "nom": "processus alvéolaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.075,
+     0.887,
+     0.456
+    ],
+    [
+     -0.879,
+     -0.451,
+     0.152
+    ],
+    [
+     -0.936,
+     -0.072,
+     -0.344
+    ],
+    [
+     0.417,
+     0.754,
+     0.508
+    ],
+    [
+     -0.121,
+     0.992,
+     -0.021
+    ],
+    [
+     0.256,
+     -0.27,
+     0.928
+    ],
+    [
+     0.025,
+     0.998,
+     -0.049
+    ]
+   ]
   },
   "ligne_oblique": {
    "largeur": 0.0055,
@@ -249,7 +394,49 @@
    "symetrique": true,
    "type": "ligne",
    "nom": "ligne oblique",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.671,
+     -0.529,
+     0.519
+    ],
+    [
+     0.728,
+     -0.374,
+     0.575
+    ],
+    [
+     0.833,
+     -0.105,
+     0.544
+    ],
+    [
+     0.851,
+     -0.049,
+     0.523
+    ],
+    [
+     0.799,
+     -0.013,
+     0.601
+    ],
+    [
+     0.372,
+     0.341,
+     0.863
+    ],
+    [
+     -0.352,
+     0.273,
+     0.895
+    ],
+    [
+     0.56,
+     -0.086,
+     0.824
+    ]
+   ]
   },
   "ligne_mylo_hyoidienne": {
    "largeur": 0.005,
@@ -310,7 +497,59 @@
    "symetrique": true,
    "type": "ligne",
    "nom": "ligne mylo-hyoïdienne",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.833,
+     0.094,
+     -0.545
+    ],
+    [
+     -0.786,
+     -0.004,
+     -0.618
+    ],
+    [
+     -0.812,
+     -0.144,
+     -0.566
+    ],
+    [
+     -0.846,
+     -0.209,
+     -0.491
+    ],
+    [
+     -0.826,
+     -0.11,
+     -0.554
+    ],
+    [
+     -0.837,
+     -0.192,
+     -0.512
+    ],
+    [
+     -0.911,
+     0.0,
+     -0.413
+    ],
+    [
+     -0.886,
+     0.013,
+     -0.464
+    ],
+    [
+     -0.741,
+     0.158,
+     -0.653
+    ],
+    [
+     -0.544,
+     0.261,
+     -0.797
+    ]
+   ]
   },
   "epines_geni": {
    "hauteur": 0.0015,
@@ -331,7 +570,19 @@
    ],
    "type": "epine",
    "nom": "épines géni",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.0,
+     0.202,
+     -0.979
+    ],
+    [
+     0.0,
+     0.114,
+     -0.993
+    ]
+   ]
   },
   "fosse_sublinguale": {
    "hauteur": -0.0006,
@@ -347,7 +598,14 @@
    "symetrique": true,
    "type": "fosse",
    "nom": "fosse sublinguale",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.933,
+     0.239,
+     -0.268
+    ]
+   ]
   },
   "fosse_submandibulaire": {
    "hauteur": -0.0006,
@@ -363,7 +621,14 @@
    "symetrique": true,
    "type": "fosse",
    "nom": "fosse submandibulaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.762,
+     -0.226,
+     -0.607
+    ]
+   ]
   },
   "fosse_digastrique": {
    "hauteur": -0.001,
@@ -379,7 +644,14 @@
    "symetrique": true,
    "type": "fosse",
    "nom": "fosse digastrique",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.0,
+     -0.988,
+     -0.152
+    ]
+   ]
   },
   "sillon_mylo_hyoidien": {
    "largeur": 0.003,
@@ -410,7 +682,29 @@
    "symetrique": true,
    "type": "sillon",
    "nom": "sillon mylo-hyoïdien",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.981,
+     0.05,
+     -0.187
+    ],
+    [
+     -0.934,
+     0.061,
+     -0.353
+    ],
+    [
+     -0.383,
+     -0.505,
+     -0.773
+    ],
+    [
+     -0.547,
+     -0.459,
+     -0.7
+    ]
+   ]
   },
   "condyle": {
    "hauteur": 0,
@@ -438,7 +732,24 @@
    "symetrique": true,
    "type": "surface_articulaire",
    "nom": "processus condylaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.737,
+     0.614,
+     -0.282
+    ],
+    [
+     0.427,
+     0.676,
+     -0.6
+    ],
+    [
+     -0.007,
+     0.876,
+     -0.482
+    ]
+   ]
   },
   "col_condyle": {
    "largeur": 0.012,
@@ -464,7 +775,24 @@
    "symetrique": true,
    "type": "crete",
    "nom": "col",
-   "parent": "condyle"
+   "parent": "condyle",
+   "normales": [
+    [
+     0.505,
+     -0.354,
+     -0.787
+    ],
+    [
+     0.91,
+     0.03,
+     0.413
+    ],
+    [
+     0.982,
+     -0.146,
+     0.122
+    ]
+   ]
   },
   "fovea_pterygoidienne": {
    "hauteur": -0.0012,
@@ -480,7 +808,14 @@
    "symetrique": true,
    "type": "fosse",
    "nom": "fovéa ptérygoïdienne",
-   "parent": "col_condyle"
+   "parent": "col_condyle",
+   "normales": [
+    [
+     -0.671,
+     0.265,
+     0.692
+    ]
+   ]
   },
   "processus_coronoide": {
    "hauteur": 0,
@@ -502,7 +837,19 @@
    "symetrique": true,
    "type": "processus",
    "nom": "processus coronoïde",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.231,
+     0.951,
+     -0.205
+    ],
+    [
+     0.969,
+     -0.13,
+     0.211
+    ]
+   ]
   },
   "incisure_mandibulaire": {
    "hauteur": 0,
@@ -548,7 +895,44 @@
    "symetrique": true,
    "type": "incisure",
    "nom": "incisure mandibulaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.544,
+     0.511,
+     0.666
+    ],
+    [
+     -0.332,
+     0.74,
+     0.585
+    ],
+    [
+     0.431,
+     0.813,
+     0.393
+    ],
+    [
+     -0.585,
+     0.781,
+     0.218
+    ],
+    [
+     0.397,
+     0.887,
+     0.235
+    ],
+    [
+     0.506,
+     0.685,
+     -0.523
+    ],
+    [
+     0.913,
+     0.303,
+     -0.275
+    ]
+   ]
   },
   "angle_mandibule": {
    "largeur": 0.008,
@@ -590,7 +974,39 @@
    "symetrique": true,
    "type": "crete",
    "nom": "angle",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.174,
+     -0.157,
+     -0.972
+    ],
+    [
+     -0.001,
+     -0.199,
+     -0.98
+    ],
+    [
+     -0.086,
+     -0.51,
+     -0.856
+    ],
+    [
+     -0.139,
+     -0.747,
+     -0.65
+    ],
+    [
+     0.069,
+     -0.846,
+     -0.529
+    ],
+    [
+     0.576,
+     -0.783,
+     -0.237
+    ]
+   ]
   },
   "lingula": {
    "hauteur": 0.0014,
@@ -606,7 +1022,14 @@
    "symetrique": true,
    "type": "epine",
    "nom": "lingula",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.981,
+     0.189,
+     -0.045
+    ]
+   ]
   },
   "foramen_mandibulaire": {
    "hauteur": -0.002,
@@ -622,7 +1045,14 @@
    "symetrique": true,
    "type": "foramen",
    "nom": "foramen mandibulaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.839,
+     0.232,
+     0.492
+    ]
+   ]
   },
   "canal_mandibulaire": {
    "hauteur": 0,
@@ -663,7 +1093,39 @@
    "symetrique": true,
    "type": "foramen",
    "nom": "canal mandibulaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.89,
+     -0.264,
+     -0.372
+    ],
+    [
+     0.284,
+     -0.709,
+     -0.646
+    ],
+    [
+     -0.88,
+     0.436,
+     0.189
+    ],
+    [
+     0.263,
+     -0.871,
+     -0.414
+    ],
+    [
+     0.398,
+     0.511,
+     -0.762
+    ],
+    [
+     -0.685,
+     0.502,
+     -0.527
+    ]
+   ]
   }
  }
 }

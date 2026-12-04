@@ -26,7 +26,19 @@
    "symetrique": true,
    "type": "processus",
    "nom": "ailes du vomer",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.991,
+     -0.052,
+     -0.12
+    ],
+    [
+     0.87,
+     -0.362,
+     0.334
+    ]
+   ]
   },
   "canal_vomero_nasal": {
    "largeur": 0.0015,
@@ -57,7 +69,29 @@
    "symetrique": true,
    "type": "sillon",
    "nom": "canal voméro-nasal",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.999,
+     0.033,
+     0.037
+    ],
+    [
+     0.999,
+     -0.039,
+     0.025
+    ],
+    [
+     1.0,
+     0.023,
+     0.017
+    ],
+    [
+     0.999,
+     0.031,
+     -0.013
+    ]
+   ]
   }
  }
 }

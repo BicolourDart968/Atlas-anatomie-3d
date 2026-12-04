@@ -20,7 +20,14 @@
    ],
    "type": "surface_articulaire",
    "nom": "cupule",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.046,
+     0.979,
+     -0.2
+    ]
+   ]
   },
   "circonference_tete_radius": {
    "hauteur": 0,
@@ -35,7 +42,14 @@
    ],
    "type": "surface_articulaire",
    "nom": "circonférence",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.038,
+     0.977,
+     -0.21
+    ]
+   ]
   },
   "col_radius": {
    "largeur": 0.003,
@@ -153,7 +167,99 @@
    ],
    "type": "sillon",
    "nom": "col",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.411,
+     0.432,
+     0.803
+    ],
+    [
+     0.776,
+     0.292,
+     0.559
+    ],
+    [
+     0.932,
+     0.216,
+     0.291
+    ],
+    [
+     0.983,
+     0.177,
+     0.05
+    ],
+    [
+     0.983,
+     0.118,
+     -0.142
+    ],
+    [
+     0.949,
+     0.044,
+     -0.311
+    ],
+    [
+     0.894,
+     -0.022,
+     -0.447
+    ],
+    [
+     0.812,
+     -0.088,
+     -0.576
+    ],
+    [
+     0.678,
+     -0.151,
+     -0.719
+    ],
+    [
+     0.464,
+     -0.158,
+     -0.872
+    ],
+    [
+     0.325,
+     -0.236,
+     -0.916
+    ],
+    [
+     0.049,
+     -0.299,
+     -0.953
+    ],
+    [
+     -0.471,
+     -0.314,
+     -0.824
+    ],
+    [
+     -0.912,
+     -0.174,
+     -0.371
+    ],
+    [
+     -0.975,
+     0.007,
+     0.223
+    ],
+    [
+     -0.805,
+     0.163,
+     0.571
+    ],
+    [
+     -0.46,
+     0.252,
+     0.852
+    ],
+    [
+     -0.15,
+     0.384,
+     0.911
+    ]
+   ]
   },
   "tuberosite_radiale": {
    "largeur": 0.013,
@@ -179,7 +285,24 @@
    ],
    "type": "tuberosite",
    "nom": "tubérosité radiale",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.19,
+     0.558,
+     0.808
+    ],
+    [
+     0.113,
+     0.123,
+     0.986
+    ],
+    [
+     -0.222,
+     -0.085,
+     0.971
+    ]
+   ]
   },
   "crete_supinatrice_radius": {
    "largeur": 0.006,
@@ -209,7 +332,29 @@
    ],
    "type": "crete",
    "nom": "crête supinatrice",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.524,
+     -0.135,
+     0.841
+    ],
+    [
+     0.723,
+     0.144,
+     0.676
+    ],
+    [
+     0.688,
+     0.16,
+     0.708
+    ],
+    [
+     0.647,
+     0.183,
+     0.74
+    ]
+   ]
   },
   "bord_interosseux_radius": {
    "largeur": 0.01,
@@ -269,7 +414,59 @@
    ],
    "type": "crete",
    "nom": "bord interosseux",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.834,
+     -0.169,
+     0.525
+    ],
+    [
+     -0.937,
+     -0.187,
+     0.295
+    ],
+    [
+     -0.904,
+     -0.152,
+     0.4
+    ],
+    [
+     -0.947,
+     -0.173,
+     0.272
+    ],
+    [
+     -0.933,
+     -0.22,
+     -0.285
+    ],
+    [
+     -0.976,
+     -0.137,
+     0.171
+    ],
+    [
+     -0.993,
+     -0.103,
+     0.059
+    ],
+    [
+     -0.956,
+     -0.12,
+     -0.269
+    ],
+    [
+     -0.984,
+     0.011,
+     0.175
+    ],
+    [
+     -0.691,
+     0.221,
+     0.688
+    ]
+   ]
   },
   "tubercule_dorsal": {
    "hauteur": 0.0018,
@@ -294,7 +491,24 @@
    "largeur": 0.009,
    "type": "tubercule",
    "nom": "tubercule de Lister",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.269,
+     -0.134,
+     -0.954
+    ],
+    [
+     0.425,
+     -0.112,
+     -0.898
+    ],
+    [
+     0.435,
+     -0.094,
+     -0.895
+    ]
+   ]
   },
   "gouttieres_extenseurs": {
    "largeur": 0.006,
@@ -318,6 +532,23 @@
        0.88091,
        0.00604
       ]
+     ],
+     "normales": [
+      [
+       0.959,
+       0.177,
+       -0.222
+      ],
+      [
+       0.823,
+       0.076,
+       -0.563
+      ],
+      [
+       0.703,
+       -0.033,
+       -0.711
+      ]
      ]
     },
     {
@@ -337,6 +568,23 @@
        0.26541,
        0.87836,
        0.00348
+      ]
+     ],
+     "normales": [
+      [
+       -0.524,
+       -0.226,
+       -0.821
+      ],
+      [
+       -0.47,
+       -0.234,
+       -0.851
+      ],
+      [
+       -0.524,
+       -0.227,
+       -0.821
       ]
      ]
     }
@@ -358,7 +606,14 @@
    ],
    "type": "processus",
    "nom": "processus styloïde",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.504,
+     -0.74,
+     0.444
+    ]
+   ]
   },
   "surface_articulaire_carpienne": {
    "hauteur": 0,
@@ -373,7 +628,14 @@
    ],
    "type": "surface_articulaire",
    "nom": "surfaces articulaires scaphoïdienne et lunarienne",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.083,
+     -0.925,
+     0.37
+    ]
+   ]
   },
   "incisure_ulnaire": {
    "hauteur": 0,
@@ -388,7 +650,14 @@
    ],
    "type": "surface_articulaire",
    "nom": "incisure ulnaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.11,
+     -0.943,
+     0.313
+    ]
+   ]
   }
  }
 }

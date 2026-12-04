@@ -41,6 +41,23 @@
    "parent": null,
    "maillages": [
     "Ethmoid bone"
+   ],
+   "normales": [
+    [
+     -0.077,
+     0.993,
+     0.095
+    ],
+    [
+     -0.671,
+     0.702,
+     -0.24
+    ],
+    [
+     -0.369,
+     0.926,
+     0.078
+    ]
    ]
   },
   "crista_galli": {
@@ -69,6 +86,23 @@
    "parent": null,
    "maillages": [
     "Ethmoid bone"
+   ],
+   "normales": [
+    [
+     0.944,
+     0.164,
+     -0.286
+    ],
+    [
+     0.0,
+     0.862,
+     0.507
+    ],
+    [
+     0.475,
+     0.249,
+     0.844
+    ]
    ]
   },
   "lame_perpendiculaire": {
@@ -100,6 +134,23 @@
    "parent": null,
    "maillages": [
     "Ethmoid bone"
+   ],
+   "normales": [
+    [
+     -1.0,
+     -0.02,
+     -0.011
+    ],
+    [
+     -0.998,
+     -0.053,
+     0.026
+    ],
+    [
+     -0.993,
+     -0.024,
+     0.113
+    ]
    ]
   },
   "lame_orbitaire": {
@@ -122,7 +173,19 @@
    "symetrique": true,
    "type": "fosse",
    "nom": "lame orbitaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.959,
+     0.279,
+     0.052
+    ],
+    [
+     0.938,
+     0.13,
+     0.321
+    ]
+   ]
   },
   "cellules_ethmoidales": {
    "hauteur": 0,
@@ -150,7 +213,24 @@
    "symetrique": true,
    "type": "fosse",
    "nom": "cellules ethmoïdales",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.005,
+     -1.0,
+     -0.003
+    ],
+    [
+     1.0,
+     -0.005,
+     0.002
+    ],
+    [
+     -0.501,
+     0.858,
+     -0.113
+    ]
+   ]
   },
   "cornet_superieur": {
    "hauteur": 0,
@@ -175,6 +255,18 @@
    "parent": null,
    "maillages": [
     "Ethmoid bone"
+   ],
+   "normales": [
+    [
+     -0.997,
+     0.005,
+     -0.076
+    ],
+    [
+     -1.0,
+     -0.0,
+     0.0
+    ]
    ]
   },
   "cornet_moyen": {
@@ -206,6 +298,23 @@
    "parent": null,
    "maillages": [
     "Ethmoid bone"
+   ],
+   "normales": [
+    [
+     -0.998,
+     0.038,
+     -0.044
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.283,
+     -0.873,
+     0.398
+    ]
    ]
   },
   "bulle_ethmoidale": {
@@ -225,6 +334,13 @@
    "parent": null,
    "maillages": [
     "Ethmoid bone"
+   ],
+   "normales": [
+    [
+     0.607,
+     -0.795,
+     -0.012
+    ]
    ]
   },
   "processus_uncine": {
@@ -244,6 +360,13 @@
    "parent": null,
    "maillages": [
     "Ethmoid bone"
+   ],
+   "normales": [
+    [
+     -0.592,
+     -0.717,
+     0.368
+    ]
    ]
   },
   "infundibulum": {
@@ -273,6 +396,23 @@
    "parent": null,
    "maillages": [
     "Ethmoid bone"
+   ],
+   "normales": [
+    [
+     -0.833,
+     -0.539,
+     0.128
+    ],
+    [
+     -0.256,
+     -0.871,
+     -0.42
+    ],
+    [
+     -0.256,
+     -0.871,
+     -0.42
+    ]
    ]
   },
   "foramens_ethmoidaux": {
@@ -295,7 +435,19 @@
    "symetrique": true,
    "type": "foramen",
    "nom": "foramens ethmoïdaux antérieur et postérieur",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.97,
+     0.196,
+     0.147
+    ],
+    [
+     0.882,
+     0.462,
+     0.091
+    ]
+   ]
   }
  }
 }

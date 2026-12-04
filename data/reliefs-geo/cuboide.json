@@ -31,7 +31,24 @@
    ],
    "type": "tuberosite",
    "nom": "tubérosité du cuboïde",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.208,
+     -0.621,
+     -0.756
+    ],
+    [
+     0.396,
+     -0.856,
+     0.332
+    ],
+    [
+     0.214,
+     -0.898,
+     0.384
+    ]
+   ]
   },
   "sillon_long_fibulaire": {
    "largeur": 0.007,
@@ -61,7 +78,29 @@
    ],
    "type": "sillon",
    "nom": "sillon du long fibulaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.252,
+     -0.819,
+     -0.515
+    ],
+    [
+     0.08,
+     -0.949,
+     0.306
+    ],
+    [
+     -0.422,
+     -0.906,
+     -0.03
+    ],
+    [
+     0.017,
+     -0.872,
+     0.489
+    ]
+   ]
   }
  }
 }

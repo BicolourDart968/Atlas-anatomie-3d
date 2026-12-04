@@ -32,7 +32,24 @@
    ],
    "type": "processus",
    "nom": "processus frontal",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.86,
+     0.339,
+     0.382
+    ],
+    [
+     -0.859,
+     -0.376,
+     -0.346
+    ],
+    [
+     -0.317,
+     0.548,
+     -0.774
+    ]
+   ]
   },
   "processus_zygomatique_maxillaire": {
    "hauteur": 0,
@@ -47,7 +64,14 @@
    ],
    "type": "processus",
    "nom": "processus zygomatique",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.959,
+     0.022,
+     0.282
+    ]
+   ]
   },
   "processus_alveolaire": {
    "hauteur": 0,
@@ -98,7 +122,44 @@
    ],
    "type": "processus",
    "nom": "processus alvéolaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.944,
+     -0.05,
+     -0.327
+    ],
+    [
+     -0.628,
+     -0.115,
+     0.77
+    ],
+    [
+     0.444,
+     0.051,
+     -0.895
+    ],
+    [
+     0.452,
+     0.061,
+     -0.89
+    ],
+    [
+     -0.88,
+     -0.025,
+     -0.474
+    ],
+    [
+     -0.129,
+     0.086,
+     0.988
+    ]
+   ]
   },
   "processus_palatin": {
    "hauteur": 0,
@@ -125,7 +186,24 @@
    ],
    "type": "processus",
    "nom": "processus palatin",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.099,
+     -0.982,
+     -0.162
+    ],
+    [
+     -0.195,
+     -0.895,
+     -0.4
+    ],
+    [
+     -0.198,
+     -0.751,
+     -0.63
+    ]
+   ]
   },
   "suture_palatine_mediane": {
    "largeur": 0.002,
@@ -165,7 +243,39 @@
    ],
    "type": "suture",
    "nom": "suture palatine médiane",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.4,
+     -0.908,
+     -0.124
+    ],
+    [
+     -0.283,
+     -0.949,
+     -0.136
+    ],
+    [
+     -0.158,
+     -0.977,
+     -0.146
+    ],
+    [
+     -0.076,
+     -0.98,
+     -0.184
+    ],
+    [
+     -0.923,
+     -0.342,
+     -0.177
+    ],
+    [
+     -0.316,
+     -0.706,
+     -0.634
+    ]
+   ]
   },
   "suture_palatine_transverse": {
    "largeur": 0.002,
@@ -200,7 +310,34 @@
    ],
    "type": "suture",
    "nom": "suture palatine transverse",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.161,
+     -0.82,
+     -0.548
+    ],
+    [
+     -0.285,
+     0.226,
+     -0.932
+    ],
+    [
+     -0.447,
+     0.302,
+     -0.842
+    ],
+    [
+     -0.561,
+     -0.652,
+     -0.509
+    ],
+    [
+     -0.493,
+     0.257,
+     -0.831
+    ]
+   ]
   },
   "canal_incisif": {
    "hauteur": -0.0012,
@@ -215,7 +352,14 @@
    ],
    "type": "foramen",
    "nom": "canal incisif",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.113,
+     -0.754,
+     -0.647
+    ]
+   ]
   },
   "foramen_infra_orbitaire": {
    "hauteur": -0.002,
@@ -230,7 +374,14 @@
    ],
    "type": "foramen",
    "nom": "foramen infra-orbitaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.766,
+     0.329,
+     0.553
+    ]
+   ]
   },
   "fosse_face_anterieure": {
    "hauteur": -0.0012,
@@ -265,7 +416,34 @@
    "largeur": 0.01,
    "type": "fosse",
    "nom": "fosse de la face antérieure",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.665,
+     0.268,
+     0.697
+    ],
+    [
+     -0.923,
+     -0.333,
+     -0.191
+    ],
+    [
+     -0.277,
+     -0.416,
+     -0.866
+    ],
+    [
+     0.623,
+     -0.031,
+     0.782
+    ],
+    [
+     0.475,
+     -0.211,
+     0.854
+    ]
+   ]
   },
   "face_orbitaire_maxillaire": {
    "hauteur": 0,
@@ -286,7 +464,19 @@
    ],
    "type": "fosse",
    "nom": "face orbitaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.406,
+     0.882,
+     0.237
+    ],
+    [
+     0.333,
+     0.941,
+     0.066
+    ]
+   ]
   },
   "sillon_infra_orbitaire": {
    "largeur": 0.0035,
@@ -321,7 +511,34 @@
    ],
    "type": "sillon",
    "nom": "sillon infra-orbitaire",
-   "parent": "face_orbitaire_maxillaire"
+   "parent": "face_orbitaire_maxillaire",
+   "normales": [
+    [
+     0.461,
+     0.88,
+     0.116
+    ],
+    [
+     0.491,
+     0.861,
+     0.131
+    ],
+    [
+     0.532,
+     0.834,
+     0.147
+    ],
+    [
+     0.432,
+     0.88,
+     0.196
+    ],
+    [
+     0.396,
+     0.892,
+     0.216
+    ]
+   ]
   },
   "fissure_orbitaire_inferieure": {
    "hauteur": 0,
@@ -361,7 +578,39 @@
    "largeur": 0.006,
    "type": "incisure",
    "nom": "fissure orbitaire inférieure",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.401,
+     0.916,
+     0.02
+    ],
+    [
+     0.54,
+     0.722,
+     -0.432
+    ],
+    [
+     0.485,
+     0.858,
+     0.168
+    ],
+    [
+     0.589,
+     0.769,
+     -0.25
+    ],
+    [
+     0.335,
+     0.94,
+     0.063
+    ],
+    [
+     -0.536,
+     0.844,
+     -0.016
+    ]
+   ]
   },
   "tuberosite_maxillaire": {
    "largeur": 0.012,
@@ -378,7 +627,14 @@
    ],
    "type": "tuberosite",
    "nom": "tubérosité maxillaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.783,
+     -0.582,
+     -0.22
+    ]
+   ]
   },
   "epine_nasale_anterieure": {
    "hauteur": 0.002,
@@ -399,7 +655,19 @@
    ],
    "type": "epine",
    "nom": "épine nasale antérieure",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.095,
+     -0.032,
+     0.995
+    ],
+    [
+     0.046,
+     0.994,
+     0.101
+    ]
+   ]
   },
   "sinus_maxillaire": {
    "hauteur": 0,
@@ -420,7 +688,19 @@
    ],
    "type": "fosse",
    "nom": "sinus maxillaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.958,
+     0.184,
+     0.219
+    ],
+    [
+     -0.227,
+     0.36,
+     0.905
+    ]
+   ]
   }
  }
 }

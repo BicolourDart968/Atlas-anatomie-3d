@@ -22,7 +22,14 @@
    ],
    "type": "tuberosite",
    "nom": "tubérosité du naviculaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.653,
+     -0.315,
+     -0.689
+    ]
+   ]
   }
  }
 }

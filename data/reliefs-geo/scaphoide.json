@@ -20,7 +20,14 @@
    ],
    "type": "tubercule",
    "nom": "tubercule",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.269,
+     0.143,
+     0.952
+    ]
+   ]
   },
   "col_scaphoide": {
    "largeur": 0.003,
@@ -54,7 +61,29 @@
    ],
    "type": "sillon",
    "nom": "col",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.489,
+     0.717,
+     -0.498
+    ],
+    [
+     0.424,
+     -0.197,
+     -0.884
+    ],
+    [
+     0.22,
+     -0.486,
+     -0.846
+    ],
+    [
+     -0.117,
+     -0.598,
+     -0.793
+    ]
+   ]
   },
   "tete_scaphoide": {
    "hauteur": 0,
@@ -69,7 +98,14 @@
    ],
    "type": "surface_articulaire",
    "nom": "tête",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.611,
+     -0.565,
+     0.554
+    ]
+   ]
   }
  }
 }

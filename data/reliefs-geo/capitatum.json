@@ -20,7 +20,14 @@
    ],
    "type": "tubercule",
    "nom": "tubercule",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.37,
+     -0.17,
+     0.913
+    ]
+   ]
   }
  }
 }

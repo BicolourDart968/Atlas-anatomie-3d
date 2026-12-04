@@ -24,6 +24,13 @@
    "parent": null,
    "maillages": [
     "Manubrium of sternum"
+   ],
+   "normales": [
+    [
+     0.057,
+     0.969,
+     0.24
+    ]
    ]
   },
   "incisure_claviculaire": {
@@ -43,6 +50,13 @@
    "parent": null,
    "maillages": [
     "Manubrium of sternum"
+   ],
+   "normales": [
+    [
+     -0.124,
+     0.855,
+     -0.504
+    ]
    ]
   },
   "angle_sternal": {
@@ -92,6 +106,43 @@
    "maillages": [
     "Manubrium of sternum",
     "Body of sternum"
+   ],
+   "normales": [
+    [
+     -0.697,
+     0.064,
+     0.715
+    ],
+    [
+     -0.188,
+     0.377,
+     0.907
+    ],
+    [
+     -0.052,
+     0.192,
+     0.98
+    ],
+    [
+     -0.0,
+     0.084,
+     0.996
+    ],
+    [
+     0.052,
+     0.192,
+     0.98
+    ],
+    [
+     0.188,
+     0.377,
+     0.907
+    ],
+    [
+     0.775,
+     0.06,
+     0.629
+    ]
    ]
   },
   "incisures_costales": {
@@ -144,7 +195,44 @@
    "symetrique": true,
    "type": "incisure",
    "nom": "incisures costales",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.981,
+     0.187,
+     -0.048
+    ],
+    [
+     0.947,
+     0.307,
+     0.092
+    ],
+    [
+     0.997,
+     0.014,
+     -0.075
+    ],
+    [
+     0.997,
+     -0.061,
+     -0.055
+    ],
+    [
+     0.997,
+     -0.078,
+     -0.026
+    ],
+    [
+     0.937,
+     -0.349,
+     0.008
+    ],
+    [
+     0.5,
+     -0.866,
+     -0.002
+    ]
+   ]
   },
   "orifice_xiphoide": {
    "hauteur": -0.0012,
@@ -162,6 +250,13 @@
    "parent": null,
    "maillages": [
     "Xiphoid process"
+   ],
+   "normales": [
+    [
+     -0.0,
+     0.006,
+     1.0
+    ]
    ]
   }
  }

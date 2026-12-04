@@ -32,7 +32,24 @@
    ],
    "type": "processus",
    "nom": "lame horizontale",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.099,
+     -0.995,
+     0.017
+    ],
+    [
+     0.003,
+     -0.994,
+     0.113
+    ],
+    [
+     -0.218,
+     -0.963,
+     0.159
+    ]
+   ]
   },
   "epine_nasale_posterieure": {
    "hauteur": 0.0012,
@@ -47,7 +64,14 @@
    ],
    "type": "epine",
    "nom": "épine nasale postérieure",
-   "parent": "lame_horizontale"
+   "parent": "lame_horizontale",
+   "normales": [
+    [
+     -0.198,
+     -0.231,
+     -0.953
+    ]
+   ]
   },
   "lame_perpendiculaire_palatin": {
    "largeur": 0.01,
@@ -75,7 +99,24 @@
    ],
    "type": "crete",
    "nom": "lame perpendiculaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.98,
+     -0.198,
+     0.009
+    ],
+    [
+     -0.975,
+     -0.203,
+     0.086
+    ],
+    [
+     -0.935,
+     -0.284,
+     0.21
+    ]
+   ]
   },
   "processus_pyramidal": {
    "hauteur": 0,
@@ -90,7 +131,14 @@
    ],
    "type": "processus",
    "nom": "processus pyramidal",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.317,
+     0.412,
+     -0.854
+    ]
+   ]
   },
   "processus_orbitaire": {
    "hauteur": 0,
@@ -105,7 +153,14 @@
    ],
    "type": "processus",
    "nom": "processus orbitaire",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.283,
+     -0.357,
+     -0.89
+    ]
+   ]
   },
   "processus_sphenoidal": {
    "hauteur": 0,
@@ -120,7 +175,14 @@
    ],
    "type": "processus",
    "nom": "processus sphénoïdal",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.458,
+     -0.888,
+     0.029
+    ]
+   ]
   },
   "foramen_spheno_palatin": {
    "hauteur": -0.0008,
@@ -135,7 +197,14 @@
    ],
    "type": "foramen",
    "nom": "foramen sphéno-palatin",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.056,
+     0.599,
+     0.799
+    ]
+   ]
   },
   "canaux_palatins": {
    "hauteur": -0.0008,
@@ -156,7 +225,19 @@
    ],
    "type": "foramen",
    "nom": "canaux palatins",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.881,
+     -0.295,
+     -0.369
+    ],
+    [
+     -0.37,
+     -0.927,
+     -0.064
+    ]
+   ]
   }
  }
 }

@@ -28,7 +28,19 @@
    ],
    "type": "tuberosite",
    "nom": "tubérosité calcanéenne",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.789,
+     0.06,
+     -0.612
+    ],
+    [
+     0.481,
+     -0.597,
+     -0.642
+    ]
+   ]
   },
   "processus_medial_tuberosite": {
    "hauteur": 0.0012,
@@ -44,7 +56,14 @@
    "rugosite": 0.45,
    "type": "processus",
    "nom": "processus médial de la tubérosité",
-   "parent": "tuberosite_calcaneenne"
+   "parent": "tuberosite_calcaneenne",
+   "normales": [
+    [
+     -0.426,
+     -0.784,
+     -0.452
+    ]
+   ]
   },
   "processus_lateral_tuberosite": {
    "hauteur": 0.0009,
@@ -60,7 +79,14 @@
    "rugosite": 0.45,
    "type": "processus",
    "nom": "processus latéral de la tubérosité",
-   "parent": "tuberosite_calcaneenne"
+   "parent": "tuberosite_calcaneenne",
+   "normales": [
+    [
+     0.41,
+     -0.824,
+     -0.392
+    ]
+   ]
   },
   "surfaces_superieures_calcaneus": {
    "hauteur": 0,
@@ -87,7 +113,24 @@
    ],
    "type": "surface_articulaire",
    "nom": "surfaces articulaires supérieures",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.034,
+     0.922,
+     0.385
+    ],
+    [
+     0.165,
+     0.854,
+     0.494
+    ],
+    [
+     -0.08,
+     0.899,
+     0.431
+    ]
+   ]
   },
   "sustentaculum_tali": {
    "hauteur": 0,
@@ -102,7 +145,14 @@
    ],
    "type": "processus",
    "nom": "sustentaculum tali",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.262,
+     0.93,
+     -0.258
+    ]
+   ]
   },
   "sillon_lfh_calcaneus": {
    "largeur": 0.009,
@@ -137,7 +187,34 @@
    ],
    "type": "sillon",
    "nom": "gouttière calcanéenne",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.95,
+     -0.286,
+     0.125
+    ],
+    [
+     -0.794,
+     -0.607,
+     -0.033
+    ],
+    [
+     -0.227,
+     -0.964,
+     -0.14
+    ],
+    [
+     -0.59,
+     -0.599,
+     0.541
+    ],
+    [
+     -0.502,
+     -0.463,
+     0.731
+    ]
+   ]
   },
   "sillon_calcaneen": {
    "largeur": 0.006,
@@ -167,7 +244,29 @@
    ],
    "type": "sillon",
    "nom": "sillon calcanéen",
-   "parent": "sinus_tarse"
+   "parent": "sinus_tarse",
+   "normales": [
+    [
+     0.082,
+     0.992,
+     0.097
+    ],
+    [
+     0.13,
+     0.861,
+     0.492
+    ],
+    [
+     0.369,
+     0.914,
+     0.167
+    ],
+    [
+     0.377,
+     0.923,
+     -0.069
+    ]
+   ]
   },
   "sinus_tarse": {
    "hauteur": -0.0016,
@@ -188,7 +287,19 @@
    ],
    "type": "fosse",
    "nom": "sinus du tarse",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.162,
+     0.82,
+     -0.549
+    ],
+    [
+     0.088,
+     0.91,
+     -0.406
+    ]
+   ]
   },
   "trochlee_fibulaire": {
    "hauteur": 0.0015,
@@ -204,7 +315,14 @@
    "rugosite": 0.35,
    "type": "processus",
    "nom": "trochlée",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.859,
+     -0.512,
+     -0.006
+    ]
+   ]
   },
   "surface_cuboidienne": {
    "hauteur": 0,
@@ -219,7 +337,14 @@
    ],
    "type": "surface_articulaire",
    "nom": "surface articulaire cuboïdienne",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     0.18,
+     -0.154,
+     0.972
+    ]
+   ]
   }
  }
 }

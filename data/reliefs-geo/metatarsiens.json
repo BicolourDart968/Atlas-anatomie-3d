@@ -52,7 +52,34 @@
    ],
    "type": "surface_articulaire",
    "nom": "base",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.011,
+     0.311,
+     -0.95
+    ],
+    [
+     0.995,
+     0.071,
+     0.076
+    ],
+    [
+     -0.768,
+     0.349,
+     0.537
+    ],
+    [
+     0.428,
+     -0.777,
+     -0.462
+    ],
+    [
+     -0.688,
+     0.586,
+     -0.427
+    ]
+   ]
   },
   "tete_metatarsien": {
    "hauteur": 0,
@@ -91,7 +118,34 @@
    ],
    "type": "surface_articulaire",
    "nom": "tête",
-   "parent": null
+   "parent": null,
+   "normales": [
+    [
+     -0.345,
+     -0.893,
+     0.288
+    ],
+    [
+     0.97,
+     -0.044,
+     -0.237
+    ],
+    [
+     0.865,
+     -0.29,
+     -0.409
+    ],
+    [
+     -0.835,
+     0.422,
+     0.353
+    ],
+    [
+     -0.683,
+     -0.699,
+     0.213
+    ]
+   ]
   },
   "processus_styloide_m5": {
    "hauteur": 0.001,
@@ -111,6 +165,13 @@
    "maillages": [
     "Fifth metatarsal bone.l",
     "Fifth metatarsal bone.r"
+   ],
+   "normales": [
+    [
+     0.135,
+     -0.885,
+     -0.445
+    ]
    ]
   }
  }
