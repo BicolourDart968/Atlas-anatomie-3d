@@ -50,7 +50,10 @@ def placer(js, b):
     i = np.flatnonzero(m)[(P[m] @ geo.unit(np.array([0, -1, -.8]))).argmax()]
     T = P[i]
     out['tubercule_conoide'] = zone([(T, .008)], hauteur=.002, rugosite=.4)
-    st = s[i]
-    lt = [dessous(st + .015 + d * (.93 - st - .015), .2 + .6 * d) for d in np.linspace(0, 1, 6)]
-    out['ligne_trapezoide'] = courbe(o.suivre(lt, .003), largeur=.007, hauteur=.0011, rugosite=.5)
+    # ligne trapézoïde : face inférieure, 20 mm depuis le tubercule conoïde, oblique en avant et en dehors
+    # (60° de l'axe pour rester à distance de la surface acromiale)
+    d = geo.unit(np.array([.5, 0, .866]))
+    a = T + np.array([.002, 0, .003])
+    lt = [o.tir([p[0], T[1] - .03, p[2]], [0, 1, 0]) for p in (a + d * t for t in np.linspace(0, .020, 6))]
+    out['ligne_trapezoide'] = courbe(o.suivre(lt, .003), largeur=.003, hauteur=.0009, rugosite=.5)
     return out
