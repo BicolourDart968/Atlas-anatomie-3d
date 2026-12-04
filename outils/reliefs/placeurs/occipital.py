@@ -26,12 +26,13 @@ def placer(js, b):
     om = K.bord(o, {'t': T})
     lat = om[np.argmin(np.abs(om[:, 1] - (haut[-1][1] + .001)))]
     sup = K.externe(o, np.vstack([haut + [0, .001, 0], [lat + [-.004, 0, -.002]]]))
-    out['ligne_nuchale_superieure'] = courbe(K.lisser(sup, 3), largeur=.006, hauteur=.0012, **sym)
+    # bord supérieur net, pente douce en dessous : seconde courbe plus basse et plus plate
+    sup = K.lisser(sup, 3)
+    out['ligne_nuchale_superieure'] = K.elements(courbe(sup, largeur=.008, hauteur=.0012),
+                                                 courbe(K.externe(o, sup + [0, -.0025, 0]), largeur=.008, hauteur=.0005), **sym)
     bas = K.bord_haut(np.vstack([K.insertion(m) for m in ('Rectus posterior minor capitis muscle.o',
                                                           'Rectus posterior major capitis muscle.o',
-                                                          'Obliquus superior capitis muscle.o')]), np.arange(.006, .041, .004))
-    inf = K.externe(o, bas + [0, .0015, 0])
-    out['ligne_nuchale_inferieure'] = courbe(K.lisser(inf, 3), largeur=.005, hauteur=.0008, **sym)
+                                                          'Obliquus superior capitis muscle.o')]), np.arange(.006, .047, .004))
     occ = K.bord_haut(K.insertion('Occipitalis muscle.o'), np.arange(.016, .058, .005))
     sp = K.externe(o, np.vstack([[[.004, occ[0][1] - .003, occ[0][2] - .004]], occ + [0, .001, 0]]))
     out['ligne_nuchale_supreme'] = courbe(K.lisser(sp, 3), largeur=.004, hauteur=.0005, **sym)
@@ -53,7 +54,12 @@ def placer(js, b):
     out['foramen_magnum'] = courbe(np.vstack([anneau, anneau[:1]]), largeur=.008, hauteur=0)
     opisthion, basion = anneau[anneau[:, 2].argmin()], anneau[anneau[:, 2].argmax()]
     coe = K.externe(o, [poe + (opisthion - poe) * f * [0, 1, 1] for f in np.linspace(.15, .85, 6)])
-    out['crete_occipitale_externe'] = courbe(coe, largeur=.006, hauteur=.0012)
+    out['crete_occipitale_externe'] = courbe(coe, largeur=.008, hauteur=.001)
+    # Ligne inférieure : du milieu de la crête externe (départ 4 mm au-delà, l'effilement se fond dans la
+    # crête), arquée en dehors au bord haut des muscles droits et oblique supérieur, sur 4 à 5 cm.
+    mi = coe[len(coe) // 2]
+    inf = K.externe(o, np.vstack([[mi * [0, 1, 1] + [-.004, 0, 0]], [mi * [0, 1, 1]], bas + [0, .0015, 0]]))
+    out['ligne_nuchale_inferieure'] = courbe(K.lisser(inf, 3), largeur=.006, hauteur=.0008, **sym)
 
     # Condyles (cartilage), canaux, processus et incisure jugulaires.
     ca = o.P[o.cartilage() & (o.P[:, 0] > 0)]
