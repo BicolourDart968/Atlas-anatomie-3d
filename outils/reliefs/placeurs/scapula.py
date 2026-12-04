@@ -182,7 +182,10 @@ def placer(js, b):
             pts.append(cg + dirr * (r + dist) - nG * dist * .5)
         return o.projeter(pts)
     out['bourrelet_glenoidal'] = courbe(anneau(.0035, 25, 335), largeur=.004, hauteur=.0007)
-    out['col_scapula'] = courbe(anneau(.011, 50, 310), largeur=.006, hauteur=-.0006)
+    # col : deux arcs, avant et arrière ; en haut la racine de la coracoïde et le tubercule supra-glénoïdal, en bas
+    # le tubercule infra-glénoïdal le recouvrent
+    out['col_scapula'] = {'forme': 'courbe', 'largeur': .006, 'hauteur': -.0006, 'elements': [
+        courbe(anneau(.011, 70, 150)), courbe(anneau(.011, 210, 270))]}
     top = cg + e1 * (np.linalg.norm(B, axis=1).max())
     bas = cg - e1 * (np.linalg.norm(B, axis=1).max())
     out['tubercule_supraglenoidal'] = zone([(o.projeter([top + e1 * .005 - nG * .003])[0], .005)],
@@ -217,10 +220,11 @@ def placer(js, b):
         courbe(fi_a, largeur=.036), courbe(fi_b, largeur=.016)]}
 
     # ---- face antérieure
-    fa_a = [tir_ant(-.020, .078), tir_ant(-.016, .045), tir_ant(-.014, .010), tir_ant(-.016, -.030)]
+    # tenue à distance du bord médial, où sont les surfaces du dentelé
+    fa_a = [tir_ant(-.010, .068), tir_ant(-.012, .045), tir_ant(-.012, .010), tir_ant(-.014, -.024)]
     fa_b = [tir_ant(.034, .040), tir_ant(.020, .012), tir_ant(.004, -.018)]
     out['fosse_subscapulaire'] = {'forme': 'courbe', 'hauteur': -.0009, 'elements': [
-        courbe(fa_a, largeur=.036), courbe(fa_b, largeur=.016)]}
+        courbe(fa_a, largeur=.028), courbe(fa_b, largeur=.016)]}
     cr = []
     # crêtes : du voisinage du bord médial vers le col, en éventail, légèrement arquées, longueurs inégales
     for v0, a_fin, v_fin in ((.056, .020, .066), (.030, .026, .050), (.004, .028, .034)):
