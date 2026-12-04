@@ -135,11 +135,9 @@ def placer(js, b):
     sel = np.linspace(0, len(pr) - 1, 6).astype(int)
     out['sillon_capitulo_trochleaire'] = courbe(o.projeter(pr[sel]), largeur=.004, hauteur=-.0006)
 
-    # Fosses : creux les plus marqués au-dessus de la trochlée (devant : coronoïde, derrière : olécrânienne)
-    # et au-dessus du capitulum (devant : radiale).
+    # Fosses coronoïde (devant) et olécrânienne (derrière) : creux les plus marqués au-dessus de la trochlée.
     cav = geo.cavite(P, o.S.vn, .008)
     mt = (P[troch] @ lat).mean()
-    mc = (P[capit] @ lat).mean()
     pos = (P - o.c0) @ o.post
     haut_c = float(t[capit | troch].max())
 
@@ -148,9 +146,13 @@ def placer(js, b):
         return P[i[cav[i].argmax()]]
     zt = os_ & (t > haut_c - .04) & (t < haut_c + .07)
     f_cor = creux_de(zt & (pos < 0) & (np.abs(P @ lat - mt) < .008))
-    f_rad = creux_de(zt & (pos < 0) & (np.abs(P @ lat - mc) < .007))
     f_ole = creux_de(os_ & (t > haut_c - .05) & (t < haut_c + .07) & (pos > 0) & (np.abs(P @ lat - mt) < .010))
     out['fosse_coronoide'] = zone([(f_cor, .008)], hauteur=-.0018)
-    out['fosse_radiale'] = zone([(f_rad, .006)], hauteur=-.0010)
+    # Fosse radiale : 8 × 6 mm, face antérieure, juste au-dessus du bord haut du capitulum.
+    mc = (P[capit] @ lat).mean()
+    ca = np.flatnonzero(capit & (pos < 0) & (np.abs(P @ lat - mc) < .004))
+    hc = P[ca[t[ca].argmax()]]
+    f_rad = [o.tir(hc + o.a * .006 + lat * (mc - hc @ lat + dx) - o.post * .06, o.post) for dx in (-.001, .001)]
+    out['fosse_radiale'] = zone([(f, .003) for f in f_rad], hauteur=-.0010)
     out['fosse_olecranienne'] = zone([(f_ole, .011), (f_ole + o.a * .006, .009)], hauteur=-.0026)
     return out
