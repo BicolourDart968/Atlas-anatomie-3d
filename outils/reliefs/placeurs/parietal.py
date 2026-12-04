@@ -74,7 +74,8 @@ def placer(js, b):
     fro_i = fro_i[np.argsort(fro_i[:, 1])]
     bas = fro_i[fro_i[:, 1] < fro_i[:, 1].min() + .004].mean(0)
     haut = fro_i[np.argmin(np.abs(fro_i[:, 1] - 1.685))]
-    br_f = [bas + (haut - bas) * f + [0, 0, -.012 - .004 * f] for f in np.linspace(0, 1, 6)]
+    # branche frontale : suit le bord frontal interne, 14 mm en arrière, à chaque hauteur
+    br_f = [fro_i[np.argmin(np.abs(fro_i[:, 1] - y))] + [0, 0, -.014] for y in np.linspace(bas[1], haut[1], 6)]
     m_squ = squ_i[np.argmin(np.abs(squ_i[:, 2] - squ_i[:, 2].mean()))]
     br_p = [m_squ + [-.004 * f, .006 + .032 * f, -.004 - .045 * f] for f in np.linspace(0, 1, 6)]
     br_m = [bas + [0, .008, -.008]] + [bas + [-.006 * f, .01 + .03 * f, -.02 - .025 * f] for f in np.linspace(.3, 1, 4)]
