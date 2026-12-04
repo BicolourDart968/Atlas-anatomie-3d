@@ -14,16 +14,15 @@ def placer(js, b):
     for m in mc:
         o, os_ = m.o, ~m.cart
         bases.append(m.bout(True))
-        tetes.append(m.bout(False))
+        # tête : cartilage seul, pour laisser les tubercules latéraux gagner le clic sur les côtés
+        tetes.append(enveloppe(o.P[m.cart & (m.t > .5)], 70, 0))
         tc = m.debut_cartilage_tete()
         cols += anneau(m, tc - .006 / m.L, rayon=.0035)
         # tubercules : point d'os le plus saillant de chaque côté de la tête, un peu vers le dos
         haut = os_ & (m.t > tc - .1) & (m.t < tc + .1)
         for sgn in (1, -1):
             d = geo.unit(sgn * m.radial * np.cos(np.radians(25)) + m.dors * np.sin(np.radians(25)))
-            p = o.extreme(haut, d)
-            n = o.S.projeter(p[None])[2][0]
-            tubs.append((p - n * .001, .003))
+            tubs.append((o.extreme(haut, d), .002))
     m1, m3 = mc[0], mc[2]
     selle = contact(m1.o, [Os(js, b, 'Trapezium bone.l')], .0015)
     sty = m3.o.extreme(~m3.cart & (m3.t < .15), geo.unit(m3.dors + .6 * m3.radial - .8 * m3.a))
