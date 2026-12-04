@@ -1,0 +1,412 @@
+{
+ "version": 1,
+ "repere": "monde du modèle, côté gauche (x > 0), mètres",
+ "noeud": "Maxilla.l",
+ "maillages": [
+  "Maxilla.l",
+  "Maxilla.r"
+ ],
+ "reliefs": {
+  "processus_frontal_maxillaire": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.00932,
+     1.58201,
+     0.08235,
+     0.0055
+    ],
+    [
+     0.00478,
+     1.59004,
+     0.08247,
+     0.0055
+    ],
+    [
+     0.00688,
+     1.59817,
+     0.0753,
+     0.0055
+    ]
+   ],
+   "type": "processus",
+   "nom": "processus frontal",
+   "parent": null
+  },
+  "processus_zygomatique_maxillaire": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.04176,
+     1.5623,
+     0.05787,
+     0.0075
+    ]
+   ],
+   "type": "processus",
+   "nom": "processus zygomatique",
+   "parent": null
+  },
+  "processus_alveolaire": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.00078,
+     1.54086,
+     0.08766,
+     0.0065
+    ],
+    [
+     0.00785,
+     1.54054,
+     0.08455,
+     0.0065
+    ],
+    [
+     0.01849,
+     1.54132,
+     0.07799,
+     0.0065
+    ],
+    [
+     0.02042,
+     1.54202,
+     0.07122,
+     0.0065
+    ],
+    [
+     0.02204,
+     1.54348,
+     0.06316,
+     0.0065
+    ],
+    [
+     0.02833,
+     1.5486,
+     0.05349,
+     0.0065
+    ],
+    [
+     0.02494,
+     1.5469,
+     0.04575,
+     0.0065
+    ]
+   ],
+   "type": "processus",
+   "nom": "processus alvéolaire",
+   "parent": null
+  },
+  "processus_palatin": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.006,
+     1.54824,
+     0.064,
+     0.006
+    ],
+    [
+     0.007,
+     1.54657,
+     0.072,
+     0.006
+    ],
+    [
+     0.006,
+     1.54159,
+     0.079,
+     0.005
+    ]
+   ],
+   "type": "processus",
+   "nom": "processus palatin",
+   "parent": null
+  },
+  "suture_palatine_mediane": {
+   "largeur": 0.002,
+   "hauteur": -0.0004,
+   "forme": "courbe",
+   "points": [
+    [
+     0.00021,
+     1.54888,
+     0.06103
+    ],
+    [
+     0.00014,
+     1.54854,
+     0.06432
+    ],
+    [
+     7e-05,
+     1.54819,
+     0.06761
+    ],
+    [
+     6e-05,
+     1.54774,
+     0.07093
+    ],
+    [
+     0.00038,
+     1.54662,
+     0.07432
+    ],
+    [
+     0.00014,
+     1.54362,
+     0.07768
+    ]
+   ],
+   "type": "suture",
+   "nom": "suture palatine médiane",
+   "parent": null
+  },
+  "suture_palatine_transverse": {
+   "largeur": 0.002,
+   "hauteur": -0.0003,
+   "forme": "courbe",
+   "points": [
+    [
+     0.00108,
+     1.54915,
+     0.0595
+    ],
+    [
+     0.00406,
+     1.54947,
+     0.058
+    ],
+    [
+     0.00785,
+     1.54947,
+     0.05663
+    ],
+    [
+     0.00946,
+     1.54915,
+     0.05505
+    ],
+    [
+     0.01173,
+     1.55108,
+     0.05381
+    ]
+   ],
+   "type": "suture",
+   "nom": "suture palatine transverse",
+   "parent": null
+  },
+  "canal_incisif": {
+   "hauteur": -0.0012,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.0012,
+     1.54268,
+     0.0785,
+     0.003
+    ]
+   ],
+   "type": "foramen",
+   "nom": "canal incisif",
+   "parent": null
+  },
+  "foramen_infra_orbitaire": {
+   "hauteur": -0.002,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.02531,
+     1.56591,
+     0.06929,
+     0.003
+    ]
+   ],
+   "type": "foramen",
+   "nom": "foramen infra-orbitaire",
+   "parent": null
+  },
+  "fosse_face_anterieure": {
+   "hauteur": -0.001,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.024,
+     1.5535,
+     0.0727,
+     0.0065
+    ],
+    [
+     0.02,
+     1.557,
+     0.07564,
+     0.005
+    ]
+   ],
+   "type": "fosse",
+   "nom": "fosse de la face antérieure",
+   "parent": null
+  },
+  "face_orbitaire_maxillaire": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.02181,
+     1.57679,
+     0.05931,
+     0.007
+    ],
+    [
+     0.03081,
+     1.57488,
+     0.05231,
+     0.007
+    ]
+   ],
+   "type": "fosse",
+   "nom": "face orbitaire",
+   "parent": null
+  },
+  "sillon_infra_orbitaire": {
+   "largeur": 0.0035,
+   "hauteur": -0.0008,
+   "forme": "courbe",
+   "points": [
+    [
+     0.0283,
+     1.57533,
+     0.05037
+    ],
+    [
+     0.02802,
+     1.57514,
+     0.05217
+    ],
+    [
+     0.02758,
+     1.57509,
+     0.05392
+    ],
+    [
+     0.02749,
+     1.57476,
+     0.05582
+    ],
+    [
+     0.02702,
+     1.57455,
+     0.05764
+    ]
+   ],
+   "type": "sillon",
+   "nom": "sillon infra-orbitaire",
+   "parent": "face_orbitaire_maxillaire"
+  },
+  "fissure_orbitaire_inferieure": {
+   "hauteur": 0,
+   "forme": "courbe",
+   "points": [
+    [
+     0.0172,
+     1.58309,
+     0.04349
+    ],
+    [
+     0.02139,
+     1.57945,
+     0.04191
+    ],
+    [
+     0.02558,
+     1.57803,
+     0.04736
+    ],
+    [
+     0.02828,
+     1.57526,
+     0.04769
+    ],
+    [
+     0.03074,
+     1.57494,
+     0.05214
+    ],
+    [
+     0.03686,
+     1.577,
+     0.05317
+    ]
+   ],
+   "largeur": 0.006,
+   "type": "incisure",
+   "nom": "fissure orbitaire inférieure",
+   "parent": null
+  },
+  "tuberosite_maxillaire": {
+   "largeur": 0.012,
+   "hauteur": 0.0008,
+   "rugosite": 0.3,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.02644,
+     1.55213,
+     0.04237,
+     0.007
+    ]
+   ],
+   "type": "tuberosite",
+   "nom": "tubérosité maxillaire",
+   "parent": null
+  },
+  "epine_nasale_anterieure": {
+   "hauteur": 0.002,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.0014,
+     1.55205,
+     0.08853,
+     0.003
+    ],
+    [
+     0.0009,
+     1.55205,
+     0.08553,
+     0.0025
+    ]
+   ],
+   "type": "epine",
+   "nom": "épine nasale antérieure",
+   "parent": null
+  },
+  "sinus_maxillaire": {
+   "hauteur": 0,
+   "forme": "zone",
+   "spheres": [
+    [
+     0.022,
+     1.566,
+     0.056,
+     0.008
+    ],
+    [
+     0.016,
+     1.567,
+     0.051,
+     0.005
+    ]
+   ],
+   "type": "fosse",
+   "nom": "sinus maxillaire",
+   "parent": null
+  }
+ }
+}
