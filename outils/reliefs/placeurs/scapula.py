@@ -220,10 +220,11 @@ def placer(js, b):
         courbe(fi_a, largeur=.036), courbe(fi_b, largeur=.016)]}
 
     # ---- face antérieure
-    fa_a = [tir_ant(-.020, .078), tir_ant(-.016, .045), tir_ant(-.014, .010), tir_ant(-.016, -.030)]
+    # tenue à distance du bord médial, où sont les surfaces du dentelé
+    fa_a = [tir_ant(-.010, .068), tir_ant(-.012, .045), tir_ant(-.012, .010), tir_ant(-.014, -.024)]
     fa_b = [tir_ant(.034, .040), tir_ant(.020, .012), tir_ant(.004, -.018)]
     out['fosse_subscapulaire'] = {'forme': 'courbe', 'hauteur': -.0009, 'elements': [
-        courbe(fa_a, largeur=.036), courbe(fa_b, largeur=.016)]}
+        courbe(fa_a, largeur=.028), courbe(fa_b, largeur=.016)]}
     cr = []
     # crêtes : du voisinage du bord médial vers le col, en éventail, légèrement arquées, longueurs inégales
     for v0, a_fin, v_fin in ((.056, .020, .066), (.030, .026, .050), (.004, .028, .034)):
