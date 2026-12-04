@@ -13,6 +13,7 @@ import json
 import os
 import sys
 
+import normales
 from osmod import ICI, RACINE, cache_glb, fiche_os
 
 DOSSIER = os.path.join(RACINE, 'data', 'reliefs-geo')
@@ -78,7 +79,7 @@ def main():
         if maillages != fiche['maillages']:
             d['maillages_os'] = fiche['maillages']  # maillages des reliefs qui n'en déclarent pas
         with open(chemin, 'w', encoding='utf8', newline='\n') as f:
-            json.dump({**d, 'reliefs': reliefs}, f, ensure_ascii=False, indent=1)
+            json.dump(normales.ajouter({**d, 'reliefs': reliefs}, js, b), f, ensure_ascii=False, indent=1)
         print(f'{cle} : {len(reliefs)}/{len(fiche["reliefs"])} reliefs placés -> {os.path.relpath(chemin, RACINE)}')
 
 

@@ -31,7 +31,7 @@ import geo
 import glb
 from osmod import ICI, RACINE, cache_glb
 
-VERSION = 10  # à incrémenter quand l'algorithme change (invalide le cache)
+VERSION = 11  # à incrémenter quand l'algorithme change (invalide le cache)
 QUALITES = {  # quantification Draco (position, normale, uv) et arête minimale de subdivision
     'models': dict(q=(14, 10, 8), arete_min=.0013),
     'lite': dict(q=(12, 10, 8), arete_min=.0018),
@@ -111,7 +111,8 @@ class Champ:
                 it.update(c=c, nc=nc, s=s, Lc=s[-1], arbre=cKDTree(c), hw=float(r['largeur']) / 2)
             else:
                 sp = np.array(r['spheres'], float)
-                it.update(sp=sp, hw=float(sp[:, 3].min()))
+                _, _, ns = surface.projeter(sp[:, :3])  # normale de surface au centre (test de face)
+                it.update(sp=sp, ns=ns, hw=float(sp[:, 3].min()))
             self.items.append(it)
 
     def eval(self, p, n, avec_rug=True):
@@ -145,8 +146,10 @@ class Champ:
             w[ok] = profil(dt / it['hw'], it['forme']) * fin * face * np.exp(-(on / .004) ** 2)
             return w
         w = np.zeros(len(p))
-        for s in it['sp']:
-            w = np.maximum(w, profil(np.linalg.norm(p - s[:3], axis=1) / s[3], it['forme']))
+        for s, ns in zip(it['sp'], it['ns']):
+            # pas sur l'autre face d'une lame mince (aile iliaque, scapula, écaille occipitale)
+            face = np.clip(((n * ns).sum(1) + .6) / .3, 0, 1)
+            w = np.maximum(w, profil(np.linalg.norm(p - s[:3], axis=1) / s[3], it['forme']) * face)
         return w
 
     def arete_cible(self, p, arete_min, seg=None):
