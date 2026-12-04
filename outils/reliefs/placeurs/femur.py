@@ -97,7 +97,7 @@ def placer(js, b):
     lit = [o.tir(p - o.post * .06, o.post) for p in lit]
     out['ligne_intertrochanterique'] = courbe(o.suivre(lit, .005), largeur=.005, hauteur=.001)
     # Crête intertrochantérique : de l'angle postéro-supérieur du grand trochanter au petit trochanter.
-    cit = [gt_post + (lt - gt_post) * f for f in np.linspace(.06, .8, 7)]  # s'arrête avant le petit trochanter
+    cit = [gt_post + (lt - gt_post) * f for f in np.linspace(.15, .8, 7)]  # s'arrête avant le petit trochanter
     cit = [o.tir(p + o.post * .06, -o.post) for p in cit]
     cit = o.suivre(cit, .006)
     # tubercule carré : renflement au tiers supérieur de la crête
@@ -108,7 +108,7 @@ def placer(js, b):
     fm = os_ & (t > .86) & ((P - o.c0) @ lat > ((C - o.c0) @ lat) + .02) & ((P - gt_c) @ o.post > -.01)
     i = np.flatnonzero(fm)
     ft = P[i[cav[i].argmax()]]
-    out['fosse_trochanterique'] = zone([(ft, .0085)], hauteur=-.0026)
+    out['fosse_trochanterique'] = zone([(ft, .011)], hauteur=-.0026)
 
     # Extrémité distale.
     epi_m = o.extreme(os_ & (t < .14), o.med)
