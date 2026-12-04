@@ -7114,7 +7114,11 @@
       "landmark": 961,
       "nom": "Angle sternal"
      },
-     "doute": "appelé « sternal angle » dans la figure"
+     "doute": "appelé « sternal angle » dans la figure",
+     "maillages": [
+      "Manubrium of sternum",
+      "Body of sternum"
+     ]
     },
     {
      "cle": "incisures_costales",

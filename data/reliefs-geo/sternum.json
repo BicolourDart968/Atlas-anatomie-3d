@@ -88,7 +88,11 @@
    ],
    "type": "crete",
    "nom": "angle de Louis",
-   "parent": null
+   "parent": null,
+   "maillages": [
+    "Manubrium of sternum",
+    "Body of sternum"
+   ]
   },
   "incisures_costales": {
    "hauteur": 0,
