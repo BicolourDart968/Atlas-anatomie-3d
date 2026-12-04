@@ -39,9 +39,10 @@ def placer(js, b):
     # Processus coronoïde : saillie antérieure sous l'incisure ; bec = sa pointe.
     pointe = o.extreme(os_ & (t > t_bas - .03) & (t < t_bas + .05), geo.unit(-o.post + .3 * o.a))
     t_pc = t_de(o, pointe)
-    out['processus_coronoide_ulna'] = zone([(o.projeter((pointe + o.post * .008 - o.a * .006)[None])[0], .010)], hauteur=0)
-    # centre un peu en retrait de la pointe : un clic sur l'extrémité même manque souvent le maillage
-    out['bec_coronoide'] = zone([(o.projeter((pointe + o.post * .003 - o.a * .001)[None])[0], .005)], hauteur=0)
+    # Corps : face antérieure, 7 mm sous la pointe ; bec : centre un peu en retrait de la pointe, un clic sur
+    # l'extrémité même manquant souvent le maillage. Les deux zones ne se chevauchent pas.
+    out['processus_coronoide_ulna'] = zone([(o.tir(pointe - o.a * .007 - o.post * .06, o.post), .006)], hauteur=0)
+    out['bec_coronoide'] = zone([(o.projeter((pointe + o.post * .003 - o.a * .001)[None])[0], .0035)], hauteur=0)
 
     # Crête longitudinale de l'incisure trochléaire : ligne la plus proche de l'axe de la poulie, à mi-largeur.
     Q = P[troch]
