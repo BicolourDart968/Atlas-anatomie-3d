@@ -67,12 +67,12 @@ def placer(js, b):
     # Processus zygomatique : racine au-dessus du méat jusqu'à la suture avec le zygomatique ; la crête
     # supramastoïdienne (racine postérieure) prolonge la ligne temporale inférieure du pariétal.
     pz = [p for p in lateral([T], [[1.580, z] for z in np.arange(.004, .035, .006)]) if p is not None]
-    racine = K.depuis(T, [[.063, 1.587, -.002]], DEHORS)[0]
+    racine = K.depuis(T, [[.063, 1.590, -.002]], DEHORS)[0]  # au-dessus du méat
     fin = lignes_temporales(js, b)['inf'][-1]
     crete = K.depuis(T, [[.066, y, z] for y, z in ((1.592, -.04), (1.592, -.03), (1.591, -.02), (1.589, -.01))], DEHORS)
     sm = np.vstack([fin, crete, racine])
     out['processus_zygomatique_temporal'] = K.elements(
-        zone([(p, .005) for p in [racine] + pz]),
+        zone([(racine, .0045)] + [(p, .005) for p in pz]),
         courbe(K.lisser(sm, 3), largeur=.006, hauteur=.0008), hauteur=0)
 
     # Arcade : ligne médiane de la face latérale, du temporal au zygomatique.
@@ -90,13 +90,16 @@ def placer(js, b):
     out['fosse_mandibulaire'] = zone([(p, .0055) for p in dessous(T, [(.055, .003), (.049, .005)])], hauteur=0)
     out['tubercule_articulaire'] = zone([(p, .0045) for p in dessous(T, [(.052, .017), (.045, .017)])], hauteur=0)
     meat = np.array([.063, 1.579, -.006])
-    out['meat_acoustique_externe'] = zone([(meat, .0045)], hauteur=0)
+    # le centre est dans le trou : on ajoute le rebord (points touchés de dehors, au bord latéral)
+    rebord = [p for p in lateral([T], [[meat[1] + np.sin(t) * .006, meat[2] + np.cos(t) * .006]
+                                       for t in np.radians(np.arange(0, 360, 45))]) if p is not None and p[0] > .055]
+    out['meat_acoustique_externe'] = zone([(meat, .0045)] + [(p, .003) for p in rebord], hauteur=0)
     ang = np.radians(np.linspace(200, 340, 6))
     ty = K.depuis(T, [meat + [0, np.sin(t) * .0055, np.cos(t) * .0055] for t in ang], DEHORS)
     out['os_tympanal'] = courbe(ty, largeur=.004, hauteur=.0005)
     out['fissure_tympano_mastoidienne'] = courbe(
         K.depuis(T, [[.064, 1.574, -.012], [.063, 1.570, -.013], [.062, 1.566, -.014]], DEHORS), largeur=.002, hauteur=-.0005)
-    out['fissure_petro_tympanique'] = courbe(dessous(T, [(.058, -.006), (.052, -.006), (.046, -.005)]), largeur=.002, hauteur=-.0005)
+    out['fissure_petro_tympanique'] = courbe(dessous(T, [(.054, -.005), (.049, -.005), (.044, -.004)]), largeur=.002, hauteur=-.0005)
 
     # Mastoïde, styloïde et trous voisins.
     m636 = T.projeter(K.repere(636)[None])[0]
