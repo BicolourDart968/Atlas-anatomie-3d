@@ -7,6 +7,7 @@ from scipy.spatial import cKDTree
 from osmod import courbe, zone
 from placeurs import _crane as K
 from placeurs.parietal import lignes_temporales
+from placeurs.sphenoide import pterion
 
 DEHORS, DESSOUS = [1, 0, 0], [0, -1, 0]
 
@@ -24,10 +25,12 @@ def dessous(o, xz):
     return K.depuis(o, [[x, 1.55, z] for x, z in xz], DESSOUS)
 
 
-def fosse_temporale(js, b, T):
+def fosse_temporale(js, b, T, evite=None, marge=.005):
     """Sphères régulières sous la ligne temporale inférieure, au-dessus de l'arcade et de la crête
     supramastoïdienne : appliquées au temporal, au pariétal, au frontal et à la grande aile du sphénoïde
-    (miroir automatique sur les os médians)."""
+    (miroir automatique sur les os médians). Pas de centre à moins de `marge` des points `evite` (sutures,
+    ptérion) : au clic, la sphère la plus proche l'emporterait sur ces lignes."""
+    loin = (lambda p: True) if evite is None else (lambda p, a=cKDTree(evite): a.query(p)[0] > marge)
     osl = [T] + [K.charger(js, b, n) for n in ('Parietal bone.l', 'Frontal bone', 'Sphenoid bone')]
     pts, _ = K.contour_temporal()
     Q = np.array([0, 1.60])
@@ -46,7 +49,7 @@ def fosse_temporale(js, b, T):
             dedans = (np.linalg.norm(v) < np.interp(t, a, r) - .008) if a[0] <= t <= a[-1] else (zp < z < za)
             if dedans:
                 p = lateral(osl, [[y, z]])[0]
-                if p is not None:
+                if p is not None and loin(p):
                     out.append((p, .014))
     return out
 
@@ -60,7 +63,10 @@ def placer(js, b):
     out = {}
 
     # Fosse temporale : creux léger bordé en haut par la ligne temporale inférieure.
-    out['fosse_temporale'] = zone(fosse_temporale(js, b, T), hauteur=-.001)
+    F = K.charger(js, b, 'Frontal bone')
+    squ = K.reechantillonner(K.suture(T, {'p': Pl}), .002)
+    cor = K.bord(F, {'p': Pl})
+    out['fosse_temporale'] = zone(fosse_temporale(js, b, T, np.vstack([squ, cor, pterion(js, b)])), hauteur=-.001)
     sq = [p for p in lateral([T], [[y, z] for y in (1.598, 1.61) for z in np.arange(-.03, .031, .015)]) if p is not None]
     out['partie_squameuse'] = zone([(p, .012) for p in sq], hauteur=0)
 
@@ -138,5 +144,6 @@ def placer(js, b):
     mm = K.interne(T, [[.045, 1.586, .012], [.052, 1.595, .006], [.056, 1.604, -.002], [.058, 1.612, -.012]])
     out['sillon_artere_meningee'] = courbe(mm, largeur=.003, hauteur=-.0007)
 
-    out['suture_squameuse'] = courbe(K.suture(T, {'p': Pl}), largeur=.010, hauteur=0)
+    # large au clic (hauteur nulle, sans effet sur la forme) : bande continue face à la fosse temporale
+    out['suture_squameuse'] = courbe(squ, largeur=.016, hauteur=0)
     return out

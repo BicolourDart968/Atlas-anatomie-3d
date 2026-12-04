@@ -68,8 +68,9 @@ def placer(js, b):
     met = K.externe(o, [K.CENTRE + [0, np.sin(a), np.cos(a)] for a in np.linspace(a0, a1, 14)[:-1]])
     met = np.vstack([met, bregma * [0, 1, 1]])
     out['suture_frontale'] = courbe(K.lisser(met, 3), largeur=.006, hauteur=0)
-    out['suture_coronale'] = courbe(cor, largeur=.010, hauteur=0)
-    out['bord_parietal'] = courbe(K.decaler(o, cor, .002, [0, 1.65, .09]), largeur=.008, hauteur=0)
+    # suture large au clic (hauteur nulle) ; le bord pariétal n'en est que la lisière frontale, 4 mm en avant
+    out['suture_coronale'] = courbe(cor, largeur=.016, hauteur=0)
+    out['bord_parietal'] = courbe(K.decaler(o, cor, .004, [0, 1.65, .09]), largeur=.003, hauteur=0)
 
     # Partie nasale, bord nasal (os nasaux et processus frontaux des maxillaires), épine nasale.
     bn = K.suture(o, nez, pas=.003, axe=[1, 0, 0])
