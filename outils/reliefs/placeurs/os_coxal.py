@@ -84,14 +84,42 @@ def placer(js, b):
     for k, zy in (('anterieure', ant), ('posterieure', post), ('inferieure', inf)):
         out['ligne_gluteale_' + k] = courbe(o.drape(lignes(zy), DEHORS, .008), largeur=.005, hauteur=.001)
 
-    # surfaces : petit fessier (antérieure), moyen fessier (moyenne), grand fessier (postérieure) ;
-    # « surface glutéale » seule : bande sous la ligne inférieure et bord antérieur de l'aile
-    out['surface_gluteale_posterieure'] = zone(boules([(-.073, .965), (-.068, .948)], .011), hauteur=0)
-    out['surface_gluteale_moyenne'] = zone(boules([(-.040, .975), (-.046, .951), (-.022, .987), (-.050, .932)], .013),
-                                           hauteur=0)
-    out['surface_gluteale_anterieure'] = zone(boules([(.020, .950), (.000, .935), (-.020, .921), (.036, .937)], .013),
-                                              hauteur=0)
-    out['surface_gluteale'] = zone(boules([(.004, .891), (-.014, .893), (.044, .955), (.030, .970)], .008), hauteur=0)
+    # surfaces : petit fessier (antérieure), moyen fessier (moyenne), grand fessier (postérieure), couvertes
+    # en entier entre leurs lignes ; « surface glutéale » seule : bande sous la ligne inférieure
+    def cote_de(zy, poly):  # signe du côté de la polyligne (z, y), segment le plus proche
+        a, b = poly[:-1], poly[1:]
+        t = np.clip(((zy - a) * (b - a)).sum(1) / ((b - a) ** 2).sum(1), 0, 1)
+        i = np.linalg.norm(a + (b - a) * t[:, None] - zy, axis=1).argmin()
+        d = b[i] - a[i]
+        return np.sign(d[0] * (zy[1] - a[i][1]) - d[1] * (zy[0] - a[i][0]))
+    zy_l = {k: np.array(out['ligne_gluteale_' + k]['points'])[:, [2, 1]] for k in ('anterieure', 'posterieure', 'inferieure')}
+    ref = {'anterieure': cote_de(np.array([-.040, .975]), zy_l['anterieure']),  # côté moyen
+           'posterieure': cote_de(np.array([-.073, .965]), zy_l['posterieure']),  # côté postérieur
+           'inferieure': cote_de(np.array([.0, .935]), zy_l['inferieure'])}  # au-dessus
+    lignes_pts = np.vstack([geo.catmull_rom(out['ligne_gluteale_' + k]['points'], .002) for k in zy_l])
+    surf = {'anterieure': [], 'moyenne': [], 'posterieure': [], '': []}
+    for z in np.arange(-.095, .07, .007):
+        cz = crete_z(z)
+        for y in np.arange(.885, cz[1] - .006, .007):
+            q = o.S.rayons(np.array([.3, y, z]), -DEHORS)[0]
+            if not np.isfinite(q):
+                continue
+            p = np.array([.3 - q, y, z])
+            n = o.S.projeter(p[None])[2][0]
+            if n[0] < .35 or np.linalg.norm(lignes_pts - p, axis=1).min() < .004:
+                continue  # hors de la face glutéale, ou sur une ligne
+            zy = np.array([z, y])
+            if cote_de(zy, zy_l['inferieure']) != ref['inferieure']:
+                k = ''
+            elif cote_de(zy, zy_l['posterieure']) == ref['posterieure']:
+                k = 'posterieure'
+            elif cote_de(zy, zy_l['anterieure']) == ref['anterieure']:
+                k = 'moyenne'
+            else:
+                k = 'anterieure'
+            surf[k].append((p, .006))
+    for k, sph in surf.items():
+        out['surface_gluteale' + ('_' + k if k else '')] = zone(sph, hauteur=0)
 
     # ---- acétabulum : sphère ajustée sur le faciès lunata ----
     lun = car & (y_ < .905) & (P[:, 0] > .06)
