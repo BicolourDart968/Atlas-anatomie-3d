@@ -60,10 +60,9 @@ def placer(js, b):
             crete.append(Q[k].mean(0))
     out['crete_incisure_trochleaire'] = courbe(o.projeter(np.array(crete)), largeur=.005, hauteur=.0007, cartilage=True)
 
-    # Tubérosité : sous le coronoïde, face antérieure.
-    a_tu = angle_de(o, pointe)
-    out['tuberosite_ulnaire'] = courbe(au([(t_pc - .03, a_tu), (t_pc - .055, a_tu - 4), (t_pc - .08, a_tu - 8)]),
-                                       largeur=.010, hauteur=.0013, rugosite=.7)
+    # Tubérosité : 15 × 8 mm sur la face antérieure, sous le corps du coronoïde (de 16 à 31 mm sous la pointe).
+    out['tuberosite_ulnaire'] = courbe([o.tir(pointe - o.a * dz - o.post * .06, o.post) for dz in (.020, .0235, .027)],
+                                       largeur=.008, hauteur=.0013, rugosite=.7)
 
     # ---- Diaphyse : bords ----
     bi = arete(o, np.linspace(.14, .70, 12), -130, 25)
