@@ -97,6 +97,8 @@ class Champ:
                 sp = np.array(r['spheres'], float)
                 _, _, ns = surface.projeter(sp[:, :3])  # normale de surface au centre (test de face)
                 it.update(sp=sp, ns=ns, hw=float(sp[:, 3].min()))
+                larg = 2 * it['hw']
+            it['h'] = max(it['h'], -larg / 4)  # un creux jamais plus profond que le quart de sa largeur
             self.items.append(it)
 
     def eval(self, p, n):
