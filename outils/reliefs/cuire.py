@@ -528,7 +528,9 @@ def cuire(qualite, geo_, details, detail_lissage=False):
             z = np.load(fic, allow_pickle=True)
             if str(z['cle']) == cle_cache:
                 sortie.append(list(z['prims']))
-                lissages[m] = z['lissage'].item() if 'lissage' in z else None
+                # None : tableau à un élément ; (angle, avant, après) : tableau de trois
+                v = z['lissage'] if 'lissage' in z else np.array(None, dtype=object)
+                lissages[m] = tuple(v.tolist()) if v.size == 3 else v.item()
                 continue
         rapport = [] if m in par_mesh else None
         # os grossiers : lissage par subdivision, dans le repère du maillage (échelle de son nœud)
