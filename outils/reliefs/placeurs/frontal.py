@@ -63,8 +63,10 @@ def placer(js, b):
     # Suture frontale (métopique) : ligne médiane de la glabelle au bregma.
     cor = K.suture(o, {'pl': Pl, 'pr': Pr}, axe=[1, 0, 0])
     bregma = cor[np.argmin(np.abs(cor[:, 0]))]
-    met = [K.depuis(o, [[0, y, .12]], [0, 0, 1])[0] for y in np.linspace(gl[1] + .006, 1.675, 8)]
-    met = K.externe(o, np.vstack([met, [bregma + [0, -.003, .004]]]))
+    # rayons serrés depuis le centre du crâne : lissée, une ligne trop lâche couperait la voûte par l'intérieur
+    a0, a1 = (np.arctan2(p[1] - K.CENTRE[1], p[2] - K.CENTRE[2]) for p in (gl + [0, .006, 0], bregma))
+    met = K.externe(o, [K.CENTRE + [0, np.sin(a), np.cos(a)] for a in np.linspace(a0, a1, 14)[:-1]])
+    met = np.vstack([met, bregma * [0, 1, 1]])
     out['suture_frontale'] = courbe(K.lisser(met, 3), largeur=.006, hauteur=0)
     out['suture_coronale'] = courbe(cor, largeur=.010, hauteur=0)
     out['bord_parietal'] = courbe(K.decaler(o, cor, .002, [0, 1.65, .09]), largeur=.008, hauteur=0)
