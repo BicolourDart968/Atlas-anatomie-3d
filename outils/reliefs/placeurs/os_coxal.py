@@ -59,10 +59,10 @@ def placer(js, b):
     def crete_z(z):  # point de la crête au niveau z (de l'avant vers l'arrière)
         return np.array([np.interp(-z, -crete[:, 2], crete[:, k]) for k in range(3)])
 
-    # tubercule glutéal : lèvre externe, 5 cm derrière l'EIAS
-    tg = sur_crete(.05)
-    out['tubercule_gluteal'] = zone([(o.tir(tg + np.array([.03, -.004, 0]), np.array([-1, 0, 0])), .010)],
-                                    hauteur=.0022, rugosite=.3)
+    # tubercule glutéal : saillie de 15 × 8 mm sur la lèvre externe, 5 cm derrière l'EIAS
+    # posé sur la face externe, hors de la bande de la crête (sinon les deux reliefs se replient)
+    tub = [o.tir(crete_z(eias[2] - .05 + dz) + np.array([.03, -.012, 0]), -DEHORS) for dz in (.0075, 0, -.0075)]
+    out['tubercule_gluteal'] = courbe(tub, largeur=.008, hauteur=.0015, rugosite=.3)
     out['eias'] = zone([(eias, .008)], hauteur=.0015)
     out['eips'] = zone([(eips, .008)], hauteur=.0015)
     out['eiai'] = zone([(eiai, .008)], hauteur=.0015)

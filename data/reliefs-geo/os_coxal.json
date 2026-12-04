@@ -83,16 +83,26 @@
    "parent": null
   },
   "tubercule_gluteal": {
-   "hauteur": 0.0022,
-   "forme": "zone",
-   "spheres": [
+   "hauteur": 0.0015,
+   "forme": "courbe",
+   "points": [
     [
-     0.12973,
-     0.98613,
-     0.02093,
-     0.01
+     0.13301,
+     0.98458,
+     0.01206
+    ],
+    [
+     0.1311,
+     0.98933,
+     0.00456
+    ],
+    [
+     0.12847,
+     0.99321,
+     -0.00294
     ]
    ],
+   "largeur": 0.008,
    "rugosite": 0.3,
    "type": "tubercule",
    "nom": "tubercule glutéal de Buisson",
