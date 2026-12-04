@@ -31,7 +31,7 @@ import geo
 import glb
 from osmod import ICI, RACINE, cache_glb
 
-VERSION = 9  # à incrémenter quand l'algorithme change (invalide le cache)
+VERSION = 10  # à incrémenter quand l'algorithme change (invalide le cache)
 QUALITES = {  # quantification Draco (position, normale, uv) et arête minimale de subdivision
     'models': dict(q=(14, 10, 8), arete_min=.0013),
     'lite': dict(q=(12, 10, 8), arete_min=.0018),
@@ -40,6 +40,13 @@ BLOCAGE = .004       # distance au bord d'une primitive sur laquelle le déplace
 RUG_AMP = .00035     # amplitude du bruit géométrique d'une rugosité 1
 RUG_ECHELLE = .004   # taille des bosses de ce bruit
 GEO = os.path.join(RACINE, 'data', 'reliefs-geo')
+# Lissage des os grossiers (avant les reliefs) : un os est lissé si l'angle médian entre ses faces voisines
+# dépasse LISSAGE_SEUIL ; une arête est coupée tant que les normales de ses bouts s'écartent de plus de
+# `angle` et qu'elle dépasse `arete_min` ; `tours` de bissection au plus (2 tours ~ un niveau de Loop).
+LISSAGE_SEUIL = 8.
+LISSAGE = {'models': dict(angle=20, arete_min=.0012, tours=1),
+           'lite': dict(angle=25, arete_min=.002, tours=1)}
+ECART_MAX = .0005    # écart maximal à la forme d'origine (calage des insertions musculaires)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -184,16 +191,19 @@ class Champ:
 
 
 # ---------------------------------------------------------------------------------------------
-def subdiviser(pos, nrm, idx, champ, arete_min, bloque, orig, rep=None):
-    """Subdivision conforme des arêtes trop longues dans la zone des reliefs (milieux posés sur la
-    courbe de Bézier qu'imposent les normales, comme les triangles PN). bloque : sommets dont les
-    arêtes ne sont jamais coupées (contact avec le cartilage). orig : étiquette par triangle (primitive
-    d'origine), transmise aux triangles issus de sa découpe. rep : représentant de chaque sommet parmi
-    ses doubles confondus (jonction entre primitives, couture) ; la décision de couper se prend sur
-    l'arête soudée, mais chaque copie de l'arête reçoit son propre milieu (même position, même normale) :
-    les jonctions restent fermées et chaque primitive garde la topologie de l'origine."""
+def subdiviser(pos, nrm, idx, besoin, bloque, orig, rep=None, triangle=False, tours=30):
+    """Subdivision conforme par bissection de l'arête la plus longue (triangles de bonne forme), milieux
+    posés sur la courbe de Bézier qu'imposent les normales, comme les triangles PN : la surface est
+    interpolée, pas rétrécie. besoin(pa, pb, na, nb, milieu, L) : arêtes à couper. Sans `triangle`, une
+    arête est coupée si elle en a besoin et qu'elle est la plus longue d'un de ses triangles (reliefs) ;
+    avec, la plus longue arête de tout triangle dont une arête en a besoin (lissage). bloque : sommets
+    dont les arêtes ne sont jamais coupées (contact avec le cartilage). orig : étiquette par triangle
+    (primitive d'origine), transmise aux triangles issus de sa découpe. rep : représentant de chaque
+    sommet parmi ses doubles confondus (jonction entre primitives, couture) ; la décision de couper se
+    prend sur l'arête soudée, mais chaque copie de l'arête reçoit son propre milieu (même position, même
+    normale) : les jonctions restent fermées et chaque primitive garde la topologie de l'origine."""
     rep = np.arange(len(pos)) if rep is None else rep
-    for _ in range(30):
+    for _ in range(tours):
         e = np.sort(np.concatenate([idx[:, [0, 1]], idx[:, [1, 2]], idx[:, [2, 0]]]), 1)
         u, inv = np.unique(e, axis=0, return_inverse=True)
         inv = inv.reshape(3, -1).T
@@ -204,13 +214,13 @@ def subdiviser(pos, nrm, idx, champ, arete_min, bloque, orig, rep=None):
         d = pb - pa
         mid = (pa + pb) / 2 - ((d * na).sum(1)[:, None] * na - (d * nb).sum(1)[:, None] * nb) / 8
         L = np.linalg.norm(d, axis=1)
-        cible = champ.arete_cible(mid, arete_min, (pa, pb))
-        # bissection de l'arête la plus longue (triangles de bonne forme)
+        b_ = besoin(pa, pb, na, nb, mid, L)
         tw = winv[inv]
         tl = L[tw]
+        ok = np.ones(len(tw), bool) if not triangle else b_[tw].any(1)
         plus_longue = np.zeros(len(uw), bool)
-        plus_longue[tw[np.arange(len(tw)), tl.argmax(1)]] = True
-        coupe_w = (L > cible * 1.2) & plus_longue & ~(bloque[a] & bloque[b])
+        plus_longue[tw[np.arange(len(tw)), tl.argmax(1)][ok]] = True
+        coupe_w = (b_ | triangle) & plus_longue & ~(bloque[a] & bloque[b])
         coupe = coupe_w[winv]
         if not coupe.any():
             break
@@ -261,6 +271,99 @@ def subdiviser(pos, nrm, idx, champ, arete_min, bloque, orig, rep=None):
     return pos, nrm, idx, orig
 
 
+def grouper(prims, ks, autres, echelle=1.):
+    """Primitives ks mises bout à bout. Sommets confondus (à un pas de quantification près : chaque
+    primitive est quantifiée par Draco sur sa propre boîte) : même position, même normale (moyenne), même
+    représentant. bord : sommets du bord de la surface soudée qui touchent `autres` (positions d'une autre
+    matière : cartilage, dents). echelle : longueur monde d'une unité locale."""
+    pos = np.vstack([prims[k]['pos'] for k in ks])
+    dec = np.cumsum([0] + [len(prims[k]['pos']) for k in ks[:-1]])
+    idx = np.vstack([prims[k]['idx'] + o for k, o in zip(ks, dec)])
+    orig = np.concatenate([np.full(len(prims[k]['idx']), j) for j, k in enumerate(ks)])
+    # tolérance : 0,1 mm, mais jamais plus d'un vingtième de l'arête médiane (osselets de l'oreille) ;
+    # celle du maillage d'origine si le lissage l'a notée (ses arêtes plus courtes la réduiraient)
+    e = np.linalg.norm(pos[idx[:, 0]] - pos[idx[:, 1]], axis=1)
+    tol = prims[ks[0]].get('soudure', 0) / echelle or min(geo.SOUDURE / echelle, .05 * np.median(e))
+    rep = geo.souder(pos, tol)
+    pos = pos[rep]
+    nrm = np.zeros_like(pos)
+    np.add.at(nrm, rep, np.vstack([prims[k]['nrm'] for k in ks]))
+    nrm = geo.unit(nrm[rep])
+    bord = geo.sommets_de_bord(idx, rep)
+    bord = np.r_[bord, np.zeros(len(pos) - len(bord), bool)][rep]
+    if autres:
+        bord &= cKDTree(np.vstack(autres)).query(pos)[0] < tol
+    else:
+        bord[:] = False
+    return pos, nrm, idx, orig, rep, bord
+
+
+def degrouper(prims, ks, pos, nrm, idx, orig):
+    """Retour aux primitives d'origine (les sommets d'une jonction sont dupliqués, à l'identique).
+    Renvoie, par primitive, les sommets du groupe qu'elle garde."""
+    out = []
+    for j, kp in enumerate(ks):
+        t = idx[orig == j]
+        us = np.unique(t)
+        ren = np.full(len(pos), -1)
+        ren[us] = np.arange(len(us))
+        prims[kp].update(pos=pos[us], nrm=nrm[us], idx=ren[t])
+        out.append((kp, us))
+    return out
+
+
+def angle_median(prims, ks, echelle=1.):
+    """Angle médian (degrés) entre faces voisines de la surface soudée : mesure des facettes visibles."""
+    pos, _, idx, _, rep, _ = grouper(prims, ks, [], echelle)
+    F = rep[idx]
+    fn = geo.unit(np.cross(pos[F[:, 1]] - pos[F[:, 0]], pos[F[:, 2]] - pos[F[:, 0]]))
+    E = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1)
+    t = np.tile(np.arange(len(F)), 3)
+    o = np.lexsort((E[:, 1], E[:, 0]))
+    E, t = E[o], t[o]
+    j = np.flatnonzero((E[1:] == E[:-1]).all(1))
+    if not len(j):
+        return 0.
+    return float(np.degrees(np.median(np.arccos(np.clip((fn[t[j]] * fn[t[j + 1]]).sum(1), -1, 1)))))
+
+
+def lisser(prims, cfg, echelle=1.):
+    """Lissage des os grossiers, avant les reliefs : subdivision adaptative de la primitive d'os (et des
+    bandes de suture, soudées) là où les normales des deux bouts d'une arête s'écartent de plus de
+    cfg['angle'], milieux PN (surface interpolée : les sommets d'origine ne bougent pas, l'os ne rétrécit
+    pas). Écart à la forme d'origine borné à ECART_MAX. Contact avec le cartilage et les dents tenu.
+    Renvoie (angle médian, triangles avant, après) ou None si l'os n'est pas lissé."""
+    ks = [k for k, p in enumerate(prims) if p['os']]
+    if not ks:
+        return None
+    a = angle_median(prims, ks, echelle)
+    if a < LISSAGE_SEUIL:
+        return None
+    autres = [p['pos'] for p in prims if not p['os']]
+    pos, nrm, idx, orig, rep, _ = grouper(prims, ks, autres, echelle)
+    n0 = len(idx)
+    # tenus : tous les sommets confondus avec l'autre matière, au bord ou non (vertèbre : l'os continue
+    # sous le cartilage costal et partage ses arêtes)
+    e = np.linalg.norm(pos[idx[:, 0]] - pos[idx[:, 1]], axis=1)
+    tol = min(geo.SOUDURE / echelle, .05 * np.median(e))
+    bord = cKDTree(np.vstack(autres)).query(pos)[0] < tol if autres else np.zeros(len(pos), bool)
+    cos_max, lmin = np.cos(np.radians(cfg['angle'])), cfg['arete_min'] / echelle
+    besoin = lambda pa, pb, na, nb, mid, L: ((na * nb).sum(1) < cos_max) & (L > lmin)
+    surf = geo.Surface(pos, idx)
+    pos, nrm, idx, orig = subdiviser(pos, nrm, idx, besoin, bord, orig, rep, triangle=True, tours=cfg['tours'])
+    # écart à la forme d'origine borné (calage des insertions musculaires)
+    q, _, _ = surf.projeter(pos)
+    ec = pos - q
+    d = np.linalg.norm(ec, axis=1)
+    lim = ECART_MAX / echelle
+    trop = d > lim
+    pos[trop] = q[trop] + ec[trop] * (lim / d[trop])[:, None]
+    degrouper(prims, ks, pos, nrm, idx, orig)
+    for p in prims:
+        p['soudure'] = tol * echelle  # longueur monde
+    return a, n0, len(idx)
+
+
 def sculpter(prims, reliefs, arete_min, rapport=None):
     """prims : primitives d'un maillage dans le repère monde gauche (triangles orientés vers l'extérieur).
     Les primitives d'os d'un maillage (os et bandes de suture du crâne) sont sculptées ensemble, sommets
@@ -276,26 +379,12 @@ def sculpter(prims, reliefs, arete_min, rapport=None):
         champ = Champ(reliefs, surf, cartilage)
         if not ks or not champ.items:
             continue
-        # primitives du groupe mises bout à bout ; sommets confondus : même normale (moyenne), même représentant
-        pos = np.vstack([prims[k]['pos'] for k in ks])
-        dec = np.cumsum([0] + [len(prims[k]['pos']) for k in ks[:-1]])
-        idx = np.vstack([prims[k]['idx'] + o for k, o in zip(ks, dec)])
-        orig = np.concatenate([np.full(len(prims[k]['idx']), j) for j, k in enumerate(ks)])
-        rep = geo.souder(pos)
-        pos = pos[rep]  # jonctions refermées avant la cuisson (écart d'un pas de quantification)
-        nrm = np.zeros_like(pos)
-        np.add.at(nrm, rep, np.vstack([prims[k]['nrm'] for k in ks]))
-        nrm = geo.unit(nrm[rep])
+        pos, nrm, idx, orig, rep, bord = grouper(prims, ks, autres)
         n0 = len(idx)
-        # bords bloqués : ceux de la surface soudée qui touchent l'autre matière (os <-> cartilage)
-        bord = geo.sommets_de_bord(idx, rep)
-        bord = np.r_[bord, np.zeros(len(pos) - len(bord), bool)][rep]
-        if autres:
-            bord &= cKDTree(np.vstack(autres)).query(pos)[0] < geo.SOUDURE
-        else:
-            bord[:] = False
         pos0_bord = pos[bord]
-        pos, nrm, idx, orig = subdiviser(pos, nrm, idx, champ, arete_min, bord, orig, rep)
+        pos, nrm, idx, orig = subdiviser(
+            pos, nrm, idx, lambda pa, pb, na, nb, mid, L: L > champ.arete_cible(mid, arete_min, (pa, pb)) * 1.2,
+            bord, orig, rep)
         bloc = np.ones(len(pos))
         if len(pos0_bord):
             d, _ = cKDTree(pos0_bord).query(pos)
@@ -327,13 +416,7 @@ def sculpter(prims, reliefs, arete_min, rapport=None):
             nrm[i] = geo.unit(n - g)
         pos = pos + n_dep * k[:, None]
         rg = rug * bloc
-        # retour aux primitives d'origine (les sommets d'une jonction sont dupliqués, à l'identique)
-        for j, kp in enumerate(ks):
-            t = idx[orig == j]
-            us = np.unique(t)
-            ren = np.full(len(pos), -1)
-            ren[us] = np.arange(len(us))
-            prims[kp].update(pos=pos[us], nrm=nrm[us], idx=ren[t])
+        for kp, us in degrouper(prims, ks, pos, nrm, idx, orig):
             rugs[kp] = rg[us]
         if rapport is not None:
             rapport.append(f"  {'cartilage' if cartilage else 'os'} ({len(ks)} primitive{'s' if len(ks) > 1 else ''}) : "
@@ -397,7 +480,7 @@ def reliefs_du_maillage(geo_, info, noms):
     return rel
 
 
-def cuire(qualite, geo_, details):
+def cuire(qualite, geo_, details, detail_lissage=False):
     cfg = QUALITES[qualite]
     js, b = cache_glb(qualite)
     W = glb.matrices_monde(js)
@@ -418,21 +501,30 @@ def cuire(qualite, geo_, details):
     noms_mesh = {}
     for nom, n in zid.items():
         noms_mesh.setdefault(js['nodes'][n].get('mesh'), set()).add(nom)
+    noeuds_mesh = {m: next((n for n, nd in enumerate(js['nodes']) if nd.get('mesh') == m), None) for m in range(len(js['meshes']))}
+    lissages = {}
     sortie = []
     for m, mesh in enumerate(js['meshes']):
         prims = glb.primitives(js, b, m)
         for p, pd in zip(prims, mesh['primitives']):
-            p['cartilage'] = 'artilage' in js['materials'][pd['material']]['name'] if pd.get('material') is not None else False
+            mat = js['materials'][pd['material']]['name'] if pd.get('material') is not None else ''
+            p['cartilage'] = 'artilage' in mat
+            p['os'] = mat.startswith(('ZP_Bone', 'ZP_Suture'))
         rel = reliefs_du_maillage(geo_, par_mesh[m], noms_mesh[m]) if m in par_mesh else {}
         rel_geo = {k: {kk: v for kk, v in r.items() if kk not in ('nom', 'parent', 'type')} for k, r in rel.items()}
-        cle_cache = empreinte(*[p['pos'] for p in prims], rel_geo, cfg['arete_min'], par_mesh.get(m, ''))
+        cle_cache = empreinte(*[p['pos'] for p in prims], rel_geo, cfg['arete_min'], par_mesh.get(m, ''),
+                              LISSAGE[qualite], LISSAGE_SEUIL, ECART_MAX)
         fic = os.path.join(ICI, 'cache', f'cuit-{qualite}-{m}.npz')
         if os.path.exists(fic):
             z = np.load(fic, allow_pickle=True)
             if str(z['cle']) == cle_cache:
                 sortie.append(list(z['prims']))
+                lissages[m] = z['lissage'].item() if 'lissage' in z else None
                 continue
         rapport = [] if m in par_mesh else None
+        # os grossiers : lissage par subdivision, dans le repère du maillage (échelle de son nœud)
+        n_ = noeuds_mesh[m]
+        lissages[m] = lisser(prims, LISSAGE[qualite], abs(np.linalg.det(W[n_][:3, :3])) ** (1 / 3)) if n_ is not None else None
         rugs = [np.zeros(len(p['pos'])) for p in prims]
         if m in par_mesh:
             _, nom, miroir = par_mesh[m]
@@ -466,8 +558,16 @@ def cuire(qualite, geo_, details):
         if rapport is not None and (not details or set(par_mesh[m][0]) & set(details)):
             print(f'  {qualite} maillage {m} ({par_mesh[m][1]}) :')
             print('\n'.join(rapport))
-        np.savez_compressed(fic, cle=cle_cache, prims=np.array(res, dtype=object))
+        np.savez_compressed(fic, cle=cle_cache, prims=np.array(res, dtype=object),
+                            lissage=np.array(lissages[m], dtype=object))
         sortie.append(res)
+    ls = {m: v for m, v in lissages.items() if v}
+    if ls:
+        print(f'  {qualite} : {len(ls)} maillages lissés, +{sum(v[2] - v[1] for v in ls.values())} triangles')
+        if detail_lissage:
+            for m, (a, n0, n1) in sorted(ls.items(), key=lambda x: x[1][1] - x[1][2]):
+                nom = js['nodes'][noeuds_mesh[m]].get('name', m)
+                print(f'    {nom} : angle médian {a:.1f}°, {n0} -> {n1} triangles')
     dest = os.path.join(RACINE, qualite, 'skeletal.json')
     n = glb.ecrire_couche(js, sortie, dest, cfg['q'],
                           extras={'reliefs': f'outils/reliefs/cuire.py v{VERSION}'})
@@ -486,6 +586,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--os', action='append', help='afficher le compte rendu de cet os (répétable)')
     ap.add_argument('--qualite', choices=list(QUALITES), action='append', help='models ou lite (défaut : les deux)')
+    ap.add_argument('--lissage', action='store_true', help='détail du lissage des os grossiers, maillage par maillage')
     ap.add_argument('--tout', action='store_true', help='vider le cache et tout recuire depuis origine/ (fusion)')
     args = ap.parse_args()
     t0 = time.time()
@@ -496,7 +597,7 @@ def main():
                 os.remove(os.path.join(cache, f))
     geo_ = lire_geo()
     for q in args.qualite or list(QUALITES):
-        n = cuire(q, geo_, args.os)
+        n = cuire(q, geo_, args.os, args.lissage)
         if q == 'models':
             # taille affichée et barre de progression de la couche
             ip = os.path.join(RACINE, 'data', 'index.json')

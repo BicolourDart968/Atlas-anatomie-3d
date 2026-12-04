@@ -135,3 +135,14 @@ python outils/reliefs/cuire.py --os parietal      # test local (models/, lite/ :
 5. Recharger l'application sans cache (`#detaille` ou `#fluide`) et vérifier au clic que les noms tombent juste.
 
 Un passage complet (cache vide, `--tout`) prend environ deux minutes.
+
+## Lissage des os grossiers
+
+Avant les reliefs, `cuire.py` lisse la primitive d'os (et les bandes de suture, soudées) des maillages dont
+l'angle médian entre faces voisines dépasse `LISSAGE_SEUIL` (8°) : bissection des arêtes dont les normales
+des bouts s'écartent de plus de `LISSAGE[qualite]['angle']` et plus longues que `arete_min`, milieux posés
+comme des triangles PN (surface interpolée, les sommets d'origine ne bougent pas, l'os ne rétrécit pas),
+`tours` passes (1 : un demi-niveau de Loop ; lite n'en fait jamais plus d'une). Écart à la forme d'origine
+borné à `ECART_MAX` (0,5 mm, calage des insertions). Les sommets confondus avec le cartilage ou les dents
+sont tenus (leurs arêtes ne sont pas coupées) ; le cartilage n'est pas lissé. `cuire.py --lissage` donne le
+détail par maillage (angle, triangles avant/après).
