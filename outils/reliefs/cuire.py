@@ -47,6 +47,10 @@ LISSAGE_SEUIL = 8.
 LISSAGE = {'models': dict(angle=20, arete_min=.0012, tours=1),
            'lite': dict(angle=25, arete_min=.002, tours=1)}
 ECART_MAX = .0005    # écart maximal à la forme d'origine (calage des insertions musculaires)
+# cartilage articulaire (têtes, condyles) : facettes plus visibles sous la lumière, lissé plus finement
+LISSAGE_CARTILAGE = {'models': dict(angle=12, arete_min=.0012, tours=2),
+                     'lite': dict(angle=18, arete_min=.002, tours=1)}
+LISSAGE_EXCLUS = ('Ethmoid', 'Sphenoid', 'Palatine')  # os peu visibles : pas de triangles en plus
 
 
 # ---------------------------------------------------------------------------------------------
@@ -328,19 +332,21 @@ def angle_median(prims, ks, echelle=1.):
     return float(np.degrees(np.median(np.arccos(np.clip((fn[t[j]] * fn[t[j + 1]]).sum(1), -1, 1)))))
 
 
-def lisser(prims, cfg, echelle=1.):
+def lisser(prims, cfg, echelle=1., cartilage=False):
     """Lissage des os grossiers, avant les reliefs : subdivision adaptative de la primitive d'os (et des
     bandes de suture, soudées) là où les normales des deux bouts d'une arête s'écartent de plus de
     cfg['angle'], milieux PN (surface interpolée : les sommets d'origine ne bougent pas, l'os ne rétrécit
     pas). Écart à la forme d'origine borné à ECART_MAX. Contact avec le cartilage et les dents tenu.
+    cartilage : lisse le cartilage articulaire à la place (tête fémorale, condyles), contact avec l'os tenu.
     Renvoie (angle médian, triangles avant, après) ou None si l'os n'est pas lissé."""
-    ks = [k for k, p in enumerate(prims) if p['os']]
+    choisi = lambda p: p['cartilage'] if cartilage else p['os']
+    ks = [k for k, p in enumerate(prims) if choisi(p)]
     if not ks:
         return None
     a = angle_median(prims, ks, echelle)
     if a < LISSAGE_SEUIL:
         return None
-    autres = [p['pos'] for p in prims if not p['os']]
+    autres = [p['pos'] for p in prims if not choisi(p)]
     pos, nrm, idx, orig, rep, _ = grouper(prims, ks, autres, echelle)
     n0 = len(idx)
     # tenus : tous les sommets confondus avec l'autre matière, au bord ou non (vertèbre : l'os continue
@@ -360,8 +366,8 @@ def lisser(prims, cfg, echelle=1.):
     trop = d > lim
     pos[trop] = q[trop] + ec[trop] * (lim / d[trop])[:, None]
     degrouper(prims, ks, pos, nrm, idx, orig)
-    for p in prims:
-        p['soudure'] = tol * echelle  # longueur monde
+    for k in ks:
+        prims[k]['soudure'] = tol * echelle  # longueur monde
     return a, n0, len(idx)
 
 
@@ -514,7 +520,7 @@ def cuire(qualite, geo_, details, detail_lissage=False):
         rel = reliefs_du_maillage(geo_, par_mesh[m], noms_mesh[m]) if m in par_mesh else {}
         rel_geo = {k: {kk: v for kk, v in r.items() if kk not in ('nom', 'parent', 'type')} for k, r in rel.items()}
         cle_cache = empreinte(*[p['pos'] for p in prims], rel_geo, cfg['arete_min'], par_mesh.get(m, ''),
-                              LISSAGE[qualite], LISSAGE_SEUIL, ECART_MAX)
+                              LISSAGE[qualite], LISSAGE_CARTILAGE[qualite], LISSAGE_EXCLUS, LISSAGE_SEUIL, ECART_MAX)
         fic = os.path.join(ICI, 'cache', f'cuit-{qualite}-{m}.npz')
         if os.path.exists(fic):
             z = np.load(fic, allow_pickle=True)
@@ -525,7 +531,14 @@ def cuire(qualite, geo_, details, detail_lissage=False):
         rapport = [] if m in par_mesh else None
         # os grossiers : lissage par subdivision, dans le repère du maillage (échelle de son nœud)
         n_ = noeuds_mesh[m]
-        lissages[m] = lisser(prims, LISSAGE[qualite], abs(np.linalg.det(W[n_][:3, :3])) ** (1 / 3)) if n_ is not None else None
+        lissages[m] = None
+        if n_ is not None:
+            ech = abs(np.linalg.det(W[n_][:3, :3])) ** (1 / 3)
+            res = [] if js['nodes'][n_].get('name', '').startswith(LISSAGE_EXCLUS) else [lisser(prims, LISSAGE[qualite], ech)]
+            res.append(lisser(prims, LISSAGE_CARTILAGE[qualite], ech, cartilage=True))
+            res = [x for x in res if x]
+            if res:
+                lissages[m] = (max(x[0] for x in res), sum(x[1] for x in res), sum(x[2] for x in res))
         rugs = [np.zeros(len(p['pos'])) for p in prims]
         if m in par_mesh:
             _, nom, miroir = par_mesh[m]

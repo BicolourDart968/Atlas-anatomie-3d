@@ -18,6 +18,8 @@ installé (seulement pour son compresseur Draco, `extern_draco.dll`, chargé dir
 - `placeurs/<os>.py` : placement d'un os, une fonction `placer(js, b)` qui renvoie `{clé: primitive}`.
   `placer.py --os <os>` la charge et écrit `data/reliefs-geo/<os>.json`.
 - `cuire.py` : subdivision locale, déplacement, normales, creux par sommet, export Draco.
+- `normales.py` : ajoute la normale de surface des points de relief aux fichiers existants (placer.py le fait
+  déjà pour ceux qu'il écrit) ; `python outils/reliefs/normales.py` pour tous les os.
 - `osmod.py`, `geo.py`, `glb.py`, `decoder.cjs` : outillage commun ; `test_reliefs.py` : contrôle rapide
   de la répartition des reliefs entre maillages.
 
@@ -49,9 +51,14 @@ reliefs.<clé>  un relief (clé de data/reliefs.json) :
              plusieurs maillages (ex. processus épineux de T1 à T12) ; chacune hérite des champs du relief
   symetrique true : relief d'un os médian tracé côté gauche seulement (x > 0), appliqué aussi en miroir
              (ligne mylo-hyoïdienne, ligne oblique de la mandibule) ; cuisson et sélection
-  largeur    courbe : largeur totale du profil (m)
-  hauteur    + saillie, - creux (m) ; 0 = zone de sélection seulement (surfaces articulaires, trochanters…)
-  rugosite   0..1 : bruit dans la zone (géométrie si hauteur ≠ 0) et grain plus fort dans le matériau
+  normales   parallèle à points ou spheres : normale de la surface en chaque point (écrite par placer.py,
+             ou par normales.py) ; test de face au clic : une zone de la face interne d'une lame mince
+             (fosse iliaque, fosse subscapulaire) ne répond pas sur la face externe
+  largeur    courbe : largeur totale du profil (m) ; crête en saillie (profil cos) : largeur à mi-hauteur,
+             le pied s'étale sur le double (dos d'âne mousse)
+  hauteur    + saillie, - creux (m) ; 0 = zone de sélection seulement (surfaces articulaires, trochanters…) ;
+             un creux n'est jamais plus profond que le quart de sa largeur (diamètre de la plus petite sphère)
+  rugosite   0..1 : grain plus fort dans le matériau des os (normale ; pas de bruit géométrique)
   profil     "cos" (défaut) ou "gauss"
   cartilage  true : s'applique au cartilage (fovéa) ; sinon jamais sur le cartilage articulaire
   fige       true : placer.py ne le recalcule plus (retouche à la main)
@@ -71,6 +78,9 @@ miroir sans rien ajouter. La sélection suit les mêmes règles.
 Jonctions : les primitives d'os d'un maillage (os du coxal, bandes ZP_Suture de la face et du crâne) sont
 cuites ensemble, sommets confondus soudés (à 0,1 mm près, écart de quantification) : un relief traverse une
 jonction sans fente ni chute. Seul le contact avec le cartilage articulaire bloque le relief (sur 4 mm).
+
+Une zone (sphères) ne déplace que la face de l'os tournée comme la surface en son centre : la fosse iliaque ne
+creuse pas la face glutéale à travers l'aile.
 
 ## Aides de placement (`osmod.Os`)
 
@@ -144,5 +154,7 @@ des bouts s'écartent de plus de `LISSAGE[qualite]['angle']` et plus longues que
 comme des triangles PN (surface interpolée, les sommets d'origine ne bougent pas, l'os ne rétrécit pas),
 `tours` passes (1 : un demi-niveau de Loop ; lite n'en fait jamais plus d'une). Écart à la forme d'origine
 borné à `ECART_MAX` (0,5 mm, calage des insertions). Les sommets confondus avec le cartilage ou les dents
-sont tenus (leurs arêtes ne sont pas coupées) ; le cartilage n'est pas lissé. `cuire.py --lissage` donne le
+sont tenus (leurs arêtes ne sont pas coupées). L'ethmoïde, le sphénoïde et les palatins, peu visibles, ne
+sont pas lissés (`LISSAGE_EXCLUS`). Le cartilage articulaire est lissé à part, plus finement
+(`LISSAGE_CARTILAGE`), son contact avec l'os tenu. `cuire.py --lissage` donne le
 détail par maillage (angle, triangles avant/après).
