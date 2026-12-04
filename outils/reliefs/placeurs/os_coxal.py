@@ -230,7 +230,10 @@ def placer(js, b):
         qq = qq[np.linalg.norm(qq - c0, axis=1) < .02]
         pec.append(qq[(qq @ dp).argmax()])
     pec = o.suivre(np.array([arc[-1]] + pec + [tp]), .003)
-    out['pecten'] = courbe(pec, largeur=.006, hauteur=.0015)
+    # crête fine ; un tracé de sélection plus large la fait passer avant la branche supérieure au clic
+    # (il s'arrête avant le tubercule pubien, qui garde son clic)
+    out['pecten'] = dict(elements=[courbe(pec[:-1]), courbe(pec[:-2], largeur=.014, hauteur=0, selection_seule=True)],
+                         largeur=.006, hauteur=.0015)
     out['fosse_iliaque'] = zone(boules([(.015, .960), (-.005, .975), (.030, .945), (.000, .940), (.035, .972)], .016,
                                        med), hauteur=0)
     out['surface_quadrilatere'] = zone(boules([(-.015, .888), (-.022, .874), (-.003, .878)], .013, med), hauteur=0)
