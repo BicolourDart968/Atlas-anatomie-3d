@@ -275,8 +275,8 @@
    ]
   },
   "gouttiere_semi_membraneux": {
-   "largeur": 0.005,
-   "hauteur": -0.0012,
+   "largeur": 0.008,
+   "hauteur": -0.0007,
    "forme": "courbe",
    "points": [
     [

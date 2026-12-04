@@ -116,7 +116,7 @@ def placer(js, b):
     R = np.linalg.norm(o.au_angle(tg, 60) - o.centre(tg))
     d = np.degrees(.0075 / R)                   # 15 mm d'axe + 5 mm de largeur = 20 mm
     out['gouttiere_semi_membraneux'] = courbe([o.au_angle(tg, a) for a in np.linspace(60 - d, 60 + d, 5)],
-                                              largeur=.005, hauteur=-.0012)
+                                              largeur=.008, hauteur=-.0007)  # sillon évasé, pas une fente
 
     # Extrémité distale.
     nd = o.S.vn[distal]
