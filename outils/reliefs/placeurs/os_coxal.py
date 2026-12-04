@@ -80,9 +80,10 @@ def placer(js, b):
     # inférieure : arc au-dessus du sourcil du cotyle, de derrière l'EIAI vers l'échancrure
     inf = [(eiai[2] - .008, eiai[1] - .004), (.010, .903), (-.002, .906), (-.014, .907), (-.024, .908),
            (-.029, .910)]
-    # lignes mousses : 5 mm de large, 1 mm de haut
-    for k, zy in (('anterieure', ant), ('posterieure', post), ('inferieure', inf)):
-        out['ligne_gluteale_' + k] = courbe(o.drape(lignes(zy), DEHORS, .008), largeur=.005, hauteur=.001)
+    # lignes mousses et rugueuses (réf. photo 2) : l'antérieure la plus marquée, l'inférieure la plus discrète
+    for k, zy, l, h in (('anterieure', ant, .006, .0019), ('posterieure', post, .006, .0017),
+                        ('inferieure', inf, .005, .0012)):
+        out['ligne_gluteale_' + k] = courbe(o.drape(lignes(zy), DEHORS, .008), largeur=l, hauteur=h, rugosite=.4)
 
     # surfaces : petit fessier (antérieure), moyen fessier (moyenne), grand fessier (postérieure), couvertes
     # en entier entre leurs lignes ; « surface glutéale » seule : bande sous la ligne inférieure

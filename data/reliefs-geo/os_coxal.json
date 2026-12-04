@@ -545,8 +545,8 @@
    ]
   },
   "ligne_gluteale_anterieure": {
-   "largeur": 0.005,
-   "hauteur": 0.001,
+   "largeur": 0.006,
+   "hauteur": 0.0019,
    "forme": "courbe",
    "points": [
     [
@@ -630,6 +630,7 @@
      -0.04
     ]
    ],
+   "rugosite": 0.4,
    "type": "ligne",
    "nom": "ligne glutéale antérieure",
    "parent": null,
@@ -717,8 +718,8 @@
    ]
   },
   "ligne_gluteale_posterieure": {
-   "largeur": 0.005,
-   "hauteur": 0.001,
+   "largeur": 0.006,
+   "hauteur": 0.0017,
    "forme": "courbe",
    "points": [
     [
@@ -772,6 +773,7 @@
      -0.055
     ]
    ],
+   "rugosite": 0.4,
    "type": "ligne",
    "nom": "ligne glutéale postérieure",
    "parent": null,
@@ -830,7 +832,7 @@
   },
   "ligne_gluteale_inferieure": {
    "largeur": 0.005,
-   "hauteur": 0.001,
+   "hauteur": 0.0012,
    "forme": "courbe",
    "points": [
     [
@@ -879,6 +881,7 @@
      -0.029
     ]
    ],
+   "rugosite": 0.4,
    "type": "ligne",
    "nom": "ligne glutéale inférieure",
    "parent": null,
