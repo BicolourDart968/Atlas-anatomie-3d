@@ -10957,7 +10957,14 @@
       "intensite": "discrete",
       "description": "surface entre les lignes antérieure et inférieure"
      },
-     "relations": [],
+     "relations": [
+      {
+       "type": "fait_partie_de",
+       "cibles": [
+        "surface_gluteale"
+       ]
+      }
+     ],
      "repere_existant": null,
      "doute": "la synthèse décrit les surfaces dans l'ordre de son image (antérieure en cercle, moyenne en croissant, postérieure petite) ; à confronter à la figure : la surface entre lignes antérieure et inférieure est en croissant (petit fessier), celle entre antérieure et postérieure (moyen fessier) est la plus large"
     },
@@ -10979,7 +10986,14 @@
       "intensite": "discrete",
       "description": "surface entre les lignes antérieure et postérieure"
      },
-     "relations": [],
+     "relations": [
+      {
+       "type": "fait_partie_de",
+       "cibles": [
+        "surface_gluteale"
+       ]
+      }
+     ],
      "repere_existant": null,
      "doute": "voir le doute de la surface glutéale antérieure sur l'ordre et la forme des surfaces"
     },
@@ -11001,7 +11015,14 @@
       "intensite": "discrete",
       "description": "petite surface derrière la ligne postérieure"
      },
-     "relations": [],
+     "relations": [
+      {
+       "type": "fait_partie_de",
+       "cibles": [
+        "surface_gluteale"
+       ]
+      }
+     ],
      "repere_existant": null,
      "doute": null
     },

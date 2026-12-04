@@ -422,7 +422,7 @@
    ],
    "type": "fosse",
    "nom": "surface glutéale antérieure",
-   "parent": null
+   "parent": "surface_gluteale"
   },
   "surface_gluteale_moyenne": {
    "hauteur": 0,
@@ -455,7 +455,7 @@
    ],
    "type": "fosse",
    "nom": "surface glutéale moyenne",
-   "parent": null
+   "parent": "surface_gluteale"
   },
   "surface_gluteale_posterieure": {
    "hauteur": 0,
@@ -476,7 +476,7 @@
    ],
    "type": "fosse",
    "nom": "surface glutéale postérieure",
-   "parent": null
+   "parent": "surface_gluteale"
   },
   "acetabulum": {
    "hauteur": 0,
