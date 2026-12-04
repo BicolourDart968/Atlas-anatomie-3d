@@ -97,13 +97,14 @@ def placer(js, b):
     out['eminence_intercondylaire'] = zone([(em - o.a * .004, .011)], hauteur=0)
     out['tubercules_intercondylaires'] = zone([(t1_, .0045), (t2_, .0045)], hauteur=.0008)
 
-    # TTA : relief rugueux antérieur, du bas des plateaux au début de la crête tibiale
-    tta_m = os_ & (t > .84) & (t < .94)
-    tta = o.extreme(tta_m, -o.post)
-    t_tta = t_de(o, tta)
+    # TTA : saillie rugueuse de 25 × 20 mm, 4,5 mm de haut, dont le haut est 22 mm sous le rebord antérieur des plateaux
+    tta = o.extreme(os_ & (t > .84) & (t < .94), -o.post)
     a_tta = angle_de(o, tta)
-    tt = le_long(o, np.linspace(t_tta + .035, t_tta - .04, 5), lambda ti: a_tta)
-    out['tta'] = courbe(o.suivre(tt, .004), largeur=.020, hauteur=.0020, rugosite=.8)
+    ang = np.array([angle_de(o, p) for p in P])
+    rebord = t[os_ & (np.abs((ang - a_tta + 180) % 360 - 180) < 12)].max()
+    mm = 1e-3 / o.L
+    out['tta'] = zone([(o.au_angle(rebord - 32 * mm, a_tta), .010), (o.au_angle(rebord - 37 * mm, a_tta), .010)],
+                      hauteur=.0045, rugosite=.8)
 
     # Tubercule de Gerdy : face antéro-latérale du condyle latéral
     g = o.au_angle(.945, -128)
