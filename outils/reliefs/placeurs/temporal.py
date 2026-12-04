@@ -96,10 +96,15 @@ def placer(js, b):
     out['fosse_mandibulaire'] = zone([(p, .0055) for p in dessous(T, [(.055, .003), (.049, .005)])], hauteur=0)
     out['tubercule_articulaire'] = zone([(p, .0045) for p in dessous(T, [(.052, .017), (.045, .017)])], hauteur=0)
     meat = np.array([.063, 1.579, -.006])
-    # le centre est dans le trou : on ajoute le rebord (points touchés de dehors, au bord latéral)
-    rebord = [p for p in lateral([T], [[meat[1] + np.sin(t) * .006, meat[2] + np.cos(t) * .006]
-                                       for t in np.radians(np.arange(0, 360, 45))]) if p is not None and p[0] > .055]
-    out['meat_acoustique_externe'] = zone([(meat, .0045)] + [(p, .003) for p in rebord], hauteur=0)
+    # Pourtour de l'orifice (ovale d'environ 9 x 10 mm) : dans chaque direction, le rebord est où la paroi
+    # vue de dehors ressort le plus vite. Bande de clic d'environ 3 mm, le point affiché en haut du rebord.
+    rebord = []
+    for t in np.radians(np.arange(90, 450, 20)):
+        r = np.arange(.0025, .0081, .0005)
+        q = lateral([T], [[meat[1] + np.sin(t) * u, meat[2] + np.cos(t) * u] for u in r])
+        x = np.array([np.nan if p is None else p[0] for p in q])
+        rebord.append(q[np.nanargmax(np.diff(x)) + 1])
+    out['meat_acoustique_externe'] = zone([(p, .002) for p in rebord] + [(meat, .0045)], hauteur=0)
     ang = np.radians(np.linspace(200, 340, 6))
     ty = K.depuis(T, [meat + [0, np.sin(t) * .0055, np.cos(t) * .0055] for t in ang], DEHORS)
     out['os_tympanal'] = courbe(ty, largeur=.004, hauteur=.0005)
