@@ -55,12 +55,13 @@ def placer(js, b):
     base = [mx(p) for p in bas] + [menton] + bas[::-1]  # angle droit -> menton -> angle gauche
     out['base_mandibule'] = courbe(o.projeter(base), largeur=.009, hauteur=.0007)
 
-    # ---- processus alvéolaire : crête alvéolaire d'une dernière molaire à l'autre (sélection) ----
+    # ---- processus alvéolaire : bord supérieur du corps, de la dernière molaire à l'incisive (sélection) ----
+    # en arrière de z .050 le point le plus haut serait déjà sur la branche et le coronoïde
     alv = []
-    for z in np.linspace(.040, .080, 7):
-        m = os_ & gauche & (np.abs(P[:, 2] - z) < .0015) & (P[:, 1] > 1.512)
+    for z in np.linspace(.052, .080, 7):
+        m = os_ & gauche & (np.abs(P[:, 2] - z) < .0015) & (P[:, 1] > 1.512) & (P[:, 1] < 1.535)
         alv.append(P[np.flatnonzero(m)[P[m, 1].argmax()]])
-    out['processus_alveolaire_mandibule'] = zone([(p, .007) for p in alv], hauteur=0, symetrique=True)
+    out['processus_alveolaire_mandibule'] = zone([(p, .006) for p in alv], hauteur=0, symetrique=True)
 
     # ---- face latérale : ligne oblique, du tubercule mentonnier au bord antérieur de la branche ----
     yz = [(1.5005, .072), (1.5045, .066), (1.511, .060), (1.5165, .056), (1.520, .052), (1.5255, .048),
