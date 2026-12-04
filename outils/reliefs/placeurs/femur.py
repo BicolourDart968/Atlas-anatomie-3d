@@ -71,8 +71,9 @@ def placer(js, b):
     out['col_femur'] = courbe([C + (o.centre(t_lt + .06) - C) * f for f in (.45, .7, .95)], largeur=.032, hauteur=0,
                               selection_seule=True)
     # fovéa : sur la tête, à l'opposé du col, un peu en arrière et en bas
-    dcol = geo.unit(C - (gt_c + lt) / 2)
-    dfo = geo.unit(dcol + .3 * o.post - 1.0 * o.a)  # un peu sous le centre de la tête et en arrière
+    # depuis le pôle de la surface articulaire, un peu en bas et en arrière
+    pole = geo.unit(tete.mean(0) - C)
+    dfo = geo.unit(pole - .3 * o.a + .3 * o.post)
     fo = o.tir(C + dfo * .08, -dfo)
     out['fovea_capitis'] = zone([(fo, .005)], hauteur=-.0012, cartilage=True)
 
