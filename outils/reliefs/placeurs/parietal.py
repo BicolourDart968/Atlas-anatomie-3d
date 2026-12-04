@@ -29,6 +29,15 @@ def lignes_temporales(js, b):
     return dict(inf=inf, inf_os=porteur, sup=sup, sup_os=porteur_sup, phi=ph)
 
 
+def parietale(L, cle, avant=.014):
+    """Tronçon pariétal d'une ligne temporale, prolongé d'un point au bout et de `avant` sur le frontal :
+    l'effilement du début de la courbe (12 mm) tombe hors de l'os, sans marche au bord coronal."""
+    p = L[cle]
+    i = K.troncon(np.arange(len(p)), L[cle + '_os'] == 'parietal', marge=1)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
+    return K.reechantillonner(p[np.searchsorted(s, s[i[0]] - avant):i[-1] + 1], .008)
+
+
 def placer(js, b):
     o = K.charger(js, b, 'Parietal bone.l')
     F = K.charger(js, b, 'Frontal bone')
@@ -38,12 +47,10 @@ def placer(js, b):
     Sp = K.charger(js, b, 'Sphenoid bone')
     out = {}
 
-    # Lignes temporales : tronçon porté par le pariétal, prolongé d'un point sur les os voisins.
+    # Lignes temporales : tronçon porté par le pariétal, prolongé sur les os voisins.
     L = lignes_temporales(js, b)
-    inf = K.troncon(L['inf'], L['inf_os'] == 'parietal', marge=1)
-    sup = K.troncon(L['sup'], L['sup_os'] == 'parietal', marge=1)
-    out['ligne_temporale_inferieure'] = courbe(K.externe(o, K.reechantillonner(inf, .008)), largeur=.007, hauteur=.0009)
-    out['ligne_temporale_superieure'] = courbe(K.externe(o, K.reechantillonner(sup, .008)), largeur=.006, hauteur=.0007)
+    out['ligne_temporale_inferieure'] = courbe(parietale(L, 'inf'), largeur=.007, hauteur=.0009)
+    out['ligne_temporale_superieure'] = courbe(parietale(L, 'sup'), largeur=.006, hauteur=.0007)
 
     # Bords dentelés (sutures) : zones de sélection le long du bord externe.
     sag = K.suture(o, {'pr': Pr})
