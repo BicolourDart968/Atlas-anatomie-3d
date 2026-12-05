@@ -16,7 +16,7 @@ Chaque cours a son chapitre de quiz, dans le groupe « Neuroanatomie » (le cour
 | Cours 8 (1) · La vascularisation du cerveau | 89-96 | 56 | 35 (1) | 21 | Artères, Veines |
 | Cours 8 (2) · L'étage infratentoriel | 97-101 | 71 | 49 (10) | 22 | Artères, Système nerveux et organes des sens, Squelette, Veines |
 | Cours 9 · L'anatomie interne du tronc cérébral | 102-117 | 115 | 72 (9) | 43 | Artères, Système nerveux et organes des sens |
-| Cours 10 · Description du cervelet | 118-130 | 110 | 74 (4) | 36 | Artères, Système nerveux et organes des sens, Veines |
+| Cours 10 · Description du cervelet | 118-130 | 112 | 75 (4) | 37 | Artères, Système nerveux et organes des sens, Veines |
 
 Un « terme » est une ligne du relevé : il peut regrouper plusieurs structures du cours (« nerfs IX et X ») ou plusieurs maillages de l'atlas.
 
@@ -1123,7 +1123,7 @@ Titre dans la synthèse : « Cours 10: Description du cervelet », pages 118-130
 | Pédoncule cérébral | Base du pédoncule | Base of peduncle | Système nerveux et organes des sens |
 | Pyramide (faisceau pyramidal) | Pyramide de la moelle allongée | Pyramid of medulla oblongata | Système nerveux et organes des sens |
 | Olive | Olive | Olive | Système nerveux et organes des sens |
-| Partie basilaire du pont (gouttière basilaire) | Partie basilaire du pont | Basilar part of pons | repère sur Pont |
+| Partie basilaire du pont | Partie basilaire du pont | Basilar part of pons | repère sur Pont |
 | Noyau rouge | Noyau rouge | Red nucleus | Système nerveux et organes des sens |
 | 4e ventricule (fosse rhomboïde) | Quatrième ventricule | Fourth ventricle | Système nerveux et organes des sens |
 | Aqueduc de Sylvius | Aqueduc du mésencéphale | Aqueduct of midbrain | Système nerveux et organes des sens |
@@ -1158,6 +1158,7 @@ Titre dans la synthèse : « Cours 10: Description du cervelet », pages 118-130
 | Sinus occipital | Sinus occipital | Occipital sinus | Veines |
 | Veine jugulaire interne | Veine jugulaire interne | Internal jugular vein | Veines |
 | Torcular (pressoir d'Hérophile, confluent des sinus) (repère sur le sinus transverse droit) | Confluence des sinus | Confluence of sinuses | repère sur Sinus transverse |
+| Sinus basilaire (plexus veineux basilaire) | Plexus veineux basilaire | Basilar venous plexus | Veines |
 | Tente du cervelet | Tente du cervelet | Tentorium cerebelli | Système nerveux et organes des sens |
 | Faux du cerveau | Faux du cerveau | Falx cerebri | Système nerveux et organes des sens |
 | POE | Protubérance occipitale externe | External occipital protuberance | repère sur Os occipital |
@@ -1181,6 +1182,7 @@ Titre dans la synthèse : « Cours 10: Description du cervelet », pages 118-130
 - Noyaux globuleux et emboliforme
 - Noyau denté (olive cérébelleuse)
 - Bras des collicules, lame tectale, triangle de Reil, sillon cruciforme
+- Gouttière basilaire
 - Substance noire
 - Cornes du V4, foramens de Magendie et de Luschka, obex, toile choroïdienne, stries médullaires, aile blanche, aile grise, collicule facial
 - Plexus choroïdes du V4 (le maillage des plexus choroïdes ne couvre que les ventricules latéraux et le V3)
@@ -1188,7 +1190,7 @@ Titre dans la synthèse : « Cours 10: Description du cervelet », pages 118-130
 - Artère de la fossette, artère trigéminale, artère auditive interne, rameau méningé postérieur
 - Artères striées postérieures, choroïdiennes postéro-latérale, postéro-médiale et inférieure, artère de la lame tectale
 - Artère auriculaire postérieure
-- Sinus basilaire, plexus vertébral interne
+- Plexus vertébral interne
 - Veines cérébrales internes, choroïdienne, thalamo-striée, du septum pellucidum, inférieure du corps calleux
 - Ampoule de Galien, veine colliculaire, veine basilaire de Rosenthal, veines cérébrales moyenne et antérieure
 - Veines supérieure et inférieure du vermis
