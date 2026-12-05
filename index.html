@@ -486,7 +486,7 @@ button.link { min-height: 30px; }
     <div id="tools" class="tgroup">
       <button class="tool" id="tDissect" aria-pressed="false" title="Dissection : chaque structure touchée est retirée (D)"><svg class="ic"><use href="#i-scalpel"/></svg><span>Dissection</span></button>
       <button class="tool" id="tUndo" disabled title="Remettre les dernières structures retirées (Ctrl + Z)"><svg class="ic"><use href="#i-undo"/></svg><span>Annuler</span></button>
-      <button class="tool" id="tBrain" aria-pressed="false" title="Cerveau : n'afficher que l'encéphale, sans crâne ni méninges. Touchez de nouveau pour revenir"><svg class="ic"><use href="#i-brain"/></svg><span>Cerveau</span></button>
+      <button class="tool" id="tBrain" aria-pressed="false" title="Cerveau : n'afficher que l'encéphale, sans crâne ni méninges. Touchez de nouveau pour revenir (E)"><svg class="ic"><use href="#i-brain"/></svg><span>Cerveau</span></button>
     </div>
     <div class="tgroup">
       <button class="tool" id="tReset" title="Recentrer sur le corps entier, ou sur l'encéphale en mode Cerveau (R)"><svg class="ic"><use href="#i-frame"/></svg><span>Recentrer</span></button>
@@ -592,6 +592,7 @@ button.link { min-height: 30px; }
     <dt><kbd>/</kbd></dt><dd>Rechercher</dd>
     <dt><kbd>C</kbd></dt><dd>Panneau des couches</dd>
     <dt><kbd>D</kbd></dt><dd>Dissection</dd>
+    <dt><kbd>E</kbd></dt><dd>Cerveau : l'encéphale seul, ou retour</dd>
     <dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Annuler le dernier retrait</dd>
     <dt><kbd>?</kbd> · <kbd>Échap</kbd></dt><dd>Ouvrir l'aide · fermer les panneaux</dd>
   </dl>
@@ -605,6 +606,7 @@ button.link { min-height: 30px; }
   <h3>Modes et outils</h3>
   <p><b>Explorer</b> : touchez une structure pour ouvrir sa fiche, puis masquez-la, isolez-la ou estompez le reste.</p>
   <p><b>Dissection</b> : chaque structure touchée est retirée, pour descendre plan par plan. « Annuler » la remet.</p>
+  <p><b>Cerveau</b> : masque le crâne, les méninges, les vaisseaux et les nerfs pour ne garder que l'encéphale (hémisphères, tronc cérébral, cervelet), à faire tourner et disséquer. Un nouvel appui rend la vue d'avant.</p>
   <p><b>Quiz</b> : localiser, nommer ou réviser les fiches musculaires, sur les couches affichées ou un chapitre du cours.</p>
   <p><b>Examen</b> : des épingles numérotées dans une région, à nommer par écrit, corrigées à la fin.</p>
 </section>
