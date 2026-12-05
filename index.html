@@ -346,6 +346,8 @@ button.link { min-height: 30px; }
 @media (max-width: 899px) and (max-height: 480px) {
   #sheet { max-height: 64%; }
   #quiz, #exam { max-height: 82%; }
+  #toolbar, .tgroup { flex-direction: row; }
+  #tools:not([hidden]) + .tgroup { border: 0; border-left: 1px solid var(--line); margin: 0 0 0 3px; padding: 0 0 0 3px; }
 }
 
 /* Grand écran */
