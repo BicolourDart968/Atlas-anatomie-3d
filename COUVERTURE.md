@@ -5,7 +5,8 @@ Ce fichier compare deux documents du cours avec le modèle 3D : la synthèse d'a
 ## En bref
 
 - **TP de dissection** : 323 structures du dossier sont dans l'atlas (259 dans les régions disséquées, 70 repères de l'examen de surface). Environ 30 éléments n'existent pas en 3D (liste plus bas). La plupart sont de petits rameaux nerveux, des espaces ou des repères qui n'ont pas de forme propre.
-- **Synthèse** : les chapitres des quiz ont été refaits en décembre 2026 (voir « Contrôle anatomique » plus bas) : ils suivent maintenant la hiérarchie anatomique de l'atlas. Ce qui manque est surtout en splanchnologie : le modèle 3D est masculin, donc pas d'organes génitaux féminins. Il manque aussi les méninges, quelques nerfs du cou et du thorax (phrénique, laryngés), les ligaments du péritoine et certains vaisseaux viscéraux.
+- **Synthèse** : les chapitres des quiz ont été refaits en décembre 2026 (voir « Contrôle anatomique » plus bas) : ils suivent maintenant la hiérarchie anatomique de l'atlas. Ce qui manque est surtout en splanchnologie : le modèle 3D est masculin, donc pas d'organes génitaux féminins. Il manque aussi l'essentiel des méninges (la faux du cerveau, la tente du cervelet et la dure-mère spinale existent), quelques nerfs du cou et du thorax (phrénique, laryngés), les ligaments du péritoine et certains vaisseaux viscéraux.
+- **Neuroanatomie** : les cours 1 à 10 de la synthèse ont leurs propres chapitres ; le relevé cours par cours, avec ce qui manque, est dans `NEUROANATOMIE.md`.
 - **Vocabulaire** : beaucoup d'écarts n'étaient que des différences de nom entre le cours et l'atlas, par exemple « malléole tibiale » et « malléole médiale », « nerf honteux » et « nerf pudendal », « EIAS », « extenseur commun des doigts », « semi-tendineux ». 157 synonymes du cours ont été ajoutés : ils marchent dans la recherche, dans les quiz et dans la correction des examens de dissection.
 
 ## Méthode
@@ -58,7 +59,7 @@ Ces listes sont produites par `node outils/themes.cjs` (les règles y sont écri
 - Artères linguale et auriculaire postérieure, péricarde
 - Glande mammaire ; ovaire, utérus, vagin, trompes, ligament large (modèle masculin)
 - Rectum, canal anal, caecum, iléon (côlon, appendice et jéjunum présents)
-- Méninges (dure-mère, arachnoïde, pie-mère)
+- Méninges en nappe : dure-mère crânienne de la voûte et de la base, arachnoïde, pie-mère, faux du cervelet, diaphragme de la selle (la faux du cerveau, la tente du cervelet, la dure-mère spinale, les sinus veineux de la dure-mère et les plexus choroïdes des ventricules latéraux et du V3 sont dans l'atlas)
 - Conduit thoracique, conduit lymphatique droit
 - Ligaments du péritoine (falciforme, rond du foie, gastro-splénique…), ligament artériel
 - Ligament transverse de l'atlas, ligaments atlanto-axoïdiens et alaires, ligaments vestibulaires et vocaux
