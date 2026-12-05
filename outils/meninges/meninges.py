@@ -1,31 +1,37 @@
 """Méninges : régénère la tente du cervelet (nervous-2.json, nœuds « Tentorium cerebelli.l/.r ») et le
-sinus droit (cardiovascular-3.json, « Straight sinus »), dans models/ et lite/.
+sinus droit (cardiovascular-3.json, « Straight sinus »), et relève le bord inférieur postérieur de la faux du
+cerveau (nervous-1.json, « Falx cerebri ») jusqu'au faîte de la tente, dans models/ et lite/.
 
-    python -X utf8 outils/meninges/meninges.py           # calcule, contrôle, écrit les quatre fichiers
+    python -X utf8 outils/meninges/meninges.py           # calcule, contrôle, écrit les six fichiers
     python -X utf8 outils/meninges/meninges.py --essai   # calcule et contrôle sans rien écrire
 
 Repère monde du modèle, mètres : x > 0 = gauche, y vers le haut, z vers l'avant. Tout est construit à
 gauche puis copié en miroir pour .r.
 
 Tente : nappe de Coons entre quatre bords mesurés sur les maillages (REPÈRES ci-dessous) :
-  - grande circonférence (bord adhérent) : processus clinoïde postérieur -> apex du rocher -> bord
-    supérieur du rocher (axe du sinus pétreux supérieur) -> gouttière du sinus transverse (axe du sinus)
-    -> confluent ;
+  - grande circonférence (bord adhérent) : processus clinoïde postérieur -> pli pétroclinoïdien postérieur
+    (devant le pont) -> apex du rocher -> bord supérieur du rocher (axe du sinus pétreux supérieur) ->
+    gouttière du sinus transverse (axe du sinus) -> confluent ; sortie des os (et du cervelet) jusqu'à leur
+    surface, sans monter dans le cerveau (degager()) ;
   - petite circonférence (bord libre) : processus clinoïde antérieur -> autour du mésencéphale (~2,5 mm
-    du tronc cérébral à sa hauteur) -> apex de l'incisure, derrière le mésencéphale ;
+    du tronc cérébral à sa hauteur, à la hauteur de la base du mésencéphale jusqu'à BORD_LIBRE_Z, au-dessus
+    de la grande circonférence au croisement) -> apex de l'incisure, derrière le mésencéphale ;
   - jonction avec la faux du cerveau : ligne médiane de l'apex au confluent (arête du toit) ;
   - pli interclinoïdien : clinoïde antérieur -> clinoïde postérieur.
 Les deux circonférences se croisent près de l'apex du rocher : en avant, la nappe forme le toit du sinus
 caverneux. La hauteur de la nappe est relaxée comme une membrane tendue (laplacien), bord libre et arête
-médiane comme des cordes tendues, entre le cervelet (dessous) et le cerveau (dessus), mesurés à chaque
-lancement sur les maillages de nervous-1/nervous-2. Dalle fermée de EPAISSEUR mm.
+médiane comme des cordes tendues, entre le cervelet et le sinus caverneux (dessous) et le cerveau (dessus),
+mesurés à chaque lancement sur les maillages ; l'artère cérébrale postérieure reste au-dessus et l'artère
+cérébelleuse supérieure au-dessous quand le cerveau et le cervelet le permettent. Dalle fermée de
+EPAISSEUR mm.
 Sinus droit : tube à section triangulaire arrondie (pointe dans la faux) posé sur l'arête médiane, du
 crochet postérieur du sinus sagittal inférieur (sous le splénium, emplacement de l'ampoule de Galien) au
 confluent (fin du sinus sagittal supérieur, début des sinus transverses).
+Faux : maillage d'origine, sommets sous le dessus de la tente remontés dessus (faux()).
 
 Les nœuds remplacés gardent leur nom, zid et matériau ; toutes les autres primitives des fichiers sont
-recopiées octet pour octet (blocs Draco inchangés). Relançable : seuls les maillages remplacés changent et
-ils ne servent pas d'entrée.
+recopiées octet pour octet (blocs Draco inchangés). Relançable : la tente et le sinus droit ne servent pas
+d'entrée ; la faux, si (seul son bord relevé change, et un sommet relevé ne bouge plus).
 """
 import argparse
 import base64
@@ -49,14 +55,25 @@ QUALITES = {'models': dict(q=(14, 10, 8), nu=57, nv=19, ns=80, np=14),
             'lite': dict(q=(12, 10, 8), nu=33, nv=12, ns=40, np=10)}
 EPAISSEUR = .0012          # tente : 1,2 mm
 JEU = .0003                # jeu visé entre la dalle et le cervelet / le cerveau
+LEVE_MAX = .002            # relèvement maximal d'un sommet de la grille grossière (relever())
+LEVE_BORD = .0015          # et d'un sommet du bord adhérent
 SINUS_LARGEUR, SINUS_HAUTEUR = .0055, .0040
 TENTE, SINUS = ('Tentorium cerebelli.l', 'Tentorium cerebelli.r'), 'Straight sinus'
 OS = ('Sphenoid bone', 'Temporal bone.l', 'Temporal bone.r', 'Occipital bone')  # contrôle seulement
 
+FAUX = 'Falx cerebri'      # nervous-1.json : seul son bord inférieur postérieur est relevé (voir faux())
+SINUS_CAVERNEUX = ('Cavernous sinus.l', 'Cavernous sinus.r')            # cardiovascular-2 : la tente les coiffe
+ARTERES = {'Posterior cerebral artery.l': 'dessus', 'Superior cerebellar artery.l': 'dessous'}  # cardiovascular-2
+
 # ---- repères mesurés sur les maillages (côté gauche) -------------------------------------------------
-CLINOIDE_ANT = (.0138, 1.6036, .0200)    # pointe postérieure de la petite aile (Sphenoid bone)
-CLINOIDE_POST = (.0065, 1.6020, .0078)   # angle supéro-latéral du dos de la selle (Sphenoid bone)
+# clinoïdes : sur l'os, décalés d'environ 0,5 mm vers la surface (le postérieur est aussi devant le pont, dont
+# la face antérieure touche le dos de la selle dans ce modèle)
+CLINOIDE_ANT = (.0140, 1.6045, .0195)    # pointe postérieure de la petite aile (Sphenoid bone)
+CLINOIDE_POST = (.0065, 1.6020, .0085)   # angle supéro-latéral du dos de la selle (Sphenoid bone)
 CONFLUENT = (0., 1.5818, -.0775)         # extrémités médiales des sinus transverses, point bas du SSS
+# pli pétroclinoïdien postérieur, du clinoïde postérieur à l'apex du rocher : ~1 mm devant la face antérieure
+# du pont, au-dessus du sinus caverneux
+PETROCLINOIDE = [(.0095, 1.6005, .0086), (.0125, 1.6003, .0075), (.0145, 1.5985, .0058)]
 # axe du sinus pétreux supérieur = bord supérieur du rocher (crête de Temporal bone), apex -> latéral
 ROCHER = [(.0153, 1.5893, .0035), (.0195, 1.5891, -.0032), (.0239, 1.5890, -.0081), (.0294, 1.5894, -.0105),
           (.0349, 1.5908, -.0130), (.0396, 1.5928, -.0166), (.0437, 1.5942, -.0209), (.0491, 1.5954, -.0239),
@@ -66,15 +83,23 @@ TRANSVERSE = [(.0594, 1.5931, -.0416), (.0585, 1.5923, -.0462), (.0565, 1.5922, 
               (.0490, 1.5923, -.0626), (.0438, 1.5911, -.0666), (.0393, 1.5902, -.0712), (.0345, 1.5890, -.0757),
               (.0287, 1.5877, -.0783), (.0223, 1.5861, -.0792), (.0157, 1.5842, -.0796), (.0095, 1.5825, -.0790),
               (.0040, 1.5819, -.0780), CONFLUENT]
-# bord libre en plan (x, z) : à ~2,5 mm du mésencéphale et du pont à sa hauteur, apex 7 mm derrière la
-# glande pinéale, au-dessus du culmen et sous le splénium
-BORD_LIBRE = [(.0138, .0200), (.0165, .0120), (.0185, .0060), (.0205, 0.), (.0225, -.0070), (.0231, -.0120),
-              (.0231, -.0160), (.0215, -.0210), (.0185, -.0250), (.0135, -.0295), (.0070, -.0330), (0., -.0355)]
+# bord libre en plan (x, z) : ~2,5 mm en dehors du tronc cérébral (pédoncules, pont) à la hauteur de la base
+# du mésencéphale, apex 7 mm derrière la glande pinéale, au-dessus du culmen et sous le splénium
+BORD_LIBRE = [(CLINOIDE_ANT[0], CLINOIDE_ANT[2]), (.0163, .0120), (.0180, .0060), (.0198, 0.), (.0209, -.0060),
+              (.0214, -.0110), (.0218, -.0160), (.0210, -.0210), (.0185, -.0250), (.0135, -.0295), (.0070, -.0330),
+              (0., -.0355)]
+# hauteur du bord libre, du clinoïde antérieur jusqu'à z = BORD_LIBRE_Z : celle de la base du mésencéphale
+# (1,601-1,602), au-dessus de la grande circonférence au croisement ; sous le cerveau quand il le permet,
+# sinon à BORD_LIBRE_Y[0] (le dessous de l'uncus du modèle descend à 1,597 à côté du pont, voir LISEZMOI)
+BORD_LIBRE_Y, BORD_LIBRE_Z = (1.6000, 1.6025), -.0140
 # appariement des deux circonférences (paramètre u) : clinoïdes, croisement près de l'apex du rocher,
 # jonction pétreux-transverse en face du bord libre derrière le mésencéphale, apex/confluent
 U_LIBRE = {0: 0., 4: .25, 7: .5, 11: 1.}
-U_ADHERENT = {0: 0., 3: .25, 12: .5, 25: 1.}
+U_ADHERENT = {0: 0., 3 + len(PETROCLINOIDE): .25, 12 + len(PETROCLINOIDE): .5, 25 + len(PETROCLINOIDE): 1.}
 SINUS_DEBUT_Z = -.0395     # sous le crochet du sinus sagittal inférieur (sous le splénium)
+MARGE_OS = .0002           # jeu entre l'extrémité de la dalle et l'os (ou le cervelet) le long du bord adhérent
+FAUX_AVANT = .010          # la faux est relevée jusqu'à 10 mm en avant de l'apex (sa languette y plonge dans le culmen)
+FAUX_TOL = .0001           # un sommet de la faux moins de 0,1 mm sous la tente est déjà relevé (quantification)
 
 
 # ---- lecture ----------------------------------------------------------------------------------------
@@ -193,24 +218,63 @@ def courbe(pts, u, noeuds):
     return np.stack([np.interp(su, s, d[:, c]) for c in range(d.shape[1])], 1)
 
 
-def bords(nu, nv):
+def degager(O, volumes, toit=None, n=12):
+    """Bord adhérent : pousse chaque point et le cercle de rayon EPAISSEUR/2 qui l'entoure (extrémité de la dalle,
+    quelle que soit son inclinaison) hors des volumes (os, cervelet) vers leur surface la plus proche, à MARGE_OS
+    près ; déplacement lissé le long du bord. Le clinoïde postérieur ne bouge pas, le confluent reste dans le
+    plan médian. toit(x, z) : le bord ne monte pas au-dessus (sauf s'il y était déjà) ; là où le cerveau du
+    modèle entre dans l'os, le bord reste où il était."""
+    from scipy import ndimage
+    O0, O = O, O.copy()
+    t = np.gradient(O, axis=0)
+    t /= np.linalg.norm(t, axis=1, keepdims=True)
+    a = np.cross(t, [0., 1., 0.])
+    a /= np.linalg.norm(a, axis=1, keepdims=True)
+    b = np.cross(a, t)
+    th = np.linspace(0, 2 * np.pi, 8, endpoint=False)
+    cercle = [EPAISSEUR / 2 * (np.cos(x) * a + np.sin(x) * b) for x in th]
+    nc = len(cercle) + 1
+    for _ in range(n):
+        ech = np.concatenate([O] + [O + c for c in cercle])
+        dep = np.zeros_like(ech)
+        for P, T in volumes:
+            d, s = profondeurs(ech, P, T)
+            k = d > 0
+            v = s[k] - ech[k]
+            v *= ((d[k] + MARGE_OS) / np.maximum(np.linalg.norm(v, axis=1), 1e-9))[:, None]
+            plus = np.linalg.norm(v, axis=1) > np.linalg.norm(dep[k], axis=1)
+            dep[np.where(k)[0][plus]] = v[plus]
+        D = dep.reshape(nc, len(O), 3)
+        D = D[np.linalg.norm(D, axis=2).argmax(0), np.arange(len(O))]
+        if np.linalg.norm(D, axis=1).max() < 2e-5:
+            break
+        D = ndimage.gaussian_filter1d(ndimage.maximum_filter1d(D, 3, axis=0), 1.5, axis=0)
+        D[0] = 0
+        D[-1, 0] = 0
+        O += D
+        if toit is not None:
+            O[:, 1] = np.minimum(O[:, 1], np.maximum(O0[:, 1], toit(O[:, 0], O[:, 2])))
+    return O
+
+
+def bords(nu, nv, volumes=(), toit=None):
     """Les quatre bords de la nappe gauche (u : de l'avant vers l'arrière, v : du bord libre au bord adhérent)."""
     u, v = np.linspace(0, 1, nu), np.linspace(0, 1, nv)
     f = courbe(BORD_LIBRE, u, U_LIBRE)                       # (x, z)
     F = np.stack([f[:, 0], np.full(nu, np.nan), f[:, 1]], 1)
-    O = courbe([CLINOIDE_POST] + ROCHER + TRANSVERSE, u, U_ADHERENT)
+    O = degager(courbe([CLINOIDE_POST] + PETROCLINOIDE + ROCHER + TRANSVERSE, u, U_ADHERENT), volumes, toit)
     Q = np.asarray(CLINOIDE_ANT) + v[:, None] * (np.subtract(CLINOIDE_POST, CLINOIDE_ANT))
-    R = np.stack([np.zeros(nv), np.full(nv, np.nan), F[-1, 2] + v * (CONFLUENT[2] - F[-1, 2])], 1)
+    R = np.stack([np.zeros(nv), np.full(nv, np.nan), F[-1, 2] + v * (O[-1, 2] - F[-1, 2])], 1)
     return F, O, Q, R
 
 
 # ---- tente ------------------------------------------------------------------------------------------
-def nappe(obs, nu=113, nv=37):
+def nappe(obs, nu=113, nv=37, volumes=()):
     """Surface moyenne de la tente gauche sur une grille (nu, nv, 3) : Coons en plan, hauteur relaxée."""
-    F, O, Q, R = bords(nu, nv)
+    F, O, Q, R = bords(nu, nv, volumes, lambda x, z: plafond(obs, x, z))
     # hauteurs de départ des bords libres : clinoïde antérieur -> apex (1,614) -> confluent
     F[:, 1] = np.interp(np.linspace(0, 1, nu), [0, 1], [CLINOIDE_ANT[1], 1.614])
-    R[:, 1] = np.interp(np.linspace(0, 1, nv), [0, 1], [1.614, CONFLUENT[1]])
+    R[:, 1] = np.interp(np.linspace(0, 1, nv), [0, 1], [1.614, O[-1, 1]])
     u, v = np.linspace(0, 1, nu)[:, None, None], np.linspace(0, 1, nv)[None, :, None]
     S = ((1 - v) * F[:, None] + v * O[:, None] + (1 - u) * Q[None] + u * R[None]
          - ((1 - u) * (1 - v) * F[0] + u * (1 - v) * F[-1] + (1 - u) * v * O[0] + u * v * O[-1]))
@@ -219,9 +283,21 @@ def nappe(obs, nu=113, nv=37):
     haut = plafond(obs, x.ravel(), z.ravel()).reshape(x.shape)
     conflit = bas > haut
     bas[conflit] = haut[conflit] = (bas[conflit] + haut[conflit]) / 2
+    # artères : l'ACP passe au-dessus de la tente, l'ACS au-dessous, quand le cerveau et le cervelet le permettent
+    e = EPAISSEUR / 2 + JEU
+    acs = lire_carte(obs['acs_max'], x.ravel(), z.ravel(), 'max').reshape(x.shape) + e
+    acp = lire_carte(obs['acp_min'], x.ravel(), z.ravel(), 'min').reshape(x.shape) - e
+    bas, haut = np.minimum(np.maximum(bas, acs), haut), np.maximum(np.minimum(haut, acp), bas)
+    conflit = bas > haut
+    bas[conflit] = haut[conflit] = (bas[conflit] + haut[conflit]) / 2
     k = np.arange(nu * nv).reshape(nu, nv)
     fixe = np.zeros((nu, nv), bool)
     fixe[:, -1] = fixe[0, :] = True                      # bord adhérent, pli interclinoïdien, confluent
+    # bord libre en avant de BORD_LIBRE_Z : à la hauteur de la base du mésencéphale (voir BORD_LIBRE_Y)
+    avant = S[:, 0, 2] >= BORD_LIBRE_Z
+    fixe[avant, 0] = True
+    S[avant, 0, 1] = np.maximum(bas[avant, 0], np.clip(haut[avant, 0], *BORD_LIBRE_Y))
+    S[0, 0, 1] = CLINOIDE_ANT[1]
     # membrane : poids = 1 / (distance en plan)² entre voisins de grille (au moins 0,5 mm)
     ar = [(k[1:].ravel(), k[:-1].ravel()), (k[:, 1:].ravel(), k[:, :-1].ravel())]
     # corde : bord libre puis arête médiane, de A_c au confluent ; ses sommets ne suivent qu'elle
@@ -261,12 +337,13 @@ def echantillonner(S, nu, nv):
             + (1 - fa) * fb * S[I, J + 1] + fa * fb * S[I + 1, J + 1])
 
 
-def plancher(cartes, x, z):
+def plancher(cartes, x, z, cervelet='cervelet_max'):
     """Hauteur minimale de la surface moyenne au-dessus du cervelet ; sur la ligne médiane, au-dessus du
-    vermis sur toute la largeur du sinus droit (toit, pas de cran médian)."""
-    y = lire_carte(cartes['cervelet_max'], x, z, 'max')
+    vermis sur toute la largeur du sinus droit (toit, pas de cran médian) ; en avant, au-dessus du sinus
+    caverneux (la tente en forme le toit)."""
+    y = np.maximum(lire_carte(cartes[cervelet], x, z, 'max'), lire_carte(cartes['caverneux_max'], x, z, 'max'))
     m = np.abs(x) < 1e-6
-    y[m] = np.max([lire_carte(cartes['cervelet_max'], x[m] + dx, z[m], 'max')
+    y[m] = np.max([lire_carte(cartes[cervelet], x[m] + dx, z[m], 'max')
                    for dx in np.linspace(0, SINUS_LARGEUR / 2, 7)], 0)
     return y + EPAISSEUR / 2 + JEU
 
@@ -282,15 +359,21 @@ def plafond(cartes, x, z):
 
 def relever(G, cartes, n=4):
     """Grille grossière : les triangles coupent la voûte du cervelet entre deux sommets ; on remonte les
-    sommets tant qu'un point intérieur des mailles (n x n par maille) passe sous le plancher."""
+    sommets tant qu'un point des deux triangles d'une maille (découpe de dalle()) passe sous le plancher
+    (cervelet réel, sans l'enveloppe des folia), d'au plus LEVE_MAX (près du bord adhérent fixé, le manque ne
+    se comble pas)."""
     G, G0 = G.copy(), G
     toit = plafond(cartes, G[..., 0].ravel(), G[..., 2].ravel()).reshape(G.shape[:2])
-    t = (np.arange(n) + .5) / n
+    w = np.array([(i, j, n - i - j) for i in range(n + 1) for j in range(n + 1 - i) if max(i, j, n - i - j) < n],
+                 float).T[:, :, None] / n                # points des triangles, sommets exclus
     for _ in range(20):
-        a, b = t[:, None], t[None, :]
-        P = ((1 - a) * (1 - b))[None, None, ..., None] * G[:-1, :-1, None, None]             + (a * (1 - b))[None, None, ..., None] * G[1:, :-1, None, None]             + ((1 - a) * b)[None, None, ..., None] * G[:-1, 1:, None, None]             + (a * b)[None, None, ..., None] * G[1:, 1:, None, None]
-        manque = plancher(cartes, P[..., 0].ravel(), P[..., 2].ravel()).reshape(P.shape[:-1]) - P[..., 1]
-        manque = np.maximum(manque.max((2, 3)), 0)
+        a, b, c, d = G[:-1, :-1, None], G[1:, :-1, None], G[1:, 1:, None], G[:-1, 1:, None]
+        P = np.concatenate([w[0] * a + w[1] * b + w[2] * c, w[0] * a + w[1] * c + w[2] * d], 2)
+        x, z = P[..., 0].ravel(), P[..., 2].ravel()
+        sol = np.maximum(plancher(cartes, x, z, 'cervelet_brut'),     # et au-dessus de l'ACS si le cerveau le permet
+                         np.minimum(lire_carte(cartes['acs_max'], x, z, 'max') + EPAISSEUR / 2 + JEU, plafond(cartes, x, z)))
+        manque = sol.reshape(P.shape[:-1]) - P[..., 1]
+        manque = np.maximum(manque.max(2), 0)
         if manque.max() < 2e-5:
             break
         d = np.zeros(G.shape[:2])
@@ -298,8 +381,11 @@ def relever(G, cartes, n=4):
             for dj in (0, 1):
                 sl = (slice(di, d.shape[0] - 1 + di), slice(dj, d.shape[1] - 1 + dj))
                 d[sl] = np.maximum(d[sl], manque)
-        d[:, -1] = 0                       # bord adhérent fixé
-        G[..., 1] = np.minimum(G[..., 1] + d, np.maximum(G0[..., 1], toit))
+        d[0], d[-1, -1] = 0, 0             # pli interclinoïdien, confluent fixés
+        haut = np.minimum(toit, G0[..., 1] + LEVE_MAX)
+        # bord adhérent : un peu au-dessus de la gouttière du sinus transverse si le cervelet la déborde
+        haut[:, -1] = G0[:, -1, 1] + LEVE_BORD * (G0[:, -1, 2] < TRANSVERSE[0][2])
+        G[..., 1] = np.minimum(G[..., 1] + d, np.maximum(G0[..., 1], haut))
     return G
 
 
@@ -398,6 +484,45 @@ def sinus(S, ns, npr):
     return pos, nrm / np.linalg.norm(nrm, axis=1, keepdims=True), tri
 
 
+# ---- faux du cerveau ---------------------------------------------------------------------------------
+def faux(couche, tl, G, cartes):
+    """Faux du cerveau d'origine dont le bord inférieur postérieur est relevé jusqu'au dessus de la tente, de
+    FAUX_AVANT en avant de l'apex jusqu'au confluent : chaque sommet plus bas que le dessus de la tente (à |x|, z ;
+    en avant de l'apex, au-dessus du cervelet seulement) y est remonté. Le bord se pose
+    ainsi sur le faîte, dans le sinus droit, sans trou ; le reste de la faux est inchangé. Idempotent : un sommet déjà relevé ne bouge plus."""
+    P, n, T = monde(couche, FAUX)
+    dessus = carte(tl[0], tl[2], 'max')
+    apex = G[-1, 0, 1] + EPAISSEUR / 2
+    zone = (P[:, 2] <= G[-1, 0, 2] + FAUX_AVANT) & (P[:, 2] >= min(G[-1, -1, 2], CONFLUENT[2]))  # et derrière le
+    # confluent dégagé de l'os, jusqu'au confluent d'origine, là où la tente passe encore au-dessus
+    y = lire_carte(dessus, np.abs(P[:, 0]), np.minimum(P[:, 2], G[-1, 0, 2] - H), 'max')
+    # en avant de l'apex, la faux d'origine pend en languette sous une fenêtre (y 1,609-1,615 sur ~10 mm, cachée
+    # par la tente) et plonge dans le culmen : elle n'est remontée qu'au-dessus du cervelet. La relever jusqu'à
+    # l'apex ou au bord libre la montrait en ruban ou en poteau en travers de la fenêtre.
+    za = G[-1, 0, 2]
+    y = np.where(P[:, 2] > za - H, apex, y)
+    av = P[:, 2] > za
+    y[av] = np.fmax(plancher(cartes, np.abs(P[av, 0]), P[av, 2], 'cervelet_brut'),
+                    lire_carte(dessus, np.abs(P[av, 0]), P[av, 2], 'max'))   # et au-dessus de la tente où elle passe
+    bas = zone & np.isfinite(y) & (P[:, 1] < y - FAUX_TOL)     # tolérance : pas de quantification Draco
+    P = P.copy()
+    P[bas, 1] = y[bas]
+    return (P, n, T), int(bas.sum())
+
+
+def cote_arteres(G, arteres):
+    """Sommets d'artère du mauvais côté de la surface moyenne de la tente, dans son emprise : (nombre, écart max)."""
+    tl = dalle(G, 1e-6)
+    moy = carte(tl[0], tl[2], 'max')
+    out = {}
+    for nom, (P, _, _) in arteres.items():
+        y = lire_carte(moy, P[:, 0], P[:, 2], 'max')
+        e = (y - P[:, 1]) * (1 if ARTERES[nom] == 'dessus' else -1)     # > 0 : mauvais côté
+        e = e[np.isfinite(e) & (e > 0)]
+        out[nom] = (len(e), float(e.max(initial=0)))
+    return out
+
+
 # ---- écriture : remplace les blocs Draco des nœuds visés, recopie les autres octet pour octet ---------
 def vers_local(js, zid, pos, nrm, tri):
     m = glb.matrices_monde(js)[glb.noeuds_par_zid(js)[zid]]
@@ -460,12 +585,18 @@ def remplacer(chemin, maillages, q):
 
 # ---- contrôles --------------------------------------------------------------------------------------
 def penetration(pts, P, T):
-    """Profondeur maximale (m) des points dans un volume fermé : point intérieur si la verticale qui en
-    part vers le haut traverse la surface un nombre impair de fois ; profondeur = distance à la surface
-    (échantillonnée aux sommets, milieux d'arêtes et centres des triangles)."""
+    """Profondeur maximale (m) des points dans un volume fermé."""
+    return float(profondeurs(pts, P, T)[0].max(initial=0))
+
+
+def profondeurs(pts, P, T):
+    """Profondeur (m) de chaque point dans un volume fermé et point de surface le plus proche : point
+    intérieur si la verticale qui en part vers le haut traverse la surface un nombre impair de fois ;
+    profondeur = distance à la surface (échantillonnée aux sommets, milieux d'arêtes et centres des triangles)."""
+    out, sortie = np.zeros(len(pts)), pts.copy()
     m = np.all((pts >= P.min(0)) & (pts <= P.max(0)), axis=1)
     if not m.any():
-        return 0.
+        return out, sortie
     X = pts[m]
     A, B, C = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]
     cx, cz = (A + B + C)[:, 0] / 3, (A + B + C)[:, 2] / 3
@@ -486,9 +617,12 @@ def penetration(pts, P, T):
         y = l1 * a[:, 1] + l2 * b[:, 1] + (1 - l1 - l2) * cc[:, 1]
         dedans[k] = (ok & (y > X[k, 1])).sum() % 2 == 1
     if not dedans.any():
-        return 0.
+        return out, sortie
     surf = np.vstack([P, (A + B) / 2, (B + C) / 2, (C + A) / 2, (A + B + C) / 3])
-    return float(cKDTree(surf).query(X[dedans])[0].max())
+    d, i = cKDTree(surf).query(X[dedans])
+    k = np.where(m)[0][dedans]
+    out[k], sortie[k] = d, surf[i]
+    return out, sortie
 
 
 def controle(titre, pos, tri, obs, seuil=.0005):
@@ -499,18 +633,58 @@ def controle(titre, pos, tri, obs, seuil=.0005):
     res = {z: penetration(pts, P, T) for g in obs if g != 'cerveau' for z, (P, _, T) in obs[g].items()}
     lo, hi = pts.min(0) - .002, pts.max(0) + .002
     proches = [(z, m) for z, m in obs['cerveau'].items() if np.all(m[0].max(0) > lo) and np.all(m[0].min(0) < hi)]
-    cartes = np.stack([carte(m[0], m[2], 'min') for _, m in proches])
-    i = np.clip(np.round((pts[:, 0] - X0) / H).astype(int), 0, NX - 1)
-    j = np.clip(np.round((pts[:, 2] - Z0) / H).astype(int), 0, NZ - 1)
-    bas = cartes[:, i, j]
-    d = pts[:, 1] - bas.min(0)
-    qui = bas.argmin(0)
-    for k, (z, _) in enumerate(proches):
-        res[z] = float(max(d[(qui == k) & np.isfinite(d)].max(initial=0), 0))
+    if proches:
+        cartes = np.stack([carte(m[0], m[2], 'min') for _, m in proches])
+        i = np.clip(np.round((pts[:, 0] - X0) / H).astype(int), 0, NX - 1)
+        j = np.clip(np.round((pts[:, 2] - Z0) / H).astype(int), 0, NZ - 1)
+        bas = cartes[:, i, j]
+        d = pts[:, 1] - bas.min(0)
+        qui = bas.argmin(0)
+        for k, (z, _) in enumerate(proches):
+            res[z] = float(max(d[(qui == k) & np.isfinite(d)].max(initial=0), 0))
     res = sorted(((v, z) for z, v in res.items()), reverse=True)
     print(f'  {titre} : ' + (', '.join(f'{z} {v * 1000:.1f}' for v, z in res if v > seuil) or 'rien')
           + f' (mm, au-delà de {seuil * 1000:.1f})')
     return res
+
+
+def bord_libre(qualite, G, obs, cartes):
+    """Bord libre en avant de BORD_LIBRE_Z : hauteur, largeur de l'incisure, distance au tronc cérébral,
+    enfoncement dans le cerveau (à la verticale)."""
+    F = G[:, 0][G[:, 0, 2] >= BORD_LIBRE_Z]
+    P, _ = fusion(list(obs['tronc'].values()))
+    d = cKDTree(P[P[:, 0] >= 0]).query(F)[0] - EPAISSEUR / 2
+    c = F[:, 1] + EPAISSEUR / 2 - lire_carte(cartes['cerveau_min'], F[:, 0], F[:, 2], 'min')
+    m = F[:, 2] < .012
+    print(f'  {qualite}, bord libre (z {F[:, 2].max() * 1000:+.0f} à {F[:, 2].min() * 1000:+.0f} mm) : y {F[m, 1].min():.4f}-{F[m, 1].max():.4f}'
+          f' (z < +12 mm), incisure {2 * G[:, 0, 0].max() * 1000:.1f} mm, dalle à {d.min() * 1000:.1f}-{d[m].max() * 1000:.1f} mm du tronc,'
+          f' dans le cerveau jusqu\'à {max(c.max(), 0) * 1000:.1f} mm (z {F[c.argmax(), 2] * 1000:+.0f})')
+
+
+def construire(qualite):
+    """Tente, sinus droit et faux d'une qualité, avec les obstacles utilisés (dict)."""
+    cfg = QUALITES[qualite]
+    obs = obstacles(qualite)          # chaque niveau s'ajuste à son propre cervelet / cerveau
+    cartes = {}
+    for k, v in obs.items():
+        P, T = fusion(list(v.values()))
+        cartes[k + '_max'], cartes[k + '_min'] = carte(P, T, 'max'), carte(P, T, 'min')
+    cartes['cervelet_brut'], cartes['cervelet_max'] = cartes['cervelet_max'], enveloppe(cartes['cervelet_max'])
+    c2 = brut(qualite, 'cardiovascular-2')
+    cav = {z: monde(c2, z) for z in SINUS_CAVERNEUX}
+    cartes['caverneux_max'] = carte(*fusion([cav[SINUS_CAVERNEUX[0]]]), 'max')
+    art = {z: monde(c2, z) for z in ARTERES}
+    acp, acs = (fusion([art[z] for z in ARTERES if ARTERES[z] == s]) for s in ('dessus', 'dessous'))
+    cartes['acp_min'], cartes['acs_max'] = carte(*acp, 'min'), carte(*acs, 'max')
+    sq = brut(qualite, 'skeletal')
+    osx = {z: monde(sq, z) for z in OS}
+    # le bord adhérent sort des os et passe au-dessus du cervelet
+    volumes = [(P, T) for P, _, T in list(osx.values()) + list(obs['cervelet'].values())]
+    G = relever(echantillonner(nappe(cartes, volumes=volumes), cfg['nu'], cfg['nv']), cartes)
+    tl = dalle(G, EPAISSEUR)
+    fx, nf = faux(brut(qualite, 'nervous-1'), tl, G, cartes)
+    return dict(G=G, tl=tl, tr=miroir(*tl), sd=sinus(G, cfg['ns'], cfg['np']), fx=fx, nf=nf, obs=obs,
+                os=osx, caverneux=cav, art=art, cartes=cartes)
 
 
 def main():
@@ -518,25 +692,23 @@ def main():
     ap.add_argument('--essai', action='store_true', help='ne rien écrire')
     a = ap.parse_args()
     for qualite, cfg in QUALITES.items():
-        obs = obstacles(qualite)          # chaque niveau s'ajuste à son propre cervelet / cerveau
-        cartes = {}
-        for k, v in obs.items():
-            P, T = fusion(list(v.values()))
-            cartes[k + '_max'], cartes[k + '_min'] = carte(P, T, 'max'), carte(P, T, 'min')
-        cartes['cervelet_max'] = enveloppe(cartes['cervelet_max'])
-        G = relever(echantillonner(nappe(cartes), cfg['nu'], cfg['nv']), cartes)
-        tl = dalle(G, EPAISSEUR)
-        tr = miroir(*tl)
-        sd = sinus(G, cfg['ns'], cfg['np'])
-        print(f'{qualite} : tente {len(tl[2])} triangles par côté, sinus droit {len(sd[2])} triangles')
-        sq = brut(qualite, 'skeletal')
-        o = dict(obs, os={z: monde(sq, z) for z in OS})
+        c = construire(qualite)
+        G, tl, tr, sd, fx = c['G'], c['tl'], c['tr'], c['sd'], c['fx']
+        print(f'{qualite} : tente {len(tl[2])} triangles par côté, sinus droit {len(sd[2])} triangles,'
+              f' faux {len(fx[2])} triangles dont {c["nf"]} sommets relevés')
+        o = dict(c['obs'], os=c['os'], caverneux=c['caverneux'])
         controle(f'{qualite}, tente', np.vstack([tl[0], tr[0]]), np.vstack([tl[2], tr[2] + len(tl[0])]), o)
         controle(f'{qualite}, sinus droit', sd[0], sd[2], o)
+        controle(f'{qualite}, faux', fx[0], fx[2], dict(o, cerveau={}))
+        for nom, (k, e) in cote_arteres(G, c['art']).items():
+            print(f'  {qualite}, {nom} : {k} sommets du mauvais côté de la tente ({ARTERES[nom]}), jusqu\'à {e * 1000:.1f} mm')
+        bord_libre(qualite, G, c['obs'], c['cartes'])
         if not a.essai:
-            n1 = remplacer(os.path.join(RACINE, qualite, 'nervous-2.json'), {TENTE[0]: tl, TENTE[1]: tr}, cfg['q'])
-            n2 = remplacer(os.path.join(RACINE, qualite, 'cardiovascular-3.json'), {SINUS: sd}, cfg['q'])
-            print(f'  {qualite}/nervous-2.json : GLB {n1} octets ; {qualite}/cardiovascular-3.json : GLB {n2} octets')
+            # faux déjà relevée : fichier laissé tel quel (le recodage Draco ne rend pas les mêmes octets)
+            n1 = remplacer(os.path.join(RACINE, qualite, 'nervous-1.json'), {FAUX: fx}, cfg['q']) if c['nf'] else None
+            n2 = remplacer(os.path.join(RACINE, qualite, 'nervous-2.json'), {TENTE[0]: tl, TENTE[1]: tr}, cfg['q'])
+            n3 = remplacer(os.path.join(RACINE, qualite, 'cardiovascular-3.json'), {SINUS: sd}, cfg['q'])
+            print(f'  {qualite} : GLB nervous-1 {f"{n1} octets" if n1 else "inchangé"}, nervous-2 {n2} octets, cardiovascular-3 {n3} octets')
 
 
 if __name__ == '__main__':
