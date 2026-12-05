@@ -1,22 +1,22 @@
 # Neuroanatomie : cours 1 à 10 de la synthèse et modèle 3D
 
-Relevé, cours par cours, des structures que décrivent les dix premiers cours de la synthèse d'anatomie (version corrigée), avec leur correspondance dans l'atlas. La synthèse fait foi pour les noms français. Rien n'a été ajouté au modèle : ce qui manque est listé tel quel.
+Relevé, cours par cours, des structures que décrivent les dix premiers cours de la synthèse d'anatomie (version corrigée), avec leur correspondance dans l'atlas. La synthèse fait foi pour les noms français. Rien n'a été ajouté au modèle : ce qui manque est listé tel quel. Seuls deux maillages existants ont été reconstruits : la tente du cervelet et le sinus droit (`outils/meninges`).
 
 Chaque cours a son chapitre de quiz, dans le groupe « Neuroanatomie » (le cours 8 en deux chapitres). Un chapitre ne contient que les structures que le cours décrit et qui ont un maillage. Les repères ponctuels (points posés sur un os ou une structure) sont cités ici mais ne servent pas au quiz. Les structures seulement citées en passant ne sont pas dans le chapitre, pour ne pas charger des couches inutiles sur téléphone.
 
 | Cours | Pages | Termes relevés | Rattachés à l'atlas (dont repères) | Absents | Couches chargées |
 |---|---|---|---|---|---|
 | Cours 1 · La fosse temporale | 8-17 | 79 | 52 (9) | 27 | Artères, Système lymphatique, Muscles, Squelette, Veines |
-| Cours 2 · Paroi interne du crâne | 18-29 | 111 | 79 (24) | 32 | Artères, Système nerveux et organes des sens, Squelette, Veines |
+| Cours 2 · Paroi interne du crâne | 18-29 | 113 | 79 (24) | 34 | Artères, Système nerveux et organes des sens, Squelette, Veines |
 | Cours 3 · La loge hypophysaire | 30-41 | 83 | 54 (18) | 29 | Artères, Système nerveux et organes des sens, Squelette, Veines, Viscères |
 | Cours 4 · Anatomie externe du cerveau | 42-54 | 90 | 72 (1) | 18 | Artères, Système nerveux et organes des sens, Viscères |
 | Cours 5 · Étude du limen cérébri | 55-66 | 68 | 34 (2) | 34 | Système nerveux et organes des sens, Viscères |
 | Cours 6 · La région inférieure | 67-77 | 77 | 41 (1) | 36 | Système nerveux et organes des sens, Viscères |
 | Cours 7 · Anatomie interne du cerveau en coupes | 78-88 | 79 | 51 (0) | 28 | Système nerveux et organes des sens, Viscères |
 | Cours 8 (1) · La vascularisation du cerveau | 89-96 | 56 | 35 (1) | 21 | Artères, Veines |
-| Cours 8 (2) · L'étage infratentoriel | 97-101 | 71 | 49 (10) | 22 | Artères, Système nerveux et organes des sens, Squelette, Veines |
+| Cours 8 (2) · L'étage infratentoriel | 97-101 | 73 | 50 (10) | 23 | Artères, Système nerveux et organes des sens, Squelette, Veines |
 | Cours 9 · L'anatomie interne du tronc cérébral | 102-117 | 115 | 72 (9) | 43 | Artères, Système nerveux et organes des sens |
-| Cours 10 · Description du cervelet | 118-130 | 112 | 75 (4) | 37 | Artères, Système nerveux et organes des sens, Veines |
+| Cours 10 · Description du cervelet | 118-130 | 113 | 76 (4) | 37 | Artères, Système nerveux et organes des sens, Veines |
 
 Un « terme » est une ligne du relevé : il peut regrouper plusieurs structures du cours (« nerfs IX et X ») ou plusieurs maillages de l'atlas.
 
@@ -151,20 +151,20 @@ Titre dans la synthèse : « Cours 2: Paroi interne du crâne. », pages 18-29.
 | 〃 | Surface antérieure de la partie pétreuse | Anterior surface of petrous part | repère sur Os temporal |
 | 〃 | Surface postérieure de la partie pétreuse | Posterior surface of petrous part | repère sur Os temporal |
 | Sommet du rocher | Apex de la partie pétreuse | Apex of petrous part | repère sur Os temporal |
-| Éminence arquée | Eminence arquée | Arcuate eminence | repère sur Os temporal |
+| Éminence arquée | Éminence arquée | Arcuate eminence | repère sur Os temporal |
 | Tegmen tympani | Tegmen tympani | Tegmen tympani | repère sur Os temporal |
 | Processus mastoïde | Processus mastoïde | Mastoid process | repère sur Os temporal |
 | Os occipital | Os occipital | Occipital bone | Squelette |
 | Protubérance occipitale externe (POE) | Protubérance occipitale externe | External occipital protuberance | repère sur Os occipital |
-| Écaille de l'os occipital | Ecaille de l'os occipital | Squamous part of occipital bone | repère sur Os occipital |
+| Écaille de l'os occipital | Écaille de l'os occipital | Squamous part of occipital bone | repère sur Os occipital |
 | Partie basilaire (basi-occipitale) | Partie basilaire de l'os occipital | Basilar part of occipital bone | repère sur Os occipital |
 | Foramen magnum (foramen occipital) | Foramen magnum | Foramen magnum | repère sur Os occipital |
 | Condyle occipital | Condyle occipital | Occipital condyle | repère sur Os occipital |
 | Canal du nerf hypoglosse | Canal du nerf hypoglosse | Hypoglossal canal | repère sur Os occipital |
 | Os pariétal | Os pariétal | Parietal bone | Squelette |
 | Atlas : arcs antérieur et postérieur, masses latérales | Atlas (C1) | Atlas (C1) | Squelette |
-| Arcs antérieur et postérieur de l'atlas | Arche antérieure de l'atlas | Anterior arch of atlas | repère sur Atlas (C1) |
-| 〃 | Arche postérieure de l'atlas | Posterior arch of atlas | repère sur Atlas (C1) |
+| Arcs antérieur et postérieur de l'atlas | Arc antérieur de l'atlas | Anterior arch of atlas | repère sur Atlas (C1) |
+| 〃 | Arc postérieur de l'atlas | Posterior arch of atlas | repère sur Atlas (C1) |
 | Axis : dent, processus épineux | Axis (C2) | Axis (C2) | Squelette |
 | Dent de l'axis | Dent de l'axis | Dens axis | repère sur Axis (C2) |
 | Faux du cerveau | Faux du cerveau | Falx cerebri | Système nerveux et organes des sens |
@@ -220,6 +220,8 @@ Titre dans la synthèse : « Cours 2: Paroi interne du crâne. », pages 18-29.
 - Diaphragme de la selle turcique
 - Arachnoïde
 - Pie-mère
+- Cavum avasculaire de Merkel
+- Cortex cérébral (comme nappe continue ; seuls les gyri existent, un par un (cours 4))
 - Granulations arachnoïdiennes de Pacchioni
 - Endocrâne, péricrâne
 - Espaces extradural (de Gérard Marchand), sous-dural, sous-arachnoïdien, sous-pial
@@ -862,13 +864,13 @@ Titre dans la synthèse : « Cours 8 (2): L'étage infratentoriel », pages 97-1
 |---|---|---|---|
 | Os occipital | Os occipital | Occipital bone | Squelette |
 | POE | Protubérance occipitale externe | External occipital protuberance | repère sur Os occipital |
-| Écaille de l'os occipital | Ecaille de l'os occipital | Squamous part of occipital bone | repère sur Os occipital |
+| Écaille de l'os occipital | Écaille de l'os occipital | Squamous part of occipital bone | repère sur Os occipital |
 | Foramen magnum | Foramen magnum | Foramen magnum | repère sur Os occipital |
 | Os temporal | Os temporal | Temporal bone | Squelette |
 | Rocher de l'os temporal (faces antérieure et postérieure) | Partie pétreuse de l'os temporal | Petrous part of temporal bone | repère sur Os temporal |
 | 〃 | Surface antérieure de la partie pétreuse | Anterior surface of petrous part | repère sur Os temporal |
 | 〃 | Surface postérieure de la partie pétreuse | Posterior surface of petrous part | repère sur Os temporal |
-| Éminence arquée | Eminence arquée | Arcuate eminence | repère sur Os temporal |
+| Éminence arquée | Éminence arquée | Arcuate eminence | repère sur Os temporal |
 | Os sphénoïde | Os sphénoïde | Sphenoid bone | Squelette |
 | Dos de la selle turcique | Dos de la selle | Dorsum sellae | repère sur Os sphénoïde |
 | Petites ailes du sphénoïde | Petite aile de l'os sphénoïde | Lesser wing | repère sur Os sphénoïde |
@@ -889,6 +891,7 @@ Titre dans la synthèse : « Cours 8 (2): L'étage infratentoriel », pages 97-1
 | 〃 | Pont | Pons | Système nerveux et organes des sens |
 | 〃 | Moelle allongée | Medulla oblongata | Système nerveux et organes des sens |
 | Pédoncules cérébelleux supérieurs | Pédoncule cérébelleux supérieur | Superior cerebellar peduncle | Système nerveux et organes des sens |
+| Espace inter-pédonculaire (d'où sortent les fibres du nerf III) | Fosse interpédonculaire | Interpeduncular fossa | Système nerveux et organes des sens |
 | Nerf III | Nerf oculomoteur (III) | Oculomotor nerve (III) | Système nerveux et organes des sens |
 | Nerf IV | Nerf trochléaire (IV) | Trochlear nerve (IV) | Système nerveux et organes des sens |
 | Nerf V et sa racine motrice | Nerf trijumeau (V) | Trigeminal nerve (V) | Système nerveux et organes des sens |
@@ -918,6 +921,7 @@ Titre dans la synthèse : « Cours 8 (2): L'étage infratentoriel », pages 97-1
 - Veine pétreuse de Dandy
 - Pédoncules cérébelleux inférieurs
 - Valvule de Vieussens
+- Fissure transverse de Bichat
 - Rameau méningé du nerf IV
 - Ganglion trigéminal
 - Nerf intermédiaire (« nerf accessoire XIII de Drivelet »)
@@ -1128,6 +1132,7 @@ Titre dans la synthèse : « Cours 10: Description du cervelet », pages 118-130
 | 4e ventricule (fosse rhomboïde) | Quatrième ventricule | Fourth ventricle | Système nerveux et organes des sens |
 | Aqueduc de Sylvius | Aqueduc du mésencéphale | Aqueduct of midbrain | Système nerveux et organes des sens |
 | Canal épendymaire (partie médullaire seulement) | Canal central | Central canal' | Système nerveux et organes des sens |
+| Espace inter-pédonculaire (d'où sortent les fibres du nerf III) | Fosse interpédonculaire | Interpeduncular fossa | Système nerveux et organes des sens |
 | Nerf III | Nerf oculomoteur (III) | Oculomotor nerve (III) | Système nerveux et organes des sens |
 | Nerf IV | Nerf trochléaire (IV) | Trochlear nerve (IV) | Système nerveux et organes des sens |
 | Nerf V (racines sensitive et motrice) | Nerf trijumeau (V) | Trigeminal nerve (V) | Système nerveux et organes des sens |
@@ -1222,7 +1227,7 @@ Titre dans la synthèse : « Cours 10: Description du cervelet », pages 118-130
 - Petit et grand droits postérieurs, obliques supérieur et inférieur de la tête : Muscle petit droit postérieur de la tête, Muscle grand droit postérieur de la tête, Muscle oblique supérieur de la tête, Muscle oblique inférieur de la tête
 - Aponévrose cervicale superficielle : Lame superficielle du fascia cervical
 - Muqueuse pharyngienne : Nasopharynx, Oropharynx
-- Hypophyse, corps mamillaires, thalamus (pulvinar), épiphyse, corps calleux : Adénohypophyse, Neurohypophyse, Corps mamillaire, Thalamus, Glande pinéale, Corps calleux
+- Hypophyse, hypothalamus, corps mamillaires, thalamus (pulvinar), épiphyse, corps calleux : Adénohypophyse, Neurohypophyse, Hypothalamus, Corps mamillaire, Thalamus, Glande pinéale, Corps calleux
 - Scissure calcarine, corne occipitale du ventricule latéral : Sillon calcarin, Ventricule latéral
 
 ## Noms français modifiés dans l'index
@@ -1281,6 +1286,11 @@ Seules des structures citées par ces cours ont été touchées. Les autres « m
 | Anterior temporal branch | (vide) | Branche temporale antérieure |
 | Posterior temporal branch | (vide) | Branche temporale postérieure |
 | Central canal' | (vide) | Canal central |
+| Anterior arch of atlas | Arche antérieure de l'atlas | Arc antérieur de l'atlas |
+| Posterior arch of atlas | Arche postérieure de l'atlas | Arc postérieur de l'atlas |
+| Squamous part of occipital bone | Ecaille de l'os occipital | Écaille de l'os occipital |
+| Arcuate eminence | Eminence arquée | Éminence arquée |
+| Grey matter of tegmentum of midbrain | Substance grise du toit du mésencéphale | Substance grise du tegmentum mésencéphalique |
 
 ## Correspondances incertaines
 
@@ -1301,4 +1311,6 @@ Seules des structures citées par ces cours ont été touchées. Les autres « m
 - **Lobules digastriques.** Antérieur et postérieur forment un seul maillage, le lobule biventral.
 - **Tubercule du vermis.** Le cours place un « tubercule » entre tuber et pyramide ; l'atlas n'a pas de segment correspondant.
 - **Lobule quadrangulaire.** Le cours emploie ce nom pour le précunéus (artère du lobule quadrangulaire) et pour les lobules du cervelet. Il n'a pas été ajouté comme synonyme du précunéus, pour ne pas le confondre avec les lobules quadrangulaires du cervelet.
+- **Pli courbe.** Le cours 4 écrit « Lobule paracentral, ou pli courbe ». Le pli courbe désigne d'ordinaire le gyrus angulaire : probable erreur de prise de notes. Le terme n'est synonyme d'aucune structure (ni du gyrus angulaire, ni du lobule paracentral).
+- **Circonvolution de l'hippocampe.** Le cours 6 l'identifie à la corne d'Ammon : synonyme de l'hippocampe. T5 reçoit « circonvolution para-hippocampale » (cours 4).
 - **Graphies du cours.** Le cours écrit « corne d'Amon » et « planum de Heschel » ; les synonymes ajoutés gardent « Corne d'Ammon » et la graphie du cours pour Heschel.
