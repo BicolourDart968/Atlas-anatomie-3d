@@ -4690,7 +4690,7 @@ let dl=Tt("dl");for(let[k,l]of[["o","Origine"],["i","Terminaison"],["a","Action"
 // que sur ce que l'on fait dans le mode. Un second appui, un quiz ou un examen rendent l'état d'avant : couches, masquées, annulation,
 // Estomper, caméra. Recentrer y recadre l'encéphale (brFr).
 var brK=null,brS=null;
-function brFr(){let s=Cm([...brK]).getBoundingSphere(new Se);Uc(s.center,s.radius*.9,new C(1,.2,.5).normalize())}
+function brFr(){let b=Cm([...brK]);if(b.isEmpty())return;let s=b.getBoundingSphere(new Se);Uc(s.center,s.radius*.9,new C(1,.2,.5).normalize())}
 async function brTog(){if(brS)return brOff();let nv=Re.find(r=>r.key==="nervous");if(!nv)return;
 let G=Po.groups,b=G.findIndex(g=>In[g[0]][0]==="Brain"),st=brS={lay:Re.map(r=>r.on),hid:new Set(Qn.filter(s=>s.hidden)),nc:Nc.slice(),ti,t:qn.target.clone(),p:_e.position.clone()};
 brK=new Set(nv.structs.filter(s=>{for(let g=s.grp;g>=0;g=G[g][1])if(g===b)return!0;return!1}));
