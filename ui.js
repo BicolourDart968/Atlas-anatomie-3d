@@ -116,6 +116,7 @@ function keys() {
     else if (v) setView(Object.keys(VIEWS)[v[1] - 1]);
     else if (k === "c") mode !== "exam" && toggleLayers();
     else if (k === "d") mode === "explore" && $("#tDissect").click();
+    else if (k === "e") mode === "explore" && $("#tBrain").click();
   });
 }
 
