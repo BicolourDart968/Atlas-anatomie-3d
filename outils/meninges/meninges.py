@@ -97,6 +97,7 @@ BORD_LIBRE_Y, BORD_LIBRE_Z = (1.6000, 1.6025), -.0140
 U_LIBRE = {0: 0., 4: .25, 7: .5, 11: 1.}
 U_ADHERENT = {0: 0., 3 + len(PETROCLINOIDE): .25, 12 + len(PETROCLINOIDE): .5, 25 + len(PETROCLINOIDE): 1.}
 SINUS_DEBUT_Z = -.0395     # sous le crochet du sinus sagittal inférieur (sous le splénium)
+SINUS_FONDU = .006         # le sinus droit descend au confluent d'origine sur ses 6 derniers mm (dans l'os)
 MARGE_OS = .0002           # jeu entre l'extrémité de la dalle et l'os (ou le cervelet) le long du bord adhérent
 FAUX_AVANT = .010          # la faux est relevée jusqu'à 10 mm en avant de l'apex (sa languette y plonge dans le culmen)
 FAUX_TOL = .0001           # un sommet de la faux moins de 0,1 mm sous la tente est déjà relevé (quantification)
@@ -432,7 +433,7 @@ def miroir(pos, nrm, tri):
 def sinus(S, ns, npr):
     """Tube le long de l'arête médiane de la tente (colonne u = 1 de S), du crochet du SSI au confluent."""
     arete = S[-1]                                         # (nv, 3), de l'apex au confluent
-    z = np.linspace(SINUS_DEBUT_Z, CONFLUENT[2] - .0008, ns)
+    z = np.linspace(SINUS_DEBUT_Z, CONFLUENT[2], ns)
     # dessus de la tente sur l'arête et à une demi-largeur du plan médian (plus bas : toit de la tente)
     plan = S[:, :, [0, 2]].reshape(-1, 2)
     yh = S[..., 1].ravel()
@@ -444,6 +445,12 @@ def sinus(S, ns, npr):
         return (yh[i] * w).sum(1) / w.sum(1)
     sol = np.interp(z, arete[::-1, 2], arete[::-1, 1]) + EPAISSEUR / 2 - .0004
     cote = y_tente(np.full(ns, SINUS_LARGEUR / 2), z) + EPAISSEUR / 2 - .0004
+    # derniers SINUS_FONDU mm : le tube quitte l'arête (dégagée de l'os) et plonge dans l'occipital jusqu'au
+    # confluent d'origine, où finissent le sinus sagittal supérieur et les transverses (section centrée dessus)
+    w = np.clip((z - (CONFLUENT[2] + SINUS_FONDU)) / -SINUS_FONDU, 0, 1)
+    w = w * w * (3 - 2 * w)
+    cote = cote + w * (sol - cote)
+    sol = sol + w * (CONFLUENT[1] - SINUS_HAUTEUR / 3 - sol)
     C = np.stack([np.zeros(ns), sol, z], 1)
     T = np.gradient(C, axis=0)
     T /= np.linalg.norm(T, axis=1, keepdims=True)

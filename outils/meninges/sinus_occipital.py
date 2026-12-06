@@ -35,7 +35,7 @@ import meninges as M  # noqa: E402
 NOM = 'Occipital sinus'
 QUALITES = {'models': dict(q=(14, 10, 8), ns=34, np=16), 'lite': dict(q=(12, 10, 8), ns=21, np=10)}
 ORIGINE = np.array([0., 1.585, -.035])     # fosse postérieure, plan médian (départ des rayons)
-CONFLUENT = (0., 1.586, -.0795)            # entre le bout du SSS et celui du sinus droit (1er anneau dedans)
+CONFLUENT = (0., 1.5818, -.0775)           # point de rencontre du SSS, des transverses et du sinus droit (dans l'os)
 ANGLE_HAUT = 266.                          # degrés dans le plan (y, z), 270 = vers l'arrière : haut de la crête
 DEMI_LARGEUR, DEMI_EPAISSEUR, FIN = .0019, .0015, .8
 APPUI = .0002                              # enfoncement visé du tube dans la crête
