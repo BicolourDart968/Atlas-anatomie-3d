@@ -286,6 +286,19 @@ body[data-mode="exam"] #layers { display: none !important; }  /* cocher une couc
 #sheetBody dt { color: var(--text-2); }
 #sheetBody dd { margin: 0; }
 #sheetBody .crumbs { color: var(--text-2); font-size: 12.5px; line-height: 1.4; margin-bottom: 10px; }
+/* Fil d'Ariane cliquable : chaque niveau sélectionne son groupe. Liste des structures d'un groupe, filtrable. */
+#sheetBody .crumbs button { background: none; border: 0; padding: 2px 0; color: inherit; font: inherit; text-align: left;
+  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+#sheetBody .crumbs button:active { color: var(--text); }
+#sheetBody .gcount { color: var(--text-2); font-size: 13.5px; }
+.gfilter { width: 100%; height: 36px; margin: 0 0 6px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--text); font: inherit; font-size: 14px; }
+.glist { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.gitem { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; min-height: 40px; padding: 6px 10px;
+  text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--text); font-size: 14px; }
+.gitem:last-child { border-bottom: 0; }
+.gitem small { color: var(--text-3); font-size: 12px; white-space: nowrap; }
+.gitem:active { background: var(--raised); }
 .links { display: flex; flex-wrap: wrap; gap: 6px; }
 .link { background: var(--raised); border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; font-size: 13.5px; }
 button.link { min-height: 30px; }
@@ -520,6 +533,7 @@ button.link { min-height: 30px; }
       <button class="act" id="aFade" aria-pressed="false" title="Estomper le reste du corps"><svg class="ic"><use href="#i-fade"/></svg><span>Estomper</span></button>
       <button class="act" id="aFocus" title="Centrer la vue sur cette structure"><svg class="ic"><use href="#i-target"/></svg><span>Centrer</span></button>
       <button class="act" id="aOther" title="Passer à la même structure de l'autre côté"><svg class="ic"><use href="#i-flip"/></svg><span>Autre côté</span></button>
+      <button class="act" id="aShowAround" hidden title="Réafficher ce que le dernier isolement a masqué"><svg class="ic"><use href="#i-undo"/></svg><span>Réafficher</span></button>
     </div>
     <div id="sheetBody"></div>
   </section>

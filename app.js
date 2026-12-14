@@ -47,6 +47,7 @@ var $ = (i) => document.querySelector(i),
     if (e != null) n.textContent = e;
     return n;
   },
+  // Accents off, lower case, and the ligatures œ æ spelled out: « œil » finds « Oeil ».
   fold = (i) => i.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(),
   shuffle = (i) => {
     for (let t = i.length - 1; t > 0; t--) {
@@ -307,8 +308,9 @@ function unionBoxes(i) {
   }
   return t;
 }
+// i: one structure or a list of them.
 function frameStructures(i, t = 1.4, hit) {
-  let e = unionBoxes([i]);
+  let e = unionBoxes(Array.isArray(i) ? i : [i]);
   if (e.isEmpty()) return;
   let n = e.getBoundingSphere(new Sphere());
   flyTo(n.center, Math.max(n.radius, 0.01) * t, null, hit);
@@ -1052,9 +1054,12 @@ highlightMaterial.polygonOffsetUnits = -1;
 var highlightGroup = new Group();
 scene.add(highlightGroup);
 var isShown = (i) => (examState.on ? examState.show.has(i) : !i.hidden && (!brainKeep || brainKeep.has(i))),
-  fadeActive = () => !examState.on && fadeOthers && !!selected,
-  isGhosted = (i) => !examState.on && i !== selected && (fadeActive() || layers[i.sys].xray),
-  isPickable = (i) => isShown(i) && !(fadeActive() && i !== selected && i.sys !== selected.sys && i.sys !== 0);
+  // The selection is one structure (selected) or one group (selectedGroup, see "Groups"); fading keeps it and its layers.
+  isSelectedPart = (i) => i === selected || (!!selectedGroup && selectedGroup.members.has(i)),
+  isSelectedLayer = (k) => (selected ? selected.sys === k : !!selectedGroup && selectedGroup.sys.has(k)),
+  fadeActive = () => !examState.on && fadeOthers && (!!selected || !!selectedGroup),
+  isGhosted = (i) => !examState.on && !isSelectedPart(i) && (fadeActive() || layers[i.sys].xray),
+  isPickable = (i) => isShown(i) && !(fadeActive() && !isSelectedPart(i) && !isSelectedLayer(i.sys) && i.sys !== 0);
 function markChunkDirty(i) {
   if (i.chunk) {
     i.chunk.dirty = true;
@@ -1067,10 +1072,13 @@ function markAllChunksDirty() {
   chunksDirty = true;
   requestRender();
 }
-function setHighlight(i) {
+// group: a selectedGroup to highlight instead of a structure (its shown members); without it a group selection ends.
+function setHighlight(i, group = null) {
   selected = i;
+  selectedGroup = group;
   highlightGroup.clear();
   if (i && i.meshes.length) highlightGroup.add(i.meshes[0]);
+  if (group) for (let s of group.members) if (s.meshes.length && isShown(s)) highlightGroup.add(s.meshes[0]);
   chunksDirty = true;
   requestRender();
 }
@@ -1118,7 +1126,7 @@ function updateChunks() {
       t.dirty = false;
     }
     let e = !examState.on && (i || layers[t.sys].xray);
-    t.mesh.visible = !t.empty && !(i && t.sys !== selected.sys && t.sys !== 0);
+    t.mesh.visible = !t.empty && !(i && !isSelectedLayer(t.sys) && t.sys !== 0);
     t.mesh.material = e ? xrayMaterial : t.mat;
     t.mesh.renderOrder = e ? 1 : t.mat.p2ro || 0;
   }
@@ -4722,7 +4730,7 @@ async function setLayer(i, t) {
   i.input.checked = t;
   if (t) await loadLayer(i);
   i.group.visible = i.on && !examState.on;
-  if (!i.on && selected && selected.sys === i.i) deselect();
+  if (!i.on && isSelectedLayer(i.i)) deselect();
   requestRender();
 }
 
@@ -4735,6 +4743,7 @@ function updateHiddenChip() {
   t.hidden = !i || quizState.on;
   t.textContent = `${i} masqu\xE9e${i > 1 ? "s" : ""} \xB7 tout r\xE9afficher`;
   $("#tUndo").disabled = !undoStack.length;
+  $("#aShowAround").hidden = !lastIsolation || !undoStack.includes(lastIsolation);
 }
 function hideStructures(i) {
   let t = i.filter((e) => !e.hidden);
@@ -4745,15 +4754,18 @@ function hideStructures(i) {
     }
     undoStack.push(t);
     if (selected && selected.hidden) deselect();
+    if (selectedGroup) setHighlight(null, selectedGroup);
     updateHiddenChip();
     requestRender();
   }
+  return t.length ? t : null;
 }
 function showStructures(i) {
   for (let t of i) {
     t.hidden = false;
     markChunkDirty(t);
   }
+  if (selectedGroup) setHighlight(null, selectedGroup);
   updateHiddenChip();
   requestRender();
 }
@@ -5172,8 +5184,8 @@ function fillSheet(i) {
   r.textContent = "";
   if (n) r.append(createEl("i", "", n), " \xB7 ");
   r.append(e ? t : "Nom fran\xE7ais indisponible");
+  sheetActions(false);
   $("#aOther").hidden = !i.side;
-  $("#aFade").setAttribute("aria-pressed", fadeOthers);
   let o = $("#sheetBody");
   o.textContent = "";
   let a = createEl("span", "chip"),
@@ -5181,9 +5193,7 @@ function fillSheet(i) {
   c.style.setProperty("--c", LAYER_COLORS[s.key]);
   a.append(c, s.fr);
   o.append(a);
-  let l = [];
-  for (let d = i.grp, g = 0; d >= 0 && g < 5; d = atlasIndex.groups[d][1], g++) l.unshift(displayName(atlasIndex.groups[d][0]));
-  if (l.length) o.append(createEl("p", "crumbs", l.join(" \u203A ")));
+  if (i.grp >= 0) o.append(groupCrumbs(groupPath(i.grp)));
   let u = [];
   if (facts.muscles[t]) u.push(facts.muscles[t]);
   for (let d of Object.keys(facts.rel)) {
@@ -5212,20 +5222,152 @@ function fillSheet(i) {
     if (selected !== i) return;
     let g = d[t];
     if (!g) return;
-    f.append(createEl("h3", "", "Description (Wikip\xE9dia, en anglais)"));
-    let _ = g
-      .split(
-        `
-`,
-      )
-      .map((m) => m.trim())
-      .filter(Boolean);
-    if (_[0] && _[0] === _[0].toUpperCase()) _.shift();
-    for (let m of _) {
-      let p = m.match(/^=+\s*(.+?)\s*=+$/);
-      f.append(p ? createEl("h4", "", p[1]) : createEl("p", "", m));
-    }
+    appendDescription(f, g);
   });
+}
+
+// Description text of data/desc (Wikipédia): title line dropped, == headings == as h4.
+function appendDescription(f, g) {
+  f.append(createEl("h3", "", "Description (Wikip\xE9dia, en anglais)"));
+  let _ = g
+  .split(
+    `
+`,
+  )
+  .map((m) => m.trim())
+  .filter(Boolean);
+  if (_[0] && _[0] === _[0].toUpperCase()) _.shift();
+  for (let m of _) {
+  let p = m.match(/^=+\s*(.+?)\s*=+$/);
+  f.append(p ? createEl("h4", "", p[1]) : createEl("p", "", m));
+  }
+}
+
+// ---- Groups of the hierarchy (atlasIndex.groups) as one selection. A group stands for every structure below it, in every layer but
+// the region and reference outlines. Selecting one loads the layers it needs (as selectStructure does), highlights its shown
+// structures (setHighlight with a group), frames them and opens a group sheet: names, path (clickable, like the breadcrumbs of a
+// structure sheet), description, count and the list of its structures, each opening its own sheet. The sheet's buttons isolate the
+// group (through hideStructures, so Annuler works), fade the rest (fadeOthers, through isSelectedPart), frame it, and « Réafficher »
+// brings back what the last isolation hid (lastIsolation, one batch of undoStack; also after isolating a structure). A group with no
+// structure is never offered.
+var groupMembersCache = null,
+  selectedGroup = null,
+  lastIsolation = null;
+function groupMembers(g) {
+  if (!groupMembersCache) {
+    let G = atlasIndex.groups;
+    groupMembersCache = G.map(() => []);
+    for (let st of structures) {
+      if (/^(regions|reference)$/.test(layers[st.sys].key)) continue;
+      for (let k = st.grp; k >= 0; k = G[k][1]) groupMembersCache[k].push(st);
+    }
+  }
+  return groupMembersCache[g];
+}
+// Group indices from the root down to g.
+function groupPath(g) {
+  let path = [];
+  for (let k = g; k >= 0; k = atlasIndex.groups[k][1]) path.unshift(k);
+  return path;
+}
+// Breadcrumbs: the closest five levels, each a button that selects its group.
+function groupCrumbs(path) {
+  let p = createEl("p", "crumbs");
+  path.slice(-5).forEach((k, j) => {
+    if (j) p.append(" \u203A ");
+    let b = createEl("button", "", displayName(atlasIndex.groups[k][0]));
+    b.title = "Sélectionner tout le groupe";
+    b.onclick = () => selectGroup(k, { focus: true });
+    p.append(b);
+  });
+  return p;
+}
+async function selectGroup(g, opts = {}) {
+  let members = groupMembers(g);
+  if (!members.length) return;
+  if (brainKeep && !members.every((s) => brainKeep.has(s))) leaveBrain();
+  let sys = new Set(members.map((s) => s.sys)),
+    need = [...sys].map((k) => layers[k]).filter((l) => !l.on || l.state !== "on");
+  if (need.length) {
+    toast(`Chargement : ${need.map((l) => l.fr).join(", ")}\u2026`, 6e4);
+    try {
+      await Promise.all(need.map((l) => setLayer(l, true)));
+    } finally {
+      toast("");
+    }
+  }
+  markedLandmark = null;
+  landmarkMarker.visible = false;
+  $("#mark").hidden = true;
+  setHighlight(null, { g, members: new Set(members), sys });
+  fillGroupSheet(g);
+  if (opts.focus) frameGroup(members);
+}
+// Seen from the side, a left+right group spans the whole chest: frame only the side facing the camera.
+function frameGroup(members) {
+  let d = camera.position.clone().sub(controls.target),
+    near = d.x > 0 ? 1 : 2,
+    one = members.filter((s) => s.side !== 3 - near);
+  frameStructures(Math.abs(d.x) > Math.abs(d.z) && one.length ? one : members);
+}
+// The sheet's buttons for a structure or a group: no Masquer nor Autre côté for a group, Centrer becomes Cadrer.
+function sheetActions(group) {
+  $("#aHide").hidden = group;
+  if (group) $("#aOther").hidden = true;
+  $("#aIsolate").title = group ? "Masquer tout ce qui n'est pas dans le groupe" : "Masquer tout le reste";
+  $("#aFocus").querySelector("span").textContent = group ? "Cadrer" : "Centrer";
+  $("#aFocus").title = group ? "Cadrer le groupe" : "Centrer la vue sur cette structure";
+  $("#aFade").setAttribute("aria-pressed", fadeOthers);
+  updateHiddenChip();
+}
+function fillGroupSheet(g) {
+  requestRender();
+  let [en, fr, la] = names[atlasIndex.groups[g][0]],
+    members = groupMembers(g);
+  $("#sheet").hidden = false;
+  $("#sName").textContent = fr || en;
+  let sub = $("#sSub");
+  sub.textContent = "";
+  if (la) sub.append(createEl("i", "", la), " \xB7 ");
+  sub.append(fr ? en : "Nom fran\xE7ais indisponible");
+  sheetActions(true);
+  let o = $("#sheetBody");
+  o.textContent = "";
+  o.append(createEl("span", "chip", "Groupe"));
+  let path = groupPath(g);
+  if (path.length > 1) o.append(groupCrumbs(path.slice(0, -1)));
+  let lays = [...new Set(members.map((s) => layers[s.sys]))];
+  o.append(createEl("p", "gcount", `${members.length} structure${members.length > 1 ? "s" : ""} \xB7 ${lays.map((l) => l.fr).join(", ")}`));
+  let desc = createEl("div");
+  o.append(desc);
+  Promise.all(lays.map((l) => loadDescriptions(l.desc || l.key))).then((all) => {
+    let d = all.map((x) => x[en]).find(Boolean);
+    if (d && selectedGroup && selectedGroup.g === g) appendDescription(desc, d);
+  });
+  o.append(createEl("h3", "", `Structures incluses (${members.length})`));
+  let list = createEl("div", "glist"),
+    rows = members
+      .map((st) => {
+        let b = createEl("button", "gitem", structureLabel(st));
+        b.append(createEl("small", "", layers[st.sys].fr));
+        b.dataset.k = fold(structureLabel(st) + " " + names[st.n].join(" "));
+        b.onclick = () => selectStructure(st, { focus: true });
+        return b;
+      })
+      .sort((a, b) => a.textContent.localeCompare(b.textContent, "fr"));
+  if (rows.length > 12) {
+    let q = createEl("input", "gfilter");
+    q.type = "search";
+    q.placeholder = "Filtrer la liste\u2026";
+    q.setAttribute("aria-label", "Filtrer les structures du groupe");
+    q.oninput = () => {
+      let w = fold(q.value.trim()).split(/\s+/).filter(Boolean);
+      for (let b of rows) b.hidden = !w.every((x) => b.dataset.k.includes(x));
+    };
+    o.append(q);
+  }
+  list.append(...rows);
+  o.append(list);
 }
 
 // ---- Picking: zoom focus, raycast, tap on the 3D view.
@@ -5544,10 +5686,20 @@ function wireUi() {
   };
   $("#aHide").onclick = () => selected && hideStructures([selected]);
   $("#aIsolate").onclick = () => {
-    if (!selected) return;
-    let e = selected;
-    hideStructures(structures.filter((n) => n !== e && n.meshes.length && layers[n.sys].on));
-    frameStructures(e);
+    if (!selected && !selectedGroup) return;
+    let keep = selected ? new Set([selected]) : selectedGroup.members;
+    lastIsolation = hideStructures(structures.filter((n) => !keep.has(n) && n.meshes.length && layers[n.sys].on)) || lastIsolation;
+    updateHiddenChip();
+    frameStructures([...keep]);
+  };
+  // Out of the last isolation only: what it hid comes back, other hidden structures stay hidden.
+  $("#aShowAround").onclick = () => {
+    let k = undoStack.indexOf(lastIsolation);
+    if (k < 0) return;
+    undoStack.splice(k, 1);
+    showStructures(lastIsolation.filter((s) => s.hidden));
+    lastIsolation = null;
+    updateHiddenChip();
   };
   $("#aFade").onclick = () => {
     fadeOthers = !fadeOthers;
@@ -5556,7 +5708,7 @@ function wireUi() {
     markAllChunksDirty();
     updateHiddenChip();
   };
-  $("#aFocus").onclick = () => selected && frameStructures(selected);
+  $("#aFocus").onclick = () => (selected || selectedGroup) && (selected ? frameStructures(selected) : frameGroup([...selectedGroup.members]));
   $("#aOther").onclick = () => {
     if (!selected) return;
     let e = structures.find((n) => n.n === selected.n && n.sys === selected.sys && n.side && n.side !== selected.side);
@@ -6416,12 +6568,7 @@ async function toggleBrain() {
       t: controls.target.clone(),
       p: camera.position.clone(),
     });
-  brainKeep = new Set(
-    nv.structs.filter((s) => {
-      for (let g = s.grp; g >= 0; g = G[g][1]) if (g === b) return true;
-      return false;
-    }),
-  );
+  brainKeep = new Set(groupMembers(b).filter((s) => s.sys === nv.i));
   $("#tBrain").setAttribute("aria-pressed", true);
   if (selected && !brainKeep.has(selected)) deselect();
   for (let r of layers) {
