@@ -46,6 +46,195 @@
     "Long head of triceps brachii.l": {"os": "Ulna.l", "vers": [0, 1, 0]},
     "Short head of biceps brachii.l": "Radial tuberosity"
    }
+  },
+  {
+   "id": "genou-flexion",
+   "fr": "Flexion du genou",
+   "articulation": "Genou",
+   "axe": {
+    "de": "Medial epicondyle of femur",
+    "a": "Lateral epicondyle of femur",
+    "decalage": [0, -0.003, 0.003]
+   },
+   "amplitude": [0, 135],
+   "phases": [["Fléchir", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "os": ["Tibia.l", "Fibula.l", "Patella.l", "Calcaneus.l", "Cuboid bone.l", "Distal phalanx of fifth finger of foot.l", "Distal phalanx of first finger of foot.l", "Distal phalanx of fourth finger of foot.l", "Distal phalanx of second finger of foot.l", "Distal phalanx of third finger of foot.l", "Fifth metatarsal bone.l", "First metatarsal bone.l", "Fourth metatarsal bone.l", "Intermediate cuneiform bone.l", "Lateral cuneiform bone.l", "Medial cuneiform bone.l", "Middle phalanx of fifth finger of foot.l", "Middle phalanx of fourth finger of foot.l", "Middle phalanx of second finger of foot.l", "Middle phalanx of third finger of foot.l", "Navicular bone.l", "Proximal phalanx of fifth finger of foot.l", "Proximal phalanx of first finger of foot.l", "Proximal phalanx of fourth finger of foot.l", "Proximal phalanx of second finger of foot.l", "Proximal phalanx of third finger of foot.l", "Second metatarsal bone.l", "Sesamoid bones of foot.l", "Talus.l", "Third metatarsal bone.l"],
+   "region": ["Bones of lower limb", "Muscular system of lower limb"],
+   "moteurs": ["Long head of biceps femoris.l", "Short head of biceps femoris.l", "Semitendinosus muscle.l", "Semimembranosus muscle.l"],
+   "synergistes": ["Gracilis muscle.l", "Sartorius muscle.l", "Popliteus muscle.l", "Lateral head of gastrocnemius.l", "Medial head of gastrocnemius.l", "Plantaris muscle.l"],
+   "antagonistes": ["Rectus femoris muscle.l", "Vastus lateralis muscle.l", "Vastus medialis muscle.l", "Vastus intermedius muscle.l"],
+   "terminaisons": {
+    "Rectus femoris muscle.l": {"os": "Patella.l", "vers": [0, 1, 0]},
+    "Vastus lateralis muscle.l": {"os": "Patella.l", "vers": [0, 1, 0]},
+    "Vastus medialis muscle.l": {"os": "Patella.l", "vers": [0, 1, 0]},
+    "Vastus intermedius muscle.l": {"os": "Patella.l", "vers": [0, 1, 0]},
+    "Lateral head of gastrocnemius.l": {"os": "Calcaneus.l", "vers": [0, 0, -1]},
+    "Medial head of gastrocnemius.l": {"os": "Calcaneus.l", "vers": [0, 0, -1]}
+   },
+   "secondaire": {
+    "facteur": 0.6,
+    "decalage": [0, 0.005, 0.011],
+    "os": ["Patella.l"],
+    "muscles": ["Rectus femoris muscle.l", "Vastus lateralis muscle.l", "Vastus medialis muscle.l", "Vastus intermedius muscle.l"]
+   }
+  },
+  {
+   "id": "genou-extension",
+   "fr": "Extension du genou",
+   "articulation": "Genou",
+   "axe": {
+    "de": "Medial epicondyle of femur",
+    "a": "Lateral epicondyle of femur",
+    "decalage": [0, -0.003, 0.003]
+   },
+   "amplitude": [135, 0],
+   "phases": [["Étendre", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "os": ["Tibia.l", "Fibula.l", "Patella.l", "Calcaneus.l", "Cuboid bone.l", "Distal phalanx of fifth finger of foot.l", "Distal phalanx of first finger of foot.l", "Distal phalanx of fourth finger of foot.l", "Distal phalanx of second finger of foot.l", "Distal phalanx of third finger of foot.l", "Fifth metatarsal bone.l", "First metatarsal bone.l", "Fourth metatarsal bone.l", "Intermediate cuneiform bone.l", "Lateral cuneiform bone.l", "Medial cuneiform bone.l", "Middle phalanx of fifth finger of foot.l", "Middle phalanx of fourth finger of foot.l", "Middle phalanx of second finger of foot.l", "Middle phalanx of third finger of foot.l", "Navicular bone.l", "Proximal phalanx of fifth finger of foot.l", "Proximal phalanx of first finger of foot.l", "Proximal phalanx of fourth finger of foot.l", "Proximal phalanx of second finger of foot.l", "Proximal phalanx of third finger of foot.l", "Second metatarsal bone.l", "Sesamoid bones of foot.l", "Talus.l", "Third metatarsal bone.l"],
+   "region": ["Bones of lower limb", "Muscular system of lower limb"],
+   "moteurs": ["Rectus femoris muscle.l", "Vastus lateralis muscle.l", "Vastus medialis muscle.l", "Vastus intermedius muscle.l"],
+   "synergistes": [],
+   "antagonistes": ["Long head of biceps femoris.l", "Short head of biceps femoris.l", "Semitendinosus muscle.l", "Semimembranosus muscle.l"],
+   "terminaisons": {
+    "Rectus femoris muscle.l": {"os": "Patella.l", "vers": [0, 1, 0]},
+    "Vastus lateralis muscle.l": {"os": "Patella.l", "vers": [0, 1, 0]},
+    "Vastus medialis muscle.l": {"os": "Patella.l", "vers": [0, 1, 0]},
+    "Vastus intermedius muscle.l": {"os": "Patella.l", "vers": [0, 1, 0]},
+    "Lateral head of gastrocnemius.l": {"os": "Calcaneus.l", "vers": [0, 0, -1]},
+    "Medial head of gastrocnemius.l": {"os": "Calcaneus.l", "vers": [0, 0, -1]}
+   },
+   "secondaire": {
+    "facteur": 0.6,
+    "decalage": [0, 0.005, 0.011],
+    "os": ["Patella.l"],
+    "muscles": ["Rectus femoris muscle.l", "Vastus lateralis muscle.l", "Vastus medialis muscle.l", "Vastus intermedius muscle.l"]
+   }
+  },
+  {
+   "id": "cheville-flexion-dorsale",
+   "fr": "Flexion dorsale de la cheville",
+   "articulation": "Cheville",
+   "axe": {
+    "de": "Lateral malleolus",
+    "a": "Medial malleolus",
+    "decalage": [0.003, 0.003, 0.011]
+   },
+   "amplitude": [0, 20],
+   "phases": [["Relever le pied", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "os": ["Calcaneus.l", "Cuboid bone.l", "Distal phalanx of fifth finger of foot.l", "Distal phalanx of first finger of foot.l", "Distal phalanx of fourth finger of foot.l", "Distal phalanx of second finger of foot.l", "Distal phalanx of third finger of foot.l", "Fifth metatarsal bone.l", "First metatarsal bone.l", "Fourth metatarsal bone.l", "Intermediate cuneiform bone.l", "Lateral cuneiform bone.l", "Medial cuneiform bone.l", "Middle phalanx of fifth finger of foot.l", "Middle phalanx of fourth finger of foot.l", "Middle phalanx of second finger of foot.l", "Middle phalanx of third finger of foot.l", "Navicular bone.l", "Proximal phalanx of fifth finger of foot.l", "Proximal phalanx of first finger of foot.l", "Proximal phalanx of fourth finger of foot.l", "Proximal phalanx of second finger of foot.l", "Proximal phalanx of third finger of foot.l", "Second metatarsal bone.l", "Sesamoid bones of foot.l", "Talus.l", "Third metatarsal bone.l"],
+   "region": ["Bones of lower limb", "Muscular system of lower limb"],
+   "moteurs": ["Tibialis anterior muscle.l", "Extensor digitorum longus.l", "Extensor hallucis longus.l", "Fibularis tertius muscle.l"],
+   "synergistes": [],
+   "antagonistes": ["Lateral head of gastrocnemius.l", "Medial head of gastrocnemius.l", "Soleus muscle.l"],
+   "terminaisons": {
+    "Lateral head of gastrocnemius.l": {"os": "Calcaneus.l", "vers": [0, 0, -1]},
+    "Medial head of gastrocnemius.l": {"os": "Calcaneus.l", "vers": [0, 0, -1]},
+    "Soleus muscle.l": {"os": "Calcaneus.l", "vers": [0, 0, -1]}
+   }
+  },
+  {
+   "id": "cheville-flexion-plantaire",
+   "fr": "Flexion plantaire de la cheville",
+   "articulation": "Cheville",
+   "axe": {
+    "de": "Medial malleolus",
+    "a": "Lateral malleolus",
+    "decalage": [0.003, 0.003, 0.011]
+   },
+   "amplitude": [0, 45],
+   "phases": [["Pointer le pied", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "os": ["Calcaneus.l", "Cuboid bone.l", "Distal phalanx of fifth finger of foot.l", "Distal phalanx of first finger of foot.l", "Distal phalanx of fourth finger of foot.l", "Distal phalanx of second finger of foot.l", "Distal phalanx of third finger of foot.l", "Fifth metatarsal bone.l", "First metatarsal bone.l", "Fourth metatarsal bone.l", "Intermediate cuneiform bone.l", "Lateral cuneiform bone.l", "Medial cuneiform bone.l", "Middle phalanx of fifth finger of foot.l", "Middle phalanx of fourth finger of foot.l", "Middle phalanx of second finger of foot.l", "Middle phalanx of third finger of foot.l", "Navicular bone.l", "Proximal phalanx of fifth finger of foot.l", "Proximal phalanx of first finger of foot.l", "Proximal phalanx of fourth finger of foot.l", "Proximal phalanx of second finger of foot.l", "Proximal phalanx of third finger of foot.l", "Second metatarsal bone.l", "Sesamoid bones of foot.l", "Talus.l", "Third metatarsal bone.l"],
+   "region": ["Bones of lower limb", "Muscular system of lower limb"],
+   "moteurs": ["Lateral head of gastrocnemius.l", "Medial head of gastrocnemius.l", "Soleus muscle.l"],
+   "synergistes": ["Plantaris muscle.l"],
+   "antagonistes": ["Tibialis anterior muscle.l", "Extensor digitorum longus.l", "Extensor hallucis longus.l", "Fibularis tertius muscle.l"],
+   "terminaisons": {
+    "Lateral head of gastrocnemius.l": {"os": "Calcaneus.l", "vers": [0, 0, -1]},
+    "Medial head of gastrocnemius.l": {"os": "Calcaneus.l", "vers": [0, 0, -1]},
+    "Soleus muscle.l": {"os": "Calcaneus.l", "vers": [0, 0, -1]}
+   }
+  },
+  {
+   "id": "epaule-flexion",
+   "fr": "Flexion de l'épaule",
+   "articulation": "Épaule",
+   "axe": {
+    "centre": [0.1492, 1.3683, -0.0376],
+    "direction": [-1, 0, 0]
+   },
+   "amplitude": [0, 120],
+   "phases": [["Lever le bras en avant", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "os": ["Humerus.l", "Radius.l", "Ulna.l", "Capitate bone.l", "Distal phalanx of fifth finger of hand.l", "Distal phalanx of first finger of hand.l", "Distal phalanx of fourth finger of hand.l", "Distal phalanx of second finger of hand.l", "Distal phalanx of third finger of hand.l", "Fifth metacarpal bone.l", "First metacarpal bone.l", "Fourth metacarpal bone.l", "Hamate bone.l", "Lunate bone.l", "Middle phalanx of fifth finger of hand.l", "Middle phalanx of fourth finger of hand.l", "Middle phalanx of second finger of hand.l", "Middle phalanx of third finger of hand.l", "Pisiform bone.l", "Proximal phalanx of fifth finger of hand.l", "Proximal phalanx of first finger of hand.l", "Proximal phalanx of fourth finger of hand.l", "Proximal phalanx of second finger of hand.l", "Proximal phalanx of third finger of hand.l", "Scaphoid bone.l", "Second metacarpal bone.l", "Third metacarpal bone.l", "Trapezium bone.l", "Trapezoid bone.l", "Triquetrum bone.l"],
+   "region": ["Bones of upper limb", "Muscular system of upper limb", "Pectoralis major muscle", "Hypaxial muscles of back"],
+   "moteurs": ["Clavicular part of deltoid muscle.l", "Clavicular head of pectoralis major muscle.l", "Coracobrachialis muscle.l"],
+   "synergistes": ["Long head of biceps brachii.l", "Short head of biceps brachii.l"],
+   "antagonistes": ["Latissimus dorsi muscle.l", "Teres major muscle.l", "Long head of triceps brachii.l"],
+   "terminaisons": {
+    "Latissimus dorsi muscle.l": [0.18, 1.31, -0.01],
+    "Teres major muscle.l": [0.175, 1.3, -0.015],
+    "Sternocostal head of pectoralis major muscle.l": [0.19, 1.31, -0.005]
+   },
+   "origines": {
+    "Sternocostal head of pectoralis major muscle.l": [0.02, 1.3, 0.1]
+   }
+  },
+  {
+   "id": "epaule-abduction",
+   "fr": "Abduction de l'épaule",
+   "articulation": "Épaule",
+   "axe": {
+    "centre": [0.1492, 1.3683, -0.0376],
+    "direction": [0, 0, 1]
+   },
+   "amplitude": [0, 120],
+   "phases": [["Écarter le bras", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "os": ["Humerus.l", "Radius.l", "Ulna.l", "Capitate bone.l", "Distal phalanx of fifth finger of hand.l", "Distal phalanx of first finger of hand.l", "Distal phalanx of fourth finger of hand.l", "Distal phalanx of second finger of hand.l", "Distal phalanx of third finger of hand.l", "Fifth metacarpal bone.l", "First metacarpal bone.l", "Fourth metacarpal bone.l", "Hamate bone.l", "Lunate bone.l", "Middle phalanx of fifth finger of hand.l", "Middle phalanx of fourth finger of hand.l", "Middle phalanx of second finger of hand.l", "Middle phalanx of third finger of hand.l", "Pisiform bone.l", "Proximal phalanx of fifth finger of hand.l", "Proximal phalanx of first finger of hand.l", "Proximal phalanx of fourth finger of hand.l", "Proximal phalanx of second finger of hand.l", "Proximal phalanx of third finger of hand.l", "Scaphoid bone.l", "Second metacarpal bone.l", "Third metacarpal bone.l", "Trapezium bone.l", "Trapezoid bone.l", "Triquetrum bone.l"],
+   "region": ["Bones of upper limb", "Muscular system of upper limb", "Pectoralis major muscle", "Hypaxial muscles of back"],
+   "moteurs": ["Acromial part of deltoid muscle.l", "Supraspinatus muscle.l"],
+   "synergistes": [],
+   "antagonistes": ["Latissimus dorsi muscle.l", "Teres major muscle.l", "Sternocostal head of pectoralis major muscle.l"],
+   "terminaisons": {
+    "Latissimus dorsi muscle.l": [0.18, 1.31, -0.01],
+    "Teres major muscle.l": [0.175, 1.3, -0.015],
+    "Sternocostal head of pectoralis major muscle.l": [0.19, 1.31, -0.005]
+   },
+   "origines": {
+    "Sternocostal head of pectoralis major muscle.l": [0.02, 1.3, 0.1]
+   }
+  },
+  {
+   "id": "hanche-flexion",
+   "fr": "Flexion de la hanche",
+   "articulation": "Hanche",
+   "axe": {
+    "centre": [0.0826, 0.8591, -0.0058],
+    "direction": [-1, 0, 0]
+   },
+   "amplitude": [0, 90],
+   "phases": [["Fléchir la cuisse", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "os": ["Femur.l", "Tibia.l", "Fibula.l", "Patella.l", "Calcaneus.l", "Cuboid bone.l", "Distal phalanx of fifth finger of foot.l", "Distal phalanx of first finger of foot.l", "Distal phalanx of fourth finger of foot.l", "Distal phalanx of second finger of foot.l", "Distal phalanx of third finger of foot.l", "Fifth metatarsal bone.l", "First metatarsal bone.l", "Fourth metatarsal bone.l", "Intermediate cuneiform bone.l", "Lateral cuneiform bone.l", "Medial cuneiform bone.l", "Middle phalanx of fifth finger of foot.l", "Middle phalanx of fourth finger of foot.l", "Middle phalanx of second finger of foot.l", "Middle phalanx of third finger of foot.l", "Navicular bone.l", "Proximal phalanx of fifth finger of foot.l", "Proximal phalanx of first finger of foot.l", "Proximal phalanx of fourth finger of foot.l", "Proximal phalanx of second finger of foot.l", "Proximal phalanx of third finger of foot.l", "Second metatarsal bone.l", "Sesamoid bones of foot.l", "Talus.l", "Third metatarsal bone.l"],
+   "region": ["Bones of lower limb", "Muscular system of lower limb", "Lumbar vertebrae"],
+   "moteurs": ["Psoas major.l", "Iliacus muscle.l", "Rectus femoris muscle.l"],
+   "synergistes": ["Sartorius muscle.l", "Tensor fasciae latae.l", "Pectineus muscle.l", "Adductor longus.l"],
+   "antagonistes": ["Gluteus maximus muscle.l", "Long head of biceps femoris.l", "Semitendinosus muscle.l", "Semimembranosus muscle.l"],
+   "terminaisons": {
+    "Tensor fasciae latae.l": "Tubercle of iliotibial tract"
+   }
+  },
+  {
+   "id": "oeil-abduction",
+   "fr": "Abduction de l'œil",
+   "articulation": "Œil",
+   "axe": {
+    "centre": [0.0305, 1.5907, 0.0633],
+    "direction": [0, 1, 0]
+   },
+   "amplitude": [0, 45],
+   "phases": [["Regarder en dehors", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "os": ["Anterior chamber of eyeball.l", "Anterior segment of eyeball.l", "Cornea.l", "Iris.l", "Lens.l", "Posterior segment of eyeball.l", "Retina.l", "Sclera.l", "Vitreous body.l", "Zonular fibres.l"],
+   "region": ["Extra-ocular muscles", "Eyeball", "Bones of cranium"],
+   "moteurs": ["Lateral rectus muscle.l"],
+   "synergistes": [],
+   "antagonistes": ["Medial rectus muscle.l"]
   }
  ],
  "aide": "axe : deux repères de data/index.json (de → a, côté gauche) avec un décalage en mètres, ou un centre [x, y, z] et une direction. Angle positif = rotation directe autour de l'axe. Les centres numériques sont ajustés sur les maillages (sphère de la tête humérale, de la tête fémorale, du bulbe) : les repères nommés sont des positions d'étiquette, à quelques cm de l'os."
