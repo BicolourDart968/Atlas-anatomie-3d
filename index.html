@@ -387,6 +387,14 @@ button.link { min-height: 30px; }
 .mvcard dd { margin: 0; }
 .mvcard .en { color: var(--text-3); font-size: 12px; }
 .mvcard .btn { margin-top: 8px; }
+.mvqtop { display: flex; justify-content: space-between; color: var(--text-2); font-size: 12.5px; }
+.mvprompt { font: 600 18px/1.25 var(--display); margin: 6px 0 10px; }
+.mvprompt small { display: block; font: 400 13px var(--body); color: var(--text-2); margin-top: 4px; }
+.mvqbtns { display: flex; gap: 6px; }
+.mvchoices { display: grid; gap: 6px; }
+.mvchoices .btn { justify-content: flex-start; text-align: left; }
+.mvchoices .btn.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 25%, var(--surface)); }
+.mvchoices .btn.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 25%, var(--surface)); }
 body[data-mode="motion"] #hiddenChip { display: none !important; }
 /* Téléphone couché : la scène est basse, les feuilles peuvent en prendre une plus grande part (cf recentre le modèle au-dessus). */
 @media (max-width: 899px) and (max-height: 480px) {
@@ -618,6 +626,7 @@ body[data-mode="motion"] #hiddenChip { display: none !important; }
     <button class="opt" data-mode="find"><svg class="ic"><use href="#i-target"/></svg><span><b>Localiser</b><small>Un nom est donné, touchez la structure sur le modèle.</small></span></button>
     <button class="opt" data-mode="name"><svg class="ic"><use href="#i-tag"/></svg><span><b>Nommer</b><small>Une structure est mise en évidence, choisissez son nom.</small></span></button>
     <button class="opt" data-mode="fiche"><svg class="ic"><use href="#i-cards"/></svg><span><b>Fiches musculaires</b><small>Origine, terminaison, action et innervation des muscles du TP.</small></span></button>
+    <button class="opt" data-mode="motion"><svg class="ic"><use href="#i-motion"/></svg><span><b>Mouvements</b><small>Touchez les muscles qui font un mouvement, ou trouvez le mouvement d'un muscle.</small></span></button>
   </section>
   <section data-pane="exam">
     <div class="phead"><h2>Examen de dissection</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>

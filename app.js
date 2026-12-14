@@ -6436,6 +6436,11 @@ function initCourse(c) {
   rs.onchange();
 }
 async function startQuizFromMenu(m) {
+  if (m === "motion") {
+    closeOverlays();
+    leaveMotion();
+    return enterMotion({ quiz: true });
+  }
   leaveBrain();
   let j = $("#qTheme").value,
     t = course && j !== "" ? course.themes[+j] : null;
@@ -6666,7 +6671,7 @@ var MV_COLORS = { moteur: "#ffb21f", synergiste: "#38b6ff", antagoniste: "#b48cf
   MV_SLOTS = 24,
   MV_DURATION = 4500,
   motionU = { mvR: { value: new Matrix4() }, mvR2: { value: new Matrix4() }, mvC: { value: new Float32Array(MV_SLOTS * 4) } },
-  motion = { on: false, ready: false, playing: false, t: 0, mv: null, defs: null, saved: null, card: null, cache: new Map() },
+  motion = { on: false, ready: false, playing: false, t: 0, mv: null, defs: null, saved: null, quiz: null, card: null, cache: new Map() },
   motionKeep = null,
   motionZero = null,
   motionData = null;
@@ -7003,7 +7008,7 @@ async function enterMotion(opts = {}) {
     t: controls.target.clone(),
     p: camera.position.clone(),
   };
-  Object.assign(motion, { on: true, ready: false, playing: false, card: null, b: null, mv: null });
+  Object.assign(motion, { on: true, ready: false, playing: false, quiz: null, card: null, b: null, mv: null });
   fadeOthers = false;
   for (let s of structures) s.hidden = false;
   undoStack.length = 0;
@@ -7032,12 +7037,15 @@ async function enterMotion(opts = {}) {
     list.append(c);
   }
   setMotionDefine(true);
-  await motionSelect(opts.id || motion.defs[0].id);
+  if (opts.quiz) motionQuizStart();
+  else await motionSelect(opts.id || motion.defs[0].id);
 }
 function leaveMotion() {
   if (!motion.on) return;
-  let s = motion.saved;
-  Object.assign(motion, { on: false, ready: false, playing: false, card: null, b: null, mv: null });
+  let q = motion.quiz,
+    s = motion.saved;
+  Object.assign(motion, { on: false, ready: false, playing: false, quiz: null, card: null, b: null, mv: null });
+  clearTimeout(q && q.timer);
   motionKeep = null;
   motionU.mvR.value.identity();
   motionU.mvR2.value.identity();
@@ -7057,6 +7065,7 @@ function leaveMotion() {
   updateHiddenChip();
   viewOffset = -1;
   camGo(s.t, s.p);
+  if (q && quizState.total) toast(`Score : ${quizState.score} sur ${quizState.total}`, 4e3);
 }
 // Loads the layers of a movement (skeleton, muscles; the nervous layer for the eyeball), switches the others off, builds it.
 async function motionSelect(id, opts = {}) {
@@ -7100,6 +7109,7 @@ async function motionSelect(id, opts = {}) {
   updateHiddenChip();
   motion.ready = true;
   if (!opts.keepCamera) motionFrame();
+  if (motion.quiz) return;
   motionPanel();
   motionSeek(0);
   motion.playing = !opts.paused;
@@ -7128,9 +7138,9 @@ function motionSeek(t) {
       rate = (motionLength(b, m, dA) - motionLength(b, m, dB)) / m.L0 / span;
     m.now = sh;
     m.state = Math.abs(rate) < 0.02 ? "maintient" : rate < 0 ? "se raccourcit" : "s'allonge";
-    motionTint(m, 0.3 + 0.6 * Math.min(1, Math.max(0, sh) / m.peak));
+    if (!motion.quiz) motionTint(m, 0.3 + 0.6 * Math.min(1, Math.max(0, sh) / m.peak));
   }
-  motionPanelUpdate(deg);
+  if (!motion.quiz) motionPanelUpdate(deg);
   requestRender();
 }
 // Called by the render loop: advances the timeline while playing.
@@ -7180,6 +7190,7 @@ function motionPanel() {
     mv = b.mv,
     main = $("#mvMain");
   main.textContent = "";
+  $("#mvList").hidden = false;
   $("#mvTitle").textContent = mv.fr;
   let tl = createEl("div", "mvtl"),
     play = createEl("button", "iconb");
@@ -7308,8 +7319,145 @@ function motionCard(st) {
 // Tap on the 3D view in the mode.
 function motionTap(st) {
   if (!motion.ready) return;
+  if (motion.quiz) return motionQuizTap(st);
   if (st && layers[st.sys].key === "muscular") motionCard(st);
   else if (motion.card) $("#mvMain .mvcard .btn")?.click();
+}
+
+// ---- Quiz Mouvements (« Test me »): two kinds of question, alternated. « Touchez tous les muscles qui font ce mouvement »: the
+// movement plays without colours, each prime mover touched turns its colour (0 sur N trouvés), a synergist is a bonus, anything else
+// an error; 3 errors or « Montrer » show the answer. « Quel mouvement fait ce muscle ? »: a prime mover is lit, 4 movements to pick
+// from. Score in quizState (score, total), toasted when the mode is left.
+function motionQuizStart() {
+  motion.quiz = { n: 0 };
+  Object.assign(quizState, { mode: "mouvements", score: 0, total: 0 });
+  motionQuizNext();
+}
+async function motionQuizNext() {
+  let q = motion.quiz;
+  if (!q || !motion.on) return;
+  clearTimeout(q.timer);
+  q.n++;
+  q.kind = q.n % 2 ? "find" : "which";
+  q.lock = false;
+  q.errors = 0;
+  q.found = new Set();
+  q.bonus = new Set();
+  let defs = motion.defs.filter((d) => d.moteurs.length);
+  q.mv = defs[Math.floor(Math.random() * defs.length)];
+  $("#mvTitle").textContent = "Quiz \xB7 Mouvements";
+  motionU.mvC.value.fill(0);
+  await motionSelect(q.mv.id, { paused: true });
+  if (motion.quiz !== q) return;
+  let b = motion.b,
+    movers = b.muscles.filter((m) => m.role === "moteur");
+  if (!movers.length) return motionQuizNext();
+  q.movers = movers;
+  if (q.kind === "find") {
+    motion.playing = true;
+    motionSeek(0);
+  } else {
+    q.target = movers[Math.floor(Math.random() * movers.length)];
+    motionSeek(0);
+    motionTint(q.target, 0.85, "#ffffff");
+    setHighlight(q.target.st);
+  }
+  motionQuizPanel();
+}
+function motionQuizPanel() {
+  let q = motion.quiz,
+    main = $("#mvMain");
+  main.textContent = "";
+  // The movement chips would give the answer away.
+  $("#mvList").hidden = true;
+  let top = createEl("div", "mvqtop");
+  top.append(
+    createEl("span", "", q.kind === "find" ? "Touchez les muscles" : "Quel mouvement ?"),
+    createEl("b", "", `${quizState.score} / ${quizState.total}`),
+  );
+  main.append(top);
+  if (q.kind === "find") {
+    let p = createEl("p", "mvprompt", `Touchez tous les muscles qui font : ${q.mv.fr.toLowerCase()}`);
+    q.elCount = createEl("small", "");
+    p.append(q.elCount);
+    main.append(p);
+    let btns = createEl("div", "mvqbtns"),
+      show = createEl("button", "btn", "Montrer"),
+      next = createEl("button", "btn", "Suivante");
+    show.onclick = () => motionQuizReveal();
+    next.onclick = () => {
+      if (!q.lock) quizState.total++;
+      motionQuizNext();
+    };
+    btns.append(show, next);
+    main.append(btns);
+    motionQuizCount();
+  } else {
+    main.append(createEl("p", "mvprompt", `Quel mouvement fait ce muscle : ${displayName(q.target.st.n)} ?`));
+    let others = motion.defs.filter((d) => d !== q.mv && !motionRolesOf(q.target.st).some(([m]) => m === d));
+    let opts = shuffle([q.mv, ...shuffle(others).slice(0, 3)]),
+      box = createEl("div", "mvchoices");
+    for (let d of opts) {
+      let c = createEl("button", "btn", d.fr);
+      c.onclick = () => {
+        if (q.lock) return;
+        q.lock = true;
+        quizState.total++;
+        let ok = d === q.mv;
+        if (ok) quizState.score++;
+        c.classList.add(ok ? "ok" : "bad");
+        [...box.children].find((x) => x.textContent === q.mv.fr).classList.add("ok");
+        top.lastChild.textContent = `${quizState.score} / ${quizState.total}`;
+        motion.playing = true;
+        q.timer = setTimeout(motionQuizNext, ok ? 2200 : 3800);
+      };
+      box.append(c);
+    }
+    main.append(box);
+  }
+  viewOffset = -1;
+}
+function motionQuizCount() {
+  let q = motion.quiz;
+  q.elCount.textContent = `${q.found.size} sur ${q.movers.length} trouvé${q.movers.length > 1 ? "s" : ""}${q.bonus.size ? ` \xB7 bonus : ${q.bonus.size} synergiste${q.bonus.size > 1 ? "s" : ""}` : ""}${q.errors ? ` \xB7 ${q.errors} erreur${q.errors > 1 ? "s" : ""}` : ""}`;
+}
+function motionQuizReveal() {
+  let q = motion.quiz;
+  if (q.lock) return;
+  q.lock = true;
+  quizState.total++;
+  for (let m of motion.b.muscles) if (m.role !== "antagoniste") motionTint(m, 0.8);
+  // The answer stays lit until « Suivante ».
+  toast("Réponse : " + q.movers.map((m) => displayName(m.st.n)).join(", "), 6e3);
+  requestRender();
+}
+function motionQuizTap(st) {
+  let q = motion.quiz;
+  if (q.lock || q.kind !== "find" || !st) return;
+  let m = motion.b.muscles.find((x) => x.st === st);
+  if (m && m.role === "moteur") {
+    if (q.found.has(m)) return;
+    q.found.add(m);
+    motionTint(m, 0.85);
+    toast(displayName(st.n), 1200);
+    if (q.found.size === q.movers.length) {
+      q.lock = true;
+      quizState.total++;
+      if (!q.errors) quizState.score++;
+      toast(q.errors ? "Tous trouvés." : "Tous trouvés, sans erreur.", 1500);
+      q.timer = setTimeout(motionQuizNext, 1600);
+    }
+  } else if (m && m.role === "synergiste") {
+    q.bonus.add(m);
+    motionTint(m, 0.85);
+    toast(`Bonus : ${displayName(st.n)} aide ce mouvement (synergiste).`, 1800);
+  } else {
+    q.errors++;
+    toast(`Non, ceci est : ${structureLabel(st)}`);
+    if (q.errors >= 3) motionQuizReveal();
+  }
+  motionQuizCount();
+  requestRender();
 }
 
 // ---- Startup: data files, structures, landmarks, search entries, window.atlas, skeleton.

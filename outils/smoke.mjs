@@ -127,6 +127,22 @@ async function run(dir) {
       await page.click("#qQuit");
     }
 
+    // Quiz Mouvements, s'il existe : une question « touchez » (montrer la réponse), puis une question « quel mouvement » (un choix).
+    if (await page.$('#quizMenu .opt[data-mode="motion"]')) {
+      await page.click("#btnQuiz");
+      await page.click('#quizMenu .opt[data-mode="motion"]');
+      await page.waitForFunction(() => document.querySelector("#mvMain .mvprompt") && atlas.motion.ready, null, { timeout: 180000 });
+      await shot("4-quiz-mouvements");
+      await page.click('#mvMain button:text-is("Montrer")');
+      await shot("4-quiz-mouvements-reponse");
+      await page.click('#mvMain button:text-is("Suivante")');
+      await page.waitForFunction(() => document.querySelector("#mvMain .mvchoices button") && atlas.motion.ready, null, { timeout: 180000 });
+      await page.click("#mvMain .mvchoices button >> nth=0");
+      await shot("4-quiz-mouvements-choix");
+      await page.click("#mvQuit");
+      await page.waitForFunction(() => document.body.dataset.mode !== "motion");
+    }
+
     // Examen de dissection : première région, puis correction et sortie.
     await page.click("#btnExam");
     await page.click("#exStart");
