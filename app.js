@@ -48,7 +48,13 @@ var $ = (i) => document.querySelector(i),
     return n;
   },
   // Accents off, lower case, and the ligatures œ æ spelled out: « œil » finds « Oeil ».
-  fold = (i) => i.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(),
+  fold = (i) =>
+    i
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .toLowerCase()
+      .replace(/œ/g, "oe")
+      .replace(/æ/g, "ae"),
   shuffle = (i) => {
     for (let t = i.length - 1; t > 0; t--) {
       let e = Math.floor(Math.random() * (t + 1));
@@ -5608,14 +5614,35 @@ function renderSearch() {
   }
   let s = t.split(/\s+/).filter(Boolean),
     r = [];
+  let gr = [];
   for (let a of searchEntries) {
-    if ((searchSystem >= 0 && a.sys !== searchSystem) || !s.every((l) => a.k.includes(l))) continue;
-    let c = t ? (a.f.startsWith(t) ? 0 : a.f.includes(" " + t) ? 1 : 2) : 0;
-    r.push([c, a]);
+    let grp = a.g != null;
+    if (searchSystem >= 0 && (grp ? !a.sysSet.has(searchSystem) : a.sys !== searchSystem)) continue;
+    if (grp && !t) continue;
+    let own = s.every((l) => a.k.includes(l));
+    // A group also answers through the names of its ancestors (« œil » : Bulbe oculaire), after those that answer by their own.
+    if (!own && !(grp && s.every((l) => a.k.includes(l) || a.pk.includes(l)))) continue;
+    let c = !own ? 3 : t ? (a.f.startsWith(t) ? 0 : a.f.includes(" " + t) ? 1 : 2) : 0;
+    (grp ? gr : r).push([c, a]);
   }
   r.sort((a, c) => a[0] - c[0]);
+  gr.sort((a, c) => a[0] - c[0] || c[1].count - a[1].count);
+  for (let [, a] of gr.slice(0, 6)) {
+    let [c, l, u] = names[a.n],
+      h = createEl("button", "res"),
+      f = createEl("span", "", l || c);
+    f.append(createEl("small", "", u || (l ? c : "")));
+    h.append(f, createEl("span", "tag", `groupe \xB7 ${a.count} structure${a.count > 1 ? "s" : ""}`));
+    h.onclick = () => {
+      closeOverlays();
+      $("#q").blur();
+      $("#q").value = "";
+      selectGroup(a.g, { focus: true });
+    };
+    i.append(h);
+  }
   let o = t ? 80 : 1e3;
-  if (!r.length) i.append(createEl("p", "hint", "Aucune structure ne correspond. Essayez le nom latin ou anglais."));
+  if (!r.length && !gr.length) i.append(createEl("p", "hint", "Aucune structure ne correspond. Essayez le nom latin ou anglais."));
   for (let [, a] of r.slice(0, o)) {
     let [c, l, u] = names[a.n],
       h = createEl("button", "res"),
@@ -6697,6 +6724,17 @@ async function main() {
       sys: structures[n.t].sys,
       lm: n,
     });
+  atlasIndex.groups.forEach(([n], g) => {
+    let m = groupMembers(g);
+    if (m.length)
+      searchEntries.push({
+        n,
+        g,
+        count: m.length,
+        sysSet: new Set(m.map((s) => s.sys)),
+        pk: fold(groupPath(g).slice(0, -1).map((k) => names[atlasIndex.groups[k][0]].join(" ")).join(" ")),
+      });
+  });
   for (let n of searchEntries) {
     n.f = fold(displayName(n.n));
     n.k = fold(names[n.n].join(" "));

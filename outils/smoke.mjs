@@ -63,7 +63,8 @@ async function run(dir) {
   const errors = [], frames = {};
   const runs = [["tel", { width: 390, height: 844 }, "fluide", true], ["bureau", { width: 1440, height: 900 }, "fluide", false]];
   if (args.includes("--detaille")) runs.push(["bureau-detaille", { width: 1440, height: 900 }, "detaille", false]);
-  for (const [name, viewport, quality, mobile] of runs) {
+  // --tel : seulement la passe téléphone (plus rapide, pour itérer).
+  for (const [name, viewport, quality, mobile] of args.includes("--tel") ? runs.slice(0, 1) : runs) {
     const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, reducedMotion: "reduce" });
     // Toujours partir de la même vue : pas de qualité ni de panneau mémorisés d'une passe à l'autre.
     // Hasard rejouable (questions de quiz, épingles d'examen) : les captures de deux passes sont comparables.
@@ -91,6 +92,27 @@ async function run(dir) {
     // Recherche.
     await page.fill("#q", "biceps");
     await shot("3-recherche");
+
+    // Groupes : la recherche les propose avant les structures ; un groupe s'ouvre, s'isole, se réaffiche.
+    const results = async (q) => {
+      await page.fill("#q", q);
+      return page.$$eval("#results .res", (r) => r.map((b) => b.textContent.replace(/\s+/g, " ").trim()));
+    };
+    const oeil = await results("œil");
+    for (const want of ["oeil", "bulbe oculaire"]) if (!oeil.some((r) => r.toLowerCase().replace(/œ/g, "oe").startsWith(want))) errors.push(`${name}: « œil » ne propose pas ${want} (${oeil.slice(0, 4).join(" | ")})`);
+    const bras = await results("compartiment antérieur du bras");
+    if (!/groupe ·/.test(bras[0] || "")) errors.push(`${name}: « compartiment antérieur du bras » ne propose pas le groupe en premier (${bras[0]})`);
+    await shot("3-recherche-groupe");
+    await page.click("#results .res >> nth=0");
+    await page.waitForFunction(() => !document.querySelector("#sheet").hidden && document.querySelectorAll("#sheetBody .gitem").length > 0, null, { timeout: 180000 });
+    await shot("3-groupe");
+    await page.click("#sToggle");
+    await shot("3-groupe-fiche");
+    await page.click("#sToggle");
+    await page.click("#aIsolate");
+    await shot("3-groupe-isole");
+    await page.click("#aShowAround");
+    await page.evaluate(() => document.querySelector("#sClose").click());
     await page.fill("#q", "");
     await page.keyboard.press("Escape");
 
