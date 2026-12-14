@@ -6,13 +6,13 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 
 | Chemin | Rôle |
 |---|---|
-| `index.html` | Tout le HTML et le CSS. Les panneaux (`#sheet`, `#quiz`, `#exam`, `#quizMenu`…) existent dès le départ, `app.js` les remplit et bascule `hidden`. |
+| `index.html` | Tout le HTML et le CSS. Les panneaux (`#sheet`, `#quiz`, `#exam`, `#quizMenu`, `#motion`…) existent dès le départ, `app.js` les remplit et bascule `hidden`. |
 | `app.js` | Le code de l'atlas, un seul module formaté (Prettier, largeur 140), découpé en blocs `// ---- Section`. Importe three.js depuis `vendor/`. |
-| `ui.js` | Coquille d'interface : bascule Explorer / Quiz / Examen (`body[data-mode]`), menus, vues, raccourcis, regroupement des couches. Ne remplace jamais les handlers d'`app.js` : lit le DOM et clique sur ses boutons. |
+| `ui.js` | Coquille d'interface : bascule Explorer / Quiz / Examen / Mouvement (`body[data-mode]`, `motion` verrouillé pendant l'examen), menus, vues, raccourcis, regroupement des couches. Ne remplace jamais les handlers d'`app.js` : lit le DOM et clique sur ses boutons. |
 | `vendor/three.bundle.js` | three.js r170 + OrbitControls, GLTFLoader, DRACOLoader, three-mesh-bvh, minifiés tels que sortis d'esbuild. Ne pas modifier ni remplacer ; `app.js` importe ses classes sous des alias lisibles (`C as Vector3`…). |
 | `draco/` | Décodeur Draco (JS). |
 | `models/`, `lite/` | Modèles glTF+Draco encodés en base64 dans du JSON, un fichier par couche ou morceau. `models/` = qualité Détaillée, `lite/` = Fluide. **Ne jamais les modifier.** |
-| `data/` | `index.json` (structures, noms, groupes, repères), `facts.json`, `attach.json`, `cours.json`, `desc/<couche>.json`, `reliefs*.json`, `trajets.json`. |
+| `data/` | `index.json` (structures, noms, groupes, repères), `facts.json`, `attach.json`, `cours.json`, `desc/<couche>.json`, `reliefs*.json`, `trajets.json`, `mouvements.json`. |
 | `outils/` | Outils hors navigateur : `smoke.mjs` (test de non-régression), générateurs Python/Node (reliefs, méninges, attaches, trajets). `outils/package.json` ne sert qu'aux outils. |
 
 ## Glossaire des données (dans `app.js`)
@@ -21,12 +21,13 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 - **Nom** : `names[n] = [anglais, français, latin, …alias]` ; `displayName(n)` donne le français (ou l'anglais), `structureLabel(st)` ajoute le côté.
 - **Couche** (`layers[k]`) : un système de `index.json` (`skeletal`, `joints`, `insertions`, `muscular`, `fascia`, `arteries`, `veins`, `heart`, `lymphoid`, `nervous`, `visceral`, `regions`, `reference`) avec `on`, `state` (`off`/`loading`/`on`), `structs`, `meshes`, `group` (Group three.js), `xray`, `input`, `fr`.
 - **Chunk** (`chunks[k]`) : la géométrie est fusionnée par couche et par zone du corps (`bodyZone`). Une structure n'est pas un mesh : c'est la plage de sommets `[v0, v1)` et d'indices `[i0, i1)` dans `chunk.pos` (Float32 monde) et `chunk.all` (indices). Masquer = reconstruire l'index du chunk (`rebuildChunkIndex`, déclenché par `markChunkDirty` / `markAllChunksDirty`, fait dans `updateChunks` à l'image suivante). `st.meshes[0]` partage les attributs du chunk avec son propre index : il ne sert qu'au raycast (BVH) et à la surbrillance.
-- **Attributs** : `position`, `normal` (Int16 normalisé), `color` (Uint8), `fib` + `apw` (muscles : fibres, poids tendineux), `bo` (os : creux, rugosité, cartilage). Les matériaux sont patchés par `onBeforeCompile` ; changer un shader = changer sa `customProgramCacheKey`.
-- **Groupes** : `atlasIndex.groups[g] = [indiceDuNom, parent]` (521, `-1` = racine).
+- **Attributs** : `position`, `normal` (Int16 normalisé), `color` (Uint8), `fib` + `apw` (muscles : fibres, poids tendineux), `bo` (os : creux, rugosité, cartilage), `mvw` (mode Mouvement : poids et case de couleur ; cases ≥ 32 = rotation secondaire `mvR2`, la rotule ; uniforms `mvR`/`mvR2`/`mvC`, `#define MOTION` seulement dans le mode), `xpo` (vue éclatée : décalage, uniform `xpK`, `#define EXPLODE`). Les matériaux sont patchés par `onBeforeCompile` ; changer un shader = changer sa `customProgramCacheKey`.
+- **Groupes** : `atlasIndex.groups[g] = [indiceDuNom, parent]` (521, `-1` = racine). `groupMembers(g)` = toutes les structures dessous, toutes couches.
 - **Repères** (`landmarks`) : `{n, t, p:[x,y,z]}`, `t` = indice de la structure porteuse. Ce sont des positions d'étiquette, parfois à quelques cm de l'os.
 - **Coordonnées** : mètres, x > 0 = gauche du sujet, y = haut, z > 0 = avant. Le côté droit est souvent le miroir x → −x des données gauches.
 - **`data/attach.json`** : `{id: [ox,oy,oz,or, ix,iy,iz,ir]}` centre et rayon de l'origine et de la terminaison (328 muscles, valeurs `null` possibles).
 - **`data/facts.json`** : `{muscles: {nomAnglais: {o, i, a, n}}, rel: {…}}` (origine, terminaison, actions, innervation ; en anglais).
+- **`data/mouvements.json`** : `mouvements[]` de `{id, fr, articulation, axe: {de, a, decalage} | {centre, direction}, amplitude, phases, os (os distaux), region (groupes, noms anglais), moteurs, synergistes, antagonistes}`, plus `terminaisons`/`origines` (nom de repère, `[x,y,z]` ramené sur l'os, ou `{os, vers}` sommet extrême) et `secondaire {facteur, decalage, os, muscles}` facultatifs. Détails et limites : `COUVERTURE.md`.
 
 ## Fonctions clés (cherchez le nom, les sections `// ----` donnent le plan)
 
@@ -36,11 +37,14 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 - Caméra : `flyTo`, `frameStructures(st | [st])`, `frameWholeBody`, `camGo`.
 - Sélection : `selectStructure(st, {focus, hit})`, `deselect`, `setHighlight`, `fillSheet`, `pickStructure` (tap), `isShown` / `isGhosted` / `isPickable`.
 - Masquage : `hideStructures([...])` (pousse dans `undoStack`, annulable), `showStructures`, `showAllStructures`, `updateHiddenChip`, `fadeOthers` (Estomper).
-- Recherche : `renderSearch` (champ `#q`, entrées `searchEntries`).
+- Groupes : `selectGroup(g)` (fiche de groupe via le fil d'Ariane), `groupMembers(g)`, `fillGroupSheet`, `frameGroup` (d'un seul côté : cadre le côté face à la caméra).
+- Recherche : `renderSearch` (champ `#q`, entrées `searchEntries` ; groupes d'abord, un groupe répond aussi aux noms de ses ancêtres, œ/æ = oe/ae).
 - Quiz : `quizState`, `startQuizFromMenu(mode)`, `startQuiz`, `nextQuestion`, `answerFind`, `revealAnswer`, `nextFicheQuestion`, `quitQuiz`.
 - Examen : `examState`, `startExam`, `showPin`, `finishExam`, `quitExam` (plans de coupe `renderer.clippingPlanes`).
+- Mouvement (section `// ---- Motion mode`) : `enterMotion`, `leaveMotion`, `motionSelect`, `motionBuild`, `motionSeek`, `motionIntersect`. Quiz Mouvements : `motionQuizStart` (score dans `quizState`).
+- Vue éclatée : `explodeSet(k)` (curseur « Écarter » sous le compteur de masqués ; remis à 0 dès qu'on masque ou réaffiche, pas de sélection au tap tant que k > 0).
 - Neuroanatomie : `toggleBrain`, `leaveBrain`, `brainKeep` (filtre de `isShown`).
-- `window.atlas` expose de quoi tester depuis la console ou Playwright (`S`, `SYS`, `select`, `setSystem`, `startQuiz`, `startExam`, `camera`, `controls`…).
+- `window.atlas` expose de quoi tester depuis la console ou Playwright (`S`, `SYS`, `select`, `setSystem`, `startQuiz`, `startExam`, `camera`, `controls`, `motion` {`ready`, `state`, `enter`, `leave`, `select`, `seek` (met en pause)}…).
 
 ## Règles
 
@@ -62,7 +66,8 @@ Test de non-régression, à relancer après chaque changement (ne pas en réécr
 cd outils && npm i && npx playwright install --only-shell chromium   # une fois
 node outils/smoke.mjs apres                # captures dans outils/captures/apres (ignoré par git)
 node outils/smoke.mjs apres --detaille     # ajoute une passe bureau en qualité Détaillée
+node outils/smoke.mjs apres --tel          # seulement la passe téléphone, pour itérer
 node outils/smoke.mjs --compare avant apres
 ```
 
-Il sert le dépôt sur un port libre, ouvre l'atlas en 390×844 (téléphone, Fluide) et 1440×900, sélectionne l'humérus, cherche « biceps », lance les trois quiz, un examen (et sa correction), le mode Cerveau, mesure le temps d'image en rotation (`temps-image.json`) et échoue s'il y a une erreur console. `Math.random` est rejoué depuis une graine : les quiz sont identiques d'une passe à l'autre ; les épingles d'examen peuvent changer (three.js consomme aussi `Math.random` pendant le chargement). WebGL est logiciel (SwiftShader) : les temps d'image ne valent que pour comparer deux passes sur la même machine. Une passe complète prend environ 10 minutes (plus avec `--detaille`).
+Il sert le dépôt sur un port libre, ouvre l'atlas en 390×844 (téléphone, Fluide) et 1440×900, sélectionne l'humérus, cherche « biceps », « œil » et « compartiment antérieur du bras », ouvre, isole et réaffiche un groupe, lance les quatre quiz (dont Mouvements), un examen (et sa correction), le mode Cerveau, chaque mouvement à 0, 50 et 100 % et une fiche de muscle, mesure le temps d'image en rotation et en mode Mouvement (`temps-image.json`) et échoue s'il y a une erreur console. `Math.random` est rejoué depuis une graine : les quiz sont identiques d'une passe à l'autre ; les épingles d'examen peuvent changer (three.js consomme aussi `Math.random` pendant le chargement). WebGL est logiciel (SwiftShader) : les temps d'image ne valent que pour comparer deux passes sur la même machine. Une passe complète prend environ 10 minutes (plus avec `--detaille`).

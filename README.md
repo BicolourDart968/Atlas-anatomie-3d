@@ -8,7 +8,10 @@ Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : 3 895 struct
 
 - Couches à activer séparément : squelette, articulations, muscles, insertions, artères, veines, cœur, nerfs, viscères, lymphatique, fascias, régions.
 - Toucher une structure donne son nom, sa place dans la hiérarchie, ses repères, puis permet de la masquer, l'isoler ou estomper le reste.
-- Recherche par nom dans les trois langues.
+- Groupes : chaque niveau de la hiérarchie (« Compartiment antérieur du bras »…) s'ouvre en fiche de groupe, avec la liste des structures incluses, et peut être isolé, estompé ou cadré d'un coup.
+- Recherche par nom dans les trois langues ; les groupes sont proposés en premier (« œil » se tape aussi « oeil »).
+- Mode Mouvement : 10 mouvements (coude, genou, cheville, épaule, hanche, œil) joués sur le modèle, avec les muscles moteurs, synergistes et antagonistes, qui raccourcissent ou s'allongent ; et un quiz « Mouvements ».
+- Vue éclatée : quand une partie est isolée, le curseur « Écarter » écarte les structures pour voir les profondes.
 - Mode dissection, quiz « Localiser », « Nommer » et « Fiches musculaires » (origine, terminaison, action, innervation), par chapitre du cours de bac 1 ou sur les couches affichées.
 - Examen de dissection : épingles numérotées dans les régions des TP (abords postérieur et antérieur des membres pelvien et thoracique), placées sur les structures du dossier de TP, en plan superficiel ou profond.
 - Vocabulaire du cours reconnu (« nerf honteux », « malléole tibiale », « EIAS »…). `COUVERTURE.md` liste ce que le cours contient et ce qui manque en 3D.
@@ -26,9 +29,10 @@ puis ouvrir http://localhost:8765/. Sous Windows, `Lancer (Windows).bat` fait la
 
 ## Contenu du dépôt
 
-- `index.html`, `app.js`, `ui.js` : l'application (three.js inclus dans `app.js`, comportement de l'interface dans `ui.js`).
+- `index.html`, `app.js`, `ui.js` : l'application (comportement de l'interface dans `ui.js`).
+- `vendor/three.bundle.js` : three.js et ses modules, tels quels.
 - `models/`, `lite/` : modèles 3D complets et allégés (glb compressé Draco, encodé en base64 dans du JSON).
-- `data/` : index des structures, fiches et descriptions.
+- `data/` : index des structures, fiches, descriptions et mouvements.
 - `draco/` : décodeur Draco.
 - `outils/` : outils de développement. `rapports-liste.js` liste les rapports anatomiques du dossier de TP (entre quels muscles passe chaque nerf, chaque vaisseau), `rapports.js` les mesure sur le modèle, `trajets.js` replace les trajets et produit `data/trajets.json`. Voir `COUVERTURE.md`.
 
