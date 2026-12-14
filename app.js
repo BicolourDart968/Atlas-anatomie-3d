@@ -4745,6 +4745,7 @@ async function setLayer(i, t) {
 var FADE_MARK = [];
 function updateHiddenChip() {
   for (let k; !fadeOthers && (k = undoStack.indexOf(FADE_MARK)) >= 0;) undoStack.splice(k, 1);
+  cortexPressed();
   let i = structures.reduce((e, n) => e + (n.hidden && (!brainKeep || brainKeep.has(n)) ? 1 : 0), 0),
     t = $("#hiddenChip");
   t.hidden = !i || quizState.on;
@@ -5707,6 +5708,7 @@ function wireUi() {
     }
   };
   $("#tBrain").onclick = toggleBrain;
+  $("#tCortex").onclick = toggleCortex;
   $("#tUndo").onclick = () => {
     let e = undoStack.pop();
     if (e === FADE_MARK) {
@@ -6642,6 +6644,35 @@ async function toggleBrain() {
     toast("Encéphale seul. Touchez de nouveau « Cerveau » pour revenir.", 3500);
     frameBrain();
   }
+}
+// ---- Cortex (#tCortex, brain mode only): hides or shows at once the gyri and sulci of the frontal, parietal, temporal and occipital
+// lobes, the interlobar sulci and the telencephalic white matter (a hemisphere-shaped shell that would hide everything else), to see
+// the deep structures as in the CNS lessons. The limbic lobe (with the parahippocampal gyrus) and
+// the insula with its circular sulcus stay. Undoable like any hiding.
+var CORTEX_GROUPS = ["Frontal lobe", "Parietal lobe", "Temporal lobe", "Occipital lobe", "Interlobar sulci"],
+  CORTEX_EXTRA = "White matter of telencephalon",
+  CORTEX_KEEP = new Set(["Parahippocampal gyrus", "Circular sulcus of insula"]);
+function cortexStructures() {
+  let G = atlasIndex.groups,
+    out = [];
+  for (let en of CORTEX_GROUPS) {
+    let g = G.findIndex((e) => names[e[0]][0] === en);
+    if (g >= 0) out.push(...groupMembers(g).filter((s) => brainKeep.has(s) && !CORTEX_KEEP.has(names[s.n][0])));
+  }
+  out.push(...[...brainKeep].filter((s) => names[s.n][0] === CORTEX_EXTRA));
+  return out;
+}
+function cortexPressed() {
+  let b = $("#tCortex");
+  b.hidden = !brainKeep;
+  b.setAttribute("aria-pressed", !!brainKeep && cortexStructures().every((s) => s.hidden));
+}
+function toggleCortex() {
+  if (!brainKeep) return;
+  let c = cortexStructures(),
+    shown = c.filter((s) => !s.hidden);
+  if (shown.length) hideStructures(shown);
+  else showStructures(c);
 }
 function leaveBrain() {
   let b = brainSaved;
