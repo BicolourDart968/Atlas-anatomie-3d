@@ -1053,6 +1053,8 @@ highlightMaterial.polygonOffsetFactor = -1;
 highlightMaterial.polygonOffsetUnits = -1;
 // Shaders that the motion mode turns (inert until #define MOTION, see "Motion mode").
 for (let m of [materials.bone, materials.muscle, materials.plain, highlightMaterial]) addMotionShader(m);
+// ...and that the exploded view pushes apart (inert until #define EXPLODE, see "Exploded view").
+for (let m of [materials.bone, materials.muscle, materials.plain, highlightMaterial]) addExplodeShader(m);
 
 // ---- Visibility and chunks: what is drawn (isShown, isGhosted, isPickable), index rebuild per chunk, highlight, body zones.
 var highlightGroup = new Group();
@@ -2976,10 +2978,10 @@ function createFasciaMaterial() {
   gl_FragColor.a = min(1.0, gl_FragColor.a * mix(0.75, 1.35, p2f));`,
     );
   };
-  m.customProgramCacheKey = () => "p2f";
+  m.customProgramCacheKey = () => "p2f2";
   return m;
 }
-if (typeof jh < "u") materials.fascia = createFasciaMaterial(); // Opacity slider in the Fascias layer row (5 to 100 %). Below 75 % a click goes through the fascias to what lies behind; a fascia is still
+if (typeof jh < "u") addExplodeShader((materials.fascia = createFasciaMaterial())); // Opacity slider in the Fascias layer row (5 to 100 %). Below 75 % a click goes through the fascias to what lies behind; a fascia is still
 // picked when nothing else is under the cursor, with Alt + click, from 75 % up, or from search.
 var p2Alt = false;
 function p2Slider(row) {
@@ -4749,6 +4751,11 @@ function updateHiddenChip() {
   t.textContent = `${i} masqu\xE9e${i > 1 ? "s" : ""} \xB7 tout r\xE9afficher`;
   $("#tUndo").disabled = !undoStack.length;
   $("#aShowAround").hidden = !lastIsolation || !undoStack.includes(lastIsolation);
+  $("#explode").hidden = t.hidden || examState.on || motion.on;
+  if (i !== explodeCount) {
+    explodeCount = i;
+    explodeSet(0);
+  }
 }
 function hideStructures(i) {
   let t = i.filter((e) => !e.hidden);
@@ -5491,6 +5498,10 @@ var onTapEnd = (i) => {
   let t = Math.hypot(i.clientX - tapStart.x, i.clientY - tapStart.y),
     e = performance.now() - tapStart.t < 500;
   if (((tapStart = null), t > 6 || !e || examState.on)) return;
+  if (exploded) {
+    toast("Remettez « Écarter » à 0 pour sélectionner.", 2500);
+    return;
+  }
   let n = pickStructure(i.clientX, i.clientY, i.pointerType !== "mouse");
   if (motion.on) {
     motionTap(n);
@@ -5717,6 +5728,7 @@ function wireUi() {
     $("#sToggle").textContent = e ? "Fiche" : "R\xE9duire";
   };
   $("#aHide").onclick = () => selected && hideStructures([selected]);
+  $("#explode input").oninput = (e) => explodeSet(e.target.value / 100);
   $("#aIsolate").onclick = () => {
     if (!selected && !selectedGroup) return;
     let keep = selected ? new Set([selected]) : selectedGroup.members;
@@ -6649,6 +6661,89 @@ function leaveBrain() {
   markAllChunksDirty();
   updateHiddenChip();
   camGo(b.t, b.p);
+}
+
+// ---- Exploded view: in isolation, the « Écarter » slider pushes each shown structure away from the centre of the shown set, along
+// the line from that centre to its own, up to 1.5 times that distance (attribute xpo, uniform xpK, #define EXPLODE while the slider is above 0, so it costs nothing
+// otherwise). Taps do not select meanwhile: the meshes are hit-tested where they rest. Hiding or showing anything puts it back to 0.
+var explodeU = { xpK: { value: 0 } },
+  exploded = false,
+  explodeCount = -1,
+  explodeZero = null;
+function addExplodeShader(m) {
+  let prev = m.onBeforeCompile;
+  m.onBeforeCompile = (t, r) => {
+    if (prev) prev.call(m, t, r);
+    t.uniforms.xpK = explodeU.xpK;
+    t.vertexShader = t.vertexShader
+      .replace("#include <common>", "#include <common>\n#ifdef EXPLODE\nattribute vec3 xpo;\nuniform float xpK;\n#endif")
+      .replace("#include <project_vertex>", "#ifdef EXPLODE\ntransformed += xpo * xpK;\n#endif\n#include <project_vertex>");
+  };
+}
+function explodeMaterials() {
+  return [materials.bone, materials.muscle, materials.plain, materials.fascia, highlightMaterial].filter(Boolean);
+}
+function explodeSet(k) {
+  k = Math.min(1, Math.max(0, k));
+  if (k > 0 && !exploded) {
+    let shown = structures.filter((s) => s.meshes.length && isShown(s));
+    if (!shown.length) return;
+    // Each side explodes about its own centre (a left + right group would otherwise only pull the two limbs apart).
+    let all = unionBoxes(shown).getCenter(new Vector3()),
+      C = [0, 1, 2].map((k) => {
+        let b = unionBoxes(shown.filter((s) => s.side === k));
+        return b.isEmpty() ? all : b.getCenter(new Vector3());
+      }),
+      c = new Vector3(),
+      n = Math.max(...chunks.map((ch) => ch.pos.length / 3)),
+      used = new Set();
+    if (!explodeZero || explodeZero.count < n) explodeZero = new BufferAttribute(new Float32Array(n * 3), 3);
+    for (let s of shown) {
+      let ch = s.chunk;
+      if (!used.has(ch)) {
+        used.add(ch);
+        if (!ch.xpoAttr) ch.xpoAttr = new BufferAttribute(new Float32Array(ch.pos.length), 3);
+        ch.xpoAttr.array.fill(0);
+      }
+      s.box.getCenter(c).sub(C[s.side]).multiplyScalar(1.5);
+      let A = ch.xpoAttr.array;
+      for (let v = s.v0; v < s.v1; v++) {
+        A[v * 3] = c.x;
+        A[v * 3 + 1] = c.y;
+        A[v * 3 + 2] = c.z;
+      }
+    }
+    for (let ch of chunks) {
+      let a = used.has(ch) ? ch.xpoAttr : explodeZero;
+      if (a === ch.xpoAttr) a.needsUpdate = true;
+      for (let g of [ch.geo, ...ch.structs.filter((s) => s.meshes.length).map((s) => s.meshes[0].geometry)]) g.setAttribute("xpo", a);
+      ch.mesh.frustumCulled = false;
+      for (let s of ch.structs) if (s.meshes.length) s.meshes[0].frustumCulled = false;
+    }
+    explodeDefine(true);
+    exploded = true;
+  } else if (k === 0 && exploded) {
+    for (let ch of chunks) {
+      for (let g of [ch.geo, ...ch.structs.filter((s) => s.meshes.length).map((s) => s.meshes[0].geometry)]) g.deleteAttribute("xpo");
+      ch.mesh.frustumCulled = true;
+      for (let s of ch.structs) if (s.meshes.length) s.meshes[0].frustumCulled = true;
+    }
+    explodeDefine(false);
+    exploded = false;
+  }
+  explodeU.xpK.value = k;
+  let r = $("#explode input");
+  if (r && +r.value !== Math.round(k * 100)) r.value = Math.round(k * 100);
+  requestRender();
+}
+function explodeDefine(on) {
+  for (let m of explodeMaterials()) {
+    let d = { ...(m.defines || {}) };
+    if (on) d.EXPLODE = "";
+    else delete d.EXPLODE;
+    m.defines = d;
+    m.needsUpdate = true;
+  }
 }
 
 // ---- Motion mode (Mouvement). A movement of data/mouvements.json is played on the real models: the bones of the distal segment

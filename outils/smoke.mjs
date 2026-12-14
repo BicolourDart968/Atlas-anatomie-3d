@@ -113,7 +113,11 @@ async function run(dir) {
     if (fold) await page.click("#sToggle");
     await page.click("#aIsolate");
     await shot("3-groupe-isole");
+    // Vue éclatée : le curseur « Écarter » à 100 %, puis remis à 0 par le réaffichage.
+    await page.$eval("#explode input", (e) => { e.value = 100; e.dispatchEvent(new Event("input")); });
+    await shot("3-groupe-eclate");
     await page.click("#aShowAround");
+    if (await page.$eval("#explode input", (e) => e.value) !== "0") errors.push(`${name}: « Écarter » n'est pas revenu à 0 au réaffichage`);
     await page.evaluate(() => document.querySelector("#sClose").click());
     await page.fill("#q", "");
     await page.keyboard.press("Escape");

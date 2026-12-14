@@ -179,6 +179,11 @@ body[data-mode="exam"] #btnLayers { display: none; }
 .menu button:active { background: var(--raised); }
 #hiddenChip { position: absolute; top: 8px; left: 8px; z-index: 4; min-height: var(--ctl); padding: 4px 14px; background: var(--surface);
   border-color: var(--line-2); font-weight: 500; }
+/* Vue éclatée : sous la puce des masquées, visible seulement quand quelque chose est masqué (isolement). */
+#explode { position: absolute; top: calc(var(--ctl) + 14px); left: 8px; z-index: 4; display: flex; align-items: center; gap: 8px;
+  min-height: var(--ctl); padding: 4px 14px; background: var(--surface); border-color: var(--line-2); font-weight: 500; }
+#explode[hidden] { display: none; }
+#explode input { width: 120px; accent-color: var(--accent); }
 
 /* Panneaux. Feuilles du bas sur téléphone ; sur grand écran, « Couches » s'ancre à gauche et les autres se posent en haut à droite. */
 .phead { display: flex; align-items: center; gap: 8px; flex: none; padding: 8px 8px 8px 16px; position: sticky; top: 0; z-index: 1;
@@ -395,7 +400,7 @@ button.link { min-height: 30px; }
 .mvchoices .btn { justify-content: flex-start; text-align: left; }
 .mvchoices .btn.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 25%, var(--surface)); }
 .mvchoices .btn.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 25%, var(--surface)); }
-body[data-mode="motion"] #hiddenChip { display: none !important; }
+body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { display: none !important; }
 /* Téléphone couché : la scène est basse, les feuilles peuvent en prendre une plus grande part (cf recentre le modèle au-dessus). */
 @media (max-width: 899px) and (max-height: 480px) {
   #sheet { max-height: 64%; }
@@ -435,6 +440,7 @@ body[data-mode="motion"] #hiddenChip { display: none !important; }
   .tool { width: 64px; min-height: 50px; }
   .menu { right: auto; left: calc(100% + 8px); }
   #hiddenChip { top: 12px; left: 94px; }
+  #explode { top: calc(var(--ctl) + 18px); left: 94px; }
   #toast { top: 12px; }
 
   .phead, #sheetHead { border-radius: var(--r3) var(--r3) 0 0; }
@@ -562,6 +568,7 @@ body[data-mode="motion"] #hiddenChip { display: none !important; }
     </div>
   </div>
   <button class="chip" id="hiddenChip" hidden title="Réafficher toutes les structures masquées"></button>
+  <label class="chip" id="explode" hidden title="Écarter les structures affichées les unes des autres (vue éclatée)"><span>Écarter</span><input type="range" min="0" max="100" value="0" aria-label="Écarter les structures"></label>
 
   <section id="sheet" class="mini" hidden aria-live="polite" aria-label="Fiche de la structure">
     <div id="sheetHead">
