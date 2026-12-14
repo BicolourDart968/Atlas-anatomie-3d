@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Outils de développement de l'atlas (non servis au navigateur).",
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

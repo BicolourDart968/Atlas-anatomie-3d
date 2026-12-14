@@ -1,0 +1,168 @@
+// Test de non-régression de l'atlas (Playwright, Chromium headless, WebGL logiciel).
+//   cd outils && npm i && npx playwright install chromium   (une fois)
+//   node outils/smoke.mjs [dossier]           captures dans outils/captures/<dossier> (défaut : date-heure)
+//   node outils/smoke.mjs --compare A B       compare deux séries de captures (pixels différents, en %)
+// Sert le dépôt sur un port libre, ouvre l'atlas en 390x844 (téléphone, qualité Fluide) et 1440x900 (Fluide, puis Détaillée
+// avec --detaille), sélectionne une structure, cherche, lance chaque quiz, un examen, le mode Cerveau et le mode Mouvement s'il
+// existe, mesure le temps d'image en rotation et échoue si la console a une erreur.
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const OUT = path.join(ROOT, "outils", "captures");
+const args = process.argv.slice(2);
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".wasm": "application/wasm", ".css": "text/css", ".png": "image/png" };
+
+function serve() {
+  const srv = http.createServer((req, res) => {
+    let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+    if (p.endsWith("/")) p += "index.html";
+    const f = path.join(ROOT, p);
+    if (!f.startsWith(ROOT)) return res.writeHead(403).end();
+    fs.readFile(f, (e, b) => (e ? res.writeHead(404).end() : res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }).end(b)));
+  });
+  return new Promise((ok) => srv.listen(0, "127.0.0.1", () => ok(srv)));
+}
+
+const browserArgs = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"];
+
+async function compare(a, b) {
+  const da = path.join(OUT, a), db = path.join(OUT, b);
+  const browser = await chromium.launch({ args: browserArgs });
+  const page = await browser.newPage();
+  let worst = 0;
+  for (const f of fs.readdirSync(da).filter((f) => f.endsWith(".png"))) {
+    if (!fs.existsSync(path.join(db, f))) { console.log(`${f}: absente de ${b}`); continue; }
+    const u = (d) => "data:image/png;base64," + fs.readFileSync(path.join(d, f)).toString("base64");
+    const pct = await page.evaluate(async ([x, y]) => {
+      const load = (s) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = s; });
+      const [A, B] = await Promise.all([load(x), load(y)]);
+      if (A.width !== B.width || A.height !== B.height) return 100;
+      const px = (img) => { const c = new OffscreenCanvas(img.width, img.height), g = c.getContext("2d"); g.drawImage(img, 0, 0); return g.getImageData(0, 0, img.width, img.height).data; };
+      const p = px(A), q = px(B);
+      let n = 0;
+      for (let k = 0; k < p.length; k += 4) if (Math.abs(p[k] - q[k]) + Math.abs(p[k + 1] - q[k + 1]) + Math.abs(p[k + 2] - q[k + 2]) > 30) n++;
+      return (100 * n) / (p.length / 4);
+    }, [u(da), u(db)]);
+    worst = Math.max(worst, pct);
+    console.log(`${pct.toFixed(2).padStart(6)} %  ${f}`);
+  }
+  await browser.close();
+  console.log(`pire écart : ${worst.toFixed(2)} % des pixels`);
+}
+
+async function run(dir) {
+  const out = path.join(OUT, dir);
+  fs.mkdirSync(out, { recursive: true });
+  const srv = await serve();
+  const base = `http://127.0.0.1:${srv.address().port}/`;
+  const browser = await chromium.launch({ args: browserArgs });
+  const errors = [], frames = {};
+  const runs = [["tel", { width: 390, height: 844 }, "fluide", true], ["bureau", { width: 1440, height: 900 }, "fluide", false]];
+  if (args.includes("--detaille")) runs.push(["bureau-detaille", { width: 1440, height: 900 }, "detaille", false]);
+  for (const [name, viewport, quality, mobile] of runs) {
+    const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, reducedMotion: "reduce" });
+    // Toujours partir de la même vue : pas de qualité ni de panneau mémorisés d'une passe à l'autre.
+    // Hasard rejouable (questions de quiz, épingles d'examen) : les captures de deux passes sont comparables.
+    await ctx.addInitScript(() => {
+      try { localStorage.clear(); localStorage.setItem("atlasHint2", "1") } catch {}
+      let seed = 12345;
+      Math.random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+    });
+    const page = await ctx.newPage();
+    page.on("console", (m) => m.type() === "error" && errors.push(`${name}: ${m.text()}`));
+    page.on("pageerror", (e) => errors.push(`${name}: ${e.message}`));
+    page.on("dialog", (d) => d.accept());
+    const shot = async (step) => { await idle(page); await page.screenshot({ path: path.join(out, `${name}-${step}.png`), timeout: 180000 }); console.log(`  ${name}-${step}`); };
+    console.log(name);
+    await page.goto(`${base}#${quality}`);
+    await page.waitForFunction(() => window.atlas && atlas.SYS[0] && atlas.SYS[0].state === "on", null, { timeout: 180000 });
+    await shot("1-accueil");
+    frames[name] = await frameTime(page);
+
+    // Sélection : l'humérus gauche, cadré.
+    await page.evaluate(() => atlas.select(atlas.S.find((s) => s.id === "Humerus.l") || atlas.S.find((s) => s.sys === 0), { focus: true }));
+    await shot("2-selection");
+    await page.evaluate(() => document.querySelector("#sClose").click());
+
+    // Recherche.
+    await page.fill("#q", "biceps");
+    await shot("3-recherche");
+    await page.fill("#q", "");
+    await page.keyboard.press("Escape");
+
+    // Les trois quiz, sur les couches affichées.
+    for (const mode of ["find", "name", "fiche"]) {
+      await page.click("#btnQuiz");
+      await page.click(`#quizMenu .opt[data-mode="${mode}"]`);
+      await page.waitForFunction(() => !document.querySelector("#quiz").hidden, null, { timeout: 120000 });
+      await shot(`4-quiz-${mode}`);
+      await page.click("#qQuit");
+    }
+
+    // Examen de dissection : première région, puis correction et sortie.
+    await page.click("#btnExam");
+    await page.click("#exStart");
+    await page.waitForFunction(() => !document.querySelector("#exam").hidden && document.querySelectorAll("#pins > *").length > 0, null, { timeout: 180000 });
+    await shot("5-examen");
+    await page.click("#exEnd");
+    await shot("6-examen-correction");
+    await page.click("#examRes button:text-is(\"Quitter\")");
+    await page.waitForFunction(() => document.querySelector("#exam").hidden);
+
+    // Neuroanatomie.
+    await page.click("#tBrain");
+    await page.waitForFunction(() => document.querySelector("#tBrain").getAttribute("aria-pressed") === "true" && atlas.SYS.find((s) => s.key === "nervous").state === "on", null, { timeout: 180000 });
+    await shot("7-cerveau");
+    await page.click("#tBrain");
+    await shot("8-retour");
+
+    // Mode Mouvement, s'il existe.
+    if (await page.$("#mMotion")) {
+      await page.click("#mMotion");
+      await page.waitForFunction(() => document.body.dataset.mode === "motion" && window.atlas.motion && atlas.motion.ready, null, { timeout: 180000 });
+      for (const t of [0, 0.5, 1]) { await page.evaluate((t) => atlas.motion.seek(t), t); await shot(`9-mouvement-${t * 100}`); }
+      await page.click("#mExplore");
+      await shot("10-mouvement-sortie");
+    }
+    await ctx.close();
+  }
+  await browser.close();
+  srv.close();
+  fs.writeFileSync(path.join(out, "temps-image.json"), JSON.stringify(frames, null, 1));
+  console.log("temps d'image (ms, médiane / 90e centile, rotation continue) :", JSON.stringify(frames));
+  if (errors.length) { console.log("ERREURS CONSOLE :\n" + errors.join("\n")); process.exitCode = 1; }
+  else console.log(`OK, aucune erreur console. Captures : ${out}`);
+}
+
+// Attend que l'atlas ait fini de charger et de bouger (animation de caméra, couches en chargement), puis deux images.
+async function idle(page) {
+  await page.waitForFunction(() => atlas.SYS.every((s) => s.state !== "loading") && !atlas.p1Busy, null, { timeout: 180000 });
+  await page.waitForTimeout(1500);
+  await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
+}
+
+// Temps entre deux images pendant une rotation continue de la caméra autour de la cible (le rendu ne se fait qu'au mouvement).
+async function frameTime(page) {
+  return page.evaluate(() => new Promise((ok) => {
+    const cam = atlas.camera, t = atlas.controls.target, d = [];
+    let last = 0, k = 0;
+    const step = (now) => {
+      last && d.push(now - last);
+      last = now;
+      const v = cam.position.clone().sub(t);
+      v.applyAxisAngle({ x: 0, y: 1, z: 0, isVector3: true }, 0.02);
+      cam.position.copy(t).add(v);
+      if (++k < 90) return requestAnimationFrame(step);
+      d.sort((a, b) => a - b);
+      ok({ median: +d[d.length >> 1].toFixed(1), p90: +d[Math.floor(d.length * 0.9)].toFixed(1) });
+    };
+    requestAnimationFrame(step);
+  }));
+}
+
+if (args[0] === "--compare") await compare(args[1], args[2]);
+else await run(args.find((a) => !a.startsWith("--")) || new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-"));
