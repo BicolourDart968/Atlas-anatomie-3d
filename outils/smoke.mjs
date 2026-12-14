@@ -163,6 +163,9 @@ async function run(dir) {
     await page.click("#tBrain");
     await page.waitForFunction(() => document.querySelector("#tBrain").getAttribute("aria-pressed") === "true" && atlas.SYS.find((s) => s.key === "nervous").state === "on", null, { timeout: 180000 });
     await shot("7-cerveau");
+    await page.click("#tCortex");
+    await shot("7-cerveau-sans-cortex");
+    if ((await page.$eval("#tCortex", (e) => e.getAttribute("aria-pressed"))) !== "true") errors.push(`${name}: « Cortex » n'a pas tout retiré`);
     await page.click("#tBrain");
     await shot("8-retour");
 
