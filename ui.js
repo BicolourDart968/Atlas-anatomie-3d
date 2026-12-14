@@ -1,11 +1,12 @@
-// ---- Interface behaviour that app.js does not have: the mode switch (Explorer / Quiz / Examen), the docked layers panel, the help,
+// ---- Interface behaviour that app.js does not have: the mode switch (Explorer / Quiz / Examen / Mouvement), the docked layers panel, the help,
 // settings and view menus, view presets, shortcuts and the grouping of the layer list. Loaded after app.js, which keeps owning its
 // elements: it finds them by id, toggles their hidden attribute and aria-expanded, and wires their onclick. Nothing here replaces
 // those handlers; this file only reads the state app.js leaves in the DOM (through one MutationObserver on a few panels, never on
 // the pins or the canvas, which change every frame) and clicks app.js's own buttons when it needs an action.
 // Each part is independent and runs in its own try: the atlas must stay usable if one of them breaks.
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const body = document.body, menu = $("#quizMenu"), layers = $("#layers"), results = $("#results"), quiz = $("#quiz"), exam = $("#exam");
+const body = document.body, menu = $("#quizMenu"), layers = $("#layers"), results = $("#results"), quiz = $("#quiz"), exam = $("#exam"),
+  motion = $("#motion");
 const pops = [$("#help"), $("#settings"), $("#viewMenu")];
 // From 1200 px the layers panel is docked beside the 3D view (see the stylesheet): app.js's hidden attribute on it is then ignored.
 const wide = matchMedia("(min-width: 1200px)");
@@ -18,16 +19,16 @@ function closeOverlays() { results.hidden = true, menu.hidden = true, layers.hid
 function setDock(on) { body.classList.toggle("dock-off", !on), $("#btnDock").setAttribute("aria-pressed", on), store.set("atlas-dock", on ? "1" : "0") }
 function toggleLayers() { wide.matches ? setDock(body.classList.contains("dock-off")) : $("#btnLayers").click() }
 
-// ---- State shown by the shell. The mode is what app.js is running (its #quiz or #exam panel is visible); body[data-mode] lets the
+// ---- State shown by the shell. The mode is what app.js is running (its #quiz, #exam or #motion panel is visible); body[data-mode] lets the
 // stylesheet hide what must not be used during an exam (layers: ticking one there would drop it from the clipped region; app.js
 // already hides the search). Quiz and exam setup share #quizMenu, data-tab says which one shows.
 function sync() {
-  const mode = !exam.hidden ? "exam" : !quiz.hidden ? "quiz" : "explore", tab = menu.hidden ? "" : menu.dataset.tab;
+  const mode = !exam.hidden ? "exam" : !motion.hidden ? "motion" : !quiz.hidden ? "quiz" : "explore", tab = menu.hidden ? "" : menu.dataset.tab;
   body.dataset.mode = mode;
-  for (const [id, m] of [["#mExplore", "explore"], ["#btnQuiz", "quiz"], ["#btnExam", "exam"]]) $(id).setAttribute("aria-pressed", mode === m);
+  for (const [id, m] of [["#mExplore", "explore"], ["#btnQuiz", "quiz"], ["#btnExam", "exam"], ["#mMotion", "motion"]]) $(id).setAttribute("aria-pressed", mode === m);
   $("#btnQuiz").setAttribute("aria-expanded", tab === "quiz"), $("#btnExam").setAttribute("aria-expanded", tab === "exam");
   // Starting a quiz from inside an exam would leave both running in app.js: the two are locked until the exam is left.
-  $("#btnQuiz").disabled = $("#btnExam").disabled = mode === "exam";
+  $("#btnQuiz").disabled = $("#btnExam").disabled = $("#mMotion").disabled = mode === "exam";
   // app.js opened one of its overlays (search results, layers sheet, quiz menu): the menus of this file give way.
   (!results.hidden || !menu.hidden || !layers.hidden && !wide.matches) && closePops();
   for (const b of $$("[data-pop][aria-expanded]")) b.setAttribute("aria-expanded", !$("#" + b.dataset.pop).hidden);
@@ -36,7 +37,7 @@ function sync() {
 function modes() {
   menu.dataset.tab = "quiz";
   const o = new MutationObserver(sync);
-  for (const el of [quiz, exam, menu, layers, results, ...pops]) o.observe(el, { attributes: !0, attributeFilter: ["hidden", "data-tab"] });
+  for (const el of [quiz, exam, motion, menu, layers, results, ...pops]) o.observe(el, { attributes: !0, attributeFilter: ["hidden", "data-tab"] });
   // #btnQuiz toggles #quizMenu in app.js. Before that handler runs (capture, from the document): show the quiz tab, and when the
   // menu is open on the exam tab close it first, so that the toggle reopens it on the quiz instead of closing it.
   document.addEventListener("click", e => {
@@ -51,7 +52,7 @@ function modes() {
   $("#mExplore").addEventListener("click", () => {
     // An exam not yet corrected loses its typed answers: ask first.
     if (!exam.hidden && $("#examRes").hidden && !confirm("Quitter l'examen en cours ? Vos réponses seront perdues.")) return;
-    closeOverlays(), closePops(), !exam.hidden ? $("#exQuit").click() : !quiz.hidden && $("#qQuit").click();
+    closeOverlays(), closePops(), !exam.hidden ? $("#exQuit").click() : !motion.hidden ? $("#mvQuit").click() : !quiz.hidden && $("#qQuit").click();
   });
   sync();
 }

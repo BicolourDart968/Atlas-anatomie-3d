@@ -8,6 +8,7 @@ Ce fichier compare deux documents du cours avec le modèle 3D : la synthèse d'a
 - **Synthèse** : les chapitres des quiz ont été refaits en décembre 2026 (voir « Contrôle anatomique » plus bas) : ils suivent maintenant la hiérarchie anatomique de l'atlas. Ce qui manque est surtout en splanchnologie : le modèle 3D est masculin, donc pas d'organes génitaux féminins. Il manque aussi l'essentiel des méninges (la faux du cerveau, la tente du cervelet et la dure-mère spinale existent), quelques nerfs du cou et du thorax (phrénique, laryngés), les ligaments du péritoine et certains vaisseaux viscéraux.
 - **Neuroanatomie** : les cours 1 à 10 de la synthèse ont leurs propres chapitres ; le relevé cours par cours, avec ce qui manque, est dans `NEUROANATOMIE.md`.
 - **Vocabulaire** : beaucoup d'écarts n'étaient que des différences de nom entre le cours et l'atlas, par exemple « malléole tibiale » et « malléole médiale », « nerf honteux » et « nerf pudendal », « EIAS », « extenseur commun des doigts », « semi-tendineux ». 157 synonymes du cours ont été ajoutés : ils marchent dans la recherche, dans les quiz et dans la correction des examens de dissection.
+- **Mouvements** : 10 mouvements du mode Mouvement, avec les muscles par rôle et les limites du calcul (voir « Mouvements » à la fin).
 
 ## Méthode
 
@@ -154,3 +155,35 @@ Deux contrôles automatiques avaient été passés sur les nerfs et vaisseaux de
 - **Continuité.** Nerfs qui ne rejoignent pas leur tronc : cutané latéral supérieur du bras (isolé, devrait naître de l'axillaire), rameaux musculaires du radial (2,5 cm), thoracodorsal et subscapulaires (1,5 cm du faisceau postérieur), rameau profond de l'ulnaire.
 
 Ces mesures ont servi de point de départ à la correction des rapports décrite plus haut.
+
+## Mouvements (décembre 2026)
+
+Le mode Mouvement anime 10 mouvements (`data/mouvements.json`). Pour chacun : l'axe de l'articulation, l'amplitude, les os qui tournent, et les muscles par rôle (moteurs, synergistes, antagonistes). La liste est volontairement courte : un muscle n'y est que si son rôle est sûr **et** si le modèle donne le bon sens de variation de longueur.
+
+| Mouvement | Amplitude | Moteurs | Synergistes | Antagonistes |
+|---|---|---|---|---|
+| Flexion du coude | 0→145° | Muscle brachial, Chef long du biceps brachial, Chef court du biceps brachial, Muscle brachioradial | Chef superficiel du rond pronateur | Chef long du triceps brachial, Chef latéral du triceps brachial, Chef médial du triceps brachial |
+| Extension du coude | 145→0° | Chef long du triceps brachial, Chef latéral du triceps brachial, Chef médial du triceps brachial | Muscle anconé | Muscle brachial, Chef long du biceps brachial, Chef court du biceps brachial, Muscle brachioradial |
+| Flexion du genou | 0→135° | Chef long du biceps fémoral, Chef court du biceps fémoral, Muscle semitendineux, Muscle semimembraneux | Muscle gracile, Muscle sartorius, Muscle poplité, Chef latéral du gastrocnémien, Chef médial du gastrocnémien, Muscle plantaire | Muscle droit fémoral, Muscle vaste latéral, Muscle vaste médial, Muscle vaste intermédiaire |
+| Extension du genou | 135→0° | Muscle droit fémoral, Muscle vaste latéral, Muscle vaste médial, Muscle vaste intermédiaire | — | Chef long du biceps fémoral, Chef court du biceps fémoral, Muscle semitendineux, Muscle semimembraneux |
+| Flexion dorsale de la cheville | 0→20° | Muscle tibial antérieur, Muscle long extenseur des orteils, Long extenseur de l'hallux, Muscle troisième fibulaire | — | Chef latéral du gastrocnémien, Chef médial du gastrocnémien, Muscle soléaire |
+| Flexion plantaire de la cheville | 0→45° | Chef latéral du gastrocnémien, Chef médial du gastrocnémien, Muscle soléaire | Muscle plantaire | Muscle tibial antérieur, Muscle long extenseur des orteils, Long extenseur de l'hallux, Muscle troisième fibulaire |
+| Flexion de l'épaule | 0→120° | Partie claviculaire du deltoïde, Chef claviculaire du grand pectoral, Muscle coracobrachial | Chef long du biceps brachial, Chef court du biceps brachial | Muscle grand dorsal, Muscle grand rond, Chef long du triceps brachial |
+| Abduction de l'épaule | 0→120° | Partie acromiale du deltoïde, Muscle supra-épineux | — | Muscle grand dorsal, Muscle grand rond, Chef sternocostal du grand pectoral |
+| Flexion de la hanche | 0→90° | Grand psoas, Muscle iliaque, Muscle droit fémoral | Muscle sartorius, Muscle tenseur du fascia lata, Muscle pectiné, Long adducteur | Muscle grand fessier, Chef long du biceps fémoral, Muscle semitendineux, Muscle semimembraneux |
+| Abduction de l'œil | 0→45° | Muscle droit latéral de l'œil | — | Muscle droit médial de l'œil |
+
+### Comment c'est calculé
+
+- **Axe.** Il passe entre deux repères osseux (épicondyles du coude et du fémur, malléoles) ou par un centre donné (épaule, hanche, œil). Les repères sont des positions d'étiquettes, à quelques millimètres de l'os : chaque centre a été recalé par congruence. On cherche le point autour duquel la surface articulaire de l'os distal garde la même distance à l'os proximal pendant le mouvement. Écart moyen après recalage : coude 1,2 mm, genou 1,2 mm, cheville 1,3 mm, épaule 2,2 mm, hanche 2,6 mm. Pour l'épaule, les deux recherches (flexion, abduction) donnent la même hauteur de centre à 1 mm près.
+- **Rotule.** Si elle tournait avec le tibia, elle traverserait le fémur. Elle tourne de 0,6 fois l'angle du genou autour d'un centre placé 11 mm en avant et 5 mm au-dessus de l'axe, valeurs calées de la même façon (écart 0,7 mm, contre 10,8 mm avec l'axe du genou). Le quadriceps se termine sur la base de la rotule et la suit.
+- **Raccourcissement.** Il est calculé en ligne droite, de l'origine à la terminaison (`data/attach.json`). Quand une extrémité manque ou tombe mal, le mouvement en donne une (`terminaisons`, `origines`) : un repère ou un point ramené sur l'os le plus proche, ou le sommet extrême d'un os. Par exemple : le triceps se termine au sommet de l'olécrane, le triceps sural au bord postérieur du calcanéus (le tendon calcanéen est une structure à part, que le gastrocnémien n'atteint pas), le grand dorsal et le grand rond au col chirurgical de l'humérus.
+
+### Limites connues
+
+- **Ligne droite.** Un tendon qui s'enroule autour d'une poulie osseuse donne un faux sens de variation. C'est le cas des tendons qui passent derrière les malléoles (tibial postérieur, longs fléchisseurs des orteils et de l'hallux, fibulaires) : ils ont été retirés de la flexion plantaire. Pour la même raison, la flexion de la hanche s'arrête à 90° : au-delà, le grand fessier « raccourcirait ». Le deltoïde postérieur a été retiré de la flexion de l'épaule. Les obliques de l'œil ont été retirés de l'abduction : en ligne droite, leur longueur ne varie pas.
+- **Valeurs.** Les signes sont justes, mais les pourcentages sont plus grands qu'en vrai quand l'origine est proche de l'articulation. Exemples : grand rond −79 % en flexion de l'épaule, chef médial du triceps −23 %, muscle iliaque 32 %. Il faut les lire comme « raccourcit beaucoup / un peu », pas comme des mesures.
+- **Épaule.** Seule l'articulation glénohumérale bouge, sans rotation de la scapula : l'amplitude est limitée à 120°.
+- **Coude.** Aucun contact entre parties molles : au-delà de 130° de flexion, l'avant-bras entre dans le biceps.
+- **Extrémités moyennes.** Une origine étendue (chef médial du triceps, grand dorsal) est réduite à son centre.
+- **Côté.** Seul le membre gauche bouge.
