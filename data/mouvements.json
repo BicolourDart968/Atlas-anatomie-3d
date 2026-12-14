@@ -1,0 +1,52 @@
+{
+ "note": "Angles et raccourcissements calculés sur un modèle simplifié (axe fixe, muscle en ligne droite de l'origine à la terminaison).",
+ "mouvements": [
+  {
+   "id": "coude-flexion",
+   "fr": "Flexion du coude",
+   "articulation": "Coude",
+   "axe": {
+    "de": "Lateral epicondyle of humerus",
+    "a": "Medial epicondyle of humerus",
+    "decalage": [0, -0.01, 0.004]
+   },
+   "amplitude": [0, 145],
+   "phases": [["Fléchir", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "os": ["Radius.l", "Ulna.l", "Capitate bone.l", "Distal phalanx of fifth finger of hand.l", "Distal phalanx of first finger of hand.l", "Distal phalanx of fourth finger of hand.l", "Distal phalanx of second finger of hand.l", "Distal phalanx of third finger of hand.l", "Fifth metacarpal bone.l", "First metacarpal bone.l", "Fourth metacarpal bone.l", "Hamate bone.l", "Lunate bone.l", "Middle phalanx of fifth finger of hand.l", "Middle phalanx of fourth finger of hand.l", "Middle phalanx of second finger of hand.l", "Middle phalanx of third finger of hand.l", "Pisiform bone.l", "Proximal phalanx of fifth finger of hand.l", "Proximal phalanx of first finger of hand.l", "Proximal phalanx of fourth finger of hand.l", "Proximal phalanx of second finger of hand.l", "Proximal phalanx of third finger of hand.l", "Scaphoid bone.l", "Second metacarpal bone.l", "Third metacarpal bone.l", "Trapezium bone.l", "Trapezoid bone.l", "Triquetrum bone.l"],
+   "region": ["Bones of upper limb", "Muscular system of upper limb"],
+   "moteurs": ["Brachialis muscle.l", "Long head of biceps brachii.l", "Short head of biceps brachii.l", "Brachioradialis muscle.l"],
+   "synergistes": ["Superficial head of pronator teres.l"],
+   "antagonistes": ["Long head of triceps brachii.l", "Lateral head of triceps brachii.l", "Medial head of triceps brachii.l"],
+   "terminaisons": {
+    "Lateral head of triceps brachii.l": {"os": "Ulna.l", "vers": [0, 1, 0]},
+    "Medial head of triceps brachii.l": {"os": "Ulna.l", "vers": [0, 1, 0]},
+    "Long head of triceps brachii.l": {"os": "Ulna.l", "vers": [0, 1, 0]},
+    "Short head of biceps brachii.l": "Radial tuberosity"
+   }
+  },
+  {
+   "id": "coude-extension",
+   "fr": "Extension du coude",
+   "articulation": "Coude",
+   "axe": {
+    "de": "Lateral epicondyle of humerus",
+    "a": "Medial epicondyle of humerus",
+    "decalage": [0, -0.01, 0.004]
+   },
+   "amplitude": [145, 0],
+   "phases": [["Étendre", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "os": ["Radius.l", "Ulna.l", "Capitate bone.l", "Distal phalanx of fifth finger of hand.l", "Distal phalanx of first finger of hand.l", "Distal phalanx of fourth finger of hand.l", "Distal phalanx of second finger of hand.l", "Distal phalanx of third finger of hand.l", "Fifth metacarpal bone.l", "First metacarpal bone.l", "Fourth metacarpal bone.l", "Hamate bone.l", "Lunate bone.l", "Middle phalanx of fifth finger of hand.l", "Middle phalanx of fourth finger of hand.l", "Middle phalanx of second finger of hand.l", "Middle phalanx of third finger of hand.l", "Pisiform bone.l", "Proximal phalanx of fifth finger of hand.l", "Proximal phalanx of first finger of hand.l", "Proximal phalanx of fourth finger of hand.l", "Proximal phalanx of second finger of hand.l", "Proximal phalanx of third finger of hand.l", "Scaphoid bone.l", "Second metacarpal bone.l", "Third metacarpal bone.l", "Trapezium bone.l", "Trapezoid bone.l", "Triquetrum bone.l"],
+   "region": ["Bones of upper limb", "Muscular system of upper limb"],
+   "moteurs": ["Long head of triceps brachii.l", "Lateral head of triceps brachii.l", "Medial head of triceps brachii.l"],
+   "synergistes": ["Anconeus muscle.l"],
+   "antagonistes": ["Brachialis muscle.l", "Long head of biceps brachii.l", "Short head of biceps brachii.l", "Brachioradialis muscle.l"],
+   "terminaisons": {
+    "Lateral head of triceps brachii.l": {"os": "Ulna.l", "vers": [0, 1, 0]},
+    "Medial head of triceps brachii.l": {"os": "Ulna.l", "vers": [0, 1, 0]},
+    "Long head of triceps brachii.l": {"os": "Ulna.l", "vers": [0, 1, 0]},
+    "Short head of biceps brachii.l": "Radial tuberosity"
+   }
+  }
+ ],
+ "aide": "axe : deux repères de data/index.json (de → a, côté gauche) avec un décalage en mètres, ou un centre [x, y, z] et une direction. Angle positif = rotation directe autour de l'axe. Les centres numériques sont ajustés sur les maillages (sphère de la tête humérale, de la tête fémorale, du bulbe) : les repères nommés sont des positions d'étiquette, à quelques cm de l'os."
+}

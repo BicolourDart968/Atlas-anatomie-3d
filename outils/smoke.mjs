@@ -106,9 +106,11 @@ async function run(dir) {
     await page.click("#results .res >> nth=0");
     await page.waitForFunction(() => !document.querySelector("#sheet").hidden && document.querySelectorAll("#sheetBody .gitem").length > 0, null, { timeout: 180000 });
     await shot("3-groupe");
-    await page.click("#sToggle");
+    // Sur téléphone la fiche est repliée : la déplier (sur bureau elle l'est déjà).
+    const fold = await page.isVisible("#sToggle");
+    if (fold) await page.click("#sToggle");
     await shot("3-groupe-fiche");
-    await page.click("#sToggle");
+    if (fold) await page.click("#sToggle");
     await page.click("#aIsolate");
     await shot("3-groupe-isole");
     await page.click("#aShowAround");
@@ -142,11 +144,21 @@ async function run(dir) {
     await page.click("#tBrain");
     await shot("8-retour");
 
-    // Mode Mouvement, s'il existe.
+    // Mode Mouvement, s'il existe : chaque mouvement à 0, 50 et 100 % de sa chronologie, la carte d'un muscle, le temps d'image en lecture.
     if (await page.$("#mMotion")) {
       await page.click("#mMotion");
       await page.waitForFunction(() => document.body.dataset.mode === "motion" && window.atlas.motion && atlas.motion.ready, null, { timeout: 180000 });
-      for (const t of [0, 0.5, 1]) { await page.evaluate((t) => atlas.motion.seek(t), t); await shot(`9-mouvement-${t * 100}`); }
+      for (const id of await page.evaluate(() => atlas.motion.state.defs.map((d) => d.id))) {
+        await page.evaluate((id) => atlas.motion.select(id), id);
+        await page.waitForFunction(() => atlas.motion.ready, null, { timeout: 180000 });
+        for (const t of [0, 0.5, 1]) { await page.evaluate((t) => atlas.motion.seek(t), t); await shot(`9-${id}-${t * 100}`); }
+      }
+      await page.evaluate(() => atlas.motion.select("coude-flexion"));
+      await page.waitForFunction(() => atlas.motion.ready, null, { timeout: 180000 });
+      frames[`${name}-mouvement`] = await frameTime(page);
+      await page.click("#mvMain .mvrow >> nth=0");
+      await shot("9-carte-muscle");
+      await page.click("#mvMain button:text-is(\"Retour au mouvement\")");
       await page.click("#mExplore");
       await shot("10-mouvement-sortie");
     }

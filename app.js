@@ -48,13 +48,7 @@ var $ = (i) => document.querySelector(i),
     return n;
   },
   // Accents off, lower case, and the ligatures œ æ spelled out: « œil » finds « Oeil ».
-  fold = (i) =>
-    i
-      .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
-      .toLowerCase()
-      .replace(/œ/g, "oe")
-      .replace(/æ/g, "ae"),
+  fold = (i) => i.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae"),
   shuffle = (i) => {
     for (let t = i.length - 1; t > 0; t--) {
       let e = Math.floor(Math.random() * (t + 1));
@@ -241,7 +235,7 @@ new ResizeObserver(onResize).observe(canvas);
     viewOffset = -1;
     requestRender();
   });
-  for (let k of ["#sheet", "#quiz", "#exam"]) o.observe($(k));
+  for (let k of ["#sheet", "#quiz", "#exam", "#motion"]) o.observe($(k));
 }
 
 // ---- Camera framing and animation (flyTo, frameStructures, frameWholeBody) and the view offset under the bottom panels.
@@ -298,7 +292,7 @@ function updateViewOffset() {
     t = canvas.clientHeight,
     e = 0;
   if (i < 900) {
-    let n = $("#exam").hidden ? ($("#quiz").hidden ? ($("#sheet").hidden ? null : $("#sheet")) : $("#quiz")) : $("#exam");
+    let n = [$("#exam"), $("#motion"), $("#quiz"), $("#sheet")].find((x) => !x.hidden);
     if (n) e = Math.round(n.offsetHeight / 2);
   }
   if (e !== viewOffset) {
@@ -445,6 +439,7 @@ function boneDepth() {
       m.uniformsNeedUpdate = true;
     }
   };
+  addMotionShader(m);
   return m;
 }
 function aoInit() {
@@ -728,6 +723,7 @@ var rfT = 0;
 function frame(i) {
   let rfD = i - rfT;
   rfT = i;
+  if (motion.on) motionTick(i);
   if ((requestAnimationFrame(frame), cameraTween)) {
     if (cameraTween.t0 == null) cameraTween.t0 = i;
     let s = Math.min(1, (i - cameraTween.t0) / cameraTween.dur),
@@ -992,7 +988,7 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
 #include <opaque_fragment>`,
         );
     }),
-    (i.customProgramCacheKey = () => "fib4"),
+    (i.customProgramCacheKey = () => "fib5"),
     i
   ),
   jh = (i) =>
@@ -1017,7 +1013,7 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
   diffuseColor.rgb *= mix(0.6, 1.0, smoothstep(0.0, 0.65, abs(dot(normal, normalize(vViewPosition)))));`,
       );
     }),
-    (i.customProgramCacheKey = () => "gz"),
+    (i.customProgramCacheKey = () => "gz2"),
     i
   ),
   materials = {
@@ -1055,11 +1051,14 @@ highlightMaterial.emissiveIntensity = 0.5;
 highlightMaterial.polygonOffset = true;
 highlightMaterial.polygonOffsetFactor = -1;
 highlightMaterial.polygonOffsetUnits = -1;
+// Shaders that the motion mode turns (inert until #define MOTION, see "Motion mode").
+for (let m of [materials.bone, materials.muscle, materials.plain, highlightMaterial]) addMotionShader(m);
 
 // ---- Visibility and chunks: what is drawn (isShown, isGhosted, isPickable), index rebuild per chunk, highlight, body zones.
 var highlightGroup = new Group();
 scene.add(highlightGroup);
-var isShown = (i) => (examState.on ? examState.show.has(i) : !i.hidden && (!brainKeep || brainKeep.has(i))),
+var isShown = (i) =>
+    examState.on ? examState.show.has(i) : !i.hidden && (!brainKeep || brainKeep.has(i)) && (!motionKeep || motionKeep.has(i)),
   // The selection is one structure (selected) or one group (selectedGroup, see "Groups"); fading keeps it and its layers.
   isSelectedPart = (i) => i === selected || (!!selectedGroup && selectedGroup.members.has(i)),
   isSelectedLayer = (k) => (selected ? selected.sys === k : !!selectedGroup && selectedGroup.sys.has(k)),
@@ -1243,7 +1242,7 @@ function boneMat() {
       .replace("#include <aomap_fragment>", "#include <aomap_fragment>" + BONE_AO)
       .replace("#include <opaque_fragment>", BONE_RAKE);
   };
-  m.customProgramCacheKey = () => "bone1";
+  m.customProgramCacheKey = () => "bone2";
   return m;
 }
 function CS(i, t) {
@@ -5236,16 +5235,16 @@ function fillSheet(i) {
 function appendDescription(f, g) {
   f.append(createEl("h3", "", "Description (Wikip\xE9dia, en anglais)"));
   let _ = g
-  .split(
-    `
+    .split(
+      `
 `,
-  )
-  .map((m) => m.trim())
-  .filter(Boolean);
+    )
+    .map((m) => m.trim())
+    .filter(Boolean);
   if (_[0] && _[0] === _[0].toUpperCase()) _.shift();
   for (let m of _) {
-  let p = m.match(/^=+\s*(.+?)\s*=+$/);
-  f.append(p ? createEl("h4", "", p[1]) : createEl("p", "", m));
+    let p = m.match(/^=+\s*(.+?)\s*=+$/);
+    f.append(p ? createEl("h4", "", p[1]) : createEl("p", "", m));
   }
 }
 
@@ -5419,7 +5418,7 @@ function raycastAt(i, t, e) {
   let n = canvas.getBoundingClientRect();
   pointerNdc.set(((i - n.left) / n.width) * 2 - 1, -((t - n.top) / n.height) * 2 + 1);
   raycaster.setFromCamera(pointerNdc, camera);
-  let s = raycaster.intersectObjects(e, false);
+  let s = motion.on ? motionIntersect(e) : raycaster.intersectObjects(e, false);
   return s.length
     ? s.find((r) => !isGhosted(r.object.userData.st) && !p2Thru(r.object.userData.st)) ||
         s.find((r) => !isGhosted(r.object.userData.st)) ||
@@ -5493,6 +5492,10 @@ var onTapEnd = (i) => {
     e = performance.now() - tapStart.t < 500;
   if (((tapStart = null), t > 6 || !e || examState.on)) return;
   let n = pickStructure(i.clientX, i.clientY, i.pointerType !== "mouse");
+  if (motion.on) {
+    motionTap(n);
+    return;
+  }
   if (quizState.on) {
     if (quizState.mode === "find") answerFind(qThru(i.clientX, i.clientY) || n);
     return;
@@ -5702,7 +5705,9 @@ function wireUi() {
       updateHiddenChip();
     } else if (e) showStructures(e);
   };
-  $("#tReset").onclick = () => (brainSaved ? frameBrain() : frameWholeBody());
+  $("#tReset").onclick = () => (motion.on ? motionFrame() : brainSaved ? frameBrain() : frameWholeBody());
+  $("#mMotion").onclick = () => (motion.on ? leaveMotion() : enterMotion());
+  $("#mvQuit").onclick = leaveMotion;
   $("#hiddenChip").onclick = showAllStructures;
   $("#sClose").onclick = deselect;
   $("#sToggle").onclick = () => {
@@ -5735,7 +5740,8 @@ function wireUi() {
     markAllChunksDirty();
     updateHiddenChip();
   };
-  $("#aFocus").onclick = () => (selected || selectedGroup) && (selected ? frameStructures(selected) : frameGroup([...selectedGroup.members]));
+  $("#aFocus").onclick = () =>
+    (selected || selectedGroup) && (selected ? frameStructures(selected) : frameGroup([...selectedGroup.members]));
   $("#aOther").onclick = () => {
     if (!selected) return;
     let e = structures.find((n) => n.n === selected.n && n.sys === selected.sys && n.side && n.side !== selected.side);
@@ -5791,7 +5797,10 @@ function quizCandidates() {
   return [...i.values()];
 }
 function startQuiz(i) {
-  if ((leaveBrain(), closeOverlays(), quizCandidates().length < 4)) {
+  leaveMotion();
+  leaveBrain();
+  closeOverlays();
+  if (quizCandidates().length < 4) {
     toast("Affichez au moins une couche pour lancer un quiz.");
     return;
   }
@@ -6116,6 +6125,7 @@ function answerMatches(i, t) {
   return false;
 }
 async function startExam() {
+  leaveMotion();
   let i = examRegions.find((p) => p.id === $("#exRegion").value),
     t = EXAM_VIEWS[$("#exView").value],
     e = $("#exPlan").value === "1";
@@ -6636,6 +6646,672 @@ function leaveBrain() {
   camGo(b.t, b.p);
 }
 
+// ---- Motion mode (Mouvement). A movement of data/mouvements.json is played on the real models: the bones of the distal segment
+// turn rigidly about the joint axis; a muscle wholly on the distal side turns with them, one wholly proximal stays, one that crosses
+// the joint is skinned between the two (linear blend: weight 0 at its proximal end, 1 at its distal end, from the projection of each
+// vertex on its end-to-end segment, smoothed over a few cm around the joint). It all happens on the GPU. On entering, every chunk
+// gets an attribute mvw (Uint8 x 2: weight, colour slot of a listed muscle; one buffer per chunk, kept for the next time) and the
+// shared materials get #define MOTION, which turns positions and normals by the uniform mvR (rotation about the axis) in their vertex
+// shader and tints the listed muscles (uniform mvC: colour and strength per slot). Explorer never compiles that code.
+// The CPU copy of the vertices (chunk.pos) does not move: picking turns the ray into the segment's frame for the structures that
+// mostly move (motionIntersect, exact for the rigid ones), and lengths are computed from the muscle ends.
+// Only the skeleton and the muscles of the movement's region are shown (motionKeep, a filter of isShown like brainKeep; for the eye,
+// the eyeball too); the other layers are switched off. Leaving restores layers, hidden structures, undo stack, Estomper and camera.
+// Muscle length: a straight line between its two ends (attach.json; the extreme vertices of the mesh where a point is missing), the
+// distal end turned with the segment. Shortening is relative to the start of the movement. The state is the change of length along
+// the timeline: under 2 % of the length per run of the timeline, « maintient ».
+// ponytail: one fixed axis per movement, no scapulohumeral rhythm, no patellar track; lengths are chords, not paths around bones.
+var MV_COLORS = { moteur: "#ffb21f", synergiste: "#38b6ff", antagoniste: "#b48cff" },
+  MV_ROLES = { moteur: "Moteur principal", synergiste: "Synergiste", antagoniste: "Antagoniste" },
+  MV_SLOTS = 24,
+  MV_DURATION = 4500,
+  motionU = { mvR: { value: new Matrix4() }, mvR2: { value: new Matrix4() }, mvC: { value: new Float32Array(MV_SLOTS * 4) } },
+  motion = { on: false, ready: false, playing: false, t: 0, mv: null, defs: null, saved: null, card: null, cache: new Map() },
+  motionKeep = null,
+  motionZero = null,
+  motionData = null;
+// Adds the MOTION code to a material's shaders (once, at creation); it stays inert until the define is set.
+function addMotionShader(m) {
+  let prev = m.onBeforeCompile;
+  m.onBeforeCompile = (t, r) => {
+    if (prev) prev.call(m, t, r);
+    t.uniforms.mvR = motionU.mvR;
+    t.uniforms.mvR2 = motionU.mvR2;
+    t.uniforms.mvC = motionU.mvC;
+    t.vertexShader = t.vertexShader
+      .replace("#include <common>", "#include <common>\n#ifdef MOTION\nattribute vec2 mvw;\nuniform mat4 mvR;\nuniform mat4 mvR2;\nvarying float vMvS;\n" +
+          // Slots from 32 up turn by mvR2: the patella follows the knee at a fraction of its angle.
+          "mat4 mvMat() { return mvw.y > 31.5 / 255.0 ? mvR2 : mvR; }\n#endif")
+      .replace(
+        "#include <defaultnormal_vertex>",
+        "#ifdef MOTION\nobjectNormal = mix(objectNormal, mat3(mvMat()) * objectNormal, mvw.x);\n#endif\n#include <defaultnormal_vertex>",
+      )
+      .replace(
+        "#include <project_vertex>",
+        "#ifdef MOTION\ntransformed = mix(transformed, (mvMat() * vec4(transformed, 1.0)).xyz, mvw.x);\nvMvS = mvw.y > 31.5 / 255.0 ? mvw.y - 32.0 / 255.0 : mvw.y;\n#endif\n#include <project_vertex>",
+      );
+    t.fragmentShader = t.fragmentShader
+      .replace("#include <common>", `#include <common>\n#ifdef MOTION\nuniform vec4 mvC[${MV_SLOTS}];\nvarying float vMvS;\n#endif`)
+      .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>\n#ifdef MOTION\n{ int k = int(vMvS * 255.0 + 0.5); if (k > 0 && k < ${MV_SLOTS}) diffuseColor.rgb = mix(diffuseColor.rgb, mvC[k].rgb, mvC[k].a); }\n#endif`,
+      );
+  };
+}
+function motionMaterials() {
+  let L = [materials.bone, materials.muscle, materials.plain, highlightMaterial];
+  if (aoS && aoS.dm) L.push(aoS.dm);
+  return L;
+}
+function setMotionDefine(on) {
+  for (let m of motionMaterials()) {
+    let d = { ...(m.defines || {}) };
+    if (on) d.MOTION = "";
+    else delete d.MOTION;
+    m.defines = d;
+    m.needsUpdate = true;
+  }
+}
+var mvV = new Vector3(),
+  mvW = new Vector3();
+function motionLoad() {
+  if (!motionData)
+    motionData = fetch("data/mouvements.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
+      .catch((e) => {
+        motionData = null;
+        throw e;
+      });
+  return motionData;
+}
+// Axis of a movement: two landmarks (left side) shifted by decalage, or a centre and a direction. Returns {o, d}.
+// A landmark by its English name, on the left side when it has two.
+var motionLandmark = (en) => landmarks.find((l) => names[l.n][0] === en && l.p[0] > 0) || landmarks.find((l) => names[l.n][0] === en);
+function motionAxis(mv) {
+  let a = mv.axe;
+  if (a.centre) return { o: new Vector3().fromArray(a.centre), d: new Vector3().fromArray(a.direction).normalize() };
+  let p = motionLandmark(a.de),
+    q = motionLandmark(a.a);
+  if (!p || !q) throw new Error("repère introuvable : " + (p ? a.a : a.de));
+  let o = new Vector3().fromArray(p.p).add(new Vector3().fromArray(q.p)).multiplyScalar(0.5);
+  if (a.decalage) o.add(new Vector3().fromArray(a.decalage));
+  return { o, d: new Vector3().fromArray(q.p).sub(new Vector3().fromArray(p.p)).normalize() };
+}
+function motionMatrix(ax, deg, m = new Matrix4()) {
+  let r = new Matrix4().makeRotationAxis(ax.d, MathUtils.degToRad(deg));
+  return m
+    .makeTranslation(ax.o.x, ax.o.y, ax.o.z)
+    .multiply(r)
+    .multiply(new Matrix4().makeTranslation(-ax.o.x, -ax.o.y, -ax.o.z));
+}
+// Nearest structure among the candidates (box distance first, then every other vertex of the closer ones).
+function nearestStructure(p, cands) {
+  let best = Infinity,
+    bs = null;
+  for (let [st, bd] of cands.map((s) => [s, s.box.distanceToPoint(p)]).sort((a, b) => a[1] - b[1])) {
+    if (bd >= best) break;
+    let P = st.chunk.pos;
+    for (let v = st.v0; v < st.v1; v += 2) {
+      let dx = P[v * 3] - p.x,
+        dy = P[v * 3 + 1] - p.y,
+        dz = P[v * 3 + 2] - p.z,
+        d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      if (d < best) {
+        best = d;
+        bs = st;
+      }
+    }
+  }
+  return bs;
+}
+// The two ends of a muscle: attach.json where known, else the extreme vertices of the mesh (farthest from the known end, or the
+// farthest pair found from the centroid).
+// Origin and insertion from attach.json; a missing one is the mesh's extreme vertex along u (proximal → distal direction of the
+// moving segment), or, without u, the vertex farthest from the other end.
+// mouvements.json "terminaisons" / "origines" override an end attach.json lacks or misplaces for the movement: a landmark name or a
+// point [x, y, z], snapped to the nearest vertex of the bones given (landmarks are label positions, off the bone), or {os, vers}: that
+// bone's extreme vertex along vers.
+function motionEnd(v, bones) {
+  let
+    best = (list, score) => {
+      let b = -Infinity,
+        out = null;
+      for (let s of list) {
+        let P = s.chunk.pos;
+        for (let k = s.v0; k < s.v1; k++) {
+          let d = score(mvV.set(P[k * 3], P[k * 3 + 1], P[k * 3 + 2]));
+          if (d > b) {
+            b = d;
+            out = mvV.clone();
+          }
+        }
+      }
+      return out;
+    };
+  if (!v) return null;
+  if (!Array.isArray(v) && typeof v === "object") {
+    let s = structById.get(v.os),
+      dir = new Vector3().fromArray(v.vers);
+    return s ? best([s], (p) => p.dot(dir)) : null;
+  }
+  let lm = Array.isArray(v) ? { p: v } : motionLandmark(v);
+  if (!lm) return null;
+  let p = new Vector3().fromArray(lm.p);
+  return best(bones, (q) => -q.distanceToSquared(p));
+}
+function muscleEnds(st, u, ins, org) {
+  let a = fAt[st.id] || [],
+    o = org || (a[0] != null ? new Vector3(a[0], a[1], a[2]) : null),
+    i = ins || (a[4] != null ? new Vector3(a[4], a[5], a[6]) : null);
+  if (o && i) return [o, i];
+  let P = st.chunk.pos,
+    best = (score) => {
+      let b = -Infinity,
+        bv = st.v0;
+      for (let v = st.v0; v < st.v1; v++) {
+        let d = score(mvV.set(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]));
+        if (d > b) {
+          b = d;
+          bv = v;
+        }
+      }
+      return new Vector3(P[bv * 3], P[bv * 3 + 1], P[bv * 3 + 2]);
+    },
+    far = (from) => best((p) => p.distanceToSquared(from));
+  if (u) return [o || best((p) => -p.dot(u)), i || best((p) => p.dot(u))];
+  if (o || i) return o ? [o, far(o)] : [far(i), i];
+  let e1 = far(st.box.getCenter(new Vector3()));
+  return [far(e1), e1];
+}
+// Everything a movement needs, computed once per movement while its layers stay loaded: shown structures, weights, listed muscles.
+function motionBuild(mv) {
+  let key = mv.id + ":" + chunks.length;
+  if (motion.cache.has(key)) return motion.cache.get(key);
+  let ax = motionAxis(mv),
+    distal = new Set(mv.os.map((id) => structById.get(id)).filter((s) => s && s.meshes.length)),
+    keep = new Set(structures.filter((s) => layers[s.sys].key === "skeletal" && s.meshes.length));
+  for (let s of distal) keep.add(s);
+  for (let gn of mv.region) {
+    let g = atlasIndex.groups.findIndex((x) => names[x[0]][0] === gn);
+    if (g < 0) continue;
+    for (let s of groupMembers(g))
+      if (
+        s.side !== 2 &&
+        s.meshes.length &&
+        /^(muscular|nervous)$/.test(layers[s.sys].key) &&
+        (layers[s.sys].key === "muscular" || distal.has(s))
+      )
+        keep.add(s);
+  }
+  // u: from the joint toward the distal bones, across the axis (null when they sit on the axis, as the eyeball does).
+  let u = unionBoxes([...distal]).getCenter(new Vector3()).sub(ax.o);
+  u.addScaledVector(ax.d, -u.dot(ax.d));
+  u = u.length() > 0.02 ? u.normalize() : null;
+  let cands = [...keep].filter((s) => layers[s.sys].key === "skeletal" || distal.has(s)),
+    isDistal = (p) => distal.has(nearestStructure(p, cands)),
+    proximalBones = cands.filter((s) => !distal.has(s)),
+    roles = new Map();
+  for (let r of ["moteur", "synergiste", "antagoniste"])
+    for (let id of mv[r + "s"]) {
+      let s = structById.get(id);
+      if (s && keep.has(s) && !roles.has(s)) roles.set(s, r);
+    }
+  let sec = mv.secondaire,
+    secSet = new Set(sec ? [...sec.os, ...sec.muscles].map((id) => structById.get(id)).filter(Boolean) : []),
+    weights = new Map(),
+    muscles = [],
+    slot = 0;
+  for (let st of keep) {
+    let arr = weights.get(st.chunk);
+    if (!arr) weights.set(st.chunk, (arr = new Uint8Array((st.chunk.pos.length / 3) * 2)));
+    let role = roles.get(st),
+      k = role && slot < MV_SLOTS - 1 ? ++slot : 0,
+      w = () => 0;
+    if (distal.has(st)) w = () => 1;
+    else if (layers[st.sys].key === "muscular") {
+      let ins = motionEnd(mv.terminaisons && mv.terminaisons[st.id], [...distal]),
+        org = motionEnd(mv.origines && mv.origines[st.id], proximalBones),
+        [e1, e2] = muscleEnds(st, u, ins, org),
+        d1 = isDistal(e1),
+        d2 = !!ins || isDistal(e2);
+      if (d1 && d2) w = () => 1;
+      else if (d1 !== d2) {
+        // Crossing: A proximal end, B distal end; the blend is centred where the axis passes the segment, 3 cm wide each side.
+        let A = d1 ? e2 : e1,
+          B = d1 ? e1 : e2,
+          AB = B.clone().sub(A),
+          L2 = AB.lengthSq(),
+          mid = A.clone().add(B).multiplyScalar(0.5),
+          J = ax.o.clone().addScaledVector(ax.d, mid.clone().sub(ax.o).dot(ax.d)),
+          sJ = Math.min(0.95, Math.max(0.05, J.sub(A).dot(AB) / L2)),
+          h = Math.min(0.3, Math.max(0.05, 0.03 / Math.sqrt(L2))),
+          P = st.chunk.pos;
+        w = (v) => {
+          let s = ((P[v * 3] - A.x) * AB.x + (P[v * 3 + 1] - A.y) * AB.y + (P[v * 3 + 2] - A.z) * AB.z) / L2,
+            x = Math.min(1, Math.max(0, (s - sJ + h) / (2 * h)));
+          return x * x * (3 - 2 * x);
+        };
+      }
+      if (role) muscles.push({ st, role, slot: k, ends: [e1, e2], distalEnds: [d1, d2], sec: secSet.has(st) });
+    }
+    let sum = 0;
+    for (let v = st.v0; v < st.v1; v++) {
+      let x = w(v);
+      sum += x;
+      arr[v * 2] = Math.round(x * 255);
+      arr[v * 2 + 1] = secSet.has(st) ? k + 32 : k;
+    }
+    st.mvMean = sum / Math.max(1, st.v1 - st.v0);
+  }
+  // Frame: the joint and every place the distal bones sweep through.
+  let r = 0.05;
+  for (let s of distal) for (let c of [s.box.min, s.box.max]) r = Math.max(r, c.distanceTo(ax.o));
+  // ax2: the secondary rotation (patella) turns about its own centre, offset from the joint axis.
+  let ax2 = { o: ax.o.clone().add(new Vector3().fromArray((sec && sec.decalage) || [0, 0, 0])), d: ax.d },
+    b = { mv, ax, ax2, keep, weights, muscles, secSet, k2: sec ? sec.facteur : 1, radius: Math.min(r, 0.9) };
+  for (let m of b.muscles) {
+    m.curve = [];
+    for (let j = 0; j <= 48; j++) m.curve.push(motionLength(b, m, motionAngle(mv, j / 48)));
+    m.L0 = m.curve[0];
+    let s = m.curve.map((L) => 1 - L / m.L0);
+    m.peak = Math.max(0.02, ...s.map(Math.abs));
+  }
+  motion.cache.set(key, b);
+  return b;
+}
+var mvM = new Matrix4();
+function motionLength(b, m, deg) {
+  if (m.sec) motionMatrix(b.ax2, deg * b.k2, mvM);
+  else motionMatrix(b.ax, deg, mvM);
+  let [e1, e2] = m.ends;
+  mvV.copy(e1);
+  mvW.copy(e2);
+  if (m.distalEnds[0]) mvV.applyMatrix4(mvM);
+  if (m.distalEnds[1]) mvW.applyMatrix4(mvM);
+  return mvV.distanceTo(mvW);
+}
+// Angle along the timeline: from -> to over the first phase, held over the second, back over the last (smoothstep easing).
+function motionAngle(mv, t) {
+  let [a0, a1] = mv.amplitude,
+    p1 = mv.phases[0][1],
+    p2 = p1 + (mv.phases[1] ? mv.phases[1][1] : 0),
+    e = t < p1 ? t / p1 : t <= p2 ? 1 : p2 < 1 ? (1 - t) / (1 - p2) : 1;
+  e = Math.min(1, Math.max(0, e));
+  return a0 + (a1 - a0) * e * e * (3 - 2 * e);
+}
+function motionAttributes(b) {
+  let n = Math.max(...chunks.map((c) => c.pos.length / 3));
+  if (!motionZero || motionZero.count < n) motionZero = new BufferAttribute(new Uint8Array(n * 2), 2, true);
+  for (let c of chunks) {
+    let w = b && b.weights.get(c),
+      a = motionZero;
+    if (w) {
+      if (!c.mvwAttr) c.mvwAttr = new BufferAttribute(new Uint8Array(w.length), 2, true);
+      c.mvwAttr.array.set(w);
+      c.mvwAttr.needsUpdate = true;
+      a = c.mvwAttr;
+    }
+    for (let g of [c.geo, ...c.structs.filter((s) => s.meshes.length).map((s) => s.meshes[0].geometry)]) {
+      if (b) g.setAttribute("mvw", a);
+      else g.deleteAttribute("mvw");
+    }
+    c.mesh.frustumCulled = !b;
+    for (let s of c.structs) if (s.meshes.length) s.meshes[0].frustumCulled = !b;
+  }
+}
+// Picking while a segment is turned: the structures that mostly move are hit with the ray taken back into their rest frame.
+function motionIntersect(list) {
+  if (!motion.ready || !motion.b) return raycaster.intersectObjects(list, false);
+  // Turned structures are hit-tested in their rest frame: the ray goes through the inverse rotation, the hit comes back.
+  let groups = [[], [], []],
+    ray = raycaster.ray.clone(),
+    hits = [];
+  for (let m of list) groups[m.userData.st.mvMean > 0.5 ? (motion.b.secSet.has(m.userData.st) ? 2 : 1) : 0].push(m);
+  [null, motionU.mvR.value, motionU.mvR2.value].forEach((R, k) => {
+    if (!groups[k].length) return;
+    raycaster.ray.copy(ray);
+    if (R) raycaster.ray.applyMatrix4(R.clone().invert());
+    for (let h of raycaster.intersectObjects(groups[k], false)) {
+      if (R) h.point.applyMatrix4(R);
+      hits.push(h);
+    }
+  });
+  raycaster.ray.copy(ray);
+  return hits.sort((a, c) => a.distance - c.distance);
+}
+function motionFrame(imm) {
+  let b = motion.b;
+  if (!b) return;
+  let d = b.ax.d.clone(),
+    dir = Math.abs(d.y) > 0.7 ? new Vector3(0, 0.15, 1) : d.multiplyScalar(d.x < 0 ? -1 : 1).add(new Vector3(0, 0.15, 0.45));
+  flyTo(b.ax.o.clone(), b.radius * 1.15, dir.normalize());
+  if (imm && cameraTween) cameraTween.t0 = -1e9;
+}
+async function enterMotion(opts = {}) {
+  if (motion.on || examState.on) return;
+  leaveBrain();
+  if (quizState.on) quitQuiz();
+  closeOverlays();
+  deselect();
+  dissecting = false;
+  $("#tDissect").setAttribute("aria-pressed", "false");
+  motion.saved = {
+    lay: layers.map((r) => r.on),
+    hid: new Set(structures.filter((s) => s.hidden)),
+    nc: undoStack.slice(),
+    fade: fadeOthers,
+    t: controls.target.clone(),
+    p: camera.position.clone(),
+  };
+  Object.assign(motion, { on: true, ready: false, playing: false, card: null, b: null, mv: null });
+  fadeOthers = false;
+  for (let s of structures) s.hidden = false;
+  undoStack.length = 0;
+  $("#motion").hidden = false;
+  $("#bar").hidden = true;
+  $("#tools").hidden = true;
+  $("#mvNote").textContent = "";
+  $("#mvMain").textContent = "";
+  updateHiddenChip();
+  viewOffset = -1;
+  try {
+    motion.defs = (await motionLoad()).mouvements;
+  } catch {
+    toast("Les mouvements n'ont pas pu être chargés.");
+    return leaveMotion();
+  }
+  if (!motion.on) return;
+  $("#mvNote").textContent =
+    "Angles et raccourcissements calculés sur un modèle simplifié (axe fixe, muscle en ligne droite de l'origine à la terminaison).";
+  let list = $("#mvList");
+  list.textContent = "";
+  for (let mv of motion.defs) {
+    let c = createEl("button", "chip", mv.fr);
+    c.dataset.id = mv.id;
+    c.onclick = () => motionSelect(mv.id);
+    list.append(c);
+  }
+  setMotionDefine(true);
+  await motionSelect(opts.id || motion.defs[0].id);
+}
+function leaveMotion() {
+  if (!motion.on) return;
+  let s = motion.saved;
+  Object.assign(motion, { on: false, ready: false, playing: false, card: null, b: null, mv: null });
+  motionKeep = null;
+  motionU.mvR.value.identity();
+  motionU.mvR2.value.identity();
+  motionU.mvC.value.fill(0);
+  motionAttributes(null);
+  setMotionDefine(false);
+  $("#motion").hidden = true;
+  $("#bar").hidden = false;
+  $("#tools").hidden = false;
+  setHighlight(null);
+  for (let st of structures) st.hidden = s.hid.has(st);
+  undoStack.length = 0;
+  undoStack.push(...s.nc);
+  fadeOthers = s.fade;
+  layers.forEach((r, j) => r.on !== s.lay[j] && setLayer(r, s.lay[j]).catch(() => {}));
+  markAllChunksDirty();
+  updateHiddenChip();
+  viewOffset = -1;
+  camGo(s.t, s.p);
+}
+// Loads the layers of a movement (skeleton, muscles; the nervous layer for the eyeball), switches the others off, builds it.
+async function motionSelect(id, opts = {}) {
+  let mv = motion.defs.find((m) => m.id === id);
+  if (!mv || !motion.on) return;
+  motion.mv = mv;
+  motion.ready = false;
+  motion.playing = false;
+  motion.card = null;
+  for (let c of $("#mvList").children) c.setAttribute("aria-pressed", c.dataset.id === id);
+  $("#mvList [aria-pressed=true]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  let need = new Set(["skeletal", "muscular"]);
+  for (let sid of mv.os) {
+    let s = structById.get(sid);
+    if (s) need.add(layers[s.sys].key);
+  }
+  let pending = layers.filter((r) => need.has(r.key) && r.state !== "on");
+  if (pending.length) toast(`Chargement : ${pending.map((r) => r.fr).join(", ")}…`, 6e4);
+  try {
+    await Promise.all(layers.map((r) => setLayer(r, need.has(r.key))));
+  } catch {
+    toast("");
+    return;
+  }
+  toast("");
+  if (!motion.on || motion.mv !== mv) return;
+  await new Promise((r) => setTimeout(r, 30));
+  let b;
+  try {
+    b = motionBuild(mv);
+  } catch (e) {
+    console.error("Mouvement", e);
+    toast("Ce mouvement n'a pas pu être préparé.");
+    return;
+  }
+  motion.b = b;
+  motionKeep = b.keep;
+  setHighlight(null);
+  motionAttributes(b);
+  markAllChunksDirty();
+  updateHiddenChip();
+  motion.ready = true;
+  if (!opts.keepCamera) motionFrame();
+  motionPanel();
+  motionSeek(0);
+  motion.playing = !opts.paused;
+  motionPlayIcon();
+}
+function motionTint(m, a, color) {
+  let c = new Color(color || MV_COLORS[m.role]),
+    u = motionU.mvC.value;
+  u.set([c.r, c.g, c.b, a], m.slot * 4);
+}
+// Applies the timeline position t (0..1): rotation, lengths, colours, panel.
+function motionSeek(t) {
+  let b = motion.b;
+  if (!b || !motion.ready) return;
+  motion.t = Math.min(1, Math.max(0, t));
+  let deg = motionAngle(b.mv, motion.t);
+  motionMatrix(b.ax, deg, motionU.mvR.value);
+  motionMatrix(b.ax2, deg * b.k2, motionU.mvR2.value);
+  let eps = 0.01,
+    dA = motionAngle(b.mv, Math.min(1, motion.t + eps)),
+    dB = motionAngle(b.mv, Math.max(0, motion.t - eps)),
+    span = Math.min(1, motion.t + eps) - Math.max(0, motion.t - eps);
+  for (let m of b.muscles) {
+    let L = motionLength(b, m, deg),
+      sh = 1 - L / m.L0,
+      rate = (motionLength(b, m, dA) - motionLength(b, m, dB)) / m.L0 / span;
+    m.now = sh;
+    m.state = Math.abs(rate) < 0.02 ? "maintient" : rate < 0 ? "se raccourcit" : "s'allonge";
+    motionTint(m, 0.3 + 0.6 * Math.min(1, Math.max(0, sh) / m.peak));
+  }
+  motionPanelUpdate(deg);
+  requestRender();
+}
+// Called by the render loop: advances the timeline while playing.
+function motionTick(now) {
+  if (!motion.playing || !motion.ready) {
+    motion.last = 0;
+    return;
+  }
+  let dt = motion.last ? Math.min(100, now - motion.last) : 0;
+  motion.last = now;
+  let t = motion.t + dt / MV_DURATION;
+  motionSeek(t >= 1 ? 0 : t);
+}
+function motionPlayIcon() {
+  let b = $("#mvPlay");
+  if (!b) return;
+  b.querySelector("use").setAttribute("href", motion.playing ? "#i-pause" : "#i-play");
+  b.setAttribute("aria-label", motion.playing ? "Pause" : "Lecture");
+  b.title = b.getAttribute("aria-label");
+}
+function sparkline(curve, peak) {
+  let NS = "http://www.w3.org/2000/svg",
+    s = document.createElementNS(NS, "svg"),
+    pl = document.createElementNS(NS, "polyline"),
+    z = document.createElementNS(NS, "line"),
+    cur = document.createElementNS(NS, "line"),
+    L0 = curve[0],
+    y = (L) => 10 - (8 * (1 - L / L0)) / peak;
+  s.setAttribute("viewBox", "0 0 60 20");
+  s.setAttribute("class", "spark");
+  s.setAttribute("aria-hidden", "true");
+  z.setAttribute("x1", 0);
+  z.setAttribute("x2", 60);
+  z.setAttribute("y1", 10);
+  z.setAttribute("y2", 10);
+  z.setAttribute("class", "zero");
+  pl.setAttribute("points", curve.map((L, j) => `${((j / (curve.length - 1)) * 60).toFixed(1)},${y(L).toFixed(1)}`).join(" "));
+  cur.setAttribute("y1", 0);
+  cur.setAttribute("y2", 20);
+  cur.setAttribute("class", "cur");
+  s.append(z, pl, cur);
+  return s;
+}
+// Panel of the current movement: timeline with phases, angle, one row per listed muscle.
+function motionPanel() {
+  let b = motion.b,
+    mv = b.mv,
+    main = $("#mvMain");
+  main.textContent = "";
+  $("#mvTitle").textContent = mv.fr;
+  let tl = createEl("div", "mvtl"),
+    play = createEl("button", "iconb");
+  play.id = "mvPlay";
+  play.innerHTML = '<svg class="ic"><use href="#i-pause"/></svg>';
+  play.onclick = () => {
+    motion.playing = !motion.playing;
+    if (motion.playing && motion.t >= 1) motionSeek(0);
+    motionPlayIcon();
+    requestRender();
+  };
+  let track = createEl("div", "mvtrack"),
+    seek = createEl("input");
+  seek.type = "range";
+  seek.min = 0;
+  seek.max = 1000;
+  seek.id = "mvSeek";
+  seek.setAttribute("aria-label", "Position dans le mouvement");
+  seek.oninput = () => {
+    motion.playing = false;
+    motionPlayIcon();
+    motionSeek(seek.value / 1000);
+  };
+  let ph = createEl("div", "mvphases");
+  for (let [n, f] of mv.phases) {
+    let s = createEl("span", "", n);
+    s.style.flex = f;
+    ph.append(s);
+  }
+  track.append(seek, ph);
+  let ang = createEl("b", "mvangle");
+  ang.id = "mvAngle";
+  tl.append(play, track, ang);
+  main.append(tl);
+  let rows = createEl("div", "mvrows");
+  if (!b.muscles.length) rows.append(createEl("p", "hint", "Aucun muscle de ce mouvement n'est chargé."));
+  for (let m of b.muscles) {
+    let r = createEl("button", "mvrow"),
+      dot = createEl("span", "dot"),
+      nm = createEl("span", "mvname", displayName(m.st.n));
+    dot.style.setProperty("--c", MV_COLORS[m.role]);
+    nm.append(createEl("small", "", MV_ROLES[m.role]));
+    m.elState = createEl("span", "mvstate");
+    m.elPct = createEl("span", "mvpct");
+    m.elSpark = sparkline(m.curve, m.peak);
+    r.append(dot, nm, m.elState, m.elPct, m.elSpark);
+    r.onclick = () => motionCard(m.st);
+    rows.append(r);
+  }
+  main.append(rows);
+  viewOffset = -1;
+}
+function motionPanelUpdate(deg) {
+  let b = motion.b,
+    a = $("#mvAngle"),
+    seek = $("#mvSeek");
+  if (!a || motion.card) return;
+  a.textContent = `${Math.round(deg)}\xB0`;
+  a.title = `${b.mv.articulation} : ${Math.round(deg)}\xB0`;
+  if (document.activeElement !== seek) seek.value = Math.round(motion.t * 1000);
+  for (let m of b.muscles) {
+    let p = Math.round(m.now * 100);
+    if (m.elState.textContent !== m.state) {
+      m.elState.textContent = m.state;
+      m.elState.dataset.s = m.state === "maintient" ? "0" : m.state === "s'allonge" ? "-" : "+";
+    }
+    m.elPct.textContent = `${p > 0 ? "−" : p < 0 ? "+" : ""}${Math.abs(p)} %`;
+    m.elPct.title = p >= 0 ? "Raccourcissement depuis le début du mouvement" : "Allongement depuis le début du mouvement";
+    m.elSpark.querySelector(".cur").setAttribute("x1", (motion.t * 60).toFixed(1));
+    m.elSpark.querySelector(".cur").setAttribute("x2", (motion.t * 60).toFixed(1));
+  }
+}
+// The movements a muscle takes part in, by role.
+function motionRolesOf(st) {
+  let out = [];
+  for (let mv of motion.defs || [])
+    for (let r of ["moteur", "synergiste", "antagoniste"]) if (mv[r + "s"].includes(st.id)) out.push([mv, r]);
+  return out;
+}
+// Card of a touched muscle: what movements it does (moteur / aide), its fiche; « Retour » goes back to the movement.
+function motionCard(st) {
+  motion.card = st;
+  setHighlight(st);
+  let main = $("#mvMain"),
+    en = names[st.n][0];
+  main.textContent = "";
+  let h = createEl("div", "mvcard");
+  h.append(createEl("h3", "", structureLabel(st)));
+  let roles = motionRolesOf(st).filter(([, r]) => r !== "antagoniste");
+  h.append(createEl("h4", "", "Mouvements qu'il fait"));
+  if (!roles.length) h.append(createEl("p", "hint", "Aucun des mouvements de cette liste."));
+  else {
+    let l = createEl("div", "links");
+    for (let [mv, r] of roles) {
+      let c = createEl("button", "link", `${mv.fr} \xB7 ${r === "moteur" ? "moteur" : "aide"}`);
+      c.onclick = () => motionSelect(mv.id);
+      l.append(c);
+    }
+    h.append(l);
+  }
+  let f = facts.muscles[en] || facts.muscles[en.replace(/^\((.*)\)$/, "$1")];
+  if (f) {
+    let dl = createEl("dl");
+    for (let [k, lab] of [
+      ["o", "Origine"],
+      ["i", "Terminaison"],
+      ["a", "Action"],
+      ["n", "Innervation"],
+    ])
+      if (f[k]) dl.append(createEl("dt", "", lab), createEl("dd", "", [].concat(f[k]).join(" ; ")));
+    h.append(dl, createEl("p", "en", "Fiche rédigée en anglais dans les données sources."));
+  }
+  let back = createEl("button", "btn", "Retour au mouvement");
+  back.onclick = () => {
+    motion.card = null;
+    setHighlight(null);
+    motionPanel();
+    motionSeek(motion.t);
+    motionPlayIcon();
+  };
+  h.append(back);
+  main.append(h);
+  viewOffset = -1;
+  requestRender();
+}
+// Tap on the 3D view in the mode.
+function motionTap(st) {
+  if (!motion.ready) return;
+  if (st && layers[st.sys].key === "muscular") motionCard(st);
+  else if (motion.card) $("#mvMain .mvcard .btn")?.click();
+}
+
 // ---- Startup: data files, structures, landmarks, search entries, window.atlas, skeleton.
 async function main() {
   wireUi();
@@ -6732,7 +7408,12 @@ async function main() {
         g,
         count: m.length,
         sysSet: new Set(m.map((s) => s.sys)),
-        pk: fold(groupPath(g).slice(0, -1).map((k) => names[atlasIndex.groups[k][0]].join(" ")).join(" ")),
+        pk: fold(
+          groupPath(g)
+            .slice(0, -1)
+            .map((k) => names[atlasIndex.groups[k][0]].join(" "))
+            .join(" "),
+        ),
       });
   });
   for (let n of searchEntries) {
@@ -6762,6 +7443,23 @@ async function main() {
     },
     p4: p4Move,
     fx: FX,
+    motion: {
+      get ready() {
+        return motion.ready;
+      },
+      get state() {
+        return motion;
+      },
+      enter: enterMotion,
+      leave: leaveMotion,
+      select: motionSelect,
+      // Stops playback, as dragging the slider does.
+      seek: (t) => {
+        motion.playing = false;
+        motionPlayIcon();
+        motionSeek(t);
+      },
+    },
   };
   toast("Chargement du squelette\u2026", 6e4);
   try {
