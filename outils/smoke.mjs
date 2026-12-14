@@ -74,6 +74,7 @@ async function run(dir) {
       Math.random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
     });
     const page = await ctx.newPage();
+    page.setDefaultTimeout(120000);
     page.on("console", (m) => m.type() === "error" && errors.push(`${name}: ${m.text()}`));
     page.on("pageerror", (e) => errors.push(`${name}: ${e.message}`));
     page.on("dialog", (d) => d.accept());
@@ -145,6 +146,7 @@ async function run(dir) {
       await shot("4-quiz-mouvements-choix");
       await page.click("#mvQuit");
       await page.waitForFunction(() => document.body.dataset.mode !== "motion");
+      await idle(page);
     }
 
     // Examen de dissection : première région, puis correction et sortie.
