@@ -5777,7 +5777,10 @@ function wireUi() {
       }
     };
   }
-  for (let e of document.querySelectorAll("#quizMenu .opt")) e.onclick = () => startQuizFromMenu(e.dataset.mode);
+  for (let e of document.querySelectorAll("#quizMenu .opt[data-mode]")) e.onclick = () => startQuizFromMenu(e.dataset.mode);
+  $("#qReview").onclick = startReview;
+  $("#btnQuiz").addEventListener("click", reviewLabel);
+  $("#qTheme").onchange = reviewLabel;
   $("#qQuit").onclick = quitQuiz;
   $("#qSkip").onclick = () => {
     if (!quizState.lock) quizState.total++;
@@ -5848,6 +5851,7 @@ function quitQuiz() {
   markAllChunksDirty();
   updateHiddenChip();
   restoreQuizLayers();
+  if (review.on) reviewEnd();
   if (quizState.total) toast(`Score : ${quizState.score} sur ${quizState.total}`, 4e3);
 }
 function restoreQuizLayers() {
@@ -5856,6 +5860,7 @@ function restoreQuizLayers() {
   if (l) layers.forEach((r, j) => r.on !== l[j] && setLayer(r, l[j]).catch(() => {}));
 }
 function nextQuestion() {
+  if (review.on) return reviewNext();
   if ((clearTimeout(quizState.timer), quizState.mode === "fiche")) return nextFicheQuestion();
   let i = quizCandidates();
   if (i.length < 4) {
@@ -5865,6 +5870,10 @@ function nextQuestion() {
   let t;
   do t = i[Math.floor(Math.random() * i.length)];
   while (quizState.cur && t[0].n === quizState.cur[0].n);
+  askQuestion(i, t);
+}
+// Shows a Localiser or Nommer question (quizState.mode) about t, an entry of the candidates i.
+function askQuestion(i, t) {
   Object.assign(quizState, {
     cur: t,
     tries: 0,
@@ -6460,6 +6469,7 @@ async function startQuizFromMenu(m) {
     leaveMotion();
     return enterMotion({ quiz: true });
   }
+  if (review.on) quitQuiz();
   leaveBrain();
   let j = $("#qTheme").value,
     t = course && j !== "" ? course.themes[+j] : null;
@@ -6505,6 +6515,10 @@ function nextFicheQuestion() {
   let f;
   do f = P[(Math.random() * P.length) | 0];
   while (quizState.cur && quizState.cur.k === f.k);
+  askFiche(P, f);
+}
+// Shows a question about the fiche f; the wrong answers come from P first.
+function askFiche(P, f) {
   Object.assign(quizState, {
     cur: f,
     tries: 0,
@@ -7615,12 +7629,220 @@ function reviewSave() {
 function reviewRecord(n, right) {
   reviewProgress.set(names[n][0], leitner.answerCard(reviewCard(n), right, reviewToday()));
   reviewSave();
+  // In a review session a mistake comes back a few questions later.
+  if (review.on && !right) review.queue = leitner.requeue(review.queue, review.cur);
 }
 reviewLoad();
 // Another tab of the atlas has saved: take its progress, so that this one does not write over it.
 addEventListener("storage", (e) => {
   if (e.key === REVIEW_KEY || e.key === null) reviewLoad();
 });
+
+// ---- Review of the day (« À revoir aujourd'hui »): the due structures of every chapter, REVIEW_DUE at a time, then REVIEW_NEW never asked
+// ones of the chapter chosen in the menu. The questions are those of the other quizzes (askQuestion, askFiche); the box picks the kind:
+// name it, then find it, then its fiche for a muscle that has one. The session is grouped by layer and only shows the layer of the
+// question, so a phone loads one at a time. Layers, hidden structures, undo stack, Estomper and camera come back at the end.
+var REVIEW_DUE = 20,
+  REVIEW_NEW = 5,
+  // Layers the chapter quizzes never show: a name that only exists there is not offered as new.
+  REVIEW_OUT = /^(regions|reference|fascia|insertions)$/,
+  review = { on: false, queue: [], cur: null, sys: -1, loading: false, saved: null },
+  reviewItems = null;
+// English name → {n, sys} for everything that can be asked, sys being the layer to show.
+function reviewIndex() {
+  if (!reviewItems) {
+    reviewItems = new Map();
+    let add = (n, sys) => reviewItems.has(names[n][0]) || reviewItems.set(names[n][0], { n, sys });
+    for (let s of structures) REVIEW_OUT.test(layers[s.sys].key) || add(s.n, s.sys);
+    for (let f of courseFiches)
+      add(
+        f.k,
+        layers.findIndex((l) => l.key === "muscular"),
+      );
+    for (let s of structures) add(s.n, s.sys);
+  }
+  return reviewItems;
+}
+// The askable structures of a chapter.
+function reviewOfTheme(t) {
+  return [...t.set].map((n) => reviewIndex().get(names[n][0])).filter((q) => q && !REVIEW_OUT.test(layers[q.sys].key));
+}
+function reviewDue() {
+  return leitner
+    .dueNames(reviewProgress, reviewToday())
+    .map((en) => reviewIndex().get(en))
+    .filter(Boolean);
+}
+function reviewFresh() {
+  let j = $("#qTheme").value;
+  return course && j !== "" ? reviewOfTheme(course.themes[+j]).filter((q) => !reviewCard(q.n)) : [];
+}
+function reviewLabel() {
+  if (!atlasIndex) return;
+  let due = reviewDue().length,
+    fresh = Math.min(REVIEW_NEW, reviewFresh().length),
+    some = `${fresh} nouvelle${fresh > 1 ? "s" : ""} du chapitre choisi`;
+  $("#qReview b").textContent = `À revoir aujourd'hui (${due})`;
+  $("#qReview small").textContent = due
+    ? `${due > REVIEW_DUE ? `Par séances de ${REVIEW_DUE}` : "Les structures dont la révision est due"}${fresh ? `, puis ${some}.` : ". Choisissez un chapitre pour en ajouter de nouvelles."}`
+    : fresh
+      ? `Rien à revoir : ${some}.`
+      : $("#qTheme").value === ""
+        ? "Rien à revoir. Choisissez un chapitre pour découvrir de nouvelles structures."
+        : "Rien à revoir, et tout ce chapitre a déjà été vu.";
+  $("#qReview").disabled = !due && !fresh;
+}
+// State of the explorer before a study mode (review), put back by studyRestore.
+function studySave() {
+  let s = {
+    lay: layers.map((r) => r.on),
+    xr: layers.map((r) => r.xray),
+    hid: new Set(structures.filter((x) => x.hidden)),
+    undo: undoStack.slice(),
+    fade: fadeOthers,
+    t: (cameraTween ? cameraTween.toT : controls.target).clone(),
+    p: (cameraTween ? cameraTween.toP : camera.position).clone(),
+  };
+  deselect();
+  dissecting = false;
+  $("#tDissect").setAttribute("aria-pressed", "false");
+  fadeOthers = false;
+  for (let x of structures) x.hidden = false;
+  for (let r of layers) r.xray = false;
+  undoStack.length = 0;
+  $("#tools").hidden = true;
+  $("#bar").hidden = true;
+  markAllChunksDirty();
+  updateHiddenChip();
+  return s;
+}
+function studyRestore(s) {
+  setHighlight(null);
+  for (let x of structures) x.hidden = s.hid.has(x);
+  undoStack.length = 0;
+  undoStack.push(...s.undo);
+  fadeOthers = s.fade;
+  layers.forEach((r, j) => {
+    r.xray = s.xr[j];
+    if (r.on !== s.lay[j]) setLayer(r, s.lay[j]).catch(() => {});
+  });
+  $("#tools").hidden = false;
+  $("#bar").hidden = false;
+  markAllChunksDirty();
+  updateHiddenChip();
+  viewOffset = -1;
+  camGo(s.t, s.p);
+}
+function reviewFill() {
+  // Layers already loaded first, one layer after the other, the same kind of question in a row.
+  let byLayer = (a, b) =>
+    (layers[b.sys].state === "on") - (layers[a.sys].state === "on") || a.sys - b.sys || reviewKind(a).localeCompare(reviewKind(b));
+  review.queue = [...reviewDue().slice(0, REVIEW_DUE).sort(byLayer), ...shuffle(reviewFresh()).slice(0, REVIEW_NEW).sort(byLayer)];
+}
+function reviewKind(q, shown = structures.some((s) => s.n === q.n)) {
+  let kinds = [...(shown ? ["name", "find"] : []), ...(courseFiches.some((f) => f.k === q.n) ? ["fiche"] : [])],
+    c = reviewCard(q.n);
+  return kinds.length ? kinds[(c ? c[0] : 0) % kinds.length] : "";
+}
+function startReview() {
+  closeOverlays();
+  leaveMotion();
+  leaveBrain();
+  if (quizState.on) quitQuiz();
+  Object.assign(review, { on: true, cur: null, sys: -1, loading: false, saved: studySave() });
+  Object.assign(quizState, { on: true, mode: "name", th: null, cur: null, score: 0, total: 0, lock: true });
+  reviewFill();
+  $("#quiz").hidden = false;
+  updateHiddenChip();
+  nextQuestion();
+}
+// Called by quitQuiz.
+function reviewEnd() {
+  let s = review.saved;
+  Object.assign(review, { on: false, queue: [], cur: null, saved: null });
+  $("#qSkip").hidden = false;
+  studyRestore(s);
+}
+async function reviewNext() {
+  clearTimeout(quizState.timer);
+  if (review.loading) return;
+  let q = review.queue.shift(),
+    saved = review.saved;
+  if (!q) return reviewSummary();
+  if (review.sys !== q.sys) {
+    let l = layers[q.sys];
+    review.loading = quizState.lock = true;
+    quizState.cur = null;
+    fadeOthers = false;
+    setHighlight(null);
+    $("#quizChoices").textContent = "";
+    $("#quizPrompt").textContent = `Chargement : ${l.fr}\u2026`;
+    let ok = await Promise.all(layers.map((r) => setLayer(r, r === l))).then(
+      () => true,
+      () => false,
+    );
+    // Left, or left and started again, while the layer was loading.
+    if (review.saved !== saved) return;
+    review.loading = false;
+    review.sys = ok ? q.sys : -1;
+    if (!ok) {
+      review.queue = review.queue.filter((x) => x.sys !== q.sys);
+      return reviewNext();
+    }
+  }
+  let i = quizCandidates(),
+    t = i.find((u) => u[0].n === q.n),
+    was = quizState.mode,
+    mode = reviewKind(q, !!t);
+  if (!mode) return reviewNext();
+  review.cur = q;
+  quizState.mode = mode;
+  $("#quizMode").textContent =
+    `À revoir \xB7 ${{ find: "Localiser", name: "Nommer", fiche: "Fiche" }[mode]} \xB7 encore ${review.queue.length + 1}`;
+  $("#qSkip").hidden = false;
+  $("#qReveal").hidden = mode !== "find";
+  if (mode === "fiche") return askFiche(courseFiches, courseFiches.find((f) => f.k === q.n));
+  askQuestion(i, t);
+  // The last question has zoomed on its structure: step back to look for the next one.
+  if (mode === "find" && (was !== "find" || !quizState.total)) {
+    let r = unionBoxes(layers[q.sys].structs).getBoundingSphere(new Sphere()).radius;
+    if (r < 0.4) frameStructures(layers[q.sys].structs, 1);
+    else frameWholeBody();
+  }
+}
+function reviewSummary() {
+  let { score, total } = quizState,
+    left = reviewDue().length,
+    more = left || reviewFresh().length;
+  quizState.lock = true;
+  quizState.cur = null;
+  fadeOthers = false;
+  setHighlight(null);
+  markAllChunksDirty();
+  $("#quizMode").textContent = "À revoir";
+  $("#quizScore").textContent = "";
+  $("#qSkip").hidden = $("#qReveal").hidden = true;
+  let p = $("#quizPrompt"),
+    n = $("#quizChoices");
+  n.textContent = "";
+  p.textContent = total ? "Séance terminée" : "Aucune question n'a pu être posée";
+  p.append(
+    createEl(
+      "small",
+      "",
+      (total ? `${score} bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""} sur ${total}. ` : "") +
+        (left ? `Encore ${left} à revoir aujourd'hui.` : "Plus rien à revoir aujourd'hui."),
+    ),
+  );
+  if (!more) return;
+  let b = createEl("button", "btn", left ? "Continuer la révision" : "Continuer avec de nouvelles structures");
+  b.onclick = () => {
+    quizState.score = quizState.total = 0;
+    reviewFill();
+    nextQuestion();
+  };
+  n.append(b);
+}
 
 // ---- Startup: data files, structures, landmarks, search entries, window.atlas, skeleton.
 async function main() {
@@ -7741,6 +7963,8 @@ async function main() {
     select: selectStructure,
     setSystem: setLayer,
     startQuiz: startQuiz,
+    quiz: quizState,
+    review: review,
     startExam: startExam,
     finishExam: finishExam,
     exam: examState,
