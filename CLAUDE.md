@@ -12,8 +12,8 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 | `vendor/three.bundle.js` | three.js r170 + OrbitControls, GLTFLoader, DRACOLoader, three-mesh-bvh, minifiés tels que sortis d'esbuild. Ne pas modifier ni remplacer ; `app.js` importe ses classes sous des alias lisibles (`C as Vector3`…). |
 | `draco/` | Décodeur Draco (JS). |
 | `models/`, `lite/` | Modèles glTF+Draco encodés en base64 dans du JSON, un fichier par couche ou morceau. `models/` = qualité Détaillée, `lite/` = Fluide. **Ne jamais les modifier.** |
-| `data/` | `index.json` (structures, noms, groupes, repères), `facts.json`, `attach.json`, `cours.json`, `desc/<couche>.json`, `reliefs*.json`, `trajets.json`, `mouvements.json`. |
-| `outils/` | Outils hors navigateur : `smoke.mjs` (test de non-régression), générateurs Python/Node (reliefs, méninges, attaches, trajets). `outils/package.json` ne sert qu'aux outils. |
+| `data/` | `index.json` (structures, noms, groupes, repères), `facts.json`, `attach.json`, `cours.json`, `desc/<couche>.json`, `reliefs*.json`, `trajets.json` puis `hors-os.json` (déplacements des nerfs et vaisseaux), `mouvements.json`. |
+| `outils/` | Outils hors navigateur : `smoke.mjs` (test de non-régression), générateurs Python/Node (reliefs, méninges, attaches, trajets, hors-os). `outils/package.json` ne sert qu'aux outils. |
 
 ## Glossaire des données (dans `app.js`)
 

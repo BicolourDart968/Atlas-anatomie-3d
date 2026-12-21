@@ -2588,6 +2588,28 @@ var p3Gen = [
       };
     },
   },
+  // Saphenous nerve: the loaded nerve is cut above the ankle. Its last part is added: in front of the medial malleolus beside the great
+  // saphenous vein, to the medial border of the foot (points on the left side, x mirrored; the first one is the loaded end).
+  {
+    id: "Saphenous nerve",
+    refs: [],
+    gen(T) {
+      let sg = T.pos[T.v0 * 3] < 0 ? -1 : 1,
+        y = 1 / 0;
+      for (let i = T.v0; i < T.v1; i++) y = Math.min(y, T.pos[i * 3 + 1]);
+      let a = p3Mid(T, y + 0.002, 0.004);
+      return p3Tube([[a[0], a[1] + 0.02, a[2]], a, ...P3_SA.map((p) => [p[0] * sg, p[1], p[2]])], 0.001);
+    },
+  },
+];
+var P3_SA = [
+  [0.0655, 0.097, -0.01],
+  [0.063, 0.087, -0.004],
+  [0.063, 0.08, 0.004],
+  [0.0645, 0.074, 0.014],
+  [0.066, 0.069, 0.024],
+  [0.067, 0.064, 0.034],
+  [0.068, 0.059, 0.044],
 ];
 var P3_BV = [
   [
@@ -2672,7 +2694,10 @@ function p3Join(st, g) {
 // per structure, nodes of its centre line and their displacement, flat [x,y,z,dx,dy,dz,...] in tenths of a millimetre, left side
 // (x mirrored on the right). Each vertex takes the displacement of its two nearest nodes (inverse square distance). Applied once the
 // fixes above are done for the structure, since the nodes were measured on their result. ?brut in the URL loads without it.
-var P4 = null;
+// data/hors-os.json (outils/hors-os.py), same format, comes second: its nodes are measured on the result of the first. It takes nerves and
+// vessels out of the bones and puts the cut ends of the nerves back on their trunk. ?avant-os in the URL loads without it.
+var P4 = null,
+  P5 = {};
 function p4Move(st, N, sg) {
   let P = st.chunk.pos,
     n = N.length / 6;
@@ -2714,24 +2739,24 @@ function p4All() {
   if (!P4 || p1Busy || p1Q.length) return;
   let n = 0;
   for (let sd of ["l", "r"])
-    for (let id in P4) {
+    for (let id of new Set([...Object.keys(P4), ...Object.keys(P5)])) {
       let st = structById.get(id + "." + sd) || structById.get(id);
       if (!st || !st.chunk || st.p4 === st.chunk) continue;
       if (p1Fix.some((F, fi) => (F.ids || [F.id]).includes(id) && st["p1c" + fi] !== st.chunk) || p3Gen.some((G) => G.id === id && !st.p3))
         continue;
-      p4Move(st, P4[id], st.id.endsWith(".r") ? -1 : 1);
+      let sg = st.id.endsWith(".r") || (st.id === id && structById.has(id + ".l")) ? -1 : 1; // some right copies have no suffix
+      if (P4[id]) p4Move(st, P4[id], sg);
+      if (P5[id]) p4Move(st, P5[id], sg);
       st.p4 = st.chunk;
       n++;
     }
   if (n) requestRender();
 }
 if (!/[?&]brut(&|$)/.test(location.search))
-  fetch("data/trajets.json")
-    .then((r) => (r.ok ? r.json() : null))
-    .then((j) => {
-      if (!j) return;
-      for (let k in j) j[k] = Float32Array.from(j[k], (v) => v / 1e4);
-      P4 = j;
+  Promise.all(["trajets", ...(/[?&]avant-os(&|$)/.test(location.search) ? [] : ["hors-os"])].map((f) => fetch("data/" + f + ".json").then((r) => (r.ok ? r.json() : {}))))
+    .then((J) => {
+      for (let j of J) for (let k in j) j[k] = Float32Array.from(j[k], (v) => v / 1e4);
+      [P4, P5 = {}] = J;
       applyPhase1AnatomicalFixes();
     })
     .catch(() => {}); // 2. Abdominal wall: aponeurotic weight 0..1 per vertex (the muscle shader sharpens it with the fibre noise into pearly ivory), fleshy parts left as they are. Landmarks from the real geometry: the

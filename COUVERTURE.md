@@ -141,6 +141,20 @@ Un rapport tient quand la mesure atteint son seuil (par exemple 70 % du tronçon
 
 Le rapport qui ne tient pas : la veine fémorale, écartée de l'artère fémorale qu'elle traversait, passe en partie dans un muscle voisin (28 % de sa ligne centrale), et les deux parois se mordent encore par endroits. Quatre retouches de `data/trajets.json` ont été faites à la main, hors correcteur : repli de l'artère ulnaire lissé, un nœud de l'artère interosseuse postérieure reculé, haut de la veine basilique aligné sur la veine axillaire, veine fémorale éloignée de l'artère. Un nouveau calcul complet depuis `?brut` ne les reproduirait pas.
 
+### Hors des os, et sans coupure (décembre 2026)
+
+`outils/hors-os/` ajoute une seconde étape, `data/hors-os.json`, appliquée après `trajets.json` : la ligne centrale des nerfs, artères et veines du tronc et des membres est repoussée à un rayon + 0,5 mm de l'os, sans entrer dans un muscle où elle n'était pas, et le bout de chaque branche coupée est remis sur l'axe de son tronc.
+
+| Points des nerfs à plus de 0,3 mm dans un os | Avant | Après |
+|---|---|---|
+| Détaillée, gauche / droite | 6,2 % / 4,8 % | 0,7 % / 0,6 % |
+| Fluide, gauche / droite | 6,0 % / 4,7 % | 0,8 % / 0,6 % |
+
+- **Raccords.** Nerf tibial et nerfs plantaires à la cheville (l'axe sautait de 3,5 mm), fibulaire superficiel et ses branches dorsales, obturateur, branches digitales, branches du radial, du médian et de l'ulnaire. Le **nerf saphène**, coupé au-dessus de la cheville, est prolongé en avant de la malléole médiale jusqu'au bord médial du pied (tronçon ajouté dans `p3Gen`).
+- **Ce qui reste dans l'os** : les nerfs intercostaux et les racines du plexus brachial à leur sortie des vertèbres, là où l'espace est plus étroit que le nerf. Les nerfs crâniens et les vaisseaux de la tête ne sont pas traités : leurs canaux osseux sont normaux.
+- **Prix payé** : 304 rapports sur 309 tiennent (308 avant). Artère profonde du bras et artère fémorale profonde respectaient « hors du muscle » parce qu'elles passaient dans l'os (humérus, fémur) ; contre l'os, elles touchent le muscle sur 20 % et 12 % de leur trajet. Artère ulnaire (7 %) et nerf cutané postérieur de la cuisse (5 %) dépassent leur seuil d'un point.
+- Certaines structures droites n'ont pas de suffixe `.r` dans le modèle : elles recevaient le déplacement du côté gauche. Corrigé.
+
 À relire à l'œil, parce que le déplacement atteint 2,5 à 3 cm : nerf thoracique long, nerf obturateur, nerf saphène à la jambe, nerf cutané postérieur de la cuisse, artère fibulaire, nerf sciatique à la fesse, nerf ulnaire à l'avant-bras.
 
 La liste complète, avec les mesures, s'obtient dans la console de l'atlas : `let r = await import('./outils/rapports.js'); await r.couches(); console.table(await r.rapports())`.
