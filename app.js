@@ -38,6 +38,7 @@ import {
   ys as MathUtils,
   yt as Matrix4,
 } from "./vendor/three.bundle.js";
+import * as leitner from "./leitner.js";
 
 // ---- Shared helpers and global state: structures, layers, names, selection, undo stack (undoStack), exam state.
 var $ = (i) => document.querySelector(i),
@@ -5899,6 +5900,7 @@ function nextQuestion() {
       quizState.total++;
       let f = u === t;
       if (f) quizState.score++;
+      reviewRecord(t[0].n, f);
       h.classList.add(f ? "ok" : "bad");
       if (!f) [...n.children].find((d) => d.textContent === displayName(t[0].n)).classList.add("ok");
       $("#quizScore").textContent = `${quizState.score} / ${quizState.total}`;
@@ -5913,6 +5915,7 @@ function nextQuestion() {
 function revealAnswer() {
   quizState.lock = true;
   quizState.total++;
+  reviewRecord(quizState.cur[0].n, false);
   fadeOthers = true;
   setHighlight(quizState.cur[0]);
   frameStructures(quizState.cur[0], 2.6);
@@ -5925,6 +5928,7 @@ function answerFind(i) {
       quizState.lock = true;
       quizState.total++;
       if (!quizState.tries) quizState.score++;
+      reviewRecord(i.n, !quizState.tries);
       setHighlight(i);
       toast(quizState.tries ? "Trouv\xE9." : "Juste du premier coup.", 1200);
       $("#quizScore").textContent = `${quizState.score} / ${quizState.total}`;
@@ -5932,6 +5936,7 @@ function answerFind(i) {
       return;
     }
     quizState.tries++;
+    reviewRecord(quizState.cur[0].n, false);
     toast(`Non, ceci est : ${structureLabel(i)}`);
     if (quizState.tries >= 3) revealAnswer();
   }
@@ -6576,6 +6581,7 @@ function nextFicheQuestion() {
       quizState.lock = true;
       quizState.total++;
       if (good) quizState.score++;
+      reviewRecord(f.k, good);
       h.classList.add(good ? "ok" : "bad");
       right.classList.add("ok");
       let dl = createEl("dl");
@@ -7585,6 +7591,36 @@ function motionQuizTap(st) {
   motionQuizCount();
   requestRender();
 }
+
+// ---- Spaced repetition. Every answer to Localiser, Nommer and Fiches moves the structure in its Leitner box (leitner.js); one box per
+// structure name, whatever the question or the side. A structure is right in Localiser when it is found at the first touch, as for
+// the score; « Passer » without a touch is not an answer. The progress lives in this browser only (one localStorage key).
+var REVIEW_KEY = "atlas-revision",
+  reviewProgress = new Map(),
+  reviewToday = () => leitner.dayNumber(),
+  reviewCard = (n) => reviewProgress.get(names[n][0]);
+function reviewLoad() {
+  try {
+    reviewProgress = leitner.parse(localStorage.getItem(REVIEW_KEY), reviewToday()) || new Map();
+  } catch {}
+}
+function reviewSave() {
+  try {
+    localStorage.setItem(REVIEW_KEY, leitner.serialize(reviewProgress));
+  } catch {
+    if (!reviewSave.warned) toast("Ce navigateur refuse d'enregistrer la progression : elle sera perdue à la fermeture.", 5e3);
+    reviewSave.warned = true;
+  }
+}
+function reviewRecord(n, right) {
+  reviewProgress.set(names[n][0], leitner.answerCard(reviewCard(n), right, reviewToday()));
+  reviewSave();
+}
+reviewLoad();
+// Another tab of the atlas has saved: take its progress, so that this one does not write over it.
+addEventListener("storage", (e) => {
+  if (e.key === REVIEW_KEY || e.key === null) reviewLoad();
+});
 
 // ---- Startup: data files, structures, landmarks, search entries, window.atlas, skeleton.
 async function main() {
