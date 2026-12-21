@@ -7,7 +7,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const body = document.body, menu = $("#quizMenu"), layers = $("#layers"), results = $("#results"), quiz = $("#quiz"), exam = $("#exam"),
   motion = $("#motion");
-const pops = [$("#help"), $("#settings"), $("#viewMenu")];
+const pops = [$("#help"), $("#settings"), $("#viewMenu"), $("#lobeMenu")];
 // From 1200 px the layers panel is docked beside the 3D view (see the stylesheet): app.js's hidden attribute on it is then ignored.
 const wide = matchMedia("(min-width: 1200px)");
 const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } };

@@ -43,7 +43,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 - Examen : `examState`, `startExam`, `showPin`, `finishExam`, `quitExam` (plans de coupe `renderer.clippingPlanes`).
 - Mouvement (section `// ---- Motion mode`) : `enterMotion`, `leaveMotion`, `motionSelect`, `motionBuild`, `motionSeek`, `motionIntersect`. Quiz Mouvements : `motionQuizStart` (score dans `quizState`).
 - Vue éclatée : `explodeSet(k)` (curseur « Écarter » sous le compteur de masqués ; remis à 0 dès qu'on masque ou réaffiche, pas de sélection au tap tant que k > 0).
-- Neuroanatomie : `toggleBrain`, `leaveBrain`, `brainKeep` (filtre de `isShown`).
+- Neuroanatomie : `toggleBrain`, `leaveBrain`, `brainKeep` (filtre de `isShown`). Lobes : `lobeSet(lobes, côtés, en place)`, `lobeList`, `LOBE_OF` (sillons entre deux lobes).
 - `window.atlas` expose de quoi tester depuis la console ou Playwright (`S`, `SYS`, `select`, `setSystem`, `startQuiz`, `startExam`, `camera`, `controls`, `motion` {`ready`, `state`, `enter`, `leave`, `select`, `seek` (met en pause)}…).
 
 ## Règles

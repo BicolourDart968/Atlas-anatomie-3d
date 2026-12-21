@@ -4770,7 +4770,7 @@ async function setLayer(i, t) {
 var FADE_MARK = [];
 function updateHiddenChip() {
   for (let k; !fadeOthers && (k = undoStack.indexOf(FADE_MARK)) >= 0;) undoStack.splice(k, 1);
-  cortexPressed();
+  lobeSync();
   let i = structures.reduce((e, n) => e + (n.hidden && (!brainKeep || brainKeep.has(n)) ? 1 : 0), 0),
     t = $("#hiddenChip");
   t.hidden = !i || quizState.on;
@@ -5733,7 +5733,7 @@ function wireUi() {
     }
   };
   $("#tBrain").onclick = toggleBrain;
-  $("#tCortex").onclick = toggleCortex;
+  lobeMenuBuild();
   $("#tUndo").onclick = () => {
     let e = undoStack.pop();
     if (e === FADE_MARK) {
@@ -6670,34 +6670,92 @@ async function toggleBrain() {
     frameBrain();
   }
 }
-// ---- Cortex (#tCortex, brain mode only): hides or shows at once the gyri and sulci of the frontal, parietal, temporal and occipital
-// lobes, the interlobar sulci and the telencephalic white matter (a hemisphere-shaped shell that would hide everything else), to see
-// the deep structures as in the CNS lessons. The limbic lobe (with the parahippocampal gyrus) and
-// the insula with its circular sulcus stay. Undoable like any hiding.
-var CORTEX_GROUPS = ["Frontal lobe", "Parietal lobe", "Temporal lobe", "Occipital lobe", "Interlobar sulci"],
-  CORTEX_EXTRA = "White matter of telencephalon",
-  CORTEX_KEEP = new Set(["Parahippocampal gyrus", "Circular sulcus of insula"]);
-function cortexStructures() {
-  let G = atlasIndex.groups,
-    out = [];
-  for (let en of CORTEX_GROUPS) {
-    let g = G.findIndex((e) => names[e[0]][0] === en);
-    if (g >= 0) out.push(...groupMembers(g).filter((s) => brainKeep.has(s) && !CORTEX_KEEP.has(names[s.n][0])));
+// ---- Lobes (#tLobes, brain mode only): takes away or puts back at once a whole hemisphere, or one lobe of one side, never gyrus by
+// gyrus. LOBES: [key, French name, group in the index]. A sulcus between two lobes goes with either; the telencephalic white matter (a
+// hemisphere-shaped shell that hides everything deep) goes with the first lobe of its side. The hippocampus, in the limbic lobe of the
+// model, is deep and stays. Undoable like any hiding; the buttons read what is hidden, so dissection and « tout réafficher » keep them right.
+var LOBES = [
+    ["F", "Frontal", "Frontal lobe"],
+    ["P", "Pariétal", "Parietal lobe"],
+    ["T", "Temporal", "Temporal lobe"],
+    ["O", "Occipital", "Occipital lobe"],
+    ["L", "Limbique", "Limbic lobe"],
+    ["I", "Insula", "Insula"],
+  ],
+  LOBE_ALL = LOBES.map((l) => l[0]).join(""),
+  LOBE_OF = {
+    Hippocampus: "",
+    "White matter of telencephalon": LOBE_ALL,
+    "Medial occipitotemporal gyrus (Parahippocampal*)": "L",
+    "Insula (Subcentral gyrus and ant. and post. sulci*)": "P",
+    "Anterior occipital sulcus*": "TO",
+    "Central sulcus": "FP",
+    "Circular sulcus of insula": "I",
+    "Collateral sulcus": "TL",
+    "Lat_Fis-post": "PT",
+    "Posterior transverse collateral sulcus": "TO",
+    "Parieto-occipital sulcus": "PO",
+    "Subparietal sulcus": "PL",
+    "Sulcus interm_prim-Jensen": "P",
+  },
+  lobeParts = null;
+function lobeList() {
+  if (lobeParts) return lobeParts;
+  let group = (en) => atlasIndex.groups.findIndex((e) => names[e[0]][0] === en),
+    m = new Map();
+  for (let [k, , en] of [...LOBES, ["", "", "Interlobar sulci"], ["", "", "Telencephalon"]])
+    for (let s of groupMembers(group(en))) {
+      let l = LOBE_OF[names[s.n][0]] ?? k;
+      if (l && !m.has(s)) m.set(s, l);
+    }
+  return (lobeParts = [...m].map(([s, l]) => ({ s, l })));
+}
+function lobeIn(k, side) {
+  return lobeList().some((p) => p.l === k && p.s.side === side && !p.s.hidden);
+}
+// Puts the lobes ks ("FP"…) of the given sides (1 left, 2 right) in place (on) or away.
+function lobeSet(ks, sides, on) {
+  let out = [];
+  for (let side of sides) {
+    let away = LOBES.map((l) => l[0]).filter((k) => (ks.includes(k) ? !on : !lobeIn(k, side)));
+    for (let { s, l } of lobeList())
+      if (s.side === side && [...l].some((k) => ks.includes(k)) && s.hidden === on && (on ? ![...l].some((k) => away.includes(k)) : true)) out.push(s);
   }
-  out.push(...[...brainKeep].filter((s) => names[s.n][0] === CORTEX_EXTRA));
-  return out;
+  if (on) showStructures(out);
+  else hideStructures(out);
 }
-function cortexPressed() {
-  let b = $("#tCortex");
-  b.hidden = !brainKeep;
-  b.setAttribute("aria-pressed", !!brainKeep && cortexStructures().every((s) => s.hidden));
+function lobeSync() {
+  $("#tLobes").hidden = !brainKeep;
+  if (!brainKeep) return void ($("#lobeMenu").hidden = true);
+  let any = false;
+  for (let b of document.querySelectorAll("#lobeGrid button")) {
+    let on = [...b.dataset.l].some((k) => lobeIn(k, +b.dataset.side));
+    any ||= on;
+    b.setAttribute("aria-pressed", on);
+  }
+  $("#lobeDeep").setAttribute("aria-pressed", !any);
 }
-function toggleCortex() {
-  if (!brainKeep) return;
-  let c = cortexStructures(),
-    shown = c.filter((s) => !s.hidden);
-  if (shown.length) hideStructures(shown);
-  else showStructures(c);
+function lobeMenuBuild() {
+  for (let [k, fr] of [[LOBE_ALL, "Entier"], ...LOBES]) {
+    $("#lobeGrid").append(createEl("span", "", fr));
+    for (let [side, t, long] of [
+      [1, "G", "gauche"],
+      [2, "D", "droit"],
+    ]) {
+      let b = createEl("button", "", t);
+      b.dataset.l = k;
+      b.dataset.side = side;
+      b.setAttribute("aria-label", k === LOBE_ALL ? `Hémisphère ${long} entier` : `${fr} ${long}`);
+      b.onclick = () => lobeSet(k, [side], b.getAttribute("aria-pressed") !== "true");
+      $("#lobeGrid").append(b);
+    }
+  }
+  $("#lobeDeep").onclick = () => {
+    let on = $("#lobeDeep").getAttribute("aria-pressed") === "true";
+    lobeSet(LOBE_ALL, [1, 2], on);
+    if (on) frameBrain();
+    else flyTo(new Vector3(0, 1.622, 0), 0.052, new Vector3(1, 0.35, 0.6).normalize());
+  };
 }
 function leaveBrain() {
   let b = brainSaved;

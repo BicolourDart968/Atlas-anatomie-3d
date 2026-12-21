@@ -163,9 +163,15 @@ async function run(dir) {
     await page.click("#tBrain");
     await page.waitForFunction(() => document.querySelector("#tBrain").getAttribute("aria-pressed") === "true" && atlas.SYS.find((s) => s.key === "nervous").state === "on", null, { timeout: 180000 });
     await shot("7-cerveau");
-    await page.click("#tCortex");
+    await page.click("#tLobes");
+    await page.click("#lobeDeep");
     await shot("7-cerveau-sans-cortex");
-    if ((await page.$eval("#tCortex", (e) => e.getAttribute("aria-pressed"))) !== "true") errors.push(`${name}: « Cortex » n'a pas tout retiré`);
+    if ((await page.$eval("#lobeDeep", (e) => e.getAttribute("aria-pressed"))) !== "true") errors.push(`${name}: « Limen cérébri seul » n'a pas tout retiré`);
+    await page.click("#lobeDeep");
+    await page.click('#lobeGrid [data-l="F"][data-side="1"]');
+    await shot("7-cerveau-sans-lobe-frontal");
+    if (await page.evaluate(() => { const a = window.atlas, s = (i) => a.S.find((x) => x.id === i); return !s("Superior frontal gyrus.l").hidden || s("Superior frontal gyrus.r").hidden || s("Cuneus.l").hidden; })) errors.push(`${name}: « Lobes » n'a pas retiré le seul lobe frontal gauche`);
+    await page.click('#lobeGrid [data-l="F"][data-side="1"]');
     await page.click("#tBrain");
     await shot("8-retour");
 

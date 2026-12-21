@@ -177,6 +177,16 @@ body[data-mode="exam"] #btnLayers { display: none; }
 .menu button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: var(--ctl);
   padding: 0 10px; background: none; border: 0; border-radius: 8px; text-align: left; }
 .menu button:active { background: var(--raised); }
+/* Lobes : une ligne par lobe, un bouton par côté (plein = en place, barré = retiré). */
+#lobeMenu { top: auto; left: 8px; right: 8px; bottom: 8px; z-index: 5; }
+#lobeMenu #lobeDeep { justify-content: center; font-weight: 600; border: 1px solid var(--line-2); }
+#lobeDeep[aria-pressed="true"] { background: var(--accent); color: #fff; }
+#lobeGrid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); grid-auto-columns: 1fr; gap: 4px; align-items: center; }
+#lobeGrid span { font-size: 11px; text-align: center; }
+#lobeGrid span:first-child { font-weight: 700; }
+#lobeGrid button { justify-content: center; padding: 0; border: 1px solid var(--line-2); font-weight: 600; }
+#lobeGrid button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+#lobeGrid button[aria-pressed="false"] { color: var(--text-3); text-decoration: line-through; }
 #hiddenChip { position: absolute; top: 8px; left: 8px; z-index: 4; min-height: var(--ctl); padding: 4px 14px; background: var(--surface);
   border-color: var(--line-2); font-weight: 500; }
 /* Vue éclatée : sous la puce des masquées, visible seulement quand quelque chose est masqué (isolement). */
@@ -439,6 +449,9 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   #toolbar { top: 12px; left: 12px; right: auto; }
   .tool { width: 64px; min-height: 50px; }
   .menu { right: auto; left: calc(100% + 8px); }
+  #lobeMenu { top: 12px; left: 94px; right: auto; bottom: auto; width: 230px; }
+  #lobeGrid { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: 1fr 52px 52px; padding: 0 2px 2px 10px; }
+  #lobeGrid span { font-size: inherit; text-align: left; }
   #hiddenChip { top: 12px; left: 94px; }
   #explode { top: calc(var(--ctl) + 18px); left: 94px; }
   #toast { top: 12px; }
@@ -553,7 +566,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
       <button class="tool" id="tDissect" aria-pressed="false" title="Dissection : chaque structure touchée est retirée (D)"><svg class="ic"><use href="#i-scalpel"/></svg><span>Dissection</span></button>
       <button class="tool" id="tUndo" disabled title="Remettre les dernières structures retirées (Ctrl + Z)"><svg class="ic"><use href="#i-undo"/></svg><span>Annuler</span></button>
       <button class="tool" id="tBrain" aria-pressed="false" title="Cerveau : n'afficher que l'encéphale, sans crâne ni méninges. Touchez de nouveau pour revenir (E)"><svg class="ic"><use href="#i-brain"/></svg><span>Cerveau</span></button>
-      <button class="tool" id="tCortex" hidden aria-pressed="false" title="Cortex : retirer ou remettre d'un coup les gyri et sillons des lobes frontal, pariétal, temporal et occipital, et la substance blanche du télencéphale (le lobe limbique et l'insula restent)"><svg class="ic"><use href="#i-eye-off"/></svg><span>Cortex</span></button>
+      <button class="tool" id="tLobes" hidden data-pop="lobeMenu" aria-expanded="false" aria-controls="lobeMenu" title="Lobes : retirer un hémisphère entier ou un lobe d'un coup, pour voir le limen cérébri"><svg class="ic"><use href="#i-eye-off"/></svg><span>Lobes</span></button>
     </div>
     <div class="tgroup">
       <button class="tool" id="tReset" title="Recentrer sur le corps entier, ou sur l'encéphale en mode Cerveau (R)"><svg class="ic"><use href="#i-frame"/></svg><span>Recentrer</span></button>
@@ -567,6 +580,11 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
       <button data-view="droite"><span>Profil droit</span><kbd>4</kbd></button>
       <button data-view="dessus"><span>Dessus</span><kbd>5</kbd></button>
     </div>
+  </div>
+  <div id="lobeMenu" class="menu" hidden role="group" aria-label="Lobes du cerveau">
+    <button id="lobeDeep" aria-pressed="false" title="Retirer d'un coup le cortex et la substance blanche des deux hémisphères : restent le limen cérébri, le tronc cérébral et le cervelet">Limen cérébri seul</button>
+    <h3>Hémisphère entier ou lobe</h3>
+    <div id="lobeGrid"></div>
   </div>
   <button class="chip" id="hiddenChip" hidden title="Réafficher toutes les structures masquées"></button>
   <label class="chip" id="explode" hidden title="Écarter les structures affichées les unes des autres (vue éclatée)"><span>Écarter</span><input type="range" min="0" max="100" value="0" aria-label="Écarter les structures"></label>
