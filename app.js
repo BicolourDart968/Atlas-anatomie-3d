@@ -5219,7 +5219,7 @@ function fillSheet(i) {
   if (u.length) {
     let d = createEl("dl");
     for (let g of u) fillFicheList(d, g, i.side);
-    o.append(factsTitle, d, createEl("p", "en", "Fiches r\xE9dig\xE9es en anglais dans les donn\xE9es sources."));
+    o.append(factsTitle, d);
   }
   let h = landmarksByStruct.get(i.i);
   if (h) {
@@ -5242,9 +5242,13 @@ function fillSheet(i) {
   });
 }
 
-// Description text of data/desc (Wikipédia): title line dropped, == headings == as h4.
+// Description text of data/desc (Wikipédia), folded: title line dropped, == headings == as h4.
 function appendDescription(f, g) {
-  f.append(createEl("h3", "", "Description (Wikip\xE9dia, en anglais)"));
+  let box = createEl("details", "wiki"),
+    text = createEl("div");
+  text.lang = "en";
+  box.append(createEl("summary", "", "Texte Wikipédia (en anglais)"), text);
+  f.append(box);
   let _ = g
     .split(
       `
@@ -5255,7 +5259,7 @@ function appendDescription(f, g) {
   if (_[0] && _[0] === _[0].toUpperCase()) _.shift();
   for (let m of _) {
     let p = m.match(/^=+\s*(.+?)\s*=+$/);
-    f.append(p ? createEl("h4", "", p[1]) : createEl("p", "", m));
+    text.append(p ? createEl("h4", "", p[1]) : createEl("p", "", m));
   }
 }
 
@@ -7470,7 +7474,7 @@ function motionCard(st) {
       ["n", "Innervation"],
     ])
       if (f[k]) dl.append(createEl("dt", "", lab), createEl("dd", "", [].concat(f[k]).join(" ; ")));
-    h.append(dl, createEl("p", "en", "Fiche rédigée en anglais dans les données sources."));
+    h.append(dl);
   }
   let back = createEl("button", "btn", "Retour au mouvement");
   back.onclick = () => {
