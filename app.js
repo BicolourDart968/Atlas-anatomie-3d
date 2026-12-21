@@ -5150,7 +5150,7 @@ function showLandmark(i) {
 }
 function structureLink(i, t) {
   let e = structsByEnglishName.get(i);
-  if (!e) return createEl("span", "link", i);
+  if (!e) return createEl("span", "link", FICHE_LINKS_FR[i] || i);
   let n = e.find((r) => r.side === t) || e[0],
     s = createEl("button", "link", displayName(n.n));
   s.onclick = () =>
@@ -5272,6 +5272,26 @@ const FICHE_FR_FIELDS = [
   ["v", "Vascularisation et innervation"],
   ["c", "En clinique"],
 ];
+// Nerves and arteries listed in facts.json that the atlas has no structure for.
+const FICHE_LINKS_FR = {
+  "Ansa cervicalis": "Anse cervicale",
+  "Anterior interosseous artery": "Artère interosseuse antérieure",
+  "Anterior rami of spinal nerves": "Rameaux antérieurs des nerfs spinaux",
+  "Inferior gluteal nerve": "Nerf glutéal inférieur",
+  "Inferior rectal artery": "Artère rectale inférieure",
+  "Lingual artery": "Artère linguale",
+  "Nerve to levator ani": "Nerf du muscle élévateur de l'anus",
+  "Nerve to obturator internus": "Nerf du muscle obturateur interne",
+  "Phrenic nerve": "Nerf phrénique",
+  "Posterior auricular artery": "Artère auriculaire postérieure",
+  "Posterior rami of spinal nerves": "Rameaux postérieurs des nerfs spinaux",
+  "Radial recurrent artery": "Artère récurrente radiale",
+  "Subcostal nerve": "Nerf subcostal",
+  "Suboccipital nerve": "Nerf sous-occipital",
+  "Superior laryngeal artery": "Artère laryngée supérieure",
+  "Superior thyroid artery": "Artère thyroïdienne supérieure",
+  "Sural arteries": "Artères surales",
+};
 var ficheFrCache = {};
 function loadFiches(d) {
   if (!ficheFrCache[d])
