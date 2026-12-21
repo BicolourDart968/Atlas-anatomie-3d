@@ -402,6 +402,30 @@ button.link { min-height: 30px; }
 .mvchoices .btn.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 25%, var(--surface)); }
 .mvchoices .btn.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 25%, var(--surface)); }
 body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { display: none !important; }
+/* Ma maîtrise. Les quatre niveaux ont une couleur et un motif, les mêmes que sur le modèle (masteryMat dans app.js). */
+.lv0 { background: #7d8894; }
+.lv1 { background: repeating-linear-gradient(135deg, #f26b3a 0 4px, #5a1608 4px 7px); }
+.lv2 { background: radial-gradient(circle, #4a3300 1.6px, transparent 2px) 0 0 / 6px 6px #f2c14e; }
+.lv3 { background: linear-gradient(#e9fff2 1.5px, transparent 1.5px) 0 0 / 7px 7px, linear-gradient(90deg, #e9fff2 1.5px, transparent 1.5px) 0 0 / 7px 7px, #3aa874; }
+.sw { display: inline-block; width: 22px; height: 14px; border-radius: 4px; flex: none; }
+.levels { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0 16px 8px; font-size: 13.5px; }
+.levels dt { display: flex; align-items: center; gap: 8px; }
+.levels dd { margin: 0; color: var(--text-2); }
+.prow { display: grid; gap: 6px; width: 100%; min-height: 60px; text-align: left; background: none; border: 0;
+  border-top: 1px solid var(--line); padding: 10px 16px; }
+.prow:active { background: var(--raised); }
+.prow b { font-weight: 600; }
+.prow small { color: var(--text-2); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.pbar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
+.pbar span { min-width: 4px; flex: 0 1 0; }
+#mastery { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--surface); max-height: 52%; overflow: auto;
+  border-top: 3px solid var(--accent); border-radius: 16px 16px 0 0; padding: 10px 16px 12px; box-shadow: var(--shadow); }
+#maTop { display: flex; align-items: center; gap: 8px; }
+#maTitle { flex: 1; font: 600 17px/1.2 var(--display); }
+#maLegend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 10px 0 8px; font-size: 13.5px; }
+.malv { display: flex; align-items: center; gap: 8px; }
+#maInfo { margin: 0; color: var(--text-2); font-size: 13.5px; min-height: 2.8em; }
+#maInfo b { display: block; color: var(--text); font-weight: 600; }
 /* Téléphone couché : la scène est basse, les feuilles peuvent en prendre une plus grande part (cf recentre le modèle au-dessus). */
 @media (max-width: 899px) and (max-height: 480px) {
   #sheet { max-height: 64%; }
@@ -452,9 +476,9 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   .form select { font-size: 14px; }
   .opt { min-height: 0; }
 
-  #sheet, #quiz, #exam, #motion { left: auto; top: 12px; right: 12px; bottom: auto; width: 372px; max-height: calc(100% - 24px);
+  #sheet, #quiz, #exam, #motion, #mastery { left: auto; top: 12px; right: 12px; bottom: auto; width: 372px; max-height: calc(100% - 24px);
     border: 1px solid var(--line); border-radius: var(--r3); }
-  #quiz, #exam, #motion { border-top: 3px solid var(--accent); }
+  #quiz, #exam, #motion, #mastery { border-top: 3px solid var(--accent); }
   #sheet.mini #sheetBody { display: contents; }
   #sToggle { display: none; }
   #exAns { height: 38px; font-size: 14px; }
@@ -489,6 +513,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   <symbol id="i-explore" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
   <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/></symbol>
   <symbol id="i-review" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M12 8v4.5l3 1.8"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4M12 16V8M17 16V4"/></symbol>
   <symbol id="i-exam" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.1.9-1.1 1.7"/><path d="M12 17h.01"/></symbol>
   <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
@@ -618,6 +643,12 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
     <div id="examRes" hidden></div>
   </div>
 
+  <div id="mastery" hidden aria-label="Ma maîtrise">
+    <div id="maTop"><span id="maTitle"></span><button class="btn" id="maQuit">Quitter</button></div>
+    <div id="maLegend"></div>
+    <p id="maInfo" role="status"></p>
+  </div>
+
   <div id="motion" hidden aria-label="Mode Mouvement">
     <div id="mvTop"><span id="mvTitle">Mouvement</span><button class="iconb" id="mvQuit" aria-label="Quitter le mode Mouvement" title="Quitter"><svg class="ic"><use href="#i-close"/></svg></button></div>
     <div id="mvList" role="group" aria-label="Mouvements"></div>
@@ -638,6 +669,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
     <button class="opt" data-mode="name"><svg class="ic"><use href="#i-tag"/></svg><span><b>Nommer</b><small>Une structure est mise en évidence, choisissez son nom.</small></span></button>
     <button class="opt" data-mode="fiche"><svg class="ic"><use href="#i-cards"/></svg><span><b>Fiches musculaires</b><small>Origine, terminaison, action et innervation des muscles du TP.</small></span></button>
     <button class="opt" data-mode="motion"><svg class="ic"><use href="#i-motion"/></svg><span><b>Mouvements</b><small>Touchez les muscles qui font un mouvement, ou trouvez le mouvement d'un muscle.</small></span></button>
+    <button class="opt" id="qMastery" data-pop="progress" aria-expanded="false" aria-controls="progress"><svg class="ic"><use href="#i-bars"/></svg><span><b>Ma maîtrise</b><small>Vos progrès par chapitre, et chaque chapitre coloré en 3D.</small></span></button>
   </section>
   <section data-pane="exam">
     <div class="phead"><h2>Examen de dissection</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
@@ -651,6 +683,18 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
     </div>
   </section>
 </div>
+
+<section id="progress" class="pop" hidden aria-label="Ma maîtrise">
+  <div class="phead"><h2>Ma maîtrise</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <p id="progSum"></p>
+  <dl class="levels">
+    <dt><span class="sw lv3"></span>Acquis</dt><dd>encore juste après 7 jours</dd>
+    <dt><span class="sw lv2"></span>En cours</dt><dd>dernière réponse juste</dd>
+    <dt><span class="sw lv1"></span>Fragile</dt><dd>dernière réponse fausse</dd>
+    <dt><span class="sw lv0"></span>Jamais vu</dt><dd>pas encore interrogé</dd>
+  </dl>
+  <div id="progList"></div>
+</section>
 
 <section id="help" class="pop" hidden aria-label="Aide">
   <div class="phead"><h2>Aide</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>

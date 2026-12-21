@@ -293,7 +293,7 @@ function updateViewOffset() {
     t = canvas.clientHeight,
     e = 0;
   if (i < 900) {
-    let n = [$("#exam"), $("#motion"), $("#quiz"), $("#sheet")].find((x) => !x.hidden);
+    let n = [$("#exam"), $("#motion"), $("#quiz"), $("#mastery"), $("#sheet")].find((x) => !x.hidden);
     if (n) e = Math.round(n.offsetHeight / 2);
   }
   if (e !== viewOffset) {
@@ -1061,7 +1061,7 @@ for (let m of [materials.bone, materials.muscle, materials.plain, highlightMater
 var highlightGroup = new Group();
 scene.add(highlightGroup);
 var isShown = (i) =>
-    examState.on ? examState.show.has(i) : !i.hidden && (!brainKeep || brainKeep.has(i)) && (!motionKeep || motionKeep.has(i)),
+    examState.on ? examState.show.has(i) : !i.hidden && (!brainKeep || brainKeep.has(i)) && (!motionKeep || motionKeep.has(i)) && (!masteryKeep || masteryKeep.has(i)),
   // The selection is one structure (selected) or one group (selectedGroup, see "Groups"); fading keeps it and its layers.
   isSelectedPart = (i) => i === selected || (!!selectedGroup && selectedGroup.members.has(i)),
   isSelectedLayer = (k) => (selected ? selected.sys === k : !!selectedGroup && selectedGroup.sys.has(k)),
@@ -1135,7 +1135,7 @@ function updateChunks() {
     }
     let e = !examState.on && (i || layers[t.sys].xray);
     t.mesh.visible = !t.empty && !(i && !isSelectedLayer(t.sys) && t.sys !== 0);
-    t.mesh.material = e ? xrayMaterial : t.mat;
+    t.mesh.material = e ? xrayMaterial : masteryKeep ? masteryMat() : t.mat;
     t.mesh.renderOrder = e ? 1 : t.mat.p2ro || 0;
   }
 }
@@ -5509,6 +5509,10 @@ var onTapEnd = (i) => {
     motionTap(n);
     return;
   }
+  if (masteryKeep) {
+    masteryTap(n);
+    return;
+  }
   if (quizState.on) {
     if (quizState.mode === "find") answerFind(qThru(i.clientX, i.clientY) || n);
     return;
@@ -5719,7 +5723,7 @@ function wireUi() {
       updateHiddenChip();
     } else if (e) showStructures(e);
   };
-  $("#tReset").onclick = () => (motion.on ? motionFrame() : brainSaved ? frameBrain() : frameWholeBody());
+  $("#tReset").onclick = () => (motion.on ? motionFrame() : brainSaved ? frameBrain() : masteryKeep ? frameMastery() : frameWholeBody());
   $("#mMotion").onclick = () => (motion.on ? leaveMotion() : enterMotion());
   $("#mvQuit").onclick = leaveMotion;
   $("#hiddenChip").onclick = showAllStructures;
@@ -5779,6 +5783,8 @@ function wireUi() {
   }
   for (let e of document.querySelectorAll("#quizMenu .opt[data-mode]")) e.onclick = () => startQuizFromMenu(e.dataset.mode);
   $("#qReview").onclick = startReview;
+  $("#qMastery").onclick = masteryList;
+  $("#maQuit").onclick = leaveMastery;
   $("#btnQuiz").addEventListener("click", reviewLabel);
   $("#qTheme").onchange = reviewLabel;
   $("#qQuit").onclick = quitQuiz;
@@ -6695,6 +6701,8 @@ function toggleCortex() {
   else showStructures(c);
 }
 function leaveBrain() {
+  // Every other mode calls this on entering: « Ma maîtrise » gives way at the same time.
+  leaveMastery();
   let b = brainSaved;
   if (!b) return;
   brainSaved = brainKeep = null;
@@ -7842,6 +7850,149 @@ function reviewSummary() {
     nextQuestion();
   };
   n.append(b);
+}
+
+// ---- « Ma maîtrise »: progress per chapter (#progress), and a chapter seen in 3D with each structure painted by its level. Levels are told
+// apart by a pattern as well as a colour, the same in the legend (index.html, .lv0 to .lv3) and on the model: plain grey never asked,
+// orange stripes fragile, yellow dots in progress, green grid known; a touch gives the level in words. In the mode the chunks are drawn
+// with one plain material (masteryMat) that reads the level from the attribute lvl (one byte per vertex, deleted on leaving) and only the
+// structures of the chapter are shown (masteryKeep, a filter of isShown).
+var MASTERY_LEVELS = ["Jamais vu", "Fragile", "En cours", "Acquis"],
+  masteryKeep = null,
+  masterySaved = null,
+  masteryMaterial = null;
+function masteryMat() {
+  if (masteryMaterial) return masteryMaterial;
+  let m = (masteryMaterial = new MeshPhongMaterial({ side: DoubleSide, shininess: 20, specular: 0x222222 }));
+  m.onBeforeCompile = (t) => {
+    // The pattern is laid on the screen (its step is a fraction of the height of the view), so that it stays readable at any zoom.
+    t.vertexShader = t.vertexShader
+      .replace("#include <common>", "#include <common>\nattribute float lvl;\nvarying float vLvl;\nvarying vec4 vPat;")
+      .replace(
+        "#include <project_vertex>",
+        "#include <project_vertex>\nvLvl = lvl;\nvPat = vec4(gl_Position.x * projectionMatrix[1][1] / projectionMatrix[0][0], gl_Position.yzw);",
+      );
+    t.fragmentShader = t.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying float vLvl;\nvarying vec4 vPat;")
+      .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+{
+  vec2 p = vPat.xy / vPat.w * 45.0;
+  if (vLvl < 0.5) diffuseColor.rgb = ${fG("#7d8894")};
+  else if (vLvl < 1.5) diffuseColor.rgb = fract((p.x + p.y) * 0.6) < 0.45 ? ${fG("#5a1608")} : ${fG("#f26b3a")};
+  else if (vLvl < 2.5) diffuseColor.rgb = length(fract(p * 0.8) - 0.5) < 0.27 ? ${fG("#4a3300")} : ${fG("#f2c14e")};
+  else diffuseColor.rgb = min(fract(p.x * 0.7), fract(p.y * 0.7)) < 0.2 ? ${fG("#e9fff2")} : ${fG("#3aa874")};
+}`,
+      );
+  };
+  m.customProgramCacheKey = () => "maitrise1";
+  return m;
+}
+// How many of these structures are at each level.
+function masteryCount(items) {
+  let c = [0, 0, 0, 0];
+  for (let q of items) c[leitner.levelOf(reviewCard(q.n))]++;
+  return c;
+}
+var masteryWords = (c) =>
+  [`${c[3]} acquis`, `${c[2]} en cours`, `${c[1]} fragile${c[1] > 1 ? "s" : ""}`, `${c[0]} jamais vu${c[0] > 1 ? "s" : ""}`].join(" \xB7 ");
+// Fills #progress (ui.js opens it): one row per chapter.
+function masteryList() {
+  let box = $("#progList"),
+    group = "";
+  box.textContent = "";
+  if (!course) return;
+  let seen = [...reviewProgress.keys()].filter((en) => reviewIndex().has(en)).length,
+    due = reviewDue().length;
+  $("#progSum").textContent = seen
+    ? `${seen} structure${seen > 1 ? "s" : ""} déjà interrogée${seen > 1 ? "s" : ""}, ${due} à revoir aujourd'hui. Touchez un chapitre pour le voir en 3D.`
+    : "Rien encore : répondez aux quiz Localiser, Nommer ou Fiches. Touchez un chapitre pour le voir en 3D.";
+  for (let t of course.themes) {
+    let items = reviewOfTheme(t);
+    if (!items.length) continue;
+    if (t.g !== group) box.append(createEl("h3", "", (group = t.g)));
+    let c = masteryCount(items),
+      b = createEl("button", "prow"),
+      bar = createEl("span", "pbar");
+    for (let k of [3, 2, 1, 0]) {
+      if (!c[k]) continue;
+      let s = createEl("span", "lv" + k);
+      s.style.flexGrow = c[k];
+      bar.append(s);
+    }
+    b.append(createEl("b", "", t.t), bar, createEl("small", "", masteryWords(c)));
+    b.onclick = () => enterMastery(t);
+    box.append(b);
+  }
+}
+async function enterMastery(t) {
+  $("#progress").hidden = true;
+  closeOverlays();
+  leaveMotion();
+  leaveBrain();
+  if (quizState.on) quitQuiz();
+  let saved = (masterySaved = studySave()),
+    items = reviewOfTheme(t),
+    sys = new Set(items.map((q) => q.sys)),
+    need = layers.filter((r) => sys.has(r.i));
+  masteryKeep = new Set();
+  $("#maTitle").textContent = t.t;
+  $("#maLegend").textContent = "";
+  $("#maInfo").textContent = `Chargement : ${need.map((r) => r.fr).join(", ")}\u2026`;
+  $("#mastery").hidden = false;
+  viewOffset = -1;
+  try {
+    await Promise.all(layers.map((r) => setLayer(r, sys.has(r.i))));
+  } catch {
+    if (masterySaved === saved) leaveMastery();
+    return;
+  }
+  if (masterySaved !== saved) return;
+  let ns = new Set(items.map((q) => q.n));
+  masteryKeep = new Set(structures.filter((s) => ns.has(s.n) && sys.has(s.sys) && s.meshes.length));
+  for (let c of chunks) {
+    if (!sys.has(c.sys)) continue;
+    let a = new Uint8Array(c.pos.length / 3);
+    for (let s of c.structs) a.fill(leitner.levelOf(reviewCard(s.n)), s.v0, s.v1);
+    c.geo.setAttribute("lvl", new BufferAttribute(a, 1));
+  }
+  masteryCount(items).forEach((k, l) => {
+    let s = createEl("span", "malv");
+    s.append(createEl("span", "sw lv" + l), `${MASTERY_LEVELS[l]} \xB7 ${k}`);
+    $("#maLegend").append(s);
+  });
+  $("#maInfo").textContent = "Touchez une structure pour lire son nom et son niveau.";
+  viewOffset = -1;
+  markAllChunksDirty();
+  frameMastery();
+}
+function frameMastery() {
+  // The fit is on a sphere: closer on a portrait screen, where a limb or a whole body fills the height and not the width.
+  frameStructures([...masteryKeep], camera.aspect < 1 ? 0.8 : 1);
+}
+function masteryTap(st) {
+  setHighlight(st);
+  let p = $("#maInfo"),
+    c = st && reviewCard(st.n);
+  p.textContent = st ? "" : "Touchez une structure pour lire son nom et son niveau.";
+  if (st) {
+    let wait = c && c[1] - reviewToday();
+    p.append(
+      createEl("b", "", structureLabel(st)),
+      ` ${MASTERY_LEVELS[leitner.levelOf(c)]}` + (c ? (wait > 0 ? `, à revoir dans ${wait} jour${wait > 1 ? "s" : ""}` : ", à revoir aujourd'hui") : ""),
+    );
+  }
+  viewOffset = -1;
+  requestRender();
+}
+function leaveMastery() {
+  let s = masterySaved;
+  if (!s) return;
+  masterySaved = masteryKeep = null;
+  for (let c of chunks) c.geo.deleteAttribute("lvl");
+  $("#mastery").hidden = true;
+  studyRestore(s);
 }
 
 // ---- Startup: data files, structures, landmarks, search entries, window.atlas, skeleton.
