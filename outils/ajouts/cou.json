@@ -311,6 +311,79 @@
         "angle_max": 50
       },
       "note": "Il n'y a pas d'oreille externe dans le modèle : le rameau postérieur s'arrête derrière sa place."
+    },
+    {
+      "id": "Transverse cervical nerve",
+      "fr": "Nerf transverse du cou",
+      "la": "Nervus transversus colli",
+      "alias": ["nerf cutané transverse du cou"],
+      "couche": "nervous",
+      "groupe": "Cervical plexus",
+      "formes": [
+        {
+          "tube": [
+            [36.1, 1491.9, -5.2],
+            [38, 1486, -4.4],
+            [39.8, 1479.9, -3],
+            [39.5, 1474.6, -1.9],
+            [39.6, 1470.9, 0.3],
+            [40.8, 1469, 2.8],
+            [42.3, 1468.1, 5.6],
+            [42.9, 1468, 10],
+            [39.7, 1469, 19.9],
+            [33.8, 1470.6, 27.4],
+            [28, 1472, 31]
+          ],
+          "r": 0.7
+        },
+        {
+          "tube": [
+            [28, 1472, 31],
+            [24.5, 1478.1, 31.3],
+            [21.9, 1484.5, 32.7],
+            [20, 1498, 38.5]
+          ],
+          "r": 0.5
+        },
+        {
+          "tube": [
+            [28, 1472, 31],
+            [20.1, 1459.7, 32.1],
+            [12, 1442, 34]
+          ],
+          "r": 0.5
+        }
+      ],
+      "fiche": {
+        "from": "Plexus cervical : rameaux ventraux de C2 et C3, par un tronc commun avec le nerf grand auriculaire",
+        "course": "Contourne le bord postérieur du muscle sterno-cléido-mastoïdien et croise sa face latérale presque à l'horizontale, sous le platysma et la veine jugulaire externe. Il se divise en avant en rameaux supérieurs et inférieurs qui traversent le platysma, sans l'innerver, pour gagner la peau.",
+        "sensory": "Peau de la face antérieure du cou, de la mandibule au sternum",
+        "clinical": "Les incisions verticales du cou le coupent ; il en reste une zone insensible en avant."
+      },
+      "mesure": {
+        "bouts": [
+          ["Great auricular nerve", "#1"],
+          [
+            "#0",
+            {
+              "a": "Platysma",
+              "max": 3
+            }
+          ],
+          [
+            "#0",
+            {
+              "a": "Platysma",
+              "max": 3
+            }
+          ]
+        ],
+        "rapports": [
+          {"avec": "Sternocleidomastoid muscle", "cote": "lat", "de": 0.5, "a": 0.95, "max": 3, "part": 0.8},
+          {"avec": "External jugular vein", "cote": "med", "max": 4},
+          {"avec": "Platysma", "de": 0.5, "a": 1, "max": 4, "part": 0.9}
+        ]
+      }
     }
   ]
 }
