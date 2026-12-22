@@ -1,0 +1,141 @@
+{
+  "ajouts": [
+    {
+      "id": "Transverse ligament of atlas",
+      "fr": "Ligament transverse de l'atlas",
+      "la": "Ligamentum transversum atlantis",
+      "alias": ["ligament cruciforme de l'atlas"],
+      "couche": "joints",
+      "groupe": "Median atlanto-axial joint",
+      "cote": "m",
+      "formes": [
+        {
+          "fuseau": [
+            [9.3, 1541, -11.3, 2.2, 1.3, 0, 1, 0],
+            [7.2, 1540.8, -13, 2.4, 1.2],
+            [4.2, 1540.6, -14.3, 2.9, 1.1],
+            [0, 1540.5, -14.8, 3.2, 1.1, 0, 1, 0],
+            [-4.2, 1540.6, -14.3, 2.9, 1.1],
+            [-7.2, 1540.8, -13, 2.4, 1.2],
+            [-9.3, 1541, -11.3, 2.2, 1.3, 0, 1, 0]
+          ]
+        }
+      ],
+      "fiche": {
+        "o": "Tubercule de la face médiale d'une masse latérale de l'atlas",
+        "i": "Même tubercule du côté opposé",
+        "course": "Tendu en travers du foramen vertébral, il passe en arrière de la dent de l'axis et l'applique contre l'arc antérieur de l'atlas. Sa face antérieure, cartilagineuse, s'articule avec la dent. Avec deux bandelettes verticales (non représentées), il forme le ligament cruciforme.",
+        "clinical": "Sa rupture libère la dent, qui peut alors reculer vers la moelle épinière."
+      },
+      "mesure": {
+        "bouts": [["Atlas (C1)", "Atlas (C1)"]],
+        "rapports": [
+          {"avec": "Axis (C2)", "cote": "post", "de": 0.35, "a": 0.65, "max": 1, "part": 0.9},
+          {"avec": "Anterior spinal artery.l", "cote": "ant", "max": 10, "min": 2}
+        ]
+      }
+    },
+    {
+      "id": "Alar ligament",
+      "fr": "Ligament alaire",
+      "la": "Ligamentum alare",
+      "alias": ["ligaments alaires"],
+      "couche": "joints",
+      "groupe": "Median atlanto-axial joint",
+      "formes": [
+        {"fuseau": [[3.4, 1549.2, -11.2, 1.9, 1.2, -0.7, 0.7, 0], [6.5, 1552, -11.8, 2.3, 1.3], [10, 1554.8, -12.4, 2.9, 1.4]]}
+      ],
+      "fiche": {
+        "o": "Bord latéral de l'apex de la dent de l'axis",
+        "i": "Face médiale du condyle occipital du même côté",
+        "course": "Court et épais, il monte en dehors, au-dessus du ligament transverse de l'atlas.",
+        "clinical": "Les deux ligaments alaires limitent la rotation de la tête : chacun se tend quand la tête tourne du côté opposé."
+      },
+      "mesure": {
+        "bouts": [["Axis (C2)", "Occipital bone"]],
+        "rapports": [
+          {"avec": "Axis (C2)", "cote": "lat", "de": 0.2, "a": 0.6, "max": 2},
+          {"avec": "Atlas (C1)", "cote": "sup", "max": 7, "min": 1}
+        ]
+      }
+    },
+    {
+      "id": "Vocal ligament",
+      "fr": "Ligament vocal",
+      "la": "Ligamentum vocale",
+      "alias": ["corde vocale", "pli vocal"],
+      "couche": "joints",
+      "groupe": "Fibro-elastic membrane of larynx",
+      "formes": [{"tube": [[0.8, 1474.3, 24.3], [1.7, 1474.3, 19.5], [2.4, 1474.3, 15], [2.95, 1474, 10.6]], "r": 0.6}],
+      "fiche": {
+        "o": "Angle rentrant du cartilage thyroïde",
+        "i": "Processus vocal du cartilage aryténoïde",
+        "course": "Bord supérieur libre et épaissi du cône élastique. Il forme, avec le muscle vocal situé sur son côté latéral, l'armature du pli vocal. Les deux ligaments vocaux bordent la partie antérieure de la fente glottique.",
+        "clinical": "Les muscles crico-thyroïdiens le tendent en basculant le cartilage thyroïde, ce qui rend la voix plus aiguë."
+      },
+      "mesure": {
+        "bouts": [["Thyroid cartilage", "Arytenoid cartilage"]],
+        "rapports": [
+          {"avec": "Cricopharyngeal ligament", "cote": "med", "de": 0.1, "a": 0.95, "max": 1, "part": 0.9},
+          {"avec": "External part of thyro-arytenoid muscle", "cote": "med", "de": 0.1, "max": 4}
+        ]
+      },
+      "note": "Le modèle appelle « Cricopharyngeal ligament » la membrane tendue du cricoïde au processus vocal : c'est le cône élastique, dont ce ligament suit le bord supérieur."
+    },
+    {
+      "id": "Vestibular ligament",
+      "fr": "Ligament vestibulaire",
+      "la": "Ligamentum vestibulare",
+      "alias": ["pli vestibulaire", "fausse corde vocale", "bande ventriculaire"],
+      "couche": "joints",
+      "groupe": "Fibro-elastic membrane of larynx",
+      "formes": [{"tube": [[1, 1477.5, 26.8], [2.3, 1477.9, 21], [3.4, 1478.1, 14.5], [4.2, 1478, 7]], "r": 0.5}],
+      "fiche": {
+        "o": "Angle rentrant du cartilage thyroïde, au-dessus du ligament vocal et sous l'attache de l'épiglotte",
+        "i": "Face antérolatérale du cartilage aryténoïde, au-dessus du processus vocal",
+        "course": "Bord inférieur libre de la membrane quadrangulaire. Il soutient le pli vestibulaire, plus écarté de la ligne médiane que le pli vocal, dont le ventricule du larynx le sépare."
+      },
+      "mesure": {
+        "bouts": [["Thyroid cartilage", "Arytenoid cartilage"]],
+        "rapports": [
+          {"avec": "Vocal ligament", "cote": "sup", "max": 4, "min": 1.5},
+          {"avec": "Epiglottis", "cote": "inf", "max": 5}
+        ]
+      }
+    },
+    {
+      "id": "Vocalis muscle",
+      "fr": "Muscle vocal",
+      "la": "Musculus vocalis",
+      "alias": ["corde vocale", "partie interne du muscle thyro-aryténoïdien"],
+      "couche": "muscular",
+      "groupe": "Laryngeal muscles",
+      "formes": [
+        {
+          "fuseau": [
+            [1.8, 1474.6, 23.9, 1, 0.5, 0.75, -0.65, 0],
+            [2.9, 1474.6, 20, 1.5, 0.8],
+            [3.9, 1474.6, 15, 1.7, 1, 0.75, -0.65, 0],
+            [4.2, 1474.7, 11, 1.4, 0.9],
+            [4.3, 1474.8, 8.8, 0.9, 0.6]
+          ],
+          "tendon": [0.05, 0.05]
+        }
+      ],
+      "fiche": {
+        "o": "Angle rentrant du cartilage thyroïde, à côté du ligament vocal",
+        "i": "Processus vocal et face antérolatérale du cartilage aryténoïde",
+        "a": "Règle la tension et l'épaisseur du pli vocal, donc la hauteur et le timbre de la voix",
+        "n": "Nerf laryngé récurrent, branche du nerf vague (X)",
+        "course": "Partie la plus médiale du muscle thyro-aryténoïdien, contre le côté latéral du ligament vocal"
+      },
+      "mesure": {
+        "bouts": [["Thyroid cartilage", "Arytenoid cartilage"]],
+        "rapports": [
+          {"avec": "Vocal ligament", "cote": "lat", "de": 0.1, "a": 0.9, "max": 1.5, "part": 0.9},
+          {"avec": "External part of thyro-arytenoid muscle", "cote": "med", "de": 0.1, "max": 2, "part": 0.7}
+        ]
+      }
+    }
+  ]
+}
