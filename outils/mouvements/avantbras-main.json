@@ -71,13 +71,14 @@
    "segments": [
     {"os": ["Radius.l", "Main"], "axe": {"de": [0.2385, 1.086, -0.0305], "a": [0.2475, 0.866, 0.0155]}, "torsion": true}
    ],
-   "region": ["Bones of upper limb", "Muscular system of upper limb"],
+   "region": [],
    "origines": {"Pronator quadratus.l": {"os": "Ulna.l"}},
    "terminaisons": {
     "Long head of biceps brachii.l": "Radial tuberosity", "Short head of biceps brachii.l": "Radial tuberosity",
     "Superficial head of pronator teres.l": {"os": "Radius.l"}, "Deep head of pronator teres.l": {"os": "Radius.l"}
    },
-   "cadre": 0.26,
+   "vue": [1, 0.1, -0.25],
+   "cadre": 0.2,
    "droits": ["Superficial head of pronator teres.l", "Deep head of pronator teres.l"],
    "moteurs": ["Supinator.l"],
    "synergistes": ["Long head of biceps brachii.l", "Short head of biceps brachii.l", "Brachioradialis muscle.l"],
