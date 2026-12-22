@@ -612,6 +612,130 @@
         "traverse": ["Lesser omentum"],
         "rapports": [{"avec": "Stomach", "cote": "med", "max": 8, "de": 0.2, "part": 0.9}]
       }
+    },
+    {
+      "id": "Deep circumflex iliac artery",
+      "fr": "Artère circonflexe iliaque profonde",
+      "la": "Arteria circumflexa ilium profunda",
+      "couche": "arteries",
+      "groupe": "Aortic bifurcation",
+      "formes": [
+        {
+          "tube": [
+            [54, 897, 26.3],
+            [57.8, 895.6, 34.6],
+            [63.5, 893.5, 39.8],
+            [69.7, 893.3, 44.1],
+            [76.7, 896.1, 46.6],
+            [83, 901.5, 47.4],
+            [89, 907.6, 47.8],
+            [94.7, 914.2, 48.1],
+            [100.1, 921, 48.4],
+            [104.9, 928.3, 48.7],
+            [109, 935.9, 49.1],
+            [112, 944, 49.6],
+            [113.8, 952.2, 50.3],
+            [118.6, 960, 50.1]
+          ],
+          "r": 1.1
+        }
+      ],
+      "fiche": {
+        "from": ["External iliac artery"],
+        "course": "Naît juste au-dessus du ligament inguinal, le suit par derrière en montant vers l'épine iliaque antéro-supérieure, puis longe la crête iliaque.",
+        "supplies": "Muscles larges de l'abdomen et muscle iliaque",
+        "clinical": "Son anastomose avec l'artère ilio-lombaire est une voie de détour quand l'artère iliaque externe est bouchée."
+      },
+      "mesure": {
+        "bouts": [["External iliac artery", "Iliacus branch of iliolumbar artery"]],
+        "traverse": ["Transversus abdominis muscle"],
+        "rapports": [
+          {"avec": "Inguinal ligament", "cote": "post", "max": 6, "de": 0.1, "a": 0.8},
+          {"avec": "Iliacus muscle", "cote": "ant", "max": 4, "de": 0.3, "a": 0.8}
+        ]
+      },
+      "note": "Le rameau iliaque de l'ilio-lombaire se termine au contact de l'os : le dernier demi-centimètre l'effleure."
+    },
+    {
+      "id": "Superficial circumflex iliac artery",
+      "fr": "Artère circonflexe iliaque superficielle",
+      "la": "Arteria circumflexa ilium superficialis",
+      "couche": "arteries",
+      "groupe": "Systemic arteries",
+      "formes": [
+        {
+          "tube": [
+            [55, 859, 51],
+            [59.9, 864.8, 55.1],
+            [65.6, 870.7, 57],
+            [71.6, 876.7, 57.9],
+            [77.6, 882.8, 58.4],
+            [83.5, 889.2, 58.8],
+            [89.1, 895.8, 59.2],
+            [94.5, 902.5, 59.5],
+            [99.5, 909.6, 59.8],
+            [104.4, 916.8, 60.1],
+            [108.6, 924.3, 60.5],
+            [112.5, 932, 60.9],
+            [115.9, 939.9, 61.4],
+            [119, 948, 62]
+          ],
+          "r": 0.9
+        }
+      ],
+      "fiche": {
+        "from": ["Femoral artery"],
+        "course": "Naît sous le ligament inguinal, traverse le fascia et monte sous la peau, parallèle au ligament, vers l'épine iliaque antéro-supérieure.",
+        "supplies": "Peau et graisse de la région inguinale, nœuds inguinaux superficiels"
+      },
+      "mesure": {
+        "bouts": [["Femoral artery", null]],
+        "rapports": [
+          {"avec": "Inguinal ligament", "cote": "ant", "max": 12, "de": 0.2},
+          {"avec": "Sartorius muscle", "cote": "ant", "max": 8, "de": 0.2}
+        ]
+      }
+    },
+    {
+      "id": "Superficial circumflex iliac vein",
+      "fr": "Veine circonflexe iliaque superficielle",
+      "la": "Vena circumflexa ilium superficialis",
+      "couche": "veins",
+      "groupe": "Systemic veins",
+      "formes": [
+        {
+          "tube": [
+            [118.5, 944, 63],
+            [115.2, 935.7, 62.4],
+            [111.7, 927.5, 62],
+            [107.8, 919.4, 61.7],
+            [103.5, 911.6, 61.5],
+            [98.6, 904.2, 61.2],
+            [93.3, 896.9, 61],
+            [87.8, 890, 60.6],
+            [82, 883.1, 60.2],
+            [75.9, 876.5, 59.9],
+            [69.7, 870.2, 59.7],
+            [63.1, 864.2, 59.7],
+            [56.1, 858.9, 59.6],
+            [48.4, 854.7, 58.9],
+            [40.5, 851.5, 57]
+          ],
+          "r": 1.1
+        }
+      ],
+      "fiche": {
+        "from": "Peau de la partie basse et latérale de l'abdomen",
+        "course": "Descend sous la peau de l'épine iliaque antéro-supérieure vers l'aine, à côté de l'artère du même nom.",
+        "into": ["Great saphenous vein"]
+      },
+      "mesure": {
+        "bouts": [[null, ["Great saphenous vein", "Femoral vein"]]],
+        "rapports": [
+          {"avec": "Superficial circumflex iliac artery", "max": 6, "de": 0, "a": 0.7, "part": 0.9},
+          {"avec": "Femoral artery", "cote": "ant", "max": 12, "de": 0.6}
+        ]
+      }
     }
   ]
 }
