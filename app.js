@@ -6486,6 +6486,8 @@ function initCourse(c) {
   rs.value = R[0].id;
   rs.onchange();
 }
+// Changes when another quiz is asked for: a chapter still loading then no longer starts its own.
+var quizAsk = 0;
 async function startQuizFromMenu(m) {
   if (m === "motion") {
     closeOverlays();
@@ -6494,6 +6496,7 @@ async function startQuizFromMenu(m) {
   }
   if (review.on || cases.on) quitQuiz();
   leaveBrain();
+  let ask = ++quizAsk;
   let j = $("#qTheme").value,
     t = course && j !== "" ? course.themes[+j] : null;
   quizState.th = t ? t.set : null;
@@ -6521,10 +6524,12 @@ async function startQuizFromMenu(m) {
     try {
       await Promise.all(layers.map((r) => setLayer(r, need.has(r.i))));
     } catch {
+      if (ask !== quizAsk) return;
       toast("");
       restoreQuizLayers();
       return;
     }
+    if (ask !== quizAsk) return;
     toast("");
   }
   startQuiz(m);
@@ -7719,7 +7724,17 @@ function reviewLabel() {
         : "Rien à revoir, et tout ce chapitre a déjà été vu.";
   $("#qReview").disabled = !due && !fresh;
 }
-// State of the explorer before a study mode (review), put back by studyRestore.
+// Leaves whatever is running before a study mode (review, cases, mastery), a chapter quiz still loading included.
+function studyEnter() {
+  closeOverlays();
+  leaveMotion();
+  leaveBrain();
+  quizAsk++;
+  if (quizState.on) quitQuiz();
+  else restoreQuizLayers();
+  toast("");
+}
+// State of the explorer before a study mode, put back by studyRestore.
 function studySave() {
   let s = {
     lay: layers.map((r) => r.on),
@@ -7772,10 +7787,7 @@ function reviewKind(q, shown = structures.some((s) => s.n === q.n)) {
   return kinds.length ? kinds[(c ? c[0] : 0) % kinds.length] : "";
 }
 function startReview() {
-  closeOverlays();
-  leaveMotion();
-  leaveBrain();
-  if (quizState.on) quitQuiz();
+  studyEnter();
   Object.assign(review, { on: true, cur: null, sys: -1, loading: false, saved: studySave() });
   Object.assign(quizState, { on: true, mode: "name", th: null, cur: null, score: 0, total: 0, lock: true });
   reviewFill();
@@ -7948,10 +7960,7 @@ function masteryList() {
 }
 async function enterMastery(t) {
   $("#progress").hidden = true;
-  closeOverlays();
-  leaveMotion();
-  leaveBrain();
-  if (quizState.on) quitQuiz();
+  studyEnter();
   let saved = (masterySaved = studySave()),
     items = reviewOfTheme(t),
     sys = new Set(items.map((q) => q.sys)),
@@ -8066,10 +8075,7 @@ var CASE_THEMES = {
 async function startCases() {
   // studySave would note an atlas without layers, and give that back.
   if (!structures.length) return toast("L'atlas se charge encore. Réessayez dans un instant.");
-  closeOverlays();
-  leaveMotion();
-  leaveBrain();
-  if (quizState.on) quitQuiz();
+  studyEnter();
   let token = ++cases.token;
   Object.assign(cases, { on: true, cur: null, targets: [], done: false, saved: studySave() });
   Object.assign(quizState, { on: true, mode: "cas", th: null, cur: null, score: 0, total: 0, tries: 0, lock: true });
