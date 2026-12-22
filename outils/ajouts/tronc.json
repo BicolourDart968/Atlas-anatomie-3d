@@ -772,6 +772,51 @@
         "clinical": "Pendant l'ablation de la surrénale droite, cette veine courte et large saigne facilement."
       },
       "mesure": {"bouts": [["Suprarenal gland", "Left renal vein"]], "rapports": [{"avec": "Left renal artery", "cote": "ant", "max": 10}]}
+    },
+    {
+      "id": "Bronchial arteries",
+      "fr": "Artères bronchiques",
+      "la": "Rami bronchiales aortae thoracicae",
+      "couche": "arteries",
+      "groupe": "Aorta",
+      "formes": [
+        {"tube": [[22.5, 1351.5, -29.2], [26, 1346.3, -27.9], [29.8, 1341.2, -27.3], [33.5, 1336, -26.8]], "r": 0.7},
+        {"tube": [[23, 1334, -28.6], [28.2, 1329.7, -28.7], [33.3, 1325.3, -28.8], [38.5, 1321, -28.8]], "r": 0.7}
+      ],
+      "droite": {
+        "formes": [
+          {
+            "tube": [
+              [-6.5, 1357.3, -32.6],
+              [-7.8, 1353.1, -30.6],
+              [-9, 1348.7, -28.7],
+              [-11.6, 1344.9, -27.7],
+              [-14.4, 1341.1, -27],
+              [-16.9, 1337, -26.7],
+              [-19.3, 1332.8, -26.6]
+            ],
+            "r": 0.6
+          }
+        ],
+        "mesure": {
+          "bouts": [["Posterior intercostal arteries", null]],
+          "rapports": [{"avec": ["Right main bronchus", "Intermediate bronchus"], "cote": "post", "max": 3, "de": 0.4, "part": 0.8}]
+        }
+      },
+      "fiche": {
+        "from": ["Thoracic aorta", "Posterior intercostal arteries"],
+        "course": "Suivent la face postérieure des bronches principales jusqu'au hile, puis les ramifications des bronches dans le poumon. En général deux à gauche, nées de l'aorte, et une à droite, née d'une artère intercostale postérieure.",
+        "supplies": "Paroi des bronches, tissu du poumon et plèvre viscérale : ce sont les vaisseaux nourriciers du poumon"
+      },
+      "mesure": {
+        "bouts": [[["Thoracic aorta", "Aortic arch"], null], ["Thoracic aorta", null]],
+        "separe": true,
+        "rapports": [
+          {"avec": "Left main bronchus", "cote": "post", "max": 8, "de": 0.5, "part": 0.7},
+          {"avec": "Left main bronchus", "cote": "post", "max": 5, "forme": 1, "de": 0.3, "part": 0.7}
+        ]
+      },
+      "note": "Arrêtées avant le hile : au-delà, elles entreraient dans le maillage plein des lobes."
     }
   ]
 }
