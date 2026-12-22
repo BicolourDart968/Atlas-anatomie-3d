@@ -7671,6 +7671,8 @@ reviewLoad();
 addEventListener("storage", (e) => {
   if (e.key === REVIEW_KEY || e.key === null) reviewLoad();
 });
+// A page the browser had put to sleep gets no such event. Not when saving fails: only the memory has the answers then.
+addEventListener("visibilitychange", () => document.hidden || reviewSave.warned || reviewLoad());
 
 // ---- Review of the day (« À revoir aujourd'hui »): the due structures of every chapter, REVIEW_DUE at a time, then REVIEW_NEW never asked
 // ones of the chapter chosen in the menu. The questions are those of the other quizzes (askQuestion, askFiche); the box picks the kind:
