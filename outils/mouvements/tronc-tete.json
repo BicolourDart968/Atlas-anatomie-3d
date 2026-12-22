@@ -154,6 +154,34 @@
    "moteurs": ["Splenius capitis muscle.l", "Splenius capitis muscle.r", "Splenius colli muscle.l", "Splenius colli muscle.r"],
    "synergistes": ["Longissimus capitis muscle.l", "Longissimus capitis muscle.r", "Semispinalis colli muscle.l", "Semispinalis colli muscle.r", "Rectus posterior major capitis muscle.l", "Rectus posterior major capitis muscle.r", "Rectus posterior minor capitis muscle.l", "Rectus posterior minor capitis muscle.r", "Obliquus superior capitis muscle.l", "Obliquus superior capitis muscle.r"],
    "antagonistes": ["Sternocleidomastoid muscle.l", "Sternocleidomastoid muscle.r", "Longus colli muscle.l", "Longus colli muscle.r", "Longus capitis muscle.l", "Longus capitis muscle.r", "Rectus anterior capitis muscle.l", "Rectus anterior capitis muscle.r"]
+  },
+  {
+   "id": "cou-inclinaison",
+   "zone": "Tête et cou",
+   "fr": "Inclinaison du cou à gauche",
+   "articulation": "Rachis cervical",
+   "amplitude": [0, 35],
+   "phases": [["Incliner", 0.4], ["Tenir", 0.2], ["Redresser", 0.4]],
+   "bilateral": true,
+   "segments": [
+    {"os": ["Vertebra C7"], "axe": {"centre": [0, 1.439, -0.018], "direction": [0, 0.7071, -0.7071]}, "facteur": 0.125},
+    {"os": ["Vertebra C6"], "axe": {"centre": [0, 1.4533, -0.013], "direction": [0, 0.7071, -0.7071]}, "facteur": 0.2},
+    {"os": ["Vertebra C5"], "axe": {"centre": [0, 1.4695, -0.0105], "direction": [0, 0.7071, -0.7071]}, "facteur": 0.2},
+    {"os": ["Vertebra C4", "Laryngeal cartilages"], "axe": {"centre": [0, 1.4866, -0.009], "direction": [0, 0.7071, -0.7071]}, "facteur": 0.225},
+    {"os": ["Vertebra C3", "Hyoid bone"], "axe": {"centre": [0, 1.5026, -0.008], "direction": [0, 0.7071, -0.7071]}, "facteur": 0.225},
+    {"os": ["Axis (C2)"], "axe": {"centre": [0, 1.518, -0.008], "direction": [0, 0.7071, -0.7071]}, "facteur": 0.2},
+    {"os": ["Atlas (C1)"], "axe": {"centre": [0, 1.545, -0.0105], "direction": [0.0261, -0.9952, -0.0946]}, "facteur": 0.774},
+    {"os": ["Tête sans l'os hyoïde"], "axe": {"centre": [0, 1.5635, -0.011], "direction": [0.8638, 0, -0.5039]}, "facteur": 0.243}
+   ],
+   "vue": [0.25, 0.05, 1],
+   "aussi": ["Obliquus superior capitis muscle.l"],
+   "cadre": 0.17,
+   "origines": {"Rectus lateralis capitis muscle.l": {"os": "Atlas (C1)"}},
+   "terminaisons": {"Rectus lateralis capitis muscle.l": {"os": "Occipital bone"}},
+   "region": [],
+   "moteurs": ["Sternocleidomastoid muscle.l", "Scalenus anterior muscle.l", "Scalenus medius muscle.l", "Scalenus posterior muscle.l"],
+   "synergistes": ["Splenius capitis muscle.l", "Splenius colli muscle.l", "Longissimus capitis muscle.l", "Rectus lateralis capitis muscle.l", "Levator scapulae.l"],
+   "antagonistes": ["Sternocleidomastoid muscle.r", "Scalenus anterior muscle.r", "Scalenus medius muscle.r", "Scalenus posterior muscle.r", "Splenius capitis muscle.r", "Splenius colli muscle.r", "Longissimus capitis muscle.r"]
   }
  ]
 }
