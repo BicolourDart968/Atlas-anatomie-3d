@@ -24,11 +24,11 @@ async function ouvrir(requete) {
   await page.waitForFunction(() => window.atlas && atlas.SYS[0]?.state === "on");
   return page;
 }
-// La caméra est arrivée : même position sur dix images de suite.
+// La caméra est arrivée : même position, au micron près (OrbitControls peut osciller sur le dernier chiffre), sur dix images de suite.
 const calme = (page) => page.evaluate(async () => {
   for (let n = 0, p = ""; n < 10; ) {
     await new Promise(requestAnimationFrame);
-    const q = atlas.camera.position.toArray().join();
+    const q = atlas.camera.position.toArray().map((v) => v.toFixed(6)).join();
     n = q === p ? n + 1 : 0;
     p = q;
   }
