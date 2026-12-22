@@ -1,6 +1,7 @@
 {
  "listes": {
-  "Tête sans l'os hyoïde": ["Bones of cranium", "Mandible", "Anterior teeth", "Posterior teeth", "Nasal cartilages", "Auditory ossicles"]
+  "Tête sans l'os hyoïde": ["Bones of cranium", "Mandible", "Anterior teeth", "Posterior teeth", "Nasal cartilages", "Auditory ossicles"],
+  "Au-dessus de T10": ["Tête", "Laryngeal cartilages", "Cervical vertebrae", "Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "True ribs", "Eighth rib.l", "Eighth rib.r", "Ninth rib.l", "Ninth rib.r", "Tenth rib.l", "Tenth rib.r", "Costal cartilages", "Sternum", "Bones of upper limb"]
  },
  "mouvements": [
   {
@@ -286,6 +287,35 @@
    "moteurs": ["Quadratus lumborum muscle.l", "External abdominal oblique muscle.l"],
    "synergistes": ["Internal abdominal oblique muscle.l", "Iliocostalis lumborum muscle.l", "Longissimus thoracis muscle.l"],
    "antagonistes": ["Quadratus lumborum muscle.r", "External abdominal oblique muscle.r", "Internal abdominal oblique muscle.r", "Iliocostalis lumborum muscle.r", "Longissimus thoracis muscle.r"]
+  },
+  {
+   "id": "tronc-rotation",
+   "zone": "Rachis",
+   "fr": "Rotation du tronc à gauche",
+   "articulation": "Rachis thoraco-lombaire",
+   "amplitude": [0, 25],
+   "phases": [["Tourner", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "bilateral": true,
+   "segments": [
+    {"os": ["Vertebra L5"], "axe": {"centre": [0, 0.9607, -0.0128], "direction": [0, 1, 0]}, "facteur": 0.08},
+    {"os": ["Vertebra L4"], "axe": {"centre": [0, 0.9927, -0.012], "direction": [0, 1, 0]}, "facteur": 0.08},
+    {"os": ["Vertebra L3"], "axe": {"centre": [0, 1.03, 0.0017], "direction": [0, 1, 0]}, "facteur": 0.08},
+    {"os": ["Vertebra L2"], "axe": {"centre": [0, 1.0665, -0.0166], "direction": [0, 1, 0]}, "facteur": 0.08},
+    {"os": ["Vertebra L1"], "axe": {"centre": [0, 1.1017, -0.03], "direction": [0, 1, 0]}, "facteur": 0.08},
+    {"os": ["Vertebra T12", "Twelfth rib.l", "Twelfth rib.r"], "axe": {"centre": [0, 1.1335, -0.0465], "direction": [0, 1, 0]}, "facteur": 0.12},
+    {"os": ["Vertebra T11", "Eleventh rib.l", "Eleventh rib.r"], "axe": {"centre": [0, 1.1653, -0.02], "direction": [0, 1, 0]}, "facteur": 0.16},
+    {"os": ["Vertebra T10"], "axe": {"centre": [0, 1.1962, -0.029], "direction": [0, 1, 0]}, "facteur": 0.16},
+    {"os": ["Au-dessus de T10"], "axe": {"centre": [0, 1.225, -0.037], "direction": [0, 1, 0]}, "facteur": 0.16}
+   ],
+   "vue": [0.2, 0.12, 1],
+   "origines": {"External abdominal oblique muscle.r": [-0.13, 1.174, 0.014], "Internal abdominal oblique muscle.l": [0.124, 0.989, 0.024], "Multifidus lumborum muscle.r": {"os": "Vertebra L5"}, "External abdominal oblique muscle.l": [0.13, 1.174, 0.014], "Multifidus lumborum muscle.l": {"os": "Vertebra L5"}, "Internal abdominal oblique muscle.r": [-0.124, 0.989, 0.024]},
+   "terminaisons": {"External abdominal oblique muscle.r": [-0.02, 0.88, 0.08], "Internal abdominal oblique muscle.l": [0.075, 1.117, 0.088], "Multifidus lumborum muscle.r": {"os": "Vertebra T12"}, "External abdominal oblique muscle.l": [0.02, 0.88, 0.08], "Multifidus lumborum muscle.l": {"os": "Vertebra T12"}, "Internal abdominal oblique muscle.r": [-0.075, 1.117, 0.088]},
+   "cadre": 0.45,
+   "droits": ["External abdominal oblique muscle.r", "Internal abdominal oblique muscle.l", "External abdominal oblique muscle.l", "Internal abdominal oblique muscle.r"],
+   "region": [],
+   "moteurs": ["External abdominal oblique muscle.r", "Internal abdominal oblique muscle.l"],
+   "synergistes": ["Multifidus lumborum muscle.r"],
+   "antagonistes": ["External abdominal oblique muscle.l", "Multifidus lumborum muscle.l", "Internal abdominal oblique muscle.r"]
   }
  ]
 }
