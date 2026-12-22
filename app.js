@@ -7675,6 +7675,8 @@ var REVIEW_DUE = 20,
   reviewItems = null;
 // English name → {n, sys} for everything that can be asked, sys being the layer to show.
 function reviewIndex() {
+  // Opened before data/index.json has arrived: nothing yet, and nothing to remember.
+  if (!structures.length) return new Map();
   if (!reviewItems) {
     reviewItems = new Map();
     let add = (n, sys) => reviewItems.has(names[n][0]) || reviewItems.set(names[n][0], { n, sys });
@@ -8062,6 +8064,8 @@ var CASE_THEMES = {
   cases = { on: false, all: null, theme: "", deck: [], count: 0, cur: null, targets: [], done: false, token: 0, saved: null },
   caseKeep = null;
 async function startCases() {
+  // studySave would note an atlas without layers, and give that back.
+  if (!structures.length) return toast("L'atlas se charge encore. Réessayez dans un instant.");
   closeOverlays();
   leaveMotion();
   leaveBrain();
@@ -8373,6 +8377,7 @@ async function main() {
   }
   searchEntries.sort((n, s) => n.f.localeCompare(s.f));
   buildLayerList();
+  reviewLabel();
   window.atlas = {
     QUALITY: quality,
     renderer: renderer,
