@@ -268,6 +268,52 @@
         ]
       },
       "note": "La tonsille palatine du modèle est placée trop haut et en dehors du constricteur supérieur : le rapport avec elle n'est pas mesuré."
+    },
+    {
+      "id": "Styloglossus muscle",
+      "fr": "Muscle stylo-glosse",
+      "la": "Musculus styloglossus",
+      "couche": "muscular",
+      "groupe": "Muscles of tongue",
+      "formes": [
+        {
+          "fuseau": [
+            [38.2, 1549.8, 2, 0.9, 0.7, 0, 1, 0],
+            [35.8, 1547, 5.8, 1.3, 0.9],
+            [33.2, 1544.2, 9.6, 1.8, 1.1],
+            [30.6, 1541, 13.6, 2, 1.2],
+            [28, 1536.8, 18.5, 2.1, 1.2],
+            [25.2, 1532.6, 24.2, 2.2, 1.2],
+            [20.6, 1531, 31.4, 2.4, 1.2],
+            [15.2, 1530, 39, 2.6, 1.1],
+            [15.8, 1529.4, 46, 2.5, 1, 0, 1, 0],
+            [16.6, 1528.4, 54, 2.2, 0.9],
+            [16.2, 1527.6, 60, 1.7, 0.7],
+            [13.7, 1527, 66, 1, 0.4, 0, 1, 0]
+          ],
+          "tendon": [0.08, 0]
+        }
+      ],
+      "fiche": {
+        "o": "Processus styloïde de l'os temporal, près de sa pointe",
+        "i": "Bord latéral de la langue, jusque près de son apex ; quelques fibres se mêlent au muscle hyo-glosse",
+        "a": "Tire la langue en arrière et en haut",
+        "n": "Nerf hypoglosse (XII)",
+        "course": "Le plus antérieur et le plus court des trois muscles attachés au processus styloïde. Il descend en avant et en dedans, entre les artères carotides interne et externe, passe sous le bord inférieur du constricteur supérieur du pharynx et gagne la langue."
+      },
+      "mesure": {
+        "bouts": [["Temporal bone", "Tongue"]],
+        "traverse": ["Oropharynx", "Tongue"],
+        "rapports": [
+          {"avec": "Stylohyoid muscle", "cote": "ant", "de": 0, "a": 0.4, "max": 6},
+          {"avec": "Stylopharyngeus muscle", "cote": "ant", "de": 0.05, "a": 0.4, "max": 4},
+          {"avec": "External carotid artery", "cote": "med", "de": 0.02, "a": 0.3, "max": 6},
+          {"avec": "Internal carotid artery", "cote": "ant", "de": 0, "a": 0.4, "max": 12},
+          {"avec": "Medial pterygoid muscle", "cote": "med", "de": 0.1, "a": 0.5, "max": 5},
+          {"avec": "Hypoglossal nerve (XII)", "cote": "sup", "de": 0.3, "a": 0.8, "max": 6},
+          {"avec": "Tongue", "de": 0.67, "a": 1, "max": 1, "part": 0.9}
+        ]
+      }
     }
   ]
 }
