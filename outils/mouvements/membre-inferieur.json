@@ -74,6 +74,7 @@
    "cadre": 0.47,
    "vue": [1, 0.12, -0.1],
    "origines": {"Gluteus minimus muscle.l": [0.114, 0.944, 0.021], "Gluteus medius muscle.l": [0.13, 0.965, 0.02]},
+   "droits": ["Gluteus minimus muscle.l", "Gluteus medius muscle.l"],
    "moteurs": ["Gluteus medius muscle.l"],
    "synergistes": ["Gluteus minimus muscle.l"],
    "antagonistes": ["Piriformis muscle.l", "Obturator internus.l", "Superior gemellus muscle.l", "Inferior gemellus muscle.l", "Quadratus femoris muscle.l", "Obturator externus.l", "Gluteus maximus muscle.l"]
@@ -91,6 +92,7 @@
    "region": ["Deep gluteal muscles", "Medial compartment of thigh", "Anterior compartment of thigh", "Posterior compartment of thigh", "Iliopsoas muscle"],
    "cadre": 0.2,
    "terminaisons": {"Tensor fasciae latae.l": "Tubercle of iliotibial tract"},
+   "droits": ["Superior gemellus muscle.l"],
    "vue": [0.35, 0.1, -1],
    "moteurs": ["Piriformis muscle.l", "Obturator internus.l", "Superior gemellus muscle.l", "Inferior gemellus muscle.l", "Quadratus femoris muscle.l"],
    "synergistes": ["Obturator externus.l"],
