@@ -7406,8 +7406,10 @@ function motionPanel() {
   main.append(tl);
   let rows = createEl("div", "mvrows");
   if (!b.muscles.length) rows.append(createEl("p", "hint", "Aucun muscle de ce mouvement n'est chargé."));
-  // One row for the left and right muscles of a bilateral movement when both have the same role.
-  let twin = (m, x) => x.st.n === m.st.n && x.role === m.role;
+  // One row for the left and right muscles of a bilateral movement when both have the same role (or when the other one is in "aussi":
+  // left out on one side to uncover a deep muscle).
+  let other = (st) => st.id.replace(/[lr]$/, (e) => (e === "l" ? "r" : "l")),
+    twin = (m, x) => x.st.n === m.st.n && x.role === m.role;
   b.rows = b.muscles.filter((m, i) => b.muscles.findIndex((x) => twin(m, x)) === i);
   // Prime movers first: on a phone only six rows show without scrolling.
   let rank = (m) => Object.keys(MV_ROLES).indexOf(m.role);
@@ -7415,7 +7417,7 @@ function motionPanel() {
   for (let m of b.rows) {
     let r = createEl("button", "mvrow"),
       dot = createEl("span", "dot"),
-      pair = b.muscles.filter((x) => twin(m, x)).length > 1,
+      pair = b.muscles.filter((x) => twin(m, x)).length > 1 || (mv.bilateral && m.role !== "antagoniste" && mv.aussi?.includes(other(m.st))),
       nm = createEl("span", "mvname", mv.bilateral && !pair ? structureLabel(m.st) : displayName(m.st.n));
     dot.style.setProperty("--c", MV_COLORS[m.role]);
     nm.append(createEl("small", "", MV_ROLES[m.role] + (pair ? " \xB7 des deux côtés" : "")));
