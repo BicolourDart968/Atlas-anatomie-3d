@@ -438,19 +438,22 @@
             [43, 1472, -6],
             [45.1, 1467.1, -8.1],
             [54.1, 1451.2, -10.2],
-            [69.4, 1434.3, -11],
-            [79, 1427.1, -8.8],
-            [94.4, 1422.1, -6.8],
-            [106, 1419.2, -9.7],
-            [117.4, 1416.4, -12.9],
-            [140, 1414.5, -17]
+            [65.4, 1438.6, -11.3],
+            [78, 1432.2, -14.7],
+            [94, 1429, -21],
+            [110, 1429, -28.5],
+            [126, 1429, -35.5],
+            [142, 1425.8, -41],
+            [151, 1424.2, -43.5],
+            [159, 1419.4, -45],
+            [168, 1415.9, -46.5]
           ],
           "r": 0.6
         }
       ],
       "fiche": {
         "from": "Plexus cervical : rameaux ventraux de C3 et C4",
-        "course": "Un tronc commun sort au bord postérieur du muscle sterno-cléido-mastoïdien et descend sous le platysma dans la région latérale du cou. Il s'ouvre en trois : le nerf médial va vers l'incisure jugulaire, l'intermédiaire croise le milieu de la clavicule, le latéral gagne l'acromion.",
+        "course": "Un tronc commun sort au bord postérieur du muscle sterno-cléido-mastoïdien et descend sous le platysma dans la région latérale du cou. Il s'ouvre en trois : le nerf médial va vers l'incisure jugulaire, l'intermédiaire croise le milieu de la clavicule, le latéral croise le trapèze et gagne l'acromion.",
         "sensory": "Peau de la base du cou, au-dessus et au-dessous de la clavicule, jusqu'au moignon de l'épaule",
         "branches": "Nerfs supraclaviculaires médial, intermédiaire et latéral",
         "clinical": "Exposés dans les fractures de la clavicule et leur ostéosynthèse. Une douleur du diaphragme ou du foie peut se projeter dans leur territoire, qui partage les racines C3 et C4 du nerf phrénique."
@@ -465,7 +468,8 @@
           {"avec": "Sternocleidomastoid muscle", "cote": "post", "de": 0.1, "a": 0.35, "max": 6},
           {"avec": "Clavicle", "cote": "ant", "de": 0.8, "a": 1, "max": 4},
           {"avec": "Clavicle", "forme": 1, "max": 8},
-          {"avec": "Clavicle", "cote": "sup", "forme": 2, "de": 0.5, "a": 0.85, "max": 4},
+          {"avec": "Clavicle", "cote": "sup", "forme": 2, "de": 0.55, "a": 0.85, "max": 7},
+          {"avec": "Scapula", "cote": "sup", "forme": 2, "de": 0.9, "a": 1, "max": 4},
           {"avec": "Platysma", "de": 0.2, "a": 0.45, "max": 5}
         ]
       }
