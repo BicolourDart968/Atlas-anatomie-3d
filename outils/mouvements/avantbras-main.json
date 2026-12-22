@@ -289,8 +289,8 @@
    "terminaisons": {"Deep head of flexor pollicis brevis.l": {"os": "First metacarpal bone.l"}},
    "vue": [0, 0.1, 1],
    "cadre": 0.1,
-   "moteurs": ["Flexor pollicis longus.l", "Superficial head of flexor pollicis brevis.l", "Deep head of flexor pollicis brevis.l"],
-   "synergistes": ["Opponens pollicis muscle.l"],
+   "moteurs": ["Flexor pollicis longus.l", "Superficial head of flexor pollicis brevis.l", "Opponens pollicis muscle.l"],
+   "synergistes": ["Deep head of flexor pollicis brevis.l"],
    "antagonistes": ["Extensor pollicis longus.l", "Extensor pollicis brevis.l", "Abductor pollicis longus.l"],
    "aussi": ["Oblique head of adductor pollicis.l", "Transverse head of adductor pollicis.l", "Abductor pollicis brevis.l"]
   },
@@ -316,9 +316,9 @@
    "vue": [-1, 0.1, 1],
    "cadre": 0.1,
    "droits": ["Deep head of flexor pollicis brevis.l"],
-   "moteurs": ["Opponens pollicis muscle.l"],
+   "moteurs": ["Deep head of flexor pollicis brevis.l"],
    "synergistes": [
-    "Superficial head of flexor pollicis brevis.l", "Deep head of flexor pollicis brevis.l", "Abductor pollicis brevis.l",
+    "Superficial head of flexor pollicis brevis.l", "Opponens pollicis muscle.l", "Abductor pollicis brevis.l",
     "Flexor pollicis longus.l", "Opponens digiti minimi muscle of hand.l", "Flexor digiti minimi of hand.l"
    ],
    "antagonistes": ["Extensor pollicis longus.l", "Extensor pollicis brevis.l"],
