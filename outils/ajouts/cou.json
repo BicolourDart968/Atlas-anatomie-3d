@@ -1,0 +1,62 @@
+{
+  "ajouts": [
+    {
+      "id": "Superior laryngeal nerve",
+      "fr": "Nerf laryngé supérieur",
+      "la": "Nervus laryngeus superior",
+      "alias": ["rameau interne du nerf laryngé supérieur", "rameau externe du nerf laryngé supérieur"],
+      "couche": "nervous",
+      "groupe": "Cranial nerves",
+      "formes": [
+        {
+          "tube": [
+            [25.4, 1552, -1.5],
+            [23.2, 1542.8, 0.9],
+            [22, 1530.1, 3.5],
+            [22.1, 1518.1, 3.8],
+            [22.9, 1509, 3.2],
+            [22.5, 1504.8, 4.9],
+            [19.9, 1497.3, 10.6],
+            [15.4, 1494.1, 11.4],
+            [14.2, 1490, 11.5]
+          ],
+          "r": 0.8
+        },
+        {
+          "tube": [
+            [22.9, 1509, 3.2],
+            [22.3, 1497, 4.6],
+            [21.1, 1487.2, 6.3],
+            [17.5, 1477, 8],
+            [13.6, 1466.5, 10.7],
+            [11.8, 1463.2, 11.2]
+          ],
+          "r": 0.5
+        }
+      ],
+      "fiche": {
+        "from": "Nerf vague (X), sous la base du crâne",
+        "course": "Se détache du vague en haut du cou, descend en dedans des artères carotides, contre le pharynx, et se divise au niveau de l'os hyoïde. Le rameau interne perce la membrane thyro-hyoïdienne et se termine sous la muqueuse du récessus piriforme. Le rameau externe, plus fin, suit le muscle constricteur inférieur du pharynx, près de l'artère thyroïdienne supérieure, jusqu'au muscle crico-thyroïdien.",
+        "motor": "Rameau externe : muscle crico-thyroïdien, qui tend les plis vocaux",
+        "sensory": "Rameau interne : muqueuse du larynx au-dessus des plis vocaux, récessus piriforme",
+        "muscles": ["Oblique part of cricothyroid muscle", "Straight part of cricothyroid muscle"],
+        "clinical": "Le rameau externe est exposé quand on lie l'artère thyroïdienne supérieure : la voix perd ses aigus. L'atteinte du rameau interne émousse la toux qui protège des fausses routes."
+      },
+      "mesure": {
+        "bouts": [
+          ["Vagus nerve (X)", "Laryngopharynx"],
+          ["#0", "Oblique part of cricothyroid muscle"]
+        ],
+        "traverse": ["Quadrangular membrane"],
+        "rapports": [
+          {"avec": "Internal carotid artery", "cote": "med", "de": 0, "a": 0.6, "max": 8},
+          {"avec": "External carotid artery", "cote": "med", "max": 12},
+          {"avec": "Hyoid bone", "cote": "post", "max": 12},
+          {"avec": "Inferior pharyngeal constrictor", "forme": 1, "de": 0.4, "a": 0.9, "max": 4, "part": 0.8},
+          {"avec": "Thyroid gland", "forme": 1, "max": 3}
+        ]
+      },
+      "note": "Dans le modèle, la membrane quadrangulaire occupe la place de la membrane thyro-hyoïdienne : le rameau interne la traverse."
+    }
+  ]
+}
