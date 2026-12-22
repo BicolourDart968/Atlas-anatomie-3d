@@ -143,6 +143,66 @@
         ]
       },
       "note": "Le nerf vague du modèle traverse l'arc de l'aorte à gauche et passe en arrière de l'artère subclavière à droite, alors qu'il croise les deux en avant. Le récurrent en part sous l'arc à gauche, au-dessus de l'artère à droite, où il la contourne par l'avant puis par le dessous."
+    },
+    {
+      "id": "Greater occipital nerve",
+      "fr": "Nerf grand occipital",
+      "la": "Nervus occipitalis major",
+      "alias": ["nerf d'Arnold", "grand nerf occipital"],
+      "couche": "nervous",
+      "groupe": "Cervical nerves",
+      "formes": [
+        {
+          "tube": [
+            [24.2, 1527.3, -24.7],
+            [25.3, 1523.6, -27.4],
+            [25.3, 1519.8, -32.6],
+            [24.3, 1519.3, -36.5],
+            [22.2, 1522, -42],
+            [19.9, 1529.5, -48],
+            [18.7, 1536.1, -55.8],
+            [15.8, 1551.1, -66.7],
+            [16.8, 1561.4, -76.3],
+            [19.1, 1572.2, -87.1],
+            [22, 1586, -98],
+            [24.4, 1597.6, -102.8],
+            [26.9, 1620, -105.7],
+            [27.4, 1642.5, -102.1],
+            [26.5, 1660, -96]
+          ],
+          "r": 1
+        },
+        {
+          "tube": [
+            [22, 1586, -98],
+            [17.9, 1594.5, -102.7],
+            [14.1, 1605.8, -106.9],
+            [11.6, 1623.4, -108],
+            [11, 1634, -107]
+          ],
+          "r": 0.6
+        }
+      ],
+      "fiche": {
+        "from": "Rameau dorsal de C2",
+        "course": "Sort entre l'atlas et l'axis, contourne le bord inférieur du muscle oblique inférieur de la tête, remonte sous les muscles profonds de la nuque, les traverse ainsi que le trapèze, puis devient sous-cutané près de l'artère occipitale et monte vers le vertex.",
+        "motor": "Quelques muscles profonds de la nuque",
+        "sensory": "Cuir chevelu de l'arrière du crâne jusqu'au vertex",
+        "clinical": "Son irritation donne la névralgie d'Arnold : douleur en décharge de la nuque vers le sommet du crâne."
+      },
+      "mesure": {
+        "bouts": [
+          ["Anterior root of spinal nerve", null],
+          ["#0", null]
+        ],
+        "traverse": ["Spinalis capitis muscle", "Ascending part of trapezius muscle"],
+        "rapports": [
+          {"avec": "Obliquus inferior capitis muscle", "cote": "inf", "de": 0, "a": 0.2, "max": 3},
+          {"avec": "Obliquus inferior capitis muscle", "cote": "post", "de": 0.1, "a": 0.3, "max": 4},
+          {"avec": "Occipital artery", "cote": "med", "de": 0.65, "a": 1, "max": 18}
+        ]
+      },
+      "note": "Le modèle n'a pas le muscle semi-épineux de la tête : le nerf traverse à sa place l'épineux de la tête. Les rameaux dorsaux ne sont pas modélisés, il part donc de la racine de C2."
     }
   ]
 }
