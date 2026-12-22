@@ -190,6 +190,62 @@
    "moteurs": ["Descending part of trapezius muscle.l", "Pectoralis minor muscle.l"],
    "synergistes": ["Subclavius muscle.l"],
    "antagonistes": ["Ascending part of trapezius muscle.l", "Levator scapulae.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l"]
+  },
+  {
+   "id": "scapula-protraction",
+   "zone": "Épaule",
+   "fr": "Protraction de la scapula",
+   "articulation": "Sternoclaviculaire, acromioclaviculaire et glissement sur le thorax",
+   "amplitude": [0, 20],
+   "phases": [["Vers l'avant", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Clavicle.l"], "axe": {"centre": [0.029, 1.392, 0.037], "direction": [0, -1, 0]}},
+    {"os": ["Scapula.l", "Humerus.l", "Radius.l", "Ulna.l", "Main"], "axe": {"centre": [0.1504, 1.4167, -0.0349], "direction": [0, -1, 0]}, "facteur": 0.1, "direct": true, "chair": ["Chair portée par la scapula"]}
+   ],
+   "fixes": ["Muscles propres du thorax"],
+   "region": ["Muscular system of upper limb", "Hypaxial muscles of back", "Muscles of thorax"],
+   "vue": [1, 0.15, -0.3],
+   "cadre": 0.3,
+   "origines": {
+    "Transverse part of trapezius muscle.l": [0, 1.4052, -0.0892],
+    "Rhomboid major muscle.l": [0, 1.3611, -0.1009],
+    "Rhomboid minor muscle.l": [0, 1.4432, -0.0778]
+   },
+   "terminaisons": {
+    "Transverse part of trapezius muscle.l": [0.1615, 1.4122, -0.053]
+   },
+   "droits": ["Serratus anterior muscle.l", "Pectoralis minor muscle.l", "Transverse part of trapezius muscle.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l"],
+   "moteurs": ["Serratus anterior muscle.l"],
+   "synergistes": ["Pectoralis minor muscle.l"],
+   "antagonistes": ["Transverse part of trapezius muscle.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l"]
+  },
+  {
+   "id": "scapula-retraction",
+   "zone": "Épaule",
+   "fr": "Rétraction de la scapula",
+   "articulation": "Sternoclaviculaire, acromioclaviculaire et glissement sur le thorax",
+   "amplitude": [0, 15],
+   "phases": [["Vers l'arrière", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Clavicle.l"], "axe": {"centre": [0.0145, 1.3989, 0.0328], "direction": [0.25, 1, 0.49]}},
+    {"os": ["Scapula.l", "Humerus.l", "Radius.l", "Ulna.l", "Main"], "axe": {"centre": [0.1504, 1.4167, -0.0349], "direction": [0.25, 1, 0.49]}, "facteur": -0.15, "direct": true, "chair": ["Chair portée par la scapula"]}
+   ],
+   "fixes": ["Muscles propres du thorax"],
+   "region": ["Muscular system of upper limb", "Hypaxial muscles of back", "Muscles of thorax"],
+   "vue": [0.4, 0.15, -1],
+   "cadre": 0.3,
+   "origines": {
+    "Transverse part of trapezius muscle.l": [0, 1.4052, -0.0892],
+    "Rhomboid major muscle.l": [0, 1.3611, -0.1009],
+    "Rhomboid minor muscle.l": [0, 1.4432, -0.0778]
+   },
+   "terminaisons": {
+    "Transverse part of trapezius muscle.l": [0.1615, 1.4122, -0.053]
+   },
+   "droits": ["Transverse part of trapezius muscle.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l", "Serratus anterior muscle.l", "Pectoralis minor muscle.l"],
+   "moteurs": ["Transverse part of trapezius muscle.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l"],
+   "synergistes": [],
+   "antagonistes": ["Serratus anterior muscle.l", "Pectoralis minor muscle.l"]
   }
  ]
 }
