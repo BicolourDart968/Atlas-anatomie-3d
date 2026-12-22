@@ -5514,7 +5514,7 @@ var onTapEnd = (i) => {
     return;
   }
   if (cases.on) {
-    caseTap(n);
+    caseTap(n, i);
     return;
   }
   if (quizState.on) {
@@ -8230,15 +8230,15 @@ async function caseNext() {
 // front stays the rule. Some vertices of the target are tested, with parallel rays.
 var CASE_SIDES = [
   [0, 0, 1, 0],
-  [1, 0, 1, 0.1],
-  [-1, 0, 1, 0.1],
-  [1, 0, 0, 0.15],
-  [-1, 0, 0, 0.15],
-  [0, 0, -1, 0.15],
-  [1, 0, -1, 0.2],
-  [-1, 0, -1, 0.2],
-  [0, 1, 0.2, 0.35],
-  [0, -1, 0.2, 0.35],
+  [1, 0, 1, 0.15],
+  [-1, 0, 1, 0.15],
+  [1, 0, 0, 0.25],
+  [-1, 0, 0, 0.25],
+  [0, 0, -1, 0.25],
+  [1, 0, -1, 0.3],
+  [-1, 0, -1, 0.3],
+  [0, 1, 0.2, 0.45],
+  [0, -1, 0.2, 0.45],
 ];
 function caseSide() {
   let meshes = [...caseKeep].map((s) => s.meshes[0]),
@@ -8280,12 +8280,25 @@ function caseFrame() {
   }
   else frameWholeBody();
 }
-function caseTap(st) {
+function caseTap(st, e) {
   if (quizState.lock || !st || cases.cur.choix) return;
-  if (cases.targets.includes(st)) return caseAnswer(!quizState.tries);
+  if (cases.targets.includes(st) || caseNear(e)) return caseAnswer(!quizState.tries);
   quizState.tries++;
   toast(`Non, ceci est : ${structureLabel(st)}`);
   if (quizState.tries >= 3) caseAnswer(null);
+}
+// A nerve runs a few pixels from its artery on a phone: a thin target visible under the finger counts, whichever of the two was picked.
+function caseNear(e) {
+  if (e.pointerType === "mouse" || !THIN_LAYERS.has(layers[cases.targets[0].sys].key)) return false;
+  let meshes = [...caseKeep].map((s) => s.meshes[0]);
+  // Two circles of 4 and 8 pixels, and the centre first.
+  for (let k = 0; k < 17; k++) {
+    let a = (k * Math.PI) / 4,
+      r = 4 * Math.ceil(k / 8),
+      h = raycastAt(e.clientX + r * Math.cos(a), e.clientY + r * Math.sin(a), meshes);
+    if (h && cases.targets.includes(h.object.userData.st)) return true;
+  }
+  return false;
 }
 // right: true scores, false is a wrong choice or a target found after a mistake, null shows the answer.
 function caseAnswer(right) {
