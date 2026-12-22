@@ -172,6 +172,25 @@ async function run(dir) {
     await shot("7-cerveau-sans-lobe-frontal");
     if (await page.evaluate(() => { const a = window.atlas, s = (i) => a.S.find((x) => x.id === i); return !s("Superior frontal gyrus.l").hidden || s("Superior frontal gyrus.r").hidden || s("Cuneus.l").hidden; })) errors.push(`${name}: « Lobes » n'a pas retiré le seul lobe frontal gauche`);
     await page.click('#lobeGrid [data-l="F"][data-side="1"]');
+
+    // Étude du système nerveux central : un thème, la fiche d'une structure avec ses rapports, ses voisines, puis une coupe du cours.
+    await page.click("#tStudy");
+    await page.click('#studyThemes [data-t="noyaux"]');
+    await page.waitForFunction(() => document.querySelector("#sName").textContent === "Noyaux gris et capsules");
+    await shot("7-etude-theme");
+    const deplier = () => page.evaluate(() => { if (document.querySelector("#sheet").classList.contains("mini")) document.querySelector("#sToggle").click(); }); // téléphone : fiche repliée
+    await deplier();
+    await page.click('#sheetBody .link:text-is("Putamen")');
+    await page.waitForSelector('#sheetBody button:text-is("Montrer les rapports en 3D")', { state: "attached" });
+    await deplier();
+    await page.click('#sheetBody button:text-is("Montrer les rapports en 3D")');
+    await page.waitForFunction(() => document.querySelector("#aFade").getAttribute("aria-pressed") === "true", null, { timeout: 180000 });
+    await shot("7-etude-rapports");
+    await page.click("#tStudy");
+    await page.click('#studyCuts button:text-is("CF3")');
+    await page.waitForFunction(() => !document.querySelector("#cutBar").hidden, null, { timeout: 180000 });
+    await shot("7-etude-coupe");
+    if (!(await page.$('#sheetBody .link:text-is("Thalamus")'))) errors.push(`${name}: la coupe CF3 ne traverse pas le thalamus`);
     await page.click("#tBrain");
     await shot("8-retour");
 

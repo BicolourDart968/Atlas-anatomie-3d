@@ -178,7 +178,7 @@ body[data-mode="exam"] #btnLayers { display: none; }
   padding: 0 10px; background: none; border: 0; border-radius: 8px; text-align: left; }
 .menu button:active { background: var(--raised); }
 /* Lobes : une ligne par lobe, un bouton par côté (plein = en place, barré = retiré). */
-#lobeMenu { top: auto; left: 8px; right: 8px; bottom: 8px; z-index: 5; }
+#lobeMenu { top: auto; left: 8px; right: 8px; bottom: 8px; z-index: 6; }
 #lobeMenu #lobeDeep { justify-content: center; font-weight: 600; border: 1px solid var(--line-2); }
 #lobeDeep[aria-pressed="true"] { background: var(--accent); color: #fff; }
 #lobeGrid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); grid-auto-columns: 1fr; gap: 4px; align-items: center; }
@@ -187,6 +187,18 @@ body[data-mode="exam"] #btnLayers { display: none; }
 #lobeGrid button { justify-content: center; padding: 0; border: 1px solid var(--line-2); font-weight: 600; }
 #lobeGrid button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
 #lobeGrid button[aria-pressed="false"] { color: var(--text-3); text-decoration: line-through; }
+/* Étude du système nerveux central : thèmes sur deux colonnes, coupes du cours, barre du plan de coupe. */
+#studyMenu { top: auto; left: 8px; right: 8px; bottom: 8px; z-index: 6; max-height: calc(100% - 16px); overflow: auto; }
+#studyThemes, #studyCuts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+#studyCuts { grid-template-columns: repeat(3, 1fr); }
+#studyMenu button { border: 1px solid var(--line-2); font-size: 13.5px; line-height: 1.2; padding: 4px 10px; }
+#studyCuts button { justify-content: center; padding: 4px; font-weight: 600; }
+#studyThemes button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+#cutBar { position: absolute; top: calc(var(--ctl) + 14px); left: 8px; z-index: 4; display: flex; align-items: center; gap: 4px;
+  min-height: var(--ctl); padding: 3px 4px; background: var(--surface); border-color: var(--line-2); }
+#cutBar button { min-height: calc(var(--ctl) - 8px); padding: 0 8px; background: none; border: 0; border-radius: 8px; font-size: 12.5px; font-weight: 600; }
+#cutBar button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+#cutBar input { width: 84px; accent-color: var(--accent); }
 #hiddenChip { position: absolute; top: 8px; left: 8px; z-index: 4; min-height: var(--ctl); padding: 4px 14px; background: var(--surface);
   border-color: var(--line-2); font-weight: 500; }
 /* Vue éclatée : sous la puce des masquées, visible seulement quand quelque chose est masqué (isolement). */
@@ -317,6 +329,9 @@ body[data-mode="exam"] #layers { display: none !important; }  /* cocher une couc
 .links { display: flex; flex-wrap: wrap; gap: 6px; }
 .link { background: var(--raised); border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; font-size: 13.5px; }
 button.link { min-height: 30px; }
+.inl { display: inline; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; text-decoration: underline;
+  text-decoration-color: var(--accent); text-underline-offset: 3px; cursor: pointer; }
+#sheetBody dl.rap { grid-template-columns: minmax(84px, auto) 1fr; line-height: 1.45; }
 #sheetBody .en { color: var(--text-3); font-size: 12px; margin-top: 8px; }
 
 /* Quiz et examen en cours : un panneau à bandeau orangé, en bas sur téléphone, à droite sur grand écran. Le modèle reste visible. */
@@ -452,7 +467,10 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   #lobeMenu { top: 12px; left: 94px; right: auto; bottom: auto; width: 230px; }
   #lobeGrid { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: 1fr 52px 52px; padding: 0 2px 2px 10px; }
   #lobeGrid span { font-size: inherit; text-align: left; }
+  #studyMenu { top: 12px; left: 94px; right: auto; bottom: auto; width: 380px; max-height: calc(100% - 24px); }
   #hiddenChip { top: 12px; left: 94px; }
+  #cutBar { top: calc(var(--ctl) + 18px); left: 94px; }
+  #cutBar input { width: 220px; }
   #explode { top: calc(var(--ctl) + 18px); left: 94px; }
   #toast { top: 12px; }
 
@@ -567,6 +585,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
       <button class="tool" id="tUndo" disabled title="Remettre les dernières structures retirées (Ctrl + Z)"><svg class="ic"><use href="#i-undo"/></svg><span>Annuler</span></button>
       <button class="tool" id="tBrain" aria-pressed="false" title="Cerveau : n'afficher que l'encéphale, sans crâne ni méninges. Touchez de nouveau pour revenir (E)"><svg class="ic"><use href="#i-brain"/></svg><span>Cerveau</span></button>
       <button class="tool" id="tLobes" hidden data-pop="lobeMenu" aria-expanded="false" aria-controls="lobeMenu" title="Lobes : retirer un hémisphère entier ou un lobe d'un coup, pour voir le limen cérébri"><svg class="ic"><use href="#i-eye-off"/></svg><span>Lobes</span></button>
+      <button class="tool" id="tStudy" hidden data-pop="studyMenu" aria-expanded="false" aria-controls="studyMenu" title="Étudier le système nerveux central : thèmes du cours, coupes et rapports de chaque structure"><svg class="ic"><use href="#i-cards"/></svg><span>Étudier</span></button>
     </div>
     <div class="tgroup">
       <button class="tool" id="tReset" title="Recentrer sur le corps entier, ou sur l'encéphale en mode Cerveau (R)"><svg class="ic"><use href="#i-frame"/></svg><span>Recentrer</span></button>
@@ -586,8 +605,20 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
     <h3>Hémisphère entier ou lobe</h3>
     <div id="lobeGrid"></div>
   </div>
+  <div id="studyMenu" class="menu" hidden role="group" aria-label="Étude du système nerveux central">
+    <h3>Thèmes du cours</h3>
+    <div id="studyThemes"></div>
+    <h3>Coupes</h3>
+    <div id="studyCuts"></div>
+  </div>
   <button class="chip" id="hiddenChip" hidden title="Réafficher toutes les structures masquées"></button>
   <label class="chip" id="explode" hidden title="Écarter les structures affichées les unes des autres (vue éclatée)"><span>Écarter</span><input type="range" min="0" max="100" value="0" aria-label="Écarter les structures"></label>
+
+  <div class="chip" id="cutBar" hidden role="group" aria-label="Plan de coupe">
+    <button data-a="2" title="Coupe frontale, vue de face">Front.</button><button data-a="1" title="Coupe horizontale, vue de dessus">Horiz.</button><button data-a="0" title="Coupe sagittale, vue du côté gauche">Sagit.</button>
+    <input type="range" aria-label="Position du plan de coupe">
+    <button id="cutX" aria-label="Fermer la coupe" title="Fermer la coupe"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
 
   <section id="sheet" class="mini" hidden aria-live="polite" aria-label="Fiche de la structure">
     <div id="sheetHead">

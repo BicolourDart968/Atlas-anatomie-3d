@@ -1,6 +1,6 @@
 # Atlas d'anatomie 3D
 
-Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : 3 895 structures et 1 120 repères osseux nommés en français, latin et anglais.
+Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : 4 023 structures et 1 120 repères osseux nommés en français, latin et anglais.
 
 **Ouvrir l'atlas : https://bicolourdart968.github.io/Atlas-anatomie-3d/**
 
@@ -11,6 +11,7 @@ Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : 3 895 struct
 - Groupes : chaque niveau de la hiérarchie (« Compartiment antérieur du bras »…) s'ouvre en fiche de groupe, avec la liste des structures incluses, et peut être isolé, estompé ou cadré d'un coup.
 - Recherche par nom dans les trois langues ; les groupes sont proposés en premier (« œil » se tape aussi « oeil »).
 - Mode Mouvement : 10 mouvements (coude, genou, cheville, épaule, hanche, œil) joués sur le modèle, avec les muscles moteurs, synergistes et antagonistes, qui raccourcissent ou s'allongent ; et un quiz « Mouvements ».
+- Neuroanatomie : le bouton « Cerveau » isole l'encéphale. « Lobes » retire un hémisphère entier, un lobe ou tout le cortex d'un coup. « Étudier » ouvre 11 thèmes du cours et 5 coupes frontales et horizontale (ou un plan mobile), et montre les rapports de chaque structure, dans la fiche et en 3D.
 - Vue éclatée : quand une partie est isolée, le curseur « Écarter » écarte les structures pour voir les profondes.
 - Mode dissection, quiz « Localiser », « Nommer » et « Fiches musculaires » (origine, terminaison, action, innervation), par chapitre du cours de bac 1 ou sur les couches affichées.
 - Examen de dissection : épingles numérotées dans les régions des TP (abords postérieur et antérieur des membres pelvien et thoracique), placées sur les structures du dossier de TP, en plan superficiel ou profond.

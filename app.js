@@ -201,6 +201,14 @@ var xrayMaterial = new MeshStandardMaterial({
     side: DoubleSide,
     roughness: 1,
   }),
+  // Brain mode: the structures around the selected one keep their colour, to be told apart.
+  nearMaterial = new MeshStandardMaterial({
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.2,
+    depthWrite: false,
+    roughness: 1,
+  }),
   landmarkMarker = new Mesh(
     new SphereGeometry(1, 16, 12),
     new MeshBasicMaterial({
@@ -290,14 +298,15 @@ var viewOffset = -1;
 function updateViewOffset() {
   let i = canvas.clientWidth,
     t = canvas.clientHeight,
-    e = 0;
+    e = 0,
+    x = 0; // wide screen, brain mode: the model moves out from under the sheet
   if (i < 900) {
     let n = [$("#exam"), $("#motion"), $("#quiz"), $("#sheet")].find((x) => !x.hidden);
     if (n) e = Math.round(n.offsetHeight / 2);
-  }
-  if (e !== viewOffset) {
-    viewOffset = e;
-    if (e) camera.setViewOffset(i, t, 0, e, i, t);
+  } else if (brainSaved && !$("#sheet").hidden) x = Math.round($("#sheet").offsetWidth / 2);
+  if (e + x * 1e4 !== viewOffset) {
+    viewOffset = e + x * 1e4;
+    if (e || x) camera.setViewOffset(i, t, x, e, i, t);
     else camera.clearViewOffset();
   }
 }
@@ -1066,7 +1075,7 @@ var isShown = (i) =>
   isSelectedLayer = (k) => (selected ? selected.sys === k : !!selectedGroup && selectedGroup.sys.has(k)),
   fadeActive = () => !examState.on && fadeOthers && (!!selected || !!selectedGroup),
   isGhosted = (i) => !examState.on && !isSelectedPart(i) && (fadeActive() || layers[i.sys].xray),
-  isPickable = (i) => isShown(i) && !(fadeActive() && !isSelectedPart(i) && !isSelectedLayer(i.sys) && i.sys !== 0);
+  isPickable = (i) => isShown(i) && !(fadeActive() && !brainKeep && !isSelectedPart(i) && !isSelectedLayer(i.sys) && i.sys !== 0);
 function markChunkDirty(i) {
   if (i.chunk) {
     i.chunk.dirty = true;
@@ -1133,10 +1142,11 @@ function updateChunks() {
       t.dirty = false;
     }
     let e = !examState.on && (i || layers[t.sys].xray);
-    t.mesh.visible = !t.empty && !(i && !isSelectedLayer(t.sys) && t.sys !== 0);
-    t.mesh.material = e ? xrayMaterial : t.mat;
+    t.mesh.visible = !t.empty && !(i && !brainKeep && !isSelectedLayer(t.sys) && t.sys !== 0);
+    t.mesh.material = e ? (i && brainKeep ? nearMaterial : xrayMaterial) : t.mat;
     t.mesh.renderOrder = e ? 1 : t.mat.p2ro || 0;
   }
+  if (cut) cutDraw();
 }
 function bodyZone(i) {
   return i.y > 1.42
@@ -4777,7 +4787,8 @@ function updateHiddenChip() {
   t.textContent = `${i} masqu\xE9e${i > 1 ? "s" : ""} \xB7 tout r\xE9afficher`;
   $("#tUndo").disabled = !undoStack.length;
   $("#aShowAround").hidden = !lastIsolation || !undoStack.includes(lastIsolation);
-  $("#explode").hidden = t.hidden || examState.on || motion.on;
+  $("#explode").hidden = t.hidden || examState.on || motion.on || !!cut;
+  $("#cutBar").hidden = !cut || quizState.on;
   if (i !== explodeCount) {
     explodeCount = i;
     explodeSet(0);
@@ -4821,7 +4832,7 @@ function deselect() {
   requestRender();
 }
 async function selectStructure(i, t = {}) {
-  if (brainKeep && !brainKeep.has(i)) leaveBrain();
+  if (brainKeep && !brainKeep.has(i) && !studyAdd(i)) leaveBrain();
   let e = layers[i.sys];
   if (!e.on || e.state !== "on") {
     toast(`Chargement : ${e.fr}\u2026`, 6e4);
@@ -5232,6 +5243,7 @@ function fillSheet(i) {
   a.append(c, s.fr);
   o.append(a);
   if (i.grp >= 0) o.append(groupCrumbs(groupPath(i.grp)));
+  neuroSheet(o, i);
   let u = [];
   if (facts.muscles[t]) u.push(facts.muscles[t]);
   for (let d of Object.keys(facts.rel)) {
@@ -5323,7 +5335,7 @@ function groupCrumbs(path) {
 async function selectGroup(g, opts = {}) {
   let members = groupMembers(g);
   if (!members.length) return;
-  if (brainKeep && !members.every((s) => brainKeep.has(s))) leaveBrain();
+  if (brainKeep && !members.every((s) => brainKeep.has(s) || studyAdd(s))) leaveBrain();
   let sys = new Set(members.map((s) => s.sys)),
     need = [...sys].map((k) => layers[k]).filter((l) => !l.on || l.state !== "on");
   if (need.length) {
@@ -5350,6 +5362,7 @@ function frameGroup(members) {
 }
 // The sheet's buttons for a structure or a group: no Masquer nor Autre côté for a group, Centrer becomes Cadrer.
 function sheetActions(group) {
+  $("#actions").hidden = false;
   $("#aHide").hidden = group;
   if (group) $("#aOther").hidden = true;
   $("#aIsolate").title = group ? "Masquer tout ce qui n'est pas dans le groupe" : "Masquer tout le reste";
@@ -5452,6 +5465,7 @@ function raycastAt(i, t, e) {
   pointerNdc.set(((i - n.left) / n.width) * 2 - 1, -((t - n.top) / n.height) * 2 + 1);
   raycaster.setFromCamera(pointerNdc, camera);
   let s = motion.on ? motionIntersect(e) : raycaster.intersectObjects(e, false);
+  if (cut) s = s.filter((q) => renderer.clippingPlanes[0].distanceToPoint(q.point) >= 0);
   return s.length
     ? s.find((r) => !isGhosted(r.object.userData.st) && !p2Thru(r.object.userData.st)) ||
         s.find((r) => !isGhosted(r.object.userData.st)) ||
@@ -5460,6 +5474,8 @@ function raycastAt(i, t, e) {
 }
 var xm = (i) => THIN_LAYERS.has(layers[i.object.userData.st.sys].key);
 function pickStructure(i, t, e) {
+  let c = cut && cutPick(i, t);
+  if (c) return ((pickStructure.hit = c.p), (pickStructure.nrm = null), c.st);
   let n = [];
   for (let a of layers)
     if (!(!a.on || a.state !== "on"))
@@ -5734,6 +5750,7 @@ function wireUi() {
   };
   $("#tBrain").onclick = toggleBrain;
   lobeMenuBuild();
+  wireCut();
   $("#tUndo").onclick = () => {
     let e = undoStack.pop();
     if (e === FADE_MARK) {
@@ -5828,16 +5845,18 @@ function quizCandidates() {
   for (let t of layers)
     if (!(!t.on || t.state !== "on" || t.xray))
       for (let e of t.structs) {
-        if (!(e.hidden || !e.meshes.length || (quizState.th && !quizState.th.has(e.n)))) {
+        if (!(e.hidden || !e.meshes.length || (brainKeep && !brainKeep.has(e)) || (quizState.th && !quizState.th.has(e.n)))) {
           if (!i.has(e.n)) i.set(e.n, []);
           i.get(e.n).push(e);
         }
       }
   return [...i.values()];
 }
-function startQuiz(i) {
+// study: on the structures of the theme shown in brain mode, which stays on.
+function startQuiz(i, study) {
   leaveMotion();
-  leaveBrain();
+  if (study) quizState.th = null;
+  else leaveBrain();
   closeOverlays();
   if (quizCandidates().length < 4) {
     toast("Affichez au moins une couche pour lancer un quiz.");
@@ -5872,6 +5891,7 @@ function quitQuiz() {
   markAllChunksDirty();
   updateHiddenChip();
   restoreQuizLayers();
+  if (studyTheme) studySheet(studyTheme);
   if (quizState.total) toast(`Score : ${quizState.score} sur ${quizState.total}`, 4e3);
 }
 function restoreQuizLayers() {
@@ -6629,11 +6649,11 @@ function nextFicheQuestion() {
 // Estomper, caméra. Recentrer y recadre l'encéphale (brFr).
 var brainKeep = null,
   brainSaved = null;
-function frameBrain() {
+function frameBrain(dir) {
   let b = unionBoxes([...brainKeep]);
   if (b.isEmpty()) return;
   let s = b.getBoundingSphere(new Sphere());
-  flyTo(s.center, s.radius * 0.9, new Vector3(1, 0.2, 0.5).normalize());
+  flyTo(s.center, s.radius * 0.9, (dir || new Vector3(1, 0.2, 0.5)).normalize());
 }
 async function toggleBrain() {
   if (brainSaved) return leaveBrain();
@@ -6649,7 +6669,12 @@ async function toggleBrain() {
       t: controls.target.clone(),
       p: camera.position.clone(),
     });
-  brainKeep = new Set(groupMembers(b).filter((s) => s.sys === nv.i));
+  brainFull = groupMembers(b).filter((s) => s.sys === nv.i);
+  brainKeep = new Set(brainFull);
+  brainAll = new Set(brainFull);
+  loadNeuro()
+    .then((d) => d.near.n.forEach((id) => [id, otherSide(id)].forEach((k) => structById.has(k) && brainAll && brainAll.add(structById.get(k)))))
+    .catch(() => {});
   $("#tBrain").setAttribute("aria-pressed", true);
   if (selected && !brainKeep.has(selected)) deselect();
   for (let r of layers) {
@@ -6727,8 +6752,8 @@ function lobeSet(ks, sides, on) {
   else hideStructures(out);
 }
 function lobeSync() {
-  $("#tLobes").hidden = !brainKeep;
-  if (!brainKeep) return void ($("#lobeMenu").hidden = true);
+  $("#tLobes").hidden = $("#tStudy").hidden = !brainKeep;
+  if (!brainKeep) return void ($("#lobeMenu").hidden = $("#studyMenu").hidden = true);
   let any = false;
   for (let b of document.querySelectorAll("#lobeGrid button")) {
     let on = [...b.dataset.l].some((k) => lobeIn(k, +b.dataset.side));
@@ -6762,7 +6787,9 @@ function lobeMenuBuild() {
 function leaveBrain() {
   let b = brainSaved;
   if (!b) return;
-  brainSaved = brainKeep = null;
+  if (!selected && !selectedGroup) deselect(); // closes the sheet of a theme or a section
+  cutClose();
+  brainSaved = brainKeep = brainAll = studyTheme = null;
   toast("");
   $("#tBrain").setAttribute("aria-pressed", false);
   for (let s of structures) {
@@ -6777,6 +6804,401 @@ function leaveBrain() {
   markAllChunksDirty();
   updateHiddenChip();
   camGo(b.t, b.p);
+}
+
+// ---- Study of the central nervous system (#tStudy, brain mode only). A theme of the course (data/neuro.json) shows its structures
+// alone (brainKeep) and opens a sheet: text with clickable structures, list, quiz on the theme. The sheet of every brain structure gains
+// its relations (neuroSheet): those of the course, by face, then what touches it in the atlas, by face (data/neuro-voisins.json, written
+// by outils/snc/voisins.py for the left side; .l and .r are swapped for the right). « Montrer les rapports » keeps that structure and
+// its neighbours only. brainAll: all that brain mode can show, deep vessels and pineal gland included, so a link to one of them adds it
+// to the view (studyAdd) instead of leaving the mode.
+var neuro = null,
+  neuroP = null,
+  brainAll = null,
+  brainFull = null,
+  studyTheme = null,
+  studyN = 0; // the last view asked for: an earlier one still loading its layers gives up
+var NEAR_FACES = { S: "En haut", I: "En bas", A: "En avant", P: "En arrière", M: "En dedans", L: "En dehors", T: "Se croise avec", D: "Située dans", C: "Contient" };
+function loadNeuro() {
+  let get = (f) => fetch(`data/${f}.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(f))));
+  return (neuroP ||= Promise.all([get("neuro"), get("neuro-voisins")]).then(
+    ([a, near]) => {
+      neuro = { ...a, near };
+      studyMenuBuild();
+      return neuro;
+    },
+    (e) => {
+      neuroP = null;
+      throw e;
+    },
+  ));
+}
+var otherSide = (id) => id.replace(/\.([lr])$/, (m, s) => (s === "l" ? ".r" : ".l"));
+// Neighbours of a structure: [[face, [structures]]…], or null.
+function neighbours(st) {
+  let f = neuro.near.v[st.side === 2 ? otherSide(st.id) : st.id];
+  if (!f) return null;
+  return Object.keys(NEAR_FACES)
+    .filter((k) => f[k])
+    .map((k) => [
+      k,
+      f[k]
+        .map((q) => {
+          let id = neuro.near.n[q < 0 ? -q - 1 : q];
+          return structById.get(q < 0 !== (st.side === 2) ? otherSide(id) : id);
+        })
+        .filter(Boolean),
+    ]);
+}
+// Text of the course: [English name|text] becomes a link to that structure, on the given side.
+function studyText(o, txt, side) {
+  txt.split(/\[([^[\]|]+)\|([^\]]+)\]/).forEach((x, k, a) => {
+    if (k % 3 === 0) o.append(x);
+    else if (k % 3 === 1) {
+      let b = structureLink(x, side);
+      b.className = "inl";
+      b.textContent = a[k + 1];
+      o.append(b);
+    }
+  });
+  return o;
+}
+function studyMembers(t) {
+  return t.s.flatMap((x) =>
+    x[0] === "@" ? groupMembers(atlasIndex.groups.findIndex((g) => names[g[0]][0] === x.slice(1))) : structsByEnglishName.get(x) || [],
+  );
+}
+function studyAdd(i) {
+  if (!brainAll || !brainAll.has(i)) return false;
+  brainKeep.add(i);
+  markAllChunksDirty();
+  return true;
+}
+// Shows the structures of the set alone, whatever was put away before; loads the layers they need.
+async function studyShow(set) {
+  let n = ++studyN;
+  let need = [...new Set([...set].map((s) => s.sys))].map((k) => layers[k]).filter((l) => !l.on || l.state !== "on"),
+    mode = brainSaved;
+  if (need.length) toast(`Chargement : ${need.map((l) => l.fr).join(", ")}…`, 6e4);
+  try {
+    await Promise.all(need.map((l) => setLayer(l, true)));
+  } finally {
+    if (need.length) toast("");
+  }
+  if (!mode || brainSaved !== mode || n !== studyN) return false;
+  brainKeep = set;
+  for (let s of set) s.hidden = false;
+  undoStack.length = 0;
+  fadeOthers = false;
+  markAllChunksDirty();
+  updateHiddenChip();
+  return true;
+}
+// t: a theme, or null for the whole brain.
+async function studyOpen(t) {
+  studyTheme = t;
+  deselect();
+  if (!(await studyShow(new Set(t ? studyMembers(t) : brainFull))) || studyTheme !== t) return;
+  for (let b of document.querySelectorAll("#studyThemes button")) b.setAttribute("aria-pressed", (t ? t.id : "") === b.dataset.t);
+  if (!t) return frameBrain();
+  frameBrain(new Vector3().fromArray(t.vue));
+  studySheet(t);
+}
+function studyHead(title, sub, chip) {
+  $("#sheet").hidden = false;
+  $("#sName").textContent = title;
+  $("#sSub").textContent = sub;
+  $("#actions").hidden = true;
+  let o = $("#sheetBody");
+  o.textContent = "";
+  o.append(createEl("span", "chip", chip));
+  requestRender();
+  return o;
+}
+function studyList(o, title, sts) {
+  o.append(createEl("h3", "", `${title} (${sts.length})`));
+  let d = createEl("div", "links");
+  for (let s of sts) d.append(studyLink(s, displayName(s.n)));
+  o.append(d);
+}
+function studyLink(st, txt) {
+  let b = createEl("button", "link", txt);
+  b.onclick = () => selectStructure(st, { focus: true });
+  return b;
+}
+function studySheet(t) {
+  let o = studyHead(t.fr, `${t.cours} · synthèse corrigée`, "Étude du système nerveux central");
+  for (let p of t.txt) o.append(studyText(createEl("p"), p, 1));
+  let q = createEl("div", "endBtns");
+  for (let [m, fr] of [
+    ["find", "Quiz : localiser"],
+    ["name", "Quiz : nommer"],
+  ]) {
+    let b = createEl("button", "btn", fr);
+    b.onclick = () => startQuiz(m, true);
+    q.append(b);
+  }
+  o.append(q);
+  studyList(o, "Structures du thème", [...new Map([...brainKeep].filter((s) => s.side !== 2 && s.meshes.length).map((s) => [s.n, s])).values()]);
+}
+// Relations in the sheet of a structure (called by fillSheet).
+function neuroSheet(o, i) {
+  if (!/^(nervous|arteries|veins|visceral)$/.test(layers[i.sys].key)) return;
+  let d = createEl("div");
+  o.append(d);
+  loadNeuro()
+    .then(() => {
+      let near = neighbours(i),
+        rap = near && neuro.rap[names[i.n][0]];
+      if (selected !== i || !near) return;
+      let btns = createEl("div", "endBtns"),
+        show = createEl("button", "btn", "Montrer les rapports en 3D");
+      show.onclick = () => studyNear(i);
+      btns.append(show);
+      if (studyTheme) {
+        let b = createEl("button", "btn", `‹ ${studyTheme.fr}`);
+        b.onclick = () => (deselect(), studySheet(studyTheme));
+        btns.append(b);
+      }
+      d.append(btns);
+      if (i.i >= atlasIndex.snc.structs) d.append(createEl("p", "en", "Absente du modèle d'origine : forme schématique reconstruite d'après le cours, à sa place et avec ses rapports."));
+      if (rap) {
+        let l = createEl("dl", "rap");
+        for (let [k, t] of rap) l.append(createEl("dt", "", k), studyText(createEl("dd"), t, i.side));
+        d.append(createEl("h3", "", "Rapports (cours)"), l);
+      }
+      let l = createEl("dl", "rap");
+      for (let [k, sts] of near) {
+        let r = createEl("dd", "links");
+        r.append(...sts.map((s) => studyLink(s, displayName(s.n) + (s.side && i.side && s.side !== i.side ? " (côté opposé)" : ""))));
+        l.append(createEl("dt", "", NEAR_FACES[k]), r);
+      }
+      d.append(createEl("h3", "", "Au contact dans l'atlas"), l);
+    })
+    .catch(() => {});
+}
+// The structure in place among its neighbours, seen through (« Estomper » makes them solid). What contains it stays out of the way.
+async function studyNear(i) {
+  if (!brainSaved) await toggleBrain();
+  let set = new Set([i]);
+  for (let [k, sts] of neighbours(i)) for (let s of sts) if (k !== "D" && names[s.n][0] !== "White matter of telencephalon") set.add(s);
+  if (!(await studyShow(set))) return;
+  await selectStructure(i, {});
+  fadeOthers = true;
+  undoStack.push(FADE_MARK);
+  $("#aFade").setAttribute("aria-pressed", true);
+  markAllChunksDirty();
+  updateHiddenChip();
+  frameStructures(i, 2.2);
+}
+function studyMenuBuild() {
+  for (let t of [...neuro.themes, null]) {
+    let b = createEl("button", "", t ? t.fr : "Tout l'encéphale");
+    b.dataset.t = t ? t.id : "";
+    b.setAttribute("aria-pressed", !t);
+    b.onclick = () => {
+      $("#studyMenu").hidden = true;
+      studyOpen(t).catch(() => {});
+    };
+    $("#studyThemes").append(b);
+  }
+  for (let c of [...neuro.coupes, null]) {
+    let b = createEl("button", "", c ? c.fr : "Plan mobile");
+    b.title = c ? `${c.titre} : ${c.txt}` : "Couper ce qui est affiché par un plan que l'on déplace";
+    b.onclick = () => {
+      $("#studyMenu").hidden = true;
+      if (c) studyCut(c).catch(() => {});
+      else cutOpen(2);
+    };
+    $("#studyCuts").append(b);
+  }
+}
+
+// ---- Sections of the brain (cut, #cutBar): a clipping plane moved by a slider, frontal, horizontal or sagittal, closed by the section
+// itself: each shown structure that the plane crosses is filled with its colour in a texture (cutDraw, even-odd fill of its triangles'
+// intersections, the largest first), redrawn by updateChunks, so it follows hiding and selection. Ventricles are dark, as on a scan.
+// cut.id keeps the structure of each pixel: a tap on the section selects it. Seen from the front, from above or from the left.
+var cut = null;
+function cutOpen(a, v) {
+  let box = unionBoxes([...brainKeep].filter((s) => isShown(s) && s.meshes.length));
+  if (box.isEmpty()) return;
+  if (cut) cutClose();
+  explodeSet(0);
+  let lo = box.min.getComponent(a) + 5e-4,
+    hi = box.max.getComponent(a) - 5e-4,
+    canvas = document.createElement("canvas"),
+    map = new Texture(canvas),
+    geo = new BufferGeometry();
+  map.colorSpace = "srgb";
+  geo.setAttribute("position", new BufferAttribute(new Float32Array(12), 3));
+  geo.setAttribute("uv", new BufferAttribute(new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), 2));
+  geo.setIndex([0, 1, 2, 0, 2, 3]);
+  let mesh = new Mesh(geo, new MeshBasicMaterial({ map, side: DoubleSide, alphaTest: 0.5, toneMapped: false }));
+  mesh.frustumCulled = false;
+  scene.add(mesh);
+  cut = { a, v: MathUtils.clamp(v ?? (a ? (lo + hi) / 2 : 0.001), lo, hi), lo, hi, canvas, map, mesh, list: [] };
+  renderer.clippingPlanes = [new Plane(new Vector3().setComponent(a, -1), cut.v)];
+  let r = $("#cutBar input");
+  Object.assign(r, { min: lo * 1e3, max: hi * 1e3, step: 0.5, value: cut.v * 1e3 });
+  for (let b of document.querySelectorAll("#cutBar [data-a]")) b.setAttribute("aria-pressed", +b.dataset.a === a);
+  markAllChunksDirty();
+  updateHiddenChip();
+  let s = box.getBoundingSphere(new Sphere());
+  flyTo(s.center.setComponent(a, cut.v), s.radius * 0.8, new Vector3(0, 0, a === 1 ? -0.02 : 0.02).setComponent(a, 1).normalize()); // from above: forehead up
+}
+function cutMove(v) {
+  if (!cut) return;
+  cut.v = v;
+  renderer.clippingPlanes[0].constant = v;
+  chunksDirty = true;
+  requestRender();
+}
+function cutClose() {
+  if (!cut) return;
+  scene.remove(cut.mesh);
+  cut.map.dispose();
+  cut.mesh.geometry.dispose();
+  cut.mesh.material.dispose();
+  cut = null;
+  renderer.clippingPlanes = [];
+  chunksDirty = true;
+  updateHiddenChip();
+  requestRender();
+}
+// A section of the course: whole brain, its plane, and the list of what it crosses, the largest first.
+async function studyCut(c) {
+  await studyOpen(null);
+  if (!brainSaved) return;
+  cutOpen("xyz".indexOf(c.axe), c.axe === "y" ? 1.6 + c.v / 1e3 : c.v / 1e3);
+  updateChunks();
+  let o = studyHead(`${c.fr} : ${c.titre}`, "Cours 7 · synthèse corrigée", "Coupes du cerveau");
+  o.append(createEl("p", "", c.txt), createEl("p", "en", "Touchez la coupe pour nommer une structure ; faites glisser le curseur pour déplacer le plan."));
+  studyList(o, "Structures coupées", [...new Map(cut.list.map((s) => [s.n, s])).values()]);
+}
+function cutDraw() {
+  let { a, v, canvas } = cut,
+    U = a === 0 ? 2 : 0,
+    W = a === 1 ? 2 : 1,
+    res = isLite ? 4000 : 7000,
+    sts = [...brainKeep].filter((s) => s.chunk && isShown(s) && s.box.min.getComponent(a) < v && s.box.max.getComponent(a) > v),
+    box = unionBoxes(sts),
+    u0 = box.min.getComponent(U) - 1e-3,
+    w0 = box.min.getComponent(W) - 1e-3,
+    nu = Math.max(1, Math.ceil((box.max.getComponent(U) + 1e-3 - u0) * res)) || 1,
+    nw = Math.max(1, Math.ceil((box.max.getComponent(W) + 1e-3 - w0) * res)) || 1,
+    mid = -u0 * res,
+    id = new Uint16Array(nu * nw),
+    fills = [];
+  for (let s of sts) {
+    let p = s.chunk.pos,
+      t = s.chunk.all,
+      rows = [];
+    for (let k = s.i0; k < s.i1; k += 3) {
+      let up = p[t[k] * 3 + a] > v;
+      if (up === p[t[k + 1] * 3 + a] > v && up === p[t[k + 2] * 3 + a] > v) continue;
+      let q = [t[k] * 3, t[k + 1] * 3, t[k + 2] * 3],
+        d = q.map((j) => p[j + a] - v),
+        x = [];
+      for (let e = 0; e < 3; e++) {
+        let i = q[e],
+          j = q[(e + 1) % 3],
+          di = d[e],
+          dj = d[(e + 1) % 3];
+        if (di > 0 === dj > 0) continue;
+        let f = di / (di - dj);
+        x.push((p[i + U] + (p[j + U] - p[i + U]) * f - u0) * res, (p[i + W] + (p[j + W] - p[i + W]) * f - w0) * res);
+      }
+      let lo = Math.ceil(Math.min(x[1], x[3]) - 0.5),
+        hi = Math.ceil(Math.max(x[1], x[3]) - 0.5);
+      for (let r = lo; r < hi; r++) (rows[r] ||= []).push(x[0] + ((x[2] - x[0]) * (r + 0.5 - x[1])) / (x[3] - x[1]));
+    }
+    let spans = [],
+      area = 0;
+    rows.forEach((x, r) => {
+      x.sort((m, n) => m - n);
+      // An open mesh leaves an odd row: the midline closes a half structure that reaches it, else the crossing that fills least without it goes.
+      if (x.length % 2) {
+        let end = s.side === 1 ? 0 : x.length - 1;
+        if (a && s.side && Math.abs(x[end] - mid) < 2e-3 * res) x.splice(s.side === 1 ? 0 : x.length, 0, mid);
+        else {
+          let fill = (y) => y.reduce((m, e, k) => m + (k % 2 ? e : -e), 0),
+            L = x.map((_, k) => fill(x.filter((_, j) => j !== k)));
+          x.splice(L.indexOf(Math.min(...L)), 1);
+        }
+      }
+      for (let k = 0; k < x.length; k += 2) {
+        let i = Math.max(0, Math.round(x[k])),
+          j = Math.min(nu, Math.round(x[k + 1]));
+        if (j > i) {
+          spans.push(r * nu + i, r * nu + j);
+          area += j - i;
+        }
+      }
+    });
+    if (area) fills.push({ s, spans, area });
+  }
+  fills.sort((m, n) => n.area - m.area);
+  fills.forEach(({ spans }, k) => {
+    for (let j = 0; j < spans.length; j += 2) id.fill(k + 1, spans[j], spans[j + 1]);
+  });
+  let img = new ImageData(nu, nw),
+    px = img.data,
+    rgb = fills.map(({ s }) => {
+      if (/ventricle|^Aqueduct/i.test(names[s.n][0])) return [22, 28, 38];
+      let c = s.chunk.geo.attributes.color.array,
+        o = s.v0 * 3;
+      return isSelectedPart(s) ? [255, 150, 60] : [0, 1, 2].map((k) => 255 * Math.pow(c[o + k] / 255, 1 / 2.2));
+    });
+  for (let r = 0; r < nw; r++)
+    for (let c = 0; c < nu; c++) {
+      let k = r * nu + c,
+        i = id[k];
+      if (!i) continue;
+      let edge = id[k + 1] !== i || id[k - 1] !== i || id[k + nu] !== i || id[k - nu] !== i ? 0.6 : 1,
+        o = ((nw - 1 - r) * nu + c) * 4;
+      for (let j = 0; j < 3; j++) px[o + j] = rgb[i - 1][j] * edge;
+      px[o + 3] = 255;
+    }
+  if (canvas.width !== nu || canvas.height !== nw) {
+    canvas.width = nu;
+    canvas.height = nw;
+    cut.map.dispose();
+  }
+  canvas.getContext("2d").putImageData(img, 0, 0);
+  cut.map.needsUpdate = true;
+  let g = cut.mesh.geometry.attributes.position;
+  [
+    [0, 0],
+    [1, 0],
+    [1, 1],
+    [0, 1],
+  ].forEach(([m, n], k) => {
+    let c = [];
+    c[a] = v - 5e-5;
+    c[U] = u0 + (m * nu) / res;
+    c[W] = w0 + (n * nw) / res;
+    g.setXYZ(k, ...c);
+  });
+  g.needsUpdate = true;
+  Object.assign(cut, { id, nu, nw, u0, w0, U, W, res, list: fills.map((f) => f.s) });
+}
+// The structure under a tap on the section, or null (also when the section is seen from behind).
+function cutPick(x, y) {
+  let n = canvas.getBoundingClientRect(),
+    p = new Vector3();
+  if (camera.position.getComponent(cut.a) < cut.v) return null;
+  pointerNdc.set(((x - n.left) / n.width) * 2 - 1, -((y - n.top) / n.height) * 2 + 1);
+  raycaster.setFromCamera(pointerNdc, camera);
+  if (!raycaster.ray.intersectPlane(renderer.clippingPlanes[0], p)) return null;
+  let c = Math.floor((p.getComponent(cut.U) - cut.u0) * cut.res),
+    r = Math.floor((p.getComponent(cut.W) - cut.w0) * cut.res),
+    i = c >= 0 && r >= 0 && c < cut.nu && r < cut.nw ? cut.id[r * cut.nu + c] : 0;
+  return i ? { st: cut.list[i - 1], p } : null;
+}
+function wireCut() {
+  $("#cutBar input").oninput = (e) => cutMove(e.target.value / 1e3);
+  $("#cutX").onclick = cutClose;
+  for (let b of document.querySelectorAll("#cutBar [data-a]")) b.onclick = () => cutOpen(+b.dataset.a);
 }
 
 // ---- Exploded view: in isolation, the « Écarter » slider pushes each shown structure away from the centre of the shown set, along

@@ -44,6 +44,8 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 - Mouvement (section `// ---- Motion mode`) : `enterMotion`, `leaveMotion`, `motionSelect`, `motionBuild`, `motionSeek`, `motionIntersect`. Quiz Mouvements : `motionQuizStart` (score dans `quizState`).
 - Vue éclatée : `explodeSet(k)` (curseur « Écarter » sous le compteur de masqués ; remis à 0 dès qu'on masque ou réaffiche, pas de sélection au tap tant que k > 0).
 - Neuroanatomie : `toggleBrain`, `leaveBrain`, `brainKeep` (filtre de `isShown`). Lobes : `lobeSet(lobes, côtés, en place)`, `lobeList`, `LOBE_OF` (sillons entre deux lobes).
+- Étude du SNC (dans le mode cerveau) : `studyOpen(thème)`, `studyShow(ensemble)`, `studyNear(i)` (structure et voisines), `neuroSheet` (rapports dans la fiche) ; textes et thèmes dans `data/neuro.json` (liens `[nom anglais|texte]`), voisines dans `data/neuro-voisins.json` (généré par `outils/snc/voisins.py`). Coupes : `cutOpen(axe, position)`, `cutDraw` (section remplie, refaite par `updateChunks`), `cutPick`, `cutClose`.
+- Structures reconstruites (`i.i >= atlasIndex.snc.structs`) : `data/snc.json`, `data/snc-vaisseaux.json` et la fin de `data/index.json`, écrits par `outils/snc/generer.py` ; relancer ensuite `voisins.py`.
 - `window.atlas` expose de quoi tester depuis la console ou Playwright (`S`, `SYS`, `select`, `setSystem`, `startQuiz`, `startExam`, `camera`, `controls`, `motion` {`ready`, `state`, `enter`, `leave`, `select`, `seek` (met en pause)}…).
 
 ## Règles
