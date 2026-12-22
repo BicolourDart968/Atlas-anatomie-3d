@@ -610,26 +610,36 @@
       "formes": [
         {
           "tube": [
-            [42.6, 1557, 3, 1],
+            [42.6, 1557, 3, 1.1],
             [48.3, 1561.1, -2.1],
             [52.5, 1563.7, -4.4],
-            [58.2, 1570.9, -8.7],
-            [65.8, 1579, -13.7],
-            [68, 1583, -15.8],
-            [70.3, 1586.8, -16.9],
-            [72.6, 1593.3, -18.7],
+            [58.6, 1569.2, -8],
+            [64.8, 1574.3, -10.8],
+            [66.3, 1576, -14],
+            [67.9, 1577.4, -17.1],
+            [70, 1582.5, -18.4, 0.8],
+            [72.6, 1593.3, -19.5],
             [77, 1610, -24.5, 0.6]
           ],
           "r": 0.9
         },
         {
           "tube": [
-            [70.3, 1586.8, -16.9],
-            [71.3, 1591, -23],
-            [71, 1595, -31],
-            [71, 1600, -41]
+            [67.9, 1577.4, -17.1],
+            [69.2, 1578.4, -20.4],
+            [69.6, 1580.3, -24],
+            [69.8, 1582.4, -27.7],
+            [69.9, 1584.3, -31.1],
+            [69.9, 1586.5, -34.5],
+            [69.7, 1589, -37.3],
+            [69.3, 1592, -40.2],
+            [68.6, 1594.3, -43.2],
+            [67.2, 1594.8, -47.1],
+            [65.4, 1594.2, -51],
+            [63.8, 1592.8, -54.3],
+            [62.5, 1591.7, -57]
           ],
-          "r": 0.6
+          "r": 0.85
         }
       ],
       "fiche": {
@@ -643,13 +653,14 @@
           ["External carotid artery", null],
           ["#0", null]
         ],
+        "traverse": ["Superficial temporal artery"],
         "rapports": [
           {"avec": "Parotid gland", "de": 0, "a": 0.4, "max": 3},
           {"avec": "Temporal bone", "cote": "lat", "de": 0.4, "a": 0.8, "max": 8},
           {"avec": "Posterior auricular vein", "max": 6}
         ]
       },
-      "note": "Il n'y a pas d'oreille externe dans le modèle : l'artère passe dans le sillon où elle s'insérerait."
+      "note": "Il n'y a pas d'oreille externe dans le modèle : l'artère passe dans le sillon où elle s'insérerait. Le modèle range dans l'artère temporale superficielle un rameau qui part derrière l'emplacement de l'oreille vers l'occiput : c'est le trajet de l'auriculaire postérieure. L'ajout le recouvre (d'où traverse) pour ne pas en montrer deux."
     },
     {
       "id": "Ascending cervical artery",
