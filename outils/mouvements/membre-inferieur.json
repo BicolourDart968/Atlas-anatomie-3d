@@ -171,11 +171,11 @@
    "amplitude": [0, 50],
    "phases": [["Relever", 0.4], ["Tenir", 0.2], ["Reposer", 0.4]],
    "segments": [
-    {"os": ["Proximal phalanx of first finger of foot.l", "Distal phalanx of first finger of foot.l"], "axe": {"centre": [0.0704, 0.0249, 0.0745], "direction": [-0.921, 0, 0.341]}, "facteur": 1, "parent": 0},
-    {"os": ["Proximal phalanx of second finger of foot.l", "Middle phalanx of second finger of foot.l", "Distal phalanx of second finger of foot.l"], "axe": {"centre": [0.0922, 0.0214, 0.0791], "direction": [-0.931, 0, 0.308]}, "facteur": 0.8, "parent": 0},
-    {"os": ["Proximal phalanx of third finger of foot.l", "Middle phalanx of third finger of foot.l", "Distal phalanx of third finger of foot.l"], "axe": {"centre": [0.1058, 0.0213, 0.0743], "direction": [-0.961, 0, 0.242]}, "facteur": 0.8, "parent": 0},
+    {"os": ["Proximal phalanx of fifth finger of foot.l", "Middle phalanx of fifth finger of foot.l", "Distal phalanx of fifth finger of foot.l"], "axe": {"centre": [0.1301, 0.0184, 0.0524], "direction": [-0.946, 0, 0.317]}, "facteur": 0.8, "parent": 0},
     {"os": ["Proximal phalanx of fourth finger of foot.l", "Middle phalanx of fourth finger of foot.l", "Distal phalanx of fourth finger of foot.l"], "axe": {"centre": [0.1181, 0.0195, 0.066], "direction": [-0.914, 0, 0.371]}, "facteur": 0.8, "parent": 0},
-    {"os": ["Proximal phalanx of fifth finger of foot.l", "Middle phalanx of fifth finger of foot.l", "Distal phalanx of fifth finger of foot.l"], "axe": {"centre": [0.1301, 0.0184, 0.0524], "direction": [-0.946, 0, 0.317]}, "facteur": 0.8, "parent": 0}
+    {"os": ["Proximal phalanx of third finger of foot.l", "Middle phalanx of third finger of foot.l", "Distal phalanx of third finger of foot.l"], "axe": {"centre": [0.1058, 0.0213, 0.0743], "direction": [-0.961, 0, 0.242]}, "facteur": 0.8, "parent": 0},
+    {"os": ["Proximal phalanx of second finger of foot.l", "Middle phalanx of second finger of foot.l", "Distal phalanx of second finger of foot.l"], "axe": {"centre": [0.0922, 0.0214, 0.0791], "direction": [-0.931, 0, 0.308]}, "facteur": 0.8, "parent": 0},
+    {"os": ["Proximal phalanx of first finger of foot.l", "Distal phalanx of first finger of foot.l"], "axe": {"centre": [0.0704, 0.0249, 0.0745], "direction": [-0.921, 0, 0.341]}, "facteur": 1, "parent": 0}
    ],
    "region": ["Muscles of lower limb"],
    "cadre": 0.1,
