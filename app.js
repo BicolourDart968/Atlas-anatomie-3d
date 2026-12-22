@@ -6197,9 +6197,7 @@ async function startExam() {
     return;
   }
   // A quiz or another mode opened during the loading would stay on under the exam.
-  leaveMotion();
-  leaveBrain();
-  if (quizState.on) quitQuiz();
+  studyEnter();
   await new Promise((p) => setTimeout(p, 40));
   scene.updateMatrixWorld(true);
   let s = i.box,
