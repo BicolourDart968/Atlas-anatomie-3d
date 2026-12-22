@@ -1,4 +1,7 @@
 {
+ "listes": {
+  "Tête sans l'os hyoïde": ["Bones of cranium", "Mandible", "Anterior teeth", "Posterior teeth", "Nasal cartilages", "Auditory ossicles"]
+ },
  "mouvements": [
   {
    "id": "oeil-adduction",
@@ -97,6 +100,60 @@
    "moteurs": ["Temporalis muscle.l", "Temporalis muscle.r", "Superficial part of masseter.l", "Superficial part of masseter.r", "Deep part of masseter.l", "Deep part of masseter.r", "Medial pterygoid muscle.l", "Medial pterygoid muscle.r"],
    "synergistes": [],
    "antagonistes": ["Anterior belly of digastric muscle.l", "Anterior belly of digastric muscle.r", "Inferior head of lateral pterygoid muscle.l", "Inferior head of lateral pterygoid muscle.r", "Geniohyoid muscle.l", "Geniohyoid muscle.r", "Mylohyoid muscle.l", "Mylohyoid muscle.r"]
+  },
+  {
+   "id": "cou-flexion",
+   "zone": "Tête et cou",
+   "fr": "Flexion du cou",
+   "articulation": "Rachis cervical",
+   "amplitude": [0, 45],
+   "phases": [["Baisser la tête", 0.4], ["Tenir", 0.2], ["Relever", 0.4]],
+   "bilateral": true,
+   "segments": [
+    {"os": ["Vertebra C7"], "axe": {"centre": [0, 1.438, -0.018], "direction": [1, 0, 0]}, "facteur": 0.1},
+    {"os": ["Vertebra C6"], "axe": {"centre": [0, 1.4533, -0.013], "direction": [1, 0, 0]}, "facteur": 0.15},
+    {"os": ["Vertebra C5"], "axe": {"centre": [0, 1.4695, -0.0105], "direction": [1, 0, 0]}, "facteur": 0.17},
+    {"os": ["Vertebra C4", "Laryngeal cartilages"], "axe": {"centre": [0, 1.4866, -0.009], "direction": [1, 0, 0]}, "facteur": 0.16},
+    {"os": ["Vertebra C3", "Hyoid bone"], "axe": {"centre": [0, 1.5026, -0.008], "direction": [1, 0, 0]}, "facteur": 0.12},
+    {"os": ["Axis (C2)"], "axe": {"centre": [0, 1.518, -0.008], "direction": [1, 0, 0]}, "facteur": 0.1},
+    {"os": ["Atlas (C1)"], "axe": {"centre": [0, 1.545, -0.012], "direction": [1, 0, 0]}, "facteur": 0.05},
+    {"os": ["Tête sans l'os hyoïde"], "axe": {"centre": [0, 1.561, -0.0145], "direction": [1, 0, 0]}, "facteur": 0.15}
+   ],
+   "vue": [1, 0.1, 0.6],
+   "cadre": 0.17,
+   "origines": {"Longus capitis muscle.l": {"os": "Occipital bone"}, "Longus capitis muscle.r": {"os": "Occipital bone"}},
+   "terminaisons": {"Longus capitis muscle.l": {"os": "Vertebra C5"}, "Longus capitis muscle.r": {"os": "Vertebra C5"}},
+   "region": [],
+   "moteurs": ["Sternocleidomastoid muscle.l", "Sternocleidomastoid muscle.r", "Longus colli muscle.l", "Longus colli muscle.r", "Longus capitis muscle.l", "Longus capitis muscle.r"],
+   "synergistes": ["Scalenus anterior muscle.l", "Scalenus anterior muscle.r", "Rectus anterior capitis muscle.l", "Rectus anterior capitis muscle.r"],
+   "antagonistes": ["Splenius capitis muscle.l", "Splenius capitis muscle.r", "Splenius colli muscle.l", "Splenius colli muscle.r", "Longissimus capitis muscle.l", "Longissimus capitis muscle.r", "Semispinalis colli muscle.l", "Semispinalis colli muscle.r", "Rectus posterior major capitis muscle.l", "Rectus posterior major capitis muscle.r", "Rectus posterior minor capitis muscle.l", "Rectus posterior minor capitis muscle.r"]
+  },
+  {
+   "id": "cou-extension",
+   "zone": "Tête et cou",
+   "fr": "Extension du cou",
+   "articulation": "Rachis cervical",
+   "amplitude": [0, 50],
+   "phases": [["Lever la tête", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "bilateral": true,
+   "segments": [
+    {"os": ["Vertebra C7"], "axe": {"centre": [0, 1.438, -0.018], "direction": [-1, 0, 0]}, "facteur": 0.07},
+    {"os": ["Vertebra C6"], "axe": {"centre": [0, 1.4553, -0.021], "direction": [-1, 0, 0]}, "facteur": 0.13},
+    {"os": ["Vertebra C5"], "axe": {"centre": [0, 1.47, -0.0215], "direction": [-1, 0, 0]}, "facteur": 0.15},
+    {"os": ["Vertebra C4", "Laryngeal cartilages"], "axe": {"centre": [0, 1.4826, -0.017], "direction": [-1, 0, 0]}, "facteur": 0.15},
+    {"os": ["Vertebra C3", "Hyoid bone"], "axe": {"centre": [0, 1.4986, -0.014], "direction": [-1, 0, 0]}, "facteur": 0.12},
+    {"os": ["Axis (C2)"], "axe": {"centre": [0, 1.518, -0.008], "direction": [-1, 0, 0]}, "facteur": 0.1},
+    {"os": ["Atlas (C1)"], "axe": {"centre": [0, 1.545, -0.012], "direction": [-1, 0, 0]}, "facteur": 0.06},
+    {"os": ["Tête sans l'os hyoïde"], "axe": {"centre": [0, 1.5645, -0.01], "direction": [-1, 0, 0]}, "facteur": 0.22}
+   ],
+   "vue": [1, 0.15, -0.6],
+   "cadre": 0.17,
+   "origines": {"Obliquus superior capitis muscle.l": {"os": "Atlas (C1)"}, "Obliquus superior capitis muscle.r": {"os": "Atlas (C1)"}, "Longus capitis muscle.l": {"os": "Occipital bone"}, "Longus capitis muscle.r": {"os": "Occipital bone"}},
+   "terminaisons": {"Obliquus superior capitis muscle.l": {"os": "Occipital bone"}, "Obliquus superior capitis muscle.r": {"os": "Occipital bone"}, "Longus capitis muscle.l": {"os": "Vertebra C5"}, "Longus capitis muscle.r": {"os": "Vertebra C5"}},
+   "region": [],
+   "moteurs": ["Splenius capitis muscle.l", "Splenius capitis muscle.r", "Splenius colli muscle.l", "Splenius colli muscle.r"],
+   "synergistes": ["Longissimus capitis muscle.l", "Longissimus capitis muscle.r", "Semispinalis colli muscle.l", "Semispinalis colli muscle.r", "Rectus posterior major capitis muscle.l", "Rectus posterior major capitis muscle.r", "Rectus posterior minor capitis muscle.l", "Rectus posterior minor capitis muscle.r", "Obliquus superior capitis muscle.l", "Obliquus superior capitis muscle.r"],
+   "antagonistes": ["Sternocleidomastoid muscle.l", "Sternocleidomastoid muscle.r", "Longus colli muscle.l", "Longus colli muscle.r", "Longus capitis muscle.l", "Longus capitis muscle.r", "Rectus anterior capitis muscle.l", "Rectus anterior capitis muscle.r"]
   }
  ]
 }
