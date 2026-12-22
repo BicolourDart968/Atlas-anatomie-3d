@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { checkVersions } from "./versions.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "outils", "captures");
@@ -60,12 +61,13 @@ async function run(dir) {
   const srv = await serve();
   const base = `http://127.0.0.1:${srv.address().port}/`;
   const browser = await chromium.launch({ args: browserArgs });
-  const errors = [], frames = {};
+  // Sans service worker (hors-ligne.mjs le teste), mais avec la liste d'empreintes dont il dépend.
+  const errors = [checkVersions()].filter(Boolean), frames = {};
   const runs = [["tel", { width: 390, height: 844 }, "fluide", true], ["bureau", { width: 1440, height: 900 }, "fluide", false]];
   if (args.includes("--detaille")) runs.push(["bureau-detaille", { width: 1440, height: 900 }, "detaille", false]);
   // --tel : seulement la passe téléphone (plus rapide, pour itérer).
   for (const [name, viewport, quality, mobile] of args.includes("--tel") ? runs.slice(0, 1) : runs) {
-    const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, reducedMotion: "reduce" });
+    const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, reducedMotion: "reduce", serviceWorkers: "block" });
     // Toujours partir de la même vue : pas de qualité ni de panneau mémorisés d'une passe à l'autre.
     // Hasard rejouable (questions de quiz, épingles d'examen) : les captures de deux passes sont comparables.
     await ctx.addInitScript(() => {

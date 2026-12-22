@@ -38,6 +38,7 @@ import {
   ys as MathUtils,
   yt as Matrix4,
 } from "./vendor/three.bundle.js";
+import * as leitner from "./leitner.js";
 
 // ---- Shared helpers and global state: structures, layers, names, selection, undo stack (undoStack), exam state.
 var $ = (i) => document.querySelector(i),
@@ -292,7 +293,7 @@ function updateViewOffset() {
     t = canvas.clientHeight,
     e = 0;
   if (i < 900) {
-    let n = [$("#exam"), $("#motion"), $("#quiz"), $("#sheet")].find((x) => !x.hidden);
+    let n = [$("#exam"), $("#motion"), $("#quiz"), $("#mastery"), $("#sheet")].find((x) => !x.hidden);
     if (n) e = Math.round(n.offsetHeight / 2);
   }
   if (e !== viewOffset) {
@@ -1060,7 +1061,7 @@ for (let m of [materials.bone, materials.muscle, materials.plain, highlightMater
 var highlightGroup = new Group();
 scene.add(highlightGroup);
 var isShown = (i) =>
-    examState.on ? examState.show.has(i) : !i.hidden && (!brainKeep || brainKeep.has(i)) && (!motionKeep || motionKeep.has(i)),
+    examState.on ? examState.show.has(i) : !i.hidden && (!brainKeep || brainKeep.has(i)) && (!motionKeep || motionKeep.has(i)) && (!masteryKeep || masteryKeep.has(i)) && (!caseKeep || caseKeep.has(i)),
   // The selection is one structure (selected) or one group (selectedGroup, see "Groups"); fading keeps it and its layers.
   isSelectedPart = (i) => i === selected || (!!selectedGroup && selectedGroup.members.has(i)),
   isSelectedLayer = (k) => (selected ? selected.sys === k : !!selectedGroup && selectedGroup.sys.has(k)),
@@ -1134,7 +1135,7 @@ function updateChunks() {
     }
     let e = !examState.on && (i || layers[t.sys].xray);
     t.mesh.visible = !t.empty && !(i && !isSelectedLayer(t.sys) && t.sys !== 0);
-    t.mesh.material = e ? xrayMaterial : t.mat;
+    t.mesh.material = e ? xrayMaterial : masteryKeep ? masteryMat() : t.mat;
     t.mesh.renderOrder = e ? 1 : t.mat.p2ro || 0;
   }
 }
@@ -5570,6 +5571,14 @@ var onTapEnd = (i) => {
     motionTap(n);
     return;
   }
+  if (masteryKeep) {
+    masteryTap(n);
+    return;
+  }
+  if (cases.on) {
+    caseTap(n, i);
+    return;
+  }
   if (quizState.on) {
     if (quizState.mode === "find") answerFind(qThru(i.clientX, i.clientY) || n);
     return;
@@ -5780,7 +5789,7 @@ function wireUi() {
       updateHiddenChip();
     } else if (e) showStructures(e);
   };
-  $("#tReset").onclick = () => (motion.on ? motionFrame() : brainSaved ? frameBrain() : frameWholeBody());
+  $("#tReset").onclick = () => (motion.on ? motionFrame() : brainSaved ? frameBrain() : masteryKeep ? frameMastery() : cases.on ? caseFrame() : frameWholeBody());
   $("#mMotion").onclick = () => (motion.on ? leaveMotion() : enterMotion());
   $("#mvQuit").onclick = leaveMotion;
   $("#hiddenChip").onclick = showAllStructures;
@@ -5838,7 +5847,22 @@ function wireUi() {
       }
     };
   }
-  for (let e of document.querySelectorAll("#quizMenu .opt")) e.onclick = () => startQuizFromMenu(e.dataset.mode);
+  for (let e of document.querySelectorAll("#quizMenu .opt[data-mode]")) e.onclick = () => startQuizFromMenu(e.dataset.mode);
+  $("#qReview").onclick = startReview;
+  $("#qCases").onclick = startCases;
+  $("#qMastery").onclick = masteryList;
+  $("#maQuit").onclick = leaveMastery;
+  $("#prExport").onclick = progressExport;
+  $("#prImport").onclick = () => $("#prFile").click();
+  $("#prFile").onchange = (e) => {
+    let file = e.target.files[0];
+    if (file) progressImport(file);
+    // So that choosing the same file again is a change.
+    e.target.value = "";
+  };
+  $("#prErase").onclick = progressErase;
+  $("#btnQuiz").addEventListener("click", reviewLabel);
+  $("#qTheme").onchange = reviewLabel;
   $("#qQuit").onclick = quitQuiz;
   $("#qSkip").onclick = () => {
     if (!quizState.lock) quizState.total++;
@@ -5909,6 +5933,8 @@ function quitQuiz() {
   markAllChunksDirty();
   updateHiddenChip();
   restoreQuizLayers();
+  if (review.on) reviewEnd();
+  if (cases.on) casesEnd();
   if (quizState.total) toast(`Score : ${quizState.score} sur ${quizState.total}`, 4e3);
 }
 function restoreQuizLayers() {
@@ -5917,6 +5943,8 @@ function restoreQuizLayers() {
   if (l) layers.forEach((r, j) => r.on !== l[j] && setLayer(r, l[j]).catch(() => {}));
 }
 function nextQuestion() {
+  if (review.on) return reviewNext();
+  if (cases.on) return caseNext();
   if ((clearTimeout(quizState.timer), quizState.mode === "fiche")) return nextFicheQuestion();
   let i = quizCandidates();
   if (i.length < 4) {
@@ -5926,6 +5954,10 @@ function nextQuestion() {
   let t;
   do t = i[Math.floor(Math.random() * i.length)];
   while (quizState.cur && t[0].n === quizState.cur[0].n);
+  askQuestion(i, t);
+}
+// Shows a Localiser or Nommer question (quizState.mode) about t, an entry of the candidates i.
+function askQuestion(i, t) {
   Object.assign(quizState, {
     cur: t,
     tries: 0,
@@ -5961,6 +5993,7 @@ function nextQuestion() {
       quizState.total++;
       let f = u === t;
       if (f) quizState.score++;
+      reviewRecord(t[0].n, f);
       h.classList.add(f ? "ok" : "bad");
       if (!f) [...n.children].find((d) => d.textContent === displayName(t[0].n)).classList.add("ok");
       $("#quizScore").textContent = `${quizState.score} / ${quizState.total}`;
@@ -5973,8 +6006,10 @@ function nextQuestion() {
   frameStructures(s, 2.6);
 }
 function revealAnswer() {
+  if (cases.on) return caseAnswer(null);
   quizState.lock = true;
   quizState.total++;
+  reviewRecord(quizState.cur[0].n, false);
   fadeOthers = true;
   setHighlight(quizState.cur[0]);
   frameStructures(quizState.cur[0], 2.6);
@@ -5987,6 +6022,7 @@ function answerFind(i) {
       quizState.lock = true;
       quizState.total++;
       if (!quizState.tries) quizState.score++;
+      reviewRecord(i.n, !quizState.tries);
       setHighlight(i);
       toast(quizState.tries ? "Trouv\xE9." : "Juste du premier coup.", 1200);
       $("#quizScore").textContent = `${quizState.score} / ${quizState.total}`;
@@ -5994,6 +6030,7 @@ function answerFind(i) {
       return;
     }
     quizState.tries++;
+    reviewRecord(quizState.cur[0].n, false);
     toast(`Non, ceci est : ${structureLabel(i)}`);
     if (quizState.tries >= 3) revealAnswer();
   }
@@ -6221,6 +6258,8 @@ async function startExam() {
   } catch {
     return;
   }
+  // A quiz or another mode opened during the loading would stay on under the exam.
+  studyEnter();
   await new Promise((p) => setTimeout(p, 40));
   scene.updateMatrixWorld(true);
   let s = i.box,
@@ -6511,13 +6550,17 @@ function initCourse(c) {
   rs.value = R[0].id;
   rs.onchange();
 }
+// Changes when another quiz is asked for: a chapter still loading then no longer starts its own.
+var quizAsk = 0;
 async function startQuizFromMenu(m) {
   if (m === "motion") {
     closeOverlays();
     leaveMotion();
     return enterMotion({ quiz: true });
   }
+  if (review.on || cases.on) quitQuiz();
   leaveBrain();
+  let ask = ++quizAsk;
   let j = $("#qTheme").value,
     t = course && j !== "" ? course.themes[+j] : null;
   quizState.th = t ? t.set : null;
@@ -6545,10 +6588,12 @@ async function startQuizFromMenu(m) {
     try {
       await Promise.all(layers.map((r) => setLayer(r, need.has(r.i))));
     } catch {
+      if (ask !== quizAsk) return;
       toast("");
       restoreQuizLayers();
       return;
     }
+    if (ask !== quizAsk) return;
     toast("");
   }
   startQuiz(m);
@@ -6562,6 +6607,10 @@ function nextFicheQuestion() {
   let f;
   do f = P[(Math.random() * P.length) | 0];
   while (quizState.cur && quizState.cur.k === f.k);
+  askFiche(P, f);
+}
+// Shows a question about the fiche f; the wrong answers come from P first.
+function askFiche(P, f) {
   Object.assign(quizState, {
     cur: f,
     tries: 0,
@@ -6638,6 +6687,7 @@ function nextFicheQuestion() {
       quizState.lock = true;
       quizState.total++;
       if (good) quizState.score++;
+      reviewRecord(f.k, good);
       h.classList.add(good ? "ok" : "bad");
       right.classList.add("ok");
       let dl = createEl("dl");
@@ -6737,6 +6787,8 @@ function toggleCortex() {
   else showStructures(c);
 }
 function leaveBrain() {
+  // Every other mode calls this on entering: « Ma maîtrise » gives way at the same time.
+  leaveMastery();
   let b = brainSaved;
   if (!b) return;
   brainSaved = brainKeep = null;
@@ -7653,6 +7705,707 @@ function motionQuizTap(st) {
   requestRender();
 }
 
+// ---- Spaced repetition. Every answer to Localiser, Nommer and Fiches moves the structure in its Leitner box (leitner.js); one box per
+// structure name, whatever the question or the side. A structure is right in Localiser when it is found at the first touch, as for
+// the score; « Passer » without a touch is not an answer. The progress lives in this browser only (one localStorage key).
+var REVIEW_KEY = "atlas-revision",
+  reviewProgress = new Map(),
+  reviewToday = () => leitner.dayNumber(),
+  reviewCard = (n) => reviewProgress.get(names[n][0]);
+function reviewLoad() {
+  try {
+    reviewProgress = leitner.parse(localStorage.getItem(REVIEW_KEY), reviewToday()) || new Map();
+  } catch {}
+}
+function reviewSave() {
+  try {
+    localStorage.setItem(REVIEW_KEY, leitner.serialize(reviewProgress));
+  } catch {
+    if (!reviewSave.warned) toast("Ce navigateur refuse d'enregistrer la progression : elle sera perdue à la fermeture.", 5e3);
+    reviewSave.warned = true;
+  }
+}
+function reviewRecord(n, right) {
+  reviewProgress.set(names[n][0], leitner.answerCard(reviewCard(n), right, reviewToday()));
+  reviewSave();
+  // In a review session a mistake comes back a few questions later.
+  if (review.on && !right) review.queue = leitner.requeue(review.queue, review.cur);
+}
+reviewLoad();
+// Another tab of the atlas has saved: take its progress, so that this one does not write over it.
+addEventListener("storage", (e) => {
+  if (e.key === REVIEW_KEY || e.key === null) reviewLoad();
+});
+// A page the browser had put to sleep gets no such event. Not when saving fails: only the memory has the answers then.
+addEventListener("visibilitychange", () => document.hidden || reviewSave.warned || reviewLoad());
+
+// ---- Review of the day (« À revoir aujourd'hui »): the due structures of every chapter, REVIEW_DUE at a time, then REVIEW_NEW never asked
+// ones of the chapter chosen in the menu. The questions are those of the other quizzes (askQuestion, askFiche); the box picks the kind:
+// name it, then find it, then its fiche for a muscle that has one. The session is grouped by layer and only shows the layer of the
+// question, so a phone loads one at a time. Layers, hidden structures, undo stack, Estomper and camera come back at the end.
+var REVIEW_DUE = 20,
+  REVIEW_NEW = 5,
+  // Layers the chapter quizzes never show: a name that only exists there is not offered as new.
+  REVIEW_OUT = /^(regions|reference|fascia|insertions)$/,
+  review = { on: false, queue: [], cur: null, sys: -1, loading: false, saved: null },
+  reviewItems = null;
+// English name → {n, sys} for everything that can be asked, sys being the layer to show.
+function reviewIndex() {
+  // Opened before data/index.json has arrived: nothing yet, and nothing to remember.
+  if (!structures.length) return new Map();
+  if (!reviewItems) {
+    reviewItems = new Map();
+    let add = (n, sys) => reviewItems.has(names[n][0]) || reviewItems.set(names[n][0], { n, sys });
+    for (let s of structures) REVIEW_OUT.test(layers[s.sys].key) || add(s.n, s.sys);
+    for (let f of courseFiches)
+      add(
+        f.k,
+        layers.findIndex((l) => l.key === "muscular"),
+      );
+    for (let s of structures) add(s.n, s.sys);
+  }
+  return reviewItems;
+}
+// The askable structures of a chapter.
+function reviewOfTheme(t) {
+  return [...t.set].map((n) => reviewIndex().get(names[n][0])).filter((q) => q && !REVIEW_OUT.test(layers[q.sys].key));
+}
+function reviewDue() {
+  return leitner
+    .dueNames(reviewProgress, reviewToday())
+    .map((en) => reviewIndex().get(en))
+    .filter(Boolean);
+}
+function reviewFresh() {
+  let j = $("#qTheme").value;
+  return course && j !== "" ? reviewOfTheme(course.themes[+j]).filter((q) => !reviewCard(q.n)) : [];
+}
+function reviewLabel() {
+  if (!atlasIndex) return;
+  let due = reviewDue().length,
+    fresh = Math.min(REVIEW_NEW, reviewFresh().length),
+    some = `${fresh} nouvelle${fresh > 1 ? "s" : ""} du chapitre choisi`;
+  $("#qReview b").textContent = `À revoir aujourd'hui (${due})`;
+  $("#qReview small").textContent = due
+    ? `${due > REVIEW_DUE ? `Par séances de ${REVIEW_DUE}` : "Les structures dont la révision est due"}${fresh ? `, puis ${some}.` : ". Choisissez un chapitre pour en ajouter de nouvelles."}`
+    : fresh
+      ? `Rien à revoir : ${some}.`
+      : $("#qTheme").value === ""
+        ? "Rien à revoir. Choisissez un chapitre pour découvrir de nouvelles structures."
+        : "Rien à revoir, et tout ce chapitre a déjà été vu.";
+  $("#qReview").disabled = !due && !fresh;
+}
+// Leaves whatever is running before a study mode (review, cases, mastery), a chapter quiz still loading included.
+function studyEnter() {
+  closeOverlays();
+  leaveMotion();
+  leaveBrain();
+  quizAsk++;
+  if (quizState.on) quitQuiz();
+  else restoreQuizLayers();
+  toast("");
+}
+// State of the explorer before a study mode, put back by studyRestore.
+function studySave() {
+  let s = {
+    lay: layers.map((r) => r.on),
+    xr: layers.map((r) => r.xray),
+    hid: new Set(structures.filter((x) => x.hidden)),
+    undo: undoStack.slice(),
+    fade: fadeOthers,
+    t: (cameraTween ? cameraTween.toT : controls.target).clone(),
+    p: (cameraTween ? cameraTween.toP : camera.position).clone(),
+  };
+  deselect();
+  dissecting = false;
+  $("#tDissect").setAttribute("aria-pressed", "false");
+  fadeOthers = false;
+  for (let x of structures) x.hidden = false;
+  for (let r of layers) r.xray = false;
+  undoStack.length = 0;
+  $("#tools").hidden = true;
+  $("#bar").hidden = true;
+  markAllChunksDirty();
+  updateHiddenChip();
+  return s;
+}
+function studyRestore(s) {
+  setHighlight(null);
+  for (let x of structures) x.hidden = s.hid.has(x);
+  undoStack.length = 0;
+  undoStack.push(...s.undo);
+  fadeOthers = s.fade;
+  layers.forEach((r, j) => {
+    r.xray = s.xr[j];
+    if (r.on !== s.lay[j]) setLayer(r, s.lay[j]).catch(() => {});
+  });
+  $("#tools").hidden = false;
+  $("#bar").hidden = false;
+  markAllChunksDirty();
+  updateHiddenChip();
+  viewOffset = -1;
+  camGo(s.t, s.p);
+}
+function reviewFill() {
+  // Layers already loaded first, one layer after the other, the same kind of question in a row.
+  let byLayer = (a, b) =>
+    (layers[b.sys].state === "on") - (layers[a.sys].state === "on") || a.sys - b.sys || reviewKind(a).localeCompare(reviewKind(b));
+  review.queue = [...reviewDue().slice(0, REVIEW_DUE).sort(byLayer), ...shuffle(reviewFresh()).slice(0, REVIEW_NEW).sort(byLayer)];
+}
+function reviewKind(q, shown = structures.some((s) => s.n === q.n)) {
+  let kinds = [...(shown ? ["name", "find"] : []), ...(courseFiches.some((f) => f.k === q.n) ? ["fiche"] : [])],
+    c = reviewCard(q.n);
+  return kinds.length ? kinds[(c ? c[0] : 0) % kinds.length] : "";
+}
+function startReview() {
+  studyEnter();
+  Object.assign(review, { on: true, cur: null, sys: -1, loading: false, saved: studySave() });
+  Object.assign(quizState, { on: true, mode: "name", th: null, cur: null, score: 0, total: 0, lock: true });
+  reviewFill();
+  $("#quiz").hidden = false;
+  updateHiddenChip();
+  nextQuestion();
+}
+// Called by quitQuiz.
+function reviewEnd() {
+  let s = review.saved;
+  Object.assign(review, { on: false, queue: [], cur: null, saved: null });
+  $("#qSkip").hidden = false;
+  studyRestore(s);
+}
+async function reviewNext() {
+  clearTimeout(quizState.timer);
+  if (review.loading) return;
+  let q = review.queue.shift(),
+    saved = review.saved;
+  if (!q) return reviewSummary();
+  let l = layers[q.sys];
+  // The user may have switched the layer off or made it transparent in the layers panel: quizCandidates would find nothing to ask.
+  l.xray = false;
+  if (review.sys !== q.sys || !l.on) {
+    review.loading = quizState.lock = true;
+    quizState.cur = null;
+    fadeOthers = false;
+    setHighlight(null);
+    $("#quizChoices").textContent = "";
+    $("#quizPrompt").textContent = `Chargement : ${l.fr}\u2026`;
+    let ok = await Promise.all(layers.map((r) => setLayer(r, r === l))).then(
+      () => true,
+      () => false,
+    );
+    // Left, or left and started again, while the layer was loading.
+    if (review.saved !== saved) return;
+    review.loading = false;
+    review.sys = ok ? q.sys : -1;
+    if (!ok) {
+      review.queue = review.queue.filter((x) => x.sys !== q.sys);
+      return reviewNext();
+    }
+  }
+  let i = quizCandidates(),
+    t = i.find((u) => u[0].n === q.n),
+    mode = reviewKind(q, !!t);
+  if (!mode) return reviewNext();
+  review.cur = q;
+  quizState.mode = mode;
+  $("#quizMode").textContent =
+    `À revoir \xB7 ${{ find: "Localiser", name: "Nommer", fiche: "Fiche" }[mode]} \xB7 encore ${review.queue.length + 1}`;
+  $("#qSkip").hidden = false;
+  $("#qReveal").hidden = mode !== "find";
+  if (mode === "fiche") return askFiche(courseFiches, courseFiches.find((f) => f.k === q.n));
+  askQuestion(i, t);
+  // The last question, or its answer, may have zoomed on its structure: step back to look for the next one.
+  if (mode === "find") {
+    let r = unionBoxes(layers[q.sys].structs).getBoundingSphere(new Sphere()).radius;
+    if (r < 0.4) frameStructures(layers[q.sys].structs, 1);
+    else frameWholeBody();
+  }
+}
+function reviewSummary() {
+  let { score, total } = quizState,
+    left = reviewDue().length,
+    more = left || reviewFresh().length;
+  quizState.lock = true;
+  quizState.cur = null;
+  fadeOthers = false;
+  setHighlight(null);
+  markAllChunksDirty();
+  $("#quizMode").textContent = "À revoir";
+  $("#quizScore").textContent = "";
+  $("#qSkip").hidden = $("#qReveal").hidden = true;
+  let p = $("#quizPrompt"),
+    n = $("#quizChoices");
+  n.textContent = "";
+  p.textContent = total ? "Séance terminée" : "Aucune question n'a pu être posée";
+  p.append(
+    createEl(
+      "small",
+      "",
+      (total ? `${score} bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""} sur ${total}. ` : "") +
+        (left ? `Encore ${left} à revoir aujourd'hui.` : "Plus rien à revoir aujourd'hui."),
+    ),
+  );
+  if (!more) return;
+  let b = createEl("button", "btn", left ? "Continuer la révision" : "Continuer avec de nouvelles structures");
+  b.onclick = () => {
+    quizState.score = quizState.total = 0;
+    reviewFill();
+    nextQuestion();
+  };
+  n.append(b);
+}
+
+// ---- « Ma maîtrise »: progress per chapter (#progress), and a chapter seen in 3D with each structure painted by its level. Levels are told
+// apart by a pattern as well as a colour, the same in the legend (index.html, .lv0 to .lv3) and on the model: plain grey never asked,
+// orange stripes fragile, yellow dots in progress, green grid known; a touch gives the level in words. In the mode the chunks are drawn
+// with one plain material (masteryMat) that reads the level from the attribute lvl (one byte per vertex, deleted on leaving) and only the
+// structures of the chapter are shown (masteryKeep, a filter of isShown).
+var MASTERY_LEVELS = ["Jamais vu", "Fragile", "En cours", "Acquis"],
+  masteryKeep = null,
+  masterySaved = null,
+  masteryMaterial = null;
+function masteryMat() {
+  if (masteryMaterial) return masteryMaterial;
+  let m = (masteryMaterial = new MeshPhongMaterial({ side: DoubleSide, shininess: 20, specular: 0x222222 }));
+  m.onBeforeCompile = (t) => {
+    // The pattern is laid on the screen (its step is a fraction of the height of the view), so that it stays readable at any zoom.
+    t.vertexShader = t.vertexShader
+      .replace("#include <common>", "#include <common>\nattribute float lvl;\nvarying float vLvl;\nvarying vec4 vPat;")
+      .replace(
+        "#include <project_vertex>",
+        "#include <project_vertex>\nvLvl = lvl;\nvPat = vec4(gl_Position.x * projectionMatrix[1][1] / projectionMatrix[0][0], gl_Position.yzw);",
+      );
+    t.fragmentShader = t.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying float vLvl;\nvarying vec4 vPat;")
+      .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+{
+  vec2 p = vPat.xy / vPat.w * 45.0;
+  if (vLvl < 0.5) diffuseColor.rgb = ${fG("#7d8894")};
+  else if (vLvl < 1.5) diffuseColor.rgb = fract((p.x + p.y) * 0.6) < 0.45 ? ${fG("#5a1608")} : ${fG("#f26b3a")};
+  else if (vLvl < 2.5) diffuseColor.rgb = length(fract(p * 0.8) - 0.5) < 0.27 ? ${fG("#4a3300")} : ${fG("#f2c14e")};
+  else diffuseColor.rgb = min(fract(p.x * 0.7), fract(p.y * 0.7)) < 0.2 ? ${fG("#e9fff2")} : ${fG("#3aa874")};
+}`,
+      );
+  };
+  m.customProgramCacheKey = () => "maitrise1";
+  return m;
+}
+// How many of these structures are at each level.
+function masteryCount(items) {
+  let c = [0, 0, 0, 0];
+  for (let q of items) c[leitner.levelOf(reviewCard(q.n))]++;
+  return c;
+}
+var masteryWords = (c) =>
+  [`${c[3]} acquis`, `${c[2]} en cours`, `${c[1]} fragile${c[1] > 1 ? "s" : ""}`, `${c[0]} jamais vu${c[0] > 1 ? "s" : ""}`].join(" \xB7 ");
+// Fills #progress (ui.js opens it): one row per chapter.
+function masteryList() {
+  let box = $("#progList"),
+    group = "";
+  box.textContent = "";
+  $("#prExport").disabled = $("#prErase").disabled = !reviewProgress.size;
+  if (!course) return;
+  let seen = [...reviewProgress.keys()].filter((en) => reviewIndex().has(en)).length,
+    due = reviewDue().length;
+  $("#progSum").textContent = seen
+    ? `${seen} structure${seen > 1 ? "s" : ""} déjà interrogée${seen > 1 ? "s" : ""}, ${due} à revoir aujourd'hui. Touchez un chapitre pour le voir en 3D.`
+    : "Rien encore : répondez aux quiz Localiser, Nommer ou Fiches. Touchez un chapitre pour le voir en 3D.";
+  for (let t of course.themes) {
+    let items = reviewOfTheme(t);
+    if (!items.length) continue;
+    if (t.g !== group) box.append(createEl("h3", "", (group = t.g)));
+    let c = masteryCount(items),
+      b = createEl("button", "prow"),
+      bar = createEl("span", "pbar");
+    for (let k of [3, 2, 1, 0]) {
+      if (!c[k]) continue;
+      let s = createEl("span", "lv" + k);
+      s.style.flexGrow = c[k];
+      bar.append(s);
+    }
+    b.append(createEl("b", "", t.t), bar, createEl("small", "", masteryWords(c)));
+    b.onclick = () => enterMastery(t);
+    box.append(b);
+  }
+}
+async function enterMastery(t) {
+  $("#progress").hidden = true;
+  studyEnter();
+  let saved = (masterySaved = studySave()),
+    items = reviewOfTheme(t),
+    sys = new Set(items.map((q) => q.sys)),
+    need = layers.filter((r) => sys.has(r.i));
+  masteryKeep = new Set();
+  $("#maTitle").textContent = t.t;
+  $("#maLegend").textContent = "";
+  $("#maInfo").textContent = `Chargement : ${need.map((r) => r.fr).join(", ")}\u2026`;
+  $("#mastery").hidden = false;
+  viewOffset = -1;
+  try {
+    await Promise.all(layers.map((r) => setLayer(r, sys.has(r.i))));
+  } catch {
+    if (masterySaved === saved) leaveMastery();
+    return;
+  }
+  if (masterySaved !== saved) return;
+  let ns = new Set(items.map((q) => q.n));
+  masteryKeep = new Set(structures.filter((s) => ns.has(s.n) && sys.has(s.sys) && s.meshes.length));
+  for (let c of chunks) {
+    if (!sys.has(c.sys)) continue;
+    let a = new Uint8Array(c.pos.length / 3);
+    for (let s of c.structs) a.fill(leitner.levelOf(reviewCard(s.n)), s.v0, s.v1);
+    c.geo.setAttribute("lvl", new BufferAttribute(a, 1));
+  }
+  masteryCount(items).forEach((k, l) => {
+    let s = createEl("span", "malv");
+    s.append(createEl("span", "sw lv" + l), `${MASTERY_LEVELS[l]} \xB7 ${k}`);
+    $("#maLegend").append(s);
+  });
+  $("#maInfo").textContent = "Touchez une structure pour lire son nom et son niveau.";
+  viewOffset = -1;
+  markAllChunksDirty();
+  frameMastery();
+}
+function frameMastery() {
+  // The fit is on a sphere: closer on a portrait screen, where a limb or a whole body fills the height and not the width.
+  frameStructures([...masteryKeep], camera.aspect < 1 ? 0.8 : 1);
+}
+function masteryTap(st) {
+  setHighlight(st);
+  let p = $("#maInfo"),
+    c = st && reviewCard(st.n);
+  p.textContent = st ? "" : "Touchez une structure pour lire son nom et son niveau.";
+  if (st) {
+    let wait = c && c[1] - reviewToday();
+    p.append(
+      createEl("b", "", structureLabel(st)),
+      ` ${MASTERY_LEVELS[leitner.levelOf(c)]}` + (c ? (wait > 0 ? `, à revoir dans ${wait} jour${wait > 1 ? "s" : ""}` : ", à revoir aujourd'hui") : ""),
+    );
+  }
+  viewOffset = -1;
+  requestRender();
+}
+function leaveMastery() {
+  let s = masterySaved;
+  if (!s) return;
+  masterySaved = masteryKeep = null;
+  for (let c of chunks) c.geo.deleteAttribute("lvl");
+  $("#mastery").hidden = true;
+  studyRestore(s);
+}
+
+// ---- Export, import and erase the progress (#progress). It exists nowhere but in this browser: the exported file is the only copy, and
+// the way to another device. An import is merged (leitner.merge): for each structure the most recent card stays, nothing is lost.
+function progressExport() {
+  let a = createEl("a");
+  a.href = URL.createObjectURL(new Blob([leitner.serialize(reviewProgress)], { type: "application/json" }));
+  a.download = `atlas-progression-${new Date().toLocaleDateString("sv")}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
+}
+async function progressImport(file) {
+  let p = leitner.parse(await file.text().catch(() => ""), reviewToday());
+  for (let en of p ? [...p.keys()] : []) reviewIndex().has(en) || p.delete(en);
+  if (!p || !p.size) {
+    toast("Ce fichier ne contient pas de progression de l'atlas.", 4e3);
+    return;
+  }
+  leaveMastery();
+  toast(`Progression importée (${p.size} structure${p.size > 1 ? "s" : ""}) et fusionnée avec celle de cet appareil.`, 4e3);
+  reviewProgress = leitner.merge(reviewProgress, p);
+  reviewSave.warned = false;
+  reviewSave();
+  masteryList();
+}
+function progressErase() {
+  if (!confirm("Effacer toute votre progression sur cet appareil ? C'est définitif : exportez-la d'abord si vous voulez la garder.")) return;
+  leaveMastery();
+  reviewProgress = new Map();
+  try {
+    localStorage.removeItem(REVIEW_KEY);
+  } catch {}
+  masteryList();
+  toast("Progression effacée.");
+}
+
+// ---- Clinical cases (« Cas cliniques »: data/cas.json, made by outils/cas.mjs, fetched only when the quiz is opened). A case is a short
+// patient story, then one question: touch the damaged structure, or choose the deficit among four. Only the structures of the case are
+// shown (caseKeep, a filter of isShown), on the side of the case, and only their layers are loaded. The correction highlights the target,
+// turns the rest transparent (layer.xray, not « Estomper », which would hide the muscles and vessels around) and explains. It runs in the
+// quiz panel (quizState.mode "cas": score and lock are the quiz's own, « Passer » and « Montrer la réponse » too) and gives the explorer
+// back like the review (studySave). Nothing goes into the Leitner boxes.
+var CASE_THEMES = {
+    "membre-superieur": "Membre supérieur",
+    "membre-inferieur": "Membre inférieur",
+    tronc: "Tronc",
+    "tete-cou-neuro": "Tête, cou et neuro",
+  },
+  // token: changes at each screen, so that a loading that finishes late does nothing.
+  cases = { on: false, all: null, theme: "", deck: [], count: 0, cur: null, targets: [], done: false, token: 0, saved: null },
+  caseKeep = null;
+async function startCases() {
+  // studySave would note an atlas without layers, and give that back.
+  if (!structures.length) return toast("L'atlas se charge encore. Réessayez dans un instant.");
+  studyEnter();
+  let token = ++cases.token;
+  Object.assign(cases, { on: true, cur: null, targets: [], done: false, saved: studySave() });
+  Object.assign(quizState, { on: true, mode: "cas", th: null, cur: null, score: 0, total: 0, tries: 0, lock: true });
+  $("#quiz").classList.add("cas");
+  $("#quiz").hidden = false;
+  updateHiddenChip();
+  caseScreen("Cas cliniques", "Chargement des cas\u2026");
+  if (!cases.all) {
+    try {
+      let r = await fetch("data/cas.json");
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      cases.all = await r.json();
+    } catch {
+      if (token === cases.token) {
+        quitQuiz();
+        toast("Les cas cliniques n'ont pas pu être chargés.", 4e3);
+      }
+      return;
+    }
+  }
+  if (token === cases.token) caseMenu();
+}
+// Called by quitQuiz.
+function casesEnd() {
+  let s = cases.saved;
+  cases.token++;
+  Object.assign(cases, { on: false, deck: [], cur: null, targets: [], saved: null });
+  caseKeep = null;
+  $("#quiz").classList.remove("cas");
+  caseButtons(true, false);
+  studyRestore(s);
+}
+// The buttons under the panel: « Passer » reads « Suivant » once the case is corrected.
+function caseButtons(skip, reveal, next = false) {
+  let b = $("#qSkip");
+  b.hidden = !skip;
+  b.textContent = next ? "Suivant" : "Passer";
+  b.classList.toggle("primary", next);
+  $("#qReveal").hidden = !reveal;
+}
+// Empties the panel and writes its head: mode line and one or two paragraphs.
+function caseScreen(mode, ...lines) {
+  $("#quizMode").textContent = mode;
+  $("#quizScore").textContent = quizState.total ? `${quizState.score} / ${quizState.total}` : "";
+  $("#quizPrompt").textContent = "";
+  $("#quizPrompt").append(...lines.map((l, i) => l && createEl(i ? "span" : "b", "", l)).filter(Boolean));
+  $("#quizChoices").textContent = "";
+  $("#quiz").scrollTop = 0;
+  caseButtons(false, false);
+}
+function caseChoice(label, onclick) {
+  let b = createEl("button", "btn", label);
+  b.onclick = onclick;
+  $("#quizChoices").append(b);
+  return b;
+}
+// Nothing highlighted nor transparent.
+function caseClear() {
+  fadeOthers = false;
+  for (let r of layers) r.xray = false;
+  setHighlight(null);
+  markAllChunksDirty();
+}
+function caseMenu() {
+  cases.token++;
+  quizState.lock = true;
+  quizState.score = quizState.total = 0;
+  caseScreen("Cas cliniques", "Choisissez un thème", "Un patient, une question : touchez la structure lésée ou trouvez le déficit.");
+  let themes = [...new Set(cases.all.map((c) => c.theme))].sort(
+    (a, b) => Object.keys(CASE_THEMES).indexOf(a) - Object.keys(CASE_THEMES).indexOf(b),
+  );
+  for (let t of ["", ...themes]) {
+    let n = cases.all.filter((c) => !t || c.theme === t).length;
+    caseChoice(`${t ? CASE_THEMES[t] || t : "Tous les thèmes"} \xB7 ${n} cas`, () => caseStart(t));
+  }
+  viewOffset = -1;
+  requestRender();
+}
+function caseStart(theme) {
+  quizState.score = quizState.total = 0;
+  cases.theme = theme;
+  cases.deck = shuffle(cases.all.filter((c) => !theme || c.theme === theme));
+  cases.count = cases.deck.length;
+  caseNext();
+}
+// The structures of these names, in the layer the quizzes show them in, on the side of the case (median ones always).
+function caseStructures(list, side) {
+  let want = side === "l" ? 1 : side === "r" ? 2 : 0;
+  return list.flatMap((en) => {
+    let q = reviewIndex().get(en);
+    return q ? structsByEnglishName.get(en).filter((s) => s.sys === q.sys && (!want || !s.side || s.side === want)) : [];
+  });
+}
+async function caseNext() {
+  clearTimeout(quizState.timer);
+  let c = cases.deck.shift();
+  if (!c) return caseSummary();
+  let token = ++cases.token,
+    targets = caseStructures(c.cible, c.cote),
+    shown = [...targets, ...caseStructures(c.montre, c.cote)],
+    need = new Set(shown.map((s) => s.sys)),
+    mode = `Cas ${cases.count - cases.deck.length} sur ${cases.count} \xB7 ${c.titre}`;
+  Object.assign(cases, { cur: c, targets: [], done: false });
+  quizState.cur = null;
+  quizState.lock = true;
+  quizState.tries = 0;
+  caseClear();
+  caseScreen(mode, "", "Chargement\u2026");
+  try {
+    await Promise.all(layers.map((r) => setLayer(r, need.has(r.i))));
+  } catch {
+    if (token !== cases.token) return;
+    caseScreen(mode, "", "Les modèles de ce cas n'ont pas pu être chargés.");
+    caseButtons(true, false, true);
+    return;
+  }
+  if (token !== cases.token) return;
+  caseKeep = new Set(shown.filter((s) => s.meshes.length));
+  cases.targets = targets.filter((s) => s.meshes.length);
+  // Nothing to show or to touch: go on to the next one.
+  if (!cases.targets.length) return caseNext();
+  markAllChunksDirty();
+  caseScreen(mode, "", c.enonce);
+  $("#quizPrompt").append(createEl("strong", "", c.question));
+  quizState.cur = cases.targets;
+  quizState.lock = false;
+  caseButtons(true, !c.choix);
+  if (c.choix) {
+    // Shuffled: the place of the right answer in the file says nothing.
+    for (let k of shuffle([0, 1, 2, 3])) {
+      let b = caseChoice(c.choix[k], () => {
+        if (quizState.lock) return;
+        b.classList.add(k === c.bon ? "ok" : "bad");
+        caseAnswer(k === c.bon);
+      });
+      b.dataset.k = k;
+    }
+  }
+  viewOffset = -1;
+  updateViewOffset();
+  cases.dir = caseSide();
+  caseFrame();
+}
+// The side to look from at first: where the target shows best (a tendon from behind), with a handicap for the unusual sides, so that the
+// front stays the rule. Some vertices of the target are tested, with parallel rays.
+var CASE_SIDES = [
+  [0, 0, 1, 0],
+  [1, 0, 1, 0.15],
+  [-1, 0, 1, 0.15],
+  [1, 0, 0, 0.25],
+  [-1, 0, 0, 0.25],
+  [0, 0, -1, 0.25],
+  [1, 0, -1, 0.3],
+  [-1, 0, -1, 0.3],
+  [0, 1, 0.2, 0.45],
+  [0, -1, 0.2, 0.45],
+];
+function caseSide() {
+  let meshes = [...caseKeep].map((s) => s.meshes[0]),
+    pts = cases.targets.flatMap((s) => {
+      let P = s.chunk.pos,
+        step = Math.max(1, Math.floor((s.v1 - s.v0) / 16)),
+        out = [];
+      for (let v = s.v0; v < s.v1; v += step) out.push(new Vector3(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]));
+      return out;
+    }),
+    best = null,
+    most = -1;
+  for (let [x, y, z, handicap] of CASE_SIDES) {
+    let d = new Vector3(x, y, z).normalize(),
+      back = d.clone().negate(),
+      n = 0;
+    for (let p of pts) {
+      raycaster.set(p.clone().addScaledVector(d, 2), back);
+      let h = raycaster.intersectObjects(meshes, false)[0];
+      if (h && cases.targets.includes(h.object.userData.st)) n++;
+    }
+    n = n / pts.length - handicap;
+    if (n > most) {
+      most = n;
+      best = d;
+    }
+  }
+  return best;
+}
+// On a phone the panel hides the bottom of the view: step back until the framed sphere fits in what is left.
+function caseFrame() {
+  let w = canvas.clientWidth,
+    h = canvas.clientHeight,
+    k = Math.max(1, Math.min(w, h) / (w < 900 ? h - $("#quiz").offsetHeight : h));
+  if (cases.done) frameStructures(cases.targets, 1.3 * k);
+  else if (caseKeep) {
+    let s = unionBoxes([...caseKeep]).getBoundingSphere(new Sphere());
+    flyTo(s.center, s.radius * k, cases.dir.clone());
+  }
+  else frameWholeBody();
+}
+function caseTap(st, e) {
+  if (quizState.lock || cases.cur.choix) return;
+  if (cases.targets.includes(st) || caseNear(e)) return caseAnswer(!quizState.tries);
+  if (!st) return;
+  quizState.tries++;
+  toast(`Non, ceci est : ${structureLabel(st)}`);
+  if (quizState.tries >= 3) caseAnswer(null);
+}
+// A nerve runs a few pixels from its artery on a phone: a thin target visible under the finger counts, whatever was picked.
+function caseNear(e) {
+  if (e.pointerType === "mouse" || !THIN_LAYERS.has(layers[cases.targets[0].sys].key)) return false;
+  let meshes = [...caseKeep].map((s) => s.meshes[0]);
+  // Two circles of 4 and 8 pixels, and the centre first.
+  for (let k = 0; k < 17; k++) {
+    let a = (k * Math.PI) / 4,
+      r = 4 * Math.ceil(k / 8),
+      h = raycastAt(e.clientX + r * Math.cos(a), e.clientY + r * Math.sin(a), meshes);
+    if (h && cases.targets.includes(h.object.userData.st)) return true;
+  }
+  return false;
+}
+// right: true scores, false is a wrong choice or a target found after a mistake, null shows the answer.
+function caseAnswer(right) {
+  let c = cases.cur,
+    touched = !c.choix && right !== null;
+  cases.done = quizState.lock = true;
+  quizState.total++;
+  if (right) quizState.score++;
+  for (let r of layers) r.xray = [...caseKeep].some((s) => s.sys === r.i);
+  setHighlight(null, { members: new Set(cases.targets), sys: new Set(cases.targets.map((s) => s.sys)) });
+  markAllChunksDirty();
+  let verdict = right ? "Bonne réponse." : touched ? "Trouvé, après une erreur." : right === false ? "Ce n'est pas ça." : "Réponse.",
+    box = $("#quizChoices"),
+    picked = [...box.children].filter((b) => b.classList.contains("bad") || +b.dataset.k === c.bon);
+  for (let b of picked) if (+b.dataset.k === c.bon) b.classList.add("ok");
+  caseScreen($("#quizMode").textContent, verdict, [...new Set(cases.targets.map(structureLabel))].join(", "));
+  let story = createEl("details");
+  story.append(createEl("summary", "", "Relire l'énoncé"), createEl("p", "", c.enonce + " " + c.question));
+  box.append(...picked, createEl("p", "", c.explication), createEl("small", "", "Sources : " + c.sources.join(" ; ")), story);
+  caseButtons(true, false, true);
+  viewOffset = -1;
+  updateViewOffset();
+  caseFrame();
+}
+function caseSummary() {
+  let { score, total } = quizState;
+  cases.token++;
+  quizState.lock = true;
+  cases.done = false;
+  caseClear();
+  caseScreen(
+    "Cas cliniques",
+    "Série terminée",
+    `${score} bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""} sur ${total} \xB7 ${CASE_THEMES[cases.theme] || cases.theme || "tous les thèmes"}.`,
+  );
+  caseChoice("Recommencer cette série", () => caseStart(cases.theme));
+  caseChoice("Choisir un autre thème", caseMenu);
+  viewOffset = -1;
+}
+
 // ---- Startup: data files, structures, landmarks, search entries, window.atlas, skeleton.
 async function main() {
   wireUi();
@@ -7763,6 +8516,7 @@ async function main() {
   }
   searchEntries.sort((n, s) => n.f.localeCompare(s.f));
   buildLayerList();
+  reviewLabel();
   window.atlas = {
     QUALITY: quality,
     renderer: renderer,
@@ -7772,6 +8526,9 @@ async function main() {
     select: selectStructure,
     setSystem: setLayer,
     startQuiz: startQuiz,
+    quiz: quizState,
+    review: review,
+    cases: cases,
     startExam: startExam,
     finishExam: finishExam,
     exam: examState,
