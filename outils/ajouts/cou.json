@@ -249,6 +249,68 @@
           {"avec": "Greater occipital nerve", "cote": "lat", "de": 0.5, "a": 1, "max": 60}
         ]
       }
+    },
+    {
+      "id": "Great auricular nerve",
+      "fr": "Nerf grand auriculaire",
+      "la": "Nervus auricularis magnus",
+      "couche": "nervous",
+      "groupe": "Cervical plexus",
+      "formes": [
+        {
+          "tube": [
+            [24.4, 1513.6, -7.8],
+            [30, 1505.1, -6.2],
+            [34.3, 1497, -5.3],
+            [36.1, 1491.9, -5.2],
+            [38.3, 1488.9, -5.2],
+            [41.4, 1487.9, -5.2],
+            [44.3, 1489.4, -4.9],
+            [46, 1492.7, -4.4],
+            [46.6, 1498, -3.8],
+            [50.5, 1521, -3.5],
+            [52, 1536, -3.5],
+            [57.8, 1556.7, -8],
+            [67.5, 1576.3, -9.2],
+            [73.3, 1592, -12.5]
+          ],
+          "r": 0.8
+        },
+        {
+          "tube": [
+            [52, 1536, -3.5],
+            [51.8, 1541.3, 1.4],
+            [53.1, 1548.2, 8.2],
+            [57.5, 1556.2, 15.6],
+            [61.5, 1563, 20]
+          ],
+          "r": 0.6
+        }
+      ],
+      "fiche": {
+        "from": "Plexus cervical : rameaux ventraux de C2 et C3",
+        "course": "Contourne le bord postérieur du muscle sterno-cléido-mastoïdien, puis monte en diagonale sur sa face latérale, sous le platysma et en arrière de la veine jugulaire externe. Il se divise près de l'angle de la mandibule en un rameau antérieur, vers la parotide, et un rameau postérieur, vers l'oreille et la mastoïde.",
+        "sensory": "Peau de l'auricule (surtout le lobule), de l'angle de la mandibule, de la région parotidienne et mastoïdienne",
+        "clinical": "Souvent sectionné dans la chirurgie de la parotide : le lobule de l'oreille reste insensible. Il sert aussi de greffon nerveux."
+      },
+      "mesure": {
+        "bouts": [
+          ["Anterior root of spinal nerve", null],
+          [
+            "#0",
+            {
+              "a": "Parotid gland",
+              "max": 2
+            }
+          ]
+        ],
+        "rapports": [
+          {"avec": "Sternocleidomastoid muscle", "cote": "lat", "de": 0.32, "a": 0.6, "max": 3, "part": 0.8},
+          {"avec": "External jugular vein", "cote": "post", "de": 0.3, "a": 0.6, "max": 6}
+        ],
+        "angle_max": 50
+      },
+      "note": "Il n'y a pas d'oreille externe dans le modèle : le rameau postérieur s'arrête derrière sa place."
     }
   ]
 }
