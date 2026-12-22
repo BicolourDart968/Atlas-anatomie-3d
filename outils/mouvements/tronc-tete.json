@@ -56,6 +56,47 @@
    "moteurs": ["Inferior rectus muscle.l"],
    "synergistes": ["Superior oblique muscle.l"],
    "antagonistes": ["Superior rectus muscle.l", "Inferior oblique muscle.l"]
+  },
+  {
+   "id": "bouche-ouverture",
+   "zone": "Tête et cou",
+   "fr": "Ouverture de la bouche",
+   "articulation": "Temporo-mandibulaire",
+   "amplitude": [0, 25],
+   "phases": [["Ouvrir", 0.4], ["Tenir", 0.2], ["Fermer", 0.4]],
+   "bilateral": true,
+   "segments": [
+    {"os": ["Mandible", "Dents du bas"], "axe": {"centre": [0, 1.5727, 0.0067], "direction": [1, 0, 0]}, "glisse": [0, -0.005, 0.011]}
+   ],
+   "region": [],
+   "vue": [0.6, -0.75, 1],
+   "cadre": 0.11,
+   "origines": {"Mylohyoid muscle.l": [0.0268, 1.5255, 0.036], "Mylohyoid muscle.r": [-0.0268, 1.5255, 0.036]},
+   "terminaisons": {"Mylohyoid muscle.l": {"os": "Hyoid bone"}, "Mylohyoid muscle.r": {"os": "Hyoid bone"}},
+   "aussi": ["Posterior belly of digastric muscle.l", "Posterior belly of digastric muscle.r"],
+   "moteurs": ["Anterior belly of digastric muscle.l", "Anterior belly of digastric muscle.r"],
+   "synergistes": ["Inferior head of lateral pterygoid muscle.l", "Inferior head of lateral pterygoid muscle.r", "Geniohyoid muscle.l", "Geniohyoid muscle.r", "Mylohyoid muscle.l", "Mylohyoid muscle.r"],
+   "antagonistes": ["Temporalis muscle.l", "Temporalis muscle.r", "Superficial part of masseter.l", "Superficial part of masseter.r", "Deep part of masseter.l", "Deep part of masseter.r", "Medial pterygoid muscle.l", "Medial pterygoid muscle.r"]
+  },
+  {
+   "id": "bouche-fermeture",
+   "zone": "Tête et cou",
+   "fr": "Fermeture de la bouche",
+   "articulation": "Temporo-mandibulaire",
+   "amplitude": [25, 0],
+   "phases": [["Fermer", 0.4], ["Tenir", 0.2], ["Rouvrir", 0.4]],
+   "bilateral": true,
+   "segments": [
+    {"os": ["Mandible", "Dents du bas"], "axe": {"centre": [0, 1.5727, 0.0067], "direction": [1, 0, 0]}, "glisse": [0, -0.005, 0.011]}
+   ],
+   "region": [],
+   "vue": [1, 0.05, 0.55],
+   "cadre": 0.11,
+   "origines": {"Mylohyoid muscle.l": [0.0268, 1.5255, 0.036], "Mylohyoid muscle.r": [-0.0268, 1.5255, 0.036]},
+   "terminaisons": {"Mylohyoid muscle.l": {"os": "Hyoid bone"}, "Mylohyoid muscle.r": {"os": "Hyoid bone"}},
+   "moteurs": ["Temporalis muscle.l", "Temporalis muscle.r", "Superficial part of masseter.l", "Superficial part of masseter.r", "Deep part of masseter.l", "Deep part of masseter.r", "Medial pterygoid muscle.l", "Medial pterygoid muscle.r"],
+   "synergistes": [],
+   "antagonistes": ["Anterior belly of digastric muscle.l", "Anterior belly of digastric muscle.r", "Inferior head of lateral pterygoid muscle.l", "Inferior head of lateral pterygoid muscle.r", "Geniohyoid muscle.l", "Geniohyoid muscle.r", "Mylohyoid muscle.l", "Mylohyoid muscle.r"]
   }
  ]
 }
