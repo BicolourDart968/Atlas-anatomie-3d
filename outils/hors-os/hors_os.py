@@ -52,7 +52,7 @@ def par(V,F,lo,h,n,ax):
     nu=np.maximum(u1-u0+1,0);nw=np.maximum(w1-w0+1,0);c=nu*nw;t=np.repeat(np.arange(len(F)),c);k=np.arange(c.sum())-np.repeat(np.cumsum(c)-c,c)
     pu=u0[t]+k//np.maximum(nw[t],1);pw=w0[t]+k%np.maximum(nw[t],1)
     ax_,ay,bx,by,cx,cy=U[t,0],W[t,0],U[t,1],W[t,1],U[t,2],W[t,2];det=(bx-ax_)*(cy-ay)-(cx-ax_)*(by-ay);ok=np.abs(det)>1e-12;det=np.where(ok,det,1)
-    b=((pu-ax_)*(cy-ay)-(cx-ax_)*(pw-ay))/det;g=((bx-ax_)*(pw-ay)-(pu-ax_)*(by-ay))/det;ok&=(b>=0)&(g>=0)&(b+g<=1)
+    b=((pu-ax_)*(cy-ay)-(cx-ax_)*(pw-ay))/det;g=((bx-ax_)*(pw-ay)-(pu-ax_)*(by-ay))/det;ok&=(b>=0)&(g>=0)&(b+g<=1)&(pu>=0)&(pw>=0)&(pu<n[u])&(pw<n[v])
     z=Z[t,0]+b*(Z[t,1]-Z[t,0])+g*(Z[t,2]-Z[t,0]);D=np.zeros(np.append(n[[u,v]],n[ax]+1),np.int32);zi=np.clip(np.ceil(z).astype(int),0,n[ax]);np.add.at(D,(pu[ok],pw[ok],zi[ok]),1)
     return np.moveaxis((np.cumsum(D,2)[:,:,:-1]&1).astype(np.int8),2,ax)
 class SDF:

@@ -6685,6 +6685,8 @@ var LOBES = [
   LOBE_ALL = LOBES.map((l) => l[0]).join(""),
   LOBE_OF = {
     Hippocampus: "",
+    "Dentate gyrus": "",
+    "Longitudinal striae": "",
     "White matter of telencephalon": LOBE_ALL,
     "Medial occipitotemporal gyrus (Parahippocampal*)": "L",
     "Insula (Subcentral gyrus and ant. and post. sulci*)": "P",
@@ -6703,7 +6705,7 @@ function lobeList() {
   if (lobeParts) return lobeParts;
   let group = (en) => atlasIndex.groups.findIndex((e) => names[e[0]][0] === en),
     m = new Map();
-  for (let [k, , en] of [...LOBES, ["", "", "Interlobar sulci"], ["", "", "Telencephalon"]])
+  for (let [k, , en] of [...LOBES, ["", "", "Interlobar sulci"], [LOBE_ALL, "", "Cerebral tracts"], ["", "", "Telencephalon"]])
     for (let s of groupMembers(group(en))) {
       let l = LOBE_OF[names[s.n][0]] ?? k;
       if (l && !m.has(s)) m.set(s, l);
