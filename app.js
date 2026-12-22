@@ -7267,6 +7267,8 @@ async function motionSelect(id, opts = {}) {
   // The skinning of a chain takes a second or more on a phone, once per movement.
   if (mv.segments && !motion.cache.has(mv.id + ":" + chunks.length)) toast("Préparation du mouvement…", 6e4);
   await new Promise((r) => setTimeout(r, 30));
+  // Left, or another movement picked, during the wait: nothing of this one may stay in the shaders.
+  if (!motion.on || motion.mv !== mv) return toast("");
   let b;
   try {
     b = motionBuild(mv);
@@ -7985,21 +7987,24 @@ async function motionQuizNext() {
   clearTimeout(q.timer);
   q.n++;
   q.kind = q.n % 2 ? "find" : "which";
-  q.lock = false;
+  // Locked while the next movement loads: the previous question is still on screen.
+  q.lock = true;
   q.errors = 0;
   q.found = new Set();
   q.bonus = new Set();
   let defs = motion.defs.filter((d) => d.moteurs.length);
-  q.mv = defs[Math.floor(Math.random() * defs.length)];
+  let mv = (q.mv = defs[Math.floor(Math.random() * defs.length)]);
   $("#mvTitle").textContent = "Quiz \xB7 Mouvements";
   $("#mvZone").textContent = "";
   motionU.mvC.value.fill(0);
   await motionSelect(q.mv.id, { paused: true });
-  if (motion.quiz !== q) return;
+  // « Suivante » pressed again meanwhile: the later call asks the question.
+  if (motion.quiz !== q || q.mv !== mv || !motion.ready) return;
   let b = motion.b,
     movers = b.muscles.filter((m, i, all) => m.role === "moteur" && all.findIndex((x) => x.slot === m.slot) === i);
   if (!movers.length) return motionQuizNext();
   q.movers = movers;
+  q.lock = false;
   if (q.kind === "find") {
     motion.playing = true;
     motionSeek(0);
