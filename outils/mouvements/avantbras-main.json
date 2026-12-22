@@ -59,7 +59,8 @@
    "cadre": 0.13,
    "moteurs": ["Flexor digitorum profundus.l", "Humero-ulnar head of flexor digitorum superficialis.l"],
    "synergistes": ["Lumbrical muscles of hand.l"],
-   "antagonistes": ["Extensor digitorum.l"]
+   "antagonistes": ["Extensor digitorum.l"],
+   "aussi": ["Radial head of flexor digitorum superficialis.l", "Dorsal interossei muscles of hand.l"]
   },
   {
    "id": "avantbras-supination",
@@ -154,7 +155,8 @@
    "antagonistes": [
     "Humeral head of flexor carpi ulnaris.l", "Ulnar head of flexor carpi ulnaris.l",
     "Humeral head of extensor carpi ulnaris.l", "Ulnar head of extensor carpi ulnaris.l"
-   ]
+   ],
+   "aussi": ["Extensor pollicis brevis.l", "Extensor pollicis longus.l"]
   },
   {
    "id": "poignet-inclinaison-ulnaire",
@@ -214,7 +216,8 @@
    "cadre": 0.13,
    "moteurs": ["Extensor digitorum.l"],
    "synergistes": ["Extensor indicis.l", "Extensor digiti minimi.l"],
-   "antagonistes": ["Flexor digitorum profundus.l", "Humero-ulnar head of flexor digitorum superficialis.l"]
+   "antagonistes": ["Flexor digitorum profundus.l", "Humero-ulnar head of flexor digitorum superficialis.l"],
+   "aussi": ["Lumbrical muscles of hand.l", "Dorsal interossei muscles of hand.l", "Palmar interossei muscles.l"]
   },
   {
    "id": "doigts-abduction",
@@ -239,7 +242,8 @@
    "cadre": 0.09,
    "moteurs": ["Dorsal interossei muscles of hand.l", "Abductor digiti minimi of hand.l"],
    "synergistes": [],
-   "antagonistes": ["Palmar interossei muscles.l"]
+   "antagonistes": ["Palmar interossei muscles.l"],
+   "aussi": ["Lumbrical muscles of hand.l"]
   },
   {
    "id": "doigts-adduction",
@@ -264,7 +268,8 @@
    "cadre": 0.09,
    "moteurs": ["Palmar interossei muscles.l"],
    "synergistes": [],
-   "antagonistes": ["Dorsal interossei muscles of hand.l", "Abductor digiti minimi of hand.l"]
+   "antagonistes": ["Dorsal interossei muscles of hand.l", "Abductor digiti minimi of hand.l"],
+   "aussi": ["Lumbrical muscles of hand.l"]
   },
   {
    "id": "pouce-flexion",
@@ -285,7 +290,8 @@
    "cadre": 0.1,
    "moteurs": ["Flexor pollicis longus.l", "Superficial head of flexor pollicis brevis.l", "Deep head of flexor pollicis brevis.l"],
    "synergistes": ["Opponens pollicis muscle.l"],
-   "antagonistes": ["Extensor pollicis longus.l", "Extensor pollicis brevis.l", "Abductor pollicis longus.l"]
+   "antagonistes": ["Extensor pollicis longus.l", "Extensor pollicis brevis.l", "Abductor pollicis longus.l"],
+   "aussi": ["Oblique head of adductor pollicis.l", "Transverse head of adductor pollicis.l", "Abductor pollicis brevis.l"]
   },
   {
    "id": "pouce-opposition",
@@ -314,7 +320,8 @@
     "Superficial head of flexor pollicis brevis.l", "Deep head of flexor pollicis brevis.l", "Abductor pollicis brevis.l",
     "Flexor pollicis longus.l", "Opponens digiti minimi muscle of hand.l", "Flexor digiti minimi of hand.l"
    ],
-   "antagonistes": ["Extensor pollicis longus.l", "Extensor pollicis brevis.l"]
+   "antagonistes": ["Extensor pollicis longus.l", "Extensor pollicis brevis.l"],
+   "aussi": ["Oblique head of adductor pollicis.l", "Transverse head of adductor pollicis.l", "Flexor digitorum profundus.l", "Humero-ulnar head of flexor digitorum superficialis.l"]
   }
  ]
 }
