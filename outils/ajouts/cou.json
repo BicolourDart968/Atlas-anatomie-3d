@@ -384,6 +384,84 @@
           {"avec": "Platysma", "de": 0.5, "a": 1, "max": 4, "part": 0.9}
         ]
       }
+    },
+    {
+      "id": "Supraclavicular nerves",
+      "fr": "Nerfs supraclaviculaires",
+      "la": "Nervi supraclaviculares",
+      "alias": ["nerf supraclaviculaire médial", "nerf supraclaviculaire intermédiaire", "nerf supraclaviculaire latéral"],
+      "couche": "nervous",
+      "groupe": "Cervical plexus",
+      "formes": [
+        {
+          "tube": [
+            [33.8, 1492.6, -6.2],
+            [37.2, 1485.5, -4],
+            [39.1, 1480.6, -4.8],
+            [43, 1472, -6],
+            [44.6, 1467.5, -6.2],
+            [46.7, 1460.9, -4.7],
+            [51.1, 1449.3, -0.7],
+            [55.2, 1438.3, 5.1],
+            [64.4, 1421.9, 18.5],
+            [72, 1411.4, 30.9],
+            [75.7, 1404, 37],
+            [79, 1396, 42]
+          ],
+          "r": 0.8
+        },
+        {
+          "tube": [
+            [43, 1472, -6],
+            [46.8, 1457.4, -1.2],
+            [49.4, 1449.1, 2.6],
+            [49.5, 1437.9, 10.7],
+            [48.7, 1430.1, 19.6],
+            [49.4, 1427.2, 26.4],
+            [47.9, 1425.8, 29.7],
+            [45.5, 1423.3, 33.2],
+            [41.2, 1416.5, 39.3],
+            [35.1, 1408.4, 48.3],
+            [27, 1398, 52]
+          ],
+          "r": 0.6
+        },
+        {
+          "tube": [
+            [43, 1472, -6],
+            [45.1, 1467.1, -8.1],
+            [54.1, 1451.2, -10.2],
+            [69.4, 1434.3, -11],
+            [79, 1427.1, -8.8],
+            [94.4, 1422.1, -6.8],
+            [106, 1419.2, -9.7],
+            [117.4, 1416.4, -12.9],
+            [140, 1414.5, -17]
+          ],
+          "r": 0.6
+        }
+      ],
+      "fiche": {
+        "from": "Plexus cervical : rameaux ventraux de C3 et C4",
+        "course": "Un tronc commun sort au bord postérieur du muscle sterno-cléido-mastoïdien et descend sous le platysma dans la région latérale du cou. Il s'ouvre en trois : le nerf médial va vers l'incisure jugulaire, l'intermédiaire croise le milieu de la clavicule, le latéral gagne l'acromion.",
+        "sensory": "Peau de la base du cou, au-dessus et au-dessous de la clavicule, jusqu'au moignon de l'épaule",
+        "branches": "Nerfs supraclaviculaires médial, intermédiaire et latéral",
+        "clinical": "Exposés dans les fractures de la clavicule et leur ostéosynthèse. Une douleur du diaphragme ou du foie peut se projeter dans leur territoire, qui partage les racines C3 et C4 du nerf phrénique."
+      },
+      "mesure": {
+        "bouts": [
+          ["Roots of brachial plexus", null],
+          ["#0", null],
+          ["#0", null]
+        ],
+        "rapports": [
+          {"avec": "Sternocleidomastoid muscle", "cote": "post", "de": 0.1, "a": 0.35, "max": 6},
+          {"avec": "Clavicle", "cote": "ant", "de": 0.8, "a": 1, "max": 4},
+          {"avec": "Clavicle", "forme": 1, "max": 8},
+          {"avec": "Clavicle", "cote": "sup", "forme": 2, "de": 0.5, "a": 0.85, "max": 4},
+          {"avec": "Platysma", "de": 0.2, "a": 0.45, "max": 5}
+        ]
+      }
     }
   ]
 }
