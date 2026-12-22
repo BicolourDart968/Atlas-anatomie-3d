@@ -335,7 +335,7 @@
       "couche": "arteries",
       "groupe": "Systemic arteries",
       "formes": [
-        {"tube":[[228.5,1074,-0.7,1.3], [232,1077.5,-4], [234.3,1084,-10.8], [236.7,1091,-16.8], [239.8,1095,-20], [242.5,1099,-23], [245.6,1103.5,-27]],"r":1.1}
+        {"tube":[[228.5,1074,-0.7,1.3], [232,1077.5,-4], [234.3,1084,-10.8], [237.3,1091,-16.6], [241.5,1094.5,-19.2], [245.2,1095.8,-21.8], [247.9,1095.5,-25.2]],"r":1.1}
       ],
       "fiche": {
         "from": "Artère radiale, juste sous le pli du coude",
@@ -351,7 +351,7 @@
           {"avec":["Superficial branch of radial nerve","Radial nerve"],"max":5}
         ]
       },
-      "note": "L'artère collatérale radiale du modèle descend plus bas que le coude ; la récurrente la rejoint devant l'épicondyle latéral."
+      "note": "L'artère collatérale radiale du modèle passe sous la capsule du coude au niveau de l'épicondyle latéral et descend plus bas que le coude. La récurrente la rejoint juste sous l'épicondyle, devant la tête radiale, là où elle ressort de la capsule : sans cela, elle devrait traverser l'articulation."
     },
     {
       "id": "Princeps pollicis artery",
