@@ -99,24 +99,29 @@
       "couche": "nervous",
       "groupe": "Posterior rami of lumbar nerves",
       "formes": [
-        {"tube":[[12.2,1100.8,-28.8], [18,1098,-35], [24,1092,-44], [30,1080,-53], [42,1056,-63.5], [54,1036,-70], [65,1018.9,-74], [77.3,1003.3,-62.7], [88.3,984.1,-52.1], [98.2,966.2,-58], [107.2,948.4,-63.9], [114.3,929.6,-71.3], [118,911.7,-77.5]],"r":0.8},
-        {"tube":[[14.6,1068.6,-24.4], [20,1065.5,-33], [25,1059,-43], [31,1048,-54], [42,1029,-65.5], [53,1014,-73], [61.8,1003.2,-75.8], [72.6,988.4,-56.6], [81.1,971.1,-64.8], [89.4,953.2,-75.3], [96.2,934.1,-83.5], [101,913.4,-89.4]],"r":0.8},
-        {"tube":[[15.9,1036.3,-18.5], [22,1033.8,-28], [28.5,1030.5,-38], [32.5,1022,-51], [40,1008,-64], [48,998,-73.5], [56,990,-79.2], [64.7,976.9,-74.1], [71.3,959.1,-80], [77.4,939.9,-88.8], [81.1,919.9,-98.5], [83,902.4,-105.1]],"r":0.8}
+        {"tube":[[12.2,1100.8,-28.8], [18,1098,-35], [23,1092.5,-42.5], [23,1084,-52], [25,1074,-62], [30,1065,-67.5], [38,1055,-69], [47,1045,-69], [54,1036,-70], [65,1018.9,-74], [77.3,1003.3,-62.7], [88.3,984.1,-52.1], [98.2,966.2,-58], [107.2,948.4,-63.9], [114.3,929.6,-71.3], [118,911.7,-77.5]],"r":0.8},
+        {"tube":[[14.6,1068.6,-24.4], [20,1065.5,-33], [24,1059.5,-41.5], [24,1051,-50.5], [26,1043,-61.5], [31,1035,-67], [42,1024,-69], [53,1014,-73], [61.8,1003.2,-75.8], [72.6,988.4,-56.6], [81.1,971.1,-64.8], [89.4,953.2,-75.3], [96.2,934.1,-83.5], [101,913.4,-89.4]],"r":0.8},
+        {"tube":[[15.9,1036.3,-18.5], [21.5,1036,-28.5], [24.5,1036,-37.5], [24.5,1033.5,-46], [24.5,1028,-54], [26,1021,-62.5], [31,1012,-68], [40,1004.5,-70], [48,998,-73.5], [56,990,-79.2], [64.7,976.9,-74.1], [71.3,959.1,-80], [77.4,939.9,-88.8], [81.1,919.9,-98.5], [83,902.4,-105.1]],"r":0.8}
       ],
       "fiche": {
         "from": "Rameaux postérieurs des nerfs lombaires L1 à L3",
-        "course": "Traversent les muscles érecteurs du rachis et le fascia thoraco-lombaire, croisent la crête iliaque à 7 ou 8 cm de la ligne médiane et descendent sous la peau de la fesse.",
+        "course": "Traversent les muscles érecteurs du rachis, en arrière du carré des lombes, puis le fascia thoraco-lombaire, croisent la crête iliaque à 7 ou 8 cm de la ligne médiane et descendent sous la peau de la fesse.",
         "sensory": "Partie supérieure de la région glutéale, jusqu'au grand trochanter",
         "clinical": "Leur compression au passage de la crête iliaque donne une douleur lombaire basse et fessière ; un prélèvement osseux sur la crête iliaque postérieure peut les léser."
       },
       "mesure": {
         "bouts": [["Spinal ganglion",null],["Spinal ganglion",null],["Cauda equina",null]],
-        "traverse": ["Longissimus thoracis muscle","Iliocostalis lumborum muscle","Latissimus dorsi muscle","Multifidus lumborum muscle","Quadratus lumborum muscle"],
+        "traverse": ["Longissimus thoracis muscle","Iliocostalis lumborum muscle","Latissimus dorsi muscle","Multifidus lumborum muscle","Rotatores"],
         "rapports": [
           {"avec":"Hip bone","cote":"post","max":12},
           {"forme":1,"avec":"Hip bone","max":8},
           {"forme":2,"avec":"Hip bone","cote":"post","max":8},
           {"forme":0,"avec":"Iliocostalis lumborum muscle","max":0},
+          {"forme":1,"avec":"Iliocostalis lumborum muscle","max":0},
+          {"forme":2,"avec":"Iliocostalis lumborum muscle","max":0},
+          {"forme":0,"avec":"Quadratus lumborum muscle","cote":"post","de":0.15,"a":0.4,"max":6},
+          {"forme":1,"avec":"Quadratus lumborum muscle","cote":"post","de":0.18,"a":0.36,"max":6},
+          {"forme":2,"avec":"Quadratus lumborum muscle","cote":"post","de":0.2,"a":0.4,"max":6},
           {"forme":0,"avec":["Gluteus medius muscle","Gluteus maximus muscle"],"de":0.7,"max":6,"part":0.8},
           {"forme":2,"avec":["Gluteus medius muscle","Gluteus maximus muscle"],"cote":"post","de":0.75,"max":6,"part":0.8}
         ],
