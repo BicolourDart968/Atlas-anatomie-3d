@@ -1,6 +1,6 @@
 // Géométrie de l'atlas hors du navigateur, pour poser les ajouts (outils/ajouts/LISEZMOI.md).
 // La géométrie finale (recalages d'app.js et data/trajets.json appliqués, sans aucun ajout) est relevée une fois avec Playwright, environ
-// une minute par qualité, et gardée dans outils/captures/geo-<qualité>.bin ; les questions se posent ensuite dans Node, en une seconde.
+// une minute par qualité, et gardée dans outils/captures/geo-<qualité>-<clé>.bin ; les questions se posent ensuite dans Node, en une seconde.
 // Le relevé se refait seul quand app.js, index.json ou trajets.json changent. Coordonnées en millimètres : x > 0 = gauche du sujet,
 // y = haut, z > 0 = avant.
 //   node outils/ajouts-geo.mjs cherche <mots>              structures et groupes dont le nom (anglais, français, latin) contient ces mots
@@ -94,13 +94,13 @@ export async function atlas(browser, base, requete, qualite, couches, viewport =
 // ---- Relevé : [longueur de l'en-tête][en-tête JSON][positions Float32][indices Uint32], une plage par structure (indices comptés depuis
 // son premier sommet). T = [i, 1er sommet, sommets, 1er indice, indices, rouge, vert, bleu, boîte xmin, ymin, zmin, xmax, ymax, zmax].
 const COUCHES = ["skeletal", "joints", "muscular", "fascia", "arteries", "veins", "heart", "lymphoid", "nervous", "visceral"];
-async function relever(qualite, fichier, cle) {
+async function relever(qualite, fichier) {
   console.error(`Relevé de la géométrie (${qualite}), environ une minute…`);
   let corps;
   const { browser, base, fin } = await navigateur((b) => (corps = b));
   try {
     const page = await atlas(browser, base, "?ajouts=", qualite, COUCHES);
-    await page.evaluate(async (cle) => {
+    await page.evaluate(async () => {
       const L = atlas.S.filter((s) => s.chunk), T = [];
       let nv = 0, ni = 0;
       for (const s of L) {
@@ -115,10 +115,10 @@ async function relever(qualite, fichier, cle) {
         pos.set(s.chunk.pos.subarray(s.v0 * 3, s.v1 * 3), T[j][1] * 3);
         for (let t = s.i0, o = T[j][3]; t < s.i1; t++) idx[o++] = s.chunk.all[t] - s.v0;
       });
-      let tete = JSON.stringify({ cle, nv, ni, T });
+      let tete = JSON.stringify({ nv, ni, T });
       tete += " ".repeat((4 - (tete.length % 4)) % 4);
       await fetch("releve", { method: "POST", body: new Blob([Uint32Array.of(tete.length), tete, pos, idx]) });
-    }, cle);
+    });
   } finally {
     await fin();
   }
@@ -126,7 +126,15 @@ async function relever(qualite, fichier, cle) {
   // Écrit à côté puis renommé : un autre agent ne lit jamais un fichier à moitié écrit.
   const tmp = fichier + "." + process.pid;
   fs.writeFileSync(tmp, corps);
-  fs.renameSync(tmp, fichier);
+  try {
+    fs.renameSync(tmp, fichier);
+  } catch (e) {
+    // Windows refuse de remplacer un fichier ouvert : un autre agent vient d'écrire le même.
+    fs.unlinkSync(tmp);
+    if (!fs.existsSync(fichier)) throw e;
+  }
+  // Les relevés périmés, sauf ceux qu'une commande lit encore.
+  for (const f of fs.readdirSync(CAPTURES)) if (f.startsWith(`geo-${qualite}-`) && f.endsWith(".bin") && f !== path.basename(fichier)) try { fs.unlinkSync(path.join(CAPTURES, f)); } catch {}
 }
 
 // ---- charger(qualite, { groupes, ajouts }) : { idx (index avec ajouts), S (structures), ajoutes, G (fonctions de rapports.js) }.
@@ -135,14 +143,14 @@ export async function charger(qualite = "detaille", source = regions()) {
   // La section des ajouts d'app.js ne change pas la géométrie d'origine : la retoucher ne périme pas le relevé.
   const texte = (f) => fs.readFileSync(path.join(ROOT, f), "utf8").replace(/\r/g, "").replace(/\/\/ ---- Added structures[^]*?(?=\n\/\/ ---- )/, "");
   const cle = createHash("sha1").update(["app.js", "data/index.json", "data/trajets.json"].map(texte).join()).digest("hex");
-  const fichier = path.join(CAPTURES, `geo-${qualite}.bin`);
+  const fichier = path.join(CAPTURES, `geo-${qualite}-${cle.slice(0, 8)}.bin`);
+  if (!fs.existsSync(fichier)) await relever(qualite, fichier);
   const ouvrir = () => {
-    if (!fs.existsSync(fichier)) return null;
     const fd = fs.openSync(fichier, "r"), bloc = (o, n) => ((b) => (fs.readSync(fd, b, 0, n, o), b))(new Uint8Array(n));
     const n = new Uint32Array(bloc(0, 4).buffer)[0], h = JSON.parse(new TextDecoder().decode(bloc(4, n)));
-    return h.cle === cle && { ...h, bloc, o: 4 + n };
+    return { ...h, bloc, o: 4 + n };
   };
-  const h = ouvrir() || (await relever(qualite, fichier, cle), ouvrir());
+  const h = ouvrir();
   const idx = lire("data/index.json"), ajoutes = mergeIndex(idx, source);
   const S = idx.structs.map(([id, n, side, sys, grp], i) => ({ i, id, n, side, sys, grp, cle: idx.systems[sys].key, fr: idx.names[n][1] || idx.names[n][0] }));
   // Chaque structure n'est lue dans le fichier que si on s'en sert (200 Mo en tout).
