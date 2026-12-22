@@ -8,6 +8,9 @@
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
+// Les structures ajoutées (data/ajouts.json, fait par outils/ajouts.mjs) suivent les mêmes règles que celles des modèles.
+const ajouts = path.join(root, 'data/ajouts.json');
+if (fs.existsSync(ajouts)) require('../ajouts.js').mergeIndex(idx, JSON.parse(fs.readFileSync(ajouts, 'utf8')));
 const file = path.join(root, 'data/cours.json'), cours = JSON.parse(fs.readFileSync(file, 'utf8'));
 
 const N = idx.names, G = idx.groups, chemin = g => { const p = []; for (let c = g, n = 0; c >= 0 && n < 40; c = G[c][1], n++) p.unshift(N[G[c][0]][0]); return p.join(' > '); };
