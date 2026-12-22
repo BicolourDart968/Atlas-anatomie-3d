@@ -8042,7 +8042,7 @@ function progressExport() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
 }
 async function progressImport(file) {
-  let p = leitner.parse(await file.text(), reviewToday());
+  let p = leitner.parse(await file.text().catch(() => ""), reviewToday());
   for (let en of p ? [...p.keys()] : []) reviewIndex().has(en) || p.delete(en);
   if (!p || !p.size) {
     toast("Ce fichier ne contient pas de progression de l'atlas.", 4e3);
@@ -8051,6 +8051,7 @@ async function progressImport(file) {
   leaveMastery();
   toast(`Progression importée (${p.size} structure${p.size > 1 ? "s" : ""}) et fusionnée avec celle de cet appareil.`, 4e3);
   reviewProgress = leitner.merge(reviewProgress, p);
+  reviewSave.warned = false;
   reviewSave();
   masteryList();
 }
