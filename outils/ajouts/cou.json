@@ -638,6 +638,42 @@
         ]
       },
       "note": "Il n'y a pas d'oreille externe dans le modèle : l'artère passe dans le sillon où elle s'insérerait."
+    },
+    {
+      "id": "Ascending cervical artery",
+      "fr": "Artère cervicale ascendante",
+      "la": "Arteria cervicalis ascendens",
+      "couche": "arteries",
+      "groupe": "Systemic arteries",
+      "formes": [
+        {
+          "tube": [
+            [37, 1455.7, 4.3],
+            [34.3, 1461.6, 4.6],
+            [33.7, 1470.9, 2.3],
+            [33.3, 1476.6, -2.3],
+            [32.4, 1480.8, -4.4],
+            [29.4, 1491.7, -4.9],
+            [27.3, 1503, -5.2]
+          ],
+          "r": 0.7
+        }
+      ],
+      "fiche": {
+        "from": "Artère thyroïdienne inférieure, branche du tronc thyro-cervical",
+        "course": "Remonte sur la face antérieure du muscle scalène antérieur, en dedans du nerf phrénique, puis devant les processus transverses des vertèbres cervicales.",
+        "supplies": "Muscles profonds du cou, vertèbres cervicales et moelle épinière par des rameaux spinaux",
+        "clinical": "Elle relie l'artère thyroïdienne inférieure aux artères vertébrale, occipitale et pharyngienne ascendante."
+      },
+      "mesure": {
+        "bouts": [
+          ["Inferior thyroid artery", null]
+        ],
+        "rapports": [
+          {"avec": "Scalenus anterior muscle", "cote": "ant", "de": 0.05, "a": 0.38, "max": 3, "part": 0.8},
+          {"avec": "Longus capitis muscle", "de": 0.6, "a": 1, "max": 4}
+        ]
+      }
     }
   ]
 }
