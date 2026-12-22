@@ -1181,17 +1181,22 @@ var wS = new Color("#b4483f"),
 // Une lumière rasante propre aux os (venue d'en haut à gauche de la vue) fait lire les reliefs ; les muscles n'en reçoivent pas.
 // À la souris, l'image passe par une cible hors écran : les os y marquent leur alpha (0,99) et l'ombre de contact (aoDraw) n'y
 // garde qu'un tiers de sa force, car elle tache de brun les petits reliefs ; l'occlusion des os vient alors de l'attribut bo.
+// Os longs : l'attribut ba (boneAxis) porte l'axe et la part de diaphyse. Le grain s'y étire en stries le long du corps de l'os ; les
+// extrémités, spongieuses, sont plus poreuses et plus jaunes. La lumière est plafonnée à un ton d'ivoire : pas d'arête brûlée en blanc.
 var BONE_V = [
     "#include <common>",
     `#include <common>
 attribute vec3 bo;
+attribute vec4 ba;
 varying vec3 vBo;
+varying vec4 vBa;
 varying vec3 vWp;`,
     "#include <begin_vertex>",
     `#include <begin_vertex>
-vBo = bo; vWp = position;`,
+vBo = bo; vBa = ba; vWp = position;`,
   ],
   BONE_F = `varying vec3 vBo;
+varying vec4 vBa;
 varying vec3 vWp;
 float bHash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 vec4 bNoise(vec3 x){vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f),du=6.*f*(1.-f);
@@ -1202,19 +1207,24 @@ vec4 bNoise(vec3 x){vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f),du=6.*f*(1.-f);
   BONE_N = `
   float bCav=vBo.x*.8,bRug=vBo.y,bCart=vBo.z;
   float bFade=(1.-bCart)*(1.-smoothstep(5e-4,1.5e-3,length(fwidth(vWp))));
-  vec4 bG=bNoise(vWp*650.);
+  vec3 bD=vBa.xyz,bQ=vWp-bD*dot(vWp,bD)*.88;
+  float bLong=dot(bD,bD),bSh=vBa.w*bLong,bEp=bLong-bSh;
+  vec4 bG=bNoise(bQ*650.);
   #ifndef BONE_LITE
-  bG+=.5*bNoise(vWp*1700.+7.);
+  bG+=.5*bNoise(bQ*1700.+7.);
   #endif
-  vec3 bGv=(viewMatrix*vec4(bG.yzw*mix(.05,.24,bRug)*bFade,0.)).xyz;
+  vec4 bM=bNoise(vWp*48.+3.);
+  vec3 bGr=(bG.yzw-bD*dot(bG.yzw,bD)*.88)*(mix(.05,.24,bRug)+.06*bSh)*bFade+bM.yzw*.06*(1.-bCart);
+  vec3 bGv=(viewMatrix*vec4(bGr,0.)).xyz;
   normal=normalize(normal-(bGv-dot(bGv,normal)*normal));
-  float bL=bNoise(vWp*13.).x*.6+bNoise(vWp*48.+3.).x*.4;
+  float bL=bNoise(vWp*13.).x*.6+bM.x*.4;
   vec3 bTint=mix(vec3(1.),vec3(.95,.87,.72),smoothstep(.4,.8,bL)*.7)*(1.+.05*(bL-.5));
+  bTint*=mix(vec3(1.),vec3(.95,.9,.8),.6*bEp)*(1.-.07*bSh*bFade*smoothstep(.6,1.2,bG.x));
   bTint=mix(bTint,bTint*vec3(.9,.82,.66),bCav*.7);
   vec3 bPc=vWp*700.,bPi=floor(bPc),bPj=vec3(bHash(bPi+3.),bHash(bPi+5.),bHash(bPi+9.))-.5;
-  float bPr=.08+.14*bHash(bPi+13.),bPo=step(.975,bHash(bPi+11.))*smoothstep(bPr,bPr*.4,length(fract(bPc)-.5-bPj*.5))*bFade;
+  float bPr=.08+.14*bHash(bPi+13.),bPo=step(.975-.05*bEp,bHash(bPi+11.))*smoothstep(bPr,bPr*.4,length(fract(bPc)-.5-bPj*.5))*bFade;
   bTint*=1.-.3*bPo;
-  diffuseColor.rgb*=mix(vec3(1.-.2*bCav),bTint,1.-bCart);
+  diffuseColor.rgb=mix(mix(diffuseColor.rgb,vec3(.7,.77,.79),.55)*(1.-.2*bCav),diffuseColor.rgb*bTint,1.-bCart);
   #ifdef STANDARD
   roughnessFactor=clamp(roughnessFactor+.12*bRug-.12*bCart+.08*bPo,.05,1.);
   #endif
@@ -1222,7 +1232,9 @@ vec4 bNoise(vec3 x){vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f),du=6.*f*(1.-f);
   BONE_AO = `
   { float bAo=1.-.5*bCav; reflectedLight.indirectDiffuse*=bAo; reflectedLight.indirectSpecular*=bAo; reflectedLight.directDiffuse*=1.-.12*bCav; }`,
   BONE_RAKE = `
-  { vec3 bLd=normalize(vec3(-.55,.75,.35)); outgoingLight+=diffuseColor.rgb*max(dot(normal,bLd),0.)*.32*(1.-.5*bCav); }
+  { vec3 bLd=normalize(vec3(-.55,.75,.35)); outgoingLight+=diffuseColor.rgb*max(dot(normal,bLd),0.)*.32*(1.-.5*bCav);
+    vec3 bB=max(diffuseColor.rgb,vec3(.02)),bX=outgoingLight/bB;
+    outgoingLight=mix(outgoingLight,bB*(min(bX,1.)+.3*(1.-exp(-max(bX-1.,0.)/.3))),1.-.5*bCart); }
 #include <opaque_fragment>
   #ifdef BONE_MASK
   gl_FragColor.a=.99;
@@ -1254,7 +1266,7 @@ function boneMat() {
       .replace("#include <aomap_fragment>", "#include <aomap_fragment>" + BONE_AO)
       .replace("#include <opaque_fragment>", BONE_RAKE);
   };
-  m.customProgramCacheKey = () => "bone2";
+  m.customProgramCacheKey = () => "bone3";
   return m;
 }
 function CS(i, t) {
@@ -4509,6 +4521,39 @@ function applyTendonWeights() {
   }
 }
 
+// Axis of a long bone (principal axis of its vertices, when it is over 2.6 times longer than wide) and, per vertex, how much it belongs
+// to the shaft: 1 in the middle, 0 at the ends. Other bones keep zeros, and so do the ribs, too curved for one axis.
+function boneAxis(pos, out, v0, v1) {
+  let n = v1 - v0,
+    m = [0, 0, 0],
+    C = [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    each = (f) => {
+      for (let k = v0; k < v1; k++) f(pos[k * 3] - m[0], pos[k * 3 + 1] - m[1], pos[k * 3 + 2] - m[2], k);
+    },
+    c = [0, 0, 0];
+  each((x, y, z) => ((c[0] += x / n), (c[1] += y / n), (c[2] += z / n)));
+  m = c;
+  each((...p) => {
+    for (let i = 0; i < 9; i++) C[i] += (p[(i / 3) | 0] * p[i % 3]) / n;
+  });
+  let mul = (u) => [0, 3, 6].map((i) => C[i] * u[0] + C[i + 1] * u[1] + C[i + 2] * u[2]),
+    d = [0.3, 0.9, 0.31],
+    l = 0;
+  for (let k = 0; k < 40; k++) {
+    d = mul(d);
+    l = Math.hypot(...d);
+    d = d.map((x) => x / l);
+  }
+  // l: variance along the axis; the rest is shared by the two others
+  if (l < 6.8 * ((C[0] + C[4] + C[8] - l) / 2)) return;
+  let half = 0;
+  each((x, y, z) => (half = Math.max(half, Math.abs(x * d[0] + y * d[1] + z * d[2]))));
+  each((x, y, z, k) => {
+    let t = Math.abs(x * d[0] + y * d[1] + z * d[2]) / half;
+    out.set([...d.map((q) => Math.round(q * 127)), Math.round(127 * (1 - MathUtils.smoothstep(t, 0.5, 0.85)))], k * 4);
+  });
+}
+
 // ---- Chunk building: one merged geometry per layer and body zone; a structure is a vertex range [v0, v1) and an index range [i0, i1).
 var bi = new Vector3(),
   pm = new Matrix3();
@@ -4528,6 +4573,7 @@ function buildChunk(i) {
     c = e ? new Float32Array(n * 4) : null,
     ap = e ? new Float32Array(n) : null,
     bo = t.key === "skeletal" ? new Uint8Array(n * 3) : null,
+    ba = bo && new Int8Array(n * 4),
     l = new Uint32Array(s),
     u = 0,
     h = 0,
@@ -4579,6 +4625,7 @@ function buildChunk(i) {
     v.v1 = u;
     v.i1 = h;
     nWeld(r, o, l, v.i0, v.i1);
+    if (bo && !/\b(ribs?|cartilage|sternum|nasal|canine|incisor|premolar|molar)\b/i.test(v.id)) boneAxis(r, ba, v.v0, v.v1);
     if (c)
       (() => {
         for (let k = v.v0; k < v.v1; k++) if (ap[k]) for (let j = 0; j < 3; j++) r[k * 3 + j] += (o[k * 3 + j] / 32767) * 4e-4;
@@ -4601,7 +4648,10 @@ function buildChunk(i) {
     g.setAttribute("fib", new BufferAttribute(c, 4));
     g.setAttribute("apw", new BufferAttribute(ap, 1));
   }
-  if (bo) g.setAttribute("bo", new BufferAttribute(bo, 3, true));
+  if (bo) {
+    g.setAttribute("bo", new BufferAttribute(bo, 3, true));
+    g.setAttribute("ba", new BufferAttribute(ba, 4, true));
+  }
   let _ = new BufferAttribute(l, 1);
   g.setIndex(_);
   g.boundingBox = f;
