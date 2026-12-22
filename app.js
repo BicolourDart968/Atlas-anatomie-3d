@@ -7812,8 +7812,10 @@ async function reviewNext() {
   let q = review.queue.shift(),
     saved = review.saved;
   if (!q) return reviewSummary();
-  if (review.sys !== q.sys) {
-    let l = layers[q.sys];
+  let l = layers[q.sys];
+  // The user may have switched the layer off or made it transparent in the layers panel: quizCandidates would find nothing to ask.
+  l.xray = false;
+  if (review.sys !== q.sys || !l.on) {
     review.loading = quizState.lock = true;
     quizState.cur = null;
     fadeOthers = false;
