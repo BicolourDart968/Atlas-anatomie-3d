@@ -6995,7 +6995,7 @@ function motionBuild(mv) {
     }
   let sec = mv.secondaire,
     secSet = new Set(sec ? [...sec.os, ...sec.muscles].map((id) => structById.get(id)).filter(Boolean) : []),
-    skin = mv.segments && motionSkin(segs, cands),
+    skin = mv.segments && motionSkin(segs, cands, keep),
     weights = new Map(),
     muscles = [],
     slots = new Map();
@@ -7553,7 +7553,10 @@ function motionTap(st) {
 // crossing. A vertex is a position along the chain (0 = fixed, then each frame in turn), blended between the two frames around it.
 var MV_STEP = 30,
   // Within about this distance the bones lead; beyond it, in a twist, flesh follows the height along the axis.
-  MV_TWIST_REACH = 0.006;
+  MV_TWIST_REACH = 0.006,
+  // In a chain, moving bones with less than this share of the weight do not move the flesh at all (nor do still bones hold it back): the
+  // place along the chain multiplies small shares, and a folding finger drew spikes out of the sheath of the next one.
+  MV_EDGE = 0.15;
 // Structures named by a list of "os": ids, a list of data.listes, or a bone group (without the right side unless bilateral).
 function motionBones(mv, os) {
   let all = os || (mv.segments ? mv.segments.flatMap((s) => s.os) : mv.os);
@@ -7639,12 +7642,11 @@ function motionRigid(st, A) {
   return f;
 }
 // Nearest-vertex search in the bones of a list (kd-tree over a copy of their vertices, median splits in place). Returns the squared
-// distance to (x, y, z), or max when nothing is nearer. One vertex is kept per cell of 1.5 mm, more for a segment as large as a trunk.
+// distance to (x, y, z), or max when nothing is nearer. One vertex is kept per cell of 2 mm.
 function boneTree(list) {
   let P = new Float32Array(list.reduce((n, s) => n + s.v1 - s.v0, 0) * 3),
     box = unionBoxes(list),
-    size = box.getSize(new Vector3()),
-    cell = Math.max(0.0015, Math.max(size.x, size.y, size.z) / 200),
+    cell = 0.002,
     seen = new Set(),
     o = 0,
     swap = (i, j) => {
@@ -7706,10 +7708,12 @@ function boneTree(list) {
   };
 }
 // Returns (structure, array) => writes weight and frames of its vertices into the array of its chunk.
-function motionSkin(segs, bones) {
+function motionSkin(segs, bones, keep) {
   let moving = segs.slice(1),
-    box = unionBoxes(moving.flatMap((s) => [...s.bones])),
-    near = box.clone().expandByScalar(0.3),
+    box = unionBoxes(moving.flatMap((s) => [...s.bones])).expandByScalar(0.1),
+    bends = (s) => layers[s.sys].key === "muscular" && s.box.intersectsBox(box),
+    // The still bones all along the muscles that bend, not only near the joint: without its humerus, brachioradialis followed a finger.
+    near = unionBoxes([...keep].filter(bends)).expandByScalar(0.03),
     owner = new Map();
   moving.forEach((s, i) => s.bones.forEach((b) => owner.set(b, i + 1)));
   let trees = [boneTree(bones.filter((s) => !owner.has(s) && s.box.intersectsBox(near))), ...moving.map((s) => boneTree([...s.bones]))],
@@ -7761,7 +7765,8 @@ function motionSkin(segs, bones) {
         }
       }
       let sum = 0,
-        fixed = W[0];
+        fixed = W[0],
+        edge = chain.ids.length > 1 ? MV_EDGE : 0;
       pos = 0;
       for (let j of chain.ids) {
         let { twist, ends, steps } = segs[j];
@@ -7774,11 +7779,14 @@ function motionSkin(segs, bones) {
           pos += a * (chain.place.get(j) - steps * (1 - t));
           fixed *= 1 - t;
           W[j] *= t;
+          edge = 0;
         }
         sum += W[j];
         pos += W[j] * chain.place.get(j);
       }
-      pos /= sum + fixed;
+      // Mean place among the moving bones, times their share against the still ones.
+      let share = sum / (sum + fixed);
+      pos = sum && (pos / sum) * Math.min(1, Math.max(0, (share - edge) / (1 - 2 * edge)));
     },
     // Dense meshes read the field on a grid instead (its nodes computed once, linear in between), a tenth of the smallest segment wide.
     cell = Math.min(0.008, Math.max(0.0025, Math.min(...moving.filter((s) => s.bones.size).map((s) => unionBoxes([...s.bones]).getSize(q).length())) / 10)),
@@ -7809,7 +7817,7 @@ function motionSkin(segs, bones) {
   let skin = (st, arr) => {
     let P = st.chunk.pos,
       own = owner.get(st);
-    if (own || layers[st.sys].key !== "muscular" || !st.box.intersectsBox(box.clone().expandByScalar(0.1))) {
+    if (own || !bends(st)) {
       let f = own ? segs[own].first + segs[own].steps - 1 : 0;
       for (let v = st.v0; v < st.v1; v++) arr.set([own ? 255 : 0, 0, 0, f], v * 4);
       return;
