@@ -6991,7 +6991,8 @@ function motionBuild(mv) {
   for (let r of ["moteur", "synergiste", "antagoniste"])
     for (let id of mv[r + "s"]) {
       let s = structById.get(id);
-      if (s && keep.has(s) && !roles.has(s)) roles.set(s, r);
+      // Always shown, even outside the region (a whole group: the platysma would hide the neck and its movers).
+      if (s && s.meshes.length && !roles.has(s)) keep.add(s), roles.set(s, r);
     }
   let sec = mv.secondaire,
     secSet = new Set(sec ? [...sec.os, ...sec.muscles].map((id) => structById.get(id)).filter(Boolean) : []),

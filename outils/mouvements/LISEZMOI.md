@@ -42,7 +42,7 @@ en cours.
 | `zone` | Rubrique du menu, une des `zones` de `data/mouvements.json`. |
 | `amplitude` | Angle au début et à la fin, en degrés. `unite` remplace « ° » si besoin. |
 | `phases` | Nom et durée ; la somme fait 1. Nom court : au-delà de 16 lettres environ, il est coupé sur téléphone. La première va d'un bout à l'autre, la dernière revient. |
-| `region` | Groupes dont les muscles sont affichés (noms anglais de `index.json`). Le squelette entier est toujours là. |
+| `region` | Groupes dont les muscles sont affichés (noms anglais de `index.json`). Le squelette entier est toujours là, et un muscle listé est toujours montré : ne donner un groupe que pour le contexte (`Muscles of neck` amène le platysma, qui cache tout le cou). `[]` = les muscles listés seuls. |
 | `moteurs`, `synergistes`, `antagonistes` | Identifiants de muscles, avec `.l`. 23 au plus en tout (une paire gauche et droite compte pour un). |
 | `bilateral` | `true` pour un mouvement médian (rachis, mandibule) : les muscles droits sont gardés. Il faut alors nommer `.l` **et** `.r`. |
 | `terminaisons`, `origines` | Bouts d'un muscle quand ceux de `attach.json` ne vont pas : nom de repère, `[x, y, z]` (ramené sur l'os), `{"os": id, "vers": …}` sommet extrême, ou `{"os": id}` le point du muscle le plus proche de cet os. |
