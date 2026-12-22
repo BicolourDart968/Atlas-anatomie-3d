@@ -311,14 +311,14 @@
     {"os": ["Au-dessus de T10"], "axe": {"centre": [0, 1.225, -0.037], "direction": [0, 1, 0]}, "facteur": 0.16}
    ],
    "vue": [0.2, 0.12, 1],
-   "origines": {"External abdominal oblique muscle.r": [-0.13, 1.174, 0.014], "Internal abdominal oblique muscle.l": [0.124, 0.989, 0.024], "Multifidus lumborum muscle.r": {"os": "Vertebra L5"}, "External abdominal oblique muscle.l": [0.13, 1.174, 0.014], "Multifidus lumborum muscle.l": {"os": "Vertebra L5"}, "Internal abdominal oblique muscle.r": [-0.124, 0.989, 0.024]},
-   "terminaisons": {"External abdominal oblique muscle.r": [-0.02, 0.88, 0.08], "Internal abdominal oblique muscle.l": [0.075, 1.117, 0.088], "Multifidus lumborum muscle.r": {"os": "Vertebra T12"}, "External abdominal oblique muscle.l": [0.02, 0.88, 0.08], "Multifidus lumborum muscle.l": {"os": "Vertebra T12"}, "Internal abdominal oblique muscle.r": [-0.075, 1.117, 0.088]},
+   "origines": {"External abdominal oblique muscle.r": [-0.13, 1.174, 0.014], "Internal abdominal oblique muscle.l": [0.124, 0.989, 0.024], "Multifidus lumborum muscle.r": {"os": "Vertebra L5"}, "Multifidus lumborum muscle.l": {"os": "Vertebra L5"}, "Internal abdominal oblique muscle.r": [-0.124, 0.989, 0.024]},
+   "terminaisons": {"External abdominal oblique muscle.r": [-0.02, 0.88, 0.08], "Internal abdominal oblique muscle.l": [0.075, 1.117, 0.088], "Multifidus lumborum muscle.r": {"os": "Vertebra T12"}, "Multifidus lumborum muscle.l": {"os": "Vertebra T12"}, "Internal abdominal oblique muscle.r": [-0.075, 1.117, 0.088]},
    "cadre": 0.45,
-   "droits": ["External abdominal oblique muscle.r", "Internal abdominal oblique muscle.l", "External abdominal oblique muscle.l", "Internal abdominal oblique muscle.r"],
+   "droits": ["External abdominal oblique muscle.r", "Internal abdominal oblique muscle.l", "Internal abdominal oblique muscle.r"],
    "region": [],
    "moteurs": ["External abdominal oblique muscle.r", "Internal abdominal oblique muscle.l"],
    "synergistes": ["Multifidus lumborum muscle.r"],
-   "antagonistes": ["External abdominal oblique muscle.l", "Multifidus lumborum muscle.l", "Internal abdominal oblique muscle.r"]
+   "antagonistes": ["Multifidus lumborum muscle.l", "Internal abdominal oblique muscle.r"]
   },
   {
    "id": "cotes-inspiration",
