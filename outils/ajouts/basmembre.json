@@ -11,7 +11,8 @@
       "formes": [
           {
             "fuseau": [
-              [0,808,-42.5,2.5,2,1,0,0],
+              [0,804.4,-45.6,2.6,1.8,1,0,0],
+              [0,806.8,-42,3.4,2.2],
               [0,807.2,-38,4,2.4],
               [0,806.2,-32,4,2.4],
               [0,805.2,-26.5,2.5,1.6]
@@ -19,7 +20,7 @@
           }
       ],
       "fiche": {
-        "course": "Noyau fibreux médian et sous-cutané, entre l'anus et le bulbe du pénis (entre l'anus et le vagin chez la femme). Presque tous les muscles du périnée s'y accrochent.",
+        "course": "Noyau fibro-musculaire médian, entre l'anus et le bulbe du pénis (entre l'anus et le vagin chez la femme). Presque tous les muscles du périnée s'y accrochent.",
         "muscles": [
           "Bulbospongiosus muscle",
           "Superficial transverse perineal muscle",
@@ -30,14 +31,15 @@
         "clinical": "Il soutient le plancher pelvien : sa déchirure à l'accouchement favorise la descente des organes pelviens."
       },
       "mesure": {
-        "bouts": [["Sigmoid colon",null]],
+        "bouts": [[{"a":"External anal sphincter.l","max":2},null]],
         "rapports": [
           {"avec":"Corpus spongiosum of penis","cote":"post","max":5},
           {"avec":"Prostate","cote":"inf","max":12},
-          {"avec":"Sigmoid colon","cote":"ant","max":2}
+          {"avec":"Sigmoid colon","cote":"ant","max":2},
+          {"avec":"External anal sphincter.r","max":2}
         ]
       },
-      "note": "Le rectum et le canal anal du modèle portent le nom de côlon sigmoïde (Sigmoid colon descend jusqu'à l'anus) : c'est sa paroi antérieure qui est visée."
+      "note": "Le rectum et le canal anal du modèle portent le nom de côlon sigmoïde (Sigmoid colon descend jusqu'à l'anus) : c'est contre sa paroi antérieure, juste au-dessus du sphincter externe, que le noyau commence."
     },
     {
       "id": "Superficial transverse perineal muscle",
