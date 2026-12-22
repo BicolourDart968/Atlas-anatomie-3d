@@ -1,6 +1,7 @@
 {
  "listes": {
-  "Membre inférieur libre": ["Femur.l", "Patella.l", "Tibia.l", "Fibula.l", "Pied"]
+  "Membre inférieur libre": ["Femur.l", "Patella.l", "Tibia.l", "Fibula.l", "Pied"],
+  "Pied sauf le talus": ["Calcaneus.l", "Cuboid bone.l", "Distal phalanx of fifth finger of foot.l", "Distal phalanx of first finger of foot.l", "Distal phalanx of fourth finger of foot.l", "Distal phalanx of second finger of foot.l", "Distal phalanx of third finger of foot.l", "Fifth metatarsal bone.l", "First metatarsal bone.l", "Fourth metatarsal bone.l", "Intermediate cuneiform bone.l", "Lateral cuneiform bone.l", "Medial cuneiform bone.l", "Middle phalanx of fifth finger of foot.l", "Middle phalanx of fourth finger of foot.l", "Middle phalanx of second finger of foot.l", "Middle phalanx of third finger of foot.l", "Navicular bone.l", "Proximal phalanx of fifth finger of foot.l", "Proximal phalanx of first finger of foot.l", "Proximal phalanx of fourth finger of foot.l", "Proximal phalanx of second finger of foot.l", "Proximal phalanx of third finger of foot.l", "Second metatarsal bone.l", "Sesamoid bones of foot.l", "Third metatarsal bone.l"]
  },
  "mouvements": [
   {
@@ -94,6 +95,40 @@
    "moteurs": ["Piriformis muscle.l", "Obturator internus.l", "Superior gemellus muscle.l", "Inferior gemellus muscle.l", "Quadratus femoris muscle.l"],
    "synergistes": ["Obturator externus.l"],
    "antagonistes": ["Gluteus minimus muscle.l", "Tensor fasciae latae.l"]
+  },
+  {
+   "id": "pied-inversion",
+   "zone": "Cheville et pied",
+   "fr": "Inversion du pied",
+   "articulation": "Subtalaire et talo-naviculaire",
+   "amplitude": [0, 25],
+   "phases": [["En dedans", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Pied sauf le talus"], "axe": {"centre": [0.0688, 0.0757, -0.0194], "direction": [0.204, -0.642, -0.739]}}
+   ],
+   "region": ["Muscles of lower limb"],
+   "cadre": 0.12,
+   "vue": [-0.5, 0.25, 1],
+   "moteurs": ["Tibialis posterior muscle.l"],
+   "synergistes": ["Flexor digitorum longus.l", "Flexor hallucis longus.l"],
+   "antagonistes": ["Fibularis longus muscle.l", "Fibularis brevis muscle.l", "Fibularis tertius muscle.l"]
+  },
+  {
+   "id": "pied-eversion",
+   "zone": "Cheville et pied",
+   "fr": "Éversion du pied",
+   "articulation": "Subtalaire et talo-naviculaire",
+   "amplitude": [0, 15],
+   "phases": [["En dehors", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Pied sauf le talus"], "axe": {"centre": [0.0688, 0.0757, -0.0194], "direction": [-0.204, 0.642, 0.739]}}
+   ],
+   "region": ["Muscles of lower limb"],
+   "cadre": 0.12,
+   "vue": [0.8, 0.25, 1],
+   "moteurs": ["Fibularis longus muscle.l", "Fibularis brevis muscle.l"],
+   "synergistes": ["Fibularis tertius muscle.l"],
+   "antagonistes": ["Tibialis posterior muscle.l", "Flexor digitorum longus.l", "Flexor hallucis longus.l"]
   }
  ]
 }
