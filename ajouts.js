@@ -147,7 +147,9 @@ function rings(f, lite) {
     },
     F = K.map((i) => {
       let t = unit(sub(L[Math.min(L.length - 1, i + 1)].p, L[Math.max(0, i - 1)].p));
-      N = across(has.length ? widthAt(L[i].k) : N || (Math.abs(t[0]) < 0.8 ? [1, 0, 0] : [0, 0, 1]), t);
+      let w = across(has.length ? widthAt(L[i].k) : N || (Math.abs(t[0]) < 0.8 ? [1, 0, 0] : [0, 0, 1]), t);
+      // A width has no sense of direction: keep the one of the previous ring, or the surface would twist by half a turn.
+      N = N && dot(w, N) < 0 ? along([0, 0, 0], w, -1) : w;
       let l = L[i].q[0],
         e = L[i].q[1] ?? l;
       return { p: L[i].p, t, w: N, h: cross(t, N), l, e, f: L[i].s / L[L.length - 1].s };
