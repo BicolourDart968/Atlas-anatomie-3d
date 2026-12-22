@@ -16,7 +16,9 @@ const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8"), FICHE = [...app.
 const o = options(process.argv.slice(2), []), index = () => JSON.parse(fs.readFileSync(path.join(ROOT, "data/index.json"), "utf8"));
 // Pour vérifier une seule région, la source d'une autre peut être en cours d'écriture : elle est alors ignorée.
 const toutes = regions("tout", !!o._[0]), src = o._[0] ? regions(o._[0]) : toutes, avant = index(), fautes = [];
-const anglais = new Set(avant.names.map((n) => n[0])), structures = new Set(avant.structs.map((s) => avant.names[s[1]][0])), apres = index();
+// Un muscle peut porter le nom de son empreinte (couche Insertions), comme tous les muscles du modèle.
+const empreinte = (s) => avant.systems[s[3]].key === "insertions", nom = (s) => avant.names[s[1]][0], empreintes = new Set(avant.structs.filter(empreinte).map(nom));
+const anglais = new Set(avant.names.map((n) => n[0])), structures = new Set(avant.structs.filter((s) => !empreinte(s)).map(nom)), apres = index();
 mergeIndex(apres, toutes);
 const groupes = new Set(apres.groups.map((g) => apres.names[g[0]][0])), noms = new Set(apres.structs.map((s) => apres.names[s[1]][0]));
 
@@ -30,7 +32,7 @@ for (const a of src.ajouts) {
   if (!a.formes?.length) continue;
   if (/\.[lr]$/.test(a.id)) mal("id sans .l ni .r : le côté est dans « cote »");
   if (structures.has(a.id)) mal("ce nom existe déjà dans l'atlas");
-  else if (anglais.has(a.id)) mal("ce nom est déjà celui d'un groupe ou d'un repère de l'index");
+  else if (anglais.has(a.id) && !empreintes.has(a.id)) mal("ce nom est déjà celui d'un groupe ou d'un repère de l'index");
   const memes = toutes.ajouts.filter((b) => b.id === a.id);
   if (memes.length > 1) mal(`déclaré ${memes.length} fois (${memes.map((b) => b.region).join(", ")})`);
   if (!COUCHES.includes(a.couche)) mal(`couche « ${a.couche} » : une de ${COUCHES.join(", ")}`);
