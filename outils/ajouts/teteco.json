@@ -172,6 +172,65 @@
           {"avec": "Tensor veli palatini muscle", "cote": "med", "de": 0.2, "a": 0.6, "max": 8}
         ]
       }
+    },
+    {
+      "id": "Tensor veli palatini muscle",
+      "fr": "Muscle tenseur du voile du palais",
+      "la": "Musculus tensor veli palatini",
+      "alias": ["péristaphylin externe"],
+      "couche": "muscular",
+      "groupe": "Muscles of soft palate",
+      "formes": [
+        {
+          "nappe": [
+            [[16.3, 1575.4, 20], [18.3, 1576.6, 15.8], [21, 1576, 12]],
+            [[15.6, 1571.3, 22], [17, 1571.4, 19], [18.6, 1571.6, 16]],
+            [[15.2, 1565.5, 25.6], [15.7, 1565.3, 24.2], [16.4, 1565.2, 22.6]],
+            [[14.8, 1560, 28], [15, 1559.9, 27.5], [15.2, 1559.8, 27]]
+          ],
+          "ep": 1.2,
+          "tendon": [0, 0.35]
+        },
+        {
+          "fuseau": [
+            [15.1, 1563.3, 25.9, 0.6, 0.5, 0, 0, 1],
+            [15, 1560, 27.5, 0.9, 0.85, 0, 0, 1],
+            [15.9, 1556.5, 28.2, 0.8, 0.6],
+            [16.6, 1552.1, 29.9, 0.8, 0.5],
+            [15.2, 1549.5, 30.8, 0.8, 0.5],
+            [12, 1549.2, 31.5, 1.3, 0.4],
+            [9.5, 1549.5, 31.8, 1.8, 0.4, 0, 0, 1]
+          ],
+          "tendon": [1, 1]
+        },
+        {
+          "nappe": [
+            [[10.5, 1549.4, 30], [10.5, 1549.4, 31.7], [10.5, 1549.4, 33.4]],
+            [[5.5, 1550, 28], [5.5, 1550, 32], [5.5, 1550, 36]],
+            [[0.3, 1550.4, 27], [0.3, 1550.4, 33], [0.3, 1550.4, 38.6]]
+          ],
+          "ep": 0.7,
+          "tendon": [1, 1]
+        }
+      ],
+      "fiche": {
+        "o": "Fosse scaphoïde et grande aile de l'os sphénoïde, côté latéral de la trompe auditive",
+        "i": "Aponévrose palatine, par un tendon qui se réfléchit sous l'hamulus ptérygoïdien",
+        "a": "Tend le voile du palais et ouvre la trompe auditive à la déglutition",
+        "n": "Nerf mandibulaire (V3)",
+        "course": "Triangulaire, il descend le long de la lame médiale du processus ptérygoïde, en dedans du muscle ptérygoïdien médial. Son tendon tourne à angle droit sous l'hamulus et s'étale vers la ligne médiane."
+      },
+      "mesure": {
+        "bouts": [["Sphenoid bone", "#1"], ["#0", "#2"], ["#1", null]],
+        "traverse": ["Nasopharynx", "Soft palate"],
+        "angle_max": 80,
+        "rapports": [
+          {"avec": "Medial pterygoid muscle", "cote": "med", "de": 0.3, "max": 2.5},
+          {"avec": "Auditory tube", "de": 0, "a": 0.2, "max": 5},
+          {"avec": "Sphenoid bone", "forme": 1, "de": 0.45, "a": 0.8, "max": 1.6, "part": 0.6}
+        ]
+      },
+      "note": "Dans le modèle, le constricteur supérieur s'attache sur le ptérygoïdien médial et non sur l'hamulus : le tenseur se trouve donc en dedans de lui. L'aponévrose palatine est réduite à l'étalement du tendon."
     }
   ]
 }
