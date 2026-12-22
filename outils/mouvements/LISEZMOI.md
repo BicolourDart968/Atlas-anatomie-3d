@@ -92,6 +92,7 @@ les deux premières sont livrées ; les autres ont servi à éprouver le moteur 
   `axe`) est plus propre que les segments : le biceps et l'avant-bras, près des côtes au repos, n'y sont pas retenus par elles.
 - **Scapula** (`epaule.json`) : la clavicule tourne autour de `[0.0145, 1.3989, 0.0328]`, la scapula autour de `[0.1504, 1.4167, -0.0349]`
   en sens inverse pour l'élévation (−0,7), presque avec elle pour la protraction (0,1), avec `direct`, `chair` et `fixes`.
+  Pour la rétraction, l'axe `[-1, 0, -1]` (0,38) ajoute une bascule postérieure : l'écart entre scapula et côtes passe de 14 à 18 mm, et non 24.
 - **Mandibule** : centre `[0, 1.5727, 0.0067]`, axe `[1, 0, 0]`, 25°, `glisse` `[0, -0.004, 0.011]`, os `Mandible` et `Dents du bas`.
 - **Bras et scapula** (bras au-dessus de l'horizontale) : essayé avant `direct` et `chair`, pas propre ; à reprendre avec le centre et la
   chaîne ci-dessus.
@@ -129,7 +130,8 @@ Ce que mesure le contrôle :
 - **Muscle à plusieurs tendons** (fléchisseurs et extenseurs des doigts) : donner `{"os": phalange}` pour le doigt qui bouge.
 - **Deux os voisins qui s'écartent beaucoup** (bras au-dessus de l'horizontale) : la chair entre eux s'étire en voile. Réduire
   l'amplitude plutôt que d'accepter un muscle faux.
-- **Muscles profonds** : le quiz demande de toucher les moteurs ; un moteur caché par d'autres muscles ne peut pas être touché.
+- **Muscles profonds** : le quiz demande de toucher les moteurs ; un moteur caché par d'autres muscles ne peut pas être touché :
+  retirer de `region` le groupe qui le couvre (le trapèze pour les rhomboïdes, le grand pectoral pour le petit).
 - **Côté** : tout se décrit à gauche ; le côté droit reste au repos, sauf `bilateral`.
 - **Coût** : rien par image de plus qu'un mouvement simple. La préparation, une fois par mouvement, va de 0,3 s (doigt) à plusieurs
   secondes (rachis) : n'élargissez pas `region` sans besoin. 48 cadres au plus, un par tranche de 30° et par segment ; au-delà, les
