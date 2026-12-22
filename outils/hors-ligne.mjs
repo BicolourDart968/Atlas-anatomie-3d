@@ -144,6 +144,11 @@ try {
   await page.evaluate(() => Promise.all(["muscular", "regions", "nervous"].map((k) => atlas.setSystem(atlas.SYS.find((s) => s.key === k), true))));
   check("garder : des couches jamais ouvertes s'affichent hors ligne", await page.evaluate(() => ["muscular", "regions", "nervous"].every((k) => atlas.SYS.find((s) => s.key === k).state === "on")));
   check("garder : les textes aussi", (await status(page, "data/desc/muscular.json")) === 200 && (await status(page, "data/mouvements.json")) === 200);
+  await page.click("#btnQuiz");
+  await page.click("#qCases");
+  await page.click("#quizChoices button >> nth=0");
+  check("garder : un cas clinique se joue hors ligne", await until(() => page.evaluate(() => atlas.cases.targets.length > 0 && !atlas.quiz.lock)), await page.textContent("#quizPrompt"));
+  await page.click("#qQuit");
   site.mode = "ok";
   await reload(page);
   await settled(page);
