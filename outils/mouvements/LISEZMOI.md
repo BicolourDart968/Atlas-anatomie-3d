@@ -16,7 +16,8 @@ Le contrôle assemble la région en mémoire et n'écrit que dans `outils/captur
 50 et 100 %, à regarder vraiment). Plusieurs agents peuvent donc travailler en même temps, un par région. `--assembler` se lance une
 fois à la fin, ou après une fusion : une ligne par mouvement, triée par nom de fichier, donc un conflit se règle en le relançant.
 Il faut Playwright (voir CLAUDE.md, « Lancer et tester »). Compter 10 à 60 s d'ouverture selon la charge de la machine, puis 5 à 15 s
-par mouvement.
+par mouvement : environ une minute pour 2 mouvements, deux ou trois pour 6 à 10. Pendant la mise au point, ne donner que les `id`
+en cours.
 
 ## Format
 
@@ -95,7 +96,9 @@ les deux premières sont livrées ; les autres ont servi à éprouver le moteur 
    `--recaler`. Le recalage part de votre axe et n'explore que quelques millimètres : il corrige, il ne trouve pas. Refusez-le s'il
    s'éloigne d'un axe connu pour gagner quelques dixièmes.
 3. **Contrôle** : lire tous les `!!`, corriger ou réduire l'amplitude.
-4. **Images** : `--profil`, et ouvrir chaque planche. Aucun chiffre ne remplace ce regard.
+4. **Images** : `--profil`, et ouvrir chaque planche. Aucun chiffre ne remplace ce regard : un défaut du moteur (la gaine d'un doigt
+   tirée en pointes par le doigt voisin) n'apparaissait dans aucune mesure. Regarder aussi **ce qui ne doit pas bouger**, avec un
+   `cadre` serré le temps du contrôle.
 
 Ce que mesure le contrôle :
 
@@ -124,3 +127,4 @@ Ce que mesure le contrôle :
 - **Coût** : rien par image de plus qu'un mouvement simple. La préparation, une fois par mouvement, va de 0,3 s (doigt) à plusieurs
   secondes (rachis) : n'élargissez pas `region` sans besoin. 48 cadres au plus, un par tranche de 30° et par segment ; au-delà, les
   tranches s'élargissent.
+- **Pronation** : à 135°, de petits plis et un bord de muscle dentelé se voient de très près. Accepté.
