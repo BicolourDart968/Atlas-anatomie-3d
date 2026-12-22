@@ -6,7 +6,7 @@ Ce fichier compare deux documents du cours avec le modèle 3D : la synthèse d'a
 
 - **TP de dissection** : 323 structures du dossier sont dans l'atlas (259 dans les régions disséquées, 70 repères de l'examen de surface). Environ 30 éléments n'existent pas en 3D (liste plus bas). La plupart sont de petits rameaux nerveux, des espaces ou des repères qui n'ont pas de forme propre.
 - **Synthèse** : les chapitres des quiz ont été refaits en décembre 2026 (voir « Contrôle anatomique » plus bas) : ils suivent maintenant la hiérarchie anatomique de l'atlas. Ce qui manque est surtout en splanchnologie : le modèle 3D est masculin, donc pas d'organes génitaux féminins. Il manque aussi l'essentiel des méninges (la faux du cerveau, la tente du cervelet et la dure-mère spinale existent) et les ligaments du péritoine. 59 structures absentes du modèle ont été ajoutées (voir « Structures ajoutées au modèle »).
-- **Neuroanatomie** : les cours 1 à 10 de la synthèse ont leurs propres chapitres ; le relevé cours par cours, avec ce qui manque, est dans `NEUROANATOMIE.md`.
+- **Neuroanatomie** : les cours 1 à 10 de la synthèse ont leurs propres chapitres ; le relevé cours par cours, avec ce qui manque, est dans `NEUROANATOMIE.md`. 66 structures absentes du modèle (capsules, claustrum, insula, noyaux du thalamus et de l'hypothalamus, faisceaux, noyaux du cervelet, veines profondes, artères striées) ont été reconstruites en 3D d'après ces cours, sous une forme schématique signalée dans leur fiche.
 - **Vocabulaire** : beaucoup d'écarts n'étaient que des différences de nom entre le cours et l'atlas, par exemple « malléole tibiale » et « malléole médiale », « nerf honteux » et « nerf pudendal », « EIAS », « extenseur commun des doigts », « semi-tendineux ». 157 synonymes du cours ont été ajoutés : ils marchent dans la recherche, dans les quiz et dans la correction des examens de dissection.
 - **Mouvements** : 53 mouvements du mode Mouvement, avec les muscles par rôle et les limites du calcul (voir « Mouvements » à la fin).
 
@@ -166,6 +166,20 @@ Un rapport tient quand la mesure atteint son seuil (par exemple 70 % du tronçon
 - **Qualité fluide.** Les muscles allégés ont des surfaces décalées de 1 à 2 mm et les lignes centrales ont moins de points : 18 rapports n'atteignent pas leur seuil (nerf radial dans le sillon, artère ulnaire au rond pronateur, nerfs ilio-inguinal et ilio-hypogastrique, artères fémorales dans la cuisse, arcade plantaire…). Les trajets appliqués sont les mêmes.
 
 Le rapport qui ne tient pas : la veine fémorale, écartée de l'artère fémorale qu'elle traversait, passe en partie dans un muscle voisin (28 % de sa ligne centrale), et les deux parois se mordent encore par endroits. Quatre retouches de `data/trajets.json` ont été faites à la main, hors correcteur : repli de l'artère ulnaire lissé, un nœud de l'artère interosseuse postérieure reculé, haut de la veine basilique aligné sur la veine axillaire, veine fémorale éloignée de l'artère. Un nouveau calcul complet depuis `?brut` ne les reproduirait pas.
+
+### Hors des os, et sans coupure (décembre 2026)
+
+`outils/hors-os/` ajoute une seconde étape, `data/hors-os.json`, appliquée après `trajets.json` : la ligne centrale des nerfs, artères et veines du tronc et des membres est repoussée à un rayon + 0,5 mm de l'os, sans entrer dans un muscle où elle n'était pas, et le bout de chaque branche coupée est remis sur l'axe de son tronc.
+
+| Points des nerfs à plus de 0,3 mm dans un os | Avant | Après |
+|---|---|---|
+| Détaillée, gauche / droite | 6,2 % / 4,8 % | 0,7 % / 0,6 % |
+| Fluide, gauche / droite | 6,0 % / 4,7 % | 0,8 % / 0,6 % |
+
+- **Raccords.** Nerf tibial et nerfs plantaires à la cheville (l'axe sautait de 3,5 mm), fibulaire superficiel et ses branches dorsales, obturateur, branches digitales, branches du radial, du médian et de l'ulnaire. Le **nerf saphène**, coupé au-dessus de la cheville, est prolongé en avant de la malléole médiale jusqu'au bord médial du pied (tronçon ajouté dans `p3Gen`).
+- **Ce qui reste dans l'os** : les nerfs intercostaux et les racines du plexus brachial à leur sortie des vertèbres, là où l'espace est plus étroit que le nerf. Les nerfs crâniens et les vaisseaux de la tête ne sont pas traités : leurs canaux osseux sont normaux.
+- **Prix payé** : 304 rapports sur 309 tiennent (308 avant). Artère profonde du bras et artère fémorale profonde respectaient « hors du muscle » parce qu'elles passaient dans l'os (humérus, fémur) ; contre l'os, elles touchent le muscle sur 20 % et 12 % de leur trajet. Artère ulnaire (7 %) et nerf cutané postérieur de la cuisse (5 %) dépassent leur seuil d'un point.
+- Certaines structures droites n'ont pas de suffixe `.r` dans le modèle : elles recevaient le déplacement du côté gauche. Corrigé.
 
 À relire à l'œil, parce que le déplacement atteint 2,5 à 3 cm : nerf thoracique long, nerf obturateur, nerf saphène à la jambe, nerf cutané postérieur de la cuisse, artère fibulaire, nerf sciatique à la fesse, nerf ulnaire à l'avant-bras.
 

@@ -1,6 +1,8 @@
 # Neuroanatomie : cours 1 à 10 de la synthèse et modèle 3D
 
-Relevé, cours par cours, des structures que décrivent les dix premiers cours de la synthèse d'anatomie (version corrigée), avec leur correspondance dans l'atlas. La synthèse fait foi pour les noms français. Rien n'a été ajouté au modèle : ce qui manque est listé tel quel. Seuls deux maillages existants ont été reconstruits : la tente du cervelet et le sinus droit (`outils/meninges`).
+Relevé, cours par cours, des structures que décrivent les dix premiers cours de la synthèse d'anatomie (version corrigée), avec leur correspondance dans l'atlas. La synthèse fait foi pour les noms français. Le tableau et les listes « Absents » décrivent le modèle d'origine. Depuis, 66 structures ont été reconstruites en 3D d'après le cours (`outils/snc/generer.py`, fichiers `data/snc.json` et `data/snc-vaisseaux.json`) ; elles sont marquées « **reconstruit** » dans ces listes. Leur place et leurs rapports suivent la synthèse et les structures voisines du modèle ; leur forme est schématique (noyaux en ellipsoïdes, faisceaux en quelques fibres) et leur fiche le dit. Deux maillages d'origine ont aussi été refaits : la tente du cervelet et le sinus droit (`outils/meninges`).
+
+Le mode « Étudier » (bouton « Cerveau », puis « Étudier ») reprend les cours 4 à 10 : 11 thèmes et 5 coupes (`data/neuro.json`), et les rapports de chaque structure. « Rapports (cours) » vient de la synthèse ; « Au contact dans l'atlas » est mesuré sur les maillages (`outils/snc/voisins.py`, `data/neuro-voisins.json`) et vaut ce que vaut le modèle.
 
 Chaque cours a son chapitre de quiz, dans le groupe « Neuroanatomie » (le cours 8 en deux chapitres). Un chapitre ne contient que les structures que le cours décrit et qui ont un maillage. Les repères ponctuels (points posés sur un os ou une structure) sont cités ici mais ne servent pas au quiz. Les structures seulement citées en passant ne sont pas dans le chapitre, pour ne pas charger des couches inutiles sur téléphone.
 
@@ -474,16 +476,16 @@ Titre dans la synthèse : « Cours 4: Anatomie externe du cerveau », pages 42-5
 - Sillon de l'hippocampe
 - Sillon occipital supérieur, sillon occipital inférieur (pas de sillon nommé ; le modèle a « gyrus et sillon occipitaux inférieurs » (O3))
 - Plis de passage fronto-limbique et temporo-limbique
-- Insula : lobe de l'insula, sillon central de l'insula, 5 circonvolutions insulaires, limen insulaire (le cortex insulaire n'a pas de maillage (voir ambiguïtés))
+- Insula : lobe de l'insula, sillon central de l'insula, 5 circonvolutions insulaires, limen insulaire (dans le modèle d'origine, le cortex insulaire n'a pas de maillage (voir ambiguïtés)) — **reconstruit** en partie : le lobe de l'insula, d'un seul tenant
 - Fissure longitudinale du cerveau
 - Fissure transversale du cerveau
-- Forceps mineur, forceps majeur, tapetum
-- Faisceau pyramidal (dans l'hémisphère)
-- Radiations thalamique supérieure, auditive (d'Arnold), visuelle (de Gratiolet)
-- Lame terminale
+- Forceps mineur, forceps majeur, tapetum — **reconstruit**
+- Faisceau pyramidal (dans l'hémisphère) — **reconstruit**
+- Radiations thalamique supérieure, auditive (d'Arnold), visuelle (de Gratiolet) — **reconstruit**
+- Lame terminale — **reconstruit**
 - Tuber cinereum
 - Espace perforé antérieur, espace perforé postérieur
-- Substance noire
+- Substance noire — **reconstruit**
 - Foramen interventriculaire de Monro
 
 ### Citées en passant, non retenues dans le chapitre
@@ -535,38 +537,38 @@ Titre dans la synthèse : « Cours 5: Etude du limen cérébri », pages 55-66.
 
 ### Absents du modèle
 
-- Forceps mineur, forceps majeur (corne et tapetum)
+- Forceps mineur, forceps majeur (corne et tapetum) — **reconstruit**
 - Pilier postérieur du fornix (fimbria de l'hippocampe)
 - Ventricule de la cloison, faisceau médian du télencéphale
-- Commissure interhabénulaire (CIH)
-- Pulvinar (noyau postérieur)
-- Noyaux du thalamus (antérieur, dorso-médian, intralaminaire, ventral antérieur, ventro-latéral, ventro-postéro-latéral et médian, réticulé)
+- Commissure interhabénulaire (CIH) — **reconstruit**
+- Pulvinar (noyau postérieur) — **reconstruit**
+- Noyaux du thalamus (antérieur, dorso-médian, intralaminaire, ventral antérieur, ventro-latéral, ventro-postéro-latéral et médian, réticulé) — **reconstruit**
 - Lames médullaires interne et externe
 - Ténia thalamique : strie habénulaire
-- Adhésion interthalamique
-- Corona radiata (couronne rayonnante de Reil)
-- Radiations thalamiques antérieure, supérieure, postérieure (pulvinarienne, optique de Gratiolet), inférieure (auditive d'Arnold, olfactive)
-- Faisceau mamillo-thalamique de Vicq d'Azyr
+- Adhésion interthalamique — **reconstruit**
+- Corona radiata (couronne rayonnante de Reil) — **reconstruit**
+- Radiations thalamiques antérieure, supérieure, postérieure (pulvinarienne, optique de Gratiolet), inférieure (auditive d'Arnold, olfactive) — **reconstruit** en partie : antérieure, supérieure, optique, auditive
+- Faisceau mamillo-thalamique de Vicq d'Azyr — **reconstruit**
 - Ruban de Reil médian et latéral, faisceau quinto-thalamique
 - Foramen interventriculaire de Monro
 - Récessus supra-optique, infundibulaire, suprapinéal et pinéal
 - Sillon hypothalamique de Monro
 - Vulve du 3e ventricule (trigone de Schwalbe), toile choroïdienne
-- Lame terminale
+- Lame terminale — **reconstruit**
 - Tuber cinereum
 - Espace perforé postérieur
-- Bras des collicules, lame tectale
-- Capsule interne
+- Bras des collicules, lame tectale — **reconstruit** en partie : bras du colliculus inférieur
+- Capsule interne — **reconstruit**
 - Sillon choroïdien, sillon thalamo-strié, lamina affixa
 - Espace perforé antérieur
 - Bandelette diagonale de Foville (strie olfactive)
-- Nerfs de Lancisi (stries longitudinales médiales et latérales)
+- Nerfs de Lancisi (stries longitudinales médiales et latérales) — **reconstruit**
 - Indusium gris, fasciola cinerea
-- Gyrus dentatus (corps godronné)
+- Gyrus dentatus (corps godronné) — **reconstruit**
 - Ruban de l'uncus (bandelette de Giacomini), uncus
-- Veine thalamo-striée, veine choroïdienne, veine inférieure du corps calleux
-- Veine cérébrale interne
-- Ampoule de Galien (veine de Galien)
+- Veine thalamo-striée, veine choroïdienne, veine inférieure du corps calleux — **reconstruit** en partie : les deux premières
+- Veine cérébrale interne — **reconstruit**
+- Ampoule de Galien (veine de Galien) — **reconstruit**
 - Pie-mère, arachnoïde, citerne ambiante
 - Fissure transversale du cerveau (fente de Bichat), fissure longitudinale
 
@@ -622,42 +624,42 @@ Titre dans la synthèse : « Cours 6: La région inferieure », pages 67-77.
 
 ### Absents du modèle
 
-- Pulvinar
-- Bras des collicules, lame tectale, triangle de Reil
+- Pulvinar — **reconstruit**
+- Bras des collicules, lame tectale, triangle de Reil — **reconstruit** en partie : bras du colliculus inférieur
 - Strie habénulaire
-- Commissure interhabénulaire, toile choroïdienne du 3e ventricule
-- Noyau subthalamique de Luys
-- Zona incerta
+- Commissure interhabénulaire, toile choroïdienne du 3e ventricule — **reconstruit** en partie : la commissure
+- Noyau subthalamique de Luys — **reconstruit**
+- Zona incerta — **reconstruit**
 - Champs de Forel
-- Noyaux de l'hypothalamus (latéral, pré-optique, supra-optique, paraventriculaire, dorso- et ventro-médian, arqué, du tuber, infundibulaire, mamillaires, antérieur, postérieur, dorsal)
+- Noyaux de l'hypothalamus (latéral, pré-optique, supra-optique, paraventriculaire, dorso- et ventro-médian, arqué, du tuber, infundibulaire, mamillaires, antérieur, postérieur, dorsal) — **reconstruit** en partie : tous sauf les noyaux du tuber et dorsal
 - Tuber cinereum
 - Foramen interventriculaire de Monro
-- Lame terminale
+- Lame terminale — **reconstruit**
 - Récessus supra-optique et infundibulaire du 3e ventricule
 - Faisceau longitudinal dorsal (de Schütz), faisceau médian du télencéphale, faisceau mamillo-tegmental, faisceau mamillo-thalamique (de Vicq d'Azyr)
 - Substance (formation) réticulée
 - Lames médullaires externe et interne du noyau lenticulaire
 - Fibres putamino-caudées
 - Noyaux cortico-médial, antérieur, baso-latéral de l'amygdale
-- Claustrum (avant-mur)
-- Substance noire
-- Noyaux intralaminaire et ventral antérieur du thalamus
-- Capsule interne (bras antérieur, genou, bras postérieur)
-- Capsule externe, capsule extrême
-- Faisceau pyramidal (dans la capsule interne)
+- Claustrum (avant-mur) — **reconstruit**
+- Substance noire — **reconstruit**
+- Noyaux intralaminaire et ventral antérieur du thalamus — **reconstruit**
+- Capsule interne (bras antérieur, genou, bras postérieur) — **reconstruit**
+- Capsule externe, capsule extrême — **reconstruit**
+- Faisceau pyramidal (dans la capsule interne) — **reconstruit**
 - Anse lenticulaire, faisceau lenticulaire, faisceau nigro-strié
-- Faisceaux unciné, du cingulum, longitudinal supérieur, longitudinal inférieur, occipito-frontal
-- Corona radiata et radiations thalamiques (antérieure, supérieure, inférieure, postérieure, optique, auditive, pulvinarienne)
-- Forceps mineur, tapetum
-- Adhésion interthalamique, sillon choroïdien, sillon thalamo-strié, lamina affixa
+- Faisceaux unciné, du cingulum, longitudinal supérieur, longitudinal inférieur, occipito-frontal — **reconstruit**
+- Corona radiata et radiations thalamiques (antérieure, supérieure, inférieure, postérieure, optique, auditive, pulvinarienne) — **reconstruit** en partie : corona radiata, radiations antérieure, supérieure, optique, auditive
+- Forceps mineur, tapetum — **reconstruit**
+- Adhésion interthalamique, sillon choroïdien, sillon thalamo-strié, lamina affixa — **reconstruit** en partie : adhésion interthalamique
 - Fimbria de l'hippocampe
-- Veines thalamo-striée, choroïdienne, cérébrale interne
+- Veines thalamo-striée, choroïdienne, cérébrale interne — **reconstruit**
 - Sillon de l'hippocampe
 - Éminence collatérale (éperon de Merkel)
 - Ergot de Morand (calcar avis)
 - Gyrus dentatus
 - Ruban de l'uncus (bandelette de Giacomini)
-- Insula de Reil
+- Insula de Reil — **reconstruit** en partie : le lobe de l'insula, d'un seul tenant
 
 ### Citées en passant, non retenues dans le chapitre
 
@@ -740,34 +742,34 @@ Titre dans la synthèse : « Cours 7: Anatomie interne du cerveau en coupes », 
 
 ### Absents du modèle
 
-- FIV de Monro, récessus du V3, vulve du V3 (triangle de Schwalbe), sillon hypothalamique de Monro, adhésion interthalamique
+- FIV de Monro, récessus du V3, vulve du V3 (triangle de Schwalbe), sillon hypothalamique de Monro, adhésion interthalamique — **reconstruit** en partie : adhésion interthalamique
 - Ventricule de la cloison
-- Insula de Reil
+- Insula de Reil — **reconstruit** en partie : le lobe de l'insula, d'un seul tenant
 - Sillon de l'hippocampe
 - Uncus (crochet)
 - Fissure longitudinale (FLC), fissure transversale (FTC)
-- Forceps mineur, forceps majeur, corne du corps calleux, tapetum
+- Forceps mineur, forceps majeur, corne du corps calleux, tapetum — **reconstruit**
 - Fimbria de l'hippocampe
 - Tuber cinereum
-- Claustrum (avant-mur)
-- Lames médullaires, noyau intralaminaire
-- Commissure interhabénulaire
-- Bras des collicules
-- Zona incerta, noyau subthalamique de Luys
-- Substance noire (locus niger)
+- Claustrum (avant-mur) — **reconstruit**
+- Lames médullaires, noyau intralaminaire — **reconstruit** en partie : noyau intralaminaire
+- Commissure interhabénulaire — **reconstruit**
+- Bras des collicules — **reconstruit** en partie : bras du colliculus inférieur
+- Zona incerta, noyau subthalamique de Luys — **reconstruit**
+- Substance noire (locus niger) — **reconstruit**
 - Éminence collatérale, ergot de Morand (calcar avis)
-- Gyrus dentatus, nerfs de Lancisi, ruban de l'uncus (bandelette de Giacomini)
-- Capsule interne (bras antérieur, genou, bras postérieur, segments rétro- et infra-lenticulaires)
-- Capsule externe, capsule extrême, fibres putamino-caudées
-- Faisceau pyramidal : fibres cortico-pontiques, faisceau géniculé, faisceau cortico-spinal (dans le cerveau ; seule la partie médullaire du faisceau cortico-spinal existe (cours 9))
+- Gyrus dentatus, nerfs de Lancisi, ruban de l'uncus (bandelette de Giacomini) — **reconstruit** en partie : gyrus denté et stries longitudinales
+- Capsule interne (bras antérieur, genou, bras postérieur, segments rétro- et infra-lenticulaires) — **reconstruit** en partie : les deux bras et le genou
+- Capsule externe, capsule extrême, fibres putamino-caudées — **reconstruit** en partie : les deux capsules
+- Faisceau pyramidal : fibres cortico-pontiques, faisceau géniculé, faisceau cortico-spinal (dans le cerveau ; seule la partie médullaire du faisceau cortico-spinal existe (cours 9)) — **reconstruit** en partie : un faisceau d'un seul tenant, du cortex au bulbe
 - Fibres cortico-rubriques, cortico-thalamiques
-- Radiations thalamiques antérieure et supérieure, radiation olfactive, auditive (d'Arnold), optique (de Gratiolet), pulvinarienne
-- Faisceau mamillo-thalamique de Vicq d'Azyr, faisceau médian du télencéphale
-- Faisceaux du cingulum, unciné, longitudinal supérieur (FLS), longitudinal inférieur (FLI), occipito-frontal (FOF)
-- Veine thalamo-striée, veine du plexus choroïde, veine cérébrale interne
-- Veine de Galien (grande veine du cerveau)
-- Artères striées antérieures
-- Artère choroïdienne antérieure
+- Radiations thalamiques antérieure et supérieure, radiation olfactive, auditive (d'Arnold), optique (de Gratiolet), pulvinarienne — **reconstruit** en partie : antérieure, supérieure, optique, auditive
+- Faisceau mamillo-thalamique de Vicq d'Azyr, faisceau médian du télencéphale — **reconstruit** en partie : faisceau mamillo-thalamique
+- Faisceaux du cingulum, unciné, longitudinal supérieur (FLS), longitudinal inférieur (FLI), occipito-frontal (FOF) — **reconstruit**
+- Veine thalamo-striée, veine du plexus choroïde, veine cérébrale interne — **reconstruit**
+- Veine de Galien (grande veine du cerveau) — **reconstruit**
+- Artères striées antérieures — **reconstruit**
+- Artère choroïdienne antérieure — **reconstruit**
 
 ### Citées en passant, non retenues dans le chapitre
 
@@ -827,9 +829,9 @@ Titre dans la synthèse : « Cours 8 (1): La Vascularisation du cerveau », page
 
 ### Absents du modèle
 
-- Artère choroïdienne antérieure
-- Artères striées antérieures (SA), artère de Heubner
-- Artères striées postérieures (SP)
+- Artère choroïdienne antérieure — **reconstruit**
+- Artères striées antérieures (SA), artère de Heubner — **reconstruit**
+- Artères striées postérieures (SP) — **reconstruit**
 - Artère de la lame terminale
 - Artère de l'uncus
 - Artère du lobule quadrangulaire (précunéus)
@@ -839,15 +841,15 @@ Titre dans la synthèse : « Cours 8 (1): La Vascularisation du cerveau », page
 - Artères temporales antérieure, moyenne, postérieure de l'ACP
 - Artère inférieure du corps calleux
 - Veines des circonvolutions, veines rolandiques (centrale, précentrale, préfrontale, postcentrale, pariétale, occipitale)
-- Veines centrales (striées), veine choroïdienne
-- Veine cérébrale interne, grande veine de Galien
+- Veines centrales (striées), veine choroïdienne — **reconstruit** en partie : veine choroïdienne
+- Veine cérébrale interne, grande veine de Galien — **reconstruit**
 - Veine sylvienne (veine cérébrale moyenne)
 - Veines de Trolard et de Labbé
-- Veine basale de Rosenthal, veines cérébrales antérieures, veine communicante antérieure
+- Veine basale de Rosenthal, veines cérébrales antérieures, veine communicante antérieure — **reconstruit** en partie : veine basale
 - Veines pédonculaires et colliculaires
 - Polygone veineux de Trolard (aucune des veines qui le forment n'existe)
 - Veines émissaires
-- Tuber cinereum, espace perforé postérieur, uncus, capsule interne, limen de l'insula
+- Tuber cinereum, espace perforé postérieur, uncus, capsule interne, limen de l'insula — **reconstruit** en partie : capsule interne
 
 ### Citées en passant, non retenues dans le chapitre
 
@@ -919,7 +921,7 @@ Titre dans la synthèse : « Cours 8 (2): L'étage infratentoriel », pages 97-1
 - Cavum trigéminal de Meckel
 - Ligament intrajugulaire
 - Veine pétreuse de Dandy
-- Pédoncules cérébelleux inférieurs
+- Pédoncules cérébelleux inférieurs — **reconstruit**
 - Valvule de Vieussens
 - Fissure transverse de Bichat
 - Rameau méningé du nerf IV
@@ -1043,7 +1045,7 @@ Titre dans la synthèse : « Description du tronc cérébral en vue antérieure 
 - Espace perforé postérieur
 - Gouttière basilaire
 - Fosse trigéminale
-- Pédoncule cérébelleux moyen
+- Pédoncule cérébelleux moyen — **reconstruit**
 - Décussation des pyramides
 - Trou borgne (foramen caecum) du bulbe
 - Fossettes supra-olivaire et rétro-olivaire
@@ -1052,11 +1054,11 @@ Titre dans la synthèse : « Description du tronc cérébral en vue antérieure 
 - Racines supérieure (médullaire) et inférieure (spinale) du XI
 - Racines du premier nerf cervical (C1)
 - Artère auditive interne, artère de la fossette, artère trigéminale, artère pédonculaire
-- Artère de la lame tectale, artères striées postérieures, artères choroïdiennes
+- Artère de la lame tectale, artères striées postérieures, artères choroïdiennes — **reconstruit** en partie : artères striées postérieures
 - Lame tectale, sillon cruciforme
-- Bras des collicules
-- Pulvinar
-- Pédoncule cérébelleux inférieur (corps restiforme)
+- Bras des collicules — **reconstruit** en partie : bras du colliculus inférieur
+- Pulvinar — **reconstruit**
+- Pédoncule cérébelleux inférieur (corps restiforme) — **reconstruit**
 - Voile médullaire supérieur (valvule de Vieussens) et son frein
 - Triangle de Reil, sillon latéral du mésencéphale (isthme du rhombencéphale)
 - Obex (verrou)
@@ -1072,17 +1074,17 @@ Titre dans la synthèse : « Description du tronc cérébral en vue antérieure 
 - Noyau olivaire principal, noyaux olivaires accessoires médial et dorsal (le modèle n'a qu'une pièce « Olive »)
 - Noyaux du pont
 - Noyau du corps trapézoïde
-- Substance noire (locus niger de Soemmering)
+- Substance noire (locus niger de Soemmering) — **reconstruit**
 - Substance grise périaqueducale
 - Formations réticulées médiale et latérale
-- Faisceau pyramidal : fibres cortico-nucléaires, cortico-spinales, cortico-pontiques (dans le tronc cérébral ; voir la partie médullaire plus bas)
+- Faisceau pyramidal : fibres cortico-nucléaires, cortico-spinales, cortico-pontiques (dans le tronc cérébral ; voir la partie médullaire plus bas) — **reconstruit** en partie : un faisceau d'un seul tenant, du cortex au bulbe
 - Ruban de Reil médian (RRM) et latéral (RRL), voie quinto-thalamique
 - Faisceaux longitudinal postérieur (FLP), longitudinal dorsal (de Schütz), central de la calotte (FCC)
 - Faisceau olivo-spinal
 - Décussations (pyramides, voies sensitives, PCM, voies auditives, PCS de Wernekink, tectospinale de Meynert, rubrospinale de Forel)
 - Substance gélatineuse de Rolando, commissure grise
 - Tuber cinereum
-- Capsule interne
+- Capsule interne — **reconstruit**
 
 ### Citées en passant, non retenues dans le chapitre
 
@@ -1177,27 +1179,27 @@ Titre dans la synthèse : « Cours 10: Description du cervelet », pages 118-130
 - Tubercule (du vermis) (aucun segment du vermis ne lui correspond entre tuber et pyramide)
 - Sillon circonférentiel de Vicq d'Azir, sillons précentral, postcentral, transverse supérieur, circonférentiel supérieur
 - Incisures antérieure et postérieure du cervelet
-- Pédoncules cérébelleux moyen et inférieur (corps restiforme)
+- Pédoncules cérébelleux moyen et inférieur (corps restiforme) — **reconstruit**
 - Décussation des PCS (de Wernekink)
 - Valvule de Vieussens (voile médullaire supérieur) et son frein
 - Valvule de Tarin (voile médullaire inférieur)
 - Faux du cervelet
 - Arbre de vie, cortex cérébelleux
-- Noyau du toit (fastigial)
-- Noyaux globuleux et emboliforme
-- Noyau denté (olive cérébelleuse)
-- Bras des collicules, lame tectale, triangle de Reil, sillon cruciforme
+- Noyau du toit (fastigial) — **reconstruit**
+- Noyaux globuleux et emboliforme — **reconstruit**
+- Noyau denté (olive cérébelleuse) — **reconstruit**
+- Bras des collicules, lame tectale, triangle de Reil, sillon cruciforme — **reconstruit** en partie : bras du colliculus inférieur
 - Gouttière basilaire
-- Substance noire
+- Substance noire — **reconstruit**
 - Cornes du V4, foramens de Magendie et de Luschka, obex, toile choroïdienne, stries médullaires, aile blanche, aile grise, collicule facial
 - Plexus choroïdes du V4 (le maillage des plexus choroïdes ne couvre que les ventricules latéraux et le V3)
 - Stries acoustiques
 - Artère de la fossette, artère trigéminale, artère auditive interne, rameau méningé postérieur
-- Artères striées postérieures, choroïdiennes postéro-latérale, postéro-médiale et inférieure, artère de la lame tectale
+- Artères striées postérieures, choroïdiennes postéro-latérale, postéro-médiale et inférieure, artère de la lame tectale — **reconstruit** en partie : artères striées postérieures
 - Artère auriculaire postérieure
 - Plexus vertébral interne
-- Veines cérébrales internes, choroïdienne, thalamo-striée, du septum pellucidum, inférieure du corps calleux
-- Ampoule de Galien, veine colliculaire, veine basilaire de Rosenthal, veines cérébrales moyenne et antérieure
+- Veines cérébrales internes, choroïdienne, thalamo-striée, du septum pellucidum, inférieure du corps calleux — **reconstruit** en partie : toutes sauf la veine inférieure du corps calleux
+- Ampoule de Galien, veine colliculaire, veine basilaire de Rosenthal, veines cérébrales moyenne et antérieure — **reconstruit** en partie : ampoule de Galien et veine basilaire
 - Veines supérieure et inférieure du vermis
 - Veine pétreuse de Dandy
 - Veines émissaires, veine mastoïdienne
@@ -1294,7 +1296,7 @@ Seules des structures citées par ces cours ont été touchées. Les autres « m
 
 ## Correspondances incertaines
 
-- **Opercule rolandique.** Le maillage « Insula (Subcentral gyrus and ant. and post. sulci*) » n'est pas le cortex insulaire : il affleure à la face latérale, au pied du sillon central. C'est le gyrus subcentral, rattaché au « pli de passage fronto-pariétal » du cours 4. Le cortex de l'insula lui-même n'existe pas.
+- **Opercule rolandique.** Le maillage « Insula (Subcentral gyrus and ant. and post. sulci*) » n'est pas le cortex insulaire : il affleure à la face latérale, au pied du sillon central. C'est le gyrus subcentral, rattaché au « pli de passage fronto-pariétal » du cours 4. Le cortex de l'insula, absent du modèle, est maintenant reconstruit d'un seul tenant (« Lobe de l'insula »).
 - **Sillons et gyri temporaux.** Le cours appelle « sillon temporal moyen » ce que l'atlas nomme sillon temporal inférieur, et « sillon temporal inférieur » le sillon occipito-temporal (partie latérale). T1 = gyrus temporal supérieur (partie latérale), T2 = gyrus temporal moyen, T3 = gyrus temporal inférieur, T4 = gyrus occipito-temporal latéral, T5 = gyrus parahippocampique.
 - **Gyri frontaux, pariétaux et occipitaux.** F3 = parties orbitaire, triangulaire et operculaire du gyrus frontal inférieur ; F4 = gyrus précentral ; P1 = lobule pariétal supérieur ; P2 = gyri supramarginal et angulaire ; P3 = gyrus postcentral ; P4 = précunéus ; O1 = gyri occipitaux supérieurs ; O2 = gyrus occipital moyen ; O3 = gyrus et sillon occipitaux inférieurs ; O5 = gyrus lingual ; O6 = cunéus. Le sillon de Hervé est rattaché aux sillons orbitaires en H.
 - **Sillon occipital transverse.** Rattaché par le nom seulement.

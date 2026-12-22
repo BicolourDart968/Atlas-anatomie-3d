@@ -17,8 +17,8 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 | `vendor/three.bundle.js` | three.js r170 + OrbitControls, GLTFLoader, DRACOLoader, three-mesh-bvh, minifiés tels que sortis d'esbuild. Ne pas modifier ni remplacer ; `app.js` importe ses classes sous des alias lisibles (`C as Vector3`…). |
 | `draco/` | Décodeur Draco (JS). |
 | `models/`, `lite/` | Modèles glTF+Draco encodés en base64 dans du JSON, un fichier par couche ou morceau. `models/` = qualité Détaillée, `lite/` = Fluide. **Ne jamais les modifier.** |
-| `data/` | `index.json` (structures, noms, groupes, repères), `facts.json`, `attach.json`, `cours.json`, `desc/<couche>.json`, `fiches/<desc>.json`, `reliefs*.json`, `trajets.json`, `mouvements.json`, `cas.json` (écrit par `node outils/cas.mjs <dossier>`, format en tête de l'outil), `ajouts.json` (structures ajoutées, fichier produit), `versions.json` (écrit par `node outils/versions.mjs`, jamais à la main). |
-| `outils/` | Outils hors navigateur : `smoke.mjs` (test de non-régression), générateurs Python/Node (reliefs, méninges, attaches, trajets), structures ajoutées (`ajouts/`, `ajouts*.mjs`), mouvements par région (`mouvements/`, `mouvements.mjs`), chapitres de quiz (`themes.cjs`). `outils/package.json` ne sert qu'aux outils. |
+| `data/` | `index.json` (structures, noms, groupes, repères), `facts.json`, `attach.json`, `cours.json`, `desc/<couche>.json`, `fiches/<desc>.json`, `reliefs*.json`, `trajets.json` puis `hors-os.json` (déplacements des nerfs et vaisseaux), `mouvements.json`, `cas.json` (écrit par `node outils/cas.mjs <dossier>`, format en tête de l'outil), `ajouts.json` (structures ajoutées, fichier produit), `versions.json` (écrit par `node outils/versions.mjs`, jamais à la main). |
+| `outils/` | Outils hors navigateur : `smoke.mjs` (test de non-régression), générateurs Python/Node (reliefs, méninges, attaches, trajets, hors-os), structures ajoutées (`ajouts/`, `ajouts*.mjs`), mouvements par région (`mouvements/`, `mouvements.mjs`), chapitres de quiz (`themes.cjs`). `outils/package.json` ne sert qu'aux outils. |
 
 ## Glossaire des données (dans `app.js`)
 
@@ -58,7 +58,9 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 - Mouvement (section `// ---- Motion mode`) : `enterMotion`, `leaveMotion`, `motionSelect`, `motionBuild`, `motionSeek`, `motionIntersect`, `motionSegments`, `motionSkin`, `motionMenuBuild` (menu replié par région), `motionRolesOf`. Quiz Mouvements : `motionQuizStart` (score dans `quizState`).
 - Structures ajoutées (`// ---- Added structures`) : `addedMerge`, `addedBuild`, `addedColor`. `?ajouts=cou,tronc` dans l'URL lit les sources de ces régions, `?ajouts=` n'en charge aucune.
 - Vue éclatée : `explodeSet(k)` (curseur « Écarter » sous le compteur de masqués ; remis à 0 dès qu'on masque ou réaffiche, pas de sélection au tap tant que k > 0).
-- Neuroanatomie : `toggleBrain`, `leaveBrain`, `brainKeep` (filtre de `isShown`).
+- Neuroanatomie : `toggleBrain`, `leaveBrain`, `brainKeep` (filtre de `isShown`). Lobes : `lobeSet(lobes, côtés, en place)`, `lobeList`, `LOBE_OF` (sillons entre deux lobes).
+- Étude du SNC (dans le mode cerveau) : `studyOpen(thème)`, `studyShow(ensemble)`, `studyNear(i)` (structure et voisines), `neuroSheet` (rapports dans la fiche) ; textes et thèmes dans `data/neuro.json` (liens `[nom anglais|texte]`), voisines dans `data/neuro-voisins.json` (généré par `outils/snc/voisins.py`). Coupes : `cutOpen(axe, position)`, `cutDraw` (section remplie, refaite par `updateChunks`), `cutPick`, `cutClose`.
+- Structures reconstruites (`atlasIndex.snc.structs <= i.i < atlasIndex.snc.end` ; les structures d'`ajouts.json` viennent après) : `data/snc.json`, `data/snc-vaisseaux.json` et la fin de `data/index.json`, écrits par `outils/snc/generer.py` ; relancer ensuite `voisins.py`.
 - `window.atlas` expose de quoi tester depuis la console ou Playwright (`S`, `SYS`, `select`, `setSystem`, `startQuiz`, `startExam`, `quiz`, `review`, `cases`, `camera`, `controls`, `motion` {`ready`, `state`, `enter`, `leave`, `select`, `seek` (met en pause)}…).
 
 ## Règles
