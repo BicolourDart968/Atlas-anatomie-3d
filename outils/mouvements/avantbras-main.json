@@ -6,7 +6,7 @@
    "fr": "Pronation",
    "articulation": "Radio-ulnaires proximale et distale",
    "amplitude": [0, 135],
-   "phases": [["Tourner la paume en arrière", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "phases": [["Tourner la main", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
    "segments": [
     {"os": ["Radius.l", "Main"], "axe": {"de": [0.2385, 1.086, -0.0305], "a": [0.2475, 0.866, 0.0155]}, "torsion": true}
    ],

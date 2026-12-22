@@ -41,7 +41,7 @@ en cours.
 | `id` | Unique dans tout l'atlas. Préfixe conseillé : l'articulation (`doigt-`, `cou-`…). |
 | `zone` | Rubrique du menu, une des `zones` de `data/mouvements.json`. |
 | `amplitude` | Angle au début et à la fin, en degrés. `unite` remplace « ° » si besoin. |
-| `phases` | Nom et durée ; la somme fait 1. La première va d'un bout à l'autre, la dernière revient. |
+| `phases` | Nom et durée ; la somme fait 1. Nom court : au-delà de 16 lettres environ, il est coupé sur téléphone. La première va d'un bout à l'autre, la dernière revient. |
 | `region` | Groupes dont les muscles sont affichés (noms anglais de `index.json`). Le squelette entier est toujours là. |
 | `moteurs`, `synergistes`, `antagonistes` | Identifiants de muscles, avec `.l`. 23 au plus en tout (une paire gauche et droite compte pour un). |
 | `bilateral` | `true` pour un mouvement médian (rachis, mandibule) : les muscles droits sont gardés. Il faut alors nommer `.l` **et** `.r`. |
