@@ -524,6 +524,70 @@
           {"avec": "Superior laryngeal nerve", "max": 5}
         ]
       }
+    },
+    {
+      "id": "Lingual artery",
+      "fr": "Artère linguale",
+      "la": "Arteria lingualis",
+      "couche": "arteries",
+      "groupe": "Systemic arteries",
+      "formes": [
+        {
+          "tube": [
+            [33.7, 1512.8, 4.1, 1.4],
+            [31.1, 1513.5, 8.4],
+            [28.1, 1513.4, 11.8],
+            [22.9, 1512.2, 15.7],
+            [20.6, 1511.7, 17.9],
+            [19.2, 1512.5, 20.9],
+            [18.2, 1514.2, 24.5],
+            [16.9, 1514.9, 28.5],
+            [13.2, 1514.9, 32.5],
+            [11.4, 1515.2, 36.3],
+            [9.5, 1515.2, 43.6],
+            [7.8, 1518, 52],
+            [8, 1520.6, 55.8, 0.9],
+            [8.1, 1524.8, 59.4],
+            [7.7, 1527.2, 63.4],
+            [6, 1533.5, 73, 0.7]
+          ],
+          "r": 1.2
+        },
+        {
+          "tube": [
+            [7.8, 1518, 52],
+            [10.3, 1516.9, 57],
+            [10, 1514, 64]
+          ],
+          "r": 0.6
+        }
+      ],
+      "fiche": {
+        "from": "Artère carotide externe, au niveau de la grande corne de l'os hyoïde",
+        "course": "Forme une boucle au-dessus de la grande corne de l'os hyoïde, passe sous les muscles digastrique et stylo-hyoïdien, puis en dedans du muscle hyo-glosse, qui la sépare du nerf hypoglosse. Elle finit sinueuse dans la langue, jusqu'à la pointe.",
+        "branches": "Artères dorsales de la langue, artère sublinguale, artère profonde de la langue (terminale)",
+        "supplies": ["Tongue", "Sublingual gland"],
+        "clinical": "Une plaie de la face inférieure de la langue saigne beaucoup. L'artère se lie au-dessus de la grande corne de l'os hyoïde."
+      },
+      "mesure": {
+        "bouts": [
+          ["External carotid artery", "Tongue"],
+          [
+            "#0",
+            {
+              "a": "Sublingual gland",
+              "max": 3
+            }
+          ]
+        ],
+        "traverse": ["Tongue", "Genioglossus muscle", "Hyoglossus muscle"],
+        "rapports": [
+          {"avec": "Hyoid bone", "cote": "sup", "de": 0.2, "a": 0.55, "max": 8},
+          {"avec": "Hyoglossus muscle", "cote": "med", "de": 0.55, "a": 0.75, "max": 3},
+          {"avec": "Genioglossus muscle", "cote": "lat", "de": 0.55, "a": 0.66, "max": 3},
+          {"avec": "Hypoglossal nerve (XII)", "max": 8}
+        ]
+      }
     }
   ]
 }
