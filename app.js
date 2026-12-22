@@ -7837,7 +7837,6 @@ async function reviewNext() {
   }
   let i = quizCandidates(),
     t = i.find((u) => u[0].n === q.n),
-    was = quizState.mode,
     mode = reviewKind(q, !!t);
   if (!mode) return reviewNext();
   review.cur = q;
@@ -7848,8 +7847,8 @@ async function reviewNext() {
   $("#qReveal").hidden = mode !== "find";
   if (mode === "fiche") return askFiche(courseFiches, courseFiches.find((f) => f.k === q.n));
   askQuestion(i, t);
-  // The last question has zoomed on its structure: step back to look for the next one.
-  if (mode === "find" && (was !== "find" || !quizState.total)) {
+  // The last question, or its answer, may have zoomed on its structure: step back to look for the next one.
+  if (mode === "find") {
     let r = unionBoxes(layers[q.sys].structs).getBoundingSphere(new Sphere()).radius;
     if (r < 0.4) frameStructures(layers[q.sys].structs, 1);
     else frameWholeBody();
