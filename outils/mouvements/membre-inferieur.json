@@ -22,6 +22,42 @@
    "moteurs": ["Gluteus maximus muscle.l", "Long head of biceps femoris.l", "Semitendinosus muscle.l", "Semimembranosus muscle.l"],
    "synergistes": ["Adductor magnus.l"],
    "antagonistes": ["Psoas major.l", "Iliacus muscle.l", "Rectus femoris muscle.l"]
+  },
+  {
+   "id": "hanche-abduction",
+   "zone": "Hanche",
+   "fr": "Abduction de la hanche",
+   "articulation": "Hanche",
+   "amplitude": [0, 40],
+   "phases": [["Écarter", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Membre inférieur libre"], "axe": {"centre": [0.0826, 0.8591, -0.0058], "direction": [0, 0, 1]}}
+   ],
+   "region": ["Muscles of lower limb"],
+   "cadre": 0.45,
+   "vue": [0, 0.1, 1],
+   "terminaisons": {"Tensor fasciae latae.l": "Tubercle of iliotibial tract"},
+   "moteurs": ["Gluteus medius muscle.l"],
+   "synergistes": ["Gluteus minimus muscle.l", "Tensor fasciae latae.l", "Piriformis muscle.l", "Sartorius muscle.l"],
+   "antagonistes": ["Adductor longus.l", "Adductor brevis.l", "Adductor magnus.l", "Pectineus muscle.l", "Gracilis muscle.l"]
+  },
+  {
+   "id": "hanche-adduction",
+   "zone": "Hanche",
+   "fr": "Adduction de la hanche",
+   "articulation": "Hanche",
+   "amplitude": [40, 0],
+   "phases": [["Rapprocher", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Membre inférieur libre"], "axe": {"centre": [0.0826, 0.8591, -0.0058], "direction": [0, 0, 1]}}
+   ],
+   "region": ["Muscles of lower limb"],
+   "cadre": 0.45,
+   "vue": [0, 0.1, 1],
+   "terminaisons": {"Tensor fasciae latae.l": "Tubercle of iliotibial tract"},
+   "moteurs": ["Adductor longus.l", "Adductor magnus.l"],
+   "synergistes": ["Adductor brevis.l", "Pectineus muscle.l", "Gracilis muscle.l"],
+   "antagonistes": ["Gluteus medius muscle.l", "Gluteus minimus muscle.l", "Tensor fasciae latae.l"]
   }
  ]
 }
