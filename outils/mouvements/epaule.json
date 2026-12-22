@@ -10,7 +10,7 @@
    "zone": "Épaule",
    "fr": "Extension de l'épaule",
    "articulation": "Scapulo-humérale",
-   "amplitude": [-60, 40],
+   "amplitude": [-60, 30],
    "phases": [["Reculer le bras", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
    "os": ["Humerus.l", "Radius.l", "Ulna.l", "Main"],
    "axe": {"centre": [0.1674, 1.3816, -0.0268], "direction": [1, 0, 0]},
