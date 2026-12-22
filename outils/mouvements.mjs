@@ -50,7 +50,7 @@ function staticErrors(mv, base, lists) {
   else { mv.os.forEach(bone); axis(mv.axe); }
   (mv.fixes || []).forEach(flesh);
   for (const g of mv.region) if (!groups.has(g)) err.push(`groupe inconnu dans region : ${g}`);
-  const all = [...mv.moteurs, ...mv.synergistes, ...mv.antagonistes, ...(mv.aussi || [])];
+  const all = [...mv.moteurs, ...mv.synergistes, ...mv.antagonistes, ...(mv.aussi || []), ...(mv.discute || [])];
   for (const m of all) if (!ids.has(m)) err.push(`muscle inconnu : ${m}`);
   for (const m of new Set(all)) if (all.filter((x) => x === m).length > 1) err.push(`muscle dans deux rôles : ${m}`);
   for (const m of mv.tendus || []) if (!ids.has(m) || !attach[m]) err.push(`tendus : muscle inconnu ou absent d'attach.json ${m}`);

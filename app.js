@@ -8045,9 +8045,11 @@ function motionQuizPanel() {
     main.append(btns);
     motionQuizCount();
   } else {
-    main.append(createEl("p", "mvprompt", `Quel mouvement fait ce muscle : ${displayName(q.target.st.n)} ?`));
-    let others = motion.defs.filter((d) => d !== q.mv && !motionRolesOf(q.target.st).some(([m]) => m === d));
-    let opts = shuffle([q.mv, ...shuffle(others).slice(0, 3)]),
+    main.append(createEl("p", "mvprompt", `Quel mouvement fait ce muscle : ${q.mv.bilateral ? structureLabel(q.target.st) : displayName(q.target.st.n)} ?`));
+    let others = motion.defs.filter((d) => d !== q.mv && !d.discute?.includes(q.target.st.id) && !motionRolesOf(q.target.st).some(([m]) => m === d));
+    // Two wrong answers from the same region of the body: the eye against the hip would be no question at all.
+    let near = shuffle(others.filter((d) => d.zone === q.mv.zone)).slice(0, 2);
+    let opts = shuffle([q.mv, ...new Set([...near, ...shuffle(others)])].slice(0, 4)),
       box = createEl("div", "mvchoices");
     for (let d of opts) {
       let c = createEl("button", "btn", d.fr);
@@ -8107,6 +8109,8 @@ function motionQuizTap(st) {
     toast(`Bonus : ${displayName(st.n)} aide ce mouvement (synergiste).`, 1800);
   } else if (q.mv.aussi?.includes(st.id)) {
     toast(`${displayName(st.n)} y participe aussi, mais n'est pas compté ici.`, 2500);
+  } else if (q.mv.discute?.includes(st.id)) {
+    toast(`${displayName(st.n)} : rôle faible ou discuté, il n'est pas compté ici.`, 2500);
   } else {
     q.errors++;
     toast(`Non, ceci est : ${structureLabel(st)}`);

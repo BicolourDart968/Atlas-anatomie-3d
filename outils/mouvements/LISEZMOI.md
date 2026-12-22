@@ -45,6 +45,7 @@ en cours.
 | `region` | Groupes dont les muscles sont affichés (noms anglais de `index.json`). Le squelette entier est toujours là, et un muscle listé est toujours montré : ne donner un groupe que pour le contexte (`Muscles of neck` amène le platysma, qui cache tout le cou). `[]` = les muscles listés seuls. |
 | `moteurs`, `synergistes`, `antagonistes` | Identifiants de muscles, avec `.l`. 23 au plus en tout (une paire gauche et droite compte pour un). |
 | `aussi` | Muscles qui font aussi ce mouvement mais ne sont ni colorés ni mesurés : caché dessous, ou longueur sans variation dans le modèle. La fiche du muscle cite le mouvement (« aide ») et le quiz ne compte pas ce muscle comme une erreur, ni ce mouvement comme une fausse réponse. |
+| `discute` | Muscles dont le rôle est faible, ou contredit d'une source à l'autre (long extenseur des orteils, inversion ou éversion) : ni cités dans la fiche, ni comptés au quiz, ni proposés comme fausse réponse. |
 | `bilateral` | `true` pour un mouvement médian (rachis, mandibule) : les muscles droits sont gardés. Il faut alors nommer `.l` **et** `.r`. |
 | `terminaisons`, `origines` | Bouts d'un muscle quand ceux de `attach.json` ne vont pas : nom de repère, `[x, y, z]` (ramené sur l'os), `{"os": id, "vers": …}` sommet extrême, ou `{"os": id}` le point du muscle le plus proche de cet os. |
 | `droits` | Muscles dont la longueur se mesure en ligne droite (voir plus bas). |
@@ -88,8 +89,8 @@ les deux premières sont livrées ; les autres ont servi à éprouver le moteur 
   obliques demandent leurs deux bouts (côtes et os coxal).
 - **Hanche, rotation médiale** : centre `[0.0826, 0.8591, -0.0058]`, direction `[-0.0063, -0.4132, -0.0267]`, 35° : écart 0,5 mm.
 - **Épaule** (`epaule.json`) : le centre de la tête humérale est `[0.1674, 1.3816, -0.0268]` (sphère de 22,9 mm ajustée sur la surface
-  articulaire, à 0,4 mm près). Écart de 0,3 à 1,1 mm, aucune pénétration. Le centre `[0.1492, 1.3683, -0.0376]` de la flexion et de
-  l'abduction d'origine est sur la glène, 25 mm trop en dedans. Pour un mouvement qui plie le bras à l'épaule, l'ancien format (`os`,
+  articulaire, à 0,4 mm près). Écart de 0,3 à 1,1 mm, aucune pénétration. La flexion et
+  l'abduction d'origine tournent autour du même centre. Pour un mouvement qui plie le bras à l'épaule, l'ancien format (`os`,
   `axe`) est plus propre que les segments : le biceps et l'avant-bras, près des côtes au repos, n'y sont pas retenus par elles.
 - **Scapula** (`epaule.json`) : la clavicule tourne autour de `[0.0145, 1.3989, 0.0328]`, la scapula autour de `[0.1504, 1.4167, -0.0349]`
   en sens inverse pour l'élévation (−0,7), presque avec elle pour la protraction (0,1), avec `direct`, `chair` et `fixes`.
