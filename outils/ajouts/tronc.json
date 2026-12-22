@@ -736,6 +736,42 @@
           {"avec": "Femoral artery", "cote": "ant", "max": 12, "de": 0.6}
         ]
       }
+    },
+    {
+      "id": "Suprarenal vein",
+      "fr": "Veine surrénale",
+      "la": "Vena suprarenalis",
+      "couche": "veins",
+      "groupe": "Systemic veins",
+      "formes": [
+        {
+          "tube": [
+            [30.8, 1143, -16.4],
+            [30.8, 1139, -10.9],
+            [30.5, 1135, -5.5],
+            [29.9, 1130.9, -0.1],
+            [28.8, 1126.9, 5.2],
+            [27.5, 1122.8, 10.4],
+            [25.7, 1118.4, 15.2],
+            [23, 1113.5, 19]
+          ],
+          "r": 1.3
+        }
+      ],
+      "droite": {
+        "formes": [{"tube": [[-34, 1152.3, -3.8], [-30, 1153.7, 0.2], [-25.8, 1155, 3.9], [-21.5, 1156.3, 7.5], [-17, 1157.5, 11]], "r": 1.4}],
+        "mesure": {
+          "bouts": [["Suprarenal gland", "Inferior vena cava (abdominal part)"]],
+          "rapports": [{"avec": "Diaphragm", "cote": "ant", "max": 8}]
+        }
+      },
+      "fiche": {
+        "from": ["Suprarenal gland"],
+        "course": "Une seule veine par glande. La droite, très courte, va droit à la veine cave inférieure ; la gauche descend jusqu'à la veine rénale gauche.",
+        "into": ["Inferior vena cava (abdominal part)", "Left renal vein"],
+        "clinical": "Pendant l'ablation de la surrénale droite, cette veine courte et large saigne facilement."
+      },
+      "mesure": {"bouts": [["Suprarenal gland", "Left renal vein"]], "rapports": [{"avec": "Left renal artery", "cote": "ant", "max": 10}]}
     }
   ]
 }
