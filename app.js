@@ -7409,6 +7409,9 @@ function motionPanel() {
   // One row for the left and right muscles of a bilateral movement when both have the same role.
   let twin = (m, x) => x.st.n === m.st.n && x.role === m.role;
   b.rows = b.muscles.filter((m, i) => b.muscles.findIndex((x) => twin(m, x)) === i);
+  // Prime movers first: on a phone only six rows show without scrolling.
+  let rank = (m) => Object.keys(MV_ROLES).indexOf(m.role);
+  b.rows.sort((x, y) => rank(x) - rank(y));
   for (let m of b.rows) {
     let r = createEl("button", "mvrow"),
       dot = createEl("span", "dot"),
