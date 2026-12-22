@@ -15,10 +15,10 @@
             [22, 1530.1, 3.5],
             [22.1, 1518.1, 3.8],
             [22.9, 1509, 3.2],
-            [22.5, 1504.8, 4.9],
-            [19.9, 1497.3, 10.6],
-            [15.4, 1494.1, 11.4],
-            [14.2, 1490, 11.5]
+            [23.3, 1504.8, 4.4],
+            [20.8, 1498.6, 9.6],
+            [16.4, 1496.2, 11.3],
+            [14.2, 1492.6, 11.6]
           ],
           "r": 0.8
         },
@@ -69,9 +69,15 @@
         {
           "tube": [
             [15.1, 1366.8, 1.9],
-            [13.4, 1368.5, -3.7],
-            [12, 1372.1, -8.6],
-            [9.7, 1376.7, -13.8],
+            [19.4, 1364.8, 4.4],
+            [23.6, 1363.4, 5],
+            [26.7, 1363, 4.2],
+            [28.4, 1363.3, 1.4],
+            [27.8, 1364.5, -2.4],
+            [24.6, 1366.3, -5.3],
+            [18.5, 1368.8, -7.2],
+            [13, 1371.6, -8.2],
+            [9.9, 1376.5, -13.6],
             [8.3, 1380.8, -15.3],
             [9, 1390.9, -12.8],
             [9.7, 1408.7, -7.3],
@@ -121,7 +127,7 @@
       },
       "fiche": {
         "from": "Nerf vague (X) : dans le thorax à gauche, à la base du cou à droite",
-        "course": "À gauche, il naît au bord inférieur de l'arc de l'aorte, passe dessous puis derrière. À droite, il contourne par en dessous l'artère subclavière. Les deux remontent dans l'angle entre la trachée et l'œsophage, en arrière de la glande thyroïde, et entrent dans le larynx derrière l'articulation crico-thyroïdienne.",
+        "course": "À gauche, il naît au bord inférieur de l'arc de l'aorte, contourne le ligament artériel par la gauche puis en arrière, et passe sous l'arc. À droite, il contourne par en dessous l'artère subclavière. Les deux remontent dans l'angle entre la trachée et l'œsophage, en arrière de la glande thyroïde, et entrent dans le larynx derrière l'articulation crico-thyroïdienne.",
         "motor": "Tous les muscles propres du larynx sauf le crico-thyroïdien",
         "sensory": "Muqueuse du larynx sous les plis vocaux, trachée et œsophage cervicaux",
         "muscles": ["Posterior crico-arytenoid muscle", "Lateral crico-arytenoid muscle"],
@@ -136,13 +142,14 @@
         ],
         "traverse": ["Inferior pharyngeal constrictor", "Palatopharyngeus muscle"],
         "rapports": [
-          {"avec": "Aortic arch", "cote": "inf", "de": 0, "a": 0.14, "max": 4},
-          {"avec": "Trachea", "de": 0.2, "a": 0.8, "max": 5, "part": 0.8},
-          {"avec": "Oesophagus", "de": 0.2, "a": 0.9, "max": 5, "part": 0.8},
+          {"avec": "Aortic arch", "cote": "inf", "de": 0.1, "a": 0.27, "max": 6},
+          {"avec": "Trachea", "de": 0.36, "a": 0.84, "max": 5, "part": 0.8},
+          {"avec": "Oesophagus", "de": 0.36, "a": 0.92, "max": 5, "part": 0.8},
           {"avec": "Thyroid gland", "de": 0.6, "a": 1, "max": 3}
-        ]
+        ],
+        "angle_max": 50
       },
-      "note": "Le nerf vague du modèle traverse l'arc de l'aorte à gauche et passe en arrière de l'artère subclavière à droite, alors qu'il croise les deux en avant. Le récurrent en part sous l'arc à gauche, au-dessus de l'artère à droite, où il la contourne par l'avant puis par le dessous."
+      "note": "Le nerf vague du modèle traverse l'arc de l'aorte à gauche et passe en arrière de l'artère subclavière à droite, alors qu'il croise les deux en avant. Le récurrent en part sous l'arc à gauche, où le vague ressort à droite du ligament artériel (région tronc) : il passe devant ce ligament pour le contourner par la gauche puis l'arrière. À droite, il part au-dessus de l'artère et la contourne par l'avant puis par le dessous."
     },
     {
       "id": "Greater occipital nerve",
@@ -487,11 +494,11 @@
         },
         {
           "tube": [
-            [25.4, 1496, 4.4],
-            [22.8, 1497.4, 7.6],
-            [20.2, 1497.3, 11.4],
-            [17.4, 1495.6, 12.9],
-            [14.6, 1493.6, 12.6]
+            [23.6, 1493.2, 6.8],
+            [22.3, 1494, 9.6],
+            [19.9, 1494.3, 12],
+            [17, 1493, 13.2],
+            [14.5, 1490.8, 12.7]
           ],
           "r": 0.6
         }
@@ -499,7 +506,7 @@
       "fiche": {
         "from": "Artère carotide externe : première branche antérieure, juste au-dessus de la bifurcation carotidienne",
         "course": "Se dirige en avant et en dedans, puis descend jusqu'au pôle supérieur de la glande thyroïde, près du rameau externe du nerf laryngé supérieur. Elle suit ensuite le bord antérieur du lobe vers l'isthme.",
-        "branches": "Artère laryngée supérieure, qui entre dans le larynx avec le rameau interne du nerf laryngé supérieur ; rameaux glandulaires",
+        "branches": "Artère laryngée supérieure, qui entre dans le larynx juste sous le rameau interne du nerf laryngé supérieur ; rameaux glandulaires",
         "supplies": ["Thyroid gland"],
         "clinical": "On la lie au ras de la glande pendant une thyroïdectomie, pour épargner le rameau externe du nerf laryngé supérieur."
       },
@@ -521,7 +528,8 @@
             "a": 1,
             "max": 12
           },
-          {"avec": "Superior laryngeal nerve", "max": 5}
+          {"avec": "Superior laryngeal nerve", "max": 5},
+          {"avec": "Superior laryngeal nerve", "forme": 1, "cote": "inf", "de": 0.4, "a": 0.8, "max": 6}
         ]
       }
     },
