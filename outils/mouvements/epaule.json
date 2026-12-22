@@ -1,0 +1,267 @@
+{
+ "listes": {
+  "Chair de l'avant-bras et de la main": ["Anterior compartment of forearm", "Posterior compartment of forearm", "Muscles of hand", "Tendon sheaths of upper limb"],
+  "Chair portée par la scapula": ["Rotator cuff muscles", "Teres major muscle.l", "Acromial part of deltoid muscle.l", "Scapular spinal part of deltoid muscle.l", "Anterior compartment of arm", "Posterior compartment of arm", "Bursae of upper limb", "Chair de l'avant-bras et de la main"],
+  "Muscles propres du thorax": ["External intercostal muscles.l", "Internal intercostal muscles.l", "Innermost intercostal muscles.l", "Transversus thoracis muscle.l", "Serratus posterior superior muscle.l", "Serratus posterior inferior muscle.l", "Levatores breves costarum.l", "Levatores longi costarum.l"]
+ },
+ "mouvements": [
+  {
+   "id": "epaule-extension",
+   "zone": "Épaule",
+   "fr": "Extension de l'épaule",
+   "articulation": "Scapulo-humérale",
+   "amplitude": [-60, 30],
+   "phases": [["Reculer le bras", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "os": ["Humerus.l", "Radius.l", "Ulna.l", "Main"],
+   "axe": {"centre": [0.1674, 1.3816, -0.0268], "direction": [1, 0, 0]},
+   "region": ["Muscular system of upper limb", "Pectoralis major muscle", "Hypaxial muscles of back"],
+   "vue": [1, 0.1, -0.45],
+   "cadre": 0.4,
+   "origines": {
+    "Latissimus dorsi muscle.l": [0, 1.119, -0.077],
+    "Clavicular head of pectoralis major muscle.l": [0.0602, 1.4023, 0.0325],
+    "Coracobrachialis muscle.l": [0.1389, 1.39, -0.0044],
+    "Short head of biceps brachii.l": [0.1407, 1.3939, -0.0054]
+   },
+   "terminaisons": {
+    "Latissimus dorsi muscle.l": [0.1802, 1.3276, -0.016],
+    "Teres major muscle.l": [0.177, 1.324, -0.0168],
+    "Scapular spinal part of deltoid muscle.l": "Deltoid tuberosity",
+    "Long head of triceps brachii.l": "Olecranon",
+    "Clavicular part of deltoid muscle.l": "Deltoid tuberosity",
+    "Clavicular head of pectoralis major muscle.l": [0.1955, 1.3192, -0.0128],
+    "Coracobrachialis muscle.l": [0.1913, 1.2564, -0.0314],
+    "Short head of biceps brachii.l": "Radial tuberosity"
+   },
+   "moteurs": ["Latissimus dorsi muscle.l", "Teres major muscle.l", "Scapular spinal part of deltoid muscle.l"],
+   "synergistes": ["Long head of triceps brachii.l"],
+   "antagonistes": ["Clavicular part of deltoid muscle.l", "Clavicular head of pectoralis major muscle.l", "Coracobrachialis muscle.l", "Short head of biceps brachii.l"],
+   "discute": ["Teres minor muscle.l"],
+   "aussi": ["Sternocostal head of pectoralis major muscle.l"]
+  },
+  {
+   "id": "epaule-adduction",
+   "zone": "Épaule",
+   "fr": "Adduction de l'épaule",
+   "articulation": "Scapulo-humérale",
+   "amplitude": [70, 0],
+   "phases": [["Ramener le bras", 0.4], ["Tenir", 0.2], ["Écarter", 0.4]],
+   "os": ["Humerus.l", "Radius.l", "Ulna.l", "Main"],
+   "axe": {"centre": [0.1674, 1.3816, -0.0268], "direction": [0, 0, 1]},
+   "region": ["Muscular system of upper limb", "Pectoralis major muscle", "Hypaxial muscles of back"],
+   "vue": [0.15, 0.1, 1],
+   "cadre": 0.4,
+   "origines": {
+    "Sternocostal head of pectoralis major muscle.l": [0.02, 1.3, 0.1],
+    "Latissimus dorsi muscle.l": [0, 1.119, -0.077],
+    "Clavicular head of pectoralis major muscle.l": [0.0602, 1.4023, 0.0325],
+    "Coracobrachialis muscle.l": [0.1389, 1.39, -0.0044]
+   },
+   "terminaisons": {
+    "Sternocostal head of pectoralis major muscle.l": [0.1941, 1.327, -0.0125],
+    "Latissimus dorsi muscle.l": [0.1802, 1.3276, -0.016],
+    "Teres major muscle.l": [0.177, 1.324, -0.0168],
+    "Clavicular head of pectoralis major muscle.l": [0.1955, 1.3192, -0.0128],
+    "Coracobrachialis muscle.l": [0.1913, 1.2564, -0.0314],
+    "Long head of triceps brachii.l": "Olecranon",
+    "Acromial part of deltoid muscle.l": "Deltoid tuberosity",
+    "Supraspinatus muscle.l": [0.1889, 1.3995, -0.0174]
+   },
+   "moteurs": ["Sternocostal head of pectoralis major muscle.l", "Latissimus dorsi muscle.l", "Teres major muscle.l"],
+   "synergistes": ["Clavicular head of pectoralis major muscle.l", "Coracobrachialis muscle.l", "Long head of triceps brachii.l"],
+   "antagonistes": ["Acromial part of deltoid muscle.l", "Supraspinatus muscle.l"],
+   "discute": ["Infraspinatus muscle.l"],
+   "aussi": ["Clavicular part of deltoid muscle.l", "Scapular spinal part of deltoid muscle.l", "Short head of biceps brachii.l", "Subscapularis muscle.l", "Teres minor muscle.l"]
+  },
+  {
+   "id": "epaule-rotation-mediale",
+   "zone": "Épaule",
+   "fr": "Rotation médiale de l'épaule",
+   "articulation": "Scapulo-humérale",
+   "amplitude": [0, 70],
+   "phases": [["Vers le dedans", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Humerus.l", "Radius.l", "Ulna.l", "Main"], "axe": {"centre": [0.1674, 1.3816, -0.0268], "direction": [0.0527, -0.2837, -0.0098]}, "chair": ["Chair de l'avant-bras et de la main"]}
+   ],
+   "region": ["Rotator cuff muscles", "Anterior compartment of arm", "Posterior compartment of arm", "Anterior compartment of forearm", "Posterior compartment of forearm", "Muscles of hand"],
+   "vue": [0.4, 0.1, 1],
+   "cadre": 0.4,
+   "origines": {
+    "Latissimus dorsi muscle.l": [0, 1.119, -0.077],
+    "Sternocostal head of pectoralis major muscle.l": [0.02, 1.3, 0.1],
+    "Clavicular head of pectoralis major muscle.l": [0.0602, 1.4023, 0.0325]
+   },
+   "terminaisons": {
+    "Subscapularis muscle.l": [0.1647, 1.3763, -0.0063],
+    "Teres major muscle.l": [0.177, 1.324, -0.0168],
+    "Latissimus dorsi muscle.l": [0.1802, 1.3276, -0.016],
+    "Sternocostal head of pectoralis major muscle.l": [0.1941, 1.327, -0.0125],
+    "Clavicular head of pectoralis major muscle.l": [0.1955, 1.3192, -0.0128],
+    "Clavicular part of deltoid muscle.l": "Deltoid tuberosity",
+    "Scapular spinal part of deltoid muscle.l": "Deltoid tuberosity",
+    "Infraspinatus muscle.l": [0.1923, 1.3905, -0.0336],
+    "Teres minor muscle.l": [0.1916, 1.3762, -0.0346]
+   },
+   "droits": ["Subscapularis muscle.l", "Teres major muscle.l", "Latissimus dorsi muscle.l", "Sternocostal head of pectoralis major muscle.l", "Clavicular head of pectoralis major muscle.l", "Clavicular part of deltoid muscle.l", "Infraspinatus muscle.l", "Teres minor muscle.l", "Scapular spinal part of deltoid muscle.l"],
+   "moteurs": ["Subscapularis muscle.l", "Teres major muscle.l", "Latissimus dorsi muscle.l", "Sternocostal head of pectoralis major muscle.l"],
+   "synergistes": ["Clavicular head of pectoralis major muscle.l", "Clavicular part of deltoid muscle.l"],
+   "antagonistes": ["Infraspinatus muscle.l", "Teres minor muscle.l", "Scapular spinal part of deltoid muscle.l"],
+   "discute": ["Coracobrachialis muscle.l"],
+   "aussi": ["Acromial part of deltoid muscle.l"]
+  },
+  {
+   "id": "epaule-rotation-laterale",
+   "zone": "Épaule",
+   "fr": "Rotation latérale de l'épaule",
+   "articulation": "Scapulo-humérale",
+   "amplitude": [0, 60],
+   "phases": [["Vers le dehors", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Humerus.l", "Radius.l", "Ulna.l", "Main"], "axe": {"centre": [0.1674, 1.3816, -0.0268], "direction": [-0.0527, 0.2837, 0.0098]}, "chair": ["Chair de l'avant-bras et de la main"]}
+   ],
+   "region": ["Rotator cuff muscles", "Anterior compartment of arm", "Posterior compartment of arm", "Anterior compartment of forearm", "Posterior compartment of forearm", "Muscles of hand"],
+   "vue": [0.8, 0.1, -1],
+   "cadre": 0.4,
+   "origines": {
+    "Latissimus dorsi muscle.l": [0, 1.119, -0.077],
+    "Sternocostal head of pectoralis major muscle.l": [0.02, 1.3, 0.1],
+    "Clavicular head of pectoralis major muscle.l": [0.0602, 1.4023, 0.0325]
+   },
+   "terminaisons": {
+    "Infraspinatus muscle.l": [0.1923, 1.3905, -0.0336],
+    "Teres minor muscle.l": [0.1916, 1.3762, -0.0346],
+    "Scapular spinal part of deltoid muscle.l": "Deltoid tuberosity",
+    "Subscapularis muscle.l": [0.1647, 1.3763, -0.0063],
+    "Teres major muscle.l": [0.177, 1.324, -0.0168],
+    "Latissimus dorsi muscle.l": [0.1802, 1.3276, -0.016],
+    "Sternocostal head of pectoralis major muscle.l": [0.1941, 1.327, -0.0125],
+    "Clavicular head of pectoralis major muscle.l": [0.1955, 1.3192, -0.0128]
+   },
+   "droits": ["Infraspinatus muscle.l", "Teres minor muscle.l", "Scapular spinal part of deltoid muscle.l", "Subscapularis muscle.l", "Teres major muscle.l", "Latissimus dorsi muscle.l", "Sternocostal head of pectoralis major muscle.l", "Clavicular head of pectoralis major muscle.l"],
+   "moteurs": ["Infraspinatus muscle.l", "Teres minor muscle.l"],
+   "synergistes": ["Scapular spinal part of deltoid muscle.l"],
+   "antagonistes": ["Subscapularis muscle.l", "Teres major muscle.l", "Latissimus dorsi muscle.l", "Sternocostal head of pectoralis major muscle.l", "Clavicular head of pectoralis major muscle.l"],
+   "discute": ["Supraspinatus muscle.l"]
+  },
+  {
+   "id": "scapula-elevation",
+   "zone": "Épaule",
+   "fr": "Élévation de la scapula",
+   "articulation": "Sternoclaviculaire, acromioclaviculaire et glissement sur le thorax",
+   "amplitude": [0, 22],
+   "phases": [["Monter l'épaule", 0.4], ["Tenir", 0.2], ["Relâcher", 0.4]],
+   "segments": [
+    {"os": ["Clavicle.l"], "axe": {"centre": [0.0145, 1.3989, 0.0328], "direction": [0.45, 0, 0.89]}},
+    {"os": ["Scapula.l", "Humerus.l", "Radius.l", "Ulna.l", "Main"], "axe": {"centre": [0.1504, 1.4167, -0.0349], "direction": [0.45, 0, 0.89]}, "facteur": -0.7, "direct": true, "chair": ["Chair portée par la scapula"]}
+   ],
+   "fixes": ["Muscles propres du thorax"],
+   "region": ["Muscular system of upper limb"],
+   "vue": [0.75, 0.35, -0.9],
+   "cadre": 0.3,
+   "origines": {
+    "Rhomboid major muscle.l": [0, 1.3611, -0.1009],
+    "Rhomboid minor muscle.l": [0, 1.4432, -0.0778],
+    "Descending part of trapezius muscle.l": [0, 1.2353, -0.1003]
+   },
+   "terminaisons": {
+    "Descending part of trapezius muscle.l": [0.0826, 1.385, -0.092]
+   },
+   "droits": ["Ascending part of trapezius muscle.l", "Levator scapulae.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l", "Descending part of trapezius muscle.l", "Pectoralis minor muscle.l"],
+   "moteurs": ["Ascending part of trapezius muscle.l", "Levator scapulae.l"],
+   "synergistes": ["Rhomboid major muscle.l", "Rhomboid minor muscle.l"],
+   "antagonistes": ["Descending part of trapezius muscle.l", "Pectoralis minor muscle.l"],
+   "discute": ["Serratus anterior muscle.l"]
+  },
+  {
+   "id": "scapula-abaissement",
+   "zone": "Épaule",
+   "fr": "Abaissement de la scapula",
+   "articulation": "Sternoclaviculaire, acromioclaviculaire et glissement sur le thorax",
+   "amplitude": [22, -5],
+   "phases": [["Baisser l'épaule", 0.4], ["Tenir", 0.2], ["Remonter", 0.4]],
+   "segments": [
+    {"os": ["Clavicle.l"], "axe": {"centre": [0.0145, 1.3989, 0.0328], "direction": [0.45, 0, 0.89]}},
+    {"os": ["Scapula.l", "Humerus.l", "Radius.l", "Ulna.l", "Main"], "axe": {"centre": [0.1504, 1.4167, -0.0349], "direction": [0.45, 0, 0.89]}, "facteur": -0.7, "direct": true, "chair": ["Chair portée par la scapula"]}
+   ],
+   "fixes": ["Muscles propres du thorax"],
+   "region": ["Muscular system of upper limb"],
+   "vue": [0.4, 0.15, -1],
+   "cadre": 0.3,
+   "origines": {
+    "Descending part of trapezius muscle.l": [0, 1.2353, -0.1003],
+    "Subclavius muscle.l": [0.03, 1.385, 0.045],
+    "Rhomboid major muscle.l": [0, 1.3611, -0.1009],
+    "Rhomboid minor muscle.l": [0, 1.4432, -0.0778]
+   },
+   "terminaisons": {
+    "Descending part of trapezius muscle.l": [0.0826, 1.385, -0.092],
+    "Subclavius muscle.l": [0.0849, 1.4068, 0.0072]
+   },
+   "droits": ["Descending part of trapezius muscle.l", "Pectoralis minor muscle.l", "Subclavius muscle.l", "Ascending part of trapezius muscle.l", "Levator scapulae.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l"],
+   "moteurs": ["Descending part of trapezius muscle.l", "Pectoralis minor muscle.l"],
+   "synergistes": ["Subclavius muscle.l"],
+   "antagonistes": ["Ascending part of trapezius muscle.l", "Levator scapulae.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l"],
+   "discute": ["Serratus anterior muscle.l"],
+   "aussi": ["Latissimus dorsi muscle.l", "Sternocostal head of pectoralis major muscle.l"]
+  },
+  {
+   "id": "scapula-protraction",
+   "zone": "Épaule",
+   "fr": "Protraction de la scapula",
+   "articulation": "Sternoclaviculaire, acromioclaviculaire et glissement sur le thorax",
+   "amplitude": [0, 20],
+   "phases": [["Vers l'avant", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Clavicle.l"], "axe": {"centre": [0.029, 1.392, 0.037], "direction": [0, -1, 0]}},
+    {"os": ["Scapula.l", "Humerus.l", "Radius.l", "Ulna.l", "Main"], "axe": {"centre": [0.1504, 1.4167, -0.0349], "direction": [0, -1, 0]}, "facteur": 0.1, "direct": true, "chair": ["Chair portée par la scapula"]}
+   ],
+   "fixes": ["Muscles propres du thorax"],
+   "region": ["Muscular system of upper limb"],
+   "vue": [0.7, 0.3, 0.7],
+   "cadre": 0.3,
+   "origines": {
+    "Transverse part of trapezius muscle.l": [0, 1.4052, -0.0892],
+    "Rhomboid major muscle.l": [0, 1.3611, -0.1009],
+    "Rhomboid minor muscle.l": [0, 1.4432, -0.0778]
+   },
+   "terminaisons": {
+    "Transverse part of trapezius muscle.l": [0.1615, 1.4122, -0.053]
+   },
+   "droits": ["Serratus anterior muscle.l", "Pectoralis minor muscle.l", "Transverse part of trapezius muscle.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l"],
+   "moteurs": ["Serratus anterior muscle.l"],
+   "synergistes": ["Pectoralis minor muscle.l"],
+   "antagonistes": ["Transverse part of trapezius muscle.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l"],
+   "aussi": ["Sternocostal head of pectoralis major muscle.l"]
+  },
+  {
+   "id": "scapula-retraction",
+   "zone": "Épaule",
+   "fr": "Rétraction de la scapula",
+   "articulation": "Sternoclaviculaire, acromioclaviculaire et glissement sur le thorax",
+   "amplitude": [0, 15],
+   "phases": [["Vers l'arrière", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Clavicle.l"], "axe": {"centre": [0.0145, 1.3989, 0.0328], "direction": [0.25, 1, 0.49]}},
+    {"os": ["Scapula.l", "Humerus.l", "Radius.l", "Ulna.l", "Main"], "axe": {"centre": [0.1504, 1.4167, -0.0349], "direction": [-1, 0, -1]}, "facteur": 0.38, "direct": true, "chair": ["Chair portée par la scapula"]}
+   ],
+   "fixes": ["Muscles propres du thorax"],
+   "region": ["Muscular system of upper limb"],
+   "vue": [0.4, 0.15, -1],
+   "cadre": 0.3,
+   "origines": {
+    "Transverse part of trapezius muscle.l": [0, 1.4052, -0.0892],
+    "Rhomboid major muscle.l": [0, 1.3611, -0.1009],
+    "Rhomboid minor muscle.l": [0, 1.4432, -0.0778]
+   },
+   "terminaisons": {
+    "Transverse part of trapezius muscle.l": [0.1615, 1.4122, -0.053]
+   },
+   "droits": ["Transverse part of trapezius muscle.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l", "Serratus anterior muscle.l", "Pectoralis minor muscle.l"],
+   "moteurs": ["Transverse part of trapezius muscle.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l"],
+   "synergistes": [],
+   "antagonistes": ["Serratus anterior muscle.l", "Pectoralis minor muscle.l"],
+   "discute": ["Ascending part of trapezius muscle.l", "Levator scapulae.l"],
+   "aussi": ["Descending part of trapezius muscle.l", "Latissimus dorsi muscle.l"]
+  }
+ ]
+}

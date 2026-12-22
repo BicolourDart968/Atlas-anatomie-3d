@@ -381,14 +381,30 @@ button.link { min-height: 30px; }
   .menu kbd, .only-fine { display: none; }  /* ni souris ni clavier : leurs raccourcis ne sont pas montrés */
 }
 
-/* Mode Mouvement : même panneau à bandeau que le quiz. Liste des mouvements en puces défilantes, barre de temps avec ses
-   phases, une ligne par muscle (rôle, état, raccourcissement, courbe sur la durée du mouvement avec le curseur courant). */
+/* Mode Mouvement : même panneau à bandeau que le quiz. Le titre ouvre la liste des mouvements, repliée par région du corps, à
+   la place du reste du panneau. Barre de temps avec ses phases, une ligne par muscle (rôle, état, raccourcissement, courbe sur la
+   durée du mouvement avec le curseur courant). */
 #motion { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--surface); max-height: 52%; overflow: auto;
   overscroll-behavior: contain; border-top: 3px solid var(--accent); border-radius: 16px 16px 0 0; padding: 8px 12px 10px; box-shadow: var(--shadow); }
 #mvTop { display: flex; align-items: center; gap: 8px; }
-#mvTitle { flex: 1; font: 600 16px/1.2 var(--display); }
-#mvList { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
-#mvList .chip { flex: none; font-size: 13px; min-height: 32px; }
+#mvPick { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; min-height: 44px;
+  padding: 5px 14px 5px 12px; text-align: left; color: var(--text); background: var(--raised); border: 1px solid var(--line); border-radius: var(--r2); }
+#mvPick::after, #mvList summary::after { content: ""; grid-column: 2; grid-row: 1 / span 2; width: 8px; height: 8px; margin-top: -4px;
+  border: solid var(--text-2); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#mvPick[aria-expanded="true"]::after, #mvList [open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+#mvPick:disabled { padding-left: 0; background: none; border-color: transparent; opacity: 1; }
+#mvPick:disabled::after { display: none; }
+#mvTitle { font: 600 16px/1.2 var(--display); }
+#mvZone { color: var(--text-3); font-size: 11.5px; }
+#mvZone:empty { display: none; }
+#mvList:not([hidden]) ~ * { display: none; }
+#mvList summary { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px 0 2px;
+  border-bottom: 1px solid var(--line); list-style: none; cursor: pointer; font-size: 15px; }
+#mvList summary::-webkit-details-marker { display: none; }
+#mvList summary::after { grid-column: 3; grid-row: 1; }
+#mvList summary small { color: var(--text-3); font-variant-numeric: tabular-nums; }
+.mvzone { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0 12px; }
+.mvzone .chip { min-height: 40px; padding: 4px 14px; font-size: 14px; }
 .mvtl { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; }
 .mvtrack input { width: 100%; margin: 0; accent-color: var(--accent); }
 .mvphases { display: flex; color: var(--text-3); font-size: 11px; }
@@ -688,8 +704,8 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   </div>
 
   <div id="motion" hidden aria-label="Mode Mouvement">
-    <div id="mvTop"><span id="mvTitle">Mouvement</span><button class="iconb" id="mvQuit" aria-label="Quitter le mode Mouvement" title="Quitter"><svg class="ic"><use href="#i-close"/></svg></button></div>
-    <div id="mvList" role="group" aria-label="Mouvements"></div>
+    <div id="mvTop"><button id="mvPick" aria-expanded="false" aria-controls="mvList" title="Choisir un mouvement"><span id="mvTitle">Mouvement</span><small id="mvZone"></small></button><button class="iconb" id="mvQuit" aria-label="Quitter le mode Mouvement" title="Quitter"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div id="mvList" role="group" aria-label="Mouvements" hidden></div>
     <div id="mvMain"></div>
     <p id="mvNote"></p>
   </div>

@@ -1,0 +1,328 @@
+{
+ "listes": {
+  "Première rangée du carpe": ["Scaphoid bone.l", "Lunate bone.l", "Triquetrum bone.l", "Pisiform bone.l"],
+  "Main sans la première rangée": [
+   "Trapezium bone.l", "Trapezoid bone.l", "Capitate bone.l", "Hamate bone.l", "First metacarpal bone.l",
+   "Second metacarpal bone.l", "Third metacarpal bone.l", "Fourth metacarpal bone.l", "Fifth metacarpal bone.l",
+   "Proximal phalanx of first finger of hand.l", "Distal phalanx of first finger of hand.l",
+   "Proximal phalanx of second finger of hand.l", "Middle phalanx of second finger of hand.l",
+   "Distal phalanx of second finger of hand.l", "Proximal phalanx of third finger of hand.l",
+   "Middle phalanx of third finger of hand.l", "Distal phalanx of third finger of hand.l",
+   "Proximal phalanx of fourth finger of hand.l", "Middle phalanx of fourth finger of hand.l",
+   "Distal phalanx of fourth finger of hand.l", "Proximal phalanx of fifth finger of hand.l",
+   "Middle phalanx of fifth finger of hand.l", "Distal phalanx of fifth finger of hand.l"
+  ]
+ },
+ "mouvements": [
+  {
+   "id": "avantbras-pronation",
+   "zone": "Coude et avant-bras",
+   "fr": "Pronation",
+   "articulation": "Radio-ulnaires proximale et distale",
+   "amplitude": [0, 135],
+   "phases": [["Tourner la main", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Radius.l", "Main"], "axe": {"de": [0.2385, 1.086, -0.0305], "a": [0.2475, 0.866, 0.0155]}, "torsion": true}
+   ],
+   "region": [],
+   "origines": {"Pronator quadratus.l": {"os": "Ulna.l"}},
+   "terminaisons": {
+    "Long head of biceps brachii.l": "Radial tuberosity", "Short head of biceps brachii.l": "Radial tuberosity",
+    "Superficial head of pronator teres.l": {"os": "Radius.l"}, "Deep head of pronator teres.l": {"os": "Radius.l"}
+   },
+   "cadre": 0.2,
+   "droits": ["Superficial head of pronator teres.l", "Deep head of pronator teres.l"],
+   "moteurs": ["Superficial head of pronator teres.l", "Pronator quadratus.l"],
+   "synergistes": ["Deep head of pronator teres.l"],
+   "antagonistes": ["Supinator.l", "Long head of biceps brachii.l", "Short head of biceps brachii.l"],
+   "aussi": ["Brachioradialis muscle.l", "Flexor carpi radialis.l"]
+  },
+  {
+   "id": "main-majeur-flexion",
+   "zone": "Poignet et main",
+   "fr": "Flexion d'un doigt long",
+   "articulation": "Métacarpo-phalangienne et interphalangiennes du majeur",
+   "amplitude": [0, 80],
+   "phases": [["Fléchir le majeur", 0.4], ["Tenir", 0.2], ["Étendre", 0.4]],
+   "segments": [
+    {"os": ["Proximal phalanx of third finger of hand.l"], "axe": {"centre": [0.2735, 0.7763, 0.0364], "direction": [-0.996, -0.071, -0.049]}},
+    {"os": ["Middle phalanx of third finger of hand.l"], "axe": {"centre": [0.281, 0.7351, 0.061], "direction": [-0.999, 0, 0.048]}, "facteur": 1.15},
+    {"os": ["Distal phalanx of third finger of hand.l"], "axe": {"centre": [0.2847, 0.7116, 0.079], "direction": [-1, 0, 0]}, "facteur": 0.75}
+   ],
+   "region": ["Muscular system of upper limb"],
+   "terminaisons": {
+    "Flexor digitorum profundus.l": {"os": "Distal phalanx of third finger of hand.l"},
+    "Humero-ulnar head of flexor digitorum superficialis.l": {"os": "Middle phalanx of third finger of hand.l"},
+    "Extensor digitorum.l": {"os": "Distal phalanx of third finger of hand.l"},
+    "Lumbrical muscles of hand.l": {"os": "Proximal phalanx of third finger of hand.l"}
+   },
+   "vue": [-0.9, 0.1, 1],
+   "cadre": 0.13,
+   "moteurs": ["Flexor digitorum profundus.l", "Humero-ulnar head of flexor digitorum superficialis.l"],
+   "synergistes": ["Lumbrical muscles of hand.l"],
+   "antagonistes": ["Extensor digitorum.l"],
+   "aussi": ["Radial head of flexor digitorum superficialis.l", "Dorsal interossei muscles of hand.l", "Palmar interossei muscles.l"]
+  },
+  {
+   "id": "avantbras-supination",
+   "zone": "Coude et avant-bras",
+   "fr": "Supination",
+   "articulation": "Radio-ulnaires proximale et distale",
+   "amplitude": [135, 0],
+   "phases": [["Tourner la main", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Radius.l", "Main"], "axe": {"de": [0.2385, 1.086, -0.0305], "a": [0.2475, 0.866, 0.0155]}, "torsion": true}
+   ],
+   "region": [],
+   "origines": {"Pronator quadratus.l": {"os": "Ulna.l"}},
+   "terminaisons": {
+    "Long head of biceps brachii.l": "Radial tuberosity", "Short head of biceps brachii.l": "Radial tuberosity",
+    "Superficial head of pronator teres.l": {"os": "Radius.l"}, "Deep head of pronator teres.l": {"os": "Radius.l"}
+   },
+   "vue": [1, 0.1, -0.25],
+   "cadre": 0.2,
+   "droits": ["Superficial head of pronator teres.l", "Deep head of pronator teres.l"],
+   "moteurs": ["Supinator.l"],
+   "synergistes": ["Long head of biceps brachii.l", "Short head of biceps brachii.l", "Brachioradialis muscle.l"],
+   "antagonistes": ["Superficial head of pronator teres.l", "Deep head of pronator teres.l", "Pronator quadratus.l"]
+  },
+  {
+   "id": "poignet-flexion",
+   "zone": "Poignet et main",
+   "fr": "Flexion du poignet",
+   "articulation": "Radio-carpienne et médio-carpienne",
+   "amplitude": [0, 75],
+   "phases": [["Fléchir", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Première rangée du carpe"], "axe": {"centre": [0.2645, 0.852, 0.0185], "direction": [-1, -0.05, 0]}, "facteur": 0.7},
+    {"os": ["Main sans la première rangée"], "axe": {"centre": [0.2645, 0.8495, 0.0205], "direction": [-1, -0.05, 0]}, "facteur": 0.3}
+   ],
+   "region": ["Muscular system of upper limb"],
+   "terminaisons": {"Ulnar head of flexor carpi ulnaris.l": [0.2439, 0.8456, 0.0324]},
+   "vue": [1, 0.1, 0.7],
+   "cadre": 0.13,
+   "moteurs": ["Flexor carpi radialis.l", "Humeral head of flexor carpi ulnaris.l", "Ulnar head of flexor carpi ulnaris.l"],
+   "synergistes": [
+    "Palmaris longus muscle.l", "Humero-ulnar head of flexor digitorum superficialis.l",
+    "Radial head of flexor digitorum superficialis.l", "Flexor digitorum profundus.l", "Flexor pollicis longus.l"
+   ],
+   "antagonistes": [
+    "Extensor carpi radialis longus.l", "Extensor carpi radialis brevis.l", "Humeral head of extensor carpi ulnaris.l",
+    "Ulnar head of extensor carpi ulnaris.l", "Extensor digitorum.l"
+   ]
+  },
+  {
+   "id": "poignet-extension",
+   "zone": "Poignet et main",
+   "fr": "Extension du poignet",
+   "articulation": "Radio-carpienne et médio-carpienne",
+   "amplitude": [0, 70],
+   "phases": [["Étendre", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Première rangée du carpe"], "axe": {"centre": [0.2645, 0.852, 0.0185], "direction": [1, 0.05, 0]}, "facteur": 0.45},
+    {"os": ["Main sans la première rangée"], "axe": {"centre": [0.2646, 0.8475, 0.0195], "direction": [1, 0.05, 0]}, "facteur": 0.55}
+   ],
+   "region": ["Muscular system of upper limb"],
+   "terminaisons": {"Ulnar head of flexor carpi ulnaris.l": [0.2439, 0.8456, 0.0324]},
+   "vue": [1, 0.1, -0.7],
+   "cadre": 0.13,
+   "moteurs": [
+    "Extensor carpi radialis longus.l", "Extensor carpi radialis brevis.l", "Humeral head of extensor carpi ulnaris.l",
+    "Ulnar head of extensor carpi ulnaris.l"
+   ],
+   "synergistes": ["Extensor digitorum.l", "Extensor digiti minimi.l", "Extensor indicis.l", "Extensor pollicis longus.l"],
+   "antagonistes": [
+    "Flexor carpi radialis.l", "Humeral head of flexor carpi ulnaris.l", "Ulnar head of flexor carpi ulnaris.l",
+    "Palmaris longus muscle.l", "Humero-ulnar head of flexor digitorum superficialis.l", "Flexor digitorum profundus.l"
+   ]
+  },
+  {
+   "id": "poignet-inclinaison-radiale",
+   "zone": "Poignet et main",
+   "fr": "Inclinaison radiale du poignet",
+   "articulation": "Radio-carpienne et médio-carpienne",
+   "amplitude": [0, 20],
+   "phases": [["Incliner", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Première rangée du carpe"], "axe": {"centre": [0.2646, 0.8475, 0.0195], "direction": [0, 0.28, 0.96]}, "facteur": 0.6},
+    {"os": ["Main sans la première rangée"], "axe": {"centre": [0.2646, 0.8475, 0.0195], "direction": [0, 0.28, 0.96]}, "facteur": 0.4}
+   ],
+   "region": ["Muscular system of upper limb"],
+   "terminaisons": {"Ulnar head of flexor carpi ulnaris.l": [0.2439, 0.8456, 0.0324]},
+   "vue": [0, 0.1, 1],
+   "cadre": 0.13,
+   "moteurs": ["Flexor carpi radialis.l", "Extensor carpi radialis longus.l"],
+   "synergistes": ["Extensor carpi radialis brevis.l", "Abductor pollicis longus.l"],
+   "antagonistes": [
+    "Humeral head of flexor carpi ulnaris.l", "Ulnar head of flexor carpi ulnaris.l",
+    "Humeral head of extensor carpi ulnaris.l", "Ulnar head of extensor carpi ulnaris.l"
+   ],
+   "aussi": ["Extensor pollicis brevis.l", "Extensor pollicis longus.l"]
+  },
+  {
+   "id": "poignet-inclinaison-ulnaire",
+   "zone": "Poignet et main",
+   "fr": "Inclinaison ulnaire du poignet",
+   "articulation": "Radio-carpienne et médio-carpienne",
+   "amplitude": [0, 30],
+   "phases": [["Incliner", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Première rangée du carpe"], "axe": {"centre": [0.2645, 0.843, 0.0195], "direction": [0, -0.28, -0.96]}, "facteur": 0.7},
+    {"os": ["Main sans la première rangée"], "axe": {"centre": [0.2645, 0.844, 0.0195], "direction": [0, -0.28, -0.96]}, "facteur": 0.3}
+   ],
+   "region": ["Muscular system of upper limb"],
+   "terminaisons": {"Ulnar head of flexor carpi ulnaris.l": [0.2439, 0.8456, 0.0324]},
+   "vue": [0, 0.1, 1],
+   "cadre": 0.13,
+   "moteurs": [
+    "Humeral head of flexor carpi ulnaris.l", "Ulnar head of flexor carpi ulnaris.l",
+    "Humeral head of extensor carpi ulnaris.l", "Ulnar head of extensor carpi ulnaris.l"
+   ],
+   "synergistes": [],
+   "antagonistes": [
+    "Flexor carpi radialis.l", "Extensor carpi radialis longus.l", "Extensor carpi radialis brevis.l",
+    "Abductor pollicis longus.l"
+   ]
+  },
+  {
+   "id": "doigts-extension",
+   "zone": "Poignet et main",
+   "articulation": "Métacarpo-phalangiennes et interphalangiennes",
+   "fr": "Extension des doigts",
+   "amplitude": [70, -8],
+   "phases": [["Étendre", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Proximal phalanx of second finger of hand.l"], "axe": {"centre": [0.2942, 0.7739, 0.0364], "direction": [-0.949, -0.312, 0.035]}, "parent": 0, "facteur": 1},
+    {"os": ["Middle phalanx of second finger of hand.l"], "axe": {"centre": [0.3079, 0.7367, 0.0539], "direction": [-0.934, -0.352, 0.054]}, "facteur": 1.15},
+    {"os": ["Distal phalanx of second finger of hand.l"], "axe": {"centre": [0.3151, 0.7204, 0.0708], "direction": [-0.99, -0.093, 0.108]}, "facteur": 0.75},
+    {"os": ["Proximal phalanx of third finger of hand.l"], "axe": {"centre": [0.2735, 0.7763, 0.0364], "direction": [-0.996, -0.071, -0.049]}, "parent": 0, "facteur": 1},
+    {"os": ["Middle phalanx of third finger of hand.l"], "axe": {"centre": [0.281, 0.7351, 0.061], "direction": [-0.999, 0, 0.048]}, "facteur": 1.15},
+    {"os": ["Distal phalanx of third finger of hand.l"], "axe": {"centre": [0.2847, 0.7116, 0.079], "direction": [-1, 0, 0]}, "facteur": 0.75},
+    {"os": ["Proximal phalanx of fourth finger of hand.l"], "axe": {"centre": [0.255, 0.7798, 0.0354], "direction": [-0.956, 0.104, 0.274]}, "parent": 0, "facteur": 1},
+    {"os": ["Middle phalanx of fourth finger of hand.l"], "axe": {"centre": [0.2566, 0.7404, 0.0589], "direction": [-0.972, 0.108, 0.21]}, "facteur": 1.15},
+    {"os": ["Distal phalanx of fourth finger of hand.l"], "axe": {"centre": [0.2577, 0.7187, 0.0791], "direction": [-0.997, 0.013, 0.081]}, "facteur": 0.75},
+    {"os": ["Proximal phalanx of fifth finger of hand.l"], "axe": {"centre": [0.2383, 0.7866, 0.0386], "direction": [-0.92, 0.25, 0.3]}, "parent": 0, "facteur": 1},
+    {"os": ["Middle phalanx of fifth finger of hand.l"], "axe": {"centre": [0.2337, 0.754, 0.0569], "direction": [-0.975, 0.221, -0.011]}, "facteur": 1.15},
+    {"os": ["Distal phalanx of fifth finger of hand.l"], "axe": {"centre": [0.2301, 0.7369, 0.0705], "direction": [-0.992, 0.03, -0.122]}, "facteur": 0.75}
+   ],
+   "region": ["Muscular system of upper limb"],
+   "terminaisons": {
+    "Extensor digitorum.l": {"os": "Distal phalanx of third finger of hand.l"},
+    "Extensor indicis.l": {"os": "Distal phalanx of second finger of hand.l"},
+    "Extensor digiti minimi.l": {"os": "Proximal phalanx of fifth finger of hand.l"},
+    "Flexor digitorum profundus.l": {"os": "Distal phalanx of third finger of hand.l"},
+    "Humero-ulnar head of flexor digitorum superficialis.l": {"os": "Middle phalanx of third finger of hand.l"}
+   },
+   "vue": [0.8, 0.1, -0.8],
+   "cadre": 0.13,
+   "moteurs": ["Extensor digitorum.l"],
+   "synergistes": ["Extensor indicis.l", "Extensor digiti minimi.l"],
+   "antagonistes": ["Flexor digitorum profundus.l", "Humero-ulnar head of flexor digitorum superficialis.l"],
+   "aussi": ["Lumbrical muscles of hand.l", "Dorsal interossei muscles of hand.l", "Palmar interossei muscles.l"]
+  },
+  {
+   "id": "doigts-abduction",
+   "zone": "Poignet et main",
+   "articulation": "Métacarpo-phalangiennes",
+   "fr": "Abduction des doigts",
+   "amplitude": [0, 20],
+   "phases": [["Écarter", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Proximal phalanx of second finger of hand.l", "Middle phalanx of second finger of hand.l", "Distal phalanx of second finger of hand.l"], "axe": {"centre": [0.2942, 0.7739, 0.0364], "direction": [-0.104, 0.417, 0.903]}, "parent": 0, "facteur": 1},
+    {"os": ["Proximal phalanx of fourth finger of hand.l", "Middle phalanx of fourth finger of hand.l", "Distal phalanx of fourth finger of hand.l"], "axe": {"centre": [0.255, 0.7798, 0.0354], "direction": [-0.29, -0.456, -0.841]}, "parent": 0, "facteur": 0.75},
+    {"os": ["Proximal phalanx of fifth finger of hand.l", "Middle phalanx of fifth finger of hand.l", "Distal phalanx of fifth finger of hand.l"], "axe": {"centre": [0.2383, 0.7866, 0.0386], "direction": [-0.037, -0.44, -0.897]}, "parent": 0, "facteur": 1.25}
+   ],
+   "region": [],
+   "origines": {"Dorsal interossei muscles of hand.l": [0.297, 0.826, 0.034]},
+   "terminaisons": {
+    "Dorsal interossei muscles of hand.l": [0.306, 0.764, 0.041],
+    "Abductor digiti minimi of hand.l": {"os": "Proximal phalanx of fifth finger of hand.l"},
+    "Palmar interossei muscles.l": {"os": "Proximal phalanx of fifth finger of hand.l"}
+   },
+   "vue": [0, 0.1, -1],
+   "cadre": 0.09,
+   "moteurs": ["Dorsal interossei muscles of hand.l", "Abductor digiti minimi of hand.l"],
+   "synergistes": [],
+   "antagonistes": ["Palmar interossei muscles.l"],
+   "aussi": ["Lumbrical muscles of hand.l"]
+  },
+  {
+   "id": "doigts-adduction",
+   "zone": "Poignet et main",
+   "articulation": "Métacarpo-phalangiennes",
+   "fr": "Adduction des doigts",
+   "amplitude": [20, -6],
+   "phases": [["Rapprocher", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Proximal phalanx of second finger of hand.l", "Middle phalanx of second finger of hand.l", "Distal phalanx of second finger of hand.l"], "axe": {"centre": [0.2942, 0.7739, 0.0364], "direction": [-0.104, 0.417, 0.903]}, "parent": 0, "facteur": 1},
+    {"os": ["Proximal phalanx of fourth finger of hand.l", "Middle phalanx of fourth finger of hand.l", "Distal phalanx of fourth finger of hand.l"], "axe": {"centre": [0.255, 0.7798, 0.0354], "direction": [-0.29, -0.456, -0.841]}, "parent": 0, "facteur": 0.75},
+    {"os": ["Proximal phalanx of fifth finger of hand.l", "Middle phalanx of fifth finger of hand.l", "Distal phalanx of fifth finger of hand.l"], "axe": {"centre": [0.2383, 0.7866, 0.0386], "direction": [-0.037, -0.44, -0.897]}, "parent": 0, "facteur": 1.25}
+   ],
+   "region": [],
+   "origines": {"Dorsal interossei muscles of hand.l": [0.297, 0.826, 0.034]},
+   "terminaisons": {
+    "Dorsal interossei muscles of hand.l": [0.306, 0.764, 0.041],
+    "Abductor digiti minimi of hand.l": {"os": "Proximal phalanx of fifth finger of hand.l"},
+    "Palmar interossei muscles.l": {"os": "Proximal phalanx of fifth finger of hand.l"}
+   },
+   "vue": [0.25, 0.1, 1],
+   "cadre": 0.09,
+   "moteurs": ["Palmar interossei muscles.l"],
+   "synergistes": [],
+   "antagonistes": ["Dorsal interossei muscles of hand.l", "Abductor digiti minimi of hand.l"],
+   "aussi": ["Lumbrical muscles of hand.l"]
+  },
+  {
+   "id": "pouce-flexion",
+   "zone": "Poignet et main",
+   "articulation": "Trapézo-métacarpienne, métacarpo-phalangienne et interphalangienne du pouce",
+   "fr": "Flexion du pouce",
+   "amplitude": [0, 50],
+   "phases": [["Fléchir", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["First metacarpal bone.l"], "axe": {"centre": [0.288, 0.8415, 0.029], "direction": [-0.655, -0.555, -0.513]}, "facteur": 0.4},
+    {"os": ["Proximal phalanx of first finger of hand.l"], "axe": {"centre": [0.3127, 0.817, 0.0454], "direction": [-0.655, -0.555, -0.513]}, "facteur": 1},
+    {"os": ["Distal phalanx of first finger of hand.l"], "axe": {"centre": [0.3242, 0.7888, 0.0603], "direction": [-0.5, -0.55, -0.67]}, "facteur": 1.3}
+   ],
+   "region": ["Muscular system of upper limb"],
+   "origines": {"Deep head of flexor pollicis brevis.l": [0.2824, 0.8531, 0.0301]},
+   "terminaisons": {"Deep head of flexor pollicis brevis.l": {"os": "First metacarpal bone.l"}},
+   "vue": [0, 0.1, 1],
+   "cadre": 0.1,
+   "moteurs": ["Flexor pollicis longus.l", "Superficial head of flexor pollicis brevis.l", "Deep head of flexor pollicis brevis.l"],
+   "synergistes": ["Opponens pollicis muscle.l"],
+   "antagonistes": ["Extensor pollicis longus.l", "Extensor pollicis brevis.l", "Abductor pollicis longus.l"],
+   "aussi": ["Oblique head of adductor pollicis.l", "Transverse head of adductor pollicis.l", "Abductor pollicis brevis.l"]
+  },
+  {
+   "id": "pouce-opposition",
+   "zone": "Poignet et main",
+   "articulation": "Trapézo-métacarpienne, avec flexion de l'auriculaire",
+   "fr": "Opposition du pouce",
+   "amplitude": [0, 53],
+   "phases": [["Opposer", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["First metacarpal bone.l"], "axe": {"centre": [0.287, 0.8415, 0.0285], "direction": [-0.134, -0.973, -0.189]}},
+    {"os": ["Proximal phalanx of first finger of hand.l"], "axe": {"centre": [0.3127, 0.817, 0.0454], "direction": [-0.655, -0.555, -0.513]}, "facteur": 0.9},
+    {"os": ["Distal phalanx of first finger of hand.l"], "axe": {"centre": [0.3242, 0.7888, 0.0603], "direction": [-0.5, -0.55, -0.67]}, "facteur": 0.75},
+    {"os": ["Fifth metacarpal bone.l"], "axe": {"centre": [0.2487, 0.8265, 0.0235], "direction": [-0.95, 0.2, 0.2]}, "parent": 0, "facteur": 0.2},
+    {"os": ["Proximal phalanx of fifth finger of hand.l"], "axe": {"centre": [0.2383, 0.7866, 0.0386], "direction": [-0.92, 0.25, 0.3]}, "facteur": 1.44},
+    {"os": ["Middle phalanx of fifth finger of hand.l"], "axe": {"centre": [0.2337, 0.754, 0.0569], "direction": [-0.975, 0.221, -0.011]}, "facteur": 1.54},
+    {"os": ["Distal phalanx of fifth finger of hand.l"], "axe": {"centre": [0.2301, 0.7369, 0.0705], "direction": [-0.992, 0.03, -0.122]}, "facteur": 0.81}
+   ],
+   "region": [],
+   "origines": {"Deep head of flexor pollicis brevis.l": [0.2824, 0.8531, 0.0301]},
+   "terminaisons": {"Deep head of flexor pollicis brevis.l": {"os": "First metacarpal bone.l"}},
+   "vue": [-1, 0.1, 1],
+   "cadre": 0.1,
+   "droits": ["Deep head of flexor pollicis brevis.l"],
+   "moteurs": ["Opponens pollicis muscle.l"],
+   "synergistes": [
+    "Superficial head of flexor pollicis brevis.l", "Deep head of flexor pollicis brevis.l", "Abductor pollicis brevis.l",
+    "Flexor pollicis longus.l", "Opponens digiti minimi muscle of hand.l", "Flexor digiti minimi of hand.l"
+   ],
+   "antagonistes": ["Extensor pollicis longus.l", "Extensor pollicis brevis.l"],
+   "aussi": ["Oblique head of adductor pollicis.l", "Transverse head of adductor pollicis.l", "Flexor digitorum profundus.l", "Humero-ulnar head of flexor digitorum superficialis.l"]
+  }
+ ]
+}
