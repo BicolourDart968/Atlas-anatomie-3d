@@ -161,6 +161,7 @@
    "moteurs": ["Lateral head of gastrocnemius.l", "Medial head of gastrocnemius.l", "Soleus muscle.l"],
    "synergistes": ["Plantaris muscle.l"],
    "antagonistes": ["Tibialis anterior muscle.l", "Extensor digitorum longus.l", "Extensor hallucis longus.l", "Fibularis tertius muscle.l"],
+   "aussi": ["Tibialis posterior muscle.l", "Flexor digitorum longus.l", "Flexor hallucis longus.l", "Fibularis longus muscle.l", "Fibularis brevis muscle.l"],
    "terminaisons": {
     "Lateral head of gastrocnemius.l": {"os": "Calcaneus.l", "vers": [0, 0, -1]},
     "Medial head of gastrocnemius.l": {"os": "Calcaneus.l", "vers": [0, 0, -1]},

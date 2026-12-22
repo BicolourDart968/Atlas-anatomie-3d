@@ -40,7 +40,8 @@
    "terminaisons": {"Tensor fasciae latae.l": "Tubercle of iliotibial tract"},
    "moteurs": ["Gluteus medius muscle.l"],
    "synergistes": ["Gluteus minimus muscle.l", "Tensor fasciae latae.l", "Piriformis muscle.l", "Sartorius muscle.l"],
-   "antagonistes": ["Adductor longus.l", "Adductor brevis.l", "Adductor magnus.l", "Pectineus muscle.l", "Gracilis muscle.l"]
+   "antagonistes": ["Adductor longus.l", "Adductor brevis.l", "Adductor magnus.l", "Pectineus muscle.l", "Gracilis muscle.l"],
+   "aussi": ["Gluteus maximus muscle.l"]
   },
   {
    "id": "hanche-adduction",
@@ -77,7 +78,8 @@
    "droits": ["Gluteus minimus muscle.l", "Gluteus medius muscle.l"],
    "moteurs": ["Gluteus medius muscle.l"],
    "synergistes": ["Gluteus minimus muscle.l"],
-   "antagonistes": ["Piriformis muscle.l", "Obturator internus.l", "Superior gemellus muscle.l", "Inferior gemellus muscle.l", "Quadratus femoris muscle.l", "Obturator externus.l", "Gluteus maximus muscle.l"]
+   "antagonistes": ["Piriformis muscle.l", "Obturator internus.l", "Superior gemellus muscle.l", "Inferior gemellus muscle.l", "Quadratus femoris muscle.l", "Obturator externus.l", "Gluteus maximus muscle.l"],
+   "aussi": ["Tensor fasciae latae.l", "Adductor magnus.l"]
   },
   {
    "id": "hanche-rotation-laterale",
@@ -96,7 +98,8 @@
    "vue": [0.35, 0.1, -1],
    "moteurs": ["Piriformis muscle.l", "Obturator internus.l", "Superior gemellus muscle.l", "Inferior gemellus muscle.l", "Quadratus femoris muscle.l"],
    "synergistes": ["Obturator externus.l"],
-   "antagonistes": ["Gluteus minimus muscle.l", "Tensor fasciae latae.l"]
+   "antagonistes": ["Gluteus minimus muscle.l", "Tensor fasciae latae.l"],
+   "aussi": ["Gluteus maximus muscle.l", "Gluteus medius muscle.l", "Sartorius muscle.l", "Psoas major.l", "Iliacus muscle.l", "Pectineus muscle.l", "Adductor longus.l", "Adductor brevis.l", "Adductor magnus.l"]
   },
   {
    "id": "pied-inversion",
@@ -113,7 +116,8 @@
    "vue": [-0.5, 0.25, 1],
    "moteurs": ["Tibialis posterior muscle.l"],
    "synergistes": ["Flexor digitorum longus.l", "Flexor hallucis longus.l"],
-   "antagonistes": ["Fibularis longus muscle.l", "Fibularis brevis muscle.l", "Fibularis tertius muscle.l"]
+   "antagonistes": ["Fibularis longus muscle.l", "Fibularis brevis muscle.l", "Fibularis tertius muscle.l"],
+   "aussi": ["Tibialis anterior muscle.l", "Extensor hallucis longus.l", "Lateral head of gastrocnemius.l", "Medial head of gastrocnemius.l", "Soleus muscle.l"]
   },
   {
    "id": "pied-eversion",
@@ -161,7 +165,8 @@
    "terminaisons": {"Flexor digitorum longus.l": {"os": "Distal phalanx of third finger of foot.l"}, "Flexor digitorum brevis.l": {"os": "Middle phalanx of third finger of foot.l"}, "Extensor digitorum brevis.l": {"os": "Middle phalanx of third finger of foot.l"}, "Flexor hallucis longus.l": {"os": "Distal phalanx of first finger of foot.l"}, "Extensor hallucis longus.l": {"os": "Distal phalanx of first finger of foot.l"}, "Extensor hallucis brevis.l": {"os": "Proximal phalanx of first finger of foot.l"}, "Lateral head of flexor hallucis brevis.l": {"os": "Proximal phalanx of first finger of foot.l"}, "Medial head of flexor hallucis brevis.l": {"os": "Proximal phalanx of first finger of foot.l"}, "Abductor hallucis.l": {"os": "Proximal phalanx of first finger of foot.l"}, "Abductor digiti minimi of foot.l": {"os": "Proximal phalanx of fifth finger of foot.l"}, "Flexor digiti minimi of foot.l": {"os": "Proximal phalanx of fifth finger of foot.l"}},
    "moteurs": ["Flexor hallucis longus.l", "Flexor digitorum longus.l", "Flexor digitorum brevis.l"],
    "synergistes": ["Lateral head of flexor hallucis brevis.l", "Medial head of flexor hallucis brevis.l", "Flexor digiti minimi of foot.l", "Abductor hallucis.l", "Abductor digiti minimi of foot.l"],
-   "antagonistes": ["Extensor hallucis longus.l", "Extensor hallucis brevis.l", "Extensor digitorum brevis.l"]
+   "antagonistes": ["Extensor hallucis longus.l", "Extensor hallucis brevis.l", "Extensor digitorum brevis.l"],
+   "aussi": ["Quadratus plantae muscle.l", "Lumbrical muscles of foot.l", "Dorsal interossei muscles of foot.l", "Plantar interossei muscles.l"]
   },
   {
    "id": "orteils-extension",
