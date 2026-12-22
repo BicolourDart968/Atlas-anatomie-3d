@@ -1,0 +1,62 @@
+{
+  "groupes": [],
+  "ajouts": [
+    {
+      "id": "Lateral cord of brachial plexus",
+      "fr": "Faisceau latéral du plexus brachial",
+      "la": "Fasciculus lateralis plexus brachialis",
+      "alias": ["Faisceau antéro-latéral du plexus brachial"],
+      "couche": "nervous",
+      "groupe": "Infraclavicular part of brachial plexus",
+      "formes": [
+        {"tube":[[108,1401.2,-15], [113.5,1399.8,-14], [121.5,1391.8,-12.8], [127,1383.5,-14.6], [130.9,1374.4,-16]],"r":2.1}
+      ],
+      "fiche": {
+        "from": "Divisions antérieures des troncs supérieur (C5, C6) et moyen (C7)",
+        "course": "Naît derrière la clavicule, descend sur le côté latéral de l'artère axillaire et se termine sous le petit pectoral en donnant le nerf musculo-cutané et la racine latérale du nerf médian.",
+        "branches": ["Lateral pectoral nerve","Musculocutaneous nerve","Median nerve"],
+        "clinical": "Son atteinte réunit celle du nerf musculo-cutané (flexion du coude, bord latéral de l'avant-bras) et une partie de celle du nerf médian."
+      },
+      "mesure": {
+        "bouts": [[["Anterior division of superior trunk of brachial plexus","Anterior division of middle trunk of brachial plexus"],["Musculocutaneous nerve","Median nerve"]]],
+        "rapports": [
+          {"avec":"Axillary artery","cote":"lat","de":0.35,"a":0.95,"max":6},
+          {"avec":"Musculocutaneous nerve","de":0.9,"max":1},
+          {"avec":"Median nerve","de":0.9,"max":1},
+          {"avec":"Pectoralis minor muscle","cote":"post","max":6},
+          {"avec":"Lateral pectoral nerve","max":1}
+        ]
+      },
+      "note": "Le nerf médian du modèle se prolonge derrière l'artère axillaire jusqu'au faisceau postérieur (défaut d'origine) : sa partie qui part du faisceau latéral sert ici de racine latérale."
+    },
+    {
+      "id": "Medial cord of brachial plexus",
+      "fr": "Faisceau médial du plexus brachial",
+      "la": "Fasciculus medialis plexus brachialis",
+      "alias": ["Faisceau antéro-médial du plexus brachial"],
+      "couche": "nervous",
+      "groupe": "Infraclavicular part of brachial plexus",
+      "formes": [
+        {"tube":[[99.5,1400.4,-10.6], [106.5,1393.4,-8.8], [112.5,1386.3,-8.2], [118,1380.2,-8], [124,1373.8,-7.6], [128,1369.4,-7.4,2]],"r":2.4},
+        {"tube":[[126.5,1371.1,-7.5], [132.5,1368,-7.2], [138,1362.8,-7.2], [141.5,1357.3,-6.9]],"r":1.3}
+      ],
+      "fiche": {
+        "from": "Division antérieure du tronc inférieur (C8, T1)",
+        "course": "Descend sur le côté médial de l'artère axillaire, entre elle et la veine, et se termine en donnant le nerf ulnaire et la racine médiale du nerf médian, qui croise la face antérieure de l'artère.",
+        "branches": ["Medial pectoral nerve","Medial brachial cutaneous nerve","Medial antebrachial cutaneous nerve","Ulnar nerve","Median nerve"],
+        "clinical": "Son atteinte, comme celle du tronc inférieur, touche surtout les muscles de la main et la sensibilité du bord médial du membre."
+      },
+      "mesure": {
+        "bouts": [["Anterior division of inferior trunk of brachial plexus","Ulnar nerve"],["#0","Median nerve"]],
+        "traverse": ["Ulnar nerve","Medial brachial cutaneous nerve"],
+        "rapports": [
+          {"avec":"Axillary artery","cote":"med","de":0.2,"a":0.95,"max":6},
+          {"avec":"Axillary vein","cote":"post","max":4},
+          {"avec":"Medial antebrachial cutaneous nerve","max":2},
+          {"forme":1,"avec":["Axillary artery","Brachial artery"],"cote":"ant","max":4}
+        ]
+      },
+      "note": "Dans le modèle, les nerfs ulnaire et cutané médial du bras commencent dès la division antérieure du tronc inférieur : le faisceau les enveloppe jusqu'à sa fin."
+    }
+  ]
+}
