@@ -111,9 +111,9 @@
    "segments": [
     {"os": ["Pied sauf le talus"], "axe": {"centre": [0.0688, 0.0757, -0.0194], "direction": [0.204, -0.642, -0.739]}}
    ],
-   "region": ["Muscles of lower limb"],
-   "cadre": 0.12,
-   "vue": [-0.5, 0.25, 1],
+   "region": ["Anterior compartment of leg", "Muscles of foot"],
+   "cadre": 0.24,
+   "vue": [-0.35, 0.2, -1],
    "moteurs": ["Tibialis posterior muscle.l"],
    "synergistes": ["Flexor digitorum longus.l", "Flexor hallucis longus.l"],
    "antagonistes": ["Fibularis longus muscle.l", "Fibularis brevis muscle.l", "Fibularis tertius muscle.l"],
