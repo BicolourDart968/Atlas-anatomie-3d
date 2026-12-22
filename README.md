@@ -1,6 +1,6 @@
 # Atlas d'anatomie 3D
 
-Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : 3 895 structures et 1 120 repères osseux nommés en français, latin et anglais.
+Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : 4 003 structures et 1 120 repères osseux nommés en français, latin et anglais.
 
 **Ouvrir l'atlas : https://bicolourdart968.github.io/Atlas-anatomie-3d/**
 
@@ -10,7 +10,7 @@ Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : 3 895 struct
 - Toucher une structure donne son nom, sa place dans la hiérarchie, ses repères, puis permet de la masquer, l'isoler ou estomper le reste.
 - Groupes : chaque niveau de la hiérarchie (« Compartiment antérieur du bras »…) s'ouvre en fiche de groupe, avec la liste des structures incluses, et peut être isolé, estompé ou cadré d'un coup.
 - Recherche par nom dans les trois langues ; les groupes sont proposés en premier (« œil » se tape aussi « oeil »).
-- Mode Mouvement : 10 mouvements (coude, genou, cheville, épaule, hanche, œil) joués sur le modèle, avec les muscles moteurs, synergistes et antagonistes, qui raccourcissent ou s'allongent ; et un quiz « Mouvements ».
+- Mode Mouvement : 53 mouvements (tête et cou, rachis, épaule, coude, main, hanche, genou, pied) joués sur le modèle, avec les muscles moteurs, synergistes et antagonistes, qui raccourcissent ou s'allongent ; et un quiz « Mouvements ».
 - Vue éclatée : quand une partie est isolée, le curseur « Écarter » écarte les structures pour voir les profondes.
 - Mode dissection, quiz « Localiser », « Nommer » et « Fiches musculaires » (origine, terminaison, action, innervation), par chapitre du cours de bac 1 ou sur les couches affichées.
 - Fiches en français pour chaque structure : situation, rapports, fonction, vascularisation et innervation, clinique.
@@ -44,6 +44,6 @@ puis ouvrir http://localhost:8765/. Sous Windows, `Lancer (Windows).bat` fait la
 
 ## Licence et attribution
 
-Les modèles 3D viennent de « BodyParts3D, © The Database Center for Life Science », sous licence CC BY-SA 2.1 Japon, modifiés par Z-Anatomy (CC BY-SA 4.0), dans l'export web du projet [z-anatomy-atlas](https://github.com/jaydenpcastro-ship-it/z-anatomy-atlas). Les descriptions viennent de Wikipédia en anglais (CC BY-SA). Les fiches en français sont rédigées par IA d'après ces articles (adaptation, CC BY-SA) et le cours ; à vérifier en cas de doute. Toute redistribution doit garder cette attribution et la même licence, voir `data/license.txt`.
+Les modèles 3D viennent de « BodyParts3D, © The Database Center for Life Science », sous licence CC BY-SA 2.1 Japon, modifiés par Z-Anatomy (CC BY-SA 4.0), dans l'export web du projet [z-anatomy-atlas](https://github.com/jaydenpcastro-ship-it/z-anatomy-atlas). Les descriptions viennent de Wikipédia en anglais (CC BY-SA). Les fiches en français sont rédigées par IA d'après ces articles (adaptation, CC BY-SA) et le cours ; à vérifier en cas de doute. 59 structures absentes de ces modèles (nerfs, vaisseaux, muscles, ligaments) ont été ajoutées par ce projet, sous la même licence CC BY-SA 4.0. Toute redistribution doit garder cette attribution et la même licence, voir `data/license.txt`.
 
 Outil de révision, pas un avis médical.

@@ -9,6 +9,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 | `index.html` | Tout le HTML et le CSS. Les panneaux (`#sheet`, `#quiz`, `#exam`, `#quizMenu`, `#motion`, `#progress`, `#mastery`…) existent dès le départ, `app.js` les remplit et bascule `hidden`. |
 | `app.js` | Le code de l'atlas, un seul module formaté (Prettier, largeur 140), découpé en blocs `// ---- Section`. Importe three.js depuis `vendor/`. |
 | `ui.js` | Coquille d'interface : bascule Explorer / Quiz / Examen / Mouvement (`body[data-mode]`, `motion` verrouillé pendant l'examen), menus, vues, raccourcis, regroupement des couches. Ne remplace jamais les handlers d'`app.js` : lit le DOM et clique sur ses boutons. |
+| `ajouts.js` | Structures ajoutées : `mergeIndex` (les ajoute à l'index), `buildMesh` (points de passage → maillage). Module partagé par le site et les outils. |
 | `leitner.js` | Répétition espacée, fonctions pures sans DOM ni stockage : carte `[boîte, jour dû]`, `answerCard`, `dueNames`, `requeue`, `parse`, `serialize`, `merge`. |
 | `sw.js` | Service worker. Un cache par version mise en ligne pour le code et les données (liste `CORE`, à compléter pour tout nouveau module .js ou fichier lu au démarrage) ; modèles en cache sous leur empreinte ; jamais de mélange de versions. |
 | `horsligne.js` | Enregistre `sw.js` (https ou localhost), bouton « Garder l'atlas hors ligne », bandeau de nouvelle version. `app.js` ne le connaît pas. |
@@ -16,8 +17,8 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 | `vendor/three.bundle.js` | three.js r170 + OrbitControls, GLTFLoader, DRACOLoader, three-mesh-bvh, minifiés tels que sortis d'esbuild. Ne pas modifier ni remplacer ; `app.js` importe ses classes sous des alias lisibles (`C as Vector3`…). |
 | `draco/` | Décodeur Draco (JS). |
 | `models/`, `lite/` | Modèles glTF+Draco encodés en base64 dans du JSON, un fichier par couche ou morceau. `models/` = qualité Détaillée, `lite/` = Fluide. **Ne jamais les modifier.** |
-| `data/` | `index.json` (structures, noms, groupes, repères), `facts.json`, `attach.json`, `cours.json`, `desc/<couche>.json`, `fiches/<desc>.json`, `reliefs*.json`, `trajets.json`, `mouvements.json`, `cas.json` (écrit par `node outils/cas.mjs <dossier>`, format en tête de l'outil), `versions.json` (écrit par `node outils/versions.mjs`, jamais à la main). |
-| `outils/` | Outils hors navigateur : `smoke.mjs` (test de non-régression), générateurs Python/Node (reliefs, méninges, attaches, trajets). `outils/package.json` ne sert qu'aux outils. |
+| `data/` | `index.json` (structures, noms, groupes, repères), `facts.json`, `attach.json`, `cours.json`, `desc/<couche>.json`, `fiches/<desc>.json`, `reliefs*.json`, `trajets.json`, `mouvements.json`, `cas.json` (écrit par `node outils/cas.mjs <dossier>`, format en tête de l'outil), `ajouts.json` (structures ajoutées, fichier produit), `versions.json` (écrit par `node outils/versions.mjs`, jamais à la main). |
+| `outils/` | Outils hors navigateur : `smoke.mjs` (test de non-régression), générateurs Python/Node (reliefs, méninges, attaches, trajets), structures ajoutées (`ajouts/`, `ajouts*.mjs`), mouvements par région (`mouvements/`, `mouvements.mjs`), chapitres de quiz (`themes.cjs`). `outils/package.json` ne sert qu'aux outils. |
 
 ## Glossaire des données (dans `app.js`)
 
@@ -32,7 +33,10 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 - **`data/attach.json`** : `{id: [ox,oy,oz,or, ix,iy,iz,ir]}` centre et rayon de l'origine et de la terminaison (328 muscles, valeurs `null` possibles).
 - **`data/facts.json`** : `{muscles: {nomAnglais: {o, i, a, n}}, rel: {…}}` (origine, terminaison, actions, innervation ; en français). Les listes de liens (noms de structures, `nerves`, `arteries`, `branches`, `articulates`) restent en anglais : ce sont des clés.
 - **`data/fiches/<desc>.json`** : `{nomAnglais: {s, r, f, v, c}}`, fiche en français (situation, rapports, fonction, vascularisation et innervation, clinique), un fichier par fichier de `data/desc`, `s` au minimum. Rédigées par IA, assemblées par `node outils/fiches.mjs <dossier des lots>`, qui reconstruit tout le dossier : ne pas le relancer avec des lots incomplets. Chargées à l'ouverture d'une fiche (`showFiche`).
-- **`data/mouvements.json`** : `mouvements[]` de `{id, fr, articulation, axe: {de, a, decalage} | {centre, direction}, amplitude, phases, os (os distaux), region (groupes, noms anglais), moteurs, synergistes, antagonistes}`, plus `terminaisons`/`origines` (nom de repère, `[x,y,z]` ramené sur l'os, ou `{os, vers}` sommet extrême) et `secondaire {facteur, decalage, os, muscles}` facultatifs. Détails et limites : `COUVERTURE.md`.
+- **`data/mouvements.json`** : 53 mouvements, dont 10 d'origine écrits à la main dans ce fichier et 43 venus de `outils/mouvements/<région>.json` (lignes qui commencent par `{"src":`, **à ne pas modifier ici** : corriger le fichier de la région puis lancer `node outils/mouvements.mjs --assembler`). Un mouvement : `{id, zone, fr, articulation, amplitude, phases, region (groupes affichés), moteurs, synergistes, antagonistes}`, avec soit `os` + `axe` (un seul bloc, plus `secondaire` pour la rotule), soit `segments[]` (chaîne d'os, chacun avec son axe). Facultatifs : `aussi` (muscles qui aident, ni colorés ni mesurés : cités « aide » dans la fiche, jamais comptés faux), `discute` (rôle faible ou contredit : ni cité, ni compté, ni proposé comme fausse réponse), `bilateral`, `tendus`, `fixes`, `droits`, `origines`, `terminaisons`, `vue`, `cadre`, `unite` ; dans un segment `chair`, `direct`, `torsion`, `glisse`, `facteur`, `parent`, `debut`. Format complet, méthode et pièges : `outils/mouvements/LISEZMOI.md`. Limites : `COUVERTURE.md`.
+- **Mouvement bilatéral** : un moteur ou synergiste montré d'un seul côté, dont l'autre côté est dans `aussi`, s'affiche « des deux côtés ».
+- **Trapèze** : les identifiants `Ascending part of trapezius muscle` et `Descending part of trapezius muscle` sont croisés dans le modèle ; le nom affiché (`names[n]`) et facts.json, lu par ce nom, sont justes.
+- **`data/ajouts.json`** : `{groupes, ajouts[]}`, 59 structures absentes des modèles (nerfs, vaisseaux, muscles, ligaments), en millimètres. `addedMerge` les ajoute à la fin de l'index au démarrage, `addedBuild` fait leur géométrie quand leur couche se charge ; ensuite ce sont des structures comme les autres. Un ajout déclare aussi le groupe « Lymphatic trunks and ducts ». Ne jamais supposer que `data/index.json` contient toutes les structures : un outil qui lit l'index appelle `mergeIndex` (voir `themes.cjs`).
 
 ## Fonctions clés (cherchez le nom, les sections `// ----` donnent le plan)
 
@@ -51,7 +55,8 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 - Maîtrise : `masteryList`, `enterMastery(theme)`, `leaveMastery` (appelée par `leaveBrain`, donc à l'entrée de tout autre mode), `masteryKeep` (filtre de `isShown`), `progressExport`, `progressImport`, `progressErase`.
 - Cas cliniques (`// ---- Clinical cases`) : `startCases`, `caseNext`, `caseSide` (vue de départ où la cible se voit), `caseTap`, `caseNear` (tolérance au doigt pour les cibles fines), `caseAnswer`, `casesEnd` ; filtre `caseKeep` de `isShown` ; `quizState.mode = "cas"`.
 - Examen : `examState`, `startExam`, `showPin`, `finishExam`, `quitExam` (plans de coupe `renderer.clippingPlanes`).
-- Mouvement (section `// ---- Motion mode`) : `enterMotion`, `leaveMotion`, `motionSelect`, `motionBuild`, `motionSeek`, `motionIntersect`. Quiz Mouvements : `motionQuizStart` (score dans `quizState`).
+- Mouvement (section `// ---- Motion mode`) : `enterMotion`, `leaveMotion`, `motionSelect`, `motionBuild`, `motionSeek`, `motionIntersect`, `motionSegments`, `motionSkin`, `motionMenuBuild` (menu replié par région), `motionRolesOf`. Quiz Mouvements : `motionQuizStart` (score dans `quizState`).
+- Structures ajoutées (`// ---- Added structures`) : `addedMerge`, `addedBuild`, `addedColor`. `?ajouts=cou,tronc` dans l'URL lit les sources de ces régions, `?ajouts=` n'en charge aucune.
 - Vue éclatée : `explodeSet(k)` (curseur « Écarter » sous le compteur de masqués ; remis à 0 dès qu'on masque ou réaffiche, pas de sélection au tap tant que k > 0).
 - Neuroanatomie : `toggleBrain`, `leaveBrain`, `brainKeep` (filtre de `isShown`).
 - `window.atlas` expose de quoi tester depuis la console ou Playwright (`S`, `SYS`, `select`, `setSystem`, `startQuiz`, `startExam`, `quiz`, `review`, `cases`, `camera`, `controls`, `motion` {`ready`, `state`, `enter`, `leave`, `select`, `seek` (met en pause)}…).
@@ -68,6 +73,17 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 - Après tout changement dans `models/`, `lite/`, `vendor/` ou `draco/`, ou tout fichier ajouté ou retiré dans `data/` : `node outils/versions.mjs`, puis commiter `data/versions.json` (`smoke.mjs` échoue sinon).
 - Un nom anglais changé dans `index.json` : relancer `node outils/cas.mjs <dossier>`, qui vérifie chaque nom.
 - Un commit par changement, réversible seul.
+
+## Ajouter ou corriger une structure
+Lire `outils/ajouts/LISEZMOI.md`. Modifier `outils/ajouts/<région>.json` (`basmembre`, `cou`, `membres`, `phrenique`, `teteco`, `tronc`), puis :
+```
+node outils/ajouts-mesure.mjs <région>   # mesure contre la géométrie, les deux côtés, les deux qualités
+node outils/ajouts-voir.mjs <région> <mot>   # captures à regarder
+node outils/ajouts.mjs                   # refait data/ajouts.json
+node outils/themes.cjs                   # refait les chapitres Synthèse de data/cours.json
+node outils/ajouts-test.mjs              # recherche, fiche, isolement, groupe, quiz, coût
+```
+Les muscles et les nerfs entrent seuls dans les chapitres, par leur groupe ; les artères, veines, conduits et ligaments s'écrivent dans `AJOUTER` de `themes.cjs`. Si `app.js`, `data/index.json` ou `data/trajets.json` déplacent la géométrie d'origine, relancer `node outils/ajouts-mesure.mjs tout`.
 
 ## Lancer et tester
 
@@ -91,3 +107,12 @@ Il sert le dépôt sur un port libre, ouvre l'atlas en 390×844 (téléphone, Fl
 node outils/leitner.test.mjs   # règles de la répétition espacée
 node outils/hors-ligne.mjs     # après tout changement de sw.js ou horsligne.js (jusqu'à 4 minutes)
 ```
+
+Mouvements :
+
+```
+node outils/mouvements.mjs <région> [id…] --profil   # sens des muscles, axes, pénétrations, images
+node outils/mouvements.mjs --assembler               # réécrit la partie « régions » de data/mouvements.json
+```
+
+`smoke.mjs` et `ajouts-test.mjs` ne prouvent rien sur la fluidité d'un téléphone.

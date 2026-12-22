@@ -5,10 +5,10 @@ Ce fichier compare deux documents du cours avec le modèle 3D : la synthèse d'a
 ## En bref
 
 - **TP de dissection** : 323 structures du dossier sont dans l'atlas (259 dans les régions disséquées, 70 repères de l'examen de surface). Environ 30 éléments n'existent pas en 3D (liste plus bas). La plupart sont de petits rameaux nerveux, des espaces ou des repères qui n'ont pas de forme propre.
-- **Synthèse** : les chapitres des quiz ont été refaits en décembre 2026 (voir « Contrôle anatomique » plus bas) : ils suivent maintenant la hiérarchie anatomique de l'atlas. Ce qui manque est surtout en splanchnologie : le modèle 3D est masculin, donc pas d'organes génitaux féminins. Il manque aussi l'essentiel des méninges (la faux du cerveau, la tente du cervelet et la dure-mère spinale existent), quelques nerfs du cou et du thorax (phrénique, laryngés), les ligaments du péritoine et certains vaisseaux viscéraux.
+- **Synthèse** : les chapitres des quiz ont été refaits en décembre 2026 (voir « Contrôle anatomique » plus bas) : ils suivent maintenant la hiérarchie anatomique de l'atlas. Ce qui manque est surtout en splanchnologie : le modèle 3D est masculin, donc pas d'organes génitaux féminins. Il manque aussi l'essentiel des méninges (la faux du cerveau, la tente du cervelet et la dure-mère spinale existent) et les ligaments du péritoine. 59 structures absentes du modèle ont été ajoutées (voir « Structures ajoutées au modèle »).
 - **Neuroanatomie** : les cours 1 à 10 de la synthèse ont leurs propres chapitres ; le relevé cours par cours, avec ce qui manque, est dans `NEUROANATOMIE.md`.
 - **Vocabulaire** : beaucoup d'écarts n'étaient que des différences de nom entre le cours et l'atlas, par exemple « malléole tibiale » et « malléole médiale », « nerf honteux » et « nerf pudendal », « EIAS », « extenseur commun des doigts », « semi-tendineux ». 157 synonymes du cours ont été ajoutés : ils marchent dans la recherche, dans les quiz et dans la correction des examens de dissection.
-- **Mouvements** : 10 mouvements du mode Mouvement, avec les muscles par rôle et les limites du calcul (voir « Mouvements » à la fin).
+- **Mouvements** : 53 mouvements du mode Mouvement, avec les muscles par rôle et les limites du calcul (voir « Mouvements » à la fin).
 
 ## Méthode
 
@@ -37,37 +37,63 @@ Ces listes sont produites par `node outils/themes.cjs` (les règles y sont écri
 
 ### Dossier de TP
 
-- Nerfs cluniaux (supérieurs, moyens, inférieurs), nerf glutéal inférieur, nerf cutané sural latéral, nerf petit occipital
-- Rameaux cutanés du nerf obturateur, rameaux dorsaux des nerfs cervicaux et thoraciques
-- Tronc tibio-fibulaire, arcade du muscle soléaire
+- Rameaux dorsaux des nerfs cervicaux et thoraciques
+- Arcade du muscle soléaire
 - Bandelettes prétendineuses de l'aponévrose plantaire
 - Ligne semi-lunaire de Spiegel, canal inguinal, cordon spermatique, ligament rond de l'utérus
-- Artère et veine circonflexes iliaques superficielles, veine thoraco-épigastrique, vaisseaux thoraco-acromiaux
+- Rameau acromial des vaisseaux thoraco-acromiaux
 - Fascia criblé, hiatus saphène, trochlée fibulaire du calcanéus
 - Valves aortique et tricuspide (l'atlas n'a que quelques valvules)
-- Réseau artériel du coude, artère récurrente radiale, artère interosseuse antérieure, artère principale du pouce, artère scapulaire descendante
+- Réseau artériel du coude (la récurrente radiale existe)
 - Gaines synoviales du poignet, loges thénar et hypothénar (les muscles, eux, sont présents)
 - Triangle de J.-L. Petit, tubercule de Lister, tabatière anatomique, espaces axillaires médial et latéral
-- Muscle semi-épineux de la tête (seuls ceux du cou et du thorax existent)
 
 ### Synthèse
 
-- Nerf phrénique, nerfs laryngés supérieur et récurrent, nerfs splanchniques, nerf périnéal
-- Nerfs grand occipital, grand auriculaire, transverse du cou, supraclaviculaires
-- Muscle vocal, muscle crémaster et artère crémastérique (les scalènes et les crico-aryténoïdiens latéral et postérieur sont bien dans l'atlas)
-- Faisceaux latéral et médial du plexus brachial (seul le faisceau postérieur existe ; le début du nerf médian tient lieu de faisceau latéral)
-- Muscles stylo-glosse, palato-glosse, tenseur et élévateur du voile du palais, muscles du périnée (bulbo-spongieux, ischio-caverneux, transverses), court palmaire, articulaire du genou
-- Artères linguale et auriculaire postérieure, péricarde
+- Artère crémastérique
+- Sphincter externe de l'urètre
+- Péricarde
 - Glande mammaire ; ovaire, utérus, vagin, trompes, ligament large (modèle masculin)
-- Rectum, canal anal, caecum, iléon (côlon, appendice et jéjunum présents)
+- Caecum, iléon (côlon, appendice et jéjunum présents ; le rectum et le canal anal font partie de « Côlon sigmoïde »)
 - Méninges en nappe : dure-mère crânienne de la voûte et de la base, arachnoïde, pie-mère, faux du cervelet, diaphragme de la selle (la faux du cerveau, la tente du cervelet, la dure-mère spinale, les sinus veineux de la dure-mère et les plexus choroïdes des ventricules latéraux et du V3 sont dans l'atlas)
-- Conduit thoracique, conduit lymphatique droit
-- Ligaments du péritoine (falciforme, rond du foie, gastro-splénique…), ligament artériel
-- Ligament transverse de l'atlas, ligaments atlanto-axoïdiens et alaires, ligaments vestibulaires et vocaux
-- Artères thyroïdienne supérieure, gastro-omentales, gastrique droite, ovarique, ombilicale, circonflexe iliaque profonde, cervicale ascendante, intercostales antérieures
-- Vaisseaux bronchiques, veines rectales, surrénales et basivertébrales
+- Ligaments du péritoine (falciforme, rond du foie, gastro-splénique…)
+- Ligaments atlanto-axoïdiens
+- Artères ovarique et ombilicale
+- Veines bronchiques, rectales et basivertébrales
 
-Ajouter ces structures demanderait de nouveaux modèles 3D. Les données BodyParts3D / Z-Anatomy utilisées ici ne les contiennent pas.
+Les données BodyParts3D / Z-Anatomy utilisées ici ne les contiennent pas.
+
+## Structures ajoutées au modèle
+
+Les modèles 3D n'ont pas toutes les structures du cours. 59 ont été ajoutées en décembre 2026 (108 avec les deux côtés). Elles sont décrites par des points de passage dans `outils/ajouts/`, assemblées dans `data/ajouts.json`, et construites au chargement de leur couche. Elles ont une fiche, se cherchent, se masquent et entrent dans les groupes et les quiz comme les autres.
+
+- **Muscles (13)** : centre tendineux du périnée, transverses superficiel et profond du périnée, ischio-caverneux, bulbo-spongieux, crémaster, court palmaire, articulaire du genou, vocal, élévateur et tenseur du voile du palais, palato-glosse, stylo-glosse.
+- **Nerfs (20)** : laryngé supérieur, laryngé récurrent, grand et petit occipitaux, grand auriculaire, transverse du cou, supraclaviculaires, phrénique ; faisceaux latéral et médial du plexus brachial ; glutéal inférieur, cluniaux supérieurs, moyens et inférieurs, cutané sural latéral, périnéal, rameau cutané du nerf obturateur ; grand et petit splanchniques, ganglion cœliaque.
+- **Artères (16)** : thyroïdienne supérieure, linguale, auriculaire postérieure, cervicale ascendante, intercostales antérieures (espaces 1 à 5), bronchiques, gastrique droite, gastro-omentales droite et gauche, circonflexes iliaques profonde et superficielle, interosseuse antérieure, récurrente radiale, principale du pouce, tronc tibio-fibulaire, et le ligament artériel.
+- **Veines (3)** : surrénale, circonflexe iliaque superficielle, thoraco-épigastrique.
+- **Lymphatique (3)** : conduit thoracique, citerne du chyle, conduit lymphatique droit.
+- **Ligaments (4)** : transverse de l'atlas, alaires, vocaux, vestibulaires.
+
+**Contrôle.** Tracés posés sur la géométrie du modèle, puis mesurés des deux côtés et dans les deux qualités (attaches, rapports, traversées) et regardés en image. Entre régions, aucun ajout n'en traverse un autre (contacts de 0,5 mm au plus). Ils n'ont pas été relus par un anatomiste.
+
+**Limites des ajouts**
+- Les nerfs cutanés finissent en bout libre sous la peau ; l'étendue de leurs branches et les calibres sont indicatifs.
+- Nerfs récurrents : le nerf vague du modèle traverse l'arc de l'aorte à gauche et passe derrière l'artère subclavière à droite ; leur départ est adapté à ce défaut.
+- Grand occipital et nerfs cluniaux : le modèle n'a pas les rameaux dorsaux des nerfs spinaux ; ils partent des racines ou des ganglions.
+- Grand splanchnique : il entre de quelques millimètres dans le lobe inférieur du poumon, comme les vaisseaux intercostaux du modèle.
+- Citerne du chyle : devant l'artère rénale droite, que le modèle plaque sur L1.
+- Artères bronchiques arrêtées avant le hile.
+- Récurrente radiale raccordée sous l'épicondyle latéral, parce que la collatérale radiale du modèle passe sous la capsule du coude.
+- Tronc tibio-fibulaire court (17 mm), superposé aux artères d'origine.
+- Thoraco-épigastrique superposée à une branche sans nom de la veine thoracique latérale ; auriculaire postérieure superposée à un rameau que le modèle range dans la temporale superficielle.
+- Crémaster schématique (quelques anses). Articulaire du genou posé haut, car il suit la bourse suprapatellaire du modèle.
+
+**Toujours absents** : péricarde fibreux, sphincter externe de l'urètre, bandelettes verticales du ligament cruciforme, ligament de l'apex de la dent, membrana tectoria, vraie membrane quadrangulaire, artères intercostales antérieures à partir du 6e espace.
+
+**Défauts et noms du modèle d'origine relevés au passage**
+- « Sigmoid colon » descend jusqu'à l'anus : il représente aussi le rectum et le canal anal.
+- L'artère scapulaire descendante existe sous « Branche profonde de l'artère transverse du cou ».
+- L'artère gastroduodénale passe devant le pylore ; la tonsille palatine est trop haute et trop en dehors.
 
 ## Contrôle anatomique (décembre 2026)
 
@@ -158,7 +184,7 @@ Ces mesures ont servi de point de départ à la correction des rapports décrite
 
 ## Mouvements (décembre 2026)
 
-Le mode Mouvement anime 10 mouvements (`data/mouvements.json`). Pour chacun : l'axe de l'articulation, l'amplitude, les os qui tournent, et les muscles par rôle (moteurs, synergistes, antagonistes). La liste est volontairement courte : un muscle n'y est que si son rôle est sûr **et** si le modèle donne le bon sens de variation de longueur.
+Le mode Mouvement anime 53 mouvements (`data/mouvements.json`), rangés par région : tête et cou 10, rachis 5, épaule 10, coude et avant-bras 4, poignet et main 10, hanche 6, genou 2, cheville et pied 6. Pour chacun : l'axe de l'articulation, l'amplitude, les os qui tournent, et les muscles par rôle (moteurs, synergistes, antagonistes). Un muscle n'y est que si son rôle est sûr **et** si le modèle donne le bon sens de variation de longueur.
 
 | Mouvement | Amplitude | Moteurs | Synergistes | Antagonistes |
 |---|---|---|---|---|
@@ -172,21 +198,72 @@ Le mode Mouvement anime 10 mouvements (`data/mouvements.json`). Pour chacun : l'
 | Abduction de l'épaule | 0→120° | Partie acromiale du deltoïde, Muscle supra-épineux | — | Muscle grand dorsal, Muscle grand rond, Chef sternocostal du grand pectoral |
 | Flexion de la hanche | 0→90° | Grand psoas, Muscle iliaque, Muscle droit fémoral | Muscle sartorius, Muscle tenseur du fascia lata, Muscle pectiné, Long adducteur | Muscle grand fessier, Chef long du biceps fémoral, Muscle semitendineux, Muscle semimembraneux |
 | Abduction de l'œil | 0→45° | Muscle droit latéral de l'œil | — | Muscle droit médial de l'œil |
+| Pronation | 0→135° | Chef superficiel du rond pronateur, Carré pronateur | Chef profond du rond pronateur | Supinateur, Chef long du biceps brachial, Chef court du biceps brachial |
+| Flexion d'un doigt long | 0→80° | Fléchisseur profond des doigts, Chef huméro-ulnaire du fléchisseur superficiel des doigts | Muscles lombricaux de la main | Extenseur des doigts |
+| Supination | 135→0° | Supinateur | Chef long du biceps brachial, Chef court du biceps brachial, Muscle brachioradial | Chef superficiel du rond pronateur, Chef profond du rond pronateur, Carré pronateur |
+| Flexion du poignet | 0→75° | Fléchisseur radial du carpe, Chef huméral du fléchisseur ulnaire du carpe, Chef ulnaire du fléchisseur ulnaire du carpe | Muscle long palmaire, Chef huméro-ulnaire du fléchisseur superficiel des doigts, Chef radial du fléchisseur superficiel des doigts, Fléchisseur profond des doigts, Muscle long fléchisseur du pouce | Long extenseur radial du carpe, Court extenseur radial du carpe, Chef huméral de l'extenseur ulnaire du carpe, Chef ulnaire de l'extenseur ulnaire du carpe, Extenseur des doigts |
+| Extension du poignet | 0→70° | Long extenseur radial du carpe, Court extenseur radial du carpe, Chef huméral de l'extenseur ulnaire du carpe, Chef ulnaire de l'extenseur ulnaire du carpe | Extenseur des doigts, Extenseur du petit doigt, Muscle extenseur de l'index, Long extenseur du pouce | Fléchisseur radial du carpe, Chef huméral du fléchisseur ulnaire du carpe, Chef ulnaire du fléchisseur ulnaire du carpe, Muscle long palmaire, Chef huméro-ulnaire du fléchisseur superficiel des doigts, Fléchisseur profond des doigts |
+| Inclinaison radiale du poignet | 0→20° | Fléchisseur radial du carpe, Long extenseur radial du carpe | Court extenseur radial du carpe, Long abducteur du pouce | Chef huméral du fléchisseur ulnaire du carpe, Chef ulnaire du fléchisseur ulnaire du carpe, Chef huméral de l'extenseur ulnaire du carpe, Chef ulnaire de l'extenseur ulnaire du carpe |
+| Inclinaison ulnaire du poignet | 0→30° | Chef huméral du fléchisseur ulnaire du carpe, Chef ulnaire du fléchisseur ulnaire du carpe, Chef huméral de l'extenseur ulnaire du carpe, Chef ulnaire de l'extenseur ulnaire du carpe | — | Fléchisseur radial du carpe, Long extenseur radial du carpe, Court extenseur radial du carpe, Long abducteur du pouce |
+| Extension des doigts | 70→-8° | Extenseur des doigts | Muscle extenseur de l'index, Extenseur du petit doigt | Fléchisseur profond des doigts, Chef huméro-ulnaire du fléchisseur superficiel des doigts |
+| Abduction des doigts | 0→20° | Muscles interosseux dorsaux de la main, Muscle abducteur du petit doigt | — | Muscles interosseux palmaires |
+| Adduction des doigts | 20→-6° | Muscles interosseux palmaires | — | Muscles interosseux dorsaux de la main, Muscle abducteur du petit doigt |
+| Flexion du pouce | 0→50° | Muscle long fléchisseur du pouce, Chef superficiel du court fléchisseur du pouce, Chef profond du court fléchisseur du pouce | Muscle opposant du pouce | Long extenseur du pouce, Court extenseur du pouce, Long abducteur du pouce |
+| Opposition du pouce | 0→53° | Muscle opposant du pouce | Chef superficiel du court fléchisseur du pouce, Chef profond du court fléchisseur du pouce, Court abducteur du pouce, Muscle long fléchisseur du pouce, Muscle opposant du petit doigt, Fléchisseur du petit doigt de la main | Long extenseur du pouce, Court extenseur du pouce |
+| Extension de l'épaule | -60→30° | Muscle grand dorsal, Muscle grand rond, Partie scapulaire épineuse du deltoïde | Chef long du triceps brachial | Partie claviculaire du deltoïde, Chef claviculaire du grand pectoral, Muscle coracobrachial, Chef court du biceps brachial |
+| Adduction de l'épaule | 70→0° | Chef sternocostal du grand pectoral, Muscle grand dorsal, Muscle grand rond | Chef claviculaire du grand pectoral, Muscle coracobrachial, Chef long du triceps brachial | Partie acromiale du deltoïde, Muscle supra-épineux |
+| Rotation médiale de l'épaule | 0→70° | Muscle subscapulaire, Muscle grand rond, Muscle grand dorsal, Chef sternocostal du grand pectoral | Chef claviculaire du grand pectoral, Partie claviculaire du deltoïde | Muscle infra-épineux, Muscle petit rond, Partie scapulaire épineuse du deltoïde |
+| Rotation latérale de l'épaule | 0→60° | Muscle infra-épineux, Muscle petit rond | Partie scapulaire épineuse du deltoïde | Muscle subscapulaire, Muscle grand rond, Muscle grand dorsal, Chef sternocostal du grand pectoral, Chef claviculaire du grand pectoral |
+| Élévation de la scapula | 0→22° | Partie descendante du trapèze, Muscle élévateur de la scapula | Muscle grand rhomboïde, Muscle petit rhomboïde | Partie ascendante du trapèze, Muscle petit pectoral |
+| Abaissement de la scapula | 22→-5° | Partie ascendante du trapèze, Muscle petit pectoral | Muscle subclavier | Partie descendante du trapèze, Muscle élévateur de la scapula, Muscle grand rhomboïde, Muscle petit rhomboïde |
+| Protraction de la scapula | 0→20° | Muscle dentelé antérieur | Muscle petit pectoral | Partie transverse du trapèze, Muscle grand rhomboïde, Muscle petit rhomboïde |
+| Rétraction de la scapula | 0→15° | Partie transverse du trapèze, Muscle grand rhomboïde, Muscle petit rhomboïde | — | Muscle dentelé antérieur, Muscle petit pectoral |
+| Extension de la hanche | 0→20° | Muscle grand fessier, Chef long du biceps fémoral, Muscle semitendineux, Muscle semimembraneux | Grand adducteur | Grand psoas, Muscle iliaque, Muscle droit fémoral |
+| Abduction de la hanche | 0→40° | Muscle moyen fessier | Muscle petit fessier, Muscle tenseur du fascia lata, Muscle piriforme, Muscle sartorius | Long adducteur, Court adducteur, Grand adducteur, Muscle pectiné, Muscle gracile |
+| Adduction de la hanche | 40→0° | Long adducteur, Grand adducteur | Court adducteur, Muscle pectiné, Muscle gracile | Muscle moyen fessier, Muscle petit fessier, Muscle tenseur du fascia lata |
+| Rotation médiale de la hanche | 0→35° | Muscle moyen fessier | Muscle petit fessier | Muscle piriforme, Obturateur interne, Muscle jumeau supérieur, Muscle jumeau inférieur, Muscle carré fémoral, Obturateur externe, Muscle grand fessier |
+| Rotation latérale de la hanche | 0→45° | Muscle piriforme, Obturateur interne, Muscle jumeau supérieur, Muscle jumeau inférieur, Muscle carré fémoral | Obturateur externe | Muscle petit fessier, Muscle tenseur du fascia lata |
+| Inversion du pied | 0→25° | Muscle tibial postérieur | Long fléchisseur des orteils, Long fléchisseur de l'hallux | Muscle long fibulaire, Muscle court fibulaire, Muscle troisième fibulaire |
+| Éversion du pied | 0→15° | Muscle long fibulaire, Muscle court fibulaire | Muscle troisième fibulaire | Muscle tibial postérieur, Long fléchisseur des orteils, Long fléchisseur de l'hallux |
+| Flexion des orteils | 0→35° | Long fléchisseur de l'hallux, Long fléchisseur des orteils, Court fléchisseur des orteils | Chef latéral du court fléchisseur de l'hallux, Chef médial du court fléchisseur de l'hallux, Fléchisseur du petit doigt, Abducteur de l'hallux, Abducteur du petit orteil | Long extenseur de l'hallux, Court extenseur de l'hallux, Court extenseur des orteils |
+| Extension des orteils | 0→50° | Long extenseur de l'hallux, Muscle long extenseur des orteils | Court extenseur de l'hallux, Court extenseur des orteils | Long fléchisseur de l'hallux, Long fléchisseur des orteils, Court fléchisseur des orteils, Chef latéral du court fléchisseur de l'hallux, Chef médial du court fléchisseur de l'hallux, Fléchisseur du petit doigt |
+| Adduction de l'œil | 0→45° | Muscle droit médial de l'œil | — | Muscle droit latéral de l'œil |
+| Élévation de l'œil | 0→35° | Muscle droit supérieur de l'œil | Muscle oblique inférieur de l'œil | Muscle droit inférieur de l'œil, Muscle oblique supérieur de l'œil |
+| Abaissement de l'œil | 0→35° | Muscle droit inférieur de l'œil | Muscle oblique supérieur de l'œil | Muscle droit supérieur de l'œil, Muscle oblique inférieur de l'œil |
+| Ouverture de la bouche | 0→25° | Ventre antérieur du muscle digastrique | Chef inférieur du muscle ptérygoïdien latéral, Muscle géniohyoïdien, Muscle mylohyoïdien | Muscle temporal, Partie superficielle du muscle masséter, Partie profonde du muscle masséter, Muscle ptérygoïdien médial |
+| Fermeture de la bouche | 25→0° | Muscle temporal, Partie superficielle du muscle masséter, Partie profonde du muscle masséter, Muscle ptérygoïdien médial | — | Ventre antérieur du muscle digastrique, Chef inférieur du muscle ptérygoïdien latéral, Muscle géniohyoïdien, Muscle mylohyoïdien |
+| Flexion du cou | 0→45° | Muscle sternocléïdomastoïdien, Muscle long du cou, Muscle long de la tête | Muscle scalène antérieur, Muscle droit antérieur de la tête | Muscle splénius de la tête, Muscle splénius du cou, Muscle longissimus de la tête, Muscle semi-épineux du cou, Muscle grand droit postérieur de la tête, Muscle petit droit postérieur de la tête |
+| Extension du cou | 0→50° | Muscle splénius de la tête, Muscle splénius du cou | Muscle longissimus de la tête, Muscle semi-épineux du cou, Muscle grand droit postérieur de la tête, Muscle petit droit postérieur de la tête, Muscle oblique supérieur de la tête | Muscle sternocléïdomastoïdien, Muscle long du cou, Muscle long de la tête, Muscle droit antérieur de la tête |
+| Inclinaison du cou à gauche | 0→35° | Muscle sternocléïdomastoïdien (gauche), Muscle scalène antérieur (gauche), Muscle scalène moyen (gauche), Muscle scalène postérieur (gauche) | Muscle splénius de la tête (gauche), Muscle splénius du cou (gauche), Muscle longissimus de la tête (gauche), Muscle droit latéral de la tête (gauche), Muscle élévateur de la scapula (gauche) | Muscle sternocléïdomastoïdien (droite), Muscle scalène antérieur (droite), Muscle scalène moyen (droite), Muscle scalène postérieur (droite), Muscle splénius de la tête (droite), Muscle splénius du cou (droite), Muscle longissimus de la tête (droite) |
+| Rotation de la tête à gauche | 0→60° | Muscle sternocléïdomastoïdien (droite), Muscle splénius de la tête (gauche), Muscle splénius du cou (gauche), Muscle oblique inférieur de la tête (gauche) | Muscle grand droit postérieur de la tête (gauche) | Muscle sternocléïdomastoïdien (gauche), Muscle splénius de la tête (droite), Muscle splénius du cou (droite), Muscle oblique inférieur de la tête (droite), Muscle longissimus de la tête (droite), Muscle grand droit postérieur de la tête (droite) |
+| Flexion du tronc | 0→50° | Muscle droit de l'abdomen, Muscle oblique externe de l'abdomen (droite) | Muscle oblique interne de l'abdomen (droite) | Muscle iliocostal des lombes, Muscle longissimus du thorax, Muscle épineux du thorax, Muscles multifides lombaire |
+| Extension du tronc | 0→25° | Muscle iliocostal des lombes, Muscle longissimus du thorax, Muscle épineux du thorax | Muscles multifides lombaire | Muscle droit de l'abdomen, Muscle oblique externe de l'abdomen, Muscle oblique interne de l'abdomen |
+| Inclinaison du tronc à gauche | 0→25° | Muscle carré des lombes (gauche), Muscle oblique externe de l'abdomen (gauche) | Muscle oblique interne de l'abdomen (gauche) | Muscle carré des lombes (droite), Muscle oblique externe de l'abdomen (droite), Muscle oblique interne de l'abdomen (droite) |
+| Rotation du tronc à gauche | 0→25° | Muscle oblique externe de l'abdomen (droite), Muscle oblique interne de l'abdomen (gauche) | Muscles multifides lombaire (droite) | Muscles multifides lombaire (gauche), Muscle oblique interne de l'abdomen (droite) |
+| Élévation des côtes (inspiration) | 0→15 mm | Muscles intercostaux externes | Muscle scalène antérieur, Muscle scalène moyen, Muscle scalène postérieur, Muscle sternocléïdomastoïdien | Muscles intercostaux internes, Muscle dentelé postéro-inférieur, Muscle droit de l'abdomen |
 
 ### Comment c'est calculé
 
-- **Axe.** Il passe entre deux repères osseux (épicondyles du coude et du fémur, malléoles) ou par un centre donné (épaule, hanche, œil). Les repères sont des positions d'étiquettes, à quelques millimètres de l'os : chaque centre a été recalé par congruence. On cherche le point autour duquel la surface articulaire de l'os distal garde la même distance à l'os proximal pendant le mouvement. Écart moyen après recalage : coude 1,2 mm, genou 1,2 mm, cheville 1,3 mm, épaule 2,2 mm, hanche 2,6 mm. Pour l'épaule, les deux recherches (flexion, abduction) donnent la même hauteur de centre à 1 mm près.
+- **Axe.** Il passe entre deux repères osseux (épicondyles du coude et du fémur, malléoles) ou par un centre donné (épaule, hanche, œil). Les repères sont des positions d'étiquettes, à quelques millimètres de l'os : chaque centre a été recalé par congruence. On cherche le point autour duquel la surface articulaire de l'os distal garde la même distance à l'os proximal pendant le mouvement. Écart moyen après recalage : coude 1,2 mm, genou 1,2 mm, cheville 1,3 mm, épaule 0,4 à 0,5 mm, hanche 2,6 mm. Les mouvements de l'épaule tournent autour du centre de la tête humérale, une sphère de 22,9 mm ajustée sur la surface articulaire.
+- **Chaînes.** Le cou, le tronc, la main, le pied et la scapula sont des chaînes de plusieurs pièces, chacune avec son axe et sa part de l'angle.
 - **Rotule.** Si elle tournait avec le tibia, elle traverserait le fémur. Elle tourne de 0,6 fois l'angle du genou autour d'un centre placé 11 mm en avant et 5 mm au-dessus de l'axe, valeurs calées de la même façon (écart 0,7 mm, contre 10,8 mm avec l'axe du genou). Le quadriceps se termine sur la base de la rotule et la suit.
 - **Raccourcissement.** Il est calculé en ligne droite, de l'origine à la terminaison (`data/attach.json`). Quand une extrémité manque ou tombe mal, le mouvement en donne une (`terminaisons`, `origines`) : un repère ou un point ramené sur l'os le plus proche, ou le sommet extrême d'un os. Par exemple : le triceps se termine au sommet de l'olécrane, le triceps sural au bord postérieur du calcanéus (le tendon calcanéen est une structure à part, que le gastrocnémien n'atteint pas), le grand dorsal et le grand rond au col chirurgical de l'humérus.
 
 ### Limites connues
 
-- **Ligne droite.** Un tendon qui s'enroule autour d'une poulie osseuse donne un faux sens de variation. C'est le cas des tendons qui passent derrière les malléoles (tibial postérieur, longs fléchisseurs des orteils et de l'hallux, fibulaires) : ils ont été retirés de la flexion plantaire. Pour la même raison, la flexion de la hanche s'arrête à 90° : au-delà, le grand fessier « raccourcirait ». Le deltoïde postérieur a été retiré de la flexion de l'épaule. Les obliques de l'œil ont été retirés de l'abduction : en ligne droite, leur longueur ne varie pas.
-- **Valeurs.** Les signes sont justes, mais les pourcentages sont plus grands qu'en vrai quand l'origine est proche de l'articulation. Exemples : grand rond −79 % en flexion de l'épaule, chef médial du triceps −23 %, muscle iliaque 32 %. Il faut les lire comme « raccourcit beaucoup / un peu », pas comme des mesures.
-- **Épaule.** Seule l'articulation glénohumérale bouge, sans rotation de la scapula : l'amplitude est limitée à 120°.
+- **Ligne droite.** Un tendon qui s'enroule autour d'une poulie osseuse donne un faux sens de variation. C'est le cas des tendons qui passent derrière les malléoles (tibial postérieur, longs fléchisseurs des orteils et de l'hallux, fibulaires) : ils ne sont pas colorés dans la flexion plantaire, seulement cités comme muscles qui aident. Pour la même raison, la flexion de la hanche s'arrête à 90° : au-delà, le grand fessier « raccourcirait ». Le deltoïde postérieur a été retiré de la flexion de l'épaule. Les obliques de l'œil ont été retirés de l'abduction : en ligne droite, leur longueur ne varie pas.
+- **Valeurs.** Les signes sont justes, mais les pourcentages sont plus grands qu'en vrai quand l'origine est proche de l'articulation. Exemples : grand rond +100 % en flexion de l'épaule, chef médial du triceps −23 %, muscle iliaque 32 %. Il faut les lire comme « raccourcit beaucoup / un peu », pas comme des mesures.
+- **Épaule.** Flexion, extension, abduction, adduction et rotations sont gléno-humérales seules. À 120° d'abduction, l'humérus touche la scapula (2,3 mm). Extension limitée à 30°.
+- **Scapula.** L'angle affiché est celui de la clavicule ; la scapula et le bras bougent d'un bloc. En fin d'élévation et de protraction, elle s'écarte des côtes d'environ 12 mm de trop. Seuls les muscles listés et ceux du membre supérieur sont affichés, pour que les rhomboïdes, le petit pectoral et le dentelé antérieur se voient.
+- **Main.** Angles comptés depuis la position de repos du modèle, donc parfois négatifs. Un seul interosseux palmaire (auriculaire) dans le modèle. L'opposition finit avec l'auriculaire très enroulé.
+- **Hanche et pied.** Tenseur du fascia lata (rotation médiale), grand fessier (rotation latérale) et tibial antérieur (inversion) sont cités mais non colorés. L'adduction revient seulement de 40° à 0°. Inversion et éversion utilisent un axe subtalaire unique, talus fixe. Le long extenseur des orteils n'est classé ni inverseur ni éverseur : les sources se contredisent. La rotation du genou fléchi est absente.
+- **Tronc.** Thorax d'un bloc au-dessus de L1 (T10 en rotation). Flexion : obliques montrés à droite seulement, pour découvrir le droit de l'abdomen. Rotation : oblique externe à droite, oblique interne à gauche ; l'oblique externe gauche, antagoniste, n'est pas montré. Inclinaison vue de dos ; l'érecteur du rachis est cité, non coloré. Les pourcentages des obliques sont indicatifs.
+- **Inspiration.** Le diaphragme est cité mais immobile et non montré ; les intercostaux internes ne sont pas séparés en deux parties.
+- **Cou et bouche.** Os hyoïde fixe pendant l'ouverture de la bouche.
+- **Côté.** Inclinaisons et rotations du cou et du tronc à gauche seulement ; les mouvements des membres sont à gauche.
+- **Quiz.** « Quel mouvement fait ce muscle ? » écarte des fausses réponses tout mouvement où le muscle a un rôle, même faible ou discuté (`aussi`, `discute`).
 - **Coude.** Aucun contact entre parties molles : au-delà de 130° de flexion, l'avant-bras entre dans le biceps.
 - **Extrémités moyennes.** Une origine étendue (chef médial du triceps, grand dorsal) est réduite à son centre.
-- **Côté.** Seul le membre gauche bouge.
 
 ## Cas cliniques (décembre 2026)
 
