@@ -1,0 +1,246 @@
+{
+  "ajouts": [
+    {
+      "id": "Perineal body",
+      "fr": "Centre tendineux du périnée",
+      "la": "Centrum perinei",
+      "alias": ["Corps périnéal","Noyau fibreux central du périnée"],
+      "couche": "muscular",
+      "groupe": "Perineal muscles",
+      "cote": "m",
+      "formes": [
+          {
+            "fuseau": [
+              [0,808,-42.5,2.5,2,1,0,0],
+              [0,807.2,-38,4,2.4],
+              [0,806.2,-32,4,2.4],
+              [0,805.2,-26.5,2.5,1.6]
+            ], "tendon": [0.6,0.6]
+          }
+      ],
+      "fiche": {
+        "course": "Noyau fibreux médian et sous-cutané, entre l'anus et le bulbe du pénis (entre l'anus et le vagin chez la femme). Presque tous les muscles du périnée s'y accrochent.",
+        "muscles": [
+          "Bulbospongiosus muscle",
+          "Superficial transverse perineal muscle",
+          "Deep transverse perineal muscle",
+          "External anal sphincter",
+          "Pubo-analis muscle"
+        ],
+        "clinical": "Il soutient le plancher pelvien : sa déchirure à l'accouchement favorise la descente des organes pelviens."
+      },
+      "mesure": {
+        "bouts": [["Sigmoid colon",null]],
+        "rapports": [
+          {"avec":"Corpus spongiosum of penis","cote":"post","max":5},
+          {"avec":"Prostate","cote":"inf","max":12},
+          {"avec":"Sigmoid colon","cote":"ant","max":2}
+        ]
+      },
+      "note": "Le rectum et le canal anal du modèle portent le nom de côlon sigmoïde (Sigmoid colon descend jusqu'à l'anus) : c'est sa paroi antérieure qui est visée."
+    },
+    {
+      "id": "Superficial transverse perineal muscle",
+      "fr": "Muscle transverse superficiel du périnée",
+      "la": "Musculus transversus perinei superficialis",
+      "couche": "muscular",
+      "groupe": "Perineal muscles",
+      "formes": [
+          {
+            "fuseau": [
+              [38.8,806.3,-41.6,2.8,1.3,0,0,1],
+              [31,805.8,-40,2.6,1.5],
+              [20,805.4,-37.6,2.4,1.5],
+              [10,805.6,-35.6,2.1,1.4],
+              [2,806.2,-34.2,1.6,1.2]
+            ], "tendon": [0.08,0.12]
+          }
+      ],
+      "fiche": {
+        "o": "Face médiale de la tubérosité ischiatique et de la branche de l'ischium",
+        "i": "Centre tendineux du périnée, avec le muscle opposé",
+        "a": "Fixe le centre tendineux et soutient le plancher pelvien",
+        "n": "Nerf pudendal (nerf périnéal, S2 à S4)"
+      },
+      "mesure": {
+        "bouts": [["Hip bone","Perineal body"]],
+        "rapports": [
+          {"avec":"Corpus cavernosum of penis","cote":"post","max":6},
+          {"avec":"Pubo-analis muscle","cote":"inf","max":8},
+          {"avec":"Sigmoid colon","cote":"ant","max":12}
+        ]
+      }
+    },
+    {
+      "id": "Ischiocavernosus muscle",
+      "fr": "Muscle ischio-caverneux",
+      "la": "Musculus ischiocavernosus",
+      "couche": "muscular",
+      "groupe": "Perineal muscles",
+      "formes": [
+          {
+            "nappe": [
+              [[36.3,803.2,-36.4],[36.3,804.2,-36.4],[36.3,805.4,-36.4],[36.4,806.6,-36.5],[36.5,807.8,-36.7],[36.8,808.8,-36.7]],
+              [[31.1,799.8,-30],[27.5,800.6,-30],[25.5,802.6,-30],[25.4,805.1,-30],[26.7,807.5,-30],[27.9,808.4,-30]],
+              [[30.5,799.5,-26],[25,799.3,-26],[21.6,801.2,-26],[20.6,804.9,-26],[22.4,807.6,-26],[24.3,809,-26]],
+              [[27.5,800.5,-20],[22.1,799,-20],[17.4,800.6,-20],[14.8,804.9,-20],[17.2,808.5,-20],[19.7,810.4,-20]],
+              [[24.1,801.7,-14],[18.5,799.6,-14],[13.5,801,-14],[10.3,805.3,-14],[11.5,809.2,-14],[14.5,811.4,-14]],
+              [[20.4,804.3,-6],[16.7,801.5,-6],[12.9,801.2,-6],[9.8,803,-6],[7.7,804.9,-6],[4.2,807,-6]],
+              [[19.1,805.6,1],[16.9,803.7,1],[14.3,802.8,1],[11.5,802.6,1],[9.3,803.4,1],[8,804.6,1]],
+              [[17.8,806.7,7],[16.8,805.7,7],[15.7,804.9,7],[14.4,804.6,7],[13,804.2,7],[11.6,803.9,7]]
+            ], "ep": 1.4, "tendon": [0.12,0.2]
+          }
+      ],
+      "droite": {
+        "formes": [
+          {
+            "nappe": [
+              [[-36.3,803.2,-36.4],[-36.3,804.2,-36.4],[-36.3,805.4,-36.4],[-36.4,806.6,-36.5],[-36.5,807.8,-36.7],[-36.8,808.8,-36.7]],
+              [[-31,799.9,-30],[-27.5,800.6,-30],[-25.6,802.6,-30],[-25.5,805.1,-30],[-26.7,807.4,-30],[-27.9,808.7,-30]],
+              [[-30.5,799.5,-26],[-25,799.3,-26],[-21.7,801.3,-26],[-20.5,804.9,-26],[-22.6,807.4,-26],[-24.3,808.9,-26]],
+              [[-27.4,800.5,-20],[-22.1,799,-20],[-17.3,800.5,-20],[-14.8,804.9,-20],[-17.1,808.6,-20],[-19.8,810.3,-20]],
+              [[-24.1,801.7,-14],[-18.5,799.6,-14],[-13.5,801.1,-14],[-10.4,805.3,-14],[-11.4,809.3,-14],[-14.4,811.5,-14]],
+              [[-20.7,804.2,-6],[-16.7,801.5,-6],[-12.9,801.3,-6],[-9.8,803,-6],[-7.5,804.8,-6],[-4.3,807,-6]],
+              [[-19.3,805.5,1],[-17,803.6,1],[-14.3,802.7,1],[-11.5,802.7,1],[-9.5,803.8,1],[-8.2,804.8,1]],
+              [[-18.1,806.4,7],[-16.9,805.5,7],[-15.7,804.9,7],[-14.4,804.3,7],[-13,803.9,7],[-11.5,803.7,7]]
+            ], "ep": 1.4, "tendon": [0.12,0.2]
+          }
+        ]
+      },
+      "fiche": {
+        "o": "Face médiale de la branche de l'ischium, en avant de la tubérosité",
+        "i": "Corps caverneux, dont il enveloppe le pilier, jusque sous la symphyse pubienne",
+        "a": "Comprime le pilier du corps caverneux et maintient l'érection",
+        "n": "Nerf pudendal (nerf périnéal, S2 à S4)"
+      },
+      "mesure": {
+        "bouts": [["Hip bone","Corpus cavernosum of penis"]],
+        "rapports": [
+          {"avec":"Corpus cavernosum of penis","max":1.5,"part":0.8},
+          {"avec":"Corpus spongiosum of penis","cote":"lat","de":0.3,"a":0.6,"max":4}
+        ]
+      }
+    },
+    {
+      "id": "Bulbospongiosus muscle",
+      "fr": "Muscle bulbo-spongieux",
+      "la": "Musculus bulbospongiosus",
+      "alias": ["Bulbo-caverneux","Bulbocavernosus"],
+      "couche": "muscular",
+      "groupe": "Perineal muscles",
+      "formes": [
+          {
+            "nappe": [
+              [[0.5,803.6,-29],[1.6,804.1,-29],[2.8,805.2,-29],[3,806.2,-29]],
+              [[0.3,794.1,-19.9],[2.6,794.6,-20.2],[4.4,795.9,-20.6],[5.8,798,-21.4],[6,800.6,-22],[5.3,802.3,-22]],
+              [[0.5,791.6,-16.3],[3.8,792.4,-16.4],[6.6,794.4,-16.6],[8.8,797.4,-17.2],[9.7,801.6,-17.8],[8.2,804.1,-17.6]],
+              [[0.4,790.2,-12],[3.9,790.6,-10.2],[5.1,791.2,-8.4],[7.9,793.3,-6.7],[9.2,795.5,-5],[9.9,799.1,-4]],
+              [[0.2,789.6,-4],[1.9,790.1,-2.2],[3.8,791,-0.4],[9.2,797.7,1.3],[9.6,801.9,3],[8.5,804.3,4]],
+              [[0.4,791.1,4],[4.3,792.8,5.8],[6.9,795.7,7.6],[8.3,799,9.3],[8.8,802.8,11],[8.2,804.5,12]],
+              [[0.3,793.6,12],[3.3,795.5,13.8],[4.8,797.3,15.6],[7.6,801.3,17.3],[8,805.9,19],[6.9,807.8,20]],
+              [[0.3,797.2,20],[4.2,799.9,21.8],[6.5,802.7,23.6],[7.5,805.9,25.3],[7.3,807.5,27],[7,809.6,28]],
+              [[0.2,801,28],[2,802.6,29.8],[2.9,804,31.6],[6.4,808.3,33.3],[6.4,811.3,35],[5.1,814.3,36]]
+            ], "ep": 1.4, "fibres": "long"
+          },
+          {
+            "nappe": [
+              [[0.9,801.1,29],[1.1,803.1,33],[1.3,804.6,37]],
+              [[4,804.6,33.1],[4.6,806.4,37.1],[4.1,807.4,41.1]],
+              [[6.3,808.3,36.6],[6.1,809.4,40.6],[5.8,810,44.6]],
+              [[12.3,813.5,40.7],[12.2,814.5,44.7],[12.7,814.9,48.7]],
+              [[14.6,816.4,42],[14.2,817.5,46],[14,817.6,50]],
+              [[14.5,821.1,43.7],[14,821.7,47.7],[13.7,821.5,51.7]],
+              [[11.5,824.7,45.5],[11.4,824.9,49.5],[11.5,824.6,53.5]],
+              [[8,827.3,47.3],[8,827.5,51.3],[8.2,827.1,55.3]],
+              [[4.9,828.7,48.8],[5,828.6,52.8],[5.1,828.5,56.8]],
+              [[2.2,829.3,50],[2.3,829.2,54],[2.4,828.9,58]]
+            ], "ep": 1.2, "tendon": [0,0.3]
+          }
+      ],
+      "droite": {
+        "formes": [
+          {
+            "nappe": [
+              [[-0.5,803.6,-29],[-1.6,804.1,-29],[-2.8,805.2,-29],[-3,806.2,-29]],
+              [[-0.3,794.1,-19.9],[-2.6,794.6,-20.2],[-4.6,795.8,-21],[-6.1,797.9,-22],[-6.4,800.7,-22.6],[-5.5,802.4,-22.3]],
+              [[-0.5,791.6,-16.3],[-4,792.1,-16.6],[-7.3,793.9,-17.1],[-9.9,797.3,-17.8],[-10.7,801.9,-18.4],[-8.8,804.5,-18]],
+              [[-0.4,790.1,-12],[-4.1,790.3,-10.2],[-5.6,790.8,-8.4],[-8.9,793.1,-6.7],[-10.7,795.9,-5],[-11.5,799.9,-4]],
+              [[-0.2,789.6,-4],[-1.9,790,-2.2],[-4.3,790.7,-0.4],[-10.7,797.5,1.3],[-10.8,802.2,3],[-9.5,804.9,4]],
+              [[-0.4,791.1,4],[-4.7,792.2,5.8],[-7.7,795.1,7.6],[-9.8,798.8,9.3],[-10.1,803.2,11],[-9.5,805.2,12]],
+              [[-0.3,793.6,12],[-3.6,795,13.8],[-5.5,796.8,15.6],[-8.8,801.1,17.3],[-9.1,806.2,19],[-7.9,808.3,20]],
+              [[-0.3,797.2,20],[-4.6,799.3,21.8],[-7.2,802.1,23.6],[-8.6,805.7,25.3],[-8.4,807.8,27],[-7.8,810,28]],
+              [[-0.2,801,28],[-2.2,802.2,29.8],[-3.6,803.5,31.6],[-7.5,808.1,33.3],[-7.4,811.6,35],[-5.5,814.4,36]]
+            ], "ep": 1.4, "fibres": "long"
+          },
+          {
+            "nappe": [
+              [[-0.9,801,29],[-1.2,802.8,33],[-1.3,804.4,37]],
+              [[-4.5,804,33.1],[-4.9,806.1,37.1],[-4.3,807.1,41.1]],
+              [[-7,808,36.6],[-6.7,809.1,40.6],[-6.2,809.8,44.6]],
+              [[-13,813.6,40.7],[-13.5,814.7,44.7],[-13.5,815,48.7]],
+              [[-14.5,816.4,42],[-14.4,817.5,46],[-14.2,817.6,50]],
+              [[-13.9,820.7,43.7],[-13.4,821.3,47.7],[-13.2,821.2,51.7]],
+              [[-11.1,824.3,45.5],[-10.9,824.4,49.5],[-10.9,824.1,53.5]],
+              [[-7.7,826.8,47.3],[-7.7,826.9,51.3],[-7.8,826.5,55.3]],
+              [[-4.8,828.3,48.8],[-4.9,828.2,52.8],[-4.9,828,56.8]],
+              [[-2.2,829.1,50],[-2.2,829,54],[-2.3,828.7,58]]
+            ], "ep": 1.2, "tendon": [0,0.3]
+          }
+        ]
+      },
+      "fiche": {
+        "o": "Centre tendineux du périnée et raphé médian, sous le bulbe du pénis",
+        "i": "Entoure le bulbe et le corps spongieux ; ses fibres antérieures contournent les corps caverneux jusqu'au dos du pénis. Chez la femme, il entoure l'orifice du vagin et finit près du clitoris.",
+        "a": "Vide l'urètre à la fin de la miction et à l'éjaculation, participe à l'érection",
+        "n": "Nerf pudendal (nerf périnéal, S2 à S4)"
+      },
+      "mesure": {
+        "bouts": [["Perineal body",null],[["Corpus spongiosum of penis"],["Corpus cavernosum of penis"]]],
+        "rapports": [
+          {"avec":"Corpus spongiosum of penis","max":1.5,"part":0.8},
+          {"avec":"Corpus cavernosum of penis","forme":1,"max":2,"part":0.6}
+        ]
+      }
+    },
+    {
+      "id": "Deep transverse perineal muscle",
+      "fr": "Muscle transverse profond du périnée",
+      "la": "Musculus transversus perinei profundus",
+      "couche": "muscular",
+      "groupe": "Perineal muscles",
+      "cote": "m",
+      "formes": [
+          {
+            "nappe": [
+              [[37.9,815.2,-31.4],[34.3,815.3,-25.5],[30,814.7,-19.7],[26.3,815.2,-13.8]],
+              [[22,812.3,-31.5],[22,812.8,-26],[21,813.2,-20],[20,814.4,-13.5]],
+              [[12,808.4,-31.5],[12,809,-26],[12,810,-20],[12,811.2,-13]],
+              [[0,807,-31],[0,807.1,-26],[0,807.4,-20],[0,807.6,-13]],
+              [[-12,808.4,-31.5],[-12,809,-26],[-12,810,-20],[-12,811.2,-13]],
+              [[-22,812.3,-31.5],[-22,812.8,-26],[-21,813.2,-20],[-20,814.4,-13.5]],
+              [[-37.9,815.2,-31.4],[-34.3,815.3,-25.5],[-30,814.7,-19.7],[-26.3,815.2,-13.8]]
+            ], "ep": 1.4, "tendon": [0.06,0.06]
+          }
+      ],
+      "fiche": {
+        "o": "Branche ischio-pubienne de l'os coxal",
+        "i": "Branche ischio-pubienne opposée ; son bord postérieur s'appuie sur le centre tendineux du périnée",
+        "course": "Lame transversale tendue sous la prostate, au-dessus du bulbe et des piliers du pénis, en arrière de l'urètre membraneux.",
+        "a": "Porte les organes uro-génitaux et participe à la continence",
+        "n": "Nerf pudendal (nerf périnéal, S2 à S4)"
+      },
+      "mesure": {
+        "bouts": [["Hip bone.l","Hip bone.r"]],
+        "rapports": [
+          {"avec":"Prostate","cote":"inf","max":2},
+          {"avec":"Corpus spongiosum of penis","cote":"sup","max":3},
+          {"avec":"Corpus cavernosum of penis","cote":"sup","max":3},
+          {"avec":"Pubo-analis muscle.l","cote":"inf","max":3},
+          {"avec":"Pubo-analis muscle.r","cote":"inf","max":3},
+          {"avec":"Urethra","cote":"post","max":12},
+          {"avec":"Perineal body","max":1}
+        ]
+      }
+    }
+  ]
+}
