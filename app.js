@@ -6799,7 +6799,7 @@ function explodeMaterials() {
 function explodeSet(k) {
   k = Math.min(1, Math.max(0, k));
   if (k > 0 && !exploded) {
-    let shown = structures.filter((s) => s.meshes.length && isShown(s));
+    let shown = structures.filter((s) => s.meshes.length && layers[s.sys].on && isShown(s));
     if (!shown.length) return;
     // Each side explodes about its own centre (a left + right group would otherwise only pull the two limbs apart).
     let all = unionBoxes(shown).getCenter(new Vector3()),
