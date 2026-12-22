@@ -91,12 +91,13 @@
       "fiche": {
         "o": "Angle rentrant du cartilage thyroïde, au-dessus du ligament vocal et sous l'attache de l'épiglotte",
         "i": "Face antérolatérale du cartilage aryténoïde, au-dessus du processus vocal",
-        "course": "Bord inférieur libre de la membrane quadrangulaire. Il soutient le pli vestibulaire, plus écarté de la ligne médiane que le pli vocal, dont le ventricule du larynx le sépare."
+        "course": "Bord inférieur libre de la membrane quadrangulaire (non représentée). Il soutient le pli vestibulaire, plus écarté de la ligne médiane que le pli vocal, dont le ventricule du larynx le sépare."
       },
       "mesure": {
         "bouts": [["Thyroid cartilage", "Arytenoid cartilage"]],
         "rapports": [{"avec": "Vocal ligament", "cote": "sup", "max": 4, "min": 1.5}, {"avec": "Epiglottis", "cote": "inf", "max": 5}]
-      }
+      },
+      "note": "La structure « Quadrangular membrane » du modèle est en réalité la membrane thyro-hyoïdienne (du bord supérieur du cartilage thyroïde à l'os hyoïde, percée pour le pédicule laryngé supérieur) : aucun rapport à mesurer avec elle."
     },
     {
       "id": "Vocalis muscle",
