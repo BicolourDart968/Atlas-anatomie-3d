@@ -134,6 +134,7 @@ function inPage() {
   L.congruence = () => st().segs.slice(1).flatMap((s, i) => {
     if (!s.bones.size) return [];
     const b = st(), [a, z] = b.mv.amplitude, end = Math.abs(a) > Math.abs(z) ? a : z, child = L.bones(i + 1), parent = L.bones(s.parent), f = L.facing(child, parent, s.ax);
+    if (!f[0].length && !f[1].length) return []; // rien en regard (le sternum entre ses cartilages, qui bougent aussi)
     const mats = [1 / 3, 2 / 3, 1].map((k) => { const F = atlas.motion.pose(end * k); return L.mat(F, lastFrame(b.segs[s.parent])).invert().multiply(L.mat(F, lastFrame(s))); });
     return { seg: i + 1, deg: Math.round(L.segAngle(s)), pts: f.map((x) => x.length), ecart: +L.score(f, child, parent, mats).toFixed(2) };
   });
