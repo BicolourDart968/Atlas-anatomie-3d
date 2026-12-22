@@ -1,4 +1,12 @@
 {
+  "groupes": [
+    {
+      "id": "Lymphatic trunks and ducts",
+      "fr": "Troncs et conduits lymphatiques",
+      "la": "Trunci et ductus lymphatici",
+      "groupe": "Secondary lymphoid organs"
+    }
+  ],
   "ajouts": [
     {
       "id": "Greater splanchnic nerve",
@@ -238,6 +246,155 @@
       "mesure": {
         "bouts": [[null, null]],
         "rapports": [{"avec": "Coeliac trunk", "cote": "lat", "max": 25}, {"avec": "Diaphragm", "cote": "ant", "max": 3}]
+      }
+    },
+    {
+      "id": "Thoracic duct",
+      "fr": "Conduit thoracique",
+      "la": "Ductus thoracicus",
+      "alias": ["canal thoracique"],
+      "couche": "lymphoid",
+      "groupe": "Lymphatic trunks and ducts",
+      "cote": "m",
+      "formes": [
+        {
+          "tube": [
+            [-3, 1133, 10.5],
+            [-2.5, 1141.6, 7.8],
+            [-2.1, 1150.3, 5.1],
+            [-1.9, 1159, 2.7],
+            [-1.6, 1167.6, -0.1],
+            [-2.1, 1176.4, -2.3],
+            [-2.7, 1185.1, -4.7],
+            [-3.1, 1193.7, -7.5],
+            [-3.5, 1202.2, -10.5],
+            [-3.8, 1210.8, -13.3],
+            [-3.8, 1219.6, -15.6],
+            [-3.8, 1228.6, -17.7],
+            [-3.8, 1238.2, -19.5],
+            [-3.7, 1246, -21.6],
+            [-3.8, 1254.7, -23.7],
+            [-4, 1263.3, -25.3],
+            [-4.1, 1271.4, -26.4],
+            [-4.2, 1278, -25.9],
+            [-4.3, 1289, -29.7],
+            [-4.4, 1298.5, -31.8],
+            [-4.7, 1306.5, -32.8],
+            [-2.5, 1316.2, -33.6],
+            [1.5, 1324.3, -33.5],
+            [4.4, 1331.9, -33.9],
+            [3.6, 1342.7, -33.4],
+            [4.9, 1351.8, -31.9],
+            [6, 1360.6, -29.8],
+            [6.8, 1369.3, -27.3],
+            [7.6, 1377.9, -24.5],
+            [9, 1386.3, -21.5],
+            [10.6, 1394.7, -18.3],
+            [12.1, 1403, -15.1],
+            [13.7, 1411.3, -12.1],
+            [15.4, 1419.6, -9.5],
+            [17.4, 1427.7, -7],
+            [20.5, 1434.5, -4.2],
+            [24.9, 1438.2, -0.2],
+            [29.4, 1436.3, 4.5],
+            [31.7, 1430.7, 9],
+            [31.7, 1423.7, 13.2],
+            [30, 1416.3, 17.3]
+          ],
+          "r": 1.1
+        }
+      ],
+      "fiche": {
+        "from": "Citerne du chyle, devant L1 et L2",
+        "course": "Entre dans le thorax par l'hiatus aortique, derrière l'aorte, monte devant les vertèbres entre la veine azygos (à droite) et l'aorte (à gauche), derrière l'œsophage. Il passe à gauche vers T5, longe le bord gauche de l'œsophage, puis décrit une crosse à la base du cou, en arrière de la carotide commune et de la veine jugulaire interne.",
+        "into": ["Internal jugular vein", "Left subclavian vein"],
+        "drains": "Tout le corps sous le diaphragme, et au-dessus la moitié gauche du thorax, de la tête et du cou, avec le membre supérieur gauche",
+        "clinical": "Sa blessure, dans la chirurgie de l'œsophage ou du cou, donne un épanchement de lymphe laiteuse (chylothorax)."
+      },
+      "mesure": {
+        "bouts": [["Cisterna chyli", "Internal jugular vein.l"]],
+        "rapports": [
+          {"avec": "Azygos vein", "cote": "lat", "max": 15, "de": 0.1, "a": 0.6},
+          {"avec": "Thoracic aorta", "cote": "med", "max": 20, "de": 0.15, "a": 0.5},
+          {"avec": "Oesophagus", "cote": "post", "max": 8, "de": 0.25, "a": 0.65, "part": 0.8},
+          {
+            "avec": ["Vertebra T12", "Vertebra T11", "Vertebra T10", "Vertebra T9", "Vertebra T8", "Vertebra T7", "Vertebra T6"],
+            "cote": "ant",
+            "max": 6,
+            "de": 0.05,
+            "a": 0.5,
+            "part": 0.9
+          },
+          {"avec": "Left common carotid artery", "cote": "post", "max": 10, "de": 0.7, "a": 0.95},
+          {"avec": "Left subclavian vein", "max": 2, "de": 0.95}
+        ]
+      }
+    },
+    {
+      "id": "Cisterna chyli",
+      "fr": "Citerne du chyle",
+      "la": "Cisterna chyli",
+      "alias": ["citerne de Pecquet"],
+      "couche": "lymphoid",
+      "groupe": "Lymphatic trunks and ducts",
+      "cote": "m",
+      "formes": [
+        {
+          "tube": [
+            [-4.5, 1101, 19, 0.9],
+            [-4.3, 1106.3, 16.6, 1.4],
+            [-5, 1111, 15.9, 1.6],
+            [-5.2, 1119.6, 14.6, 2.3],
+            [-4.2, 1126.1, 12.6, 2.2],
+            [-3, 1133, 10.5, 1.2]
+          ]
+        }
+      ],
+      "fiche": {
+        "from": "Troncs lymphatiques lombaires et intestinaux",
+        "course": "Renflement allongé devant L1 et L2, en arrière et à droite de l'aorte, derrière la veine cave inférieure. Se continue en haut par le conduit thoracique.",
+        "into": ["Thoracic duct"],
+        "drains": "Membres inférieurs, bassin et viscères abdominaux"
+      },
+      "mesure": {
+        "bouts": [[null, "Thoracic duct"]],
+        "rapports": [
+          {"avec": ["Vertebra L1", "Vertebra L2"], "cote": "ant", "max": 8, "part": 0.7},
+          {"avec": "Abdominal aorta", "cote": "med", "max": 8},
+          {"avec": "Inferior vena cava (abdominal part)", "cote": "post", "max": 4, "part": 0.6}
+        ]
+      },
+      "note": "L'artère rénale droite du modèle est plaquée sur L1 : la citerne passe devant elle, entre elle et la veine cave (en réalité, derrière). 0,8 mm de recouvrement au plus."
+    },
+    {
+      "id": "Right lymphatic duct",
+      "fr": "Conduit lymphatique droit",
+      "la": "Ductus lymphaticus dexter",
+      "alias": ["grande veine lymphatique"],
+      "couche": "lymphoid",
+      "groupe": "Lymphatic trunks and ducts",
+      "cote": "d",
+      "formes": [
+        {
+          "tube": [[-36, 1434.5, 13], [-34.4, 1428.5, 14.4], [-32.6, 1422.5, 15.7], [-31.3, 1417.3, 16.9], [-30.8, 1412.5, 17.9]],
+          "r": 1.1
+        },
+        {"tube": [[-37.5, 1449, 11], [-37.4, 1441.8, 12.5], [-36, 1434.5, 13]], "r": 0.7},
+        {"tube": [[-52, 1428, 14], [-44, 1430.9, 13.7], [-36, 1434.5, 13]], "r": 0.7}
+      ],
+      "fiche": {
+        "from": "Réunion des troncs jugulaire, subclavier et bronchomédiastinal droits",
+        "course": "Très court (environ 2 cm) : descend devant le scalène antérieur, en dehors de la veine jugulaire interne droite, jusqu'à l'angle qu'elle forme avec la veine subclavière.",
+        "into": ["Internal jugular vein", "Right subclavian vein"],
+        "drains": "Moitié droite de la tête, du cou et du thorax, membre supérieur droit"
+      },
+      "mesure": {
+        "bouts": [["#1", "Right subclavian vein"], [null, "#0"], [null, "#0"]],
+        "rapports": [
+          {"avec": "Scalenus anterior muscle", "cote": "ant", "max": 8},
+          {"avec": "Internal jugular vein", "cote": "lat", "max": 3},
+          {"avec": "Right subclavian vein", "cote": "sup", "max": 5}
+        ]
       }
     }
   ]
