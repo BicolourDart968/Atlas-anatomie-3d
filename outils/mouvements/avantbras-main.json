@@ -309,10 +309,10 @@
     {"os": ["Middle phalanx of fifth finger of hand.l"], "axe": {"centre": [0.2337, 0.754, 0.0569], "direction": [-0.975, 0.221, -0.011]}, "facteur": 1.54},
     {"os": ["Distal phalanx of fifth finger of hand.l"], "axe": {"centre": [0.2301, 0.7369, 0.0705], "direction": [-0.992, 0.03, -0.122]}, "facteur": 0.81}
    ],
-   "region": ["Muscular system of upper limb"],
+   "region": [],
    "origines": {"Deep head of flexor pollicis brevis.l": [0.2824, 0.8531, 0.0301]},
    "terminaisons": {"Deep head of flexor pollicis brevis.l": {"os": "First metacarpal bone.l"}},
-   "vue": [0.5, 0.1, 1],
+   "vue": [-1, 0.1, 1],
    "cadre": 0.1,
    "droits": ["Deep head of flexor pollicis brevis.l"],
    "moteurs": ["Opponens pollicis muscle.l"],
