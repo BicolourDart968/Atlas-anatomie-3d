@@ -4716,6 +4716,7 @@ function loadLayer(i) {
     ),
   )
     .then(() => {
+      addedBuild(i);
       i.state = "on";
       n(0);
       requestRender();
@@ -4740,6 +4741,87 @@ async function setLayer(i, t) {
   i.group.visible = i.on && !examState.on;
   if (!i.on && isSelectedLayer(i.i)) deselect();
   requestRender();
+}
+
+// ---- Added structures (data/ajouts.json, made by outils/ajouts.mjs): nerves, vessels, muscles, sheets that the models lack, described by
+// a few points. addedMerge appends them to the index before the structures are created (existing indices do not move), so the layers, the
+// search, the sheet, the groups and the quizzes take them as any other structure; their geometry (ajouts.js) is only made when their
+// layer loads, merged by body zone like the models. Nothing is loaded when the file is missing or empty. They are placed against the
+// final geometry (phase 1 fixes and data/trajets.json applied), so no fix moves them. ?ajouts=cou,tronc in the URL reads the sources
+// outils/ajouts/cou.json and tronc.json instead of the assembled file, ?ajouts= reads none.
+var added = null,
+  addedFile = (() => {
+    let q = new URLSearchParams(location.search).get("ajouts"),
+      urls = q == null ? ["data/ajouts.json"] : q.split(",").flatMap((r) => (/^[\w-]+$/.test(r) ? `outils/ajouts/${r}.json` : []));
+    return Promise.all(urls.map((u) => fetch(u).then((r) => (r.ok ? r.json() : null)))).catch((e) => (console.error("Ajouts", e), []));
+  })();
+async function addedMerge() {
+  let F = (await addedFile).filter(Boolean),
+    file = { groupes: F.flatMap((f) => f.groupes || []), ajouts: F.flatMap((f) => f.ajouts) };
+  if (!file.ajouts.length) return;
+  try {
+    let { mergeIndex, buildMesh } = await import("./ajouts.js");
+    added = { buildMesh, list: mergeIndex(atlasIndex, file) };
+    facts.rel.ajouts = {};
+    for (let a of file.ajouts) if (a.fiche) facts.rel.ajouts[a.id] = a.fiche;
+  } catch (e) {
+    console.error("Ajouts", e);
+  }
+}
+function addedBuild(layer) {
+  if (!added) return;
+  let zones = new Map();
+  for (let st of layer.structs) {
+    let x = added.list.get(st.i);
+    if (!x || st.chunk) continue;
+    try {
+      let m = added.buildMesh(x.a, x.side, isLite),
+        g = new BufferGeometry();
+      g.setAttribute("position", new BufferAttribute(m.pos, 3));
+      g.setAttribute("normal", new BufferAttribute(m.nor, 3));
+      g.setIndex(new BufferAttribute(m.idx, 1));
+      g.computeBoundingBox();
+      st.box = g.boundingBox;
+      let zone = bodyZone(st.box.getCenter(new Vector3()));
+      if (!zones.has(zone)) zones.set(zone, []);
+      zones.get(zone).push({ st, m, parts: [new Mesh(g, { name: x.a.id, color: addedColor(x.a, layer) })] });
+    } catch (e) {
+      console.error("Ajout " + st.id, e);
+    }
+  }
+  for (let L of zones.values()) {
+    buildChunk(L);
+    bvAdd(L.map((x) => x.st.meshes[0]));
+    // The fibres and tendons of an added muscle are known: they replace what buildChunk guessed from the shape.
+    for (let { st, m } of L) {
+      let { fib, apw } = st.chunk.geo.attributes;
+      if (fib) fib.array.set(m.fib, st.v0 * 4);
+      if (apw) apw.array.set(m.apw, st.v0);
+    }
+  }
+  chunksDirty = true;
+}
+// Colour: a.couleur, else that of the structure a.comme, else of the nearest relative in the hierarchy (same layer).
+function addedColor(a, layer) {
+  if (a.couleur) return new Color(a.couleur);
+  let path = (st) => (st.grp < 0 ? [] : groupPath(st.grp)),
+    mine = path(structsByEnglishName.get(a.id)[0]),
+    best = null,
+    score = -1;
+  for (let st of a.comme ? structsByEnglishName.get(a.comme) || [] : layer.structs) {
+    if (!st.chunk || added.list.has(st.i)) continue;
+    let p = path(st),
+      k = 0;
+    while (k < p.length && p[k] === mine[k]) k++;
+    if (k > score) {
+      score = k;
+      best = st;
+    }
+  }
+  if (!best) return new Color(LAYER_COLORS[layer.key]);
+  let c = best.chunk.geo.attributes.color.array,
+    v = best.v0 * 3;
+  return new Color().setRGB(c[v] / 255, c[v + 1] / 255, c[v + 2] / 255);
 }
 
 // ---- Hiding, undo and selection (hideStructures, showStructures, deselect, selectStructure).
@@ -6831,7 +6913,7 @@ function explodeMaterials() {
 function explodeSet(k) {
   k = Math.min(1, Math.max(0, k));
   if (k > 0 && !exploded) {
-    let shown = structures.filter((s) => s.meshes.length && isShown(s));
+    let shown = structures.filter((s) => s.meshes.length && layers[s.sys].on && isShown(s));
     if (!shown.length) return;
     // Each side explodes about its own centre (a left + right group would otherwise only pull the two limbs apart).
     let all = unionBoxes(shown).getCenter(new Vector3()),
@@ -8428,6 +8510,7 @@ async function main() {
   ]);
   atlasIndex = i;
   facts = t;
+  await addedMerge();
   names = i.names;
   initCourse(kc);
   i.systems.forEach((n, s) => {

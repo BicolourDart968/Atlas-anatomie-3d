@@ -1,0 +1,971 @@
+{
+  "groupes": [
+    {
+      "id": "Lymphatic trunks and ducts",
+      "fr": "Troncs et conduits lymphatiques",
+      "la": "Trunci et ductus lymphatici",
+      "groupe": "Secondary lymphoid organs"
+    }
+  ],
+  "ajouts": [
+    {
+      "id": "Greater splanchnic nerve",
+      "fr": "Nerf grand splanchnique",
+      "la": "Nervus splanchnicus major",
+      "couche": "nervous",
+      "groupe": "Thoracolumbar part of autonomic division",
+      "formes": [
+        {
+          "tube": [
+            [16.3, 1346, -55.5],
+            [16.6, 1340, -54.8],
+            [16.8, 1334, -54.1],
+            [17.3, 1327.9, -53.9],
+            [18.8, 1322.1, -53.7],
+            [18.1, 1316.1, -53.2],
+            [17.6, 1310.1, -52.6],
+            [17.8, 1304.1, -52],
+            [18.9, 1298.2, -51.4],
+            [20.6, 1292.4, -50.6],
+            [20.8, 1286.5, -49.8],
+            [19.4, 1280.6, -49],
+            [19.4, 1274.7, -48.2],
+            [19.1, 1268.7, -47.5],
+            [20.5, 1262.9, -47],
+            [20.4, 1256.8, -46.9],
+            [21.8, 1251, -46.6],
+            [23.2, 1245.2, -45.5],
+            [23.9, 1239.3, -44.6],
+            [22.6, 1233.3, -44.4],
+            [21.2, 1227.5, -44.1],
+            [19.7, 1221.8, -42.6],
+            [20.8, 1216.1, -41.1],
+            [22.5, 1210.4, -39.9],
+            [23.6, 1204.6, -38.6],
+            [22.5, 1198.9, -36.9],
+            [21.2, 1193.5, -34.6],
+            [20.9, 1188.5, -31.2],
+            [21.5, 1183.6, -27.7],
+            [22.5, 1178.9, -24.2],
+            [21.4, 1174.4, -20.3],
+            [21.3, 1170, -16.2],
+            [21.7, 1165.9, -11.7],
+            [22, 1162.1, -7],
+            [22.4, 1158.6, -2.1],
+            [22.7, 1155.1, 2.8],
+            [22.6, 1151.8, 7.9],
+            [22.5, 1148.5, 13]
+          ],
+          "r": 0.8
+        },
+        {
+          "tube": [[18.1, 1318.9, -61.1], [19, 1314.8, -58.5], [19.1, 1310.6, -56.2], [18.6, 1306.3, -54], [17.9, 1302.2, -51.8]],
+          "r": 0.5
+        },
+        {
+          "tube": [
+            [17.8, 1293.4, -62.8],
+            [18.9, 1289.8, -59.6],
+            [18.8, 1285.8, -56.9],
+            [18.8, 1281.8, -54],
+            [19.4, 1278.1, -50.9],
+            [19.5, 1274.4, -48.1]
+          ],
+          "r": 0.5
+        },
+        {
+          "tube": [
+            [17.7, 1262.3, -62.1],
+            [18.6, 1259.3, -59.1],
+            [18.7, 1256.1, -56.2],
+            [18.1, 1252.9, -53.3],
+            [18.8, 1250, -50.1],
+            [19.2, 1246.7, -47.3],
+            [23.6, 1243.7, -45.2]
+          ],
+          "r": 0.5
+        },
+        {
+          "tube": [
+            [16.5, 1229.4, -58.9],
+            [17.4, 1226.4, -55.8],
+            [18.1, 1223.3, -52.7],
+            [18.7, 1220.3, -49.5],
+            [19, 1217.2, -46.3],
+            [19.2, 1214.1, -43.2],
+            [21.9, 1212.2, -40.3]
+          ],
+          "r": 0.5
+        }
+      ],
+      "droite": {
+        "formes": [
+          {
+            "tube": [
+              [-16.3, 1346, -55.5],
+              [-16.5, 1340, -54.7],
+              [-16.8, 1334, -53.9],
+              [-17, 1327.9, -53.8],
+              [-17.2, 1321.9, -53.7],
+              [-17.5, 1315.9, -53.2],
+              [-18.4, 1309.9, -52.6],
+              [-19.8, 1304, -52.4],
+              [-21.2, 1298.2, -52.1],
+              [-22.7, 1292.3, -52.5],
+              [-22.2, 1286.3, -52.9],
+              [-20.6, 1280.5, -52.5],
+              [-19.5, 1274.7, -51.5],
+              [-21, 1268.9, -50.6],
+              [-22, 1263, -49.9],
+              [-21, 1257.2, -48.4],
+              [-19.9, 1251.5, -46.9],
+              [-19.2, 1245.6, -45.5],
+              [-19, 1239.7, -44.2],
+              [-19.1, 1233.8, -43.1],
+              [-19.2, 1227.8, -42.1],
+              [-19.3, 1221.9, -40.6],
+              [-20.3, 1216.2, -38.9],
+              [-22.1, 1210.7, -37.1],
+              [-22.3, 1205.1, -35.2],
+              [-21.1, 1199.7, -32.7],
+              [-20.4, 1194.4, -29.9],
+              [-20.3, 1189.2, -26.8],
+              [-20.8, 1184.1, -23.6],
+              [-21.1, 1179.1, -20.3],
+              [-20.2, 1174.1, -17],
+              [-20.2, 1169.3, -13.3],
+              [-20.2, 1164.6, -9.5],
+              [-20, 1160.2, -5.3],
+              [-19.7, 1155.8, -1.2],
+              [-18.9, 1151.4, 2.9],
+              [-18, 1147, 7]
+            ],
+            "r": 0.8
+          },
+          {
+            "tube": [[-18.1, 1318.9, -61.1], [-19, 1314.8, -58.6], [-19.2, 1310.6, -56.3], [-18.6, 1306.3, -54.2], [-20.3, 1302.2, -52.3]],
+            "r": 0.5
+          },
+          {
+            "tube": [
+              [-17.8, 1293.4, -62.8],
+              [-17.9, 1289.5, -60.6],
+              [-18, 1285.7, -58.1],
+              [-18.1, 1281.8, -55.7],
+              [-18.1, 1277.9, -53.5],
+              [-19.5, 1274.5, -51.4]
+            ],
+            "r": 0.5
+          },
+          {
+            "tube": [
+              [-17.7, 1262.3, -62.1],
+              [-18.6, 1259.3, -59.1],
+              [-18.7, 1256.1, -56.1],
+              [-18.1, 1252.9, -53.2],
+              [-18.8, 1250, -50],
+              [-19.2, 1246.7, -47.2],
+              [-19.2, 1243.3, -45]
+            ],
+            "r": 0.5
+          },
+          {
+            "tube": [
+              [-16.5, 1229.4, -58.9],
+              [-17.4, 1226.3, -55.3],
+              [-18.1, 1223.3, -51.7],
+              [-18.5, 1220.1, -48.1],
+              [-18.8, 1217, -44.6],
+              [-19.6, 1214, -40.9],
+              [-21.9, 1211.3, -37.3]
+            ],
+            "r": 0.5
+          }
+        ]
+      },
+      "fiche": {
+        "from": "Ganglions sympathiques thoraciques T5 à T9",
+        "course": "Descend en avant et en dedans sur la face latérale des corps vertébraux, dans le médiastin postérieur, traverse le pilier du diaphragme et finit dans le ganglion cœliaque du même côté.",
+        "supplies": "Estomac, foie, rate, pancréas et première partie de l'intestin, par le plexus cœliaque",
+        "clinical": "Ses fibres sont préganglionnaires : elles font relais surtout dans le ganglion cœliaque. Il conduit aussi la douleur des viscères de l'étage supérieur de l'abdomen."
+      },
+      "mesure": {
+        "bouts": [
+          ["Sympathetic nerves", "Coeliac ganglion"],
+          ["Sympathetic nerves", "#0"],
+          ["Sympathetic nerves", "#0"],
+          ["Sympathetic nerves", "#0"],
+          ["Sympathetic nerves", "#0"]
+        ],
+        "traverse": ["Diaphragm", "Inferior lobe of {left|right} lung"],
+        "rapports": [
+          {"avec": "{Hemi-azygos vein|Azygos vein}", "max": 18, "de": 0.05, "a": 0.65},
+          {
+            "avec": ["Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11"],
+            "cote": "lat",
+            "max": 8,
+            "de": 0.05,
+            "a": 0.6,
+            "part": 0.8
+          },
+          {"avec": "Sympathetic nerves", "cote": "ant", "max": 25, "de": 0.1, "a": 0.6, "part": 0.9}
+        ]
+      },
+      "note": "Le tronc sympathique du modèle est en morceaux, un par étage : chaque racine part du bout avant du morceau. Le nerf passe devant (en dehors) les vaisseaux intercostaux postérieurs et la veine hémi-azygos ; ces vaisseaux entrent eux-mêmes de quelques millimètres dans le lobe inférieur du poumon, le nerf y entre donc avec eux."
+    },
+    {
+      "id": "Lesser splanchnic nerve",
+      "fr": "Nerf petit splanchnique",
+      "la": "Nervus splanchnicus minor",
+      "couche": "nervous",
+      "groupe": "Thoracolumbar part of autonomic division",
+      "formes": [
+        {
+          "tube": [
+            [19.2, 1200, -51],
+            [19.7, 1193.3, -46.2],
+            [19.9, 1188.6, -41.6],
+            [20.8, 1186.4, -37.4],
+            [23.9, 1183.8, -33.6],
+            [25.6, 1180.8, -31.4],
+            [25.2, 1178, -29.6],
+            [24, 1175.4, -27.8],
+            [23.2, 1170.8, -24],
+            [23.4, 1167.2, -20.5],
+            [24, 1163.4, -15.9],
+            [24.6, 1158, -9.2],
+            [24.8, 1152.8, -2.5],
+            [24.4, 1147.6, 4.3],
+            [23.5, 1142.5, 11]
+          ],
+          "r": 0.6
+        },
+        {
+          "tube": [
+            [20.5, 1174.2, -46.8],
+            [21.4, 1172.7, -42.3],
+            [22.2, 1171, -37.9],
+            [22.8, 1169.4, -33.4],
+            [23.4, 1167.8, -28.9],
+            [23.8, 1166.3, -24.4],
+            [23.9, 1164.6, -19.9],
+            [24.1, 1162.8, -15.1]
+          ],
+          "r": 0.5
+        }
+      ],
+      "droite": {
+        "formes": [
+          {
+            "tube": [
+              [-19.2, 1200, -51],
+              [-19.9, 1193, -45.5],
+              [-19.9, 1188.4, -39.9],
+              [-21.8, 1185.2, -35.6],
+              [-24.6, 1182.2, -32.4],
+              [-25, 1179.6, -30.2],
+              [-22.8, 1175.2, -27.2],
+              [-22, 1171, -23.8],
+              [-22.2, 1166.9, -19.9],
+              [-22.3, 1160.8, -13.2],
+              [-21.9, 1154.7, -6.5],
+              [-20.8, 1148.6, -0.1],
+              [-18.5, 1142.5, 6]
+            ],
+            "r": 0.6
+          },
+          {
+            "tube": [
+              [-20.5, 1174.2, -46.8],
+              [-21.1, 1172.6, -42.4],
+              [-21.7, 1171, -37.9],
+              [-22.1, 1169.4, -33.5],
+              [-22.4, 1167.8, -29],
+              [-22.5, 1166.2, -24.5],
+              [-22.5, 1164.6, -20.1],
+              [-22.3, 1162.8, -15.4]
+            ],
+            "r": 0.5
+          }
+        ]
+      },
+      "fiche": {
+        "from": "Ganglions sympathiques thoraciques T10 et T11",
+        "course": "Descend en dehors et en arrière du nerf grand splanchnique, traverse le pilier du diaphragme et rejoint le bas du ganglion cœliaque (ganglion aortico-rénal).",
+        "supplies": "Intestin et rein, par les plexus mésentérique supérieur et rénal"
+      },
+      "mesure": {
+        "bouts": [["Sympathetic nerves", "Coeliac ganglion"], ["Sympathetic nerves", "#0"]],
+        "traverse": ["Diaphragm"],
+        "rapports": [
+          {"avec": "Greater splanchnic nerve", "cote": "post", "max": 15, "de": 0, "a": 0.7, "part": 0.9},
+          {"avec": ["Vertebra T10", "Vertebra T11", "Vertebra T12"], "cote": "lat", "max": 6, "de": 0, "a": 0.4}
+        ]
+      },
+      "note": "Passe, comme le grand, en dehors des vaisseaux intercostaux postérieurs."
+    },
+    {
+      "id": "Coeliac ganglion",
+      "fr": "Ganglion cœliaque",
+      "la": "Ganglion coeliacum",
+      "alias": ["ganglion semi-lunaire"],
+      "couche": "nervous",
+      "groupe": "Thoracolumbar part of autonomic division",
+      "formes": [
+        {
+          "fuseau": [
+            [23, 1151, 12.5, 1, 0.5, 0.5, 0, -0.8],
+            [22.6, 1148.5, 13, 3, 1.1],
+            [22, 1145.5, 13.6, 3.6, 1.3],
+            [21.4, 1142.5, 14.2, 2.6, 1.1],
+            [21, 1140.5, 14.6, 0.9, 0.5]
+          ]
+        }
+      ],
+      "droite": {
+        "formes": [
+          {
+            "fuseau": [
+              [-17, 1151, 6.6, 1, 0.5, -0.6, 0, -0.8],
+              [-17, 1148.5, 6.8, 3, 1.1],
+              [-17, 1145.5, 7.2, 3.6, 1.3],
+              [-17, 1142.5, 7.6, 2.6, 1.1],
+              [-17, 1140.5, 7.9, 0.9, 0.5]
+            ]
+          }
+        ]
+      },
+      "fiche": {
+        "from": "Reçoit les nerfs splanchniques et des rameaux du nerf vague",
+        "course": "Un de chaque côté du tronc cœliaque, appliqué sur le pilier du diaphragme ; le droit est caché par la veine cave inférieure.",
+        "supplies": "Estomac, foie, rate, pancréas et intestin, le long des branches du tronc cœliaque"
+      },
+      "mesure": {
+        "bouts": [[null, null]],
+        "rapports": [{"avec": "Coeliac trunk", "cote": "lat", "max": 25}, {"avec": "Diaphragm", "cote": "ant", "max": 3}]
+      }
+    },
+    {
+      "id": "Thoracic duct",
+      "fr": "Conduit thoracique",
+      "la": "Ductus thoracicus",
+      "alias": ["canal thoracique"],
+      "couche": "lymphoid",
+      "groupe": "Lymphatic trunks and ducts",
+      "cote": "m",
+      "formes": [
+        {
+          "tube": [
+            [-3, 1133, 10.5],
+            [-2.5, 1141.6, 7.8],
+            [-2.1, 1150.3, 5.1],
+            [-1.9, 1159, 2.7],
+            [-1.6, 1167.6, -0.1],
+            [-2.1, 1176.4, -2.3],
+            [-2.7, 1185.1, -4.7],
+            [-3.1, 1193.7, -7.5],
+            [-3.5, 1202.2, -10.5],
+            [-3.8, 1210.8, -13.3],
+            [-3.8, 1219.6, -15.6],
+            [-3.8, 1228.6, -17.7],
+            [-3.8, 1238.2, -19.5],
+            [-3.7, 1246, -21.6],
+            [-3.8, 1254.7, -23.7],
+            [-4, 1263.3, -25.3],
+            [-4.1, 1271.4, -26.4],
+            [-4.2, 1278, -25.9],
+            [-4.3, 1289, -29.7],
+            [-4.4, 1298.5, -31.8],
+            [-4.7, 1306.5, -32.8],
+            [-2.5, 1316.2, -33.6],
+            [1.5, 1324.3, -33.5],
+            [4.4, 1331.9, -33.9],
+            [3.6, 1342.7, -33.4],
+            [4.9, 1351.8, -31.9],
+            [6, 1360.6, -29.8],
+            [6.8, 1369.3, -27.3],
+            [7.6, 1377.9, -24.5],
+            [9, 1386.3, -21.5],
+            [10.6, 1394.7, -18.3],
+            [12.1, 1403, -15.1],
+            [13.7, 1411.3, -12.1],
+            [15.4, 1419.6, -9.5],
+            [17.4, 1427.7, -7],
+            [20.5, 1434.5, -4.2],
+            [24.9, 1438.2, -0.2],
+            [29.4, 1436.3, 4.5],
+            [31.7, 1430.7, 9],
+            [31.7, 1423.7, 13.2],
+            [30, 1416.3, 17.3]
+          ],
+          "r": 1.1
+        }
+      ],
+      "fiche": {
+        "from": "Citerne du chyle, devant L1 et L2",
+        "course": "Entre dans le thorax par l'hiatus aortique, derrière l'aorte, monte devant les vertèbres entre la veine azygos (à droite) et l'aorte (à gauche), derrière l'œsophage. Il passe à gauche vers T5, longe le bord gauche de l'œsophage, puis décrit une crosse à la base du cou, en arrière de la carotide commune et de la veine jugulaire interne.",
+        "into": ["Internal jugular vein", "Left subclavian vein"],
+        "drains": "Tout le corps sous le diaphragme, et au-dessus la moitié gauche du thorax, de la tête et du cou, avec le membre supérieur gauche",
+        "clinical": "Sa blessure, dans la chirurgie de l'œsophage ou du cou, donne un épanchement de lymphe laiteuse (chylothorax)."
+      },
+      "mesure": {
+        "bouts": [["Cisterna chyli", "Internal jugular vein.l"]],
+        "rapports": [
+          {"avec": "Azygos vein", "cote": "lat", "max": 15, "de": 0.1, "a": 0.6},
+          {"avec": "Thoracic aorta", "cote": "med", "max": 20, "de": 0.15, "a": 0.5},
+          {"avec": "Oesophagus", "cote": "post", "max": 8, "de": 0.25, "a": 0.65, "part": 0.8},
+          {
+            "avec": ["Vertebra T12", "Vertebra T11", "Vertebra T10", "Vertebra T9", "Vertebra T8", "Vertebra T7", "Vertebra T6"],
+            "cote": "ant",
+            "max": 6,
+            "de": 0.05,
+            "a": 0.5,
+            "part": 0.9
+          },
+          {"avec": "Left common carotid artery", "cote": "post", "max": 10, "de": 0.7, "a": 0.95},
+          {"avec": "Left subclavian vein", "max": 2, "de": 0.95}
+        ]
+      }
+    },
+    {
+      "id": "Cisterna chyli",
+      "fr": "Citerne du chyle",
+      "la": "Cisterna chyli",
+      "alias": ["citerne de Pecquet"],
+      "couche": "lymphoid",
+      "groupe": "Lymphatic trunks and ducts",
+      "cote": "m",
+      "formes": [
+        {
+          "tube": [
+            [-4.5, 1101, 19, 0.9],
+            [-4.3, 1106.3, 16.6, 1.4],
+            [-5, 1111, 15.9, 1.6],
+            [-5.2, 1119.6, 14.6, 2.3],
+            [-4.2, 1126.1, 12.6, 2.2],
+            [-3, 1133, 10.5, 1.2]
+          ]
+        }
+      ],
+      "fiche": {
+        "from": "Troncs lymphatiques lombaires et intestinaux",
+        "course": "Renflement allongé devant L1 et L2, à droite de l'aorte, caché par la veine cave inférieure et le pilier droit du diaphragme. Se continue en haut par le conduit thoracique.",
+        "into": ["Thoracic duct"],
+        "drains": "Membres inférieurs, bassin et viscères abdominaux"
+      },
+      "mesure": {
+        "bouts": [[null, "Thoracic duct"]],
+        "rapports": [
+          {"avec": ["Vertebra L1", "Vertebra L2"], "cote": "ant", "max": 8, "part": 0.7},
+          {"avec": "Abdominal aorta", "cote": "med", "max": 8},
+          {"avec": "Inferior vena cava (abdominal part)", "cote": "post", "max": 4, "part": 0.6}
+        ]
+      },
+      "note": "L'artère rénale droite du modèle est plaquée sur L1 : la citerne passe devant elle, entre elle et la veine cave (en réalité, derrière). 0,8 mm de recouvrement au plus."
+    },
+    {
+      "id": "Right lymphatic duct",
+      "fr": "Conduit lymphatique droit",
+      "la": "Ductus lymphaticus dexter",
+      "alias": ["grande veine lymphatique"],
+      "couche": "lymphoid",
+      "groupe": "Lymphatic trunks and ducts",
+      "cote": "d",
+      "formes": [
+        {
+          "tube": [[-36, 1434.5, 13], [-34.4, 1428.5, 14.4], [-32.6, 1422.5, 15.7], [-31.3, 1417.3, 16.9], [-30.8, 1412.5, 17.9]],
+          "r": 1.1
+        },
+        {"tube": [[-37.5, 1449, 11], [-37.4, 1441.8, 12.5], [-36, 1434.5, 13]], "r": 0.7},
+        {"tube": [[-52, 1428, 14], [-44, 1430.9, 13.7], [-36, 1434.5, 13]], "r": 0.7}
+      ],
+      "fiche": {
+        "from": "Réunion des troncs jugulaire, subclavier et bronchomédiastinal droits",
+        "course": "Très court (environ 2 cm) : descend devant le scalène antérieur, en dehors de la veine jugulaire interne droite, jusqu'à l'angle qu'elle forme avec la veine subclavière.",
+        "into": ["Internal jugular vein", "Right subclavian vein"],
+        "drains": "Moitié droite de la tête, du cou et du thorax, membre supérieur droit"
+      },
+      "mesure": {
+        "bouts": [["#1", "Right subclavian vein"], [null, "#0"], [null, "#0"]],
+        "rapports": [
+          {"avec": "Scalenus anterior muscle", "cote": "ant", "max": 8},
+          {"avec": "Internal jugular vein", "cote": "lat", "max": 3},
+          {"avec": "Right subclavian vein", "cote": "sup", "max": 5}
+        ]
+      }
+    },
+    {
+      "id": "Ligamentum arteriosum",
+      "fr": "Ligament artériel",
+      "la": "Ligamentum arteriosum",
+      "alias": ["ligament de Botal"],
+      "couche": "arteries",
+      "groupe": "Pulmonary arteries",
+      "cote": "m",
+      "couleur": "#d9cdb8",
+      "formes": [
+        {
+          "tube": [
+            [25.8, 1356.2, 2.6, 2],
+            [25.7, 1360.2, -0.6, 1.7],
+            [25.6, 1364.2, -3.8, 1.6],
+            [25.5, 1368.2, -6.9, 1.7],
+            [25.4, 1372.6, -10, 2]
+          ]
+        }
+      ],
+      "fiche": {
+        "from": ["Left pulmonary artery"],
+        "to": ["Aortic arch"],
+        "course": "Cordon fibreux court entre l'origine de l'artère pulmonaire gauche et la face inférieure de l'arc de l'aorte.",
+        "features": "Reste du conduit artériel, qui faisait passer le sang du tronc pulmonaire dans l'aorte avant la naissance",
+        "clinical": "Le nerf laryngé récurrent gauche contourne l'aorte contre lui. S'il reste ouvert après la naissance : persistance du canal artériel."
+      },
+      "mesure": {
+        "bouts": [[["Left pulmonary artery", "Bifurcation of pulmonary trunk"], "Aortic arch"]],
+        "rapports": [{"avec": "Left main bronchus", "cote": "sup", "max": 20, "de": 0.5}, {"avec": "Aortic arch", "cote": "inf", "max": 4, "a": 0.75}]
+      },
+      "note": "Le nerf vague gauche du modèle traverse l'arc de l'aorte au lieu de le croiser en avant et à gauche ; la boucle du nerf laryngé récurrent gauche autour du ligament est dans cou.json."
+    },
+    {
+      "id": "Anterior intercostal arteries",
+      "fr": "Artères intercostales antérieures",
+      "la": "Arteriae intercostales anteriores",
+      "couche": "arteries",
+      "groupe": "Systemic arteries",
+      "formes": [
+        {
+          "tube": [[18.2, 1358.5, 57.5], [24.9, 1360.6, 60.6], [33.3, 1362.1, 59.7], [42.1, 1363.7, 54.7], [51, 1366.5, 48], [60, 1370, 42.2]],
+          "r": 0.8
+        },
+        {
+          "tube": [
+            [17, 1334, 74.3],
+            [24.6, 1332.1, 76.1],
+            [33.2, 1330.7, 74.8],
+            [42, 1330.1, 71.5],
+            [51, 1330.8, 67.3],
+            [60, 1332.9, 62.7],
+            [69, 1335.8, 55.7]
+          ],
+          "r": 0.8
+        },
+        {
+          "tube": [
+            [17, 1307.5, 82.7],
+            [24.6, 1306, 86.9],
+            [33.2, 1300.6, 87.6],
+            [42, 1297.6, 86.2],
+            [51, 1295.6, 85.1],
+            [60, 1294.5, 83.6],
+            [69, 1296.8, 81.5]
+          ],
+          "r": 0.8
+        },
+        {
+          "tube": [[17, 1284.5, 90.5], [24.2, 1281.7, 94.4], [32.4, 1275.5, 96], [41.1, 1270.7, 96.4], [50, 1265.9, 96.6], [59, 1261.9, 96.4]],
+          "r": 0.8
+        },
+        {"tube": [[15.3, 1263.5, 97.7], [22, 1261.6, 101], [29.2, 1255.7, 102.2], [37.1, 1249.9, 105.2], [45, 1243.8, 106]], "r": 0.8}
+      ],
+      "fiche": {
+        "from": ["Internal thoracic artery", "Musculophrenic artery"],
+        "course": "Deux par espace, le long du bord inférieur de la côte du dessus et du bord supérieur de celle du dessous. Les six premiers espaces dépendent de l'artère thoracique interne, les suivants de la musculo-phrénique.",
+        "supplies": "Partie antérieure des espaces intercostaux, muscles pectoraux, sein et peau",
+        "clinical": "Elles s'unissent aux intercostales postérieures, venues de l'aorte : si l'aorte est rétrécie (coarctation), le sang la contourne par ces anastomoses.",
+        "features": "L'atlas montre ici la branche du bord supérieur de la côte, dans les cinq premiers espaces ; celle du bord inférieur y prolonge l'artère intercostale postérieure."
+      },
+      "mesure": {
+        "bouts": [
+          ["Internal thoracic artery", null],
+          ["Internal thoracic artery", null],
+          ["Internal thoracic artery", null],
+          ["Internal thoracic artery", null],
+          ["Internal thoracic artery", null]
+        ],
+        "separe": true,
+        "traverse": ["Body of sternum", "Internal intercostal muscles", "Transversus thoracis muscle"],
+        "rapports": [
+          {
+            "avec": ["First rib", "Second rib", "Third rib", "Fourth rib", "Fifth rib", "Sixth rib", "Costal cartilage of second rib"],
+            "max": 3,
+            "forme": 0
+          },
+          {"avec": ["Costal cartilage of third rib", "Third rib"], "cote": "sup", "max": 5, "forme": 1, "part": 0.6},
+          {"avec": ["Costal cartilage of fourth rib", "Fourth rib"], "cote": "sup", "max": 4, "forme": 2, "part": 0.6},
+          {"avec": ["Costal cartilage of fifth rib", "Fifth rib"], "cote": "sup", "max": 4, "forme": 3, "part": 0.6},
+          {"avec": ["Costal cartilage of sixth rib", "Sixth rib"], "cote": "sup", "max": 4, "forme": 4, "part": 0.6}
+        ]
+      },
+      "note": "L'artère thoracique interne du modèle est elle-même dans le corps du sternum (4 mm) au niveau du 5e espace, et dans le lobe supérieur droit au 1er : les départs y sont aussi. Espaces 6 et suivants trop étroits dans le modèle."
+    },
+    {
+      "id": "Right gastro-omental artery",
+      "fr": "Artère gastro-omentale droite",
+      "la": "Arteria gastroomentalis dextra",
+      "alias": ["artère gastro-épiploïque droite"],
+      "couche": "arteries",
+      "groupe": "Aorta",
+      "cote": "m",
+      "formes": [
+        {
+          "tube": [
+            [-31, 1130.3, 87.5],
+            [-24.9, 1123.6, 86.2],
+            [-18, 1118, 85.1],
+            [-10.2, 1113.7, 84.8],
+            [-1.7, 1110.6, 85.2],
+            [7.2, 1108.5, 85.5],
+            [16.2, 1107, 85],
+            [25.2, 1106.2, 83.9],
+            [34.3, 1106.2, 82.5],
+            [43.2, 1107.1, 80.8],
+            [52, 1109, 79]
+          ],
+          "r": 1.2
+        }
+      ],
+      "fiche": {
+        "from": ["Gastroduodenal artery"],
+        "course": "Suit la grande courbure de l'estomac de droite à gauche, dans le grand omentum, et s'unit à la gastro-omentale gauche.",
+        "supplies": "Les deux faces de l'estomac le long de la grande courbure, et le grand omentum"
+      },
+      "mesure": {
+        "bouts": [["Gastroduodenal artery", "Left gastro-omental artery"]],
+        "rapports": [{"avec": "Stomach", "cote": "inf", "max": 8, "de": 0.15, "part": 0.9}, {"avec": "Mesocolon", "max": 15}]
+      }
+    },
+    {
+      "id": "Left gastro-omental artery",
+      "fr": "Artère gastro-omentale gauche",
+      "la": "Arteria gastroomentalis sinistra",
+      "alias": ["artère gastro-épiploïque gauche"],
+      "couche": "arteries",
+      "groupe": "Aorta",
+      "cote": "m",
+      "formes": [
+        {
+          "tube": [
+            [73.5, 1157.9, 3.8],
+            [73.8, 1155.5, 4.6],
+            [73.4, 1152.9, 7.9],
+            [73.3, 1149.2, 12.3],
+            [73.7, 1145.3, 16.6],
+            [75.6, 1140.9, 20.2],
+            [77.5, 1137.4, 24.7],
+            [79.2, 1134.4, 30],
+            [79.6, 1129.2, 36.2],
+            [79, 1125.4, 41],
+            [78.9, 1122, 46.5],
+            [79.5, 1120.4, 53],
+            [77.7, 1118.6, 58.8],
+            [74.4, 1116.9, 63.2],
+            [71.1, 1115.6, 67.5],
+            [66.9, 1114, 71.3],
+            [62.4, 1112.2, 74.3],
+            [57.3, 1110.6, 76.8],
+            [52, 1109, 79]
+          ],
+          "r": 1.05
+        }
+      ],
+      "fiche": {
+        "from": ["Splenic artery"],
+        "course": "Naît près du hile de la rate, gagne la grande courbure de l'estomac et la suit de gauche à droite, dans le grand omentum, jusqu'à la gastro-omentale droite.",
+        "supplies": "Les deux faces de l'estomac le long de la grande courbure, et le grand omentum"
+      },
+      "mesure": {
+        "bouts": [["Splenic artery", "Right gastro-omental artery"]],
+        "rapports": [{"avec": "Stomach", "max": 8, "part": 0.9}, {"avec": "Spleen", "max": 3, "de": 0, "a": 0.4}]
+      },
+      "note": "Estomac et rate se touchent dans le modèle et l'artère splénique y mord sur l'estomac : l'origine est serrée entre les deux."
+    },
+    {
+      "id": "Right gastric artery",
+      "fr": "Artère gastrique droite",
+      "la": "Arteria gastrica dextra",
+      "alias": ["artère pylorique"],
+      "couche": "arteries",
+      "groupe": "Aorta",
+      "cote": "m",
+      "formes": [
+        {
+          "tube": [
+            [-21.5, 1147, 61, 0.95],
+            [-15, 1147.8, 65.5, 0.95],
+            [-8.3, 1149.2, 69.5, 0.9],
+            [-1.4, 1150.9, 73, 0.9],
+            [5.5, 1153.1, 75.8, 0.9],
+            [12.3, 1155.9, 77.1, 0.8],
+            [18.3, 1159.4, 75.8, 0.8],
+            [21.9, 1163.6, 72.1, 0.8],
+            [23.4, 1167.9, 66.8, 0.8],
+            [24, 1172, 61.3, 0.6],
+            [21, 1176, 56, 0.6]
+          ]
+        }
+      ],
+      "fiche": {
+        "from": ["Proper hepatic artery"],
+        "course": "Descend vers le pylore puis suit la petite courbure de l'estomac de droite à gauche, dans le petit omentum, jusqu'à l'artère gastrique gauche.",
+        "supplies": "Pylore et petite courbure de l'estomac",
+        "features": "Forme avec la gastrique gauche l'arcade artérielle de la petite courbure"
+      },
+      "mesure": {
+        "bouts": [[["Proper hepatic artery", "Common hepatic artery"], "Left gastric artery"]],
+        "traverse": ["Lesser omentum"],
+        "rapports": [{"avec": "Stomach", "cote": "med", "max": 8, "de": 0.2, "part": 0.9}]
+      }
+    },
+    {
+      "id": "Deep circumflex iliac artery",
+      "fr": "Artère circonflexe iliaque profonde",
+      "la": "Arteria circumflexa ilium profunda",
+      "couche": "arteries",
+      "groupe": "Aortic bifurcation",
+      "formes": [
+        {
+          "tube": [
+            [54, 897, 26.3],
+            [57.8, 895.6, 34.6],
+            [63.5, 893.5, 39.8],
+            [69.7, 893.3, 44.1],
+            [76.7, 896.1, 46.6],
+            [83, 901.5, 47.4],
+            [89, 907.6, 47.8],
+            [94.7, 914.2, 48.1],
+            [100.1, 921, 48.4],
+            [104.9, 928.3, 48.7],
+            [109, 935.9, 49.1],
+            [112, 944, 49.6],
+            [113.8, 952.2, 50.3],
+            [118.6, 960, 50.1]
+          ],
+          "r": 1.1
+        }
+      ],
+      "fiche": {
+        "from": ["External iliac artery"],
+        "course": "Naît juste au-dessus du ligament inguinal, le suit par derrière en montant vers l'épine iliaque antéro-supérieure, puis longe la crête iliaque.",
+        "supplies": "Muscles larges de l'abdomen et muscle iliaque",
+        "clinical": "Son anastomose avec l'artère ilio-lombaire est une voie de détour quand l'artère iliaque externe est bouchée."
+      },
+      "mesure": {
+        "bouts": [["External iliac artery", "Iliacus branch of iliolumbar artery"]],
+        "traverse": ["Transversus abdominis muscle"],
+        "rapports": [
+          {"avec": "Inguinal ligament", "cote": "post", "max": 6, "de": 0.1, "a": 0.8},
+          {"avec": "Iliacus muscle", "cote": "ant", "max": 4, "de": 0.3, "a": 0.8}
+        ]
+      },
+      "note": "Le rameau iliaque de l'ilio-lombaire se termine au contact de l'os : le dernier demi-centimètre l'effleure."
+    },
+    {
+      "id": "Superficial circumflex iliac artery",
+      "fr": "Artère circonflexe iliaque superficielle",
+      "la": "Arteria circumflexa ilium superficialis",
+      "couche": "arteries",
+      "groupe": "Systemic arteries",
+      "formes": [
+        {
+          "tube": [
+            [55, 859, 51],
+            [59.9, 864.8, 55.1],
+            [65.6, 870.7, 57],
+            [71.6, 876.7, 57.9],
+            [77.6, 882.8, 58.4],
+            [83.5, 889.2, 58.8],
+            [89.1, 895.8, 59.2],
+            [94.5, 902.5, 59.5],
+            [99.5, 909.6, 59.8],
+            [104.4, 916.8, 60.1],
+            [108.6, 924.3, 60.5],
+            [112.5, 932, 60.9],
+            [115.9, 939.9, 61.4],
+            [119, 948, 62]
+          ],
+          "r": 0.9
+        }
+      ],
+      "fiche": {
+        "from": ["Femoral artery"],
+        "course": "Naît sous le ligament inguinal, traverse le fascia et monte sous la peau, parallèle au ligament, vers l'épine iliaque antéro-supérieure.",
+        "supplies": "Peau et graisse de la région inguinale, nœuds inguinaux superficiels"
+      },
+      "mesure": {
+        "bouts": [["Femoral artery", null]],
+        "rapports": [
+          {"avec": "Inguinal ligament", "cote": "ant", "max": 12, "de": 0.2},
+          {"avec": "Sartorius muscle", "cote": "ant", "max": 8, "de": 0.2}
+        ]
+      }
+    },
+    {
+      "id": "Superficial circumflex iliac vein",
+      "fr": "Veine circonflexe iliaque superficielle",
+      "la": "Vena circumflexa ilium superficialis",
+      "couche": "veins",
+      "groupe": "Systemic veins",
+      "formes": [
+        {
+          "tube": [
+            [118.5, 944, 63],
+            [115.2, 935.7, 62.4],
+            [111.7, 927.5, 62],
+            [107.8, 919.4, 61.7],
+            [103.5, 911.6, 61.5],
+            [98.6, 904.2, 61.2],
+            [93.3, 896.9, 61],
+            [87.8, 890, 60.6],
+            [82, 883.1, 60.2],
+            [75.9, 876.5, 59.9],
+            [69.7, 870.2, 59.7],
+            [63.1, 864.2, 59.7],
+            [56.1, 858.9, 59.6],
+            [48.4, 854.7, 58.9],
+            [40.5, 851.5, 57]
+          ],
+          "r": 1.1
+        }
+      ],
+      "fiche": {
+        "from": "Peau de la partie basse et latérale de l'abdomen",
+        "course": "Descend sous la peau de l'épine iliaque antéro-supérieure vers l'aine, à côté de l'artère du même nom.",
+        "into": ["Great saphenous vein"]
+      },
+      "mesure": {
+        "bouts": [[null, ["Great saphenous vein", "Femoral vein"]]],
+        "rapports": [
+          {"avec": "Superficial circumflex iliac artery", "max": 6, "de": 0, "a": 0.7, "part": 0.9},
+          {"avec": "Femoral artery", "cote": "ant", "max": 12, "de": 0.6}
+        ]
+      }
+    },
+    {
+      "id": "Suprarenal vein",
+      "fr": "Veine surrénale",
+      "la": "Vena suprarenalis",
+      "couche": "veins",
+      "groupe": "Systemic veins",
+      "formes": [
+        {
+          "tube": [
+            [30.8, 1143, -16.4],
+            [30.8, 1139, -10.9],
+            [30.5, 1135, -5.5],
+            [29.9, 1130.9, -0.1],
+            [28.8, 1126.9, 5.2],
+            [27.5, 1122.8, 10.4],
+            [25.7, 1118.4, 15.2],
+            [23, 1113.5, 19]
+          ],
+          "r": 1.3
+        }
+      ],
+      "droite": {
+        "formes": [{"tube": [[-34, 1152.3, -3.8], [-30, 1153.7, 0.2], [-25.8, 1155, 3.9], [-21.5, 1156.3, 7.5], [-17, 1157.5, 11]], "r": 1.4}],
+        "mesure": {
+          "bouts": [["Suprarenal gland", "Inferior vena cava (abdominal part)"]],
+          "rapports": [{"avec": "Diaphragm", "cote": "ant", "max": 8}]
+        }
+      },
+      "fiche": {
+        "from": ["Suprarenal gland"],
+        "course": "Une seule veine par glande. La droite, très courte, va droit à la veine cave inférieure ; la gauche descend jusqu'à la veine rénale gauche.",
+        "into": ["Inferior vena cava (abdominal part)", "Left renal vein"],
+        "clinical": "Pendant l'ablation de la surrénale droite, cette veine courte et large saigne facilement."
+      },
+      "mesure": {"bouts": [["Suprarenal gland", "Left renal vein"]], "rapports": [{"avec": "Left renal artery", "cote": "ant", "max": 10}]}
+    },
+    {
+      "id": "Bronchial arteries",
+      "fr": "Artères bronchiques",
+      "la": "Rami bronchiales",
+      "couche": "arteries",
+      "groupe": "Aorta",
+      "formes": [
+        {"tube": [[22.5, 1351.5, -29.2], [26, 1346.3, -27.9], [29.8, 1341.2, -27.3], [33.5, 1336, -26.8]], "r": 0.7},
+        {"tube": [[23, 1334, -28.6], [28.2, 1329.7, -28.7], [33.3, 1325.3, -28.8], [38.5, 1321, -28.8]], "r": 0.7}
+      ],
+      "droite": {
+        "formes": [
+          {
+            "tube": [
+              [-6.5, 1357.3, -32.6],
+              [-7.8, 1353.1, -30.6],
+              [-9, 1348.7, -28.7],
+              [-11.6, 1344.9, -27.7],
+              [-14.4, 1341.1, -27],
+              [-16.9, 1337, -26.7],
+              [-19.3, 1332.8, -26.6]
+            ],
+            "r": 0.6
+          }
+        ],
+        "mesure": {
+          "bouts": [["Posterior intercostal arteries", null]],
+          "rapports": [{"avec": ["Right main bronchus", "Intermediate bronchus"], "cote": "post", "max": 3, "de": 0.4, "part": 0.8}]
+        }
+      },
+      "fiche": {
+        "from": ["Thoracic aorta", "Posterior intercostal arteries"],
+        "course": "Suivent la face postérieure des bronches principales jusqu'au hile, puis les ramifications des bronches dans le poumon. En général deux à gauche, nées de l'aorte, et une à droite, née d'une artère intercostale postérieure.",
+        "supplies": "Paroi des bronches, tissu du poumon et plèvre viscérale : ce sont les vaisseaux nourriciers du poumon"
+      },
+      "mesure": {
+        "bouts": [[["Thoracic aorta", "Aortic arch"], null], ["Thoracic aorta", null]],
+        "separe": true,
+        "rapports": [
+          {"avec": "Left main bronchus", "cote": "post", "max": 8, "de": 0.5, "part": 0.7},
+          {"avec": "Left main bronchus", "cote": "post", "max": 5, "forme": 1, "de": 0.3, "part": 0.7}
+        ]
+      },
+      "note": "Arrêtées avant le hile : au-delà, elles entreraient dans le maillage plein des lobes."
+    },
+    {
+      "id": "Thoraco-epigastric vein",
+      "fr": "Veine thoraco-épigastrique",
+      "la": "Vena thoracoepigastrica",
+      "couche": "veins",
+      "groupe": "Systemic veins",
+      "formes": [
+        {
+          "tube": [
+            [134, 1237.1, 50.2],
+            [136.4, 1219.6, 51.7],
+            [136.6, 1201.9, 52],
+            [136.2, 1184.2, 53],
+            [134.7, 1166.7, 55.5],
+            [131.6, 1149.9, 60.2],
+            [129.1, 1142, 63.3],
+            [126, 1134.4, 66.7],
+            [122.6, 1127.1, 70.3],
+            [119, 1120.1, 74.4],
+            [115, 1113, 78],
+            [110.8, 1105.7, 80.5],
+            [106.3, 1098.2, 82],
+            [98.3, 1082.5, 84],
+            [90.8, 1066.4, 85.2],
+            [83, 1050.6, 86.9]
+          ],
+          "r": 1.75
+        }
+      ],
+      "fiche": {
+        "from": ["Superficial epigastric vein"],
+        "course": "Monte sous la peau de la paroi latérale du tronc, de la veine épigastrique superficielle à la veine thoracique latérale.",
+        "into": ["Lateral thoracic vein"],
+        "clinical": "Relie le territoire de la veine cave inférieure (par la fémorale) à celui de la cave supérieure (par l'axillaire) : elle se dilate quand l'une des deux est bouchée."
+      },
+      "mesure": {
+        "bouts": [["Lateral thoracic vein", "Superficial epigastric vein"]],
+        "traverse": ["Lateral thoracic vein"],
+        "rapports": [
+          {"avec": "Serratus anterior muscle", "max": 5, "de": 0, "a": 0.5},
+          {"avec": "External abdominal oblique muscle", "cote": "ant", "max": 15, "de": 0.5}
+        ]
+      },
+      "note": "Le modèle contient déjà ce trajet, comme une branche sans nom de la veine thoracique latérale : le tube la recouvre et lui donne son nom."
+    }
+  ]
+}

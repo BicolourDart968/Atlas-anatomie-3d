@@ -1,0 +1,320 @@
+{
+  "ajouts": [
+    {
+      "id": "Transverse ligament of atlas",
+      "fr": "Ligament transverse de l'atlas",
+      "la": "Ligamentum transversum atlantis",
+      "alias": ["ligament cruciforme de l'atlas"],
+      "couche": "joints",
+      "groupe": "Median atlanto-axial joint",
+      "cote": "m",
+      "formes": [
+        {
+          "fuseau": [
+            [9.3, 1541, -11.3, 2.2, 1.3, 0, 1, 0],
+            [7.2, 1540.8, -13, 2.4, 1.2],
+            [4.2, 1540.6, -14.3, 2.9, 1.1],
+            [0, 1540.5, -14.8, 3.2, 1.1, 0, 1, 0],
+            [-4.2, 1540.6, -14.3, 2.9, 1.1],
+            [-7.2, 1540.8, -13, 2.4, 1.2],
+            [-9.3, 1541, -11.3, 2.2, 1.3, 0, 1, 0]
+          ]
+        }
+      ],
+      "fiche": {
+        "o": "Tubercule de la face médiale d'une masse latérale de l'atlas",
+        "i": "Même tubercule du côté opposé",
+        "course": "Tendu en travers du foramen vertébral, il passe en arrière de la dent de l'axis et l'applique contre l'arc antérieur de l'atlas. Sa face antérieure, cartilagineuse, s'articule avec la dent. Avec deux bandelettes verticales (non représentées), il forme le ligament cruciforme.",
+        "clinical": "Sa rupture libère la dent, qui peut alors reculer vers la moelle épinière."
+      },
+      "mesure": {
+        "bouts": [["Atlas (C1)", "Atlas (C1)"]],
+        "rapports": [
+          {"avec": "Axis (C2)", "cote": "post", "de": 0.35, "a": 0.65, "max": 1, "part": 0.9},
+          {"avec": "Anterior spinal artery.l", "cote": "ant", "max": 10, "min": 2}
+        ]
+      }
+    },
+    {
+      "id": "Alar ligament",
+      "fr": "Ligament alaire",
+      "la": "Ligamentum alare",
+      "alias": ["ligaments alaires"],
+      "couche": "joints",
+      "groupe": "Median atlanto-axial joint",
+      "formes": [{"fuseau": [[3.4, 1549.2, -11.2, 1.9, 1.2, -0.7, 0.7, 0], [6.5, 1552, -11.8, 2.3, 1.3], [10, 1554.8, -12.4, 2.9, 1.4]]}],
+      "fiche": {
+        "o": "Bord latéral de l'apex de la dent de l'axis",
+        "i": "Face médiale du condyle occipital du même côté",
+        "course": "Court et épais, il monte en dehors, au-dessus du ligament transverse de l'atlas.",
+        "clinical": "Les deux ligaments alaires limitent la rotation de la tête : chacun se tend quand la tête tourne du côté opposé."
+      },
+      "mesure": {
+        "bouts": [["Axis (C2)", "Occipital bone"]],
+        "rapports": [
+          {"avec": "Axis (C2)", "cote": "lat", "de": 0.2, "a": 0.6, "max": 2},
+          {"avec": "Atlas (C1)", "cote": "sup", "max": 7, "min": 1}
+        ]
+      }
+    },
+    {
+      "id": "Vocal ligament",
+      "fr": "Ligament vocal",
+      "la": "Ligamentum vocale",
+      "alias": ["corde vocale", "pli vocal"],
+      "couche": "joints",
+      "groupe": "Fibro-elastic membrane of larynx",
+      "formes": [{"tube": [[0.8, 1474.3, 24.3], [1.7, 1474.3, 19.5], [2.4, 1474.3, 15], [2.95, 1474, 10.6]], "r": 0.6}],
+      "fiche": {
+        "o": "Angle rentrant du cartilage thyroïde",
+        "i": "Processus vocal du cartilage aryténoïde",
+        "course": "Bord supérieur libre et épaissi du cône élastique. Il forme, avec le muscle vocal situé sur son côté latéral, l'armature du pli vocal. Les deux ligaments vocaux bordent la partie antérieure de la fente glottique.",
+        "clinical": "Les muscles crico-thyroïdiens le tendent en basculant le cartilage thyroïde, ce qui rend la voix plus aiguë."
+      },
+      "mesure": {
+        "bouts": [["Thyroid cartilage", "Arytenoid cartilage"]],
+        "rapports": [
+          {"avec": "Cricopharyngeal ligament", "cote": "med", "de": 0.1, "a": 0.95, "max": 1, "part": 0.9},
+          {"avec": "External part of thyro-arytenoid muscle", "cote": "med", "de": 0.1, "max": 4}
+        ]
+      },
+      "note": "Le modèle appelle « Cricopharyngeal ligament » la membrane tendue du cricoïde au processus vocal : c'est le cône élastique, dont ce ligament suit le bord supérieur."
+    },
+    {
+      "id": "Vestibular ligament",
+      "fr": "Ligament vestibulaire",
+      "la": "Ligamentum vestibulare",
+      "alias": ["pli vestibulaire", "fausse corde vocale", "bande ventriculaire"],
+      "couche": "joints",
+      "groupe": "Fibro-elastic membrane of larynx",
+      "formes": [{"tube": [[1, 1477.5, 26.8], [2.3, 1477.9, 21], [3.4, 1478.1, 14.5], [4.2, 1478, 7]], "r": 0.5}],
+      "fiche": {
+        "o": "Angle rentrant du cartilage thyroïde, au-dessus du ligament vocal et sous l'attache de l'épiglotte",
+        "i": "Face antérolatérale du cartilage aryténoïde, au-dessus du processus vocal",
+        "course": "Bord inférieur libre de la membrane quadrangulaire (non représentée). Il soutient le pli vestibulaire, plus écarté de la ligne médiane que le pli vocal, dont le ventricule du larynx le sépare."
+      },
+      "mesure": {
+        "bouts": [["Thyroid cartilage", "Arytenoid cartilage"]],
+        "rapports": [{"avec": "Vocal ligament", "cote": "sup", "max": 4, "min": 1.5}, {"avec": "Epiglottis", "cote": "inf", "max": 5}]
+      },
+      "note": "La structure « Quadrangular membrane » du modèle est en réalité la membrane thyro-hyoïdienne (du bord supérieur du cartilage thyroïde à l'os hyoïde, percée pour le pédicule laryngé supérieur) : aucun rapport à mesurer avec elle."
+    },
+    {
+      "id": "Vocalis muscle",
+      "fr": "Muscle vocal",
+      "la": "Musculus vocalis",
+      "alias": ["corde vocale", "partie interne du muscle thyro-aryténoïdien"],
+      "couche": "muscular",
+      "groupe": "Laryngeal muscles",
+      "formes": [
+        {
+          "fuseau": [
+            [1.8, 1474.6, 23.9, 1, 0.5, 0.75, -0.65, 0],
+            [2.9, 1474.6, 20, 1.5, 0.8],
+            [3.9, 1474.6, 15, 1.7, 1, 0.75, -0.65, 0],
+            [4.2, 1474.7, 11, 1.4, 0.9],
+            [4.3, 1474.8, 8.8, 0.9, 0.6]
+          ],
+          "tendon": [0.05, 0.05]
+        }
+      ],
+      "fiche": {
+        "o": "Angle rentrant du cartilage thyroïde, à côté du ligament vocal",
+        "i": "Processus vocal et face antérolatérale du cartilage aryténoïde",
+        "a": "Règle la tension et l'épaisseur du pli vocal, donc la hauteur et le timbre de la voix",
+        "n": "Nerf laryngé récurrent, branche du nerf vague (X)",
+        "course": "Partie la plus médiale du muscle thyro-aryténoïdien, contre le côté latéral du ligament vocal"
+      },
+      "mesure": {
+        "bouts": [["Thyroid cartilage", "Arytenoid cartilage"]],
+        "rapports": [
+          {"avec": "Vocal ligament", "cote": "lat", "de": 0.1, "a": 0.9, "max": 1.5, "part": 0.9},
+          {"avec": "External part of thyro-arytenoid muscle", "cote": "med", "de": 0.1, "max": 2, "part": 0.7}
+        ]
+      }
+    },
+    {
+      "id": "Levator veli palatini muscle",
+      "fr": "Muscle élévateur du voile du palais",
+      "la": "Musculus levator veli palatini",
+      "alias": ["péristaphylin interne"],
+      "couche": "muscular",
+      "groupe": "Muscles of soft palate",
+      "formes": [
+        {
+          "fuseau": [
+            [18, 1574.3, 3.2, 1.7, 1.1, 0.7, 0, -0.5],
+            [16.6, 1572, 7.8, 2.1, 1.5],
+            [14.4, 1569.8, 12.8, 2.3, 1.6],
+            [13.2, 1565.8, 16.8, 2.3, 1.6],
+            [12.7, 1561.3, 19.6, 2.2, 1.4],
+            [12, 1557.2, 21.8, 2.2, 1.3, 0.3, 0, 1],
+            [9, 1552.9, 23.4, 2.6, 1.1],
+            [4.6, 1551.7, 24.4, 3, 0.9, 0, 0, 1],
+            [0.7, 1551.6, 24.8, 3, 0.8, 0, 0, 1]
+          ],
+          "tendon": [0.06, 0]
+        }
+      ],
+      "fiche": {
+        "o": "Face inférieure de la partie pétreuse de l'os temporal, en avant du canal carotidien, et cartilage de la trompe auditive",
+        "i": "Face supérieure de l'aponévrose palatine, où il s'unit à celui du côté opposé",
+        "a": "Élève le voile du palais et ferme le passage vers le nasopharynx pendant la déglutition et la parole",
+        "n": "Plexus pharyngien (nerf vague, X)",
+        "course": "Descend en avant et en dedans, sous la trompe auditive, franchit le bord supérieur du constricteur supérieur du pharynx et entre dans le voile. Les deux muscles y forment une sangle."
+      },
+      "mesure": {
+        "bouts": [["Temporal bone", {"a": "Soft palate", "max": 2}]],
+        "traverse": ["Nasopharynx", "Soft palate"],
+        "rapports": [
+          {"avec": "Auditory tube", "cote": "inf", "de": 0, "a": 0.4, "max": 5},
+          {"avec": "Superior pharyngeal constrictor", "de": 0.2, "a": 0.6, "max": 4},
+          {"avec": "Nasopharynx", "cote": "lat", "de": 0.35, "a": 0.55, "max": 4},
+          {"avec": "Tensor veli palatini muscle", "cote": "med", "de": 0.2, "a": 0.6, "max": 8}
+        ]
+      }
+    },
+    {
+      "id": "Tensor veli palatini muscle",
+      "fr": "Muscle tenseur du voile du palais",
+      "la": "Musculus tensor veli palatini",
+      "alias": ["péristaphylin externe"],
+      "couche": "muscular",
+      "groupe": "Muscles of soft palate",
+      "formes": [
+        {
+          "nappe": [
+            [[16.3, 1575.4, 20], [18.3, 1576.6, 15.8], [21, 1576, 12]],
+            [[15.6, 1571.3, 22], [17, 1571.4, 19], [18.6, 1571.6, 16]],
+            [[15.2, 1565.5, 25.6], [15.7, 1565.3, 24.2], [16.4, 1565.2, 22.6]],
+            [[14.8, 1560, 28], [15, 1559.9, 27.5], [15.2, 1559.8, 27]]
+          ],
+          "ep": 1.2,
+          "tendon": [0, 0.35]
+        },
+        {
+          "fuseau": [
+            [15.1, 1563.3, 25.9, 0.6, 0.5, 0, 0, 1],
+            [15, 1560, 27.5, 0.9, 0.85, 0, 0, 1],
+            [15.9, 1556.5, 28.2, 0.8, 0.6],
+            [16.6, 1552.1, 29.9, 0.8, 0.5],
+            [15.2, 1549.5, 30.8, 0.8, 0.5],
+            [12, 1549.2, 31.5, 1.3, 0.4],
+            [9.5, 1549.5, 31.8, 1.8, 0.4, 0, 0, 1]
+          ],
+          "tendon": [1, 1]
+        },
+        {
+          "nappe": [
+            [[10.5, 1549.4, 30], [10.5, 1549.4, 31.7], [10.5, 1549.4, 33.4]],
+            [[5.5, 1550, 28], [5.5, 1550, 32], [5.5, 1550, 36]],
+            [[0.3, 1550.4, 27], [0.3, 1550.4, 33], [0.3, 1550.4, 38.6]]
+          ],
+          "ep": 0.7,
+          "tendon": [1, 1]
+        }
+      ],
+      "fiche": {
+        "o": "Fosse scaphoïde et grande aile de l'os sphénoïde, côté latéral de la trompe auditive",
+        "i": "Aponévrose palatine, par un tendon qui se réfléchit sous l'hamulus ptérygoïdien",
+        "a": "Tend le voile du palais et ouvre la trompe auditive à la déglutition",
+        "n": "Nerf mandibulaire (V3)",
+        "course": "Triangulaire, il descend le long de la lame médiale du processus ptérygoïde, en dedans du muscle ptérygoïdien médial. Son tendon tourne à angle droit sous l'hamulus et s'étale vers la ligne médiane."
+      },
+      "mesure": {
+        "bouts": [["Sphenoid bone", "#1"], ["#0", "#2"], ["#1", null]],
+        "traverse": ["Nasopharynx", "Soft palate"],
+        "angle_max": 80,
+        "rapports": [
+          {"avec": "Medial pterygoid muscle", "cote": "med", "de": 0.3, "max": 2.5},
+          {"avec": "Auditory tube", "de": 0, "a": 0.2, "max": 5},
+          {"avec": "Sphenoid bone", "forme": 1, "de": 0.45, "a": 0.8, "max": 1.6, "part": 0.6}
+        ]
+      },
+      "note": "Dans le modèle, le constricteur supérieur s'attache sur le ptérygoïdien médial et non sur l'hamulus : le tenseur se trouve donc en dedans de lui. L'aponévrose palatine est réduite à l'étalement du tendon."
+    },
+    {
+      "id": "Palatoglossus muscle",
+      "fr": "Muscle palato-glosse",
+      "la": "Musculus palatoglossus",
+      "alias": ["arc palato-glosse", "pilier antérieur du voile du palais"],
+      "couche": "muscular",
+      "groupe": "Muscles of soft palate",
+      "formes": [
+        {
+          "fuseau": [
+            [5, 1548.9, 28.5, 2.4, 0.6, 0, 0, 1],
+            [10.5, 1547.3, 29.6, 2.2, 0.8, 0.2, 0, 1],
+            [14.9, 1543.9, 32, 1.8, 1],
+            [16.8, 1539.2, 35.4, 1.7, 1.1, 1, 0, 0.4],
+            [16.3, 1535, 39, 1.9, 1],
+            [13.9, 1532.4, 43, 2.3, 0.8]
+          ],
+          "tendon": [0.08, 0]
+        }
+      ],
+      "fiche": {
+        "o": "Face inférieure de l'aponévrose palatine",
+        "i": "Bord latéral de la partie postérieure de la langue",
+        "a": "Élève la racine de la langue, abaisse le voile du palais et rétrécit l'isthme du gosier",
+        "n": "Plexus pharyngien (nerf vague, X), à la différence des autres muscles de la langue",
+        "course": "Soulève la muqueuse en un repli, l'arc palato-glosse, qui limite en avant la loge de la tonsille palatine"
+      },
+      "mesure": {
+        "bouts": [["Soft palate", "Tongue"]],
+        "traverse": ["Soft palate", "Tongue"],
+        "rapports": [
+          {"avec": "Palatopharyngeus muscle", "cote": "ant", "max": 20},
+          {"avec": "Soft palate", "cote": "inf", "de": 0.35, "a": 0.6, "max": 5}
+        ]
+      },
+      "note": "La tonsille palatine du modèle est placée trop haut et en dehors du constricteur supérieur : le rapport avec elle n'est pas mesuré."
+    },
+    {
+      "id": "Styloglossus muscle",
+      "fr": "Muscle stylo-glosse",
+      "la": "Musculus styloglossus",
+      "couche": "muscular",
+      "groupe": "Muscles of tongue",
+      "formes": [
+        {
+          "fuseau": [
+            [38.2, 1549.8, 2, 0.9, 0.7, 0, 1, 0],
+            [35.8, 1547, 5.8, 1.3, 0.9],
+            [33.2, 1544.2, 9.6, 1.8, 1.1],
+            [30.6, 1541, 13.6, 2, 1.2],
+            [28, 1536.8, 18.5, 2.1, 1.2],
+            [25.2, 1532.6, 24.2, 2.2, 1.2],
+            [20.6, 1531, 31.4, 2.4, 1.2],
+            [15.2, 1530, 39, 2.6, 1.1],
+            [15.8, 1529.4, 46, 2.5, 1, 0, 1, 0],
+            [16.6, 1528.4, 54, 2.2, 0.9],
+            [16.2, 1527.6, 60, 1.7, 0.7],
+            [13.7, 1527, 66, 1, 0.4, 0, 1, 0]
+          ],
+          "tendon": [0.08, 0]
+        }
+      ],
+      "fiche": {
+        "o": "Processus styloïde de l'os temporal, près de sa pointe",
+        "i": "Bord latéral de la langue, jusque près de son apex ; quelques fibres se mêlent au muscle hyo-glosse",
+        "a": "Tire la langue en arrière et en haut",
+        "n": "Nerf hypoglosse (XII)",
+        "course": "Le plus antérieur et le plus court des trois muscles attachés au processus styloïde. Il descend en avant et en dedans, entre les artères carotides interne et externe, passe sous le bord inférieur du constricteur supérieur du pharynx et gagne la langue."
+      },
+      "mesure": {
+        "bouts": [["Temporal bone", "Tongue"]],
+        "traverse": ["Oropharynx", "Tongue"],
+        "rapports": [
+          {"avec": "Stylohyoid muscle", "cote": "ant", "de": 0, "a": 0.4, "max": 6},
+          {"avec": "Stylopharyngeus muscle", "cote": "ant", "de": 0.05, "a": 0.4, "max": 4},
+          {"avec": "External carotid artery", "cote": "med", "de": 0.02, "a": 0.3, "max": 6},
+          {"avec": "Internal carotid artery", "cote": "ant", "de": 0, "a": 0.4, "max": 12},
+          {"avec": "Medial pterygoid muscle", "cote": "med", "de": 0.1, "a": 0.5, "max": 5},
+          {"avec": "Hypoglossal nerve (XII)", "cote": "sup", "de": 0.3, "a": 0.8, "max": 6},
+          {"avec": "Tongue", "de": 0.67, "a": 1, "max": 1, "part": 0.9}
+        ]
+      }
+    }
+  ]
+}
