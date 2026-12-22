@@ -308,7 +308,7 @@
       "id": "Coeliac ganglion",
       "fr": "Ganglion cœliaque",
       "la": "Ganglion coeliacum",
-      "alias": ["ganglion semi-lunaire", "plexus solaire"],
+      "alias": ["ganglion semi-lunaire"],
       "couche": "nervous",
       "groupe": "Thoracolumbar part of autonomic division",
       "formes": [
@@ -449,7 +449,7 @@
       ],
       "fiche": {
         "from": "Troncs lymphatiques lombaires et intestinaux",
-        "course": "Renflement allongé devant L1 et L2, en arrière et à droite de l'aorte, derrière la veine cave inférieure. Se continue en haut par le conduit thoracique.",
+        "course": "Renflement allongé devant L1 et L2, à droite de l'aorte, caché par la veine cave inférieure et le pilier droit du diaphragme. Se continue en haut par le conduit thoracique.",
         "into": ["Thoracic duct"],
         "drains": "Membres inférieurs, bassin et viscères abdominaux"
       },
@@ -880,7 +880,7 @@
     {
       "id": "Bronchial arteries",
       "fr": "Artères bronchiques",
-      "la": "Rami bronchiales aortae thoracicae",
+      "la": "Rami bronchiales",
       "couche": "arteries",
       "groupe": "Aorta",
       "formes": [
