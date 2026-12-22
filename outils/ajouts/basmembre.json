@@ -241,6 +241,61 @@
           {"avec":"Perineal body","max":1}
         ]
       }
+    },
+    {
+      "id": "Palmaris brevis muscle",
+      "fr": "Muscle court palmaire",
+      "la": "Musculus palmaris brevis",
+      "couche": "muscular",
+      "groupe": "Muscles of hand",
+      "formes": [
+          {
+            "nappe": [
+              [[260.4,838.3,43.1],[260.5,835.5,43.4],[260.4,832.7,43.6]],
+              [[251.6,838.3,41.9],[251.5,835.5,42.1],[251.5,832.7,42.5]],
+              [[247.2,838.3,41.2],[247,835.5,41.8],[246.9,832.7,42.3]],
+              [[243.9,838.3,40.7],[243.5,835.5,41.4],[243.2,832.7,42.1]],
+              [[241.2,838.3,39.8],[240.4,835.5,40.5],[239.6,832.7,41.4]],
+              [[238.5,838.3,38.3],[237.4,835.5,38.7],[236.4,832.7,39.2]]
+            ], "ep": 1, "tendon": [0.12,0.06]
+          },
+          {
+            "nappe": [
+              [[260.4,832.2,43.6],[260.3,828.9,43.7],[260,825.6,43.8]],
+              [[251.5,832.2,42.6],[251.5,828.9,43],[251.5,825.6,43.4]],
+              [[246.9,832.2,42.4],[246.7,828.9,43.1],[246.6,825.6,43.8]],
+              [[243.1,832.2,42.3],[242.6,828.9,43.2],[242.1,825.6,44.1]],
+              [[239.5,832.2,41.5],[238.5,828.9,42.4],[237.6,825.6,43.4]],
+              [[235.5,832.2,38.4],[234.2,828.9,38.9],[233.2,825.6,39.2]]
+            ], "ep": 1, "tendon": [0.12,0.06]
+          },
+          {
+            "nappe": [
+              [[259.9,825.1,43.8],[260.2,822.2,44.2],[260.6,819.2,44.6]],
+              [[251.5,825.1,43.5],[251.7,822.2,44.1],[251.9,819.2,44.7]],
+              [[246.5,825.1,43.9],[246.4,822.2,44.5],[246.3,819.2,45.2]],
+              [[242.1,825.1,44.2],[241.6,822.2,45.1],[241.2,819.2,45.9]],
+              [[237.5,825.1,43.5],[236.6,822.2,44.3],[235.9,819.2,45]],
+              [[234.6,825.1,41.5],[233.6,822.2,42.1],[232.7,819.2,42.6]]
+            ], "ep": 1, "tendon": [0.12,0.06]
+          }
+      ],
+      "fiche": {
+        "o": "Bord médial de l'aponévrose palmaire et rétinaculum des fléchisseurs",
+        "i": "Peau du bord médial de la paume, sur l'éminence hypothénar",
+        "a": "Plisse la peau de l'éminence hypothénar et creuse la paume, ce qui aide à serrer",
+        "n": "Nerf ulnaire (branche superficielle)",
+        "clinical": "Il recouvre l'artère et le nerf ulnaires à la sortie du canal de Guyon."
+      },
+      "mesure": {
+        "bouts": [["Palmar aponeurosis",null],["Palmar aponeurosis",null],["Palmar aponeurosis",null]],
+        "separe": true,
+        "rapports": [
+          {"avec":"Palmar aponeurosis","max":1.5,"part":0.9},
+          {"avec":"Abductor digiti minimi of hand","cote":"ant","max":5},
+          {"avec":"Superficial palmar arch","cote":"ant","max":8}
+        ]
+      }
     }
   ]
 }
