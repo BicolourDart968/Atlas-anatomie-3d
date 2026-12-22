@@ -296,6 +296,41 @@
           {"avec":"Superficial palmar arch","cote":"ant","max":8}
         ]
       }
+    },
+    {
+      "id": "Articularis genus muscle",
+      "fr": "Muscle articulaire du genou",
+      "la": "Musculus articularis genus",
+      "couche": "muscular",
+      "groupe": "Anterior compartment of thigh",
+      "comme": "Vastus intermedius muscle",
+      "formes": [
+          {
+            "nappe": [
+              [[86,604,10],[89.7,604,11.1],[93.3,604,11.4],[97,604,11.3]],
+              [[83.5,592,9],[88.3,592,10.6],[93.2,592,11.1],[98,592,10.5]],
+              [[82.5,578,8.6],[87.7,578,10.2],[92.8,578,10.6],[98,578,9.6]],
+              [[82,564,8.2],[86.8,564,9.5],[91.7,564,9.8],[96.5,564,9]],
+              [[81.5,555,9.7],[86.2,555,10.8],[90.8,555,10.9],[95.5,555,8.7]],
+              [[81,547,9.3],[85.5,547,10.3],[90,547,10.5],[94.5,547,9.9]]
+            ], "ep": 1.8, "tendon": [0.08,0.15]
+          }
+      ],
+      "fiche": {
+        "o": "Face antérieure du fémur, au quart distal, sous le vaste intermédiaire",
+        "i": "Bord supérieur de la bourse supra-patellaire (cul-de-sac de la membrane synoviale du genou)",
+        "a": "Tire la bourse supra-patellaire vers le haut pendant l'extension, pour qu'elle ne soit pas pincée sous la patella",
+        "n": "Nerf fémoral (L2 à L4)"
+      },
+      "mesure": {
+        "bouts": [["Femur","Suprapatellar bursa"]],
+        "traverse": ["Vastus intermedius muscle"],
+        "rapports": [
+          {"avec":"Femur","cote":"ant","de":0,"a":0.5,"max":1.5,"part":0.9},
+          {"avec":"Suprapatellar bursa","cote":"ant","de":0.85,"a":1,"max":1.5}
+        ]
+      },
+      "note": "Dans le modèle, le vaste intermédiaire touche le fémur : le muscle, pris entre les deux, entame sa face profonde. L'empreinte de la couche Insertions (y 495 à 509) est sous la bourse, bien plus bas : c'est le haut de la bourse (y 562) qui a été suivi."
     }
   ]
 }
