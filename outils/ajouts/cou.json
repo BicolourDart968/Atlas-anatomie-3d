@@ -588,6 +588,56 @@
           {"avec": "Hypoglossal nerve (XII)", "max": 8}
         ]
       }
+    },
+    {
+      "id": "Posterior auricular artery",
+      "fr": "Artère auriculaire postérieure",
+      "la": "Arteria auricularis posterior",
+      "couche": "arteries",
+      "groupe": "Systemic arteries",
+      "formes": [
+        {
+          "tube": [
+            [42.6, 1557, 3, 1],
+            [48.3, 1561.1, -2.1],
+            [52.5, 1563.7, -4.4],
+            [58.2, 1570.9, -8.7],
+            [65.8, 1579, -13.7],
+            [68, 1583, -15.8],
+            [70.3, 1586.8, -16.9],
+            [72.6, 1593.3, -18.7],
+            [77, 1610, -24.5, 0.6]
+          ],
+          "r": 0.9
+        },
+        {
+          "tube": [
+            [70.3, 1586.8, -16.9],
+            [71.3, 1591, -23],
+            [71, 1595, -31],
+            [71, 1600, -41]
+          ],
+          "r": 0.6
+        }
+      ],
+      "fiche": {
+        "from": "Artère carotide externe, au-dessus du muscle digastrique",
+        "course": "Monte en arrière, sous la parotide, puis dans le sillon entre l'oreille et le processus mastoïde. Elle s'y divise en rameaux auriculaire et occipital.",
+        "supplies": "Auricule, cuir chevelu derrière l'oreille, une partie de l'oreille moyenne (artère stylo-mastoïdienne)",
+        "clinical": "Elle nourrit les lambeaux pris derrière l'oreille ; on la rencontre dans les incisions rétro-auriculaires."
+      },
+      "mesure": {
+        "bouts": [
+          ["External carotid artery", null],
+          ["#0", null]
+        ],
+        "rapports": [
+          {"avec": "Parotid gland", "de": 0, "a": 0.4, "max": 3},
+          {"avec": "Temporal bone", "cote": "lat", "de": 0.4, "a": 0.8, "max": 8},
+          {"avec": "Posterior auricular vein", "max": 6}
+        ]
+      },
+      "note": "Il n'y a pas d'oreille externe dans le modèle : l'artère passe dans le sillon où elle s'insérerait."
     }
   ]
 }
