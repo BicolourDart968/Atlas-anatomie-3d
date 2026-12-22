@@ -34,7 +34,8 @@
    "droits": ["Superficial head of pronator teres.l", "Deep head of pronator teres.l"],
    "moteurs": ["Superficial head of pronator teres.l", "Pronator quadratus.l"],
    "synergistes": ["Deep head of pronator teres.l"],
-   "antagonistes": ["Supinator.l", "Long head of biceps brachii.l", "Short head of biceps brachii.l"]
+   "antagonistes": ["Supinator.l", "Long head of biceps brachii.l", "Short head of biceps brachii.l"],
+   "aussi": ["Brachioradialis muscle.l", "Flexor carpi radialis.l"]
   },
   {
    "id": "main-majeur-flexion",
@@ -60,7 +61,7 @@
    "moteurs": ["Flexor digitorum profundus.l", "Humero-ulnar head of flexor digitorum superficialis.l"],
    "synergistes": ["Lumbrical muscles of hand.l"],
    "antagonistes": ["Extensor digitorum.l"],
-   "aussi": ["Radial head of flexor digitorum superficialis.l", "Dorsal interossei muscles of hand.l"]
+   "aussi": ["Radial head of flexor digitorum superficialis.l", "Dorsal interossei muscles of hand.l", "Palmar interossei muscles.l"]
   },
   {
    "id": "avantbras-supination",

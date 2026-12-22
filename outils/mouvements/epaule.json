@@ -36,6 +36,7 @@
    "moteurs": ["Latissimus dorsi muscle.l", "Teres major muscle.l", "Scapular spinal part of deltoid muscle.l"],
    "synergistes": ["Long head of triceps brachii.l"],
    "antagonistes": ["Clavicular part of deltoid muscle.l", "Clavicular head of pectoralis major muscle.l", "Coracobrachialis muscle.l", "Short head of biceps brachii.l"],
+   "discute": ["Teres minor muscle.l"],
    "aussi": ["Sternocostal head of pectoralis major muscle.l"]
   },
   {
@@ -69,7 +70,8 @@
    "moteurs": ["Sternocostal head of pectoralis major muscle.l", "Latissimus dorsi muscle.l", "Teres major muscle.l"],
    "synergistes": ["Clavicular head of pectoralis major muscle.l", "Coracobrachialis muscle.l", "Long head of triceps brachii.l"],
    "antagonistes": ["Acromial part of deltoid muscle.l", "Supraspinatus muscle.l"],
-   "aussi": ["Clavicular part of deltoid muscle.l", "Scapular spinal part of deltoid muscle.l"]
+   "discute": ["Infraspinatus muscle.l"],
+   "aussi": ["Clavicular part of deltoid muscle.l", "Scapular spinal part of deltoid muscle.l", "Short head of biceps brachii.l", "Subscapularis muscle.l", "Teres minor muscle.l"]
   },
   {
    "id": "epaule-rotation-mediale",
@@ -104,6 +106,7 @@
    "moteurs": ["Subscapularis muscle.l", "Teres major muscle.l", "Latissimus dorsi muscle.l", "Sternocostal head of pectoralis major muscle.l"],
    "synergistes": ["Clavicular head of pectoralis major muscle.l", "Clavicular part of deltoid muscle.l"],
    "antagonistes": ["Infraspinatus muscle.l", "Teres minor muscle.l", "Scapular spinal part of deltoid muscle.l"],
+   "discute": ["Coracobrachialis muscle.l"],
    "aussi": ["Acromial part of deltoid muscle.l"]
   },
   {
@@ -137,7 +140,8 @@
    "droits": ["Infraspinatus muscle.l", "Teres minor muscle.l", "Scapular spinal part of deltoid muscle.l", "Subscapularis muscle.l", "Teres major muscle.l", "Latissimus dorsi muscle.l", "Sternocostal head of pectoralis major muscle.l", "Clavicular head of pectoralis major muscle.l"],
    "moteurs": ["Infraspinatus muscle.l", "Teres minor muscle.l"],
    "synergistes": ["Scapular spinal part of deltoid muscle.l"],
-   "antagonistes": ["Subscapularis muscle.l", "Teres major muscle.l", "Latissimus dorsi muscle.l", "Sternocostal head of pectoralis major muscle.l", "Clavicular head of pectoralis major muscle.l"]
+   "antagonistes": ["Subscapularis muscle.l", "Teres major muscle.l", "Latissimus dorsi muscle.l", "Sternocostal head of pectoralis major muscle.l", "Clavicular head of pectoralis major muscle.l"],
+   "discute": ["Supraspinatus muscle.l"]
   },
   {
    "id": "scapula-elevation",
@@ -165,7 +169,8 @@
    "droits": ["Ascending part of trapezius muscle.l", "Levator scapulae.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l", "Descending part of trapezius muscle.l", "Pectoralis minor muscle.l"],
    "moteurs": ["Ascending part of trapezius muscle.l", "Levator scapulae.l"],
    "synergistes": ["Rhomboid major muscle.l", "Rhomboid minor muscle.l"],
-   "antagonistes": ["Descending part of trapezius muscle.l", "Pectoralis minor muscle.l"]
+   "antagonistes": ["Descending part of trapezius muscle.l", "Pectoralis minor muscle.l"],
+   "discute": ["Serratus anterior muscle.l"]
   },
   {
    "id": "scapula-abaissement",
@@ -196,7 +201,8 @@
    "moteurs": ["Descending part of trapezius muscle.l", "Pectoralis minor muscle.l"],
    "synergistes": ["Subclavius muscle.l"],
    "antagonistes": ["Ascending part of trapezius muscle.l", "Levator scapulae.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l"],
-   "aussi": ["Latissimus dorsi muscle.l"]
+   "discute": ["Serratus anterior muscle.l"],
+   "aussi": ["Latissimus dorsi muscle.l", "Sternocostal head of pectoralis major muscle.l"]
   },
   {
    "id": "scapula-protraction",
@@ -224,7 +230,8 @@
    "droits": ["Serratus anterior muscle.l", "Pectoralis minor muscle.l", "Transverse part of trapezius muscle.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l"],
    "moteurs": ["Serratus anterior muscle.l"],
    "synergistes": ["Pectoralis minor muscle.l"],
-   "antagonistes": ["Transverse part of trapezius muscle.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l"]
+   "antagonistes": ["Transverse part of trapezius muscle.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l"],
+   "aussi": ["Sternocostal head of pectoralis major muscle.l"]
   },
   {
    "id": "scapula-retraction",
@@ -253,7 +260,8 @@
    "moteurs": ["Transverse part of trapezius muscle.l", "Rhomboid major muscle.l", "Rhomboid minor muscle.l"],
    "synergistes": [],
    "antagonistes": ["Serratus anterior muscle.l", "Pectoralis minor muscle.l"],
-   "aussi": ["Descending part of trapezius muscle.l"]
+   "discute": ["Ascending part of trapezius muscle.l", "Levator scapulae.l"],
+   "aussi": ["Descending part of trapezius muscle.l", "Latissimus dorsi muscle.l"]
   }
  ]
 }
