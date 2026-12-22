@@ -69,13 +69,13 @@
         {
           "tube": [
             [15.1, 1366.8, 1.9],
-            [19.4, 1364.8, 4.4],
-            [23.6, 1363.4, 5],
-            [26.7, 1363, 4.2],
-            [28.4, 1363.3, 1.4],
-            [27.8, 1364.5, -2.4],
-            [24.6, 1366.3, -5.3],
-            [18.5, 1368.8, -7.2],
+            [19, 1363.6, 4.6],
+            [23.6, 1361.2, 4.9],
+            [26.9, 1360.6, 3],
+            [28.4, 1360.8, -0.4],
+            [27.6, 1361.6, -4],
+            [24.2, 1363.6, -6.6],
+            [18.5, 1367.2, -8],
             [13, 1371.6, -8.2],
             [9.9, 1376.5, -13.6],
             [8.3, 1380.8, -15.3],
@@ -146,8 +146,7 @@
           {"avec": "Trachea", "de": 0.36, "a": 0.84, "max": 5, "part": 0.8},
           {"avec": "Oesophagus", "de": 0.36, "a": 0.92, "max": 5, "part": 0.8},
           {"avec": "Thyroid gland", "de": 0.6, "a": 1, "max": 3}
-        ],
-        "angle_max": 50
+        ]
       },
       "note": "Le nerf vague du modèle traverse l'arc de l'aorte à gauche et passe en arrière de l'artère subclavière à droite, alors qu'il croise les deux en avant. Le récurrent en part sous l'arc à gauche, où le vague ressort à droite du ligament artériel (région tronc) : il passe devant ce ligament pour le contourner par la gauche puis l'arrière. À droite, il part au-dessus de l'artère et la contourne par l'avant puis par le dessous."
     },
