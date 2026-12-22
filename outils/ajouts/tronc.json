@@ -505,7 +505,13 @@
       "couleur": "#d9cdb8",
       "formes": [
         {
-          "tube": [[25.8, 1356.2, 2.6, 2], [25.5, 1361, 1.4, 1.7], [25.1, 1366, -0.4, 1.6], [24.6, 1370.5, -2.3, 1.7], [24.3, 1374.5, -4, 2]]
+          "tube": [
+            [25.8, 1356.2, 2.6, 2],
+            [25.7, 1360.2, -0.6, 1.7],
+            [25.6, 1364.2, -3.8, 1.6],
+            [25.5, 1368.2, -6.9, 1.7],
+            [25.4, 1372.6, -10, 2]
+          ]
         }
       ],
       "fiche": {
@@ -518,7 +524,8 @@
       "mesure": {
         "bouts": [[["Left pulmonary artery", "Bifurcation of pulmonary trunk"], "Aortic arch"]],
         "rapports": [{"avec": "Left main bronchus", "cote": "sup", "max": 20, "de": 0.5}, {"avec": "Aortic arch", "cote": "inf", "max": 4, "a": 0.75}]
-      }
+      },
+      "note": "Le nerf vague gauche du modèle traverse l'arc de l'aorte au lieu de le croiser en avant et à gauche : le nerf laryngé récurrent gauche naît donc à droite du ligament, à 1 cm environ, et non contre sa face postérieure."
     },
     {
       "id": "Anterior intercostal arteries",
