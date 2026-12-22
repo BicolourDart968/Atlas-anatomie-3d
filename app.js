@@ -5150,7 +5150,7 @@ function showLandmark(i) {
 }
 function structureLink(i, t) {
   let e = structsByEnglishName.get(i);
-  if (!e) return createEl("span", "link", i);
+  if (!e) return createEl("span", "link", FICHE_LINKS_FR[i] || i);
   let n = e.find((r) => r.side === t) || e[0],
     s = createEl("button", "link", displayName(n.n));
   s.onclick = () =>
@@ -5212,11 +5212,14 @@ function fillSheet(i) {
   for (let d of Object.keys(facts.rel)) {
     if (facts.rel[d][t]) u.push(facts.rel[d][t]);
   }
+  let box = createEl("div", "fiche"),
+    factsTitle = u.length ? createEl("h3", "", "Fiche") : null;
+  o.append(box);
+  showFiche(box, [s], t, "h3", factsTitle);
   if (u.length) {
-    o.append(createEl("h3", "", "Fiche"));
     let d = createEl("dl");
     for (let g of u) fillFicheList(d, g, i.side);
-    o.append(d, createEl("p", "en", "Fiches r\xE9dig\xE9es en anglais dans les donn\xE9es sources."));
+    o.append(factsTitle, d);
   }
   let h = landmarksByStruct.get(i.i);
   if (h) {
@@ -5239,9 +5242,13 @@ function fillSheet(i) {
   });
 }
 
-// Description text of data/desc (Wikipédia): title line dropped, == headings == as h4.
+// Description text of data/desc (Wikipédia), folded: title line dropped, == headings == as h4.
 function appendDescription(f, g) {
-  f.append(createEl("h3", "", "Description (Wikip\xE9dia, en anglais)"));
+  let box = createEl("details", "wiki"),
+    text = createEl("div");
+  text.lang = "en";
+  box.append(createEl("summary", "", "Texte Wikipédia (en anglais)"), text);
+  f.append(box);
   let _ = g
     .split(
       `
@@ -5252,8 +5259,61 @@ function appendDescription(f, g) {
   if (_[0] && _[0] === _[0].toUpperCase()) _.shift();
   for (let m of _) {
     let p = m.match(/^=+\s*(.+?)\s*=+$/);
-    f.append(p ? createEl("h4", "", p[1]) : createEl("p", "", m));
+    text.append(p ? createEl("h4", "", p[1]) : createEl("p", "", m));
   }
+}
+
+// ---- Fiches en français (data/fiches/<desc>.json, assembled by outils/fiches.mjs): {English name: {s, r, f, v, c}}. Loaded only
+// when a sheet or a muscle card opens; a missing file or name leaves the panel as it was.
+const FICHE_FR_FIELDS = [
+  ["s", "Situation"],
+  ["r", "Rapports"],
+  ["f", "Fonction"],
+  ["v", "Vascularisation et innervation"],
+  ["c", "En clinique"],
+];
+// Nerves and arteries listed in facts.json that the atlas has no structure for.
+const FICHE_LINKS_FR = {
+  "Ansa cervicalis": "Anse cervicale",
+  "Anterior interosseous artery": "Artère interosseuse antérieure",
+  "Anterior rami of spinal nerves": "Rameaux antérieurs des nerfs spinaux",
+  "Inferior gluteal nerve": "Nerf glutéal inférieur",
+  "Inferior rectal artery": "Artère rectale inférieure",
+  "Lingual artery": "Artère linguale",
+  "Nerve to levator ani": "Nerf du muscle élévateur de l'anus",
+  "Nerve to obturator internus": "Nerf du muscle obturateur interne",
+  "Phrenic nerve": "Nerf phrénique",
+  "Posterior auricular artery": "Artère auriculaire postérieure",
+  "Posterior rami of spinal nerves": "Rameaux postérieurs des nerfs spinaux",
+  "Radial recurrent artery": "Artère récurrente radiale",
+  "Subcostal nerve": "Nerf subcostal",
+  "Suboccipital nerve": "Nerf sous-occipital",
+  "Superior laryngeal artery": "Artère laryngée supérieure",
+  "Superior thyroid artery": "Artère thyroïdienne supérieure",
+  "Sural arteries": "Artères surales",
+};
+var ficheFrCache = {};
+function loadFiches(d) {
+  if (!ficheFrCache[d])
+    ficheFrCache[d] = fetch(`data/fiches/${d}.json`)
+      .then((t) => (t.ok ? t.json() : {}))
+      .catch(() => ({}));
+  return ficheFrCache[d];
+}
+// Fills box with the fiche of an English name, from the first desc file of the layers that has it. factsTitle, the heading of the
+// facts.json table that follows, then changes so that only one block is called « Fiche ».
+function showFiche(box, lays, en, heading, factsTitle) {
+  Promise.all(lays.map((l) => loadFiches(l.desc || l.key))).then((all) => {
+    let f = all.map((x) => x[en] || x[en.replace(/^\((.*)\)$/, "$1")]).find(Boolean);
+    if (!f) return;
+    box.append(createEl(heading, "", "Fiche"));
+    for (let [k, label] of FICHE_FR_FIELDS) if (f[k]) box.append(createEl("h5", "", label), createEl("p", "", f[k]));
+    box.append(createEl("p", "en", "Fiche rédigée par IA d'après Wikipédia (CC BY-SA) et le cours, à vérifier en cas de doute."));
+    if (factsTitle) {
+      factsTitle.textContent = "En résumé";
+      factsTitle.hidden = false;
+    }
+  });
 }
 
 // ---- Groups of the hierarchy (atlasIndex.groups) as one selection. A group stands for every structure below it, in every layer but
@@ -5351,8 +5411,10 @@ function fillGroupSheet(g) {
   if (path.length > 1) o.append(groupCrumbs(path.slice(0, -1)));
   let lays = [...new Set(members.map((s) => layers[s.sys]))];
   o.append(createEl("p", "gcount", `${members.length} structure${members.length > 1 ? "s" : ""} \xB7 ${lays.map((l) => l.fr).join(", ")}`));
-  let desc = createEl("div");
-  o.append(desc);
+  let box = createEl("div", "fiche"),
+    desc = createEl("div");
+  o.append(box, desc);
+  showFiche(box, lays, en, "h3");
   Promise.all(lays.map((l) => loadDescriptions(l.desc || l.key))).then((all) => {
     let d = all.map((x) => x[en]).find(Boolean);
     if (d && selectedGroup && selectedGroup.g === g) appendDescription(desc, d);
@@ -7417,7 +7479,12 @@ function motionCard(st) {
     }
     h.append(l);
   }
-  let f = facts.muscles[en] || facts.muscles[en.replace(/^\((.*)\)$/, "$1")];
+  let f = facts.muscles[en] || facts.muscles[en.replace(/^\((.*)\)$/, "$1")],
+    box = createEl("div", "fiche"),
+    factsTitle = createEl("h4");
+  factsTitle.hidden = true;
+  h.append(box, factsTitle);
+  showFiche(box, [layers[st.sys]], en, "h4", f && factsTitle);
   if (f) {
     let dl = createEl("dl");
     for (let [k, lab] of [
@@ -7427,7 +7494,7 @@ function motionCard(st) {
       ["n", "Innervation"],
     ])
       if (f[k]) dl.append(createEl("dt", "", lab), createEl("dd", "", [].concat(f[k]).join(" ; ")));
-    h.append(dl, createEl("p", "en", "Fiche rédigée en anglais dans les données sources."));
+    h.append(dl);
   }
   let back = createEl("button", "btn", "Retour au mouvement");
   back.onclick = () => {
