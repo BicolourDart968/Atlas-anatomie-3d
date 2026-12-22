@@ -231,6 +231,43 @@
         ]
       },
       "note": "Dans le modèle, le constricteur supérieur s'attache sur le ptérygoïdien médial et non sur l'hamulus : le tenseur se trouve donc en dedans de lui. L'aponévrose palatine est réduite à l'étalement du tendon."
+    },
+    {
+      "id": "Palatoglossus muscle",
+      "fr": "Muscle palato-glosse",
+      "la": "Musculus palatoglossus",
+      "alias": ["arc palato-glosse", "pilier antérieur du voile du palais"],
+      "couche": "muscular",
+      "groupe": "Muscles of soft palate",
+      "formes": [
+        {
+          "fuseau": [
+            [5, 1548.9, 28.5, 2.4, 0.6, 0, 0, 1],
+            [9, 1547.3, 30, 2.2, 0.8, 0.3, 0, 1],
+            [11.6, 1543.5, 32.6, 1.8, 1],
+            [13, 1538.6, 36.3, 1.7, 1.1, 1, 0, 0.4],
+            [12.4, 1534.2, 39.8, 2, 1],
+            [11.4, 1531.2, 43, 2.6, 0.8]
+          ],
+          "tendon": [0.08, 0]
+        }
+      ],
+      "fiche": {
+        "o": "Face inférieure de l'aponévrose palatine",
+        "i": "Bord latéral de la partie postérieure de la langue",
+        "a": "Élève la racine de la langue, abaisse le voile du palais et rétrécit l'isthme du gosier",
+        "n": "Plexus pharyngien (nerf vague, X), à la différence des autres muscles de la langue",
+        "course": "Soulève la muqueuse en un repli, l'arc palato-glosse, qui limite en avant la loge de la tonsille palatine"
+      },
+      "mesure": {
+        "bouts": [["Soft palate", "Tongue"]],
+        "traverse": ["Soft palate", "Tongue"],
+        "rapports": [
+          {"avec": "Palatopharyngeus muscle", "cote": "ant", "max": 20},
+          {"avec": "Soft palate", "cote": "inf", "de": 0.35, "a": 0.6, "max": 5}
+        ]
+      },
+      "note": "La tonsille palatine du modèle est placée trop haut et en dehors du constricteur supérieur : le rapport avec elle n'est pas mesuré."
     }
   ]
 }
