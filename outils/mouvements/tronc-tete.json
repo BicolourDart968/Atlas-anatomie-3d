@@ -18,6 +18,44 @@
    "moteurs": ["Medial rectus muscle.l"],
    "synergistes": [],
    "antagonistes": ["Lateral rectus muscle.l"]
+  },
+  {
+   "id": "oeil-elevation",
+   "zone": "Tête et cou",
+   "fr": "Élévation de l'œil",
+   "articulation": "Œil",
+   "amplitude": [0, 35],
+   "phases": [["Regarder en haut", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Anterior chamber of eyeball.l", "Anterior segment of eyeball.l", "Cornea.l", "Iris.l", "Lens.l", "Posterior segment of eyeball.l", "Retina.l", "Sclera.l", "Vitreous body.l", "Zonular fibres.l"], "axe": {"centre": [0.0305, 1.5907, 0.0633], "direction": [-1, 0, 0]}}
+   ],
+   "region": [],
+   "origines": {"Superior oblique muscle.l": [0.0146, 1.607, 0.0755]},
+   "terminaisons": {"Superior rectus muscle.l": {"os": "Sclera.l"}, "Inferior oblique muscle.l": {"os": "Sclera.l"}, "Inferior rectus muscle.l": {"os": "Sclera.l"}, "Superior oblique muscle.l": {"os": "Sclera.l"}},
+   "vue": [1, 0.12, 0.45],
+   "cadre": 0.045,
+   "moteurs": ["Superior rectus muscle.l"],
+   "synergistes": ["Inferior oblique muscle.l"],
+   "antagonistes": ["Inferior rectus muscle.l", "Superior oblique muscle.l"]
+  },
+  {
+   "id": "oeil-abaissement",
+   "zone": "Tête et cou",
+   "fr": "Abaissement de l'œil",
+   "articulation": "Œil",
+   "amplitude": [0, 35],
+   "phases": [["Regarder en bas", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Anterior chamber of eyeball.l", "Anterior segment of eyeball.l", "Cornea.l", "Iris.l", "Lens.l", "Posterior segment of eyeball.l", "Retina.l", "Sclera.l", "Vitreous body.l", "Zonular fibres.l"], "axe": {"centre": [0.0305, 1.5907, 0.0633], "direction": [1, 0, 0]}}
+   ],
+   "region": [],
+   "origines": {"Superior oblique muscle.l": [0.0146, 1.607, 0.0755]},
+   "terminaisons": {"Inferior rectus muscle.l": {"os": "Sclera.l"}, "Superior oblique muscle.l": {"os": "Sclera.l"}, "Superior rectus muscle.l": {"os": "Sclera.l"}, "Inferior oblique muscle.l": {"os": "Sclera.l"}},
+   "vue": [1, 0.12, 0.45],
+   "cadre": 0.045,
+   "moteurs": ["Inferior rectus muscle.l"],
+   "synergistes": ["Superior oblique muscle.l"],
+   "antagonistes": ["Superior rectus muscle.l", "Inferior oblique muscle.l"]
   }
  ]
 }
