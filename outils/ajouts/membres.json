@@ -322,6 +322,31 @@
         ]
       },
       "note": "Le fléchisseur profond des doigts du modèle recouvre par endroits la membrane interosseuse : l'artère, posée sur la membrane, en effleure la face profonde sur 1 à 2 mm."
+    },
+    {
+      "id": "Radial recurrent artery",
+      "fr": "Artère récurrente radiale",
+      "la": "Arteria recurrens radialis",
+      "couche": "arteries",
+      "groupe": "Systemic arteries",
+      "formes": [
+        {"tube":[[228.5,1074,-0.7,1.3], [232,1077.5,-4], [234.3,1084,-10.8], [236.7,1091,-16.8], [239.8,1095,-20], [242.5,1099,-23], [245.6,1103.5,-27]],"r":1.1}
+      ],
+      "fiche": {
+        "from": "Artère radiale, juste sous le pli du coude",
+        "course": "Remonte entre le brachio-radial et le brachial, avec le nerf radial, en avant de l'épicondyle latéral.",
+        "supplies": "Muscles latéraux du coude et réseau articulaire du coude",
+        "into": ["Radial collateral artery"]
+      },
+      "mesure": {
+        "bouts": [["Radial artery","Radial collateral artery"]],
+        "rapports": [
+          {"avec":"Brachioradialis muscle","cote":"med","max":2},
+          {"avec":["Radius","Humerus"],"cote":"ant","max":12},
+          {"avec":["Superficial branch of radial nerve","Radial nerve"],"max":5}
+        ]
+      },
+      "note": "L'artère collatérale radiale du modèle descend plus bas que le coude ; la récurrente la rejoint devant l'épicondyle latéral."
     }
   ]
 }
