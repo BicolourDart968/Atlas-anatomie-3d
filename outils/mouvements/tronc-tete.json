@@ -280,15 +280,16 @@
     {"os": ["Vertebra L1"], "axe": {"centre": [0, 1.0917, -0.002], "direction": [0, 0, -1]}, "facteur": 0.167},
     {"os": ["Au-dessus des lombaires"], "axe": {"centre": [0, 1.1235, -0.0105], "direction": [0, 0, -1]}, "facteur": 0.167}
    ],
-   "vue": [0.25, 0.08, 1],
-   "origines": {"Quadratus lumborum muscle.l": {"os": "Hip bone.l"}, "External abdominal oblique muscle.l": [0.13, 1.174, 0.014], "Internal abdominal oblique muscle.l": [0.124, 0.989, 0.024], "Iliocostalis lumborum muscle.l": {"os": "Hip bone.l"}, "Longissimus thoracis muscle.l": {"os": "Sacrum"}, "Quadratus lumborum muscle.r": {"os": "Hip bone.r"}, "External abdominal oblique muscle.r": [-0.13, 1.174, 0.014], "Internal abdominal oblique muscle.r": [-0.124, 0.989, 0.024], "Iliocostalis lumborum muscle.r": {"os": "Hip bone.r"}, "Longissimus thoracis muscle.r": {"os": "Sacrum"}},
-   "terminaisons": {"Quadratus lumborum muscle.l": {"os": "Twelfth rib.l"}, "External abdominal oblique muscle.l": [0.12, 0.952, 0.058], "Internal abdominal oblique muscle.l": [0.075, 1.117, 0.088], "Iliocostalis lumborum muscle.l": {"os": "Seventh rib.l"}, "Quadratus lumborum muscle.r": {"os": "Twelfth rib.r"}, "External abdominal oblique muscle.r": [-0.12, 0.952, 0.058], "Internal abdominal oblique muscle.r": [-0.075, 1.117, 0.088], "Iliocostalis lumborum muscle.r": {"os": "Seventh rib.r"}},
+   "vue": [0.45, 0.08, -1],
+   "origines": {"Quadratus lumborum muscle.l": {"os": "Hip bone.l"}, "External abdominal oblique muscle.l": [0.13, 1.174, 0.014], "Internal abdominal oblique muscle.l": [0.124, 0.989, 0.024], "Quadratus lumborum muscle.r": {"os": "Hip bone.r"}, "External abdominal oblique muscle.r": [-0.13, 1.174, 0.014], "Internal abdominal oblique muscle.r": [-0.124, 0.989, 0.024]},
+   "terminaisons": {"Quadratus lumborum muscle.l": {"os": "Twelfth rib.l"}, "External abdominal oblique muscle.l": [0.12, 0.952, 0.058], "Internal abdominal oblique muscle.l": [0.075, 1.117, 0.088], "Quadratus lumborum muscle.r": {"os": "Twelfth rib.r"}, "External abdominal oblique muscle.r": [-0.12, 0.952, 0.058], "Internal abdominal oblique muscle.r": [-0.075, 1.117, 0.088]},
    "cadre": 0.45,
    "droits": ["External abdominal oblique muscle.l", "Internal abdominal oblique muscle.l", "External abdominal oblique muscle.r", "Internal abdominal oblique muscle.r"],
    "region": [],
+   "aussi": ["Iliocostalis lumborum muscle.l", "Longissimus thoracis muscle.l"],
    "moteurs": ["Quadratus lumborum muscle.l", "External abdominal oblique muscle.l"],
-   "synergistes": ["Internal abdominal oblique muscle.l", "Iliocostalis lumborum muscle.l", "Longissimus thoracis muscle.l"],
-   "antagonistes": ["Quadratus lumborum muscle.r", "External abdominal oblique muscle.r", "Internal abdominal oblique muscle.r", "Iliocostalis lumborum muscle.r", "Longissimus thoracis muscle.r"]
+   "synergistes": ["Internal abdominal oblique muscle.l"],
+   "antagonistes": ["Quadratus lumborum muscle.r", "External abdominal oblique muscle.r", "Internal abdominal oblique muscle.r"]
   },
   {
    "id": "tronc-rotation",
