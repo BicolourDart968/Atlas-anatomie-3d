@@ -396,6 +396,32 @@
           {"avec": "Right subclavian vein", "cote": "sup", "max": 5}
         ]
       }
+    },
+    {
+      "id": "Ligamentum arteriosum",
+      "fr": "Ligament artériel",
+      "la": "Ligamentum arteriosum",
+      "alias": ["ligament de Botal"],
+      "couche": "arteries",
+      "groupe": "Pulmonary arteries",
+      "cote": "m",
+      "couleur": "#d9cdb8",
+      "formes": [
+        {
+          "tube": [[25.8, 1356.2, 2.6, 2], [25.5, 1361, 1.4, 1.7], [25.1, 1366, -0.4, 1.6], [24.6, 1370.5, -2.3, 1.7], [24.3, 1374.5, -4, 2]]
+        }
+      ],
+      "fiche": {
+        "from": ["Left pulmonary artery"],
+        "to": ["Aortic arch"],
+        "course": "Cordon fibreux court entre l'origine de l'artère pulmonaire gauche et la face inférieure de l'arc de l'aorte.",
+        "features": "Reste du conduit artériel, qui faisait passer le sang du tronc pulmonaire dans l'aorte avant la naissance",
+        "clinical": "Le nerf laryngé récurrent gauche contourne l'aorte contre lui. S'il reste ouvert après la naissance : persistance du canal artériel."
+      },
+      "mesure": {
+        "bouts": [[["Left pulmonary artery", "Bifurcation of pulmonary trunk"], "Aortic arch"]],
+        "rapports": [{"avec": "Left main bronchus", "cote": "sup", "max": 20, "de": 0.5}, {"avec": "Aortic arch", "cote": "inf", "max": 4, "a": 0.75}]
+      }
     }
   ]
 }
