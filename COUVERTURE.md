@@ -187,3 +187,7 @@ Le mode Mouvement anime 10 mouvements (`data/mouvements.json`). Pour chacun : l'
 - **Coude.** Aucun contact entre parties molles : au-delà de 130° de flexion, l'avant-bras entre dans le biceps.
 - **Extrémités moyennes.** Une origine étendue (chef médial du triceps, grand dorsal) est réduite à son centre.
 - **Côté.** Seul le membre gauche bouge.
+
+## Cas cliniques (décembre 2026)
+
+72 cas : 18 membre supérieur, 18 membre inférieur, 16 tronc, 20 tête, cou et neuro ; 41 au toucher, 31 à choix. Chacun a été résolu à l'aveugle par un second agent, sans désaccord sur les réponses. Aucun n'a été relu par un médecin.

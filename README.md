@@ -13,6 +13,11 @@ Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : 3 895 struct
 - Mode Mouvement : 10 mouvements (coude, genou, cheville, épaule, hanche, œil) joués sur le modèle, avec les muscles moteurs, synergistes et antagonistes, qui raccourcissent ou s'allongent ; et un quiz « Mouvements ».
 - Vue éclatée : quand une partie est isolée, le curseur « Écarter » écarte les structures pour voir les profondes.
 - Mode dissection, quiz « Localiser », « Nommer » et « Fiches musculaires » (origine, terminaison, action, innervation), par chapitre du cours de bac 1 ou sur les couches affichées.
+- Fiches en français pour chaque structure : situation, rapports, fonction, vascularisation et innervation, clinique.
+- Révision espacée : chaque réponse aux quiz « Localiser », « Nommer » et « Fiches » programme la prochaine révision (1, 3, 7, 16, puis 35 jours) ; « À revoir aujourd'hui » interroge ce qui est dû.
+- « Ma maîtrise » : progrès par chapitre, et chaque chapitre coloré en 3D selon le niveau. La progression reste sur l'appareil ; elle s'exporte, s'importe et s'efface.
+- Cas cliniques : 72 courtes histoires de patients. On touche la structure lésée ou on choisit le déficit, puis la correction s'affiche en 3D. Contenu écrit par IA pour réviser, non relu par un médecin.
+- Hors ligne : l'atlas s'installe comme une application. Ce qui a déjà été ouvert reste disponible sans réseau ; Réglages > « Garder l'atlas hors ligne » télécharge tout (environ 33 Mo en Fluide). Sur iPhone, l'ajouter d'abord à l'écran d'accueil.
 - Examen de dissection : épingles numérotées dans les régions des TP (abords postérieur et antérieur des membres pelvien et thoracique), placées sur les structures du dossier de TP, en plan superficiel ou profond.
 - Vocabulaire du cours reconnu (« nerf honteux », « malléole tibiale », « EIAS »…). `COUVERTURE.md` liste ce que le cours contient et ce qui manque en 3D.
 - Deux qualités : « Fluide » (modèles allégés, par défaut sur téléphone) et « Détaillée ».
@@ -30,6 +35,7 @@ puis ouvrir http://localhost:8765/. Sous Windows, `Lancer (Windows).bat` fait la
 ## Contenu du dépôt
 
 - `index.html`, `app.js`, `ui.js` : l'application (comportement de l'interface dans `ui.js`).
+- `leitner.js`, `sw.js`, `horsligne.js`, `manifest.webmanifest`, `icones/` : révision espacée, installation et usage hors ligne.
 - `vendor/three.bundle.js` : three.js et ses modules, tels quels.
 - `models/`, `lite/` : modèles 3D complets et allégés (glb compressé Draco, encodé en base64 dans du JSON).
 - `data/` : index des structures, fiches, descriptions et mouvements.
@@ -38,6 +44,6 @@ puis ouvrir http://localhost:8765/. Sous Windows, `Lancer (Windows).bat` fait la
 
 ## Licence et attribution
 
-Les modèles 3D viennent de « BodyParts3D, © The Database Center for Life Science », sous licence CC BY-SA 2.1 Japon, modifiés par Z-Anatomy (CC BY-SA 4.0), dans l'export web du projet [z-anatomy-atlas](https://github.com/jaydenpcastro-ship-it/z-anatomy-atlas). Les descriptions viennent de Wikipédia en anglais (CC BY-SA). Toute redistribution doit garder cette attribution et la même licence, voir `data/license.txt`.
+Les modèles 3D viennent de « BodyParts3D, © The Database Center for Life Science », sous licence CC BY-SA 2.1 Japon, modifiés par Z-Anatomy (CC BY-SA 4.0), dans l'export web du projet [z-anatomy-atlas](https://github.com/jaydenpcastro-ship-it/z-anatomy-atlas). Les descriptions viennent de Wikipédia en anglais (CC BY-SA). Les fiches en français sont rédigées par IA d'après ces articles (adaptation, CC BY-SA) et le cours ; à vérifier en cas de doute. Toute redistribution doit garder cette attribution et la même licence, voir `data/license.txt`.
 
 Outil de révision, pas un avis médical.
