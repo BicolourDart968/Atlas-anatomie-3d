@@ -260,6 +260,32 @@
    "moteurs": ["Iliocostalis lumborum muscle.l", "Iliocostalis lumborum muscle.r", "Longissimus thoracis muscle.l", "Longissimus thoracis muscle.r", "Spinalis thoracis muscle.l", "Spinalis thoracis muscle.r"],
    "synergistes": ["Multifidus lumborum muscle.l", "Multifidus lumborum muscle.r"],
    "antagonistes": ["Rectus abdominis muscle.l", "Rectus abdominis muscle.r", "External abdominal oblique muscle.l", "External abdominal oblique muscle.r", "Internal abdominal oblique muscle.l", "Internal abdominal oblique muscle.r"]
+  },
+  {
+   "id": "tronc-inclinaison",
+   "zone": "Rachis",
+   "fr": "Inclinaison du tronc à gauche",
+   "articulation": "Rachis lombaire",
+   "amplitude": [0, 25],
+   "phases": [["Incliner", 0.4], ["Tenir", 0.2], ["Se redresser", 0.4]],
+   "bilateral": true,
+   "segments": [
+    {"os": ["Vertebra L5"], "axe": {"centre": [0, 0.9767, -0.0128], "direction": [0, 0, -1]}, "facteur": 0.1},
+    {"os": ["Vertebra L4"], "axe": {"centre": [0, 1.0047, -0.002], "direction": [0, 0, -1]}, "facteur": 0.167},
+    {"os": ["Vertebra L3"], "axe": {"centre": [0, 1.03, 0.0017], "direction": [0, 0, -1]}, "facteur": 0.2},
+    {"os": ["Vertebra L2"], "axe": {"centre": [0, 1.0625, 0.0014], "direction": [0, 0, -1]}, "facteur": 0.2},
+    {"os": ["Vertebra L1"], "axe": {"centre": [0, 1.0917, -0.002], "direction": [0, 0, -1]}, "facteur": 0.167},
+    {"os": ["Au-dessus des lombaires"], "axe": {"centre": [0, 1.1235, -0.0105], "direction": [0, 0, -1]}, "facteur": 0.167}
+   ],
+   "vue": [0.25, 0.08, 1],
+   "origines": {"Quadratus lumborum muscle.l": {"os": "Hip bone.l"}, "External abdominal oblique muscle.l": [0.13, 1.174, 0.014], "Internal abdominal oblique muscle.l": [0.124, 0.989, 0.024], "Iliocostalis lumborum muscle.l": {"os": "Hip bone.l"}, "Longissimus thoracis muscle.l": {"os": "Sacrum"}, "Quadratus lumborum muscle.r": {"os": "Hip bone.r"}, "External abdominal oblique muscle.r": [-0.13, 1.174, 0.014], "Internal abdominal oblique muscle.r": [-0.124, 0.989, 0.024], "Iliocostalis lumborum muscle.r": {"os": "Hip bone.r"}, "Longissimus thoracis muscle.r": {"os": "Sacrum"}},
+   "terminaisons": {"Quadratus lumborum muscle.l": {"os": "Twelfth rib.l"}, "External abdominal oblique muscle.l": [0.12, 0.952, 0.058], "Internal abdominal oblique muscle.l": [0.075, 1.117, 0.088], "Iliocostalis lumborum muscle.l": {"os": "Seventh rib.l"}, "Quadratus lumborum muscle.r": {"os": "Twelfth rib.r"}, "External abdominal oblique muscle.r": [-0.12, 0.952, 0.058], "Internal abdominal oblique muscle.r": [-0.075, 1.117, 0.088], "Iliocostalis lumborum muscle.r": {"os": "Seventh rib.r"}},
+   "cadre": 0.45,
+   "droits": ["External abdominal oblique muscle.l", "Internal abdominal oblique muscle.l", "External abdominal oblique muscle.r", "Internal abdominal oblique muscle.r"],
+   "region": [],
+   "moteurs": ["Quadratus lumborum muscle.l", "External abdominal oblique muscle.l"],
+   "synergistes": ["Internal abdominal oblique muscle.l", "Iliocostalis lumborum muscle.l", "Longissimus thoracis muscle.l"],
+   "antagonistes": ["Quadratus lumborum muscle.r", "External abdominal oblique muscle.r", "Internal abdominal oblique muscle.r", "Iliocostalis lumborum muscle.r", "Longissimus thoracis muscle.r"]
   }
  ]
 }
