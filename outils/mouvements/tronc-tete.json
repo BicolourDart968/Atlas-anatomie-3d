@@ -327,7 +327,7 @@
    "articulation": "Costo-vertébrales et sterno-costales",
    "amplitude": [0, 15],
    "phases": [["Inspirer", 0.4], ["Tenir", 0.2], ["Expirer", 0.4]],
-   "aussi": ["Serratus posterior superior muscle.l", "Serratus posterior superior muscle.r"],
+   "aussi": ["Serratus posterior superior muscle.l", "Serratus posterior superior muscle.r", "Diaphragm", "Levatores breves costarum.l", "Levatores breves costarum.r", "Levatores longi costarum.l", "Levatores longi costarum.r", "Subclavius muscle.l", "Subclavius muscle.r", "Pectoralis minor muscle.l", "Pectoralis minor muscle.r", "Sternocostal head of pectoralis major muscle.l", "Sternocostal head of pectoralis major muscle.r", "Serratus anterior muscle.l", "Serratus anterior muscle.r"],
    "bilateral": true,
    "unite": " mm",
    "segments": [
