@@ -185,6 +185,30 @@
         "separe": true
       },
       "note": "Bouts libres sous la peau."
+    },
+    {
+      "id": "Lateral sural cutaneous nerve",
+      "fr": "Nerf cutané sural latéral",
+      "la": "Nervus cutaneus surae lateralis",
+      "couche": "nervous",
+      "groupe": "Sacral plexus",
+      "formes": [
+        {"tube":[[88.8,497.5,-51.3], [92.3,487,-57.5], [96.5,475,-66.5], [98.3,458,-75.3], [107.3,435,-83], [115.3,410,-88.8], [122.9,385,-93.2], [126,360,-94.7], [127.9,335,-95.1], [126.9,310,-93.2], [124.5,285,-90.6], [118.6,260,-86.4], [111.5,235,-81.4], [105.6,210,-77.3]],"r":0.9},
+        {"tube":[[115.3,410,-88.8], [117.1,395,-94.1], [115.6,375,-100.3], [113.2,350,-103.8], [111.4,325,-105.5], [108.7,300,-104], [105.7,275,-99.7]],"r":0.6}
+      ],
+      "fiche": {
+        "from": "Nerf fibulaire commun, dans la fosse poplitée",
+        "course": "Descend sur le chef latéral du gastrocnémien, traverse le fascia et se ramifie sous la peau.",
+        "sensory": "Face postéro-latérale de la jambe, sur ses deux tiers supérieurs"
+      },
+      "mesure": {
+        "bouts": [["Common fibular nerve",null],["#0",null]],
+        "rapports": [
+          {"avec":"Lateral head of gastrocnemius","cote":"post","de":0.05,"a":0.5,"max":5},
+          {"avec":"Crural fascia","de":0.25,"max":2,"part":0.95}
+        ]
+      },
+      "note": "Bouts libres sous la peau."
     }
   ]
 }
