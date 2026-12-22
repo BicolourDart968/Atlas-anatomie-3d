@@ -1,0 +1,27 @@
+{
+ "listes": {
+  "Membre inférieur libre": ["Femur.l", "Patella.l", "Tibia.l", "Fibula.l", "Pied"]
+ },
+ "mouvements": [
+  {
+   "id": "hanche-extension",
+   "zone": "Hanche",
+   "fr": "Extension de la hanche",
+   "articulation": "Hanche",
+   "amplitude": [0, 20],
+   "phases": [["Étendre", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Membre inférieur libre"], "axe": {"centre": [0.0826, 0.8591, -0.0058], "direction": [1, 0, 0]}}
+   ],
+   "region": ["Muscles of lower limb"],
+   "cadre": 0.45,
+   "vue": [1, 0.15, -0.7],
+   "origines": {"Adductor magnus.l": [0.041, 0.797, -0.03]},
+   "terminaisons": {"Adductor magnus.l": [0.036, 0.465, -0.036]},
+   "droits": ["Adductor magnus.l"],
+   "moteurs": ["Gluteus maximus muscle.l", "Long head of biceps femoris.l", "Semitendinosus muscle.l", "Semimembranosus muscle.l"],
+   "synergistes": ["Adductor magnus.l"],
+   "antagonistes": ["Psoas major.l", "Iliacus muscle.l", "Rectus femoris muscle.l"]
+  }
+ ]
+}
