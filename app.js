@@ -8280,13 +8280,14 @@ function caseFrame() {
   else frameWholeBody();
 }
 function caseTap(st, e) {
-  if (quizState.lock || !st || cases.cur.choix) return;
+  if (quizState.lock || cases.cur.choix) return;
   if (cases.targets.includes(st) || caseNear(e)) return caseAnswer(!quizState.tries);
+  if (!st) return;
   quizState.tries++;
   toast(`Non, ceci est : ${structureLabel(st)}`);
   if (quizState.tries >= 3) caseAnswer(null);
 }
-// A nerve runs a few pixels from its artery on a phone: a thin target visible under the finger counts, whichever of the two was picked.
+// A nerve runs a few pixels from its artery on a phone: a thin target visible under the finger counts, whatever was picked.
 function caseNear(e) {
   if (e.pointerType === "mouse" || !THIN_LAYERS.has(layers[cases.targets[0].sys].key)) return false;
   let meshes = [...caseKeep].map((s) => s.meshes[0]);
