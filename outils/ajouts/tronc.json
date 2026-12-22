@@ -494,6 +494,124 @@
         ]
       },
       "note": "L'artère thoracique interne du modèle est elle-même dans le corps du sternum (4 mm) au niveau du 5e espace, et dans le lobe supérieur droit au 1er : les départs y sont aussi. Espaces 6 et suivants trop étroits dans le modèle."
+    },
+    {
+      "id": "Right gastro-omental artery",
+      "fr": "Artère gastro-omentale droite",
+      "la": "Arteria gastroomentalis dextra",
+      "alias": ["artère gastro-épiploïque droite"],
+      "couche": "arteries",
+      "groupe": "Aorta",
+      "cote": "m",
+      "formes": [
+        {
+          "tube": [
+            [-31, 1130.3, 87.5],
+            [-24.9, 1123.6, 86.2],
+            [-18, 1118, 85.1],
+            [-10.2, 1113.7, 84.8],
+            [-1.7, 1110.6, 85.2],
+            [7.2, 1108.5, 85.5],
+            [16.2, 1107, 85],
+            [25.2, 1106.2, 83.9],
+            [34.3, 1106.2, 82.5],
+            [43.2, 1107.1, 80.8],
+            [52, 1109, 79]
+          ],
+          "r": 1.2
+        }
+      ],
+      "fiche": {
+        "from": ["Gastroduodenal artery"],
+        "course": "Suit la grande courbure de l'estomac de droite à gauche, dans le grand omentum, et s'unit à la gastro-omentale gauche.",
+        "supplies": "Les deux faces de l'estomac le long de la grande courbure, et le grand omentum"
+      },
+      "mesure": {
+        "bouts": [["Gastroduodenal artery", "Left gastro-omental artery"]],
+        "rapports": [{"avec": "Stomach", "cote": "inf", "max": 8, "de": 0.15, "part": 0.9}, {"avec": "Mesocolon", "max": 15}]
+      }
+    },
+    {
+      "id": "Left gastro-omental artery",
+      "fr": "Artère gastro-omentale gauche",
+      "la": "Arteria gastroomentalis sinistra",
+      "alias": ["artère gastro-épiploïque gauche"],
+      "couche": "arteries",
+      "groupe": "Aorta",
+      "cote": "m",
+      "formes": [
+        {
+          "tube": [
+            [73.5, 1157.9, 3.8],
+            [73.8, 1155.5, 4.6],
+            [73.4, 1152.9, 7.9],
+            [73.3, 1149.2, 12.3],
+            [73.7, 1145.3, 16.6],
+            [75.6, 1140.9, 20.2],
+            [77.5, 1137.4, 24.7],
+            [79.2, 1134.4, 30],
+            [79.6, 1129.2, 36.2],
+            [79, 1125.4, 41],
+            [78.9, 1122, 46.5],
+            [79.5, 1120.4, 53],
+            [77.7, 1118.6, 58.8],
+            [74.4, 1116.9, 63.2],
+            [71.1, 1115.6, 67.5],
+            [66.9, 1114, 71.3],
+            [62.4, 1112.2, 74.3],
+            [57.3, 1110.6, 76.8],
+            [52, 1109, 79]
+          ],
+          "r": 1.05
+        }
+      ],
+      "fiche": {
+        "from": ["Splenic artery"],
+        "course": "Naît près du hile de la rate, gagne la grande courbure de l'estomac et la suit de gauche à droite, dans le grand omentum, jusqu'à la gastro-omentale droite.",
+        "supplies": "Les deux faces de l'estomac le long de la grande courbure, et le grand omentum"
+      },
+      "mesure": {
+        "bouts": [["Splenic artery", "Right gastro-omental artery"]],
+        "rapports": [{"avec": "Stomach", "max": 8, "part": 0.9}, {"avec": "Spleen", "max": 3, "de": 0, "a": 0.4}]
+      },
+      "note": "Estomac et rate se touchent dans le modèle et l'artère splénique y mord sur l'estomac : l'origine est serrée entre les deux."
+    },
+    {
+      "id": "Right gastric artery",
+      "fr": "Artère gastrique droite",
+      "la": "Arteria gastrica dextra",
+      "alias": ["artère pylorique"],
+      "couche": "arteries",
+      "groupe": "Aorta",
+      "cote": "m",
+      "formes": [
+        {
+          "tube": [
+            [-21.5, 1147, 61, 0.95],
+            [-15, 1147.8, 65.5, 0.95],
+            [-8.3, 1149.2, 69.5, 0.9],
+            [-1.4, 1150.9, 73, 0.9],
+            [5.5, 1153.1, 75.8, 0.9],
+            [12.3, 1155.9, 77.1, 0.8],
+            [18.3, 1159.4, 75.8, 0.8],
+            [21.9, 1163.6, 72.1, 0.8],
+            [23.4, 1167.9, 66.8, 0.8],
+            [24, 1172, 61.3, 0.6],
+            [21, 1176, 56, 0.6]
+          ]
+        }
+      ],
+      "fiche": {
+        "from": ["Proper hepatic artery"],
+        "course": "Descend vers le pylore puis suit la petite courbure de l'estomac de droite à gauche, dans le petit omentum, jusqu'à l'artère gastrique gauche.",
+        "supplies": "Pylore et petite courbure de l'estomac",
+        "features": "Forme avec la gastrique gauche l'arcade artérielle de la petite courbure"
+      },
+      "mesure": {
+        "bouts": [[["Proper hepatic artery", "Common hepatic artery"], "Left gastric artery"]],
+        "traverse": ["Lesser omentum"],
+        "rapports": [{"avec": "Stomach", "cote": "med", "max": 8, "de": 0.2, "part": 0.9}]
+      }
     }
   ]
 }
