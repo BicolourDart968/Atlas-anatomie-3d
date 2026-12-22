@@ -58,6 +58,42 @@
    "moteurs": ["Adductor longus.l", "Adductor magnus.l"],
    "synergistes": ["Adductor brevis.l", "Pectineus muscle.l", "Gracilis muscle.l"],
    "antagonistes": ["Gluteus medius muscle.l", "Gluteus minimus muscle.l", "Tensor fasciae latae.l"]
+  },
+  {
+   "id": "hanche-rotation-mediale",
+   "zone": "Hanche",
+   "fr": "Rotation médiale de la hanche",
+   "articulation": "Hanche",
+   "amplitude": [0, 35],
+   "phases": [["En dedans", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Membre inférieur libre"], "axe": {"centre": [0.0826, 0.8591, -0.0058], "direction": [-0.0063, -0.4132, -0.0267]}}
+   ],
+   "region": ["Muscles of lower limb"],
+   "cadre": 0.47,
+   "vue": [1, 0.12, -0.1],
+   "origines": {"Gluteus minimus muscle.l": [0.114, 0.944, 0.021], "Gluteus medius muscle.l": [0.13, 0.965, 0.02]},
+   "moteurs": ["Gluteus medius muscle.l"],
+   "synergistes": ["Gluteus minimus muscle.l"],
+   "antagonistes": ["Piriformis muscle.l", "Obturator internus.l", "Superior gemellus muscle.l", "Inferior gemellus muscle.l", "Quadratus femoris muscle.l", "Obturator externus.l", "Gluteus maximus muscle.l"]
+  },
+  {
+   "id": "hanche-rotation-laterale",
+   "zone": "Hanche",
+   "fr": "Rotation latérale de la hanche",
+   "articulation": "Hanche",
+   "amplitude": [0, 45],
+   "phases": [["En dehors", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Membre inférieur libre"], "axe": {"centre": [0.0826, 0.8591, -0.0058], "direction": [0.0063, 0.4132, 0.0267]}}
+   ],
+   "region": ["Deep gluteal muscles", "Medial compartment of thigh", "Anterior compartment of thigh", "Posterior compartment of thigh", "Iliopsoas muscle"],
+   "cadre": 0.2,
+   "terminaisons": {"Tensor fasciae latae.l": "Tubercle of iliotibial tract"},
+   "vue": [0.35, 0.1, -1],
+   "moteurs": ["Piriformis muscle.l", "Obturator internus.l", "Superior gemellus muscle.l", "Inferior gemellus muscle.l", "Quadratus femoris muscle.l"],
+   "synergistes": ["Obturator externus.l"],
+   "antagonistes": ["Gluteus minimus muscle.l", "Tensor fasciae latae.l"]
   }
  ]
 }
