@@ -46,6 +46,28 @@
    "moteurs": ["Flexor digitorum profundus.l", "Humero-ulnar head of flexor digitorum superficialis.l"],
    "synergistes": ["Lumbrical muscles of hand.l"],
    "antagonistes": ["Extensor digitorum.l"]
+  },
+  {
+   "id": "avantbras-supination",
+   "zone": "Coude et avant-bras",
+   "fr": "Supination",
+   "articulation": "Radio-ulnaires proximale et distale",
+   "amplitude": [135, 0],
+   "phases": [["Tourner la main", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Radius.l", "Main"], "axe": {"de": [0.2385, 1.086, -0.0305], "a": [0.2475, 0.866, 0.0155]}, "torsion": true}
+   ],
+   "region": ["Bones of upper limb", "Muscular system of upper limb"],
+   "origines": {"Pronator quadratus.l": {"os": "Ulna.l"}},
+   "terminaisons": {
+    "Long head of biceps brachii.l": "Radial tuberosity", "Short head of biceps brachii.l": "Radial tuberosity",
+    "Superficial head of pronator teres.l": {"os": "Radius.l"}, "Deep head of pronator teres.l": {"os": "Radius.l"}
+   },
+   "cadre": 0.26,
+   "droits": ["Superficial head of pronator teres.l", "Deep head of pronator teres.l"],
+   "moteurs": ["Supinator.l"],
+   "synergistes": ["Long head of biceps brachii.l", "Short head of biceps brachii.l", "Brachioradialis muscle.l"],
+   "antagonistes": ["Superficial head of pronator teres.l", "Deep head of pronator teres.l", "Pronator quadratus.l"]
   }
  ]
 }
