@@ -1,0 +1,23 @@
+{
+ "mouvements": [
+  {
+   "id": "oeil-adduction",
+   "zone": "Tête et cou",
+   "fr": "Adduction de l'œil",
+   "articulation": "Œil",
+   "amplitude": [0, 45],
+   "phases": [["Regarder en dedans", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Anterior chamber of eyeball.l", "Anterior segment of eyeball.l", "Cornea.l", "Iris.l", "Lens.l", "Posterior segment of eyeball.l", "Retina.l", "Sclera.l", "Vitreous body.l", "Zonular fibres.l"], "axe": {"centre": [0.0305, 1.5907, 0.0633], "direction": [0, -1, 0]}}
+   ],
+   "region": [],
+   "terminaisons": {"Medial rectus muscle.l": {"os": "Sclera.l"}, "Lateral rectus muscle.l": {"os": "Sclera.l"}},
+   "vue": [0.35, 0.55, 1],
+   "cadre": 0.045,
+   "aussi": ["Superior rectus muscle.l", "Inferior rectus muscle.l"],
+   "moteurs": ["Medial rectus muscle.l"],
+   "synergistes": [],
+   "antagonistes": ["Lateral rectus muscle.l"]
+  }
+ ]
+}
