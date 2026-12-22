@@ -239,6 +239,34 @@
         ]
       },
       "note": "Le modèle n'a pas de scrotum : les deux rameaux scrotaux finissent libres. Le rameau musculaire finit au bulbe, à travers le muscle bulbo-spongieux."
+    },
+    {
+      "id": "Cutaneous branch of obturator nerve",
+      "fr": "Rameau cutané du nerf obturateur",
+      "la": "Ramus cutaneus nervi obturatorii",
+      "alias": ["Rameau cutané médial de la cuisse"],
+      "couche": "nervous",
+      "groupe": "Branches of anterior part of lumbar plexus",
+      "formes": [
+        {"tube":[[50.5,724,11.4], [43,716,13.5], [36,707,17], [31,697,21], [28.9,684,24.3], [29,665,20.9], [29.7,640,16.8], [30.7,615,13], [31.1,590,10.5], [30.4,565,9], [31.1,540,7.7]],"r":0.8},
+        {"tube":[[31,697,21], [21.8,682,17.8], [17.9,664,10.5], [16.7,642,4.5], [18.5,618,0.7], [22.3,594,-1.3], [24,570,-2.5]],"r":0.7}
+      ],
+      "fiche": {
+        "from": "Branche antérieure du nerf obturateur (L2 à L4)",
+        "course": "Apparaît entre le long adducteur et le gracile, traverse le fascia lata et descend sous la peau.",
+        "sensory": "Face médiale de la cuisse, sur ses deux tiers inférieurs",
+        "clinical": "Une douleur de la hanche peut se projeter à la face médiale de la cuisse et du genou par le nerf obturateur."
+      },
+      "mesure": {
+        "bouts": [["Anterior branch of obturator nerve",null],["#0",null]],
+        "rapports": [
+          {"avec":"Adductor longus","cote":"post","de":0.03,"a":0.25,"max":4},
+          {"avec":"Gracilis","cote":"lat","de":0.1,"a":0.25,"max":6},
+          {"avec":"Fascia lata","de":0.35,"max":2,"part":0.95},
+          {"forme":1,"avec":"Gracilis","cote":"med","de":0.3,"max":6}
+        ]
+      },
+      "note": "Bouts libres sous la peau."
     }
   ]
 }
