@@ -7447,10 +7447,13 @@ function motionPanelUpdate(deg) {
   }
 }
 // The movements a muscle takes part in, by role.
+// "aussi": muscles that also do the movement but are not coloured in it (hidden, or the model gives them no shortening).
 function motionRolesOf(st) {
   let out = [];
-  for (let mv of motion.defs || [])
+  for (let mv of motion.defs || []) {
     for (let r of ["moteur", "synergiste", "antagoniste"]) if (mv[r + "s"].includes(st.id)) out.push([mv, r]);
+    if (mv.aussi?.includes(st.id)) out.push([mv, "aussi"]);
+  }
   return out;
 }
 // Card of a touched muscle: what movements it does (moteur / aide), its fiche; « Retour » goes back to the movement.
@@ -8080,6 +8083,8 @@ function motionQuizTap(st) {
     q.bonus.add(m.slot);
     motionTint(m, 0.85);
     toast(`Bonus : ${displayName(st.n)} aide ce mouvement (synergiste).`, 1800);
+  } else if (q.mv.aussi?.includes(st.id)) {
+    toast(`${displayName(st.n)} y participe aussi, mais n'est pas compté ici.`, 2500);
   } else {
     q.errors++;
     toast(`Non, ceci est : ${structureLabel(st)}`);
