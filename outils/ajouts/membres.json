@@ -267,6 +267,33 @@
         ]
       },
       "note": "Bouts libres sous la peau."
+    },
+    {
+      "id": "Tibiofibular trunk",
+      "fr": "Tronc tibio-fibulaire",
+      "la": "Truncus tibiofibularis",
+      "alias": ["Tronc tibio-péronier","Tibioperoneal trunk"],
+      "couche": "arteries",
+      "groupe": "Systemic arteries",
+      "formes": [
+        {"tube":[[84,384,-60.3], [83.6,379,-60,3.8], [84.8,374.8,-57.4,4], [87.6,370.3,-55.6]],"r":3.6}
+      ],
+      "fiche": {
+        "from": "Artère poplitée, dont il est la branche terminale postérieure une fois l'artère tibiale antérieure détachée",
+        "course": "Court, il passe sous l'arcade du muscle soléaire et se divise dans la loge postérieure de la jambe.",
+        "branches": ["Posterior tibial artery","Fibular artery"],
+        "supplies": "Loges postérieure et latérale de la jambe"
+      },
+      "mesure": {
+        "bouts": [["Popliteal artery",["Fibular artery","Posterior tibial artery"]]],
+        "traverse": ["Popliteal artery","Posterior tibial artery","Fibular artery","Soleus muscle"],
+        "rapports": [
+          {"avec":"Anterior tibial artery","max":2},
+          {"avec":"Popliteus muscle","cote":"post","max":6},
+          {"avec":"Tibial nerve","cote":"ant","max":10}
+        ]
+      },
+      "note": "Dans le modèle, l'artère poplitée et l'artère tibiale postérieure se suivent sans tronc distinct : le tronc enveloppe la portion comprise entre les origines des artères tibiale antérieure et fibulaire. Elle y traverse déjà le soléaire, dont l'arcade n'est pas dessinée."
     }
   ]
 }
