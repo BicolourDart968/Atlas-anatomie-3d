@@ -525,7 +525,7 @@
         "bouts": [[["Left pulmonary artery", "Bifurcation of pulmonary trunk"], "Aortic arch"]],
         "rapports": [{"avec": "Left main bronchus", "cote": "sup", "max": 20, "de": 0.5}, {"avec": "Aortic arch", "cote": "inf", "max": 4, "a": 0.75}]
       },
-      "note": "Le nerf vague gauche du modèle traverse l'arc de l'aorte au lieu de le croiser en avant et à gauche : le nerf laryngé récurrent gauche naît donc à droite du ligament, à 1 cm environ, et non contre sa face postérieure."
+      "note": "Le nerf vague gauche du modèle traverse l'arc de l'aorte au lieu de le croiser en avant et à gauche ; la boucle du nerf laryngé récurrent gauche autour du ligament est dans cou.json."
     },
     {
       "id": "Anterior intercostal arteries",
