@@ -132,6 +132,53 @@
     "Flexor carpi radialis.l", "Humeral head of flexor carpi ulnaris.l", "Ulnar head of flexor carpi ulnaris.l",
     "Palmaris longus muscle.l", "Humero-ulnar head of flexor digitorum superficialis.l", "Flexor digitorum profundus.l"
    ]
+  },
+  {
+   "id": "poignet-inclinaison-radiale",
+   "zone": "Poignet et main",
+   "fr": "Inclinaison radiale du poignet",
+   "articulation": "Radio-carpienne et médio-carpienne",
+   "amplitude": [0, 20],
+   "phases": [["Incliner", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Première rangée du carpe"], "axe": {"centre": [0.2646, 0.8475, 0.0195], "direction": [0, 0.28, 0.96]}, "facteur": 0.6},
+    {"os": ["Main sans la première rangée"], "axe": {"centre": [0.2646, 0.8475, 0.0195], "direction": [0, 0.28, 0.96]}, "facteur": 0.4}
+   ],
+   "region": ["Muscular system of upper limb"],
+   "terminaisons": {"Ulnar head of flexor carpi ulnaris.l": [0.2439, 0.8456, 0.0324]},
+   "vue": [0, 0.1, 1],
+   "cadre": 0.13,
+   "moteurs": ["Flexor carpi radialis.l", "Extensor carpi radialis longus.l"],
+   "synergistes": ["Extensor carpi radialis brevis.l", "Abductor pollicis longus.l"],
+   "antagonistes": [
+    "Humeral head of flexor carpi ulnaris.l", "Ulnar head of flexor carpi ulnaris.l",
+    "Humeral head of extensor carpi ulnaris.l", "Ulnar head of extensor carpi ulnaris.l"
+   ]
+  },
+  {
+   "id": "poignet-inclinaison-ulnaire",
+   "zone": "Poignet et main",
+   "fr": "Inclinaison ulnaire du poignet",
+   "articulation": "Radio-carpienne et médio-carpienne",
+   "amplitude": [0, 30],
+   "phases": [["Incliner", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Première rangée du carpe"], "axe": {"centre": [0.2645, 0.843, 0.0195], "direction": [0, -0.28, -0.96]}, "facteur": 0.7},
+    {"os": ["Main sans la première rangée"], "axe": {"centre": [0.2645, 0.844, 0.0195], "direction": [0, -0.28, -0.96]}, "facteur": 0.3}
+   ],
+   "region": ["Muscular system of upper limb"],
+   "terminaisons": {"Ulnar head of flexor carpi ulnaris.l": [0.2439, 0.8456, 0.0324]},
+   "vue": [0, 0.1, 1],
+   "cadre": 0.13,
+   "moteurs": [
+    "Humeral head of flexor carpi ulnaris.l", "Ulnar head of flexor carpi ulnaris.l",
+    "Humeral head of extensor carpi ulnaris.l", "Ulnar head of extensor carpi ulnaris.l"
+   ],
+   "synergistes": [],
+   "antagonistes": [
+    "Flexor carpi radialis.l", "Extensor carpi radialis longus.l", "Extensor carpi radialis brevis.l",
+    "Abductor pollicis longus.l"
+   ]
   }
  ]
 }
