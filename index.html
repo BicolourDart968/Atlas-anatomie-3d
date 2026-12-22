@@ -158,6 +158,10 @@ body[data-mode="exam"] #btnLayers { display: none; }
 #toast { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 9; background: var(--text);
   color: var(--bg); padding: 8px 14px; border-radius: 18px; font-weight: 500; max-width: calc(100% - 24px); text-align: center;
   pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+#newVersion { position: absolute; left: 12px; top: 10px; z-index: 9; display: flex; align-items: center; gap: 12px;
+  width: max-content; max-width: calc(100% - 96px); padding: 6px 6px 6px 14px; background: var(--surface); border: 1px solid var(--line-2);
+  border-radius: var(--r2); box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+#newVersion[hidden] { display: none; }
 #fatal { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; z-index: 100;
   background: var(--bg); font-size: 16px; }
 
@@ -255,6 +259,12 @@ body[data-mode="exam"] #layers { display: none !important; }  /* cocher une couc
 #quality { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 0 16px 4px; }
 #quality > span { flex: 1; font-weight: 500; }
 #quality small { flex-basis: 100%; color: var(--text-2); font-size: 12.5px; }
+#offline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 0 16px 4px; }
+#offline[hidden] { display: none; }
+#offline > :is(h3, small, progress) { flex-basis: 100%; }
+#offline h3 { margin: 16px 0 0; }
+#offline small { color: var(--text-2); font-size: 12.5px; }
+#offline progress { height: 6px; accent-color: var(--accent); }
 .seg2 { display: flex; padding: 2px; gap: 2px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r2); }
 .seg2 button { min-height: var(--ctl); padding: 0 14px; background: none; border: 0; border-radius: 8px;
   color: var(--text-2); font-weight: 500; }
@@ -678,6 +688,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   </div>
 
   <div id="toast" hidden role="status"></div>
+  <div id="newVersion" hidden role="status"><span>Une nouvelle version de l'atlas est prête.</span><button class="btn">Recharger</button><button class="iconb" aria-label="Plus tard" title="Plus tard"><svg class="ic"><use href="#i-close"/></svg></button></div>
 </main>
 
 <div id="quizMenu" class="pop" hidden>
@@ -776,6 +787,14 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
     </div>
     <small>Fluide : modèles allégés, conseillé sur téléphone. Le changement recharge la page.</small>
   </div>
+  <div id="offline" hidden>
+    <h3>Hors ligne</h3>
+    <button class="btn" id="offlineGo">Garder l'atlas hors ligne</button>
+    <button class="btn" id="offlineForget" hidden>Supprimer</button>
+    <progress id="offlineBar" max="1" value="0" aria-label="Téléchargement" hidden></progress>
+    <small id="offlineState" role="status"></small>
+    <small>Pour l'ouvrir comme une application : menu du navigateur, puis « Installer » ou « Sur l'écran d'accueil ». Sur iPhone, installez d'abord, puis téléchargez depuis l'application.</small>
+  </div>
   <h3>Crédits et licences</h3>
   <p>Modèles 3D : « BodyParts3D, © The Database Center for Life Science », licence CC BY-SA 2.1 Japon, modifiés par Z-Anatomy (CC BY-SA 4.0). Textes descriptifs : Wikipédia en anglais (CC BY-SA).</p>
   <p>Outil de révision, pas un avis médical.</p>
@@ -785,5 +804,6 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 
 <script type="module" src="app.js"></script>
 <script type="module" src="ui.js"></script>
+<script type="module" src="horsligne.js"></script>
 </body>
 </html>
