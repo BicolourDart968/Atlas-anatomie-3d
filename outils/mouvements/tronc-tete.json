@@ -148,6 +148,7 @@
     {"os": ["Tête sans l'os hyoïde"], "axe": {"centre": [0, 1.5645, -0.01], "direction": [-1, 0, 0]}, "facteur": 0.22}
    ],
    "vue": [1, 0.15, -0.6],
+   "aussi": ["Ascending part of trapezius muscle.l", "Ascending part of trapezius muscle.r"],
    "cadre": 0.17,
    "origines": {"Obliquus superior capitis muscle.l": {"os": "Atlas (C1)"}, "Obliquus superior capitis muscle.r": {"os": "Atlas (C1)"}, "Longus capitis muscle.l": {"os": "Occipital bone"}, "Longus capitis muscle.r": {"os": "Occipital bone"}},
    "terminaisons": {"Obliquus superior capitis muscle.l": {"os": "Occipital bone"}, "Obliquus superior capitis muscle.r": {"os": "Occipital bone"}, "Longus capitis muscle.l": {"os": "Vertebra C5"}, "Longus capitis muscle.r": {"os": "Vertebra C5"}},
@@ -175,7 +176,7 @@
     {"os": ["Tête sans l'os hyoïde"], "axe": {"centre": [0, 1.5635, -0.011], "direction": [0.8638, 0, -0.5039]}, "facteur": 0.243}
    ],
    "vue": [0.25, 0.05, 1],
-   "aussi": ["Obliquus superior capitis muscle.l"],
+   "aussi": ["Obliquus superior capitis muscle.l", "Ascending part of trapezius muscle.l"],
    "cadre": 0.17,
    "origines": {"Rectus lateralis capitis muscle.l": {"os": "Atlas (C1)"}},
    "terminaisons": {"Rectus lateralis capitis muscle.l": {"os": "Occipital bone"}},
@@ -203,7 +204,7 @@
     {"os": ["Tête sans l'os hyoïde"], "axe": {"centre": [0, 1.5635, -0.011], "direction": [-0.9015, 0, 0.4327]}, "facteur": 0.158}
    ],
    "vue": [-0.35, 0.1, 1],
-   "aussi": ["Longissimus capitis muscle.l"],
+   "aussi": ["Longissimus capitis muscle.l", "Ascending part of trapezius muscle.r"],
    "cadre": 0.17,
    "region": [],
    "moteurs": ["Sternocleidomastoid muscle.r", "Splenius capitis muscle.l", "Splenius colli muscle.l", "Obliquus inferior capitis muscle.l"],
@@ -226,10 +227,10 @@
     {"os": ["Vertebra L1"], "axe": {"centre": [0, 1.1017, -0.0025], "direction": [1, 0, 0]}, "facteur": 0.1},
     {"os": ["Au-dessus des lombaires"], "axe": {"centre": [0, 1.1175, -0.0345], "direction": [1, 0, 0]}, "facteur": 0.1}
    ],
-   "vue": [1, 0.1, 0.45],
+   "vue": [1, 0.1, 0.8],
+   "cadre": 0.5,
    "origines": {"External abdominal oblique muscle.l": [0.13, 1.174, 0.014], "External abdominal oblique muscle.r": [-0.13, 1.174, 0.014], "Internal abdominal oblique muscle.l": [0.124, 0.989, 0.024], "Internal abdominal oblique muscle.r": [-0.124, 0.989, 0.024], "Iliocostalis lumborum muscle.l": {"os": "Hip bone.l"}, "Iliocostalis lumborum muscle.r": {"os": "Hip bone.r"}, "Longissimus thoracis muscle.l": {"os": "Sacrum"}, "Longissimus thoracis muscle.r": {"os": "Sacrum"}, "Spinalis thoracis muscle.l": {"os": "Vertebra L2"}, "Spinalis thoracis muscle.r": {"os": "Vertebra L2"}, "Multifidus lumborum muscle.l": {"os": "Vertebra L5"}, "Multifidus lumborum muscle.r": {"os": "Vertebra L5"}},
    "terminaisons": {"External abdominal oblique muscle.l": [0.12, 0.952, 0.058], "External abdominal oblique muscle.r": [-0.12, 0.952, 0.058], "Internal abdominal oblique muscle.l": [0.075, 1.117, 0.088], "Internal abdominal oblique muscle.r": [-0.075, 1.117, 0.088], "Iliocostalis lumborum muscle.l": {"os": "Seventh rib.l"}, "Iliocostalis lumborum muscle.r": {"os": "Seventh rib.r"}, "Spinalis thoracis muscle.l": {"os": "Vertebra T4"}, "Spinalis thoracis muscle.r": {"os": "Vertebra T4"}, "Multifidus lumborum muscle.l": {"os": "Vertebra T12"}, "Multifidus lumborum muscle.r": {"os": "Vertebra T12"}},
-   "cadre": 0.45,
    "droits": ["External abdominal oblique muscle.l", "External abdominal oblique muscle.r", "Internal abdominal oblique muscle.l", "Internal abdominal oblique muscle.r"],
    "region": [],
    "moteurs": ["Rectus abdominis muscle.l", "Rectus abdominis muscle.r", "External abdominal oblique muscle.l", "External abdominal oblique muscle.r"],
