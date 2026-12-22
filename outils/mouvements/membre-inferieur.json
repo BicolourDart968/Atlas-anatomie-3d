@@ -34,9 +34,9 @@
    "segments": [
     {"os": ["Membre inférieur libre"], "axe": {"centre": [0.0826, 0.8591, -0.0058], "direction": [0, 0, 1]}}
    ],
-   "region": ["Muscles of lower limb"],
+   "region": ["Medial compartment of thigh", "Anterior compartment of thigh", "Posterior compartment of thigh"],
    "cadre": 0.45,
-   "vue": [0, 0.1, 1],
+   "vue": [0.45, 0.15, -1],
    "terminaisons": {"Tensor fasciae latae.l": "Tubercle of iliotibial tract"},
    "moteurs": ["Gluteus medius muscle.l"],
    "synergistes": ["Gluteus minimus muscle.l", "Tensor fasciae latae.l", "Piriformis muscle.l", "Sartorius muscle.l"],
