@@ -228,7 +228,7 @@
    "phases": [["Vers l'arrière", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
    "segments": [
     {"os": ["Clavicle.l"], "axe": {"centre": [0.0145, 1.3989, 0.0328], "direction": [0.25, 1, 0.49]}},
-    {"os": ["Scapula.l", "Humerus.l", "Radius.l", "Ulna.l", "Main"], "axe": {"centre": [0.1504, 1.4167, -0.0349], "direction": [0.25, 1, 0.49]}, "facteur": -0.15, "direct": true, "chair": ["Chair portée par la scapula"]}
+    {"os": ["Scapula.l", "Humerus.l", "Radius.l", "Ulna.l", "Main"], "axe": {"centre": [0.1504, 1.4167, -0.0349], "direction": [-1, 0, -1]}, "facteur": 0.38, "direct": true, "chair": ["Chair portée par la scapula"]}
    ],
    "fixes": ["Muscles propres du thorax"],
    "region": ["Muscular system of upper limb"],
