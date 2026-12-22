@@ -38,6 +38,7 @@ import {
   ys as MathUtils,
   yt as Matrix4,
 } from "./vendor/three.bundle.js";
+import * as leitner from "./leitner.js";
 
 // ---- Shared helpers and global state: structures, layers, names, selection, undo stack (undoStack), exam state.
 var $ = (i) => document.querySelector(i),
@@ -301,7 +302,7 @@ function updateViewOffset() {
     e = 0,
     x = 0; // wide screen, brain mode: the model moves out from under the sheet
   if (i < 900) {
-    let n = [$("#exam"), $("#motion"), $("#quiz"), $("#sheet")].find((x) => !x.hidden);
+    let n = [$("#exam"), $("#motion"), $("#quiz"), $("#mastery"), $("#sheet")].find((x) => !x.hidden);
     if (n) e = Math.round(n.offsetHeight / 2);
   } else if (brainSaved && !$("#sheet").hidden) x = Math.round($("#sheet").offsetWidth / 2);
   if (e + x * 1e4 !== viewOffset) {
@@ -1069,7 +1070,7 @@ for (let m of [materials.bone, materials.muscle, materials.plain, highlightMater
 var highlightGroup = new Group();
 scene.add(highlightGroup);
 var isShown = (i) =>
-    examState.on ? examState.show.has(i) : !i.hidden && (!brainKeep || brainKeep.has(i)) && (!motionKeep || motionKeep.has(i)),
+    examState.on ? examState.show.has(i) : !i.hidden && (!brainKeep || brainKeep.has(i)) && (!motionKeep || motionKeep.has(i)) && (!masteryKeep || masteryKeep.has(i)) && (!caseKeep || caseKeep.has(i)),
   // The selection is one structure (selected) or one group (selectedGroup, see "Groups"); fading keeps it and its layers.
   isSelectedPart = (i) => i === selected || (!!selectedGroup && selectedGroup.members.has(i)),
   isSelectedLayer = (k) => (selected ? selected.sys === k : !!selectedGroup && selectedGroup.sys.has(k)),
@@ -1143,7 +1144,7 @@ function updateChunks() {
     }
     let e = !examState.on && (i || layers[t.sys].xray);
     t.mesh.visible = !t.empty && !(i && !brainKeep && !isSelectedLayer(t.sys) && t.sys !== 0);
-    t.mesh.material = e ? (i && brainKeep ? nearMaterial : xrayMaterial) : t.mat;
+    t.mesh.material = e ? (i && brainKeep ? nearMaterial : xrayMaterial) : masteryKeep ? masteryMat() : t.mat;
     t.mesh.renderOrder = e ? 1 : t.mat.p2ro || 0;
   }
   if (cut) cutDraw();
@@ -4800,6 +4801,7 @@ function loadLayer(i) {
     ),
   )
     .then(() => {
+      addedBuild(i);
       i.state = "on";
       n(0);
       requestRender();
@@ -4824,6 +4826,88 @@ async function setLayer(i, t) {
   i.group.visible = i.on && !examState.on;
   if (!i.on && isSelectedLayer(i.i)) deselect();
   requestRender();
+}
+
+// ---- Added structures (data/ajouts.json, made by outils/ajouts.mjs): nerves, vessels, muscles, sheets that the models lack, described by
+// a few points. addedMerge appends them to the index before the structures are created (existing indices do not move), so the layers, the
+// search, the sheet, the groups and the quizzes take them as any other structure; their geometry (ajouts.js) is only made when their
+// layer loads, merged by body zone like the models. Nothing is loaded when the file is missing or empty. They are placed against the
+// final geometry (phase 1 fixes and data/trajets.json applied), so no fix moves them. ?ajouts=cou,tronc in the URL reads the sources
+// outils/ajouts/cou.json and tronc.json instead of the assembled file, ?ajouts= reads none.
+var added = null,
+  addedFile = (() => {
+    let q = new URLSearchParams(location.search).get("ajouts"),
+      urls = q == null ? ["data/ajouts.json"] : q.split(",").flatMap((r) => (/^[\w-]+$/.test(r) ? `outils/ajouts/${r}.json` : []));
+    return Promise.all(urls.map((u) => fetch(u).then((r) => (r.ok ? r.json() : null)))).catch((e) => (console.error("Ajouts", e), []));
+  })();
+async function addedMerge() {
+  atlasIndex.snc.end = atlasIndex.structs.length; // the rebuilt CNS structures stop here
+  let F = (await addedFile).filter(Boolean),
+    file = { groupes: F.flatMap((f) => f.groupes || []), ajouts: F.flatMap((f) => f.ajouts) };
+  if (!file.ajouts.length) return;
+  try {
+    let { mergeIndex, buildMesh } = await import("./ajouts.js");
+    added = { buildMesh, list: mergeIndex(atlasIndex, file) };
+    facts.rel.ajouts = {};
+    for (let a of file.ajouts) if (a.fiche) facts.rel.ajouts[a.id] = a.fiche;
+  } catch (e) {
+    console.error("Ajouts", e);
+  }
+}
+function addedBuild(layer) {
+  if (!added) return;
+  let zones = new Map();
+  for (let st of layer.structs) {
+    let x = added.list.get(st.i);
+    if (!x || st.chunk) continue;
+    try {
+      let m = added.buildMesh(x.a, x.side, isLite),
+        g = new BufferGeometry();
+      g.setAttribute("position", new BufferAttribute(m.pos, 3));
+      g.setAttribute("normal", new BufferAttribute(m.nor, 3));
+      g.setIndex(new BufferAttribute(m.idx, 1));
+      g.computeBoundingBox();
+      st.box = g.boundingBox;
+      let zone = bodyZone(st.box.getCenter(new Vector3()));
+      if (!zones.has(zone)) zones.set(zone, []);
+      zones.get(zone).push({ st, m, parts: [new Mesh(g, { name: x.a.id, color: addedColor(x.a, layer) })] });
+    } catch (e) {
+      console.error("Ajout " + st.id, e);
+    }
+  }
+  for (let L of zones.values()) {
+    buildChunk(L);
+    bvAdd(L.map((x) => x.st.meshes[0]));
+    // The fibres and tendons of an added muscle are known: they replace what buildChunk guessed from the shape.
+    for (let { st, m } of L) {
+      let { fib, apw } = st.chunk.geo.attributes;
+      if (fib) fib.array.set(m.fib, st.v0 * 4);
+      if (apw) apw.array.set(m.apw, st.v0);
+    }
+  }
+  chunksDirty = true;
+}
+// Colour: a.couleur, else that of the structure a.comme, else of the nearest relative in the hierarchy (same layer).
+function addedColor(a, layer) {
+  if (a.couleur) return new Color(a.couleur);
+  let path = (st) => (st.grp < 0 ? [] : groupPath(st.grp)),
+    mine = path(structsByEnglishName.get(a.id)[0]),
+    best = null,
+    score = -1;
+  for (let st of a.comme ? structsByEnglishName.get(a.comme) || [] : layer.structs) {
+    if (!st.chunk || added.list.has(st.i)) continue;
+    let p = path(st),
+      k = 0;
+    while (k < p.length && p[k] === mine[k]) k++;
+    if (k > score) {
+      score = k;
+      best = st;
+    }
+  }
+  if (!best) return new Color(LAYER_COLORS[layer.key]);
+  let c = best.chunk.geo.attributes.color.array,
+    v = best.v0 * 3;
+  return new Color().setRGB(c[v] / 255, c[v + 1] / 255, c[v + 2] / 255);
 }
 
 // ---- Hiding, undo and selection (hideStructures, showStructures, deselect, selectStructure).
@@ -5236,7 +5320,7 @@ function showLandmark(i) {
 }
 function structureLink(i, t) {
   let e = structsByEnglishName.get(i);
-  if (!e) return createEl("span", "link", i);
+  if (!e) return createEl("span", "link", FICHE_LINKS_FR[i] || i);
   let n = e.find((r) => r.side === t) || e[0],
     s = createEl("button", "link", displayName(n.n));
   s.onclick = () =>
@@ -5299,11 +5383,14 @@ function fillSheet(i) {
   for (let d of Object.keys(facts.rel)) {
     if (facts.rel[d][t]) u.push(facts.rel[d][t]);
   }
+  let box = createEl("div", "fiche"),
+    factsTitle = u.length ? createEl("h3", "", "Fiche") : null;
+  o.append(box);
+  showFiche(box, [s], t, "h3", factsTitle);
   if (u.length) {
-    o.append(createEl("h3", "", "Fiche"));
     let d = createEl("dl");
     for (let g of u) fillFicheList(d, g, i.side);
-    o.append(d, createEl("p", "en", "Fiches r\xE9dig\xE9es en anglais dans les donn\xE9es sources."));
+    o.append(factsTitle, d);
   }
   let h = landmarksByStruct.get(i.i);
   if (h) {
@@ -5326,9 +5413,13 @@ function fillSheet(i) {
   });
 }
 
-// Description text of data/desc (Wikipédia): title line dropped, == headings == as h4.
+// Description text of data/desc (Wikipédia), folded: title line dropped, == headings == as h4.
 function appendDescription(f, g) {
-  f.append(createEl("h3", "", "Description (Wikip\xE9dia, en anglais)"));
+  let box = createEl("details", "wiki"),
+    text = createEl("div");
+  text.lang = "en";
+  box.append(createEl("summary", "", "Texte Wikipédia (en anglais)"), text);
+  f.append(box);
   let _ = g
     .split(
       `
@@ -5339,8 +5430,61 @@ function appendDescription(f, g) {
   if (_[0] && _[0] === _[0].toUpperCase()) _.shift();
   for (let m of _) {
     let p = m.match(/^=+\s*(.+?)\s*=+$/);
-    f.append(p ? createEl("h4", "", p[1]) : createEl("p", "", m));
+    text.append(p ? createEl("h4", "", p[1]) : createEl("p", "", m));
   }
+}
+
+// ---- Fiches en français (data/fiches/<desc>.json, assembled by outils/fiches.mjs): {English name: {s, r, f, v, c}}. Loaded only
+// when a sheet or a muscle card opens; a missing file or name leaves the panel as it was.
+const FICHE_FR_FIELDS = [
+  ["s", "Situation"],
+  ["r", "Rapports"],
+  ["f", "Fonction"],
+  ["v", "Vascularisation et innervation"],
+  ["c", "En clinique"],
+];
+// Nerves and arteries listed in facts.json that the atlas has no structure for.
+const FICHE_LINKS_FR = {
+  "Ansa cervicalis": "Anse cervicale",
+  "Anterior interosseous artery": "Artère interosseuse antérieure",
+  "Anterior rami of spinal nerves": "Rameaux antérieurs des nerfs spinaux",
+  "Inferior gluteal nerve": "Nerf glutéal inférieur",
+  "Inferior rectal artery": "Artère rectale inférieure",
+  "Lingual artery": "Artère linguale",
+  "Nerve to levator ani": "Nerf du muscle élévateur de l'anus",
+  "Nerve to obturator internus": "Nerf du muscle obturateur interne",
+  "Phrenic nerve": "Nerf phrénique",
+  "Posterior auricular artery": "Artère auriculaire postérieure",
+  "Posterior rami of spinal nerves": "Rameaux postérieurs des nerfs spinaux",
+  "Radial recurrent artery": "Artère récurrente radiale",
+  "Subcostal nerve": "Nerf subcostal",
+  "Suboccipital nerve": "Nerf sous-occipital",
+  "Superior laryngeal artery": "Artère laryngée supérieure",
+  "Superior thyroid artery": "Artère thyroïdienne supérieure",
+  "Sural arteries": "Artères surales",
+};
+var ficheFrCache = {};
+function loadFiches(d) {
+  if (!ficheFrCache[d])
+    ficheFrCache[d] = fetch(`data/fiches/${d}.json`)
+      .then((t) => (t.ok ? t.json() : {}))
+      .catch(() => ({}));
+  return ficheFrCache[d];
+}
+// Fills box with the fiche of an English name, from the first desc file of the layers that has it. factsTitle, the heading of the
+// facts.json table that follows, then changes so that only one block is called « Fiche ».
+function showFiche(box, lays, en, heading, factsTitle) {
+  Promise.all(lays.map((l) => loadFiches(l.desc || l.key))).then((all) => {
+    let f = all.map((x) => x[en] || x[en.replace(/^\((.*)\)$/, "$1")]).find(Boolean);
+    if (!f) return;
+    box.append(createEl(heading, "", "Fiche"));
+    for (let [k, label] of FICHE_FR_FIELDS) if (f[k]) box.append(createEl("h5", "", label), createEl("p", "", f[k]));
+    box.append(createEl("p", "en", "Fiche rédigée par IA d'après Wikipédia (CC BY-SA) et le cours, à vérifier en cas de doute."));
+    if (factsTitle) {
+      factsTitle.textContent = "En résumé";
+      factsTitle.hidden = false;
+    }
+  });
 }
 
 // ---- Groups of the hierarchy (atlasIndex.groups) as one selection. A group stands for every structure below it, in every layer but
@@ -5439,8 +5583,10 @@ function fillGroupSheet(g) {
   if (path.length > 1) o.append(groupCrumbs(path.slice(0, -1)));
   let lays = [...new Set(members.map((s) => layers[s.sys]))];
   o.append(createEl("p", "gcount", `${members.length} structure${members.length > 1 ? "s" : ""} \xB7 ${lays.map((l) => l.fr).join(", ")}`));
-  let desc = createEl("div");
-  o.append(desc);
+  let box = createEl("div", "fiche"),
+    desc = createEl("div");
+  o.append(box, desc);
+  showFiche(box, lays, en, "h3");
   Promise.all(lays.map((l) => loadDescriptions(l.desc || l.key))).then((all) => {
     let d = all.map((x) => x[en]).find(Boolean);
     if (d && selectedGroup && selectedGroup.g === g) appendDescription(desc, d);
@@ -5597,6 +5743,14 @@ var onTapEnd = (i) => {
   let n = pickStructure(i.clientX, i.clientY, i.pointerType !== "mouse");
   if (motion.on) {
     motionTap(n);
+    return;
+  }
+  if (masteryKeep) {
+    masteryTap(n);
+    return;
+  }
+  if (cases.on) {
+    caseTap(n, i);
     return;
   }
   if (quizState.on) {
@@ -5810,7 +5964,7 @@ function wireUi() {
       updateHiddenChip();
     } else if (e) showStructures(e);
   };
-  $("#tReset").onclick = () => (motion.on ? motionFrame() : brainSaved ? frameBrain() : frameWholeBody());
+  $("#tReset").onclick = () => (motion.on ? motionFrame() : brainSaved ? frameBrain() : masteryKeep ? frameMastery() : cases.on ? caseFrame() : frameWholeBody());
   $("#mMotion").onclick = () => (motion.on ? leaveMotion() : enterMotion());
   $("#mvQuit").onclick = leaveMotion;
   $("#hiddenChip").onclick = showAllStructures;
@@ -5868,7 +6022,22 @@ function wireUi() {
       }
     };
   }
-  for (let e of document.querySelectorAll("#quizMenu .opt")) e.onclick = () => startQuizFromMenu(e.dataset.mode);
+  for (let e of document.querySelectorAll("#quizMenu .opt[data-mode]")) e.onclick = () => startQuizFromMenu(e.dataset.mode);
+  $("#qReview").onclick = startReview;
+  $("#qCases").onclick = startCases;
+  $("#qMastery").onclick = masteryList;
+  $("#maQuit").onclick = leaveMastery;
+  $("#prExport").onclick = progressExport;
+  $("#prImport").onclick = () => $("#prFile").click();
+  $("#prFile").onchange = (e) => {
+    let file = e.target.files[0];
+    if (file) progressImport(file);
+    // So that choosing the same file again is a change.
+    e.target.value = "";
+  };
+  $("#prErase").onclick = progressErase;
+  $("#btnQuiz").addEventListener("click", reviewLabel);
+  $("#qTheme").onchange = reviewLabel;
   $("#qQuit").onclick = quitQuiz;
   $("#qSkip").onclick = () => {
     if (!quizState.lock) quizState.total++;
@@ -5941,6 +6110,8 @@ function quitQuiz() {
   markAllChunksDirty();
   updateHiddenChip();
   restoreQuizLayers();
+  if (review.on) reviewEnd();
+  if (cases.on) casesEnd();
   if (studyTheme) studySheet(studyTheme);
   if (quizState.total) toast(`Score : ${quizState.score} sur ${quizState.total}`, 4e3);
 }
@@ -5950,6 +6121,8 @@ function restoreQuizLayers() {
   if (l) layers.forEach((r, j) => r.on !== l[j] && setLayer(r, l[j]).catch(() => {}));
 }
 function nextQuestion() {
+  if (review.on) return reviewNext();
+  if (cases.on) return caseNext();
   if ((clearTimeout(quizState.timer), quizState.mode === "fiche")) return nextFicheQuestion();
   let i = quizCandidates();
   if (i.length < 4) {
@@ -5959,6 +6132,10 @@ function nextQuestion() {
   let t;
   do t = i[Math.floor(Math.random() * i.length)];
   while (quizState.cur && t[0].n === quizState.cur[0].n);
+  askQuestion(i, t);
+}
+// Shows a Localiser or Nommer question (quizState.mode) about t, an entry of the candidates i.
+function askQuestion(i, t) {
   Object.assign(quizState, {
     cur: t,
     tries: 0,
@@ -5994,6 +6171,7 @@ function nextQuestion() {
       quizState.total++;
       let f = u === t;
       if (f) quizState.score++;
+      reviewRecord(t[0].n, f);
       h.classList.add(f ? "ok" : "bad");
       if (!f) [...n.children].find((d) => d.textContent === displayName(t[0].n)).classList.add("ok");
       $("#quizScore").textContent = `${quizState.score} / ${quizState.total}`;
@@ -6006,8 +6184,10 @@ function nextQuestion() {
   frameStructures(s, 2.6);
 }
 function revealAnswer() {
+  if (cases.on) return caseAnswer(null);
   quizState.lock = true;
   quizState.total++;
+  reviewRecord(quizState.cur[0].n, false);
   fadeOthers = true;
   setHighlight(quizState.cur[0]);
   frameStructures(quizState.cur[0], 2.6);
@@ -6020,6 +6200,7 @@ function answerFind(i) {
       quizState.lock = true;
       quizState.total++;
       if (!quizState.tries) quizState.score++;
+      reviewRecord(i.n, !quizState.tries);
       setHighlight(i);
       toast(quizState.tries ? "Trouv\xE9." : "Juste du premier coup.", 1200);
       $("#quizScore").textContent = `${quizState.score} / ${quizState.total}`;
@@ -6027,6 +6208,7 @@ function answerFind(i) {
       return;
     }
     quizState.tries++;
+    reviewRecord(quizState.cur[0].n, false);
     toast(`Non, ceci est : ${structureLabel(i)}`);
     if (quizState.tries >= 3) revealAnswer();
   }
@@ -6254,6 +6436,8 @@ async function startExam() {
   } catch {
     return;
   }
+  // A quiz or another mode opened during the loading would stay on under the exam.
+  studyEnter();
   await new Promise((p) => setTimeout(p, 40));
   scene.updateMatrixWorld(true);
   let s = i.box,
@@ -6544,13 +6728,17 @@ function initCourse(c) {
   rs.value = R[0].id;
   rs.onchange();
 }
+// Changes when another quiz is asked for: a chapter still loading then no longer starts its own.
+var quizAsk = 0;
 async function startQuizFromMenu(m) {
   if (m === "motion") {
     closeOverlays();
     leaveMotion();
     return enterMotion({ quiz: true });
   }
+  if (review.on || cases.on) quitQuiz();
   leaveBrain();
+  let ask = ++quizAsk;
   let j = $("#qTheme").value,
     t = course && j !== "" ? course.themes[+j] : null;
   quizState.th = t ? t.set : null;
@@ -6578,10 +6766,12 @@ async function startQuizFromMenu(m) {
     try {
       await Promise.all(layers.map((r) => setLayer(r, need.has(r.i))));
     } catch {
+      if (ask !== quizAsk) return;
       toast("");
       restoreQuizLayers();
       return;
     }
+    if (ask !== quizAsk) return;
     toast("");
   }
   startQuiz(m);
@@ -6595,6 +6785,10 @@ function nextFicheQuestion() {
   let f;
   do f = P[(Math.random() * P.length) | 0];
   while (quizState.cur && quizState.cur.k === f.k);
+  askFiche(P, f);
+}
+// Shows a question about the fiche f; the wrong answers come from P first.
+function askFiche(P, f) {
   Object.assign(quizState, {
     cur: f,
     tries: 0,
@@ -6671,6 +6865,7 @@ function nextFicheQuestion() {
       quizState.lock = true;
       quizState.total++;
       if (good) quizState.score++;
+      reviewRecord(f.k, good);
       h.classList.add(good ? "ok" : "bad");
       right.classList.add("ok");
       let dl = createEl("dl");
@@ -6835,6 +7030,8 @@ function lobeMenuBuild() {
   };
 }
 function leaveBrain() {
+  // Every other mode calls this on entering: « Ma maîtrise » gives way at the same time.
+  leaveMastery();
   let b = brainSaved;
   if (!b) return;
   if (!selected && !selectedGroup) deselect(); // closes the sheet of a theme or a section
@@ -7011,7 +7208,7 @@ function neuroSheet(o, i) {
         btns.append(b);
       }
       d.append(btns);
-      if (i.i >= atlasIndex.snc.structs) d.append(createEl("p", "en", "Absente du modèle d'origine : forme schématique reconstruite d'après le cours, à sa place et avec ses rapports."));
+      if (i.i >= atlasIndex.snc.structs && i.i < atlasIndex.snc.end) d.append(createEl("p", "en", "Absente du modèle d'origine : forme schématique reconstruite d'après le cours, à sa place et avec ses rapports."));
       if (rap) {
         let l = createEl("dl", "rap");
         for (let [k, t] of rap) l.append(createEl("dt", "", k), studyText(createEl("dd"), t, i.side));
@@ -7274,7 +7471,7 @@ function explodeMaterials() {
 function explodeSet(k) {
   k = Math.min(1, Math.max(0, k));
   if (k > 0 && !exploded) {
-    let shown = structures.filter((s) => s.meshes.length && isShown(s));
+    let shown = structures.filter((s) => s.meshes.length && layers[s.sys].on && isShown(s));
     if (!shown.length) return;
     // Each side explodes about its own centre (a left + right group would otherwise only pull the two limbs apart).
     let all = unionBoxes(shown).getCenter(new Vector3()),
@@ -7337,12 +7534,14 @@ function explodeDefine(on) {
 // ---- Motion mode (Mouvement). A movement of data/mouvements.json is played on the real models: the bones of the distal segment
 // turn rigidly about the joint axis; a muscle wholly on the distal side turns with them, one wholly proximal stays, one that crosses
 // the joint is skinned between the two (linear blend: weight 0 at its proximal end, 1 at its distal end, from the projection of each
-// vertex on its end-to-end segment, smoothed over a few cm around the joint). It all happens on the GPU. On entering, every chunk
-// gets an attribute mvw (Uint8 x 2: weight, colour slot of a listed muscle; one buffer per chunk, kept for the next time) and the
-// shared materials get #define MOTION, which turns positions and normals by the uniform mvR (rotation about the axis) in their vertex
-// shader and tints the listed muscles (uniform mvC: colour and strength per slot). Explorer never compiles that code.
-// The CPU copy of the vertices (chunk.pos) does not move: picking turns the ray into the segment's frame for the structures that
-// mostly move (motionIntersect, exact for the rigid ones), and lengths are computed from the muscle ends.
+// vertex on its end-to-end segment, smoothed over a few cm around the joint). Movements with "segments" (a chain of joints, a spread
+// or lengthwise rotation) are skinned from the distance to the bones instead: see "Motion segments". It all happens on the GPU. On
+// entering, every chunk gets an attribute mvw (Uint8 x 4: weight, colour slot of a listed muscle, the two frames blended; one buffer
+// per chunk, kept for the next time) and the shared materials get #define MOTION, which moves positions and normals by the frames of
+// the uniform mvM (3 rows each, frame 0 = at rest) in their vertex shader and tints the listed muscles (uniform mvC: colour and
+// strength per slot). Explorer never compiles that code.
+// The CPU copy of the vertices (chunk.pos) does not move: picking turns the ray into the frame of the rigid structures and skins the
+// others on the CPU when a finger lands (motionIntersect); lengths are computed from the muscle's path (its two ends, or its tendon).
 // Only the skeleton and the muscles of the movement's region are shown (motionKeep, a filter of isShown like brainKeep; for the eye,
 // the eyeball too); the other layers are switched off. Leaving restores layers, hidden structures, undo stack, Estomper and camera.
 // Muscle length: a straight line between its two ends (attach.json; the extreme vertices of the mesh where a point is missing), the
@@ -7352,8 +7551,9 @@ function explodeDefine(on) {
 var MV_COLORS = { moteur: "#ffb21f", synergiste: "#38b6ff", antagoniste: "#b48cff" },
   MV_ROLES = { moteur: "Moteur principal", synergiste: "Synergiste", antagoniste: "Antagoniste" },
   MV_SLOTS = 24,
+  MV_FRAMES = 48,
   MV_DURATION = 4500,
-  motionU = { mvR: { value: new Matrix4() }, mvR2: { value: new Matrix4() }, mvC: { value: new Float32Array(MV_SLOTS * 4) } },
+  motionU = { mvM: { value: new Float32Array(MV_FRAMES * 12) }, mvC: { value: new Float32Array(MV_SLOTS * 4) } },
   motion = { on: false, ready: false, playing: false, t: 0, mv: null, defs: null, saved: null, quiz: null, card: null, cache: new Map() },
   motionKeep = null,
   motionZero = null,
@@ -7363,20 +7563,22 @@ function addMotionShader(m) {
   let prev = m.onBeforeCompile;
   m.onBeforeCompile = (t, r) => {
     if (prev) prev.call(m, t, r);
-    t.uniforms.mvR = motionU.mvR;
-    t.uniforms.mvR2 = motionU.mvR2;
+    t.uniforms.mvM = motionU.mvM;
     t.uniforms.mvC = motionU.mvC;
     t.vertexShader = t.vertexShader
-      .replace("#include <common>", "#include <common>\n#ifdef MOTION\nattribute vec2 mvw;\nuniform mat4 mvR;\nuniform mat4 mvR2;\nvarying float vMvS;\n" +
-          // Slots from 32 up turn by mvR2: the patella follows the knee at a fraction of its angle.
-          "mat4 mvMat() { return mvw.y > 31.5 / 255.0 ? mvR2 : mvR; }\n#endif")
+      .replace(
+        "#include <common>",
+        `#include <common>\n#ifdef MOTION\nattribute vec4 mvw;\nuniform vec4 mvM[${MV_FRAMES * 3}];\nvarying float vMvS;\n` +
+          "vec3 mvT(vec4 p, float f) { int i = int(f * 255.0 + 0.5) * 3; return vec3(dot(mvM[i], p), dot(mvM[i + 1], p), dot(mvM[i + 2], p)); }\n" +
+          "vec3 mvMix(vec4 p) { return mix(mvT(p, mvw.z), mvT(p, mvw.w), mvw.x); }\n#endif",
+      )
       .replace(
         "#include <defaultnormal_vertex>",
-        "#ifdef MOTION\nobjectNormal = mix(objectNormal, mat3(mvMat()) * objectNormal, mvw.x);\n#endif\n#include <defaultnormal_vertex>",
+        "#ifdef MOTION\nobjectNormal = mvMix(vec4(objectNormal, 0.0));\n#endif\n#include <defaultnormal_vertex>",
       )
       .replace(
         "#include <project_vertex>",
-        "#ifdef MOTION\ntransformed = mix(transformed, (mvMat() * vec4(transformed, 1.0)).xyz, mvw.x);\nvMvS = mvw.y > 31.5 / 255.0 ? mvw.y - 32.0 / 255.0 : mvw.y;\n#endif\n#include <project_vertex>",
+        "#ifdef MOTION\ntransformed = mvMix(vec4(transformed, 1.0));\nvMvS = mvw.y;\n#endif\n#include <project_vertex>",
       );
     t.fragmentShader = t.fragmentShader
       .replace("#include <common>", `#include <common>\n#ifdef MOTION\nuniform vec4 mvC[${MV_SLOTS}];\nvarying float vMvS;\n#endif`)
@@ -7412,14 +7614,14 @@ function motionLoad() {
       });
   return motionData;
 }
-// Axis of a movement: two landmarks (left side) shifted by decalage, or a centre and a direction. Returns {o, d}.
+// Axis {o, d} of a joint: two landmarks (left side) or points [x, y, z], shifted by decalage, or a centre and a direction.
 // A landmark by its English name, on the left side when it has two.
 var motionLandmark = (en) => landmarks.find((l) => names[l.n][0] === en && l.p[0] > 0) || landmarks.find((l) => names[l.n][0] === en);
-function motionAxis(mv) {
-  let a = mv.axe;
+function motionAxis(a) {
   if (a.centre) return { o: new Vector3().fromArray(a.centre), d: new Vector3().fromArray(a.direction).normalize() };
-  let p = motionLandmark(a.de),
-    q = motionLandmark(a.a);
+  let end = (v) => (Array.isArray(v) ? { p: v } : motionLandmark(v)),
+    p = end(a.de),
+    q = end(a.a);
   if (!p || !q) throw new Error("repère introuvable : " + (p ? a.a : a.de));
   let o = new Vector3().fromArray(p.p).add(new Vector3().fromArray(q.p)).multiplyScalar(0.5);
   if (a.decalage) o.add(new Vector3().fromArray(a.decalage));
@@ -7515,8 +7717,9 @@ function muscleEnds(st, u, ins, org) {
 function motionBuild(mv) {
   let key = mv.id + ":" + chunks.length;
   if (motion.cache.has(key)) return motion.cache.get(key);
-  let ax = motionAxis(mv),
-    distal = new Set(mv.os.map((id) => structById.get(id)).filter((s) => s && s.meshes.length)),
+  let segs = motionSegments(mv),
+    ax = segs[1].ax,
+    distal = new Set(motionBones(mv).filter((s) => s.meshes.length)),
     keep = new Set(structures.filter((s) => layers[s.sys].key === "skeletal" && s.meshes.length));
   for (let s of distal) keep.add(s);
   for (let gn of mv.region) {
@@ -7524,7 +7727,7 @@ function motionBuild(mv) {
     if (g < 0) continue;
     for (let s of groupMembers(g))
       if (
-        s.side !== 2 &&
+        (s.side !== 2 || mv.bilateral) &&
         s.meshes.length &&
         /^(muscular|nervous)$/.test(layers[s.sys].key) &&
         (layers[s.sys].key === "muscular" || distal.has(s))
@@ -7542,20 +7745,41 @@ function motionBuild(mv) {
   for (let r of ["moteur", "synergiste", "antagoniste"])
     for (let id of mv[r + "s"]) {
       let s = structById.get(id);
-      if (s && keep.has(s) && !roles.has(s)) roles.set(s, r);
+      // Always shown, even outside the region (a whole group: the platysma would hide the neck and its movers).
+      if (s && s.meshes.length && !roles.has(s)) keep.add(s), roles.set(s, r);
     }
   let sec = mv.secondaire,
     secSet = new Set(sec ? [...sec.os, ...sec.muscles].map((id) => structById.get(id)).filter(Boolean) : []),
+    skin = mv.segments && motionSkin(segs, cands, keep, mv.fixes, mv.tendus),
     weights = new Map(),
     muscles = [],
-    slot = 0;
+    slots = new Map();
   for (let st of keep) {
     let arr = weights.get(st.chunk);
-    if (!arr) weights.set(st.chunk, (arr = new Uint8Array((st.chunk.pos.length / 3) * 2)));
+    if (!arr) weights.set(st.chunk, (arr = new Uint8Array((st.chunk.pos.length / 3) * 4)));
+    // One slot per muscle and role: the left and right muscles of a bilateral movement share theirs.
     let role = roles.get(st),
-      k = role && slot < MV_SLOTS - 1 ? ++slot : 0,
+      sk = st.n + role,
+      k = 0,
       w = () => 0;
-    if (distal.has(st)) w = () => 1;
+    if (role && !slots.has(sk) && slots.size < MV_SLOTS - 1) slots.set(sk, slots.size + 1);
+    if (role) k = slots.get(sk) || 0;
+    if (skin) {
+      skin(st, arr);
+      if (role && layers[st.sys].key === "muscular") {
+        let far = [],
+          path = motionPath(st, motionEnds(mv, st, cands, skin.trees, far), arr);
+        if (mv.droits && mv.droits.includes(st.id)) path = [path[0], path[path.length - 1]];
+        // An end given as a point is on a bone: when the mesh stops short of it, the path goes on to it.
+        far.forEach((p, j) => {
+          if (p.distanceTo(path[j ? path.length - 1 : 0].p) < 0.005) return;
+          let i = segs.findIndex((s) => s && s.bones.has(nearestStructure(p, cands))),
+            q = { p, a: 0, b: i < 0 ? 0 : segs[i].first + segs[i].steps - 1, w: 1 };
+          j ? path.push(q) : path.unshift(q);
+        });
+        muscles.push({ st, role, slot: k, path });
+      }
+    } else if (distal.has(st)) w = () => 1;
     else if (layers[st.sys].key === "muscular") {
       let ins = motionEnd(mv.terminaisons && mv.terminaisons[st.id], [...distal]),
         org = motionEnd(mv.origines && mv.origines[st.id], proximalBones),
@@ -7580,26 +7804,28 @@ function motionBuild(mv) {
           return x * x * (3 - 2 * x);
         };
       }
-      if (role) muscles.push({ st, role, slot: k, ends: [e1, e2], distalEnds: [d1, d2], sec: secSet.has(st) });
+      if (role) {
+        let end = (p, d) => ({ p, a: 0, b: secSet.has(st) ? 2 : 1, w: d ? 1 : 0 });
+        muscles.push({ st, role, slot: k, path: [end(e1, d1), end(e2, d2)] });
+      }
     }
-    let sum = 0;
     for (let v = st.v0; v < st.v1; v++) {
-      let x = w(v);
-      sum += x;
-      arr[v * 2] = Math.round(x * 255);
-      arr[v * 2 + 1] = secSet.has(st) ? k + 32 : k;
+      arr[v * 4 + 1] = k;
+      if (skin) continue;
+      arr[v * 4] = Math.round(w(v) * 255);
+      arr[v * 4 + 3] = secSet.has(st) ? 2 : 1;
     }
-    st.mvMean = sum / Math.max(1, st.v1 - st.v0);
   }
   // Frame: the joint and every place the distal bones sweep through.
   let r = 0.05;
   for (let s of distal) for (let c of [s.box.min, s.box.max]) r = Math.max(r, c.distanceTo(ax.o));
-  // ax2: the secondary rotation (patella) turns about its own centre, offset from the joint axis.
-  let ax2 = { o: ax.o.clone().add(new Vector3().fromArray((sec && sec.decalage) || [0, 0, 0])), d: ax.d },
-    b = { mv, ax, ax2, keep, weights, muscles, secSet, k2: sec ? sec.facteur : 1, radius: Math.min(r, 0.9) };
+  let b = { mv, ax, segs, keep, weights, muscles, radius: mv.cadre || Math.min(r, 0.9), F: [0, 0, 0].map(() => new Float32Array(MV_FRAMES * 12)) };
+  for (let m of b.muscles) m.curve = [];
+  for (let j = 0; j <= 48; j++) {
+    let F = motionPose(b, motionAngle(mv, j / 48), b.F[0]);
+    for (let m of b.muscles) m.curve.push(motionLength(m, F));
+  }
   for (let m of b.muscles) {
-    m.curve = [];
-    for (let j = 0; j <= 48; j++) m.curve.push(motionLength(b, m, motionAngle(mv, j / 48)));
     m.L0 = m.curve[0];
     let s = m.curve.map((L) => 1 - L / m.L0);
     m.peak = Math.max(0.02, ...s.map(Math.abs));
@@ -7608,15 +7834,15 @@ function motionBuild(mv) {
   return b;
 }
 var mvM = new Matrix4();
-function motionLength(b, m, deg) {
-  if (m.sec) motionMatrix(b.ax2, deg * b.k2, mvM);
-  else motionMatrix(b.ax, deg, mvM);
-  let [e1, e2] = m.ends;
-  mvV.copy(e1);
-  mvW.copy(e2);
-  if (m.distalEnds[0]) mvV.applyMatrix4(mvM);
-  if (m.distalEnds[1]) mvW.applyMatrix4(mvM);
-  return mvV.distanceTo(mvW);
+// Length of a muscle in a pose: the sum of the pieces of its path (one straight line when only its two ends are known).
+function motionLength(m, F) {
+  let L = 0;
+  m.path.forEach((q, i) => {
+    motionAt(F, q.p, q.a, q.b, q.w, mvV);
+    if (i) L += mvV.distanceTo(mvW);
+    mvW.copy(mvV);
+  });
+  return L;
 }
 // Angle along the timeline: from -> to over the first phase, held over the second, back over the last (smoothstep easing).
 function motionAngle(mv, t) {
@@ -7629,12 +7855,12 @@ function motionAngle(mv, t) {
 }
 function motionAttributes(b) {
   let n = Math.max(...chunks.map((c) => c.pos.length / 3));
-  if (!motionZero || motionZero.count < n) motionZero = new BufferAttribute(new Uint8Array(n * 2), 2, true);
+  if (!motionZero || motionZero.count < n) motionZero = new BufferAttribute(new Uint8Array(n * 4), 4, true);
   for (let c of chunks) {
     let w = b && b.weights.get(c),
       a = motionZero;
     if (w) {
-      if (!c.mvwAttr) c.mvwAttr = new BufferAttribute(new Uint8Array(w.length), 2, true);
+      if (!c.mvwAttr) c.mvwAttr = new BufferAttribute(new Uint8Array(w.length), 4, true);
       c.mvwAttr.array.set(w);
       c.mvwAttr.needsUpdate = true;
       a = c.mvwAttr;
@@ -7647,23 +7873,49 @@ function motionAttributes(b) {
     for (let s of c.structs) if (s.meshes.length) s.meshes[0].frustumCulled = !b;
   }
 }
-// Picking while a segment is turned: the structures that mostly move are hit with the ray taken back into their rest frame.
+// Picking while segments are turned: a rigid structure is hit in its rest frame (the ray goes through the inverse of its frame, the
+// hit comes back); one that bends is skinned on the CPU, once per position of the timeline, and hit triangle by triangle.
 function motionIntersect(list) {
-  if (!motion.ready || !motion.b) return raycaster.intersectObjects(list, false);
-  // Turned structures are hit-tested in their rest frame: the ray goes through the inverse rotation, the hit comes back.
-  let groups = [[], [], []],
+  let b = motion.ready && motion.b;
+  if (!b) return raycaster.intersectObjects(list, false);
+  let F = motionU.mvM.value,
     ray = raycaster.ray.clone(),
-    hits = [];
-  for (let m of list) groups[m.userData.st.mvMean > 0.5 ? (motion.b.secSet.has(m.userData.st) ? 2 : 1) : 0].push(m);
-  [null, motionU.mvR.value, motionU.mvR2.value].forEach((R, k) => {
-    if (!groups[k].length) return;
-    raycaster.ray.copy(ray);
-    if (R) raycaster.ray.applyMatrix4(R.clone().invert());
-    for (let h of raycaster.intersectObjects(groups[k], false)) {
-      if (R) h.point.applyMatrix4(R);
+    hits = [],
+    rigid = new Map(),
+    p = [new Vector3(), new Vector3(), new Vector3()];
+  if (b.bentAt !== motion.t) Object.assign(b, { bent: new Map(), bentAt: motion.t });
+  for (let o of list) {
+    let st = o.userData.st,
+      A = b.weights.get(st.chunk),
+      f = motionRigid(st, A);
+    if (f >= 0) {
+      if (!rigid.has(f)) rigid.set(f, []);
+      rigid.get(f).push(o);
+      continue;
+    }
+    let c = b.bent.get(st),
+      ix = st.chunk.all;
+    if (!c) {
+      b.bent.set(st, (c = { box: new Box3(), P: new Float32Array((st.v1 - st.v0) * 3) }));
+      for (let v = st.v0; v < st.v1; v++) {
+        motionAt(F, mvW.fromArray(st.chunk.pos, v * 3), A[v * 4 + 2], A[v * 4 + 3], A[v * 4] / 255, mvV).toArray(c.P, (v - st.v0) * 3);
+        c.box.expandByPoint(mvV);
+      }
+    }
+    if (!ray.intersectsBox(c.box)) continue;
+    for (let i = st.i0; i < st.i1; i += 3) {
+      for (let j = 0; j < 3; j++) p[j].fromArray(c.P, (ix[i + j] - st.v0) * 3);
+      if (ray.intersectTriangle(p[0], p[1], p[2], true, mvV)) hits.push({ object: o, point: mvV.clone(), distance: mvV.distanceTo(ray.origin), face: null });
+    }
+  }
+  for (let [f, objs] of rigid) {
+    let R = new Matrix4().set(...F.subarray(f * 12, f * 12 + 12), 0, 0, 0, 1);
+    raycaster.ray.copy(ray).applyMatrix4(R.clone().invert());
+    for (let h of raycaster.intersectObjects(objs, false)) {
+      h.point.applyMatrix4(R);
       hits.push(h);
     }
-  });
+  }
   raycaster.ray.copy(ray);
   return hits.sort((a, c) => a.distance - c.distance);
 }
@@ -7672,6 +7924,7 @@ function motionFrame(imm) {
   if (!b) return;
   let d = b.ax.d.clone(),
     dir = Math.abs(d.y) > 0.7 ? new Vector3(0, 0.15, 1) : d.multiplyScalar(d.x < 0 ? -1 : 1).add(new Vector3(0, 0.15, 0.45));
+  if (b.mv.vue) dir.fromArray(b.mv.vue);
   flyTo(b.ax.o.clone(), b.radius * 1.15, dir.normalize());
   if (imm && cameraTween) cameraTween.t0 = -1e9;
 }
@@ -7703,22 +7956,16 @@ async function enterMotion(opts = {}) {
   updateHiddenChip();
   viewOffset = -1;
   try {
-    motion.defs = (await motionLoad()).mouvements;
+    let data = await motionLoad();
+    motion.defs = data.mouvements;
+    motion.lists = { ...data.listes, ...data.listesRegions };
+    motion.zones = data.zones;
   } catch {
     toast("Les mouvements n'ont pas pu être chargés.");
     return leaveMotion();
   }
   if (!motion.on) return;
-  $("#mvNote").textContent =
-    "Angles et raccourcissements calculés sur un modèle simplifié (axe fixe, muscle en ligne droite de l'origine à la terminaison).";
-  let list = $("#mvList");
-  list.textContent = "";
-  for (let mv of motion.defs) {
-    let c = createEl("button", "chip", mv.fr);
-    c.dataset.id = mv.id;
-    c.onclick = () => motionSelect(mv.id);
-    list.append(c);
-  }
+  motionMenuBuild(motion.zones);
   setMotionDefine(true);
   if (opts.quiz) motionQuizStart();
   else await motionSelect(opts.id || motion.defs[0].id);
@@ -7730,8 +7977,7 @@ function leaveMotion() {
   Object.assign(motion, { on: false, ready: false, playing: false, quiz: null, card: null, b: null, mv: null });
   clearTimeout(q && q.timer);
   motionKeep = null;
-  motionU.mvR.value.identity();
-  motionU.mvR2.value.identity();
+  motionU.mvM.value.fill(0);
   motionU.mvC.value.fill(0);
   motionAttributes(null);
   setMotionDefine(false);
@@ -7758,13 +8004,10 @@ async function motionSelect(id, opts = {}) {
   motion.ready = false;
   motion.playing = false;
   motion.card = null;
-  for (let c of $("#mvList").children) c.setAttribute("aria-pressed", c.dataset.id === id);
-  $("#mvList [aria-pressed=true]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  for (let c of $("#mvList").querySelectorAll(".chip")) c.setAttribute("aria-pressed", c.dataset.id === id);
+  motionMenu(false);
   let need = new Set(["skeletal", "muscular"]);
-  for (let sid of mv.os) {
-    let s = structById.get(sid);
-    if (s) need.add(layers[s.sys].key);
-  }
+  for (let s of motionBones(mv)) need.add(layers[s.sys].key);
   let pending = layers.filter((r) => need.has(r.key) && r.state !== "on");
   if (pending.length) toast(`Chargement : ${pending.map((r) => r.fr).join(", ")}…`, 6e4);
   try {
@@ -7775,7 +8018,11 @@ async function motionSelect(id, opts = {}) {
   }
   toast("");
   if (!motion.on || motion.mv !== mv) return;
+  // The skinning of a chain takes a second or more on a phone, once per movement.
+  if (mv.segments && !motion.cache.has(mv.id + ":" + chunks.length)) toast("Préparation du mouvement…", 6e4);
   await new Promise((r) => setTimeout(r, 30));
+  // Left, or another movement picked, during the wait: nothing of this one may stay in the shaders.
+  if (!motion.on || motion.mv !== mv) return toast("");
   let b;
   try {
     b = motionBuild(mv);
@@ -7784,6 +8031,7 @@ async function motionSelect(id, opts = {}) {
     toast("Ce mouvement n'a pas pu être préparé.");
     return;
   }
+  toast("");
   motion.b = b;
   motionKeep = b.keep;
   setHighlight(null);
@@ -7809,16 +8057,16 @@ function motionSeek(t) {
   if (!b || !motion.ready) return;
   motion.t = Math.min(1, Math.max(0, t));
   let deg = motionAngle(b.mv, motion.t);
-  motionMatrix(b.ax, deg, motionU.mvR.value);
-  motionMatrix(b.ax2, deg * b.k2, motionU.mvR2.value);
   let eps = 0.01,
     dA = motionAngle(b.mv, Math.min(1, motion.t + eps)),
     dB = motionAngle(b.mv, Math.max(0, motion.t - eps)),
-    span = Math.min(1, motion.t + eps) - Math.max(0, motion.t - eps);
+    span = Math.min(1, motion.t + eps) - Math.max(0, motion.t - eps),
+    [F, FA, FB] = [deg, dA, dB].map((a, j) => motionPose(b, a, b.F[j]));
+  motionU.mvM.value.set(F);
   for (let m of b.muscles) {
-    let L = motionLength(b, m, deg),
+    let L = motionLength(m, F),
       sh = 1 - L / m.L0,
-      rate = (motionLength(b, m, dA) - motionLength(b, m, dB)) / m.L0 / span;
+      rate = (motionLength(m, FA) - motionLength(m, FB)) / m.L0 / span;
     m.now = sh;
     m.state = Math.abs(rate) < 0.02 ? "maintient" : rate < 0 ? "se raccourcit" : "s'allonge";
     if (!motion.quiz) motionTint(m, 0.3 + 0.6 * Math.min(1, Math.max(0, sh) / m.peak));
@@ -7873,8 +8121,12 @@ function motionPanel() {
     mv = b.mv,
     main = $("#mvMain");
   main.textContent = "";
-  $("#mvList").hidden = false;
+  $("#mvPick").disabled = false;
   $("#mvTitle").textContent = mv.fr;
+  $("#mvZone").textContent = mv.zone;
+  $("#mvNote").textContent = mv.segments
+    ? "Angles et longueurs calculés sur un modèle simplifié (axes fixes, longueur suivie le long du muscle)."
+    : "Angles et raccourcissements calculés sur un modèle simplifié (axe fixe, muscle en ligne droite de l'origine à la terminaison).";
   let tl = createEl("div", "mvtl"),
     play = createEl("button", "iconb");
   play.id = "mvPlay";
@@ -7910,12 +8162,21 @@ function motionPanel() {
   main.append(tl);
   let rows = createEl("div", "mvrows");
   if (!b.muscles.length) rows.append(createEl("p", "hint", "Aucun muscle de ce mouvement n'est chargé."));
-  for (let m of b.muscles) {
+  // One row for the left and right muscles of a bilateral movement when both have the same role (or when the other one is in "aussi":
+  // left out on one side to uncover a deep muscle).
+  let other = (st) => st.id.replace(/[lr]$/, (e) => (e === "l" ? "r" : "l")),
+    twin = (m, x) => x.st.n === m.st.n && x.role === m.role;
+  b.rows = b.muscles.filter((m, i) => b.muscles.findIndex((x) => twin(m, x)) === i);
+  // Prime movers first: on a phone only six rows show without scrolling.
+  let rank = (m) => Object.keys(MV_ROLES).indexOf(m.role);
+  b.rows.sort((x, y) => rank(x) - rank(y));
+  for (let m of b.rows) {
     let r = createEl("button", "mvrow"),
       dot = createEl("span", "dot"),
-      nm = createEl("span", "mvname", displayName(m.st.n));
+      pair = b.muscles.filter((x) => twin(m, x)).length > 1 || (mv.bilateral && m.role !== "antagoniste" && mv.aussi?.includes(other(m.st))),
+      nm = createEl("span", "mvname", mv.bilateral && !pair ? structureLabel(m.st) : displayName(m.st.n));
     dot.style.setProperty("--c", MV_COLORS[m.role]);
-    nm.append(createEl("small", "", MV_ROLES[m.role]));
+    nm.append(createEl("small", "", MV_ROLES[m.role] + (pair ? " \xB7 des deux côtés" : "")));
     m.elState = createEl("span", "mvstate");
     m.elPct = createEl("span", "mvpct");
     m.elSpark = sparkline(m.curve, m.peak);
@@ -7931,10 +8192,10 @@ function motionPanelUpdate(deg) {
     a = $("#mvAngle"),
     seek = $("#mvSeek");
   if (!a || motion.card) return;
-  a.textContent = `${Math.round(deg)}\xB0`;
-  a.title = `${b.mv.articulation} : ${Math.round(deg)}\xB0`;
+  a.textContent = `${Math.round(deg)}${b.mv.unite || "\xB0"}`;
+  a.title = `${b.mv.articulation} : ${a.textContent}`;
   if (document.activeElement !== seek) seek.value = Math.round(motion.t * 1000);
-  for (let m of b.muscles) {
+  for (let m of b.rows) {
     let p = Math.round(m.now * 100);
     if (m.elState.textContent !== m.state) {
       m.elState.textContent = m.state;
@@ -7947,10 +8208,13 @@ function motionPanelUpdate(deg) {
   }
 }
 // The movements a muscle takes part in, by role.
+// "aussi": muscles that also do the movement but are not coloured in it (hidden, or the model gives them no shortening).
 function motionRolesOf(st) {
   let out = [];
-  for (let mv of motion.defs || [])
+  for (let mv of motion.defs || []) {
     for (let r of ["moteur", "synergiste", "antagoniste"]) if (mv[r + "s"].includes(st.id)) out.push([mv, r]);
+    if (mv.aussi?.includes(st.id)) out.push([mv, "aussi"]);
+  }
   return out;
 }
 // Card of a touched muscle: what movements it does (moteur / aide), its fiche; « Retour » goes back to the movement.
@@ -7974,7 +8238,12 @@ function motionCard(st) {
     }
     h.append(l);
   }
-  let f = facts.muscles[en] || facts.muscles[en.replace(/^\((.*)\)$/, "$1")];
+  let f = facts.muscles[en] || facts.muscles[en.replace(/^\((.*)\)$/, "$1")],
+    box = createEl("div", "fiche"),
+    factsTitle = createEl("h4");
+  factsTitle.hidden = true;
+  h.append(box, factsTitle);
+  showFiche(box, [layers[st.sys]], en, "h4", f && factsTitle);
   if (f) {
     let dl = createEl("dl");
     for (let [k, lab] of [
@@ -7984,7 +8253,7 @@ function motionCard(st) {
       ["n", "Innervation"],
     ])
       if (f[k]) dl.append(createEl("dt", "", lab), createEl("dd", "", [].concat(f[k]).join(" ; ")));
-    h.append(dl, createEl("p", "en", "Fiche rédigée en anglais dans les données sources."));
+    h.append(dl);
   }
   let back = createEl("button", "btn", "Retour au mouvement");
   back.onclick = () => {
@@ -7999,12 +8268,467 @@ function motionCard(st) {
   viewOffset = -1;
   requestRender();
 }
+// Menu of the movements: the title of the panel unfolds it, in place of the panel. One fold per body region (data.zones, in their
+// order), one open at a time, so that forty movements stay within reach of a thumb.
+function motionMenuBuild(zones) {
+  let list = $("#mvList");
+  list.textContent = "";
+  for (let z of zones) {
+    let defs = motion.defs.filter((d) => d.zone === z),
+      fold = createEl("details"),
+      head = createEl("summary", "", z),
+      box = createEl("div", "mvzone");
+    if (!defs.length) continue;
+    fold.name = "mvzone";
+    head.append(createEl("small", "", defs.length));
+    for (let mv of defs) {
+      let c = createEl("button", "chip", mv.fr);
+      c.dataset.id = mv.id;
+      c.onclick = () => motionSelect(mv.id);
+      box.append(c);
+    }
+    fold.append(head, box);
+    list.append(fold);
+  }
+  $("#mvPick").onclick = () => motionMenu($("#mvList").hidden);
+}
+function motionMenu(open) {
+  let list = $("#mvList");
+  list.hidden = !open;
+  $("#mvPick").setAttribute("aria-expanded", open);
+  if (open) {
+    let c = list.querySelector("[aria-pressed=true]");
+    for (let d of list.children) d.open = d.contains(c);
+    c?.scrollIntoView({ block: "nearest" });
+  }
+  viewOffset = -1;
+}
 // Tap on the 3D view in the mode.
 function motionTap(st) {
   if (!motion.ready) return;
   if (motion.quiz) return motionQuizTap(st);
   if (st && layers[st.sys].key === "muscular") motionCard(st);
   else if (motion.card) $("#mvMain .mvcard .btn")?.click();
+}
+
+// ---- Motion segments: movements of mouvements.json with "segments", where several pieces turn, each about its own axis and hung on
+// another (parent; by default the one before, 0 = the part that stays). Uses: a finger (three phalanges), the spine (each vertebra
+// takes a share, facteur), pronation (torsion: the twist is spread along the forearm), the scapula under the humerus, the mandible
+// (glisse: a slide in metres at full amplitude; debut: the angle at which a piece starts). A segment without bones only carries the
+// next one: two rotations at one joint, as the humerus that turns outwards while it rises.
+// A joint is cut into steps of at most 30 degrees, each a frame of mvM, so that a vertex halfway follows the arc instead of the chord
+// (no candy-wrapper twist, no tendon cutting the corner). The weights come from the distance to the bones of each segment (inverse
+// cube: a higher power tears the muscles that hang far between two bones, a lower one lets a finger drag its neighbours): flesh on a
+// bone follows it, flesh between two bones is shared, and two muscles side by side move alike, which keeps them from tearing or
+// crossing. A vertex is a position along the chain (0 = fixed, then each frame in turn), blended between the two frames around it.
+var MV_STEP = 30,
+  // Within about this distance the bones lead; beyond it, in a twist, flesh follows the height along the axis.
+  MV_TWIST_REACH = 0.006,
+  // In a chain, moving bones with less than this share of the weight do not move the flesh at all (nor do still bones hold it back): the
+  // place along the chain multiplies small shares, and a folding finger drew spikes out of the sheath of the next one.
+  MV_EDGE = 0.15;
+// Structures named by a list of "os": ids, a list of data.listes, or a bone group (without the right side unless bilateral).
+function motionBones(mv, os) {
+  let all = os || (mv.segments ? mv.segments.flatMap((s) => s.os) : mv.os);
+  return all.flatMap((id) => {
+    let s = structById.get(id);
+    if (s) return [s];
+    if (motion.lists && motion.lists[id]) return motionBones(mv, motion.lists[id]).filter((x) => x.side !== 2 || mv.bilateral);
+    let g = atlasIndex.groups.findIndex((x) => names[x[0]][0] === id);
+    return g < 0 ? [] : groupMembers(g).filter((x) => layers[x.sys].key === "skeletal" && (x.side !== 2 || mv.bilateral));
+  });
+}
+// [null, {bones, ax, k, start, glide, twist, parent, steps, first}…]: first = its first frame. The plain format (os, axe, and a
+// secondaire such as the patella) gives one or two segments of one step, both hung on the fixed part.
+function motionSegments(mv) {
+  let top = Math.max(...mv.amplitude.map(Math.abs)),
+    sec = mv.secondaire,
+    defs = mv.segments || [{ os: mv.os, axe: mv.axe }],
+    segs = [null];
+  defs.forEach((d, i) => {
+    segs.push({
+      bones: new Set(motionBones(mv, d.os).filter((s) => s.meshes.length)),
+      ax: motionAxis(d.axe),
+      k: d.facteur ?? 1,
+      start: d.debut || 0,
+      glide: d.glisse && new Vector3().fromArray(d.glisse),
+      ends: d.axe.de && [d.axe.de, d.axe.a].map((p) => new Vector3().fromArray(Array.isArray(p) ? p : motionLandmark(p).p)),
+      twist: d.torsion,
+      flesh: d.chair,
+      direct: d.direct,
+      parent: d.parent ?? i,
+      top,
+      M: new Matrix4(),
+    });
+  });
+  if (sec) {
+    let { o, d } = segs[1].ax,
+      bones = new Set(motionBones(mv, sec.os));
+    bones.forEach((s) => segs[1].bones.delete(s));
+    segs.push({ ...segs[1], bones, ax: { o: o.clone().add(new Vector3().fromArray(sec.decalage || [0, 0, 0])), d }, k: sec.facteur, M: new Matrix4() });
+  }
+  for (let step = MV_STEP, n = 1e9; n > MV_FRAMES; step *= 1.2) {
+    n = 1;
+    for (let s of segs.slice(1)) {
+      s.first = n;
+      s.steps = mv.segments ? Math.max(1, Math.ceil((Math.abs(s.k) * (top - s.start)) / step)) : 1;
+      n += s.steps;
+    }
+  }
+  return segs;
+}
+// Frames of the movement at an angle, 3 rows of 4 each, into F.
+function motionPose(b, deg, F) {
+  F.fill(0);
+  F[0] = F[5] = F[10] = 1;
+  for (let s of b.segs) {
+    if (!s) continue;
+    let x = Math.max(0, Math.abs(deg) - s.start);
+    for (let n = 1; n <= s.steps; n++) {
+      motionMatrix(s.ax, (Math.sign(deg) * s.k * x * n) / s.steps, mvM);
+      let e = mvM.elements;
+      if (s.glide) s.glide.toArray().forEach((g, j) => (e[12 + j] += (g * x * n) / s.steps / (s.top - s.start)));
+      if (s.parent) mvM.premultiply(b.segs[s.parent].M);
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) F[(s.first + n - 1) * 12 + r * 4 + c] = e[c * 4 + r];
+    }
+    s.M.copy(mvM);
+  }
+  return F;
+}
+// Point p blended between frames i and j of F (what the vertex shader does).
+function motionAt(F, p, i, j, w, out) {
+  let { x, y, z } = p,
+    q = (r) => {
+      let a = i * 12 + r * 4,
+        c = j * 12 + r * 4;
+      return (1 - w) * (F[a] * x + F[a + 1] * y + F[a + 2] * z + F[a + 3]) + w * (F[c] * x + F[c + 1] * y + F[c + 2] * z + F[c + 3]);
+    };
+  return out.set(q(0), q(1), q(2));
+}
+// The frame of a structure that moves as one piece, -1 when it bends.
+function motionRigid(st, A) {
+  if (!A) return 0;
+  let at = (v) => (A[v * 4] === 0 ? A[v * 4 + 2] : A[v * 4] === 255 ? A[v * 4 + 3] : -1),
+    f = at(st.v0);
+  for (let v = st.v0 + 1; f >= 0 && v < st.v1; v++) if (at(v) !== f) f = -1;
+  return f;
+}
+// Nearest-vertex search in the bones of a list (kd-tree over a copy of their vertices, median splits in place). Returns the squared
+// distance to (x, y, z), or max when nothing is nearer. One vertex is kept per cell of 2 mm.
+function boneTree(list) {
+  let P = new Float32Array(list.reduce((n, s) => n + s.v1 - s.v0, 0) * 3),
+    box = unionBoxes(list),
+    cell = 0.002,
+    seen = new Set(),
+    o = 0,
+    swap = (i, j) => {
+      for (let k = 0; k < 3; k++) [P[i * 3 + k], P[j * 3 + k]] = [P[j * 3 + k], P[i * 3 + k]];
+    },
+    split = (l, r, a) => {
+      if (r - l < 8) return;
+      let m = (l + r) >> 1;
+      for (let lo = l, hi = r - 1; lo < hi; ) {
+        let p = P[((lo + hi) >> 1) * 3 + a],
+          i = lo,
+          j = hi;
+        while (i <= j) {
+          while (P[i * 3 + a] < p) i++;
+          while (P[j * 3 + a] > p) j--;
+          if (i <= j) swap(i++, j--);
+        }
+        if (m <= j) hi = j;
+        else if (m >= i) lo = i;
+        else break;
+      }
+      split(l, m, (a + 1) % 3);
+      split(m + 1, r, (a + 1) % 3);
+    },
+    q = [0, 0, 0],
+    best = 0,
+    test = (k) => {
+      let d = (P[k * 3] - q[0]) ** 2 + (P[k * 3 + 1] - q[1]) ** 2 + (P[k * 3 + 2] - q[2]) ** 2;
+      if (d < best) best = d;
+    },
+    find = (l, r, a) => {
+      if (r - l < 8) {
+        for (let k = l; k < r; k++) test(k);
+        return;
+      }
+      let m = (l + r) >> 1,
+        d = q[a] - P[m * 3 + a],
+        c = (a + 1) % 3;
+      test(m);
+      if (d < 0) find(l, m, c);
+      else find(m + 1, r, c);
+      if (d * d < best) d < 0 ? find(m + 1, r, c) : find(l, m, c);
+    };
+  for (let s of list)
+    for (let v = s.v0 * 3, A = s.chunk.pos; v < s.v1 * 3; v += 3) {
+      let k = (Math.floor((A[v] + 2) / cell) * 8192 + Math.floor((A[v + 1] + 2) / cell)) * 8192 + Math.floor((A[v + 2] + 2) / cell);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      for (let j = 0; j < 3; j++) P[o++] = A[v + j];
+    }
+  split(0, o / 3, 0);
+  return (x, y, z, max) => {
+    q[0] = x;
+    q[1] = y;
+    q[2] = z;
+    best = max;
+    if (box.distanceToPoint(mvV.set(x, y, z)) ** 2 < max) find(0, o / 3, 0);
+    return best;
+  };
+}
+// Structures named by ids, lists or groups: the flesh that rides one segment (chair) or stays with the body (fixes).
+var motionNamed = (list = []) =>
+  list.flatMap((id) => {
+    if (structById.get(id)) return [structById.get(id)];
+    if (motion.lists && motion.lists[id]) return motionNamed(motion.lists[id]);
+    return groupMembers(atlasIndex.groups.findIndex((g) => names[g[0]][0] === id)) || [];
+  });
+// Returns (structure, array) => writes weight and frames of its vertices into the array of its chunk.
+// Distances alone mislead where a moving bone glides over still ones, as the scapula over the ribs. chair and fixes settle the muscles
+// that belong to one side. direct, on a segment, adds a chain that skips its parents, for the flesh nearer to the still bones than to
+// those parents: through the frame of the clavicle, turned about the sternum, the flesh behind the ribs swung 5 cm aside.
+// tendus: muscles that touch only their two ends (sternocleidomastoid): each point goes from the body to the last segment by its place
+// between the ends, not by the vertebrae it passes. The half turn between C1 and C2 folded it in two.
+function motionSkin(segs, bones, keep, still, taut = []) {
+  let moving = segs.slice(1),
+    box = unionBoxes(moving.flatMap((s) => [...s.bones])).expandByScalar(0.1),
+    bends = (s) => layers[s.sys].key === "muscular" && s.box.intersectsBox(box),
+    // The still bones all along the muscles that bend, not only near the joint: without its humerus, brachioradialis followed a finger.
+    near = unionBoxes([...keep].filter(bends)).expandByScalar(0.03),
+    owner = new Map();
+  moving.forEach((s, i) => s.bones.forEach((b) => owner.set(b, i + 1)));
+  let rides = new Map([...owner, ...motionNamed(still).map((s) => [s, 0]), ...moving.flatMap((s, i) => motionNamed(s.flesh).map((x) => [x, i + 1]))]);
+  let trees = [boneTree(bones.filter((s) => !owner.has(s) && s.box.intersectsBox(near))), ...moving.map((s) => boneTree([...s.bones]))],
+    // One chain per last segment: the frames from the fixed part to it, and the place of each segment in them.
+    chains = moving
+      .map((s, i) => i + 1)
+      .filter((i) => !moving.some((s) => s.parent === i))
+      .flatMap((i) => {
+        // The segments from the body to i; from the direct one on, with those before it in skip.
+        let up = [];
+        for (let j = i; j; j = segs[j].parent) up.unshift(j);
+        let line = (cut) => {
+          let ids = up.slice(cut),
+            frames = [0],
+            place = new Map();
+          for (let j of ids) {
+            for (let n = cut && j === ids[0] ? segs[j].steps - 1 : 0; n < segs[j].steps; n++) frames.push(segs[j].first + n);
+            place.set(j, frames.length - 1);
+          }
+          return { ids, frames, place, skip: up.slice(0, cut) };
+        };
+        let cut = up.findIndex((j) => segs[j].direct);
+        return cut > 0 ? [line(0), line(cut)] : [line(0)];
+      }),
+    D = new Float64Array(segs.length),
+    W = new Float64Array(segs.length),
+    p = new Vector3(),
+    q = new Vector3(),
+    dir = new Vector3(),
+    last = 0,
+    min = 1e9,
+    pos = 0,
+    chain = chains[0],
+    // Place of a point along the chain: sets pos and chain.
+    field = (x, y, z) => {
+      // The nearest bone of the point before bounds the search: it is at most one step further.
+      min = (Math.sqrt(min) + q.set(x, y, z).distanceTo(p) + 1e-5) ** 2;
+      p.copy(q);
+      min = trees[last](x, y, z, min);
+      D.fill(Infinity);
+      D[last] = min;
+      // Beyond 6 times the nearest distance a segment weighs less than 1/200: the search stops there.
+      for (let i = 0; i < trees.length; i++)
+        if (i !== last) {
+          let d = trees[i](x, y, z, min * 36);
+          if (d < min * 36) D[i] = d;
+          if (d < min) [min, last] = [d, i];
+        }
+      for (let i = 0; i < D.length; i++) W[i] = 1 / (D[i] + 1e-6) ** 1.5;
+      if (chains.length > 1) {
+        let most = -1;
+        for (let k of chains) {
+          let s = k.ids.reduce((a, j) => a + W[j], 0),
+            w = k.skip.reduce((a, j) => a + W[j], 0);
+          // The chain that skips segments wins over the full one where they weigh less than what is at both its ends.
+          if (k.skip.length) s = w < Math.min(s, W[0]) ? (s + w) * 1.0001 : -1;
+          if (s > most) [most, chain] = [s, k];
+        }
+      }
+      let sum = 0,
+        fixed = W[0],
+        edge = chain.ids.length > 1 ? MV_EDGE : 0;
+      pos = 0;
+      for (let j of chain.ids) {
+        let { twist, ends, steps } = segs[j];
+        if (twist) {
+          // t: height along the axis. Each bone leads near its own joint only: the ulna at the elbow, the radius at the wrist.
+          dir.copy(ends[1]).sub(ends[0]);
+          let t = Math.min(1, Math.max(0, q.sub(ends[0]).dot(dir) / dir.lengthSq())),
+            a = 1 / MV_TWIST_REACH ** 3;
+          sum += a;
+          pos += a * (chain.place.get(j) - steps * (1 - t));
+          fixed *= 1 - t;
+          W[j] *= t;
+          edge = 0;
+        }
+        sum += W[j];
+        pos += W[j] * chain.place.get(j);
+      }
+      // Mean place among the moving bones, times their share against the still ones.
+      let share = sum / (sum + fixed);
+      pos = sum && (pos / sum) * Math.min(1, Math.max(0, (share - edge) / (1 - 2 * edge)));
+    },
+    // Dense meshes read the field on a grid instead (its nodes computed once, linear in between), a tenth of the smallest segment wide.
+    cell = Math.min(0.008, Math.max(0.0025, Math.min(...moving.filter((s) => s.bones.size).map((s) => unionBoxes([...s.bones]).getSize(q).length())) / 10)),
+    nodes = new Map(),
+    key = (i, j, k) => (i * 8192 + j) * 8192 + k,
+    onGrid = (x, y, z) => {
+      let g = [x, y, z].map((a) => (a + 2) / cell),
+        [i, j, k] = g.map(Math.floor),
+        [a, b, c] = [g[0] - i, g[1] - j, g[2] - k],
+        sum = 0,
+        same = null;
+      for (let h = 0; h < 8; h++) {
+        let [u, v, w] = [h & 1, (h >> 1) & 1, h >> 2],
+          id = key(i + u, j + v, k + w),
+          n = nodes.get(id);
+        if (!n) {
+          field((i + u) * cell - 2, (j + v) * cell - 2, (k + w) * cell - 2);
+          nodes.set(id, (n = [pos, chain]));
+        }
+        same ||= n[1];
+        // Between two chains (two fingers) there is nothing to interpolate.
+        if (n[1] !== same) return field(x, y, z);
+        sum += n[0] * (u ? a : 1 - a) * (v ? b : 1 - b) * (w ? c : 1 - c);
+      }
+      pos = sum;
+      chain = same;
+    };
+  let skin = (st, arr) => {
+    let P = st.chunk.pos,
+      own = rides.get(st);
+    if (taut.includes(st.id) && fAt[st.id]) {
+      let a = new Vector3().fromArray(fAt[st.id], 0),
+        d = new Vector3().fromArray(fAt[st.id], 4).sub(a),
+        end = segs[segs.length - 1];
+      for (let v = st.v0; v < st.v1; v++) {
+        let w = MathUtils.smoothstep(q.fromArray(P, v * 3).sub(a).dot(d) / d.lengthSq(), 0.05, 0.95);
+        arr.set([Math.round(w * 255), 0, 0, end.first + end.steps - 1], v * 4);
+      }
+      return;
+    }
+    if (own != null || !bends(st)) {
+      let f = own ? segs[own].first + segs[own].steps - 1 : 0;
+      for (let v = st.v0; v < st.v1; v++) arr.set([own ? 255 : 0, 0, 0, f], v * 4);
+      return;
+    }
+    let used = new Set();
+    for (let v = st.v0 * 3; v < st.v1 * 3; v += 3) used.add(key(...[0, 1, 2].map((j) => Math.floor((P[v + j] + 2) / cell))));
+    let place = st.v1 - st.v0 > 4 * used.size ? onGrid : field;
+    for (let v = st.v0; v < st.v1; v++) {
+      place(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]);
+      let i = Math.min(chain.frames.length - 2, Math.floor(pos));
+      arr[v * 4] = Math.round((pos - i) * 255);
+      arr[v * 4 + 2] = chain.frames[i];
+      arr[v * 4 + 3] = chain.frames[i + 1];
+    }
+  };
+  skin.trees = trees;
+  return skin;
+}
+// Where a muscle meets the bones: its vertex nearest to them. Of several trees, the first that it touches (4 mm), else the nearest.
+function motionTouch(st, trees) {
+  let P = st.chunk.pos,
+    best = 1e9,
+    out = null;
+  for (let near of trees) {
+    for (let v = st.v0; v < st.v1; v++) {
+      let d = near(P[v * 3], P[v * 3 + 1], P[v * 3 + 2], best);
+      if (d < best) {
+        best = d;
+        out = new Vector3().fromArray(P, v * 3);
+      }
+    }
+    if (best < 16e-6) break;
+  }
+  return out;
+}
+// Origin and insertion of a muscle in a movement with segments: the movement's own (those given as a point go into far as well), else
+// attach.json, else where it meets the last moving bone and its vertex farthest from there.
+function motionEnds(mv, st, bones, trees, far) {
+  let [org, ins] = ["origines", "terminaisons"].map((f, j) => {
+    let e = mv[f] && mv[f][st.id],
+      a = (fAt[st.id] || []).slice(j * 4, j * 4 + 3);
+    if (e && e.os && !e.vers) return motionTouch(st, [boneTree([structById.get(e.os)])]);
+    if (e) return (far[j] = motionEnd(e, bones));
+    return a[0] != null ? new Vector3().fromArray(a) : null;
+  });
+  ins ||= motionTouch(st, trees.slice(1).reverse());
+  return [org || muscleEnds(st, null, ins)[0], ins];
+}
+// Path of a muscle from its origin to its insertion, along its surface (shortest way over the mesh edges, a point kept every 6 mm or
+// more): it bends with the tendon at each joint, so an extensor over the back of a joint lengthens, which a straight line would not
+// show. Points {p, a, b, w} with their skinning. If the mesh is in several pieces, the way jumps between them.
+function motionPath(st, [from, to], arr) {
+  let P = st.chunk.pos,
+    ix = st.chunk.all,
+    n = st.v1 - st.v0,
+    at = (v) => new Vector3().fromArray(P, (v + st.v0) * 3),
+    nearest = (p) => {
+      let b = 1e9,
+        out = 0;
+      for (let v = 0; v < n; v++) {
+        let d = p.distanceToSquared(mvV.fromArray(P, (v + st.v0) * 3));
+        if (d < b) [b, out] = [d, v];
+      }
+      return out;
+    },
+    cells = new Map(),
+    adj = Array.from({ length: n }, () => []),
+    link = (a, b) => a !== b && (adj[a].push(b), adj[b].push(a)),
+    cell = (v, h, f) => {
+      let [x, y, z] = [0, 1, 2].map((j) => Math.floor((P[(v + st.v0) * 3 + j] + 1.5) * 1e3 + (h & (1 << j) ? 0.5 : -0.5) * f));
+      return (x * 32768 + y) * 32768 + z;
+    };
+  for (let i = st.i0; i < st.i1; i++) link(ix[i] - st.v0, ix[(i - st.i0) % 3 === 2 ? i - 2 : i + 1] - st.v0);
+  // Seams, and the 0.4 mm step between flesh and tendon: vertices within half a millimetre are joined (cells of 1 mm).
+  for (let v = 0; v < n; v++) if (!cells.has(cell(v, 0, 0))) cells.set(cell(v, 0, 0), v);
+  for (let v = 0; v < n; v++) for (let h = 0; h < 8; h++) link(v, cells.get(cell(v, h, 1)) ?? v);
+  let s = nearest(from),
+    e = nearest(to),
+    dist = new Float64Array(n).fill(Infinity),
+    prev = new Int32Array(n).fill(-1),
+    // Buckets of 0.25 mm stand for the priority queue.
+    todo = [[s]];
+  dist[s] = 0;
+  let run = () => {
+    for (let k = 0; k < todo.length; k++)
+      for (let u of todo[k] || []) {
+        if (Math.floor(dist[u] * 4000) !== k) continue;
+        for (let v of adj[u]) {
+          let d = dist[u] + Math.hypot(P[(u + st.v0) * 3] - P[(v + st.v0) * 3], P[(u + st.v0) * 3 + 1] - P[(v + st.v0) * 3 + 1], P[(u + st.v0) * 3 + 2] - P[(v + st.v0) * 3 + 2]);
+          if (d >= dist[v]) continue;
+          dist[v] = d;
+          prev[v] = u;
+          (todo[Math.floor(d * 4000)] ||= []).push(v);
+        }
+      }
+  };
+  run();
+  let line = [];
+  if (dist[e] < Infinity) for (let v = e; v >= 0; v = prev[v]) line.unshift(v);
+  else line = [s, e];
+  let gap = Math.max(0.006, dist[e] < Infinity ? dist[e] / 40 : 0),
+    out = [];
+  line.forEach((v, i) => {
+    if (i && i < line.length - 1 && dist[v] - dist[out[out.length - 1]] < gap) return;
+    out.push(v);
+  });
+  return out.map((v) => ({ p: at(v), a: arr[(v + st.v0) * 4 + 2], b: arr[(v + st.v0) * 4 + 3], w: arr[(v + st.v0) * 4] / 255 }));
 }
 
 // ---- Quiz Mouvements (« Test me »): two kinds of question, alternated. « Touchez tous les muscles qui font ce mouvement »: the
@@ -8022,20 +8746,24 @@ async function motionQuizNext() {
   clearTimeout(q.timer);
   q.n++;
   q.kind = q.n % 2 ? "find" : "which";
-  q.lock = false;
+  // Locked while the next movement loads: the previous question is still on screen.
+  q.lock = true;
   q.errors = 0;
   q.found = new Set();
   q.bonus = new Set();
   let defs = motion.defs.filter((d) => d.moteurs.length);
-  q.mv = defs[Math.floor(Math.random() * defs.length)];
+  let mv = (q.mv = defs[Math.floor(Math.random() * defs.length)]);
   $("#mvTitle").textContent = "Quiz \xB7 Mouvements";
+  $("#mvZone").textContent = "";
   motionU.mvC.value.fill(0);
   await motionSelect(q.mv.id, { paused: true });
-  if (motion.quiz !== q) return;
+  // « Suivante » pressed again meanwhile: the later call asks the question.
+  if (motion.quiz !== q || q.mv !== mv || !motion.ready) return;
   let b = motion.b,
-    movers = b.muscles.filter((m) => m.role === "moteur");
+    movers = b.muscles.filter((m, i, all) => m.role === "moteur" && all.findIndex((x) => x.slot === m.slot) === i);
   if (!movers.length) return motionQuizNext();
   q.movers = movers;
+  q.lock = false;
   if (q.kind === "find") {
     motion.playing = true;
     motionSeek(0);
@@ -8051,8 +8779,8 @@ function motionQuizPanel() {
   let q = motion.quiz,
     main = $("#mvMain");
   main.textContent = "";
-  // The movement chips would give the answer away.
-  $("#mvList").hidden = true;
+  // The list of movements would give the answer away.
+  $("#mvPick").disabled = true;
   let top = createEl("div", "mvqtop");
   top.append(
     createEl("span", "", q.kind === "find" ? "Touchez les muscles" : "Quel mouvement ?"),
@@ -8076,9 +8804,11 @@ function motionQuizPanel() {
     main.append(btns);
     motionQuizCount();
   } else {
-    main.append(createEl("p", "mvprompt", `Quel mouvement fait ce muscle : ${displayName(q.target.st.n)} ?`));
-    let others = motion.defs.filter((d) => d !== q.mv && !motionRolesOf(q.target.st).some(([m]) => m === d));
-    let opts = shuffle([q.mv, ...shuffle(others).slice(0, 3)]),
+    main.append(createEl("p", "mvprompt", `Quel mouvement fait ce muscle : ${q.mv.bilateral ? structureLabel(q.target.st) : displayName(q.target.st.n)} ?`));
+    let others = motion.defs.filter((d) => d !== q.mv && !d.discute?.includes(q.target.st.id) && !motionRolesOf(q.target.st).some(([m]) => m === d));
+    // Two wrong answers from the same region of the body: the eye against the hip would be no question at all.
+    let near = shuffle(others.filter((d) => d.zone === q.mv.zone)).slice(0, 2);
+    let opts = shuffle([q.mv, ...new Set([...near, ...shuffle(others)])].slice(0, 4)),
       box = createEl("div", "mvchoices");
     for (let d of opts) {
       let c = createEl("button", "btn", d.fr);
@@ -8119,6 +8849,8 @@ function motionQuizTap(st) {
   if (q.lock || q.kind !== "find" || !st) return;
   let m = motion.b.muscles.find((x) => x.st === st);
   if (m && m.role === "moteur") {
+    // The left and right muscles of a pair count as one.
+    m = q.movers.find((x) => x.slot === m.slot) || m;
     if (q.found.has(m)) return;
     q.found.add(m);
     motionTint(m, 0.85);
@@ -8131,9 +8863,13 @@ function motionQuizTap(st) {
       q.timer = setTimeout(motionQuizNext, 1600);
     }
   } else if (m && m.role === "synergiste") {
-    q.bonus.add(m);
+    q.bonus.add(m.slot);
     motionTint(m, 0.85);
     toast(`Bonus : ${displayName(st.n)} aide ce mouvement (synergiste).`, 1800);
+  } else if (q.mv.aussi?.includes(st.id)) {
+    toast(`${displayName(st.n)} y participe aussi, mais n'est pas compté ici.`, 2500);
+  } else if (q.mv.discute?.includes(st.id)) {
+    toast(`${displayName(st.n)} : rôle faible ou discuté, il n'est pas compté ici.`, 2500);
   } else {
     q.errors++;
     toast(`Non, ceci est : ${structureLabel(st)}`);
@@ -8141,6 +8877,707 @@ function motionQuizTap(st) {
   }
   motionQuizCount();
   requestRender();
+}
+
+// ---- Spaced repetition. Every answer to Localiser, Nommer and Fiches moves the structure in its Leitner box (leitner.js); one box per
+// structure name, whatever the question or the side. A structure is right in Localiser when it is found at the first touch, as for
+// the score; « Passer » without a touch is not an answer. The progress lives in this browser only (one localStorage key).
+var REVIEW_KEY = "atlas-revision",
+  reviewProgress = new Map(),
+  reviewToday = () => leitner.dayNumber(),
+  reviewCard = (n) => reviewProgress.get(names[n][0]);
+function reviewLoad() {
+  try {
+    reviewProgress = leitner.parse(localStorage.getItem(REVIEW_KEY), reviewToday()) || new Map();
+  } catch {}
+}
+function reviewSave() {
+  try {
+    localStorage.setItem(REVIEW_KEY, leitner.serialize(reviewProgress));
+  } catch {
+    if (!reviewSave.warned) toast("Ce navigateur refuse d'enregistrer la progression : elle sera perdue à la fermeture.", 5e3);
+    reviewSave.warned = true;
+  }
+}
+function reviewRecord(n, right) {
+  reviewProgress.set(names[n][0], leitner.answerCard(reviewCard(n), right, reviewToday()));
+  reviewSave();
+  // In a review session a mistake comes back a few questions later.
+  if (review.on && !right) review.queue = leitner.requeue(review.queue, review.cur);
+}
+reviewLoad();
+// Another tab of the atlas has saved: take its progress, so that this one does not write over it.
+addEventListener("storage", (e) => {
+  if (e.key === REVIEW_KEY || e.key === null) reviewLoad();
+});
+// A page the browser had put to sleep gets no such event. Not when saving fails: only the memory has the answers then.
+addEventListener("visibilitychange", () => document.hidden || reviewSave.warned || reviewLoad());
+
+// ---- Review of the day (« À revoir aujourd'hui »): the due structures of every chapter, REVIEW_DUE at a time, then REVIEW_NEW never asked
+// ones of the chapter chosen in the menu. The questions are those of the other quizzes (askQuestion, askFiche); the box picks the kind:
+// name it, then find it, then its fiche for a muscle that has one. The session is grouped by layer and only shows the layer of the
+// question, so a phone loads one at a time. Layers, hidden structures, undo stack, Estomper and camera come back at the end.
+var REVIEW_DUE = 20,
+  REVIEW_NEW = 5,
+  // Layers the chapter quizzes never show: a name that only exists there is not offered as new.
+  REVIEW_OUT = /^(regions|reference|fascia|insertions)$/,
+  review = { on: false, queue: [], cur: null, sys: -1, loading: false, saved: null },
+  reviewItems = null;
+// English name → {n, sys} for everything that can be asked, sys being the layer to show.
+function reviewIndex() {
+  // Opened before data/index.json has arrived: nothing yet, and nothing to remember.
+  if (!structures.length) return new Map();
+  if (!reviewItems) {
+    reviewItems = new Map();
+    let add = (n, sys) => reviewItems.has(names[n][0]) || reviewItems.set(names[n][0], { n, sys });
+    for (let s of structures) REVIEW_OUT.test(layers[s.sys].key) || add(s.n, s.sys);
+    for (let f of courseFiches)
+      add(
+        f.k,
+        layers.findIndex((l) => l.key === "muscular"),
+      );
+    for (let s of structures) add(s.n, s.sys);
+  }
+  return reviewItems;
+}
+// The askable structures of a chapter.
+function reviewOfTheme(t) {
+  return [...t.set].map((n) => reviewIndex().get(names[n][0])).filter((q) => q && !REVIEW_OUT.test(layers[q.sys].key));
+}
+function reviewDue() {
+  return leitner
+    .dueNames(reviewProgress, reviewToday())
+    .map((en) => reviewIndex().get(en))
+    .filter(Boolean);
+}
+function reviewFresh() {
+  let j = $("#qTheme").value;
+  return course && j !== "" ? reviewOfTheme(course.themes[+j]).filter((q) => !reviewCard(q.n)) : [];
+}
+function reviewLabel() {
+  if (!atlasIndex) return;
+  let due = reviewDue().length,
+    fresh = Math.min(REVIEW_NEW, reviewFresh().length),
+    some = `${fresh} nouvelle${fresh > 1 ? "s" : ""} du chapitre choisi`;
+  $("#qReview b").textContent = `À revoir aujourd'hui (${due})`;
+  $("#qReview small").textContent = due
+    ? `${due > REVIEW_DUE ? `Par séances de ${REVIEW_DUE}` : "Les structures dont la révision est due"}${fresh ? `, puis ${some}.` : ". Choisissez un chapitre pour en ajouter de nouvelles."}`
+    : fresh
+      ? `Rien à revoir : ${some}.`
+      : $("#qTheme").value === ""
+        ? "Rien à revoir. Choisissez un chapitre pour découvrir de nouvelles structures."
+        : "Rien à revoir, et tout ce chapitre a déjà été vu.";
+  $("#qReview").disabled = !due && !fresh;
+}
+// Leaves whatever is running before a study mode (review, cases, mastery), a chapter quiz still loading included.
+function studyEnter() {
+  closeOverlays();
+  leaveMotion();
+  leaveBrain();
+  quizAsk++;
+  if (quizState.on) quitQuiz();
+  else restoreQuizLayers();
+  toast("");
+}
+// State of the explorer before a study mode, put back by studyRestore.
+function studySave() {
+  let s = {
+    lay: layers.map((r) => r.on),
+    xr: layers.map((r) => r.xray),
+    hid: new Set(structures.filter((x) => x.hidden)),
+    undo: undoStack.slice(),
+    fade: fadeOthers,
+    t: (cameraTween ? cameraTween.toT : controls.target).clone(),
+    p: (cameraTween ? cameraTween.toP : camera.position).clone(),
+  };
+  deselect();
+  dissecting = false;
+  $("#tDissect").setAttribute("aria-pressed", "false");
+  fadeOthers = false;
+  for (let x of structures) x.hidden = false;
+  for (let r of layers) r.xray = false;
+  undoStack.length = 0;
+  $("#tools").hidden = true;
+  $("#bar").hidden = true;
+  markAllChunksDirty();
+  updateHiddenChip();
+  return s;
+}
+function studyRestore(s) {
+  setHighlight(null);
+  for (let x of structures) x.hidden = s.hid.has(x);
+  undoStack.length = 0;
+  undoStack.push(...s.undo);
+  fadeOthers = s.fade;
+  layers.forEach((r, j) => {
+    r.xray = s.xr[j];
+    if (r.on !== s.lay[j]) setLayer(r, s.lay[j]).catch(() => {});
+  });
+  $("#tools").hidden = false;
+  $("#bar").hidden = false;
+  markAllChunksDirty();
+  updateHiddenChip();
+  viewOffset = -1;
+  camGo(s.t, s.p);
+}
+function reviewFill() {
+  // Layers already loaded first, one layer after the other, the same kind of question in a row.
+  let byLayer = (a, b) =>
+    (layers[b.sys].state === "on") - (layers[a.sys].state === "on") || a.sys - b.sys || reviewKind(a).localeCompare(reviewKind(b));
+  review.queue = [...reviewDue().slice(0, REVIEW_DUE).sort(byLayer), ...shuffle(reviewFresh()).slice(0, REVIEW_NEW).sort(byLayer)];
+}
+function reviewKind(q, shown = structures.some((s) => s.n === q.n)) {
+  let kinds = [...(shown ? ["name", "find"] : []), ...(courseFiches.some((f) => f.k === q.n) ? ["fiche"] : [])],
+    c = reviewCard(q.n);
+  return kinds.length ? kinds[(c ? c[0] : 0) % kinds.length] : "";
+}
+function startReview() {
+  studyEnter();
+  Object.assign(review, { on: true, cur: null, sys: -1, loading: false, saved: studySave() });
+  Object.assign(quizState, { on: true, mode: "name", th: null, cur: null, score: 0, total: 0, lock: true });
+  reviewFill();
+  $("#quiz").hidden = false;
+  updateHiddenChip();
+  nextQuestion();
+}
+// Called by quitQuiz.
+function reviewEnd() {
+  let s = review.saved;
+  Object.assign(review, { on: false, queue: [], cur: null, saved: null });
+  $("#qSkip").hidden = false;
+  studyRestore(s);
+}
+async function reviewNext() {
+  clearTimeout(quizState.timer);
+  if (review.loading) return;
+  let q = review.queue.shift(),
+    saved = review.saved;
+  if (!q) return reviewSummary();
+  let l = layers[q.sys];
+  // The user may have switched the layer off or made it transparent in the layers panel: quizCandidates would find nothing to ask.
+  l.xray = false;
+  if (review.sys !== q.sys || !l.on) {
+    review.loading = quizState.lock = true;
+    quizState.cur = null;
+    fadeOthers = false;
+    setHighlight(null);
+    $("#quizChoices").textContent = "";
+    $("#quizPrompt").textContent = `Chargement : ${l.fr}\u2026`;
+    let ok = await Promise.all(layers.map((r) => setLayer(r, r === l))).then(
+      () => true,
+      () => false,
+    );
+    // Left, or left and started again, while the layer was loading.
+    if (review.saved !== saved) return;
+    review.loading = false;
+    review.sys = ok ? q.sys : -1;
+    if (!ok) {
+      review.queue = review.queue.filter((x) => x.sys !== q.sys);
+      return reviewNext();
+    }
+  }
+  let i = quizCandidates(),
+    t = i.find((u) => u[0].n === q.n),
+    mode = reviewKind(q, !!t);
+  if (!mode) return reviewNext();
+  review.cur = q;
+  quizState.mode = mode;
+  $("#quizMode").textContent =
+    `À revoir \xB7 ${{ find: "Localiser", name: "Nommer", fiche: "Fiche" }[mode]} \xB7 encore ${review.queue.length + 1}`;
+  $("#qSkip").hidden = false;
+  $("#qReveal").hidden = mode !== "find";
+  if (mode === "fiche") return askFiche(courseFiches, courseFiches.find((f) => f.k === q.n));
+  askQuestion(i, t);
+  // The last question, or its answer, may have zoomed on its structure: step back to look for the next one.
+  if (mode === "find") {
+    let r = unionBoxes(layers[q.sys].structs).getBoundingSphere(new Sphere()).radius;
+    if (r < 0.4) frameStructures(layers[q.sys].structs, 1);
+    else frameWholeBody();
+  }
+}
+function reviewSummary() {
+  let { score, total } = quizState,
+    left = reviewDue().length,
+    more = left || reviewFresh().length;
+  quizState.lock = true;
+  quizState.cur = null;
+  fadeOthers = false;
+  setHighlight(null);
+  markAllChunksDirty();
+  $("#quizMode").textContent = "À revoir";
+  $("#quizScore").textContent = "";
+  $("#qSkip").hidden = $("#qReveal").hidden = true;
+  let p = $("#quizPrompt"),
+    n = $("#quizChoices");
+  n.textContent = "";
+  p.textContent = total ? "Séance terminée" : "Aucune question n'a pu être posée";
+  p.append(
+    createEl(
+      "small",
+      "",
+      (total ? `${score} bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""} sur ${total}. ` : "") +
+        (left ? `Encore ${left} à revoir aujourd'hui.` : "Plus rien à revoir aujourd'hui."),
+    ),
+  );
+  if (!more) return;
+  let b = createEl("button", "btn", left ? "Continuer la révision" : "Continuer avec de nouvelles structures");
+  b.onclick = () => {
+    quizState.score = quizState.total = 0;
+    reviewFill();
+    nextQuestion();
+  };
+  n.append(b);
+}
+
+// ---- « Ma maîtrise »: progress per chapter (#progress), and a chapter seen in 3D with each structure painted by its level. Levels are told
+// apart by a pattern as well as a colour, the same in the legend (index.html, .lv0 to .lv3) and on the model: plain grey never asked,
+// orange stripes fragile, yellow dots in progress, green grid known; a touch gives the level in words. In the mode the chunks are drawn
+// with one plain material (masteryMat) that reads the level from the attribute lvl (one byte per vertex, deleted on leaving) and only the
+// structures of the chapter are shown (masteryKeep, a filter of isShown).
+var MASTERY_LEVELS = ["Jamais vu", "Fragile", "En cours", "Acquis"],
+  masteryKeep = null,
+  masterySaved = null,
+  masteryMaterial = null;
+function masteryMat() {
+  if (masteryMaterial) return masteryMaterial;
+  let m = (masteryMaterial = new MeshPhongMaterial({ side: DoubleSide, shininess: 20, specular: 0x222222 }));
+  m.onBeforeCompile = (t) => {
+    // The pattern is laid on the screen (its step is a fraction of the height of the view), so that it stays readable at any zoom.
+    t.vertexShader = t.vertexShader
+      .replace("#include <common>", "#include <common>\nattribute float lvl;\nvarying float vLvl;\nvarying vec4 vPat;")
+      .replace(
+        "#include <project_vertex>",
+        "#include <project_vertex>\nvLvl = lvl;\nvPat = vec4(gl_Position.x * projectionMatrix[1][1] / projectionMatrix[0][0], gl_Position.yzw);",
+      );
+    t.fragmentShader = t.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying float vLvl;\nvarying vec4 vPat;")
+      .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+{
+  vec2 p = vPat.xy / vPat.w * 45.0;
+  if (vLvl < 0.5) diffuseColor.rgb = ${fG("#7d8894")};
+  else if (vLvl < 1.5) diffuseColor.rgb = fract((p.x + p.y) * 0.6) < 0.45 ? ${fG("#5a1608")} : ${fG("#f26b3a")};
+  else if (vLvl < 2.5) diffuseColor.rgb = length(fract(p * 0.8) - 0.5) < 0.27 ? ${fG("#4a3300")} : ${fG("#f2c14e")};
+  else diffuseColor.rgb = min(fract(p.x * 0.7), fract(p.y * 0.7)) < 0.2 ? ${fG("#e9fff2")} : ${fG("#3aa874")};
+}`,
+      );
+  };
+  m.customProgramCacheKey = () => "maitrise1";
+  return m;
+}
+// How many of these structures are at each level.
+function masteryCount(items) {
+  let c = [0, 0, 0, 0];
+  for (let q of items) c[leitner.levelOf(reviewCard(q.n))]++;
+  return c;
+}
+var masteryWords = (c) =>
+  [`${c[3]} acquis`, `${c[2]} en cours`, `${c[1]} fragile${c[1] > 1 ? "s" : ""}`, `${c[0]} jamais vu${c[0] > 1 ? "s" : ""}`].join(" \xB7 ");
+// Fills #progress (ui.js opens it): one row per chapter.
+function masteryList() {
+  let box = $("#progList"),
+    group = "";
+  box.textContent = "";
+  $("#prExport").disabled = $("#prErase").disabled = !reviewProgress.size;
+  if (!course) return;
+  let seen = [...reviewProgress.keys()].filter((en) => reviewIndex().has(en)).length,
+    due = reviewDue().length;
+  $("#progSum").textContent = seen
+    ? `${seen} structure${seen > 1 ? "s" : ""} déjà interrogée${seen > 1 ? "s" : ""}, ${due} à revoir aujourd'hui. Touchez un chapitre pour le voir en 3D.`
+    : "Rien encore : répondez aux quiz Localiser, Nommer ou Fiches. Touchez un chapitre pour le voir en 3D.";
+  for (let t of course.themes) {
+    let items = reviewOfTheme(t);
+    if (!items.length) continue;
+    if (t.g !== group) box.append(createEl("h3", "", (group = t.g)));
+    let c = masteryCount(items),
+      b = createEl("button", "prow"),
+      bar = createEl("span", "pbar");
+    for (let k of [3, 2, 1, 0]) {
+      if (!c[k]) continue;
+      let s = createEl("span", "lv" + k);
+      s.style.flexGrow = c[k];
+      bar.append(s);
+    }
+    b.append(createEl("b", "", t.t), bar, createEl("small", "", masteryWords(c)));
+    b.onclick = () => enterMastery(t);
+    box.append(b);
+  }
+}
+async function enterMastery(t) {
+  $("#progress").hidden = true;
+  studyEnter();
+  let saved = (masterySaved = studySave()),
+    items = reviewOfTheme(t),
+    sys = new Set(items.map((q) => q.sys)),
+    need = layers.filter((r) => sys.has(r.i));
+  masteryKeep = new Set();
+  $("#maTitle").textContent = t.t;
+  $("#maLegend").textContent = "";
+  $("#maInfo").textContent = `Chargement : ${need.map((r) => r.fr).join(", ")}\u2026`;
+  $("#mastery").hidden = false;
+  viewOffset = -1;
+  try {
+    await Promise.all(layers.map((r) => setLayer(r, sys.has(r.i))));
+  } catch {
+    if (masterySaved === saved) leaveMastery();
+    return;
+  }
+  if (masterySaved !== saved) return;
+  let ns = new Set(items.map((q) => q.n));
+  masteryKeep = new Set(structures.filter((s) => ns.has(s.n) && sys.has(s.sys) && s.meshes.length));
+  for (let c of chunks) {
+    if (!sys.has(c.sys)) continue;
+    let a = new Uint8Array(c.pos.length / 3);
+    for (let s of c.structs) a.fill(leitner.levelOf(reviewCard(s.n)), s.v0, s.v1);
+    c.geo.setAttribute("lvl", new BufferAttribute(a, 1));
+  }
+  masteryCount(items).forEach((k, l) => {
+    let s = createEl("span", "malv");
+    s.append(createEl("span", "sw lv" + l), `${MASTERY_LEVELS[l]} \xB7 ${k}`);
+    $("#maLegend").append(s);
+  });
+  $("#maInfo").textContent = "Touchez une structure pour lire son nom et son niveau.";
+  viewOffset = -1;
+  markAllChunksDirty();
+  frameMastery();
+}
+function frameMastery() {
+  // The fit is on a sphere: closer on a portrait screen, where a limb or a whole body fills the height and not the width.
+  frameStructures([...masteryKeep], camera.aspect < 1 ? 0.8 : 1);
+}
+function masteryTap(st) {
+  setHighlight(st);
+  let p = $("#maInfo"),
+    c = st && reviewCard(st.n);
+  p.textContent = st ? "" : "Touchez une structure pour lire son nom et son niveau.";
+  if (st) {
+    let wait = c && c[1] - reviewToday();
+    p.append(
+      createEl("b", "", structureLabel(st)),
+      ` ${MASTERY_LEVELS[leitner.levelOf(c)]}` + (c ? (wait > 0 ? `, à revoir dans ${wait} jour${wait > 1 ? "s" : ""}` : ", à revoir aujourd'hui") : ""),
+    );
+  }
+  viewOffset = -1;
+  requestRender();
+}
+function leaveMastery() {
+  let s = masterySaved;
+  if (!s) return;
+  masterySaved = masteryKeep = null;
+  for (let c of chunks) c.geo.deleteAttribute("lvl");
+  $("#mastery").hidden = true;
+  studyRestore(s);
+}
+
+// ---- Export, import and erase the progress (#progress). It exists nowhere but in this browser: the exported file is the only copy, and
+// the way to another device. An import is merged (leitner.merge): for each structure the most recent card stays, nothing is lost.
+function progressExport() {
+  let a = createEl("a");
+  a.href = URL.createObjectURL(new Blob([leitner.serialize(reviewProgress)], { type: "application/json" }));
+  a.download = `atlas-progression-${new Date().toLocaleDateString("sv")}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
+}
+async function progressImport(file) {
+  let p = leitner.parse(await file.text().catch(() => ""), reviewToday());
+  for (let en of p ? [...p.keys()] : []) reviewIndex().has(en) || p.delete(en);
+  if (!p || !p.size) {
+    toast("Ce fichier ne contient pas de progression de l'atlas.", 4e3);
+    return;
+  }
+  leaveMastery();
+  toast(`Progression importée (${p.size} structure${p.size > 1 ? "s" : ""}) et fusionnée avec celle de cet appareil.`, 4e3);
+  reviewProgress = leitner.merge(reviewProgress, p);
+  reviewSave.warned = false;
+  reviewSave();
+  masteryList();
+}
+function progressErase() {
+  if (!confirm("Effacer toute votre progression sur cet appareil ? C'est définitif : exportez-la d'abord si vous voulez la garder.")) return;
+  leaveMastery();
+  reviewProgress = new Map();
+  try {
+    localStorage.removeItem(REVIEW_KEY);
+  } catch {}
+  masteryList();
+  toast("Progression effacée.");
+}
+
+// ---- Clinical cases (« Cas cliniques »: data/cas.json, made by outils/cas.mjs, fetched only when the quiz is opened). A case is a short
+// patient story, then one question: touch the damaged structure, or choose the deficit among four. Only the structures of the case are
+// shown (caseKeep, a filter of isShown), on the side of the case, and only their layers are loaded. The correction highlights the target,
+// turns the rest transparent (layer.xray, not « Estomper », which would hide the muscles and vessels around) and explains. It runs in the
+// quiz panel (quizState.mode "cas": score and lock are the quiz's own, « Passer » and « Montrer la réponse » too) and gives the explorer
+// back like the review (studySave). Nothing goes into the Leitner boxes.
+var CASE_THEMES = {
+    "membre-superieur": "Membre supérieur",
+    "membre-inferieur": "Membre inférieur",
+    tronc: "Tronc",
+    "tete-cou-neuro": "Tête, cou et neuro",
+  },
+  // token: changes at each screen, so that a loading that finishes late does nothing.
+  cases = { on: false, all: null, theme: "", deck: [], count: 0, cur: null, targets: [], done: false, token: 0, saved: null },
+  caseKeep = null;
+async function startCases() {
+  // studySave would note an atlas without layers, and give that back.
+  if (!structures.length) return toast("L'atlas se charge encore. Réessayez dans un instant.");
+  studyEnter();
+  let token = ++cases.token;
+  Object.assign(cases, { on: true, cur: null, targets: [], done: false, saved: studySave() });
+  Object.assign(quizState, { on: true, mode: "cas", th: null, cur: null, score: 0, total: 0, tries: 0, lock: true });
+  $("#quiz").classList.add("cas");
+  $("#quiz").hidden = false;
+  updateHiddenChip();
+  caseScreen("Cas cliniques", "Chargement des cas\u2026");
+  if (!cases.all) {
+    try {
+      let r = await fetch("data/cas.json");
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      cases.all = await r.json();
+    } catch {
+      if (token === cases.token) {
+        quitQuiz();
+        toast("Les cas cliniques n'ont pas pu être chargés.", 4e3);
+      }
+      return;
+    }
+  }
+  if (token === cases.token) caseMenu();
+}
+// Called by quitQuiz.
+function casesEnd() {
+  let s = cases.saved;
+  cases.token++;
+  Object.assign(cases, { on: false, deck: [], cur: null, targets: [], saved: null });
+  caseKeep = null;
+  $("#quiz").classList.remove("cas");
+  caseButtons(true, false);
+  studyRestore(s);
+}
+// The buttons under the panel: « Passer » reads « Suivant » once the case is corrected.
+function caseButtons(skip, reveal, next = false) {
+  let b = $("#qSkip");
+  b.hidden = !skip;
+  b.textContent = next ? "Suivant" : "Passer";
+  b.classList.toggle("primary", next);
+  $("#qReveal").hidden = !reveal;
+}
+// Empties the panel and writes its head: mode line and one or two paragraphs.
+function caseScreen(mode, ...lines) {
+  $("#quizMode").textContent = mode;
+  $("#quizScore").textContent = quizState.total ? `${quizState.score} / ${quizState.total}` : "";
+  $("#quizPrompt").textContent = "";
+  $("#quizPrompt").append(...lines.map((l, i) => l && createEl(i ? "span" : "b", "", l)).filter(Boolean));
+  $("#quizChoices").textContent = "";
+  $("#quiz").scrollTop = 0;
+  caseButtons(false, false);
+}
+function caseChoice(label, onclick) {
+  let b = createEl("button", "btn", label);
+  b.onclick = onclick;
+  $("#quizChoices").append(b);
+  return b;
+}
+// Nothing highlighted nor transparent.
+function caseClear() {
+  fadeOthers = false;
+  for (let r of layers) r.xray = false;
+  setHighlight(null);
+  markAllChunksDirty();
+}
+function caseMenu() {
+  cases.token++;
+  quizState.lock = true;
+  quizState.score = quizState.total = 0;
+  caseScreen("Cas cliniques", "Choisissez un thème", "Un patient, une question : touchez la structure lésée ou trouvez le déficit.");
+  let themes = [...new Set(cases.all.map((c) => c.theme))].sort(
+    (a, b) => Object.keys(CASE_THEMES).indexOf(a) - Object.keys(CASE_THEMES).indexOf(b),
+  );
+  for (let t of ["", ...themes]) {
+    let n = cases.all.filter((c) => !t || c.theme === t).length;
+    caseChoice(`${t ? CASE_THEMES[t] || t : "Tous les thèmes"} \xB7 ${n} cas`, () => caseStart(t));
+  }
+  viewOffset = -1;
+  requestRender();
+}
+function caseStart(theme) {
+  quizState.score = quizState.total = 0;
+  cases.theme = theme;
+  cases.deck = shuffle(cases.all.filter((c) => !theme || c.theme === theme));
+  cases.count = cases.deck.length;
+  caseNext();
+}
+// The structures of these names, in the layer the quizzes show them in, on the side of the case (median ones always).
+function caseStructures(list, side) {
+  let want = side === "l" ? 1 : side === "r" ? 2 : 0;
+  return list.flatMap((en) => {
+    let q = reviewIndex().get(en);
+    return q ? structsByEnglishName.get(en).filter((s) => s.sys === q.sys && (!want || !s.side || s.side === want)) : [];
+  });
+}
+async function caseNext() {
+  clearTimeout(quizState.timer);
+  let c = cases.deck.shift();
+  if (!c) return caseSummary();
+  let token = ++cases.token,
+    targets = caseStructures(c.cible, c.cote),
+    shown = [...targets, ...caseStructures(c.montre, c.cote)],
+    need = new Set(shown.map((s) => s.sys)),
+    mode = `Cas ${cases.count - cases.deck.length} sur ${cases.count} \xB7 ${c.titre}`;
+  Object.assign(cases, { cur: c, targets: [], done: false });
+  quizState.cur = null;
+  quizState.lock = true;
+  quizState.tries = 0;
+  caseClear();
+  caseScreen(mode, "", "Chargement\u2026");
+  try {
+    await Promise.all(layers.map((r) => setLayer(r, need.has(r.i))));
+  } catch {
+    if (token !== cases.token) return;
+    caseScreen(mode, "", "Les modèles de ce cas n'ont pas pu être chargés.");
+    caseButtons(true, false, true);
+    return;
+  }
+  if (token !== cases.token) return;
+  caseKeep = new Set(shown.filter((s) => s.meshes.length));
+  cases.targets = targets.filter((s) => s.meshes.length);
+  // Nothing to show or to touch: go on to the next one.
+  if (!cases.targets.length) return caseNext();
+  markAllChunksDirty();
+  caseScreen(mode, "", c.enonce);
+  $("#quizPrompt").append(createEl("strong", "", c.question));
+  quizState.cur = cases.targets;
+  quizState.lock = false;
+  caseButtons(true, !c.choix);
+  if (c.choix) {
+    // Shuffled: the place of the right answer in the file says nothing.
+    for (let k of shuffle([0, 1, 2, 3])) {
+      let b = caseChoice(c.choix[k], () => {
+        if (quizState.lock) return;
+        b.classList.add(k === c.bon ? "ok" : "bad");
+        caseAnswer(k === c.bon);
+      });
+      b.dataset.k = k;
+    }
+  }
+  viewOffset = -1;
+  updateViewOffset();
+  cases.dir = caseSide();
+  caseFrame();
+}
+// The side to look from at first: where the target shows best (a tendon from behind), with a handicap for the unusual sides, so that the
+// front stays the rule. Some vertices of the target are tested, with parallel rays.
+var CASE_SIDES = [
+  [0, 0, 1, 0],
+  [1, 0, 1, 0.15],
+  [-1, 0, 1, 0.15],
+  [1, 0, 0, 0.25],
+  [-1, 0, 0, 0.25],
+  [0, 0, -1, 0.25],
+  [1, 0, -1, 0.3],
+  [-1, 0, -1, 0.3],
+  [0, 1, 0.2, 0.45],
+  [0, -1, 0.2, 0.45],
+];
+function caseSide() {
+  let meshes = [...caseKeep].map((s) => s.meshes[0]),
+    pts = cases.targets.flatMap((s) => {
+      let P = s.chunk.pos,
+        step = Math.max(1, Math.floor((s.v1 - s.v0) / 16)),
+        out = [];
+      for (let v = s.v0; v < s.v1; v += step) out.push(new Vector3(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]));
+      return out;
+    }),
+    best = null,
+    most = -1;
+  for (let [x, y, z, handicap] of CASE_SIDES) {
+    let d = new Vector3(x, y, z).normalize(),
+      back = d.clone().negate(),
+      n = 0;
+    for (let p of pts) {
+      raycaster.set(p.clone().addScaledVector(d, 2), back);
+      let h = raycaster.intersectObjects(meshes, false)[0];
+      if (h && cases.targets.includes(h.object.userData.st)) n++;
+    }
+    n = n / pts.length - handicap;
+    if (n > most) {
+      most = n;
+      best = d;
+    }
+  }
+  return best;
+}
+// On a phone the panel hides the bottom of the view: step back until the framed sphere fits in what is left.
+function caseFrame() {
+  let w = canvas.clientWidth,
+    h = canvas.clientHeight,
+    k = Math.max(1, Math.min(w, h) / (w < 900 ? h - $("#quiz").offsetHeight : h));
+  if (cases.done) frameStructures(cases.targets, 1.3 * k);
+  else if (caseKeep) {
+    let s = unionBoxes([...caseKeep]).getBoundingSphere(new Sphere());
+    flyTo(s.center, s.radius * k, cases.dir.clone());
+  }
+  else frameWholeBody();
+}
+function caseTap(st, e) {
+  if (quizState.lock || cases.cur.choix) return;
+  if (cases.targets.includes(st) || caseNear(e)) return caseAnswer(!quizState.tries);
+  if (!st) return;
+  quizState.tries++;
+  toast(`Non, ceci est : ${structureLabel(st)}`);
+  if (quizState.tries >= 3) caseAnswer(null);
+}
+// A nerve runs a few pixels from its artery on a phone: a thin target visible under the finger counts, whatever was picked.
+function caseNear(e) {
+  if (e.pointerType === "mouse" || !THIN_LAYERS.has(layers[cases.targets[0].sys].key)) return false;
+  let meshes = [...caseKeep].map((s) => s.meshes[0]);
+  // Two circles of 4 and 8 pixels, and the centre first.
+  for (let k = 0; k < 17; k++) {
+    let a = (k * Math.PI) / 4,
+      r = 4 * Math.ceil(k / 8),
+      h = raycastAt(e.clientX + r * Math.cos(a), e.clientY + r * Math.sin(a), meshes);
+    if (h && cases.targets.includes(h.object.userData.st)) return true;
+  }
+  return false;
+}
+// right: true scores, false is a wrong choice or a target found after a mistake, null shows the answer.
+function caseAnswer(right) {
+  let c = cases.cur,
+    touched = !c.choix && right !== null;
+  cases.done = quizState.lock = true;
+  quizState.total++;
+  if (right) quizState.score++;
+  for (let r of layers) r.xray = [...caseKeep].some((s) => s.sys === r.i);
+  setHighlight(null, { members: new Set(cases.targets), sys: new Set(cases.targets.map((s) => s.sys)) });
+  markAllChunksDirty();
+  let verdict = right ? "Bonne réponse." : touched ? "Trouvé, après une erreur." : right === false ? "Ce n'est pas ça." : "Réponse.",
+    box = $("#quizChoices"),
+    picked = [...box.children].filter((b) => b.classList.contains("bad") || +b.dataset.k === c.bon);
+  for (let b of picked) if (+b.dataset.k === c.bon) b.classList.add("ok");
+  caseScreen($("#quizMode").textContent, verdict, [...new Set(cases.targets.map(structureLabel))].join(", "));
+  let story = createEl("details");
+  story.append(createEl("summary", "", "Relire l'énoncé"), createEl("p", "", c.enonce + " " + c.question));
+  box.append(...picked, createEl("p", "", c.explication), createEl("small", "", "Sources : " + c.sources.join(" ; ")), story);
+  caseButtons(true, false, true);
+  viewOffset = -1;
+  updateViewOffset();
+  caseFrame();
+}
+function caseSummary() {
+  let { score, total } = quizState;
+  cases.token++;
+  quizState.lock = true;
+  cases.done = false;
+  caseClear();
+  caseScreen(
+    "Cas cliniques",
+    "Série terminée",
+    `${score} bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""} sur ${total} \xB7 ${CASE_THEMES[cases.theme] || cases.theme || "tous les thèmes"}.`,
+  );
+  caseChoice("Recommencer cette série", () => caseStart(cases.theme));
+  caseChoice("Choisir un autre thème", caseMenu);
+  viewOffset = -1;
 }
 
 // ---- Startup: data files, structures, landmarks, search entries, window.atlas, skeleton.
@@ -8165,6 +9602,7 @@ async function main() {
   ]);
   atlasIndex = i;
   facts = t;
+  await addedMerge();
   names = i.names;
   initCourse(kc);
   i.systems.forEach((n, s) => {
@@ -8253,6 +9691,7 @@ async function main() {
   }
   searchEntries.sort((n, s) => n.f.localeCompare(s.f));
   buildLayerList();
+  reviewLabel();
   window.atlas = {
     QUALITY: quality,
     renderer: renderer,
@@ -8262,6 +9701,9 @@ async function main() {
     select: selectStructure,
     setSystem: setLayer,
     startQuiz: startQuiz,
+    quiz: quizState,
+    review: review,
+    cases: cases,
     startExam: startExam,
     finishExam: finishExam,
     exam: examState,
@@ -8284,6 +9726,9 @@ async function main() {
       enter: enterMotion,
       leave: leaveMotion,
       select: motionSelect,
+      // For outils/mouvements.mjs: frames of a movement at an angle, and the point p in them.
+      pose: (deg) => motionPose(motion.b, deg, new Float32Array(MV_FRAMES * 12)),
+      at: motionAt,
       // Stops playback, as dragging the slider does.
       seek: (t) => {
         motion.playing = false;

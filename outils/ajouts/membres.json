@@ -1,0 +1,385 @@
+{
+  "groupes": [{"id":"Posterior rami of sacral nerves", "fr":"Rameaux postérieurs des nerfs sacraux", "la":"Rami posteriores nervorum sacralium", "groupe":"Spinal nerves"}],
+  "ajouts": [
+    {
+      "id": "Lateral cord of brachial plexus",
+      "fr": "Faisceau latéral du plexus brachial",
+      "la": "Fasciculus lateralis plexus brachialis",
+      "alias": ["Faisceau antéro-latéral du plexus brachial"],
+      "couche": "nervous",
+      "groupe": "Infraclavicular part of brachial plexus",
+      "formes": [
+        {"tube":[[108,1401.2,-15], [113.5,1399.8,-14], [121.5,1391.8,-12.8], [127,1383.5,-14.6], [130.9,1374.4,-16]],"r":2.1}
+      ],
+      "fiche": {
+        "from": "Divisions antérieures des troncs supérieur (C5, C6) et moyen (C7)",
+        "course": "Naît derrière la clavicule, descend sur le côté latéral de l'artère axillaire et se termine sous le petit pectoral en donnant le nerf musculo-cutané et la racine latérale du nerf médian.",
+        "branches": ["Lateral pectoral nerve","Musculocutaneous nerve","Median nerve"],
+        "clinical": "Son atteinte réunit celle du nerf musculo-cutané (flexion du coude, bord latéral de l'avant-bras) et une partie de celle du nerf médian."
+      },
+      "mesure": {
+        "bouts": [[["Anterior division of superior trunk of brachial plexus","Anterior division of middle trunk of brachial plexus"],["Musculocutaneous nerve","Median nerve"]]],
+        "rapports": [
+          {"avec":"Axillary artery","cote":"lat","de":0.35,"a":0.95,"max":6},
+          {"avec":"Musculocutaneous nerve","de":0.9,"max":1},
+          {"avec":"Median nerve","de":0.9,"max":1},
+          {"avec":"Pectoralis minor muscle","cote":"post","max":6},
+          {"avec":"Lateral pectoral nerve","max":1}
+        ]
+      },
+      "note": "Le nerf médian du modèle se prolonge derrière l'artère axillaire jusqu'au faisceau postérieur (défaut d'origine) : sa partie qui part du faisceau latéral sert ici de racine latérale."
+    },
+    {
+      "id": "Medial cord of brachial plexus",
+      "fr": "Faisceau médial du plexus brachial",
+      "la": "Fasciculus medialis plexus brachialis",
+      "alias": ["Faisceau antéro-médial du plexus brachial"],
+      "couche": "nervous",
+      "groupe": "Infraclavicular part of brachial plexus",
+      "formes": [
+        {"tube":[[99.5,1400.4,-10.6], [106.5,1393.4,-8.8], [112.5,1386.3,-8.2], [118,1380.2,-8], [124,1373.8,-7.6], [128,1369.4,-7.4,2]],"r":2.4},
+        {"tube":[[126.5,1371.1,-7.5], [132.5,1368,-7.2], [138,1362.8,-7.2], [141.5,1357.3,-6.9]],"r":1.3}
+      ],
+      "fiche": {
+        "from": "Division antérieure du tronc inférieur (C8, T1)",
+        "course": "Descend sur le côté médial de l'artère axillaire, entre elle et la veine, et se termine en donnant le nerf ulnaire et la racine médiale du nerf médian, qui croise la face antérieure de l'artère.",
+        "branches": ["Medial pectoral nerve","Medial brachial cutaneous nerve","Medial antebrachial cutaneous nerve","Ulnar nerve","Median nerve"],
+        "clinical": "Son atteinte, comme celle du tronc inférieur, touche surtout les muscles de la main et la sensibilité du bord médial du membre."
+      },
+      "mesure": {
+        "bouts": [["Anterior division of inferior trunk of brachial plexus","Ulnar nerve"],["#0","Median nerve"]],
+        "traverse": ["Ulnar nerve","Medial brachial cutaneous nerve"],
+        "rapports": [
+          {"avec":"Axillary artery","cote":"med","de":0.2,"a":0.95,"max":6},
+          {"avec":"Axillary vein","cote":"post","max":4},
+          {"avec":"Medial antebrachial cutaneous nerve","max":2},
+          {"forme":1,"avec":["Axillary artery","Brachial artery"],"cote":"ant","max":4}
+        ]
+      },
+      "note": "Dans le modèle, les nerfs ulnaire et cutané médial du bras commencent dès la division antérieure du tronc inférieur : le faisceau les enveloppe jusqu'à sa fin."
+    },
+    {
+      "id": "Inferior gluteal nerve",
+      "fr": "Nerf glutéal inférieur",
+      "la": "Nervus gluteus inferior",
+      "alias": ["Nerf fessier inférieur"],
+      "couche": "nervous",
+      "groupe": "Sacral plexus",
+      "formes": [
+        {"tube":[[46.7,895.3,-40.7,1.2], [47.4,888,-42.7], [47.6,880,-46.5], [48.6,872.5,-54], [50.4,866.5,-60.5], [52.5,862,-68], [57,859,-75], [62.5,859,-81.5], [69,861,-86.5,1]],"r":1.4},
+        {"tube":[[52.5,862,-68], [55.5,867.5,-74], [61,876,-81], [67,884,-87.5]],"r":1},
+        {"tube":[[57,859,-75], [62,850,-77.5], [68.5,839,-79], [74,829,-78.5]],"r":1},
+        {"tube":[[52.5,862,-68], [52.5,853,-72], [51.5,842,-76.5], [50.5,830,-80]],"r":1}
+      ],
+      "fiche": {
+        "from": "Plexus sacral (L5, S1, S2)",
+        "course": "Sort du bassin par la grande ouverture sciatique, sous le muscle piriforme, en dedans du nerf sciatique et avec l'artère glutéale inférieure, puis se divise à la face profonde du grand fessier.",
+        "motor": "Grand fessier",
+        "muscles": ["Gluteus maximus muscle"],
+        "branches": "Rameaux pour le grand fessier ; le nerf cutané postérieur de la cuisse en naît souvent",
+        "clinical": "Son atteinte affaiblit l'extension de la hanche : difficulté à se relever d'un siège et à monter un escalier."
+      },
+      "mesure": {
+        "bouts": [["Sciatic nerve","Gluteus maximus muscle"],["#0","Gluteus maximus muscle"],["#0","Gluteus maximus muscle"],["#0","Gluteus maximus muscle"]],
+        "traverse": ["Gluteus maximus muscle"],
+        "rapports": [
+          {"avec":"Piriformis muscle","cote":"inf","de":0.3,"a":0.5,"max":5},
+          {"avec":"Sciatic nerve","cote":"med","de":0.3,"a":0.55,"max":5},
+          {"avec":"Inferior gluteal artery","max":4},
+          {"avec":"Posterior femoral cutaneous nerve","cote":"lat","de":0.15,"a":0.55,"max":7},
+          {"avec":"Sacrospinous ligament","max":12}
+        ]
+      }
+    },
+    {
+      "id": "Superior clunial nerves",
+      "fr": "Nerfs cluniaux supérieurs",
+      "la": "Nervi clunium superiores",
+      "alias": ["Rameaux cluniaux supérieurs","Superior cluneal nerves"],
+      "couche": "nervous",
+      "groupe": "Posterior rami of lumbar nerves",
+      "formes": [
+        {"tube":[[12.2,1100.8,-28.8], [18,1098,-35], [23,1092.5,-42.5], [23,1084,-52], [25,1074,-62], [30,1065,-67.5], [38,1055,-69], [47,1045,-69], [54,1036,-70], [65,1018.9,-74], [77.3,1003.3,-62.7], [88.3,984.1,-52.1], [98.2,966.2,-58], [107.2,948.4,-63.9], [114.3,929.6,-71.3], [118,911.7,-77.5]],"r":0.8},
+        {"tube":[[14.6,1068.6,-24.4], [20,1065.5,-33], [24,1059.5,-41.5], [24,1051,-50.5], [26,1043,-61.5], [31,1035,-67], [42,1024,-69], [53,1014,-73], [61.8,1003.2,-75.8], [72.6,988.4,-56.6], [81.1,971.1,-64.8], [89.4,953.2,-75.3], [96.2,934.1,-83.5], [101,913.4,-89.4]],"r":0.8},
+        {"tube":[[15.9,1036.3,-18.5], [21.5,1036,-28.5], [24.5,1036,-37.5], [24.5,1033.5,-46], [24.5,1028,-54], [26,1021,-62.5], [31,1012,-68], [40,1004.5,-70], [48,998,-73.5], [56,990,-79.2], [64.7,976.9,-74.1], [71.3,959.1,-80], [77.4,939.9,-88.8], [81.1,919.9,-98.5], [83,902.4,-105.1]],"r":0.8}
+      ],
+      "fiche": {
+        "from": "Rameaux postérieurs des nerfs lombaires L1 à L3",
+        "course": "Traversent les muscles érecteurs du rachis, en arrière du carré des lombes, puis le fascia thoraco-lombaire, croisent la crête iliaque à 7 ou 8 cm de la ligne médiane et descendent sous la peau de la fesse.",
+        "sensory": "Partie supérieure de la région glutéale, jusqu'au grand trochanter",
+        "clinical": "Leur compression au passage de la crête iliaque donne une douleur lombaire basse et fessière ; un prélèvement osseux sur la crête iliaque postérieure peut les léser."
+      },
+      "mesure": {
+        "bouts": [["Spinal ganglion",null],["Spinal ganglion",null],["Cauda equina",null]],
+        "traverse": ["Longissimus thoracis muscle","Iliocostalis lumborum muscle","Latissimus dorsi muscle","Multifidus lumborum muscle","Rotatores"],
+        "rapports": [
+          {"avec":"Hip bone","cote":"post","max":12},
+          {"forme":1,"avec":"Hip bone","max":8},
+          {"forme":2,"avec":"Hip bone","cote":"post","max":8},
+          {"forme":0,"avec":"Iliocostalis lumborum muscle","max":0},
+          {"forme":1,"avec":"Iliocostalis lumborum muscle","max":0},
+          {"forme":2,"avec":"Iliocostalis lumborum muscle","max":0},
+          {"forme":0,"avec":"Quadratus lumborum muscle","cote":"post","de":0.15,"a":0.4,"max":6},
+          {"forme":1,"avec":"Quadratus lumborum muscle","cote":"post","de":0.18,"a":0.36,"max":6},
+          {"forme":2,"avec":"Quadratus lumborum muscle","cote":"post","de":0.2,"a":0.4,"max":6},
+          {"forme":0,"avec":["Gluteus medius muscle","Gluteus maximus muscle"],"de":0.7,"max":6,"part":0.8},
+          {"forme":2,"avec":["Gluteus medius muscle","Gluteus maximus muscle"],"cote":"post","de":0.75,"max":6,"part":0.8}
+        ],
+        "separe": true
+      },
+      "note": "Le modèle n'a pas les rameaux postérieurs lombaires : les nerfs partent des ganglions spinaux L1, L2 et de la racine L3. Bouts libres sous la peau."
+    },
+    {
+      "id": "Middle clunial nerves",
+      "fr": "Nerfs cluniaux moyens",
+      "la": "Nervi clunium medii",
+      "alias": ["Rameaux cluniaux moyens","Middle cluneal nerves"],
+      "couche": "nervous",
+      "groupe": "Posterior rami of sacral nerves",
+      "formes": [
+        {"tube":[[22.2,942.5,-51.5], [23,945.5,-57], [25.5,944,-65], [31,938,-76], [38,930,-87], [46.6,920.2,-98.1], [56.6,909.9,-104.9], [66.2,901.6,-109], [73.6,894.7,-109.4]],"r":0.7},
+        {"tube":[[12.2,929.6,-69], [15,929.3,-70], [18.5,927.5,-73], [23,923,-77], [29,916,-85], [35.6,908.2,-99.5], [45.8,898.1,-106.3], [55.1,889.4,-111.5], [64.6,881.6,-112.2]],"r":0.7},
+        {"tube":[[12.4,908.2,-79.6], [17,907.3,-81.5], [22,903,-88], [29.8,895.4,-101.9], [38.9,886.3,-108.2], [47.2,877.5,-113.8], [55.9,869.5,-114.9]],"r":0.7}
+      ],
+      "fiche": {
+        "from": "Rameaux postérieurs des nerfs sacraux S1 à S3",
+        "course": "Sortent par les trous sacraux postérieurs, traversent l'origine du grand fessier et deviennent superficiels entre l'épine iliaque postéro-supérieure et le coccyx.",
+        "sensory": "Partie supéro-médiale de la région glutéale"
+      },
+      "mesure": {
+        "bouts": [["Cauda equina",null],["Cauda equina",null],["Cauda equina",null]],
+        "traverse": ["Gluteus maximus muscle","Iliocostalis lumborum muscle","Longissimus thoracis muscle","Rotatores"],
+        "separe": true,
+        "rapports": [
+          {"avec":"Sacrum","de":0,"a":0.35,"max":3},
+          {"forme":1,"avec":"Sacrum","de":0,"a":0.35,"max":3},
+          {"forme":2,"avec":"Sacrum","de":0,"a":0.4,"max":3},
+          {"avec":"Gluteus maximus muscle","cote":"post","de":0.6,"max":4,"part":1},
+          {"forme":1,"avec":"Gluteus maximus muscle","cote":"post","de":0.55,"max":4,"part":1},
+          {"forme":2,"avec":"Gluteus maximus muscle","cote":"post","de":0.5,"max":4,"part":0.9}
+        ]
+      },
+      "note": "Bouts libres sous la peau. Les muscles « Rotatores » du modèle remplissent la gouttière du multifide, que ces nerfs traversent."
+    },
+    {
+      "id": "Inferior clunial nerves",
+      "fr": "Nerfs cluniaux inférieurs",
+      "la": "Nervi clunium inferiores",
+      "alias": ["Rameaux cluniaux inférieurs","Inferior cluneal nerves"],
+      "couche": "nervous",
+      "groupe": "Sacral plexus",
+      "formes": [
+        {"tube":[[65.7,770.3,-63.2], [67,765.2,-64.8], [67.9,761.6,-68.4], [68,762.6,-72.8], [67.2,769.3,-74.6], [66.5,779.3,-79.1], [64.9,790.3,-87.1], [63.3,804.3,-97.3], [61.5,819.8,-104.9], [60.5,834.7,-109.6]],"r":0.8},
+        {"tube":[[61.2,777.2,-61.9], [56.5,774.5,-65], [52,775,-70.5], [48.9,781.2,-79.1], [45.3,790.2,-85.6], [42,802,-93.6], [39.3,816,-100.5], [37.3,828.7,-104.4]],"r":0.7},
+        {"tube":[[70,763.8,-64.8], [75.3,759.3,-65.6], [80.3,757.6,-66.6], [84,760,-68.8], [85.9,768.4,-71.1], [87.4,778.1,-75.4], [88.4,787.1,-80.2], [88.9,801.8,-87.3], [89.5,816.7,-94]],"r":0.7}
+      ],
+      "fiche": {
+        "from": "Nerf cutané postérieur de la cuisse (S1 à S3) : ce sont donc des branches de rameaux antérieurs, contrairement aux autres nerfs cluniaux",
+        "course": "Se détachent sous le grand fessier, contournent son bord inférieur et remontent sous la peau.",
+        "sensory": "Moitié inférieure de la région glutéale"
+      },
+      "mesure": {
+        "bouts": [["Posterior femoral cutaneous nerve",null],["Posterior femoral cutaneous nerve",null],["Posterior femoral cutaneous nerve",null]],
+        "rapports": [
+          {"avec":"Gluteus maximus muscle","cote":"inf","de":0,"a":0.25,"max":6},
+          {"avec":"Gluteus maximus muscle","cote":"post","de":0.35,"max":4,"part":1},
+          {"forme":1,"avec":"Gluteus maximus muscle","cote":"post","de":0.4,"max":4,"part":1},
+          {"forme":2,"avec":"Gluteus maximus muscle","cote":"post","de":0.4,"max":4,"part":1}
+        ],
+        "angle_max": 60,
+        "separe": true
+      },
+      "note": "Bouts libres sous la peau."
+    },
+    {
+      "id": "Lateral sural cutaneous nerve",
+      "fr": "Nerf cutané sural latéral",
+      "la": "Nervus cutaneus surae lateralis",
+      "couche": "nervous",
+      "groupe": "Sacral plexus",
+      "formes": [
+        {"tube":[[88.8,497.5,-51.3], [92.3,487,-57.5], [96.5,475,-66.5], [98.3,458,-75.3], [107.3,435,-83], [115.3,410,-88.8], [122.9,385,-93.2], [126,360,-94.7], [127.9,335,-95.1], [126.9,310,-93.2], [124.5,285,-90.6], [118.6,260,-86.4], [111.5,235,-81.4], [105.6,210,-77.3]],"r":0.9},
+        {"tube":[[115.3,410,-88.8], [117.1,395,-94.1], [115.6,375,-100.3], [113.2,350,-103.8], [111.4,325,-105.5], [108.7,300,-104], [105.7,275,-99.7]],"r":0.6}
+      ],
+      "fiche": {
+        "from": "Nerf fibulaire commun, dans la fosse poplitée",
+        "course": "Descend sur le chef latéral du gastrocnémien, traverse le fascia et se ramifie sous la peau.",
+        "sensory": "Face postéro-latérale de la jambe, sur ses deux tiers supérieurs"
+      },
+      "mesure": {
+        "bouts": [["Common fibular nerve",null],["#0",null]],
+        "rapports": [
+          {"avec":"Lateral head of gastrocnemius","cote":"post","de":0.05,"a":0.5,"max":5},
+          {"avec":"Crural fascia","de":0.25,"max":2,"part":0.95}
+        ]
+      },
+      "note": "Bouts libres sous la peau."
+    },
+    {
+      "id": "Perineal nerve",
+      "fr": "Nerf périnéal",
+      "la": "Nervus perinealis",
+      "alias": ["Nerfs scrotaux postérieurs","Nervi perineales"],
+      "couche": "nervous",
+      "groupe": "Sacral plexus",
+      "formes": [
+        {"tube":[[31.3,829.8,-46.3], [31.6,824,-42.5], [29.5,815.5,-37.5], [22.5,807.3,-31.5], [13.8,798.5,-22.5], [11.6,794.5,-11], [10.8,790.5,2], [9.8,785,14], [8.5,778,24]],"r":0.8},
+        {"tube":[[13.8,798.5,-22.5], [10.2,792.5,-13], [7.2,788.5,-1], [5.2,783.5,11], [4,777.5,20]],"r":0.6},
+        {"tube":[[22.5,807.3,-31.5], [16,806.3,-27.5], [11,804,-22], [7.5,802.5,-16]],"r":0.6}
+      ],
+      "fiche": {
+        "from": "Nerf pudendal (S2 à S4), dans le canal pudendal",
+        "course": "Se dirige en avant dans le périnée, entre le bulbe du pénis et le corps caverneux, jusqu'au scrotum (ou aux grandes lèvres).",
+        "motor": "Muscles superficiels et profonds du périnée, sphincter externe de l'urètre",
+        "sensory": "Face postérieure du scrotum ou des grandes lèvres",
+        "branches": "Nerfs scrotaux (ou labiaux) postérieurs, rameaux musculaires"
+      },
+      "mesure": {
+        "bouts": [["Pudendal nerve",null],["#0",null],["#0","Corpus spongiosum of penis"]],
+        "rapports": [
+          {"avec":"Hip bone","cote":"med","de":0,"a":0.4,"max":12},
+          {"avec":"Corpus cavernosum of penis","cote":"med","max":8},
+          {"avec":"Corpus spongiosum of penis","cote":"lat","de":0.4,"a":0.7,"max":8},
+          {"forme":1,"avec":"Corpus spongiosum of penis","cote":"inf","de":0.45,"max":6}
+        ]
+      },
+      "note": "Le modèle n'a pas de scrotum : les deux rameaux scrotaux finissent libres. Le rameau musculaire finit au bulbe, à travers le muscle bulbo-spongieux."
+    },
+    {
+      "id": "Cutaneous branch of obturator nerve",
+      "fr": "Rameau cutané du nerf obturateur",
+      "la": "Ramus cutaneus nervi obturatorii",
+      "alias": ["Rameau cutané médial de la cuisse"],
+      "couche": "nervous",
+      "groupe": "Branches of anterior part of lumbar plexus",
+      "formes": [
+        {"tube":[[50.5,724,11.4], [43,716,13.5], [36,707,17], [31,697,21], [28.9,684,24.3], [29,665,20.9], [29.7,640,16.8], [30.7,615,13], [31.1,590,10.5], [30.4,565,9], [31.1,540,7.7]],"r":0.8},
+        {"tube":[[31,697,21], [21.8,682,17.8], [17.9,664,10.5], [16.7,642,4.5], [18.5,618,0.7], [22.3,594,-1.3], [24,570,-2.5]],"r":0.7}
+      ],
+      "fiche": {
+        "from": "Branche antérieure du nerf obturateur (L2 à L4)",
+        "course": "Apparaît entre le long adducteur et le gracile, traverse le fascia lata et descend sous la peau.",
+        "sensory": "Face médiale de la cuisse, sur ses deux tiers inférieurs",
+        "clinical": "Une douleur de la hanche peut se projeter à la face médiale de la cuisse et du genou par le nerf obturateur."
+      },
+      "mesure": {
+        "bouts": [["Anterior branch of obturator nerve",null],["#0",null]],
+        "rapports": [
+          {"avec":"Adductor longus","cote":"post","de":0.03,"a":0.25,"max":4},
+          {"avec":"Gracilis","cote":"lat","de":0.1,"a":0.25,"max":6},
+          {"avec":"Fascia lata","de":0.35,"max":2,"part":0.95},
+          {"forme":1,"avec":"Gracilis","cote":"med","de":0.3,"max":6}
+        ]
+      },
+      "note": "Bouts libres sous la peau."
+    },
+    {
+      "id": "Tibiofibular trunk",
+      "fr": "Tronc tibio-fibulaire",
+      "la": "Truncus tibiofibularis",
+      "alias": ["Tronc tibio-péronier","Tibioperoneal trunk"],
+      "couche": "arteries",
+      "groupe": "Systemic arteries",
+      "formes": [
+        {"tube":[[84,384.5,-60.2], [83.3,380.5,-59.7], [83.9,377.2,-59], [85.4,374.8,-57.8], [87,372.2,-56.6], [88.2,369.8,-55.3]],"r":3.3}
+      ],
+      "fiche": {
+        "from": "Artère poplitée, dont il est la branche terminale postérieure une fois l'artère tibiale antérieure détachée",
+        "course": "Court, il passe sous l'arcade du muscle soléaire et se divise dans la loge postérieure de la jambe.",
+        "branches": ["Posterior tibial artery","Fibular artery"],
+        "supplies": "Loges postérieure et latérale de la jambe"
+      },
+      "mesure": {
+        "bouts": [["Popliteal artery",["Fibular artery","Posterior tibial artery"]]],
+        "traverse": ["Popliteal artery","Posterior tibial artery","Fibular artery","Soleus muscle"],
+        "rapports": [
+          {"avec":"Anterior tibial artery","max":2},
+          {"avec":"Popliteus muscle","cote":"post","max":6},
+          {"avec":"Tibial nerve","cote":"ant","max":10}
+        ]
+      },
+      "note": "Dans le modèle, l'artère poplitée et l'artère tibiale postérieure se suivent sans tronc distinct : le tronc enveloppe la portion comprise entre les origines des artères tibiale antérieure et fibulaire. Elle y traverse déjà le soléaire, dont l'arcade n'est pas dessinée."
+    },
+    {
+      "id": "Anterior interosseous artery",
+      "fr": "Artère interosseuse antérieure",
+      "la": "Arteria interossea anterior",
+      "couche": "arteries",
+      "groupe": "Systemic arteries",
+      "formes": [
+        {"tube":[[236.6,1036,-14.7,1.2], [238,1026,-13.7], [239.2,1021,-14], [239.1,1017,-16.3], [239.2,1012,-18.7], [240,1007,-18.5], [240.8,1002,-16.6], [241.5,997,-15.6], [243,992,-14.5], [245.4,986,-12.9], [247.2,980.5,-11.7], [248.6,974,-10.8], [249.6,967,-9.7], [250.2,961,-9.1], [250.8,950,-6.1], [250.8,940,-3.2], [251.6,930,-0.8], [251.7,925,0.5], [250.6,919,2.1], [249.4,914,4.7], [249,909,6.4], [249.5,902,7.9], [250.3,896,9.7], [251.3,889,12.4], [252.8,880,15.4], [253.3,876,18.5]],"r":0.9},
+        {"tube":[[251.7,925,0.5], [251.3,920.5,0.2], [251,917,-0.4], [250.4,914.5,-1.5]],"r":0.7}
+      ],
+      "fiche": {
+        "from": "Artère interosseuse commune, branche de l'artère ulnaire",
+        "course": "Descend sur la face antérieure de la membrane interosseuse avec le nerf interosseux antérieur, entre le fléchisseur profond des doigts et le long fléchisseur du pouce, puis derrière le carré pronateur ; un rameau perfore la membrane pour gagner la face dorsale.",
+        "supplies": "Muscles profonds de la loge antérieure de l'avant-bras, radius et ulna",
+        "into": "Réseaux carpiens palmaire et dorsal"
+      },
+      "mesure": {
+        "bouts": [["Common interosseous artery","Palmar carpal branch of radial artery"],["#0","Posterior interosseous artery"]],
+        "traverse": ["Flexor digitorum profundus"],
+        "rapports": [
+          {"avec":"Interosseous membrane of forearm","cote":"ant","de":0.2,"a":0.9,"max":2,"part":0.9},
+          {"avec":"Anterior interosseous nerve of forearm","cote":"med","de":0.2,"a":0.7,"max":6},
+          {"avec":"Flexor digitorum profundus","de":0.1,"a":0.6,"max":2,"part":0.9},
+          {"avec":"Pronator quadratus","cote":"post","de":0.8,"a":0.95,"max":3}
+        ]
+      },
+      "note": "Le fléchisseur profond des doigts du modèle recouvre par endroits la membrane interosseuse : l'artère, posée sur la membrane, en effleure la face profonde sur 1 à 2 mm."
+    },
+    {
+      "id": "Radial recurrent artery",
+      "fr": "Artère récurrente radiale",
+      "la": "Arteria recurrens radialis",
+      "couche": "arteries",
+      "groupe": "Systemic arteries",
+      "formes": [
+        {"tube":[[228.5,1074,-0.7,1.3], [232,1077.5,-4], [234.3,1084,-10.8], [237.3,1091,-16.6], [241.5,1094.5,-19.2], [245.2,1095.8,-21.8], [247.9,1095.5,-25.2]],"r":1.1}
+      ],
+      "fiche": {
+        "from": "Artère radiale, juste sous le pli du coude",
+        "course": "Remonte entre le brachio-radial et le brachial, avec le nerf radial, en avant de l'épicondyle latéral.",
+        "supplies": "Muscles latéraux du coude et réseau articulaire du coude",
+        "into": ["Radial collateral artery"]
+      },
+      "mesure": {
+        "bouts": [["Radial artery","Radial collateral artery"]],
+        "rapports": [
+          {"avec":"Brachioradialis muscle","cote":"med","max":2},
+          {"avec":["Radius","Humerus"],"cote":"ant","max":12},
+          {"avec":["Superficial branch of radial nerve","Radial nerve"],"max":5}
+        ]
+      },
+      "note": "L'artère collatérale radiale du modèle passe sous la capsule du coude au niveau de l'épicondyle latéral et descend plus bas que le coude. La récurrente la rejoint juste sous l'épicondyle, devant la tête radiale, là où elle ressort de la capsule : sans cela, elle devrait traverser l'articulation."
+    },
+    {
+      "id": "Princeps pollicis artery",
+      "fr": "Artère principale du pouce",
+      "la": "Arteria princeps pollicis",
+      "couche": "arteries",
+      "groupe": "Systemic arteries",
+      "formes": [
+        {"tube":[[285.7,835.1,23.8], [285.6,831.5,29], [287.9,828.9,32.2], [295.2,825.9,32.4], [301,820.9,34.6], [304,815,39.1], [306.4,809,43.8], [309.1,802.8,48.2,1.3]],"r":1.5},
+        {"tube":[[309.1,802.8,48.2], [312.3,800.8,50.5], [316,800.3,53.4], [319.4,801,57.2], [321.8,801.3,60.8], [322.5,800.8,63.2]],"r":0.9}
+      ],
+      "fiche": {
+        "from": "Artère radiale, là où elle devient l'arcade palmaire profonde",
+        "course": "Longe la face palmaire du premier métacarpien, sous l'adducteur du pouce, puis se divise à la base de la phalange proximale, derrière le tendon du long fléchisseur du pouce.",
+        "branches": "Les deux artères digitales palmaires du pouce",
+        "supplies": "Pouce"
+      },
+      "mesure": {
+        "bouts": [["Deep palmar arch","Proper palmar digital arteries"],["#0","Proper palmar digital arteries"]],
+        "traverse": ["Proper palmar digital arteries","Transverse head of adductor pollicis","Oblique head of adductor pollicis","Palmar aponeurosis"],
+        "rapports": [
+          {"avec":"First metacarpal bone","cote":"med","max":8},
+          {"avec":["Oblique head of adductor pollicis","Transverse head of adductor pollicis"],"max":1},
+          {"forme":1,"avec":"Proximal phalanx of first finger of hand","max":3},
+          {"forme":1,"avec":"Flexor pollicis longus","cote":"post","de":0.25,"a":0.65,"max":2}
+        ]
+      },
+      "note": "Dans le modèle, l'artère digitale palmaire ulnaire du pouce naît directement à la base du pouce : le tronc enveloppe cette portion."
+    }
+  ]
+}

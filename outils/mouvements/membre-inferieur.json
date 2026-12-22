@@ -1,0 +1,202 @@
+{
+ "listes": {
+  "Membre inférieur libre": ["Femur.l", "Patella.l", "Tibia.l", "Fibula.l", "Pied"],
+  "Pied sauf le talus": ["Calcaneus.l", "Cuboid bone.l", "Distal phalanx of fifth finger of foot.l", "Distal phalanx of first finger of foot.l", "Distal phalanx of fourth finger of foot.l", "Distal phalanx of second finger of foot.l", "Distal phalanx of third finger of foot.l", "Fifth metatarsal bone.l", "First metatarsal bone.l", "Fourth metatarsal bone.l", "Intermediate cuneiform bone.l", "Lateral cuneiform bone.l", "Medial cuneiform bone.l", "Middle phalanx of fifth finger of foot.l", "Middle phalanx of fourth finger of foot.l", "Middle phalanx of second finger of foot.l", "Middle phalanx of third finger of foot.l", "Navicular bone.l", "Proximal phalanx of fifth finger of foot.l", "Proximal phalanx of first finger of foot.l", "Proximal phalanx of fourth finger of foot.l", "Proximal phalanx of second finger of foot.l", "Proximal phalanx of third finger of foot.l", "Second metatarsal bone.l", "Sesamoid bones of foot.l", "Third metatarsal bone.l"]
+ },
+ "mouvements": [
+  {
+   "id": "hanche-extension",
+   "zone": "Hanche",
+   "fr": "Extension de la hanche",
+   "articulation": "Hanche",
+   "amplitude": [0, 20],
+   "phases": [["Étendre", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Membre inférieur libre"], "axe": {"centre": [0.0826, 0.8591, -0.0058], "direction": [1, 0, 0]}}
+   ],
+   "region": ["Muscles of lower limb"],
+   "cadre": 0.45,
+   "vue": [1, 0.15, -0.7],
+   "origines": {"Adductor magnus.l": [0.041, 0.797, -0.03]},
+   "terminaisons": {"Adductor magnus.l": [0.036, 0.465, -0.036]},
+   "droits": ["Adductor magnus.l"],
+   "moteurs": ["Gluteus maximus muscle.l", "Long head of biceps femoris.l", "Semitendinosus muscle.l", "Semimembranosus muscle.l"],
+   "synergistes": ["Adductor magnus.l"],
+   "antagonistes": ["Psoas major.l", "Iliacus muscle.l", "Rectus femoris muscle.l"],
+   "discute": ["Piriformis muscle.l"],
+   "aussi": ["Gluteus medius muscle.l"]
+  },
+  {
+   "id": "hanche-abduction",
+   "zone": "Hanche",
+   "fr": "Abduction de la hanche",
+   "articulation": "Hanche",
+   "amplitude": [0, 40],
+   "phases": [["Écarter", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Membre inférieur libre"], "axe": {"centre": [0.0826, 0.8591, -0.0058], "direction": [0, 0, 1]}}
+   ],
+   "region": ["Medial compartment of thigh", "Anterior compartment of thigh", "Posterior compartment of thigh"],
+   "cadre": 0.45,
+   "vue": [0.45, 0.15, -1],
+   "terminaisons": {"Tensor fasciae latae.l": "Tubercle of iliotibial tract"},
+   "moteurs": ["Gluteus medius muscle.l"],
+   "synergistes": ["Gluteus minimus muscle.l", "Tensor fasciae latae.l", "Piriformis muscle.l", "Sartorius muscle.l"],
+   "antagonistes": ["Adductor longus.l", "Adductor brevis.l", "Adductor magnus.l", "Pectineus muscle.l", "Gracilis muscle.l"],
+   "discute": ["Rectus femoris muscle.l"],
+   "aussi": ["Gluteus maximus muscle.l", "Obturator internus.l", "Superior gemellus muscle.l", "Inferior gemellus muscle.l"]
+  },
+  {
+   "id": "hanche-adduction",
+   "zone": "Hanche",
+   "fr": "Adduction de la hanche",
+   "articulation": "Hanche",
+   "amplitude": [40, 0],
+   "phases": [["Rapprocher", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Membre inférieur libre"], "axe": {"centre": [0.0826, 0.8591, -0.0058], "direction": [0, 0, 1]}}
+   ],
+   "region": ["Muscles of lower limb"],
+   "cadre": 0.45,
+   "vue": [0, 0.1, 1],
+   "terminaisons": {"Tensor fasciae latae.l": "Tubercle of iliotibial tract"},
+   "moteurs": ["Adductor longus.l", "Adductor magnus.l"],
+   "synergistes": ["Adductor brevis.l", "Pectineus muscle.l", "Gracilis muscle.l"],
+   "antagonistes": ["Gluteus medius muscle.l", "Gluteus minimus muscle.l", "Tensor fasciae latae.l"],
+   "discute": ["Long head of biceps femoris.l"],
+   "aussi": ["Semitendinosus muscle.l", "Semimembranosus muscle.l", "Quadratus femoris muscle.l", "Gluteus maximus muscle.l"]
+  },
+  {
+   "id": "hanche-rotation-mediale",
+   "zone": "Hanche",
+   "fr": "Rotation médiale de la hanche",
+   "articulation": "Hanche",
+   "amplitude": [0, 35],
+   "phases": [["En dedans", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Membre inférieur libre"], "axe": {"centre": [0.0826, 0.8591, -0.0058], "direction": [-0.0063, -0.4132, -0.0267]}}
+   ],
+   "region": ["Medial compartment of thigh", "Anterior compartment of thigh", "Posterior compartment of thigh"],
+   "cadre": 0.47,
+   "vue": [0.85, 0.12, 0.8],
+   "origines": {"Gluteus minimus muscle.l": [0.114, 0.944, 0.021], "Gluteus medius muscle.l": [0.13, 0.965, 0.02]},
+   "droits": ["Gluteus minimus muscle.l", "Gluteus medius muscle.l"],
+   "moteurs": ["Gluteus medius muscle.l"],
+   "synergistes": ["Gluteus minimus muscle.l"],
+   "antagonistes": ["Piriformis muscle.l", "Obturator internus.l", "Superior gemellus muscle.l", "Inferior gemellus muscle.l", "Quadratus femoris muscle.l", "Obturator externus.l", "Gluteus maximus muscle.l"],
+   "discute": ["Adductor longus.l"],
+   "aussi": ["Tensor fasciae latae.l", "Adductor magnus.l", "Semitendinosus muscle.l", "Semimembranosus muscle.l"]
+  },
+  {
+   "id": "hanche-rotation-laterale",
+   "zone": "Hanche",
+   "fr": "Rotation latérale de la hanche",
+   "articulation": "Hanche",
+   "amplitude": [0, 45],
+   "phases": [["En dehors", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Membre inférieur libre"], "axe": {"centre": [0.0826, 0.8591, -0.0058], "direction": [0.0063, 0.4132, 0.0267]}}
+   ],
+   "region": ["Deep gluteal muscles", "Medial compartment of thigh", "Anterior compartment of thigh", "Posterior compartment of thigh", "Iliopsoas muscle"],
+   "cadre": 0.2,
+   "terminaisons": {"Tensor fasciae latae.l": "Tubercle of iliotibial tract"},
+   "droits": ["Superior gemellus muscle.l"],
+   "vue": [0.35, 0.1, -1],
+   "moteurs": ["Piriformis muscle.l", "Obturator internus.l", "Superior gemellus muscle.l", "Inferior gemellus muscle.l", "Quadratus femoris muscle.l"],
+   "synergistes": ["Obturator externus.l"],
+   "antagonistes": ["Gluteus minimus muscle.l", "Tensor fasciae latae.l"],
+   "aussi": ["Gluteus maximus muscle.l", "Gluteus medius muscle.l", "Sartorius muscle.l", "Psoas major.l", "Iliacus muscle.l", "Pectineus muscle.l", "Adductor longus.l", "Adductor brevis.l", "Adductor magnus.l", "Long head of biceps femoris.l"]
+  },
+  {
+   "id": "pied-inversion",
+   "zone": "Cheville et pied",
+   "fr": "Inversion du pied",
+   "articulation": "Subtalaire et talo-naviculaire",
+   "amplitude": [0, 25],
+   "phases": [["En dedans", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Pied sauf le talus"], "axe": {"centre": [0.0688, 0.0757, -0.0194], "direction": [0.204, -0.642, -0.739]}}
+   ],
+   "region": ["Anterior compartment of leg", "Muscles of foot"],
+   "cadre": 0.24,
+   "vue": [-0.35, 0.2, -1],
+   "moteurs": ["Tibialis posterior muscle.l"],
+   "synergistes": ["Flexor digitorum longus.l", "Flexor hallucis longus.l"],
+   "antagonistes": ["Fibularis longus muscle.l", "Fibularis brevis muscle.l", "Fibularis tertius muscle.l"],
+   "discute": ["Extensor digitorum longus.l"],
+   "aussi": ["Tibialis anterior muscle.l", "Extensor hallucis longus.l", "Lateral head of gastrocnemius.l", "Medial head of gastrocnemius.l", "Soleus muscle.l"]
+  },
+  {
+   "id": "pied-eversion",
+   "zone": "Cheville et pied",
+   "fr": "Éversion du pied",
+   "articulation": "Subtalaire et talo-naviculaire",
+   "amplitude": [0, 15],
+   "phases": [["En dehors", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Pied sauf le talus"], "axe": {"centre": [0.0688, 0.0757, -0.0194], "direction": [-0.204, 0.642, 0.739]}}
+   ],
+   "region": ["Muscles of lower limb"],
+   "cadre": 0.12,
+   "vue": [0.8, 0.25, 1],
+   "moteurs": ["Fibularis longus muscle.l", "Fibularis brevis muscle.l"],
+   "synergistes": ["Fibularis tertius muscle.l"],
+   "antagonistes": ["Tibialis posterior muscle.l", "Flexor digitorum longus.l", "Flexor hallucis longus.l"],
+   "discute": ["Extensor digitorum longus.l"]
+  },
+  {
+   "id": "orteils-flexion",
+   "zone": "Cheville et pied",
+   "fr": "Flexion des orteils",
+   "articulation": "Métatarso-phalangiennes et interphalangiennes",
+   "amplitude": [0, 35],
+   "phases": [["Fléchir", 0.4], ["Tenir", 0.2], ["Étendre", 0.4]],
+   "segments": [
+    {"os": ["Proximal phalanx of first finger of foot.l"], "axe": {"centre": [0.0704, 0.0249, 0.0745], "direction": [0.921, 0, -0.341]}, "facteur": 1, "parent": 0},
+    {"os": ["Distal phalanx of first finger of foot.l"], "axe": {"centre": [0.0784, 0.0147, 0.11], "direction": [0.921, 0, -0.341]}, "facteur": 1.3},
+    {"os": ["Proximal phalanx of second finger of foot.l"], "axe": {"centre": [0.0922, 0.0214, 0.0791], "direction": [0.931, 0, -0.308]}, "facteur": 1, "parent": 0},
+    {"os": ["Middle phalanx of second finger of foot.l"], "axe": {"centre": [0.0993, 0.017, 0.1086], "direction": [0.931, 0, -0.308]}, "facteur": 1},
+    {"os": ["Distal phalanx of second finger of foot.l"], "axe": {"centre": [0.1025, 0.0148, 0.1227], "direction": [0.931, 0, -0.308]}, "facteur": 0.8},
+    {"os": ["Proximal phalanx of third finger of foot.l"], "axe": {"centre": [0.1058, 0.0213, 0.0743], "direction": [0.961, 0, -0.242]}, "facteur": 1, "parent": 0},
+    {"os": ["Middle phalanx of third finger of foot.l"], "axe": {"centre": [0.114, 0.0155, 0.1028], "direction": [0.961, 0, -0.242]}, "facteur": 1},
+    {"os": ["Distal phalanx of third finger of foot.l"], "axe": {"centre": [0.1172, 0.0137, 0.1175], "direction": [0.961, 0, -0.242]}, "facteur": 0.8},
+    {"os": ["Proximal phalanx of fourth finger of foot.l"], "axe": {"centre": [0.1181, 0.0195, 0.066], "direction": [0.914, 0, -0.371]}, "facteur": 1, "parent": 0},
+    {"os": ["Middle phalanx of fourth finger of foot.l"], "axe": {"centre": [0.128, 0.0144, 0.0907], "direction": [0.914, 0, -0.371]}, "facteur": 1},
+    {"os": ["Distal phalanx of fourth finger of foot.l"], "axe": {"centre": [0.1312, 0.0137, 0.1024], "direction": [0.914, 0, -0.371]}, "facteur": 0.8},
+    {"os": ["Proximal phalanx of fifth finger of foot.l"], "axe": {"centre": [0.1301, 0.0184, 0.0524], "direction": [0.946, 0, -0.317]}, "facteur": 1, "parent": 0},
+    {"os": ["Middle phalanx of fifth finger of foot.l"], "axe": {"centre": [0.1399, 0.0129, 0.0783], "direction": [0.946, 0, -0.317]}, "facteur": 1},
+    {"os": ["Distal phalanx of fifth finger of foot.l"], "axe": {"centre": [0.1412, 0.0122, 0.0837], "direction": [0.946, 0, -0.317]}, "facteur": 0.8}
+   ],
+   "region": ["Muscles of lower limb"],
+   "cadre": 0.1,
+   "vue": [-1, 0.4, 0.7],
+   "terminaisons": {"Flexor digitorum longus.l": {"os": "Distal phalanx of third finger of foot.l"}, "Flexor digitorum brevis.l": {"os": "Middle phalanx of third finger of foot.l"}, "Extensor digitorum brevis.l": {"os": "Middle phalanx of third finger of foot.l"}, "Flexor hallucis longus.l": {"os": "Distal phalanx of first finger of foot.l"}, "Extensor hallucis longus.l": {"os": "Distal phalanx of first finger of foot.l"}, "Extensor hallucis brevis.l": {"os": "Proximal phalanx of first finger of foot.l"}, "Lateral head of flexor hallucis brevis.l": {"os": "Proximal phalanx of first finger of foot.l"}, "Medial head of flexor hallucis brevis.l": {"os": "Proximal phalanx of first finger of foot.l"}, "Abductor hallucis.l": {"os": "Proximal phalanx of first finger of foot.l"}, "Abductor digiti minimi of foot.l": {"os": "Proximal phalanx of fifth finger of foot.l"}, "Flexor digiti minimi of foot.l": {"os": "Proximal phalanx of fifth finger of foot.l"}},
+   "moteurs": ["Flexor hallucis longus.l", "Flexor digitorum longus.l", "Flexor digitorum brevis.l"],
+   "synergistes": ["Lateral head of flexor hallucis brevis.l", "Medial head of flexor hallucis brevis.l", "Flexor digiti minimi of foot.l", "Abductor hallucis.l", "Abductor digiti minimi of foot.l"],
+   "antagonistes": ["Extensor hallucis longus.l", "Extensor hallucis brevis.l", "Extensor digitorum brevis.l"],
+   "aussi": ["Quadratus plantae muscle.l", "Lumbrical muscles of foot.l", "Dorsal interossei muscles of foot.l", "Plantar interossei muscles.l"]
+  },
+  {
+   "id": "orteils-extension",
+   "zone": "Cheville et pied",
+   "fr": "Extension des orteils",
+   "articulation": "Métatarso-phalangiennes",
+   "amplitude": [0, 50],
+   "phases": [["Relever", 0.4], ["Tenir", 0.2], ["Reposer", 0.4]],
+   "segments": [
+    {"os": ["Proximal phalanx of fifth finger of foot.l", "Middle phalanx of fifth finger of foot.l", "Distal phalanx of fifth finger of foot.l"], "axe": {"centre": [0.1301, 0.0184, 0.0524], "direction": [-0.946, 0, 0.317]}, "facteur": 0.8, "parent": 0},
+    {"os": ["Proximal phalanx of fourth finger of foot.l", "Middle phalanx of fourth finger of foot.l", "Distal phalanx of fourth finger of foot.l"], "axe": {"centre": [0.1181, 0.0195, 0.066], "direction": [-0.914, 0, 0.371]}, "facteur": 0.8, "parent": 0},
+    {"os": ["Proximal phalanx of third finger of foot.l", "Middle phalanx of third finger of foot.l", "Distal phalanx of third finger of foot.l"], "axe": {"centre": [0.1058, 0.0213, 0.0743], "direction": [-0.961, 0, 0.242]}, "facteur": 0.8, "parent": 0},
+    {"os": ["Proximal phalanx of second finger of foot.l", "Middle phalanx of second finger of foot.l", "Distal phalanx of second finger of foot.l"], "axe": {"centre": [0.0922, 0.0214, 0.0791], "direction": [-0.931, 0, 0.308]}, "facteur": 0.8, "parent": 0},
+    {"os": ["Proximal phalanx of first finger of foot.l", "Distal phalanx of first finger of foot.l"], "axe": {"centre": [0.0704, 0.0249, 0.0745], "direction": [-0.921, 0, 0.341]}, "facteur": 1, "parent": 0}
+   ],
+   "region": ["Muscles of lower limb"],
+   "cadre": 0.1,
+   "vue": [1, 0.6, 0.7],
+   "terminaisons": {"Flexor digitorum longus.l": {"os": "Distal phalanx of third finger of foot.l"}, "Extensor digitorum longus.l": {"os": "Distal phalanx of third finger of foot.l", "vers": [0, 0, 1]}, "Flexor digitorum brevis.l": {"os": "Middle phalanx of third finger of foot.l"}, "Extensor digitorum brevis.l": {"os": "Middle phalanx of third finger of foot.l"}, "Flexor hallucis longus.l": {"os": "Distal phalanx of first finger of foot.l"}, "Extensor hallucis longus.l": {"os": "Distal phalanx of first finger of foot.l"}, "Extensor hallucis brevis.l": {"os": "Proximal phalanx of first finger of foot.l"}, "Lateral head of flexor hallucis brevis.l": {"os": "Proximal phalanx of first finger of foot.l"}, "Medial head of flexor hallucis brevis.l": {"os": "Proximal phalanx of first finger of foot.l"}, "Flexor digiti minimi of foot.l": {"os": "Proximal phalanx of fifth finger of foot.l"}},
+   "moteurs": ["Extensor hallucis longus.l", "Extensor digitorum longus.l"],
+   "synergistes": ["Extensor hallucis brevis.l", "Extensor digitorum brevis.l"],
+   "antagonistes": ["Flexor hallucis longus.l", "Flexor digitorum longus.l", "Flexor digitorum brevis.l", "Lateral head of flexor hallucis brevis.l", "Medial head of flexor hallucis brevis.l", "Flexor digiti minimi of foot.l"]
+  }
+ ]
+}

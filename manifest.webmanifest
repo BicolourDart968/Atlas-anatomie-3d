@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Atlas d'anatomie 3D",
+  "short_name": "Atlas 3D",
+  "description": "Atlas d'anatomie humaine en 3D, en français : explorer, disséquer, réviser.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1217",
+  "theme_color": "#151c24",
+  "categories": ["education", "medical"],
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

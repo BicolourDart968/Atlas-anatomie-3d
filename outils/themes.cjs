@@ -8,6 +8,9 @@
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
+// Les structures ajoutées (data/ajouts.json, fait par outils/ajouts.mjs) suivent les mêmes règles que celles des modèles.
+const ajouts = path.join(root, 'data/ajouts.json');
+if (fs.existsSync(ajouts)) require('../ajouts.js').mergeIndex(idx, JSON.parse(fs.readFileSync(ajouts, 'utf8')));
 const file = path.join(root, 'data/cours.json'), cours = JSON.parse(fs.readFileSync(file, 'utf8'));
 
 const N = idx.names, G = idx.groups, chemin = g => { const p = []; for (let c = g, n = 0; c >= 0 && n < 40; c = G[c][1], n++) p.unshift(N[G[c][0]][0]); return p.join(' > '); };
@@ -52,6 +55,7 @@ const RETIRER = {
 };
 // Muscles entiers des fiches musculaires (l'atlas n'en a que les chefs ou les parties) : leur nom range la fiche dans le chapitre.
 const AJOUTER = {
+  's-art-tronc': ['Transverse ligament of atlas', 'Alar ligament'],
   's-myo-ms': ['Biceps brachii muscle', 'Deltoid muscle', 'Pectoralis major muscle', 'Pronator teres', 'Flexor carpi ulnaris', 'Flexor digitorum superficialis', 'Extensor carpi ulnaris', 'Triceps brachii muscle'],
   's-myo-dos': ['Trapezius muscle'],
   's-myo-mi': ['Iliopsoas muscle', 'Biceps femoris muscle', 'Adductor hallucis'],
@@ -62,26 +66,32 @@ const AJOUTER = {
     'Anterior horn of spinal cord', 'Posterior horn of spinal cord', 'Central sulcus', 'Postcentral gyrus', 'Choroid plexus', 'Aqueduct of midbrain',
     'Superior colliculus', 'Inferior colliculus', 'Mamillary body', 'Insula (Subcentral gyrus and ant. and post. sulci*)', 'Pineal gland'],
   's-coeur': ['Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Inferior vena cava (thoracic part)',
-    'Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein'],
+    'Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein', 'Ligamentum arteriosum'],
   's-art': ['Right common carotid artery', 'Left renal artery', 'Right renal artery', 'Splenic artery', 'Common hepatic artery', 'Proper hepatic artery', 'Left gastric artery', 'Anterior circumflex humeral artery',
     'Posterior circumflex humeral artery', 'Superior gluteal artery', 'Inferior gluteal artery', 'Medial circumflex femoral artery', 'Lateral circumflex femoral artery',
     'Medial plantar artery', 'Lateral plantar artery', 'Middle cerebral artery (M1-segment)', 'Superior ulnar collateral artery', 'Inferior ulnar collateral artery',
     'Common interosseous artery', 'Posterior interosseous artery', 'Thoracodorsal artery',
-    'Anterior communicating artery', 'Posterior communicating artery', 'Lumbar arteries', 'Median sacral artery', 'Left testicular artery', 'Middle meningeal artery'],
+    'Anterior communicating artery', 'Posterior communicating artery', 'Lumbar arteries', 'Median sacral artery', 'Left testicular artery', 'Middle meningeal artery',
+    // Structures ajoutées (outils/ajouts/).
+    'Superior thyroid artery', 'Lingual artery', 'Posterior auricular artery', 'Ascending cervical artery', 'Anterior intercostal arteries', 'Bronchial arteries',
+    'Right gastric artery', 'Right gastro-omental artery', 'Left gastro-omental artery', 'Deep circumflex iliac artery', 'Superficial circumflex iliac artery',
+    'Anterior interosseous artery', 'Radial recurrent artery', 'Princeps pollicis artery', 'Tibiofibular trunk'],
   's-vei': ['Inferior vena cava (abdominal part)', 'Inferior vena cava (thoracic part)', 'Left brachiocephalic vein', 'Right brachiocephalic vein',
     'Internal jugular vein', 'External jugular vein', 'Anterior jugular vein', 'Right subclavian vein', 'Hepatic portal vein', 'Splenic vein', 'Superior mesenteric vein',
     'Inferior mesenteric vein', 'Left renal vein', 'Right renal vein', 'Common iliac vein', 'External iliac vein', 'Internal iliac vein', 'Brachial veins', 'Median cubital vein', 'Radial veins',
     'Ulnar veins', 'Anterior tibial veins', 'Posterior tibial veins', 'Fibular veins', 'Deep femoral vein', 'Superior sagittal sinus', 'Inferior sagittal sinus',
     'Straight sinus', 'Transverse sinus', 'Sigmoid sinus', 'Cavernous sinus', 'Facial vein', 'Coronary sinus', 'Great cardiac vein', 'Middle cardiac vein',
-    'Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein', 'Dorsal venous network of hand'],
+    'Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein', 'Dorsal venous network of hand',
+    'Suprarenal vein', 'Superficial circumflex iliac vein', 'Thoraco-epigastric vein'],
   's-lym': ['Spleen', 'Left lobe of thymus', 'Right lobe of thymus', 'Palatine tonsil', 'Anterior axillary nodes', 'Apical axillary nodes', 'Central axillary nodes',
     'Lateral axillary nodes', 'Posterior axillary nodes', 'Cubital nodes', 'Inferior superficial inguinal nodes', 'Superolateral superficial inguinal nodes',
     'Superomedial superficial inguinal nodes', 'Deep popliteal nodes', 'Superficial popliteal nodes', 'Parasternal nodes', 'Supraclavicular nodes',
     'Jugulodigastric node', 'Superficial lateral cervical nodes', 'Inferior deep lateral cervical nodes', 'Superior tracheobronchial nodes',
-    'Inferior tracheobronchial nodes', 'Coeliac nodes', 'Lateral aortic nodes'],
+    'Inferior tracheobronchial nodes', 'Coeliac nodes', 'Lateral aortic nodes', 'Thoracic duct', 'Cisterna chyli', 'Right lymphatic duct'],
   's-resp': ['Superior lobe of right lung', 'Middle lobe of right lung', 'Inferior lobe of right lung', 'Superior lobe of left lung', 'Inferior lobe of left lung',
     'Thyroid cartilage', 'Cricoid cartilage', 'Arytenoid cartilage', 'Laryngopharynx', 'Mucosa of nasal cavity', 'Nasal septal cartilage', 'Diaphragm',
-    'Right superior lobar bronchus', 'Middle lobar bronchus', 'Right inferior lobar bronchus', 'Left superior lobar bronchus', 'Left inferior lobar bronchus', 'Intermediate bronchus'],
+    'Right superior lobar bronchus', 'Middle lobar bronchus', 'Right inferior lobar bronchus', 'Left superior lobar bronchus', 'Left inferior lobar bronchus', 'Intermediate bronchus',
+    'Vocal ligament', 'Vestibular ligament'],
   's-dig': ['Liver', 'Bile duct', 'Uvula of palate', 'Parotid duct', 'Submandibular duct', 'Accessory pancreatic duct', 'Gingiva'],
   's-uro': ['Kidney', 'Renal pelvis', 'Urinary bladder', 'Seminal gland', 'Corpus cavernosum of penis', 'Corpus spongiosum of penis', 'Glans penis'],
 };
