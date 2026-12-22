@@ -294,6 +294,34 @@
         ]
       },
       "note": "Dans le modèle, l'artère poplitée et l'artère tibiale postérieure se suivent sans tronc distinct : le tronc enveloppe la portion comprise entre les origines des artères tibiale antérieure et fibulaire. Elle y traverse déjà le soléaire, dont l'arcade n'est pas dessinée."
+    },
+    {
+      "id": "Anterior interosseous artery",
+      "fr": "Artère interosseuse antérieure",
+      "la": "Arteria interossea anterior",
+      "couche": "arteries",
+      "groupe": "Systemic arteries",
+      "formes": [
+        {"tube":[[236.6,1036,-14.7,1.2], [238,1026,-13.7], [239.2,1021,-14], [239.1,1017,-16.3], [239.2,1012,-18.7], [240,1007,-18.5], [240.8,1002,-16.6], [241.5,997,-15.6], [243,992,-14.5], [245.4,986,-12.9], [247.2,980.5,-11.7], [248.6,974,-10.8], [249.6,967,-9.7], [250.2,961,-9.1], [250.8,950,-6.1], [250.8,940,-3.2], [251.6,930,-0.8], [251.7,925,0.5], [250.6,919,2.1], [249.4,914,4.7], [249,909,6.4], [249.5,902,7.9], [250.3,896,9.7], [251.3,889,12.4], [252.8,880,15.4], [253.3,876,18.5]],"r":0.9},
+        {"tube":[[251.7,925,0.5], [251.3,920.5,0.2], [251,917,-0.4], [250.4,914.5,-1.5]],"r":0.7}
+      ],
+      "fiche": {
+        "from": "Artère interosseuse commune, branche de l'artère ulnaire",
+        "course": "Descend sur la face antérieure de la membrane interosseuse avec le nerf interosseux antérieur, entre le fléchisseur profond des doigts et le long fléchisseur du pouce, puis derrière le carré pronateur ; un rameau perfore la membrane pour gagner la face dorsale.",
+        "supplies": "Muscles profonds de la loge antérieure de l'avant-bras, radius et ulna",
+        "into": "Réseaux carpiens palmaire et dorsal"
+      },
+      "mesure": {
+        "bouts": [["Common interosseous artery","Palmar carpal branch of radial artery"],["#0","Posterior interosseous artery"]],
+        "traverse": ["Flexor digitorum profundus"],
+        "rapports": [
+          {"avec":"Interosseous membrane of forearm","cote":"ant","de":0.2,"a":0.9,"max":2,"part":0.9},
+          {"avec":"Anterior interosseous nerve of forearm","cote":"med","de":0.2,"a":0.7,"max":6},
+          {"avec":"Flexor digitorum profundus","de":0.1,"a":0.6,"max":2,"part":0.9},
+          {"avec":"Pronator quadratus","cote":"post","de":0.8,"a":0.95,"max":3}
+        ]
+      },
+      "note": "Le fléchisseur profond des doigts du modèle recouvre par endroits la membrane interosseuse : l'artère, posée sur la membrane, en effleure la face profonde sur 1 à 2 mm."
     }
   ]
 }
