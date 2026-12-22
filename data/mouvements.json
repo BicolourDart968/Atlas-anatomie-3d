@@ -174,7 +174,7 @@
    "fr": "Flexion de l'épaule",
    "articulation": "Épaule",
    "axe": {
-    "centre": [0.1492, 1.3683, -0.0376],
+    "centre": [0.1674, 1.3816, -0.0268],
     "direction": [-1, 0, 0]
    },
    "amplitude": [0, 120],
@@ -199,7 +199,7 @@
    "fr": "Abduction de l'épaule",
    "articulation": "Épaule",
    "axe": {
-    "centre": [0.1492, 1.3683, -0.0376],
+    "centre": [0.1674, 1.3816, -0.0268],
     "direction": [0, 0, 1]
    },
    "amplitude": [0, 120],
