@@ -214,6 +214,56 @@
    "moteurs": ["Extensor digitorum.l"],
    "synergistes": ["Extensor indicis.l", "Extensor digiti minimi.l"],
    "antagonistes": ["Flexor digitorum profundus.l", "Humero-ulnar head of flexor digitorum superficialis.l"]
+  },
+  {
+   "id": "doigts-abduction",
+   "zone": "Poignet et main",
+   "articulation": "Métacarpo-phalangiennes",
+   "fr": "Abduction des doigts",
+   "amplitude": [0, 20],
+   "phases": [["Écarter", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Proximal phalanx of second finger of hand.l", "Middle phalanx of second finger of hand.l", "Distal phalanx of second finger of hand.l"], "axe": {"centre": [0.2942, 0.7739, 0.0364], "direction": [-0.104, 0.417, 0.903]}, "parent": 0, "facteur": 1},
+    {"os": ["Proximal phalanx of fourth finger of hand.l", "Middle phalanx of fourth finger of hand.l", "Distal phalanx of fourth finger of hand.l"], "axe": {"centre": [0.255, 0.7798, 0.0354], "direction": [-0.29, -0.456, -0.841]}, "parent": 0, "facteur": 0.75},
+    {"os": ["Proximal phalanx of fifth finger of hand.l", "Middle phalanx of fifth finger of hand.l", "Distal phalanx of fifth finger of hand.l"], "axe": {"centre": [0.2383, 0.7866, 0.0386], "direction": [-0.037, -0.44, -0.897]}, "parent": 0, "facteur": 1.25}
+   ],
+   "region": [],
+   "origines": {"Dorsal interossei muscles of hand.l": [0.297, 0.826, 0.034]},
+   "terminaisons": {
+    "Dorsal interossei muscles of hand.l": [0.306, 0.764, 0.041],
+    "Abductor digiti minimi of hand.l": {"os": "Proximal phalanx of fifth finger of hand.l"},
+    "Palmar interossei muscles.l": {"os": "Proximal phalanx of fifth finger of hand.l"}
+   },
+   "vue": [0, 0.1, -1],
+   "cadre": 0.09,
+   "moteurs": ["Dorsal interossei muscles of hand.l", "Abductor digiti minimi of hand.l"],
+   "synergistes": [],
+   "antagonistes": ["Palmar interossei muscles.l"]
+  },
+  {
+   "id": "doigts-adduction",
+   "zone": "Poignet et main",
+   "articulation": "Métacarpo-phalangiennes",
+   "fr": "Adduction des doigts",
+   "amplitude": [20, -6],
+   "phases": [["Rapprocher", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "segments": [
+    {"os": ["Proximal phalanx of second finger of hand.l", "Middle phalanx of second finger of hand.l", "Distal phalanx of second finger of hand.l"], "axe": {"centre": [0.2942, 0.7739, 0.0364], "direction": [-0.104, 0.417, 0.903]}, "parent": 0, "facteur": 1},
+    {"os": ["Proximal phalanx of fourth finger of hand.l", "Middle phalanx of fourth finger of hand.l", "Distal phalanx of fourth finger of hand.l"], "axe": {"centre": [0.255, 0.7798, 0.0354], "direction": [-0.29, -0.456, -0.841]}, "parent": 0, "facteur": 0.75},
+    {"os": ["Proximal phalanx of fifth finger of hand.l", "Middle phalanx of fifth finger of hand.l", "Distal phalanx of fifth finger of hand.l"], "axe": {"centre": [0.2383, 0.7866, 0.0386], "direction": [-0.037, -0.44, -0.897]}, "parent": 0, "facteur": 1.25}
+   ],
+   "region": [],
+   "origines": {"Dorsal interossei muscles of hand.l": [0.297, 0.826, 0.034]},
+   "terminaisons": {
+    "Dorsal interossei muscles of hand.l": [0.306, 0.764, 0.041],
+    "Abductor digiti minimi of hand.l": {"os": "Proximal phalanx of fifth finger of hand.l"},
+    "Palmar interossei muscles.l": {"os": "Proximal phalanx of fifth finger of hand.l"}
+   },
+   "vue": [0.25, 0.1, 1],
+   "cadre": 0.09,
+   "moteurs": ["Palmar interossei muscles.l"],
+   "synergistes": [],
+   "antagonistes": ["Dorsal interossei muscles of hand.l", "Abductor digiti minimi of hand.l"]
   }
  ]
 }
