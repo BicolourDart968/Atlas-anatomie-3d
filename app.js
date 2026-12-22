@@ -5785,6 +5785,15 @@ function wireUi() {
   $("#qReview").onclick = startReview;
   $("#qMastery").onclick = masteryList;
   $("#maQuit").onclick = leaveMastery;
+  $("#prExport").onclick = progressExport;
+  $("#prImport").onclick = () => $("#prFile").click();
+  $("#prFile").onchange = (e) => {
+    let file = e.target.files[0];
+    if (file) progressImport(file);
+    // So that choosing the same file again is a change.
+    e.target.value = "";
+  };
+  $("#prErase").onclick = progressErase;
   $("#btnQuiz").addEventListener("click", reviewLabel);
   $("#qTheme").onchange = reviewLabel;
   $("#qQuit").onclick = quitQuiz;
@@ -7902,6 +7911,7 @@ function masteryList() {
   let box = $("#progList"),
     group = "";
   box.textContent = "";
+  $("#prExport").disabled = $("#prErase").disabled = !reviewProgress.size;
   if (!course) return;
   let seen = [...reviewProgress.keys()].filter((en) => reviewIndex().has(en)).length,
     due = reviewDue().length;
@@ -7993,6 +8003,39 @@ function leaveMastery() {
   for (let c of chunks) c.geo.deleteAttribute("lvl");
   $("#mastery").hidden = true;
   studyRestore(s);
+}
+
+// ---- Export, import and erase the progress (#progress). It exists nowhere but in this browser: the exported file is the only copy, and
+// the way to another device. An import is merged (leitner.merge): for each structure the most recent card stays, nothing is lost.
+function progressExport() {
+  let a = createEl("a");
+  a.href = URL.createObjectURL(new Blob([leitner.serialize(reviewProgress)], { type: "application/json" }));
+  a.download = `atlas-progression-${new Date().toLocaleDateString("sv")}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
+}
+async function progressImport(file) {
+  let p = leitner.parse(await file.text(), reviewToday());
+  for (let en of p ? [...p.keys()] : []) reviewIndex().has(en) || p.delete(en);
+  if (!p || !p.size) {
+    toast("Ce fichier ne contient pas de progression de l'atlas.", 4e3);
+    return;
+  }
+  leaveMastery();
+  toast(`Progression importée (${p.size} structure${p.size > 1 ? "s" : ""}) et fusionnée avec celle de cet appareil.`, 4e3);
+  reviewProgress = leitner.merge(reviewProgress, p);
+  reviewSave();
+  masteryList();
+}
+function progressErase() {
+  if (!confirm("Effacer toute votre progression sur cet appareil ? C'est définitif : exportez-la d'abord si vous voulez la garder.")) return;
+  leaveMastery();
+  reviewProgress = new Map();
+  try {
+    localStorage.removeItem(REVIEW_KEY);
+  } catch {}
+  masteryList();
+  toast("Progression effacée.");
 }
 
 // ---- Startup: data files, structures, landmarks, search entries, window.atlas, skeleton.

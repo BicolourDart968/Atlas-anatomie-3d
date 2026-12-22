@@ -411,6 +411,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 .levels { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0 16px 8px; font-size: 13.5px; }
 .levels dt { display: flex; align-items: center; gap: 8px; }
 .levels dd { margin: 0; color: var(--text-2); }
+#prBtns { margin: 0 16px 10px; }
 .prow { display: grid; gap: 6px; width: 100%; min-height: 60px; text-align: left; background: none; border: 0;
   border-top: 1px solid var(--line); padding: 10px 16px; }
 .prow:active { background: var(--raised); }
@@ -693,6 +694,13 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
     <dt><span class="sw lv1"></span>Fragile</dt><dd>dernière réponse fausse</dd>
     <dt><span class="sw lv0"></span>Jamais vu</dt><dd>pas encore interrogé</dd>
   </dl>
+  <div class="endBtns" id="prBtns">
+    <button class="btn" id="prExport">Exporter</button>
+    <button class="btn" id="prImport">Importer</button>
+    <button class="btn" id="prErase">Effacer</button>
+    <input type="file" id="prFile" accept=".json,application/json" hidden>
+  </div>
+  <p>Tout reste sur cet appareil, et le navigateur peut l'effacer : exportez votre progression de temps en temps.</p>
   <div id="progList"></div>
 </section>
 
