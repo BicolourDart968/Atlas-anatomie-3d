@@ -370,7 +370,8 @@
               [15.6,805,48.8,2.2,0.6,0,0,1],
               [16.2,822,52.4,2.2,0.6,0,0,1],
               [16.4,835,56.6,2.2,0.6,0,0,1],
-              [17.5,844.1,54.4,2,0.6,0,0,1]
+              [16.4,843,57.3,2.1,0.6,0.4,0,1],
+              [16.4,850.2,55.6,1.8,0.6,1,0,0.6]
             ], "tendon": [0,0.03]
           },
           {
@@ -430,7 +431,8 @@
               [-15.6,805,48.8,2.2,0.6,0,0,1],
               [-16.2,822,52.4,2.2,0.6,0,0,1],
               [-16.4,835,56.6,2.2,0.6,0,0,1],
-              [-17.5,844.1,54.4,2,0.6,0,0,1]
+              [-16.4,843,57.3,2.1,0.6,-0.4,0,1],
+              [-16.4,850.2,55.6,1.8,0.6,-1,0,0.6]
             ], "tendon": [0,0.03]
           },
           {
@@ -464,8 +466,8 @@
         ]
       },
       "fiche": {
-        "o": "Bord inférieur du muscle oblique interne et ligament inguinal",
-        "i": "Anses autour du cordon spermatique et du testicule, jusqu'au tubercule pubien",
+        "o": "Bord inférieur des muscles oblique interne et transverse de l'abdomen, ligament inguinal",
+        "i": "Anses autour du cordon spermatique et du testicule, jusqu'au pubis (tubercule et crête pubiens)",
         "a": "Remonte le testicule vers l'anneau inguinal superficiel (réflexe crémastérien)",
         "n": "Branche génitale du nerf génito-fémoral (L1, L2)",
         "clinical": "Le réflexe crémastérien, déclenché en frottant la face médiale de la cuisse, teste L1 et L2. Il disparaît dans la torsion du testicule."
@@ -480,7 +482,7 @@
           {"avec":"Ductus deferens","cote":"ant","forme":2,"max":6}
         ]
       },
-      "note": "Dans le modèle, l'artère testiculaire et le conduit déférent sont écartés de quelques millimètres : les anses suivent le déférent. angle_max : une anse fait demi-tour autour du cordon, sur 4 mm de rayon."
+      "note": "Dans le modèle, l'artère testiculaire et le conduit déférent sont écartés de quelques millimètres : les anses suivent le déférent. angle_max : une anse fait demi-tour autour du cordon, sur 4 mm de rayon. Le conduit déférent du modèle passe en dedans du tubercule pubien : le bout médial finit sur la crête, en dedans de lui."
     }
   ]
 }
