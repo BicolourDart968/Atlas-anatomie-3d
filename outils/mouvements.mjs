@@ -34,6 +34,7 @@ function assembled(names) {
 
 // ---- Contrôle sur les fichiers seuls : noms, zone, champs.
 const index = read(path.join(ROOT, "data", "index.json"));
+const attach = read(path.join(ROOT, "data", "attach.json"));
 const ids = new Set(index.structs.map((s) => s[0])), nameOf = (n) => index.names[n][0];
 const groups = new Set(index.groups.map((g) => nameOf(g[0]))), marks = new Set(index.landmarks.map((l) => nameOf(l[0])));
 function staticErrors(mv, base, lists) {
@@ -52,6 +53,7 @@ function staticErrors(mv, base, lists) {
   const all = [...mv.moteurs, ...mv.synergistes, ...mv.antagonistes, ...(mv.aussi || [])];
   for (const m of all) if (!ids.has(m)) err.push(`muscle inconnu : ${m}`);
   for (const m of new Set(all)) if (all.filter((x) => x === m).length > 1) err.push(`muscle dans deux rôles : ${m}`);
+  for (const m of mv.tendus || []) if (!ids.has(m) || !attach[m]) err.push(`tendus : muscle inconnu ou absent d'attach.json ${m}`);
   if (!mv.moteurs.length) err.push("aucun moteur : le quiz l'ignorera");
   for (const f of ["terminaisons", "origines"]) for (const [m, e] of Object.entries(mv[f] || {})) {
     if (!ids.has(m)) err.push(`${f} : muscle inconnu ${m}`);

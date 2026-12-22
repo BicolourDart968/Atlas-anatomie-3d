@@ -49,6 +49,7 @@ en cours.
 | `terminaisons`, `origines` | Bouts d'un muscle quand ceux de `attach.json` ne vont pas : nom de repère, `[x, y, z]` (ramené sur l'os), `{"os": id, "vers": …}` sommet extrême, ou `{"os": id}` le point du muscle le plus proche de cet os. |
 | `droits` | Muscles dont la longueur se mesure en ligne droite (voir plus bas). |
 | `fixes` | Muscles, listes ou groupes qui restent avec le corps (demande `segments`). |
+| `tendus` | Muscles qui ne touchent les os que par leurs deux bouts (sterno-cléido-mastoïdien) : chaque point suit sa place entre les bouts d'`attach.json` (le premier fixe, le second sur le dernier segment), et non les vertèbres voisines. Demande `segments`. |
 | `cadre` | Rayon cadré, en mètres. À donner presque toujours : sans lui, on cadre tout ce que les os balaient, donc de trop loin. |
 | `vue` | Direction de la caméra, de la cible vers l'œil (`[1, 0, 0]` = côté gauche, `[0, 0, 1]` = face). |
 

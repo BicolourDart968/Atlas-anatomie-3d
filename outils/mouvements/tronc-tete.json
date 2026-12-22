@@ -181,6 +181,7 @@
    "origines": {"Rectus lateralis capitis muscle.l": {"os": "Atlas (C1)"}},
    "terminaisons": {"Rectus lateralis capitis muscle.l": {"os": "Occipital bone"}},
    "region": [],
+   "tendus": ["Sternocleidomastoid muscle.l", "Sternocleidomastoid muscle.r"],
    "moteurs": ["Sternocleidomastoid muscle.l", "Scalenus anterior muscle.l", "Scalenus medius muscle.l", "Scalenus posterior muscle.l"],
    "synergistes": ["Splenius capitis muscle.l", "Splenius colli muscle.l", "Longissimus capitis muscle.l", "Rectus lateralis capitis muscle.l", "Levator scapulae.l"],
    "antagonistes": ["Sternocleidomastoid muscle.r", "Scalenus anterior muscle.r", "Scalenus medius muscle.r", "Scalenus posterior muscle.r", "Splenius capitis muscle.r", "Splenius colli muscle.r", "Longissimus capitis muscle.r"]
@@ -207,6 +208,7 @@
    "aussi": ["Longissimus capitis muscle.l", "Ascending part of trapezius muscle.r", "Semispinalis colli muscle.r", "Multifidus colli muscle.r", "Longus capitis muscle.l", "Longus colli muscle.r"],
    "cadre": 0.17,
    "region": [],
+   "tendus": ["Sternocleidomastoid muscle.l", "Sternocleidomastoid muscle.r"],
    "moteurs": ["Sternocleidomastoid muscle.r", "Splenius capitis muscle.l", "Splenius colli muscle.l", "Obliquus inferior capitis muscle.l"],
    "synergistes": ["Rectus posterior major capitis muscle.l"],
    "antagonistes": ["Sternocleidomastoid muscle.l", "Splenius capitis muscle.r", "Splenius colli muscle.r", "Obliquus inferior capitis muscle.r", "Longissimus capitis muscle.r", "Rectus posterior major capitis muscle.r"]

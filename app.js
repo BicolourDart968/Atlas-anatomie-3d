@@ -6996,7 +6996,7 @@ function motionBuild(mv) {
     }
   let sec = mv.secondaire,
     secSet = new Set(sec ? [...sec.os, ...sec.muscles].map((id) => structById.get(id)).filter(Boolean) : []),
-    skin = mv.segments && motionSkin(segs, cands, keep, mv.fixes),
+    skin = mv.segments && motionSkin(segs, cands, keep, mv.fixes, mv.tendus),
     weights = new Map(),
     muscles = [],
     slots = new Map();
@@ -7729,7 +7729,9 @@ var motionNamed = (list = []) =>
 // Distances alone mislead where a moving bone glides over still ones, as the scapula over the ribs. chair and fixes settle the muscles
 // that belong to one side. direct, on a segment, adds a chain that skips its parents, for the flesh nearer to the still bones than to
 // those parents: through the frame of the clavicle, turned about the sternum, the flesh behind the ribs swung 5 cm aside.
-function motionSkin(segs, bones, keep, still) {
+// tendus: muscles that touch only their two ends (sternocleidomastoid): each point goes from the body to the last segment by its place
+// between the ends, not by the vertebrae it passes. The half turn between C1 and C2 folded it in two.
+function motionSkin(segs, bones, keep, still, taut = []) {
   let moving = segs.slice(1),
     box = unionBoxes(moving.flatMap((s) => [...s.bones])).expandByScalar(0.1),
     bends = (s) => layers[s.sys].key === "muscular" && s.box.intersectsBox(box),
@@ -7848,6 +7850,16 @@ function motionSkin(segs, bones, keep, still) {
   let skin = (st, arr) => {
     let P = st.chunk.pos,
       own = rides.get(st);
+    if (taut.includes(st.id) && fAt[st.id]) {
+      let a = new Vector3().fromArray(fAt[st.id], 0),
+        d = new Vector3().fromArray(fAt[st.id], 4).sub(a),
+        end = segs[segs.length - 1];
+      for (let v = st.v0; v < st.v1; v++) {
+        let w = MathUtils.smoothstep(q.fromArray(P, v * 3).sub(a).dot(d) / d.lengthSq(), 0.05, 0.95);
+        arr.set([Math.round(w * 255), 0, 0, end.first + end.steps - 1], v * 4);
+      }
+      return;
+    }
     if (own != null || !bends(st)) {
       let f = own ? segs[own].first + segs[own].steps - 1 : 0;
       for (let v = st.v0; v < st.v1; v++) arr.set([own ? 255 : 0, 0, 0, f], v * 4);
