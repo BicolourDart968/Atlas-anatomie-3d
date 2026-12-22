@@ -148,7 +148,7 @@
     {"os": ["Tête sans l'os hyoïde"], "axe": {"centre": [0, 1.5645, -0.01], "direction": [-1, 0, 0]}, "facteur": 0.22}
    ],
    "vue": [1, 0.15, -0.6],
-   "aussi": ["Ascending part of trapezius muscle.l", "Ascending part of trapezius muscle.r"],
+   "aussi": ["Ascending part of trapezius muscle.l", "Ascending part of trapezius muscle.r", "Longissimus colli muscle.l", "Longissimus colli muscle.r", "Spinalis colli muscle.l", "Spinalis colli muscle.r", "Spinalis capitis muscle.l", "Spinalis capitis muscle.r", "Multifidus colli muscle.l", "Multifidus colli muscle.r"],
    "cadre": 0.17,
    "origines": {"Obliquus superior capitis muscle.l": {"os": "Atlas (C1)"}, "Obliquus superior capitis muscle.r": {"os": "Atlas (C1)"}, "Longus capitis muscle.l": {"os": "Occipital bone"}, "Longus capitis muscle.r": {"os": "Occipital bone"}},
    "terminaisons": {"Obliquus superior capitis muscle.l": {"os": "Occipital bone"}, "Obliquus superior capitis muscle.r": {"os": "Occipital bone"}, "Longus capitis muscle.l": {"os": "Vertebra C5"}, "Longus capitis muscle.r": {"os": "Vertebra C5"}},
@@ -176,7 +176,7 @@
     {"os": ["Tête sans l'os hyoïde"], "axe": {"centre": [0, 1.5635, -0.011], "direction": [0.8638, 0, -0.5039]}, "facteur": 0.243}
    ],
    "vue": [0.25, 0.05, 1],
-   "aussi": ["Obliquus superior capitis muscle.l", "Ascending part of trapezius muscle.l"],
+   "aussi": ["Obliquus superior capitis muscle.l", "Ascending part of trapezius muscle.l", "Longissimus colli muscle.l", "Semispinalis colli muscle.l", "Longus capitis muscle.l", "Longus colli muscle.l", "Rectus posterior major capitis muscle.l"],
    "cadre": 0.17,
    "origines": {"Rectus lateralis capitis muscle.l": {"os": "Atlas (C1)"}},
    "terminaisons": {"Rectus lateralis capitis muscle.l": {"os": "Occipital bone"}},
@@ -204,7 +204,7 @@
     {"os": ["Tête sans l'os hyoïde"], "axe": {"centre": [0, 1.5635, -0.011], "direction": [-0.9015, 0, 0.4327]}, "facteur": 0.158}
    ],
    "vue": [-0.35, 0.1, 1],
-   "aussi": ["Longissimus capitis muscle.l", "Ascending part of trapezius muscle.r"],
+   "aussi": ["Longissimus capitis muscle.l", "Ascending part of trapezius muscle.r", "Semispinalis colli muscle.r", "Multifidus colli muscle.r", "Longus capitis muscle.l", "Longus colli muscle.r"],
    "cadre": 0.17,
    "region": [],
    "moteurs": ["Sternocleidomastoid muscle.r", "Splenius capitis muscle.l", "Splenius colli muscle.l", "Obliquus inferior capitis muscle.l"],
@@ -233,7 +233,7 @@
    "terminaisons": {"External abdominal oblique muscle.r": [-0.12, 0.952, 0.058], "Internal abdominal oblique muscle.r": [-0.075, 1.117, 0.088], "Iliocostalis lumborum muscle.l": {"os": "Seventh rib.l"}, "Iliocostalis lumborum muscle.r": {"os": "Seventh rib.r"}, "Spinalis thoracis muscle.l": {"os": "Vertebra T4"}, "Spinalis thoracis muscle.r": {"os": "Vertebra T4"}, "Multifidus lumborum muscle.l": {"os": "Vertebra T12"}, "Multifidus lumborum muscle.r": {"os": "Vertebra T12"}, "Rectus abdominis muscle.l": {"os": "Hip bone.l"}, "Rectus abdominis muscle.r": {"os": "Hip bone.r"}},
    "droits": ["External abdominal oblique muscle.r", "Internal abdominal oblique muscle.r"],
    "region": [],
-   "aussi": ["External abdominal oblique muscle.l", "Internal abdominal oblique muscle.l"],
+   "aussi": ["External abdominal oblique muscle.l", "Internal abdominal oblique muscle.l", "Pyramidalis muscle.l", "Pyramidalis muscle.r", "Psoas major.l", "Psoas major.r"],
    "moteurs": ["Rectus abdominis muscle.l", "Rectus abdominis muscle.r", "External abdominal oblique muscle.r"],
    "synergistes": ["Internal abdominal oblique muscle.r"],
    "antagonistes": ["Iliocostalis lumborum muscle.l", "Iliocostalis lumborum muscle.r", "Longissimus thoracis muscle.l", "Longissimus thoracis muscle.r", "Spinalis thoracis muscle.l", "Spinalis thoracis muscle.r", "Multifidus lumborum muscle.l", "Multifidus lumborum muscle.r"]
@@ -260,6 +260,7 @@
    "cadre": 0.45,
    "droits": ["External abdominal oblique muscle.l", "External abdominal oblique muscle.r", "Internal abdominal oblique muscle.l", "Internal abdominal oblique muscle.r"],
    "region": [],
+   "aussi": ["Iliocostalis thoracis muscle.l", "Iliocostalis thoracis muscle.r", "Semispinalis thoracis muscle.l", "Semispinalis thoracis muscle.r", "Multifidus thoracis muscle.l", "Multifidus thoracis muscle.r", "Interspinales lumborum muscles.l", "Interspinales lumborum muscles.r"],
    "moteurs": ["Iliocostalis lumborum muscle.l", "Iliocostalis lumborum muscle.r", "Longissimus thoracis muscle.l", "Longissimus thoracis muscle.r", "Spinalis thoracis muscle.l", "Spinalis thoracis muscle.r"],
    "synergistes": ["Multifidus lumborum muscle.l", "Multifidus lumborum muscle.r"],
    "antagonistes": ["Rectus abdominis muscle.l", "Rectus abdominis muscle.r", "External abdominal oblique muscle.l", "External abdominal oblique muscle.r", "Internal abdominal oblique muscle.l", "Internal abdominal oblique muscle.r"]
@@ -286,7 +287,7 @@
    "cadre": 0.45,
    "droits": ["External abdominal oblique muscle.l", "Internal abdominal oblique muscle.l", "External abdominal oblique muscle.r", "Internal abdominal oblique muscle.r"],
    "region": [],
-   "aussi": ["Iliocostalis lumborum muscle.l", "Longissimus thoracis muscle.l"],
+   "aussi": ["Iliocostalis lumborum muscle.l", "Longissimus thoracis muscle.l", "Psoas major.l", "Iliocostalis thoracis muscle.l", "Multifidus lumborum muscle.l"],
    "moteurs": ["Quadratus lumborum muscle.l", "External abdominal oblique muscle.l"],
    "synergistes": ["Internal abdominal oblique muscle.l"],
    "antagonistes": ["Quadratus lumborum muscle.r", "External abdominal oblique muscle.r", "Internal abdominal oblique muscle.r"]
@@ -316,6 +317,7 @@
    "cadre": 0.45,
    "droits": ["External abdominal oblique muscle.r", "Internal abdominal oblique muscle.l", "Internal abdominal oblique muscle.r"],
    "region": [],
+   "aussi": ["Semispinalis thoracis muscle.r", "Multifidus thoracis muscle.r", "Rotatores.r", "Iliocostalis lumborum muscle.l", "Longissimus thoracis muscle.l"],
    "moteurs": ["External abdominal oblique muscle.r", "Internal abdominal oblique muscle.l"],
    "synergistes": ["Multifidus lumborum muscle.r"],
    "antagonistes": ["Multifidus lumborum muscle.l", "Internal abdominal oblique muscle.r"]
