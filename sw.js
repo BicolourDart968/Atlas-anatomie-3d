@@ -7,8 +7,8 @@
 // (outils/versions.mjs): a changed file has a new key, an unchanged one survives a deployment.
 // GitHub Pages stamps every file of a deployment with the same Last-Modified, within seconds: sameDeploy() relies on it. Other servers
 // (the local ones) carry no such mark, there a file is trusted as it comes.
-const CORE = ["./", "app.js", "ui.js", "leitner.js", "horsligne.js", "data/versions.json", "data/index.json",
-  "data/attach.json", "data/facts.json", "data/cours.json"];
+const CORE = ["./", "app.js", "ui.js", "ajouts.js", "leitner.js", "horsligne.js", "data/versions.json", "data/index.json",
+  "data/attach.json", "data/facts.json", "data/cours.json", "data/ajouts.json"];
 const VERSIONS = "data/versions.json";
 const FIRST_ANSWER = 3000, WHOLE_CORE = 10000, ONE_FILE = 4000; // ms before the cached copy is used
 const SCOPE = self.registration.scope;
