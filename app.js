@@ -7204,21 +7204,13 @@ async function enterMotion(opts = {}) {
     let data = await motionLoad();
     motion.defs = data.mouvements;
     motion.lists = { ...data.listes, ...data.listesRegions };
+    motion.zones = data.zones;
   } catch {
     toast("Les mouvements n'ont pas pu être chargés.");
     return leaveMotion();
   }
   if (!motion.on) return;
-  $("#mvNote").textContent =
-    "Angles et raccourcissements calculés sur un modèle simplifié (axe fixe, muscle en ligne droite de l'origine à la terminaison).";
-  let list = $("#mvList");
-  list.textContent = "";
-  for (let mv of motion.defs) {
-    let c = createEl("button", "chip", mv.fr);
-    c.dataset.id = mv.id;
-    c.onclick = () => motionSelect(mv.id);
-    list.append(c);
-  }
+  motionMenuBuild(motion.zones);
   setMotionDefine(true);
   if (opts.quiz) motionQuizStart();
   else await motionSelect(opts.id || motion.defs[0].id);
@@ -7257,8 +7249,8 @@ async function motionSelect(id, opts = {}) {
   motion.ready = false;
   motion.playing = false;
   motion.card = null;
-  for (let c of $("#mvList").children) c.setAttribute("aria-pressed", c.dataset.id === id);
-  $("#mvList [aria-pressed=true]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  for (let c of $("#mvList").querySelectorAll(".chip")) c.setAttribute("aria-pressed", c.dataset.id === id);
+  motionMenu(false);
   let need = new Set(["skeletal", "muscular"]);
   for (let s of motionBones(mv)) need.add(layers[s.sys].key);
   let pending = layers.filter((r) => need.has(r.key) && r.state !== "on");
@@ -7372,8 +7364,12 @@ function motionPanel() {
     mv = b.mv,
     main = $("#mvMain");
   main.textContent = "";
-  $("#mvList").hidden = false;
+  $("#mvPick").disabled = false;
   $("#mvTitle").textContent = mv.fr;
+  $("#mvZone").textContent = mv.zone;
+  $("#mvNote").textContent = mv.segments
+    ? "Angles et longueurs calculés sur un modèle simplifié (axes fixes, longueur suivie le long du muscle)."
+    : "Angles et raccourcissements calculés sur un modèle simplifié (axe fixe, muscle en ligne droite de l'origine à la terminaison).";
   let tl = createEl("div", "mvtl"),
     play = createEl("button", "iconb");
   play.id = "mvPlay";
@@ -7409,12 +7405,16 @@ function motionPanel() {
   main.append(tl);
   let rows = createEl("div", "mvrows");
   if (!b.muscles.length) rows.append(createEl("p", "hint", "Aucun muscle de ce mouvement n'est chargé."));
-  for (let m of b.muscles) {
+  // One row for the left and right muscles of a bilateral movement when both have the same role.
+  let twin = (m, x) => x.st.n === m.st.n && x.role === m.role;
+  b.rows = b.muscles.filter((m, i) => b.muscles.findIndex((x) => twin(m, x)) === i);
+  for (let m of b.rows) {
     let r = createEl("button", "mvrow"),
       dot = createEl("span", "dot"),
-      nm = createEl("span", "mvname", displayName(m.st.n));
+      pair = b.muscles.filter((x) => twin(m, x)).length > 1,
+      nm = createEl("span", "mvname", mv.bilateral && !pair ? structureLabel(m.st) : displayName(m.st.n));
     dot.style.setProperty("--c", MV_COLORS[m.role]);
-    nm.append(createEl("small", "", MV_ROLES[m.role]));
+    nm.append(createEl("small", "", MV_ROLES[m.role] + (pair ? " \xB7 des deux côtés" : "")));
     m.elState = createEl("span", "mvstate");
     m.elPct = createEl("span", "mvpct");
     m.elSpark = sparkline(m.curve, m.peak);
@@ -7430,10 +7430,10 @@ function motionPanelUpdate(deg) {
     a = $("#mvAngle"),
     seek = $("#mvSeek");
   if (!a || motion.card) return;
-  a.textContent = `${Math.round(deg)}\xB0`;
-  a.title = `${b.mv.articulation} : ${Math.round(deg)}\xB0`;
+  a.textContent = `${Math.round(deg)}${b.mv.unite || "\xB0"}`;
+  a.title = `${b.mv.articulation} : ${a.textContent}`;
   if (document.activeElement !== seek) seek.value = Math.round(motion.t * 1000);
-  for (let m of b.muscles) {
+  for (let m of b.rows) {
     let p = Math.round(m.now * 100);
     if (m.elState.textContent !== m.state) {
       m.elState.textContent = m.state;
@@ -7497,6 +7497,41 @@ function motionCard(st) {
   main.append(h);
   viewOffset = -1;
   requestRender();
+}
+// Menu of the movements: the title of the panel unfolds it, in place of the panel. One fold per body region (data.zones, in their
+// order), one open at a time, so that forty movements stay within reach of a thumb.
+function motionMenuBuild(zones) {
+  let list = $("#mvList");
+  list.textContent = "";
+  for (let z of zones) {
+    let defs = motion.defs.filter((d) => d.zone === z),
+      fold = createEl("details"),
+      head = createEl("summary", "", z),
+      box = createEl("div", "mvzone");
+    if (!defs.length) continue;
+    fold.name = "mvzone";
+    head.append(createEl("small", "", defs.length));
+    for (let mv of defs) {
+      let c = createEl("button", "chip", mv.fr);
+      c.dataset.id = mv.id;
+      c.onclick = () => motionSelect(mv.id);
+      box.append(c);
+    }
+    fold.append(head, box);
+    list.append(fold);
+  }
+  $("#mvPick").onclick = () => motionMenu($("#mvList").hidden);
+}
+function motionMenu(open) {
+  let list = $("#mvList");
+  list.hidden = !open;
+  $("#mvPick").setAttribute("aria-expanded", open);
+  if (open) {
+    let c = list.querySelector("[aria-pressed=true]");
+    for (let d of list.children) d.open = d.contains(c);
+    c?.scrollIntoView({ block: "nearest" });
+  }
+  viewOffset = -1;
 }
 // Tap on the 3D view in the mode.
 function motionTap(st) {
@@ -7906,11 +7941,12 @@ async function motionQuizNext() {
   let defs = motion.defs.filter((d) => d.moteurs.length);
   q.mv = defs[Math.floor(Math.random() * defs.length)];
   $("#mvTitle").textContent = "Quiz \xB7 Mouvements";
+  $("#mvZone").textContent = "";
   motionU.mvC.value.fill(0);
   await motionSelect(q.mv.id, { paused: true });
   if (motion.quiz !== q) return;
   let b = motion.b,
-    movers = b.muscles.filter((m) => m.role === "moteur");
+    movers = b.muscles.filter((m, i, all) => m.role === "moteur" && all.findIndex((x) => x.slot === m.slot) === i);
   if (!movers.length) return motionQuizNext();
   q.movers = movers;
   if (q.kind === "find") {
@@ -7928,8 +7964,8 @@ function motionQuizPanel() {
   let q = motion.quiz,
     main = $("#mvMain");
   main.textContent = "";
-  // The movement chips would give the answer away.
-  $("#mvList").hidden = true;
+  // The list of movements would give the answer away.
+  $("#mvPick").disabled = true;
   let top = createEl("div", "mvqtop");
   top.append(
     createEl("span", "", q.kind === "find" ? "Touchez les muscles" : "Quel mouvement ?"),
@@ -7996,6 +8032,8 @@ function motionQuizTap(st) {
   if (q.lock || q.kind !== "find" || !st) return;
   let m = motion.b.muscles.find((x) => x.st === st);
   if (m && m.role === "moteur") {
+    // The left and right muscles of a pair count as one.
+    m = q.movers.find((x) => x.slot === m.slot) || m;
     if (q.found.has(m)) return;
     q.found.add(m);
     motionTint(m, 0.85);
@@ -8008,7 +8046,7 @@ function motionQuizTap(st) {
       q.timer = setTimeout(motionQuizNext, 1600);
     }
   } else if (m && m.role === "synergiste") {
-    q.bonus.add(m);
+    q.bonus.add(m.slot);
     motionTint(m, 0.85);
     toast(`Bonus : ${displayName(st.n)} aide ce mouvement (synergiste).`, 1800);
   } else {

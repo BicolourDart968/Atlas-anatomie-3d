@@ -1,5 +1,6 @@
 {
  "note": "Angles et raccourcissements calculés sur un modèle simplifié (axe fixe, muscle en ligne droite de l'origine à la terminaison).",
+ "zones": ["Tête et cou", "Rachis", "Épaule", "Coude et avant-bras", "Poignet et main", "Hanche", "Genou", "Cheville et pied"],
  "listes": {
   "Main": ["Capitate bone.l", "Distal phalanx of fifth finger of hand.l", "Distal phalanx of first finger of hand.l", "Distal phalanx of fourth finger of hand.l", "Distal phalanx of second finger of hand.l", "Distal phalanx of third finger of hand.l", "Fifth metacarpal bone.l", "First metacarpal bone.l", "Fourth metacarpal bone.l", "Hamate bone.l", "Lunate bone.l", "Middle phalanx of fifth finger of hand.l", "Middle phalanx of fourth finger of hand.l", "Middle phalanx of second finger of hand.l", "Middle phalanx of third finger of hand.l", "Pisiform bone.l", "Proximal phalanx of fifth finger of hand.l", "Proximal phalanx of first finger of hand.l", "Proximal phalanx of fourth finger of hand.l", "Proximal phalanx of second finger of hand.l", "Proximal phalanx of third finger of hand.l", "Scaphoid bone.l", "Second metacarpal bone.l", "Third metacarpal bone.l", "Trapezium bone.l", "Trapezoid bone.l", "Triquetrum bone.l"],
   "Pied": ["Calcaneus.l", "Cuboid bone.l", "Distal phalanx of fifth finger of foot.l", "Distal phalanx of first finger of foot.l", "Distal phalanx of fourth finger of foot.l", "Distal phalanx of second finger of foot.l", "Distal phalanx of third finger of foot.l", "Fifth metatarsal bone.l", "First metatarsal bone.l", "Fourth metatarsal bone.l", "Intermediate cuneiform bone.l", "Lateral cuneiform bone.l", "Medial cuneiform bone.l", "Middle phalanx of fifth finger of foot.l", "Middle phalanx of fourth finger of foot.l", "Middle phalanx of second finger of foot.l", "Middle phalanx of third finger of foot.l", "Navicular bone.l", "Proximal phalanx of fifth finger of foot.l", "Proximal phalanx of first finger of foot.l", "Proximal phalanx of fourth finger of foot.l", "Proximal phalanx of second finger of foot.l", "Proximal phalanx of third finger of foot.l", "Second metatarsal bone.l", "Sesamoid bones of foot.l", "Talus.l", "Third metatarsal bone.l"],
@@ -10,6 +11,7 @@
  "mouvements": [
   {
    "id": "coude-flexion",
+   "zone": "Coude et avant-bras",
    "fr": "Flexion du coude",
    "articulation": "Coude",
    "axe": {
@@ -33,6 +35,7 @@
   },
   {
    "id": "coude-extension",
+   "zone": "Coude et avant-bras",
    "fr": "Extension du coude",
    "articulation": "Coude",
    "axe": {
@@ -56,6 +59,7 @@
   },
   {
    "id": "genou-flexion",
+   "zone": "Genou",
    "fr": "Flexion du genou",
    "articulation": "Genou",
    "axe": {
@@ -87,6 +91,7 @@
   },
   {
    "id": "genou-extension",
+   "zone": "Genou",
    "fr": "Extension du genou",
    "articulation": "Genou",
    "axe": {
@@ -118,6 +123,7 @@
   },
   {
    "id": "cheville-flexion-dorsale",
+   "zone": "Cheville et pied",
    "fr": "Flexion dorsale de la cheville",
    "articulation": "Cheville",
    "axe": {
@@ -140,6 +146,7 @@
   },
   {
    "id": "cheville-flexion-plantaire",
+   "zone": "Cheville et pied",
    "fr": "Flexion plantaire de la cheville",
    "articulation": "Cheville",
    "axe": {
@@ -162,6 +169,7 @@
   },
   {
    "id": "epaule-flexion",
+   "zone": "Épaule",
    "fr": "Flexion de l'épaule",
    "articulation": "Épaule",
    "axe": {
@@ -186,6 +194,7 @@
   },
   {
    "id": "epaule-abduction",
+   "zone": "Épaule",
    "fr": "Abduction de l'épaule",
    "articulation": "Épaule",
    "axe": {
@@ -210,6 +219,7 @@
   },
   {
    "id": "hanche-flexion",
+   "zone": "Hanche",
    "fr": "Flexion de la hanche",
    "articulation": "Hanche",
    "axe": {
@@ -229,6 +239,7 @@
   },
   {
    "id": "oeil-abduction",
+   "zone": "Tête et cou",
    "fr": "Abduction de l'œil",
    "articulation": "Œil",
    "axe": {
