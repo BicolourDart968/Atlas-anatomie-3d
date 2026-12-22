@@ -47,6 +47,7 @@ en cours.
 | `bilateral` | `true` pour un mouvement médian (rachis, mandibule) : les muscles droits sont gardés. Il faut alors nommer `.l` **et** `.r`. |
 | `terminaisons`, `origines` | Bouts d'un muscle quand ceux de `attach.json` ne vont pas : nom de repère, `[x, y, z]` (ramené sur l'os), `{"os": id, "vers": …}` sommet extrême, ou `{"os": id}` le point du muscle le plus proche de cet os. |
 | `droits` | Muscles dont la longueur se mesure en ligne droite (voir plus bas). |
+| `fixes` | Muscles, listes ou groupes qui restent avec le corps (demande `segments`). |
 | `cadre` | Rayon cadré, en mètres. À donner presque toujours : sans lui, on cadre tout ce que les os balaient, donc de trop loin. |
 | `vue` | Direction de la caméra, de la cible vers l'œil (`[1, 0, 0]` = côté gauche, `[0, 0, 1]` = face). |
 
@@ -62,6 +63,8 @@ Chaque segment est un groupe d'os qui tourne d'un bloc autour de son axe, porté
 | `parent` | Numéro du segment porteur, compté à partir de 1 ; 0 = le corps. Par défaut le précédent. Plusieurs doigts : le premier os de chaque doigt a `"parent": 0`. |
 | `debut` | Angle du mouvement à partir duquel ce segment bouge. |
 | `glisse` | Translation `[x, y, z]` en mètres à pleine amplitude, proportionnelle à l'angle. |
+| `chair` | Muscles, listes ou groupes qui suivent ce segment d'un bloc, sans se déformer : ceux dont les deux bouts sont sur lui. |
+| `direct` | `true` : la chair plus loin du segment porteur que des os fixes et de celui-ci passe directement du corps à lui. Pour la scapula, que porte la clavicule. |
 | `torsion` | Pour un os qui tourne le long d'un autre (pronation) : la chair se tord progressivement de `de` à `a`. Demande `{de, a}`. |
 
 L'ancien format (`os`, `axe`, `secondaire`, sans `segments`) marche toujours et garde son calcul : ne convertissez pas les 10
@@ -82,12 +85,15 @@ les deux premières sont livrées ; les autres ont servi à éprouver le moteur 
   L1 `[0, 1.1017, -0.002]` 0,1 ; `Au-dessus des lombaires` `[0, 1.1357, -0.009]` 0,1. À 50° : écart de 0,5 à 1,4 mm. Les
   obliques demandent leurs deux bouts (côtes et os coxal).
 - **Hanche, rotation médiale** : centre `[0.0826, 0.8591, -0.0058]`, direction `[-0.0063, -0.4132, -0.0267]`, 35° : écart 0,5 mm.
-- **Épaule, rotation médiale** : centre `[0.1492, 1.3683, -0.0376]`, direction `[0.0682, -0.2647, 0.0004]`. L'acromion entre dans la tête
-  humérale dès 35° : axe à recaler ou amplitude à réduire.
+- **Épaule** (`epaule.json`) : le centre de la tête humérale est `[0.1674, 1.3816, -0.0268]` (sphère de 22,9 mm ajustée sur la surface
+  articulaire, à 0,4 mm près). Écart de 0,3 à 1,1 mm, aucune pénétration. Le centre `[0.1492, 1.3683, -0.0376]` de la flexion et de
+  l'abduction d'origine est sur la glène, 25 mm trop en dedans. Pour un mouvement qui plie le bras à l'épaule, l'ancien format (`os`,
+  `axe`) est plus propre que les segments : le biceps et l'avant-bras, près des côtes au repos, n'y sont pas retenus par elles.
+- **Scapula** (`epaule.json`) : la clavicule tourne autour de `[0.0145, 1.3989, 0.0328]`, la scapula autour de `[0.1504, 1.4167, -0.0349]`
+  en sens inverse pour l'élévation (−0,7), presque avec elle pour la protraction (0,1), avec `direct`, `chair` et `fixes`.
 - **Mandibule** : centre `[0, 1.5727, 0.0067]`, axe `[1, 0, 0]`, 25°, `glisse` `[0, -0.004, 0.011]`, os `Mandible` et `Dents du bas`.
-- **Bras et scapula** : clavicule (centre `[0.0188, 1.401, 0.0371]`, direction `[0.5, 0, 0.87]`, 0,15), scapula (`[0.146, 1.4153, -0.0358]`,
-  `[0.35, 0, 0.94]`, 0,2), puis l'humérus (`[0.1492, 1.3683, -0.0376]`, `[0, 0, 1]`, 0,65). **Pas propre** : à l'œil, correct jusque
-  vers 80 ou 90° ; au-delà, grand rond, grand dorsal, dentelé et deltoïde s'étirent en voile, et l'acromion entre de 1 à 2 cm dans l'humérus.
+- **Bras et scapula** (bras au-dessus de l'horizontale) : essayé avant `direct` et `chair`, pas propre ; à reprendre avec le centre et la
+  chaîne ci-dessus.
 
 ## Méthode
 
@@ -127,4 +133,6 @@ Ce que mesure le contrôle :
 - **Coût** : rien par image de plus qu'un mouvement simple. La préparation, une fois par mouvement, va de 0,3 s (doigt) à plusieurs
   secondes (rachis) : n'élargissez pas `region` sans besoin. 48 cadres au plus, un par tranche de 30° et par segment ; au-delà, les
   tranches s'élargissent.
+- **Trapèze** : les identifiants des deux parties extrêmes sont croisés dans le modèle. `Ascending part of trapezius muscle.l` est la
+  partie descendante (celle qui monte à l'occiput) et `Descending part…` la partie ascendante. Les noms affichés, eux, sont justes.
 - **Pronation** : à 135°, de petits plis et un bord de muscle dentelé se voient de très près. Accepté.

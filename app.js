@@ -6996,7 +6996,7 @@ function motionBuild(mv) {
     }
   let sec = mv.secondaire,
     secSet = new Set(sec ? [...sec.os, ...sec.muscles].map((id) => structById.get(id)).filter(Boolean) : []),
-    skin = mv.segments && motionSkin(segs, cands, keep),
+    skin = mv.segments && motionSkin(segs, cands, keep, mv.fixes),
     weights = new Map(),
     muscles = [],
     slots = new Map();
@@ -7585,6 +7585,8 @@ function motionSegments(mv) {
       glide: d.glisse && new Vector3().fromArray(d.glisse),
       ends: d.axe.de && [d.axe.de, d.axe.a].map((p) => new Vector3().fromArray(Array.isArray(p) ? p : motionLandmark(p).p)),
       twist: d.torsion,
+      flesh: d.chair,
+      direct: d.direct,
       parent: d.parent ?? i,
       top,
       M: new Matrix4(),
@@ -7708,8 +7710,18 @@ function boneTree(list) {
     return best;
   };
 }
+// Structures named by ids, lists or groups: the flesh that rides one segment (chair) or stays with the body (fixes).
+var motionNamed = (list = []) =>
+  list.flatMap((id) => {
+    if (structById.get(id)) return [structById.get(id)];
+    if (motion.lists && motion.lists[id]) return motionNamed(motion.lists[id]);
+    return groupMembers(atlasIndex.groups.findIndex((g) => names[g[0]][0] === id)) || [];
+  });
 // Returns (structure, array) => writes weight and frames of its vertices into the array of its chunk.
-function motionSkin(segs, bones, keep) {
+// Distances alone mislead where a moving bone glides over still ones, as the scapula over the ribs. chair and fixes settle the muscles
+// that belong to one side. direct, on a segment, adds a chain that skips its parents, for the flesh nearer to the still bones than to
+// those parents: through the frame of the clavicle, turned about the sternum, the flesh behind the ribs swung 5 cm aside.
+function motionSkin(segs, bones, keep, still) {
   let moving = segs.slice(1),
     box = unionBoxes(moving.flatMap((s) => [...s.bones])).expandByScalar(0.1),
     bends = (s) => layers[s.sys].key === "muscular" && s.box.intersectsBox(box),
@@ -7717,21 +7729,28 @@ function motionSkin(segs, bones, keep) {
     near = unionBoxes([...keep].filter(bends)).expandByScalar(0.03),
     owner = new Map();
   moving.forEach((s, i) => s.bones.forEach((b) => owner.set(b, i + 1)));
+  let rides = new Map([...owner, ...motionNamed(still).map((s) => [s, 0]), ...moving.flatMap((s, i) => motionNamed(s.flesh).map((x) => [x, i + 1]))]);
   let trees = [boneTree(bones.filter((s) => !owner.has(s) && s.box.intersectsBox(near))), ...moving.map((s) => boneTree([...s.bones]))],
     // One chain per last segment: the frames from the fixed part to it, and the place of each segment in them.
     chains = moving
       .map((s, i) => i + 1)
       .filter((i) => !moving.some((s) => s.parent === i))
-      .map((i) => {
-        let ids = [],
-          frames = [0],
-          place = new Map();
-        for (let j = i; j; j = segs[j].parent) ids.unshift(j);
-        for (let j of ids) {
-          for (let n = 0; n < segs[j].steps; n++) frames.push(segs[j].first + n);
-          place.set(j, frames.length - 1);
-        }
-        return { ids, frames, place };
+      .flatMap((i) => {
+        // The segments from the body to i; from the direct one on, with those before it in skip.
+        let up = [];
+        for (let j = i; j; j = segs[j].parent) up.unshift(j);
+        let line = (cut) => {
+          let ids = up.slice(cut),
+            frames = [0],
+            place = new Map();
+          for (let j of ids) {
+            for (let n = cut && j === ids[0] ? segs[j].steps - 1 : 0; n < segs[j].steps; n++) frames.push(segs[j].first + n);
+            place.set(j, frames.length - 1);
+          }
+          return { ids, frames, place, skip: up.slice(0, cut) };
+        };
+        let cut = up.findIndex((j) => segs[j].direct);
+        return cut > 0 ? [line(0), line(cut)] : [line(0)];
       }),
     D = new Float64Array(segs.length),
     W = new Float64Array(segs.length),
@@ -7761,7 +7780,10 @@ function motionSkin(segs, bones, keep) {
       if (chains.length > 1) {
         let most = -1;
         for (let k of chains) {
-          let s = k.ids.reduce((a, j) => a + W[j], 0);
+          let s = k.ids.reduce((a, j) => a + W[j], 0),
+            w = k.skip.reduce((a, j) => a + W[j], 0);
+          // The chain that skips segments wins over the full one where they weigh less than what is at both its ends.
+          if (k.skip.length) s = w < Math.min(s, W[0]) ? (s + w) * 1.0001 : -1;
           if (s > most) [most, chain] = [s, k];
         }
       }
@@ -7817,8 +7839,8 @@ function motionSkin(segs, bones, keep) {
     };
   let skin = (st, arr) => {
     let P = st.chunk.pos,
-      own = owner.get(st);
-    if (own || !bends(st)) {
+      own = rides.get(st);
+    if (own != null || !bends(st)) {
       let f = own ? segs[own].first + segs[own].steps - 1 : 0;
       for (let v = st.v0; v < st.v1; v++) arr.set([own ? 255 : 0, 0, 0, f], v * 4);
       return;

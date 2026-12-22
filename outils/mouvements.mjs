@@ -37,6 +37,7 @@ const index = read(path.join(ROOT, "data", "index.json"));
 const ids = new Set(index.structs.map((s) => s[0])), nameOf = (n) => index.names[n][0];
 const groups = new Set(index.groups.map((g) => nameOf(g[0]))), marks = new Set(index.landmarks.map((l) => nameOf(l[0])));
 function staticErrors(mv, base, lists) {
+  const flesh = (id) => ids.has(id) || lists[id] || groups.has(id) || err.push(`chair inconnue : ${id}`);
   const err = [], bone = (id) => ids.has(id) || lists[id] || groups.has(id) || err.push(`os inconnu : ${id}`);
   const point = (p) => Array.isArray(p) ? p.length === 3 || err.push(`point à trois nombres attendu : ${JSON.stringify(p)}`) : marks.has(p) || err.push(`repère inconnu : ${p}`);
   const axis = (a) => a && a.centre ? point(a.centre) && point(a.direction) : a && a.de ? (point(a.de), point(a.a)) : err.push("axe absent : {de, a} ou {centre, direction}");
@@ -44,8 +45,9 @@ function staticErrors(mv, base, lists) {
   if (err.length) return err;
   if (!base.zones.includes(mv.zone)) err.push(`zone inconnue : ${mv.zone} (${base.zones.join(", ")})`);
   if (Math.abs(mv.phases.reduce((s, p) => s + p[1], 0) - 1) > 1e-6) err.push("la somme des phases doit faire 1");
-  if (mv.segments) mv.segments.forEach((s, i) => { s.os.forEach(bone); axis(s.axe); if ((s.parent ?? i) > i) err.push(`segment ${i + 1} : le parent doit venir avant lui`); if (s.torsion && !s.axe.de) err.push(`segment ${i + 1} : torsion demande un axe {de, a}`); });
+  if (mv.segments) mv.segments.forEach((s, i) => { s.os.forEach(bone); axis(s.axe); if ((s.parent ?? i) > i) err.push(`segment ${i + 1} : le parent doit venir avant lui`); if (s.torsion && !s.axe.de) err.push(`segment ${i + 1} : torsion demande un axe {de, a}`); (s.chair || []).forEach(flesh); });
   else { mv.os.forEach(bone); axis(mv.axe); }
+  (mv.fixes || []).forEach(flesh);
   for (const g of mv.region) if (!groups.has(g)) err.push(`groupe inconnu dans region : ${g}`);
   const all = [...mv.moteurs, ...mv.synergistes, ...mv.antagonistes];
   for (const m of all) if (!ids.has(m)) err.push(`muscle inconnu : ${m}`);
