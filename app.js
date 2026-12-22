@@ -8223,7 +8223,50 @@ async function caseNext() {
   }
   viewOffset = -1;
   updateViewOffset();
+  cases.dir = caseSide();
   caseFrame();
+}
+// The side to look from at first: where the target shows best (a tendon from behind), with a handicap for the unusual sides, so that the
+// front stays the rule. Some vertices of the target are tested, with parallel rays.
+var CASE_SIDES = [
+  [0, 0, 1, 0],
+  [1, 0, 1, 0.1],
+  [-1, 0, 1, 0.1],
+  [1, 0, 0, 0.15],
+  [-1, 0, 0, 0.15],
+  [0, 0, -1, 0.15],
+  [1, 0, -1, 0.2],
+  [-1, 0, -1, 0.2],
+  [0, 1, 0.2, 0.35],
+  [0, -1, 0.2, 0.35],
+];
+function caseSide() {
+  let meshes = [...caseKeep].map((s) => s.meshes[0]),
+    pts = cases.targets.flatMap((s) => {
+      let P = s.chunk.pos,
+        step = Math.max(1, Math.floor((s.v1 - s.v0) / 16)),
+        out = [];
+      for (let v = s.v0; v < s.v1; v += step) out.push(new Vector3(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]));
+      return out;
+    }),
+    best = null,
+    most = -1;
+  for (let [x, y, z, handicap] of CASE_SIDES) {
+    let d = new Vector3(x, y, z).normalize(),
+      back = d.clone().negate(),
+      n = 0;
+    for (let p of pts) {
+      raycaster.set(p.clone().addScaledVector(d, 2), back);
+      let h = raycaster.intersectObjects(meshes, false)[0];
+      if (h && cases.targets.includes(h.object.userData.st)) n++;
+    }
+    n = n / pts.length - handicap;
+    if (n > most) {
+      most = n;
+      best = d;
+    }
+  }
+  return best;
 }
 // On a phone the panel hides the bottom of the view: step back until the framed sphere fits in what is left.
 function caseFrame() {
@@ -8231,7 +8274,10 @@ function caseFrame() {
     h = canvas.clientHeight,
     k = Math.max(1, Math.min(w, h) / (w < 900 ? h - $("#quiz").offsetHeight : h));
   if (cases.done) frameStructures(cases.targets, 1.3 * k);
-  else if (caseKeep) frameStructures([...caseKeep], k);
+  else if (caseKeep) {
+    let s = unionBoxes([...caseKeep]).getBoundingSphere(new Sphere());
+    flyTo(s.center, s.radius * k, cases.dir.clone());
+  }
   else frameWholeBody();
 }
 function caseTap(st) {
