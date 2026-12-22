@@ -57,6 +57,39 @@
         ]
       },
       "note": "Dans le modèle, les nerfs ulnaire et cutané médial du bras commencent dès la division antérieure du tronc inférieur : le faisceau les enveloppe jusqu'à sa fin."
+    },
+    {
+      "id": "Inferior gluteal nerve",
+      "fr": "Nerf glutéal inférieur",
+      "la": "Nervus gluteus inferior",
+      "alias": ["Nerf fessier inférieur"],
+      "couche": "nervous",
+      "groupe": "Sacral plexus",
+      "formes": [
+        {"tube":[[46.7,895.3,-40.7,1.2], [47.4,888,-42.7], [47.6,880,-46.5], [48.6,872.5,-54], [50.4,866.5,-60.5], [52.5,862,-68], [57,859,-75], [62.5,859,-81.5], [69,861,-86.5,1]],"r":1.4},
+        {"tube":[[52.5,862,-68], [55.5,867.5,-74], [61,876,-81], [67,884,-87.5]],"r":1},
+        {"tube":[[57,859,-75], [62,850,-77.5], [68.5,839,-79], [74,829,-78.5]],"r":1},
+        {"tube":[[52.5,862,-68], [52.5,853,-72], [51.5,842,-76.5], [50.5,830,-80]],"r":1}
+      ],
+      "fiche": {
+        "from": "Plexus sacral (L5, S1, S2)",
+        "course": "Sort du bassin par la grande ouverture sciatique, sous le muscle piriforme, en dedans du nerf sciatique et avec l'artère glutéale inférieure, puis se divise à la face profonde du grand fessier.",
+        "motor": "Grand fessier",
+        "muscles": ["Gluteus maximus muscle"],
+        "branches": "Rameaux pour le grand fessier ; le nerf cutané postérieur de la cuisse en naît souvent",
+        "clinical": "Son atteinte affaiblit l'extension de la hanche : difficulté à se relever d'un siège et à monter un escalier."
+      },
+      "mesure": {
+        "bouts": [["Sciatic nerve","Gluteus maximus muscle"],["#0","Gluteus maximus muscle"],["#0","Gluteus maximus muscle"],["#0","Gluteus maximus muscle"]],
+        "traverse": ["Gluteus maximus muscle"],
+        "rapports": [
+          {"avec":"Piriformis muscle","cote":"inf","de":0.3,"a":0.5,"max":5},
+          {"avec":"Sciatic nerve","cote":"med","de":0.3,"a":0.55,"max":5},
+          {"avec":"Inferior gluteal artery","max":4},
+          {"avec":"Posterior femoral cutaneous nerve","cote":"lat","de":0.15,"a":0.55,"max":7},
+          {"avec":"Sacrospinous ligament","max":12}
+        ]
+      }
     }
   ]
 }
