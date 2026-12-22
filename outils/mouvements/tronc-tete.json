@@ -182,6 +182,32 @@
    "moteurs": ["Sternocleidomastoid muscle.l", "Scalenus anterior muscle.l", "Scalenus medius muscle.l", "Scalenus posterior muscle.l"],
    "synergistes": ["Splenius capitis muscle.l", "Splenius colli muscle.l", "Longissimus capitis muscle.l", "Rectus lateralis capitis muscle.l", "Levator scapulae.l"],
    "antagonistes": ["Sternocleidomastoid muscle.r", "Scalenus anterior muscle.r", "Scalenus medius muscle.r", "Scalenus posterior muscle.r", "Splenius capitis muscle.r", "Splenius colli muscle.r", "Longissimus capitis muscle.r"]
+  },
+  {
+   "id": "cou-rotation",
+   "zone": "Tête et cou",
+   "fr": "Rotation de la tête à gauche",
+   "articulation": "Rachis cervical",
+   "amplitude": [0, 60],
+   "phases": [["Tourner la tête", 0.4], ["Tenir", 0.2], ["Revenir", 0.4]],
+   "bilateral": true,
+   "segments": [
+    {"os": ["Vertebra C7"], "axe": {"centre": [0, 1.439, -0.018], "direction": [0, 0.9272, -0.3746]}, "facteur": 0.057},
+    {"os": ["Vertebra C6"], "axe": {"centre": [0, 1.4533, -0.013], "direction": [0, 0.9272, -0.3746]}, "facteur": 0.086},
+    {"os": ["Vertebra C5"], "axe": {"centre": [0, 1.4695, -0.0105], "direction": [0, 0.9272, -0.3746]}, "facteur": 0.1},
+    {"os": ["Vertebra C4", "Laryngeal cartilages"], "axe": {"centre": [0, 1.4866, -0.009], "direction": [0, 0.9272, -0.3746]}, "facteur": 0.1},
+    {"os": ["Vertebra C3", "Hyoid bone"], "axe": {"centre": [0, 1.5026, -0.008], "direction": [0, 0.9272, -0.3746]}, "facteur": 0.1},
+    {"os": ["Axis (C2)"], "axe": {"centre": [0, 1.518, -0.008], "direction": [0, 0.9272, -0.3746]}, "facteur": 0.086},
+    {"os": ["Atlas (C1)"], "axe": {"centre": [0, 1.545, -0.0105], "direction": [0.0261, 0.9964, 0.0813]}, "facteur": 0.51},
+    {"os": ["Tête sans l'os hyoïde"], "axe": {"centre": [0, 1.5635, -0.011], "direction": [-0.9015, 0, 0.4327]}, "facteur": 0.158}
+   ],
+   "vue": [-0.35, 0.1, 1],
+   "aussi": ["Longissimus capitis muscle.l"],
+   "cadre": 0.17,
+   "region": [],
+   "moteurs": ["Sternocleidomastoid muscle.r", "Splenius capitis muscle.l", "Splenius colli muscle.l", "Obliquus inferior capitis muscle.l"],
+   "synergistes": ["Rectus posterior major capitis muscle.l"],
+   "antagonistes": ["Sternocleidomastoid muscle.l", "Splenius capitis muscle.r", "Splenius colli muscle.r", "Obliquus inferior capitis muscle.r", "Longissimus capitis muscle.r", "Rectus posterior major capitis muscle.r"]
   }
  ]
 }
