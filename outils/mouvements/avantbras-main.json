@@ -313,7 +313,7 @@
    "region": [],
    "origines": {"Deep head of flexor pollicis brevis.l": [0.2824, 0.8531, 0.0301]},
    "terminaisons": {"Deep head of flexor pollicis brevis.l": {"os": "First metacarpal bone.l"}},
-   "vue": [-1, 0.1, 1],
+   "vue": [0.6, 0.1, 1],
    "cadre": 0.1,
    "droits": ["Deep head of flexor pollicis brevis.l"],
    "moteurs": ["Deep head of flexor pollicis brevis.l"],
