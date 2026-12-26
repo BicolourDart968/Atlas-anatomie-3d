@@ -147,6 +147,10 @@ def construire(c):
         for s,w in ((58,4),(82,4),(108,6),(131,4)): g=np.maximum(g,np.exp(-((a-s)/w)**2))
         r=np.clip(np.hypot(y(p)-13,z(p)-24)/10-.35,0,1);return smax(.15-W(p),W(p)-3.1+1.7*g*r,dom(p,16.5,25)*.6,30-x(p),L(p)-13,2.8-L(p))
     pose('Insular lobe','Lobe de l\'insula (insula de Reil)','Lobus insularis','Insula',(.80,.36,.42),volume(ins,[28,8,-22],[48,50,36],.8,1))
+    # -- Globe pâle : le bloc du modèle, coupé en deux par la lame médullaire interne, parallèle au putamen. Le segment interne manque en avant.
+    lm=lambda p:P(p)-4.6-.9*np.maximum(z(p)-9,0)
+    for en,fr,la,co,f in (('External segment of globus pallidus','Globe pâle externe','Globus pallidus lateralis',(.62,.46,.20),lambda p:lm(p)+.25),('Internal segment of globus pallidus','Globe pâle interne','Globus pallidus medialis',(.88,.76,.45),lambda p:.25-lm(p))):
+        pose(en,fr,la,'Lentiform nucleus',co,volume(lambda p:np.maximum(Gp(p),f(p)),[10,15,-11],[32,38,24],.6,1))
     # -- Noyaux du thalamus, de part et d'autre de la lame médullaire interne
     a0,a1=np.array([16.5,24,-22.]),np.array([6.5,28,8.]);ax=a1-a0;Lg=np.linalg.norm(ax);ax/=Lg;la_=np.cross([0,1,0],ax);la_/=np.linalg.norm(la_);la_*=np.sign(la_[0]);up=np.cross(ax,la_);up*=np.sign(up[1])
     t=lambda p:((p-a0)@ax)/Lg;l=lambda p:(p-a0)@la_;h=lambda p:(p-a0)@up;e=.28;pl=lambda f,k=1.:lambda p:f(p)*k
@@ -243,7 +247,7 @@ def _cortex(V,u,d): return V[(V@np.array(u)).argmax()]
 
 GROUPES=[('Cerebral tracts','Faisceaux de la substance blanche','Fasciculi cerebri','Telencephalon'),('Internal capsule','Capsule interne','Capsula interna','Cerebral tracts'),('Thalamic nuclei','Noyaux du thalamus','Nuclei thalami','Diencephalon'),
     ('Hypothalamic nuclei','Noyaux de l\'hypothalamus','Nuclei hypothalami','Diencephalon'),('Subthalamus','Subthalamus (région sous-thalamique)','Subthalamus','Diencephalon'),('Cerebellar nuclei','Noyaux du cervelet','Nuclei cerebelli','Cerebellum'),
-    ('Deep cerebral arteries','Artères profondes du cerveau','Arteriae centrales cerebri','Systemic arteries'),('Deep cerebral veins','Veines profondes du cerveau','Venae profundae cerebri','Cranial veins')]
+    ('Deep cerebral arteries','Artères profondes du cerveau','Arteriae centrales cerebri','Systemic arteries'),('Deep cerebral veins','Veines profondes du cerveau','Venae profundae cerebri','Cranial veins'),('Lentiform nucleus','Noyau lenticulaire','Nucleus lentiformis','Corpus striatum')]
 REPERES=[(*n.split('|'),s,p) for s,L in {
     'Third ventricle':[('Interventricular foramen|Foramen interventriculaire (de Monro)|Foramen interventriculare',(2.5,31,10.5)),('Supraoptic recess|Récessus supra-optique|Recessus supraopticus',(0,14.5,14.6)),('Infundibular recess|Récessus infundibulaire|Recessus infundibularis',(0,10.5,12.6)),
         ('Pineal recess|Récessus pinéal|Recessus pinealis',(0,20.4,-20.5)),('Suprapineal recess|Récessus suprapinéal|Recessus suprapinealis',(0,23,-21)),('Hypothalamic sulcus|Sillon hypothalamique (de Monro)|Sulcus hypothalamicus',(1.6,22.5,3)),('Tela choroidea of third ventricle|Toile choroïdienne du 3e ventricule|Tela choroidea ventriculi tertii',(0,32.5,-4)),('Triangular recess of third ventricle|Vulve du 3e ventricule (triangle de Schwalbe)|Recessus triangularis',(0,27.5,14))],
@@ -288,6 +292,9 @@ def champs():
     if not os.path.exists(f):
         with ProcessPoolExecutor(3) as ex: np.savez(f,**dict(zip(CHAMPS,ex.map(voxel,CHAMPS))))
     Z=np.load(f);return {k:Champ(Z[k]) for k in CHAMPS}
+# Places de data/index.json reprises : le globe pâle d'un seul bloc, et « Lentiform nucleus », dont le maillage était en fait la capsule interne.
+# Le modèle garde ces deux maillages, que l'atlas ne lit plus (aucune structure ne porte leur identifiant).
+REPRIS={'External segment of globus pallidus':1170,'Internal segment of globus pallidus':1737}
 def index():
     """Ajoute noms, groupes, structures et repères à la fin de data/index.json (les anciens numéros ne bougent pas) ; relançable."""
     f='data/index.json';d=json.load(open(f,encoding='utf8'));k=d.get('snc') or dict(names=len(d['names']),groups=len(d['groups']),structs=len(d['structs']),landmarks=len(d['landmarks']))
@@ -301,7 +308,13 @@ def index():
     d['files']=[x for x in d['files'] if x not in fi]+list(fi);n0=len(d['files'])-2
     for s in S:
         v=s[4]!='nervous';a=nom(*s[:3])
+        if s[0] in REPRIS:
+            for k,(x,c) in enumerate((('.l',1),('.r',2))): d['structs'][REPRIS[s[0]]+k]=[s[0]+x,a,c,sy.index(s[4]),gr(s[3]),n0+v]
+            continue
         for x,c in ((('.l',1),('.r',2)) if s[6] else (('',0),)): d['structs'].append([s[0]+x,a,c,sy.index(s[4]),gr(s[3]),n0+v])
+    # Le noyau lenticulaire réunit le putamen et les deux segments du globe pâle ; le noyau caudé reste seul dans le corps strié.
+    for s in d['structs']:
+        if s[0][:-2] in ('Putamen','Caudate nucleus'): s[4]=gr('Lentiform nucleus' if s[0][0]=='P' else 'Corpus striatum')
     num={s[0]:i for i,s in enumerate(d['structs'])}
     for en,fr,la,z,p in REPERES:
         a=nom(en,fr,la)

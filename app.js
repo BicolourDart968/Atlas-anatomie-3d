@@ -3893,7 +3893,7 @@ function renderSearch() {
     let own = s.every((l) => a.k.includes(l));
     // A group also answers through the names of its ancestors (« œil » : Bulbe oculaire), after those that answer by their own.
     if (!own && !(grp && s.every((l) => a.k.includes(l) || a.pk.includes(l)))) continue;
-    let c = !own ? 3 : t ? (a.f.startsWith(t) ? 0 : a.f.includes(" " + t) ? 1 : 2) : 0;
+    let c = !own ? 3 : t ? (a.f.startsWith(t) || a.f2?.startsWith(t) ? 0 : a.f.includes(" " + t) ? 1 : 2) : 0;
     (grp ? gr : r).push([c, a]);
   }
   r.sort((a, c) => a[0] - c[0]);
@@ -4044,6 +4044,7 @@ function wireUi() {
   for (let e of document.querySelectorAll("#quizMenu .opt[data-mode]")) e.onclick = () => startQuizFromMenu(e.dataset.mode);
   $("#qReview").onclick = startReview;
   $("#qCases").onclick = startCases;
+  $("#qQcm").onclick = startQcm;
   $("#qMastery").onclick = masteryList;
   $("#maQuit").onclick = leaveMastery;
   $("#prExport").onclick = progressExport;
@@ -4059,7 +4060,7 @@ function wireUi() {
   $("#qTheme").onchange = reviewLabel;
   $("#qQuit").onclick = quitQuiz;
   $("#qSkip").onclick = () => {
-    if (!quizState.lock) quizState.total++;
+    if (!quizState.lock && !qcm.on) quizState.total++; // a QCM left out does not count
     nextQuestion();
   };
   $("#qReveal").onclick = () => {
@@ -4131,6 +4132,7 @@ function quitQuiz() {
   restoreQuizLayers();
   if (review.on) reviewEnd();
   if (cases.on) casesEnd();
+  if (qcm.on) qcmEnd();
   if (studyTheme) studySheet(studyTheme);
   if (quizState.total) toast(`Score : ${quizState.score} sur ${quizState.total}`, 4e3);
 }
@@ -4142,6 +4144,7 @@ function restoreQuizLayers() {
 function nextQuestion() {
   if (review.on) return reviewNext();
   if (cases.on) return caseNext();
+  if (qcm.on) return qcmNext();
   if ((clearTimeout(quizState.timer), quizState.mode === "fiche")) return nextFicheQuestion();
   let i = quizCandidates();
   if (i.length < 4) {
@@ -4204,6 +4207,7 @@ function askQuestion(i, t) {
 }
 function revealAnswer() {
   if (cases.on) return caseAnswer(null);
+  if (qcm.on) return qcmCorrect();
   quizState.lock = true;
   quizState.total++;
   reviewRecord(quizState.cur[0].n, false);
@@ -4757,7 +4761,7 @@ async function startQuizFromMenu(m) {
     leaveMotion();
     return enterMotion({ quiz: true });
   }
-  if (review.on || cases.on) quitQuiz();
+  if (review.on || cases.on || qcm.on) quitQuiz();
   leaveBrain();
   let ask = ++quizAsk;
   let j = $("#qTheme").value,
@@ -5374,7 +5378,53 @@ async function studyCut(c) {
   updateChunks();
   let o = studyHead(`${c.fr} : ${c.titre}`, "Cours 7 · synthèse corrigée", "Coupes du cerveau");
   o.append(createEl("p", "", c.txt), createEl("p", "en", "Touchez la coupe pour nommer une structure ; faites glisser le curseur pour déplacer le plan."));
+  if (c.bilan != null) cutSummary(o, c.bilan);
   studyList(o, "Structures coupées", [...new Map(cut.list.map((s) => [s.n, s])).values()]);
+  $("#sheet").scrollTop = 0;
+}
+// What the three frontal sections of neuro.bilan show or miss: {title: [[French name, English name or "@group", [seen, where] per section]…]}. A row
+// is « visible » when the section crosses it; outils/coupes-qcm.mjs checks each row against the model.
+function studyLinkTo(en) {
+  if (en[0] !== "@") return structureLink(en, 1);
+  let g = atlasIndex.groups.findIndex((x) => names[x[0]][0] === en.slice(1)),
+    b = createEl("button", "", displayName(atlasIndex.groups[g][0]));
+  b.onclick = () => selectGroup(g, { focus: true });
+  return b;
+}
+var cutMark = (seen) => createEl("span", seen ? "vis" : "vis no", seen ? "✓" : "✗");
+function cutSummary(o, k) {
+  for (let [title, rows] of Object.entries(neuro.bilan)) {
+    let list = createEl("ul", "vislist");
+    for (let [fr, en, ...per] of rows) {
+      let [seen, where] = per[k],
+        li = createEl("li"),
+        name = studyLinkTo(en),
+        txt = createEl("div");
+      name.className = "inl";
+      txt.append(name, createEl("small", "", fold(name.textContent) === fold(fr) ? "" : ` ${fr}`), createEl("p", "", `${seen ? "Visible" : "Non visible"}. ${where}`));
+      li.append(cutMark(seen), txt);
+      list.append(li);
+    }
+    o.append(createEl("h3", "", title), list);
+  }
+  let d = createEl("details", "wiki"),
+    t = createEl("table", "viscmp"),
+    head = createEl("tr");
+  head.append(createEl("th", "", "Structure"), ...neuro.coupes.filter((c) => c.bilan != null).map((c) => createEl("th", "", c.fr)));
+  t.append(head);
+  for (let [fr, , ...per] of Object.values(neuro.bilan).flat()) {
+    let tr = createEl("tr");
+    tr.append(createEl("td", "", fr));
+    for (let [seen] of per) {
+      let td = createEl("td");
+      td.append(cutMark(seen));
+      td.setAttribute("aria-label", seen ? "visible" : "non visible");
+      tr.append(td);
+    }
+    t.append(tr);
+  }
+  d.append(createEl("summary", "", "Comparer les trois coupes"), t);
+  o.append(d);
 }
 function cutDraw() {
   let { a, v, canvas } = cut,
@@ -7636,6 +7686,165 @@ function caseSummary() {
   viewOffset = -1;
 }
 
+// ---- Latin names of the central nervous system. Its structures, groups and landmarks are shown under their Latin name; the French one takes
+// the second place (sheet, search, quiz) and still answers the search and the exam. Only the display changes: data/index.json keeps
+// [English, French, Latin]. The two segments of the globus pallidus keep their French name.
+var FRENCH_KEPT = new Set(["External segment of globus pallidus", "Internal segment of globus pallidus"]);
+var latinShown = new Set();
+function latinNames() {
+  let G = atlasIndex.groups,
+    cns = G.map((_, g) => {
+      while (g >= 0 && names[G[g][0]][0] !== "Central nervous system") g = G[g][1];
+      return g >= 0;
+    }),
+    own = new Set(G.flatMap(([n], g) => (cns[g] ? [n] : [])));
+  for (let [, n, , , g] of atlasIndex.structs) if (cns[g]) own.add(n);
+  for (let [n, t] of atlasIndex.landmarks) if (cns[atlasIndex.structs[t][4]]) own.add(n);
+  for (let n of own) {
+    let [en, fr, la] = names[n];
+    if (!la || FRENCH_KEPT.has(en)) continue;
+    names[n].splice(1, 2, la, fr === la ? "" : fr);
+    latinShown.add(n);
+  }
+}
+
+// ---- QCM of past exams on the central nervous system (data/qcm.json, fetched when the quiz is opened; format in outils/coupes-qcm.mjs). A
+// question has five statements, each to be judged true or false; « Corriger » marks them and gives the reason of every one. The score counts
+// statements. It runs in the quiz panel (quizState.mode "qcm") and leaves the 3D view as it is; « Voir la coupe » ends the quiz and opens
+// the section of the course that the question is about. Nothing goes into the Leitner boxes.
+var qcm = { on: false, all: null, theme: "", deck: [], count: 0, cur: null, answers: [], done: false, token: 0 };
+async function startQcm() {
+  if (!structures.length) return toast("L'atlas se charge encore. Réessayez dans un instant.");
+  studyEnter();
+  deselect();
+  let token = ++qcm.token;
+  Object.assign(qcm, { on: true, cur: null, done: false });
+  Object.assign(quizState, { on: true, mode: "qcm", th: null, cur: null, score: 0, total: 0, tries: 0, lock: true });
+  $("#quiz").classList.add("cas");
+  $("#quiz").hidden = false;
+  $("#tools").hidden = true;
+  $("#bar").hidden = true;
+  updateHiddenChip();
+  caseScreen("QCM d'annales", "Chargement des questions…");
+  if (!qcm.all) {
+    try {
+      let r = await fetch("data/qcm.json");
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      qcm.all = await r.json();
+    } catch {
+      if (token === qcm.token) {
+        quitQuiz();
+        toast("Les QCM n'ont pas pu être chargés.", 4e3);
+      }
+      return;
+    }
+  }
+  if (token === qcm.token) qcmMenu();
+}
+// Called by quitQuiz.
+function qcmEnd() {
+  qcm.token++;
+  Object.assign(qcm, { on: false, deck: [], cur: null });
+  $("#quiz").classList.remove("cas");
+  caseButtons(true, false);
+}
+function qcmMenu() {
+  qcm.cur = null;
+  quizState.lock = true;
+  quizState.score = quizState.total = 0;
+  caseScreen("QCM d'annales", "Système nerveux central", "Jugez chaque proposition vraie ou fausse : la correction justifie les cinq.");
+  for (let t of ["", ...Object.keys(qcm.all.themes)]) {
+    let n = qcm.all.questions.filter((q) => !t || q.theme === t).length;
+    caseChoice(`${t ? qcm.all.themes[t] : "Toutes les questions"} · ${n}`, () => qcmStart(t));
+  }
+  viewOffset = -1;
+  requestRender();
+}
+function qcmStart(theme) {
+  quizState.score = quizState.total = 0;
+  qcm.theme = theme;
+  qcm.deck = shuffle(qcm.all.questions.filter((q) => !theme || q.theme === theme));
+  qcm.count = qcm.deck.length;
+  qcmNext();
+}
+function qcmNext() {
+  let q = (qcm.cur = qcm.deck.shift());
+  if (!q) return qcmSummary();
+  Object.assign(qcm, { answers: q.p.map(() => null), done: false });
+  quizState.lock = false;
+  caseScreen(`QCM ${qcm.count - qcm.deck.length} sur ${qcm.count} · ${qcm.all.themes[q.theme]}`, "", q.enonce);
+  let check = createEl("button", "btn primary", "Corriger");
+  check.disabled = true;
+  check.onclick = qcmCorrect;
+  q.p.forEach(([text], k) => {
+    let row = createEl("div", "qcmp"),
+      pick = createEl("div", "qcmvf");
+    for (let [label, value] of [
+      ["Vrai", true],
+      ["Faux", false],
+    ]) {
+      let b = createEl("button", "btn", label);
+      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-label", `${label} : proposition ${"ABCDE"[k]}`);
+      b.onclick = () => {
+        if (qcm.done) return;
+        qcm.answers[k] = value;
+        for (let x of pick.children) x.setAttribute("aria-pressed", x === b);
+        check.disabled = qcm.answers.includes(null);
+      };
+      pick.append(b);
+    }
+    row.append(createEl("p", "", `${"ABCDE"[k]}. ${text}`), pick);
+    $("#quizChoices").append(row);
+  });
+  $("#quizChoices").append(check);
+  caseButtons(true, true);
+  viewOffset = -1;
+  updateViewOffset();
+}
+// Marks the statements; those left unanswered (« Montrer la réponse ») count as wrong.
+function qcmCorrect() {
+  let q = qcm.cur;
+  if (!q || qcm.done) return;
+  qcm.done = quizState.lock = true;
+  let good = q.p.filter(([, value], k) => qcm.answers[k] === value).length;
+  quizState.score += good;
+  quizState.total += q.p.length;
+  caseScreen($("#quizMode").textContent, `${good} sur ${q.p.length}`, q.enonce);
+  let box = $("#quizChoices");
+  q.p.forEach(([text, value, why], k) => {
+    let a = qcm.answers[k],
+      row = createEl("div", `qcmp ${a === value ? "ok" : "bad"}`);
+    row.append(
+      createEl("p", "", `${"ABCDE"[k]}. ${text}`),
+      createEl("b", "", value ? "Vrai" : "Faux"),
+      ` · ${why} `,
+      createEl("small", "", a === null ? "Sans réponse." : a === value ? "Bonne réponse." : `Vous aviez répondu ${a ? "vrai" : "faux"}.`),
+    );
+    box.append(row);
+  });
+  if (q.note) box.append(createEl("p", "", q.note));
+  box.append(createEl("small", "", q.ref));
+  if (q.coupe != null) caseChoice("Voir la coupe en 3D (quitte le quiz)", () => qcmSection(q.coupe).catch(() => {}));
+  caseButtons(true, false, true);
+  viewOffset = -1;
+  updateViewOffset();
+}
+async function qcmSection(k) {
+  quitQuiz();
+  await toggleBrain();
+  await loadNeuro();
+  if (brainSaved) await studyCut(neuro.coupes.find((c) => c.bilan === k));
+}
+function qcmSummary() {
+  let { score, total } = quizState;
+  quizState.lock = true;
+  caseScreen("QCM d'annales", "Série terminée", `${score} proposition${score > 1 ? "s" : ""} juste${score > 1 ? "s" : ""} sur ${total}.`);
+  caseChoice("Recommencer cette série", () => qcmStart(qcm.theme));
+  caseChoice("Choisir un autre thème", qcmMenu);
+  viewOffset = -1;
+}
+
 // ---- Startup: data files, structures, landmarks, search entries, window.atlas, skeleton.
 async function main() {
   wireUi();
@@ -7662,6 +7871,7 @@ async function main() {
   facts = t;
   await addedMerge();
   names = i.names;
+  latinNames();
   initCourse(kc);
   i.systems.forEach((n, s) => {
     let r = new Group();
@@ -7745,6 +7955,7 @@ async function main() {
   });
   for (let n of searchEntries) {
     n.f = fold(displayName(n.n));
+    if (latinShown.has(n.n)) n.f2 = fold(names[n.n][2]);
     n.k = fold(names[n.n].join(" "));
   }
   searchEntries.sort((n, s) => n.f.localeCompare(s.f));
