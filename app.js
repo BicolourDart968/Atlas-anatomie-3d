@@ -2116,6 +2116,7 @@ function buildChunk(i) {
     job = assemble(chunkSpec(i));
   while (!(step = job.next()).done);
   chunkFinish(i, step.value);
+  chunks.at(-1).open = true; // see layerReveal
 }
 // Values of an attribute as plain floats, whatever its storage.
 var floats = (a) =>
@@ -2397,10 +2398,15 @@ function readyLoad(layer) {
     .catch((e) => console.warn("Corrections à calculer : " + layer.key, e)));
 }
 // The meshes given whole: sheets that no model has, and structures that a fix lengthens.
-function readyBuild(layer) {
+async function readyBuild(layer) {
+  let t = performance.now();
   for (let [i, p] of layer.ready || []) {
     let st = structures[i];
     if (!(p.what & 8) || st.full) continue;
+    if (performance.now() - t > SLICE) {
+      await yieldMain();
+      t = performance.now();
+    }
     let m = { pos: new Float32Array(p.n * 3), idx: new Uint32Array(p.ni) },
       nor = new Int16Array(p.n * 3);
     moteur.applyPatch(p, m.idx, 0, m.pos, null, 0, nor);
@@ -2506,6 +2512,7 @@ function loadLayer(i) {
     };
   n(0.03);
   i.promise = Promise.all([
+    addedMake(i),
     Promise.all([shaderWarmLayer(i.key).then(() => startMark("shaders")), i.key === "muscular" && fibDraw()]).then(() => {
       i.look = true;
       layerReveal(i);
@@ -2518,9 +2525,9 @@ function loadLayer(i) {
       }),
     ),
   ])
+    .then(() => addedBuild(i))
+    .then(() => readyBuild(i))
     .then(() => {
-      addedBuild(i);
-      readyBuild(i);
       i.state = "on";
       chunksDirty = true;
       for (let l of layers) l.failed = false; // the network is back
@@ -2594,36 +2601,53 @@ async function addedMerge() {
     console.error("Ajouts", e);
   }
 }
-function addedBuild(layer) {
-  if (!added) return;
-  let zones = new Map();
-  for (let st of layer.structs) {
-    let x = added.list.get(st.i);
-    if (!x || st.chunk) continue;
-    try {
-      let m = added.buildMesh(x.a, x.side, isLite),
-        g = new BufferGeometry();
-      g.setAttribute("position", new BufferAttribute(m.pos, 3));
-      g.setAttribute("normal", new BufferAttribute(m.nor, 3));
-      g.setIndex(new BufferAttribute(m.idx, 1));
-      g.computeBoundingBox();
-      st.box = g.boundingBox;
-      let zone = bodyZone(st.box.getCenter(new Vector3()));
-      if (!zones.has(zone)) zones.set(zone, []);
-      zones.get(zone).push({ st, m, parts: [new Mesh(g, { name: x.a.id, color: addedColor(x.a, layer) })] });
-    } catch (e) {
-      console.error("Ajout " + st.id, e);
+// Their meshes are made while the files of the layer are on their way and in the workers; the rest, which needs the colours of the other
+// structures of the layer, comes last (addedBuild), in the workers too.
+function addedMake(layer) {
+  return (layer.addedP ||= (async () => {
+    let list = [],
+      t = performance.now();
+    for (let st of added ? layer.structs : []) {
+      let x = added.list.get(st.i);
+      if (!x) continue;
+      if (performance.now() - t > SLICE) {
+        await yieldMain();
+        t = performance.now();
+      }
+      try {
+        list.push({ st, a: x.a, m: added.buildMesh(x.a, x.side, isLite) });
+      } catch (e) {
+        console.error("Ajout " + st.id, e);
+      }
     }
+    return list;
+  })());
+}
+async function addedBuild(layer) {
+  let zones = new Map(),
+    list = (await addedMake(layer)).filter(({ st }) => !st.chunk);
+  layer.addedP = null;
+  for (let { st, a, m } of list) {
+    let g = new BufferGeometry();
+    g.setAttribute("position", new BufferAttribute(m.pos, 3));
+    g.setAttribute("normal", new BufferAttribute(m.nor, 3));
+    g.setIndex(new BufferAttribute(m.idx, 1));
+    g.computeBoundingBox();
+    st.box = g.boundingBox;
+    let zone = bodyZone(st.box.getCenter(new Vector3()));
+    if (!zones.has(zone)) zones.set(zone, Object.assign([], { zone }));
+    zones.get(zone).push({ st, parts: [new Mesh(g, { name: a.id, color: addedColor(a, layer) })] });
   }
-  for (let L of zones.values()) {
-    buildChunk(L);
-    // The fibres and tendons of an added muscle are known: they replace what buildChunk guessed from the shape.
-    for (let { st, m } of L) {
-      let { fib, apw } = st.chunk.geo.attributes;
-      if (fib) fib.array.set(m.fib, st.v0 * 4);
-      if (apw && !patchOf(st, 2)) apw.array.set(m.apw, st.v0);
-      if (RECORD && apw) st.raw.apw = Float32Array.from(m.apw);
-    }
+  if (!list.length) return;
+  for (let L of zones.values()) zoneCount(L, 1);
+  await chunksMake([...zones.values()], () => -1, ZONES.map(() => 0));
+  // The fibres and tendons of an added muscle are known: they replace what the assembly guessed from the shape.
+  for (let { st, m } of list) {
+    let { fib, apw } = st.chunk.geo.attributes;
+    if (fib) fib.array.set(m.fib, st.v0 * 4);
+    if (apw && !patchOf(st, 2)) apw.array.set(m.apw, st.v0);
+    if (fib) fib.needsUpdate = apw.needsUpdate = true;
+    if (RECORD && apw) st.raw.apw = Float32Array.from(m.apw);
   }
   chunksDirty = true;
 }
