@@ -1613,13 +1613,25 @@ function fibSt(t, e, n, wide) {
         b = new Float64Array(4);
       for (let d = e; d < n; d++) {
         let x = X(d),
-          p = [1, x, x * x, x * x * x],
+          y = x * x,
+          z = x * x * x,
           v = f(d);
-        for (let r = 0; r < 4; r++) {
-          b[r] += p[r] * v;
-          for (let c = 0; c < 4; c++) A[r * 4 + c] += p[r] * p[c];
-        }
+        b[0] += v;
+        b[1] += x * v;
+        b[2] += y * v;
+        b[3] += z * v;
+        A[1] += x;
+        A[2] += y;
+        A[3] += z;
+        A[5] += x * x;
+        A[6] += x * y;
+        A[7] += x * z;
+        A[10] += y * y;
+        A[11] += y * z;
+        A[15] += z * z;
       }
+      A[0] = n - e;
+      for (let r = 1; r < 4; r++) for (let c = 0; c < r; c++) A[r * 4 + c] = A[c * 4 + r];
       for (let r = 0; r < 4; r++) A[r * 5] += 1e-9 * (A[0] + 1);
       for (let c = 0; c < 4; c++) {
         let m = c;
@@ -1666,8 +1678,29 @@ function nWeld(p, o, l, i0, i1) {
       c = l[j + 2] * 3;
     for (let k = 0; k < 3; k++) if (o[a + k] !== o[b + k] || o[a + k] !== o[c + k]) return;
   }
-  let m = new Map(),
-    K = (v) => p[v] + "," + p[v + 1] + "," + p[v + 2];
+  // Places by hash of the three coordinates: slot holds a place, at one of its vertices (+ 0 turns -0 into 0), T the sum of its normals.
+  let bits = 33 - Math.clz32(i1 - i0),
+    mask = (1 << bits) - 1,
+    slot = new Int32Array(1 << bits).fill(-1),
+    at = new Int32Array(i1 - i0),
+    T = new Float64Array((i1 - i0) * 3),
+    np = 0,
+    f3 = new Float32Array(3),
+    u3 = new Uint32Array(f3.buffer),
+    place = (v) => {
+      f3[0] = p[v] + 0;
+      f3[1] = p[v + 1] + 0;
+      f3[2] = p[v + 2] + 0;
+      let h = Math.imul(u3[0], 0x9e3779b1) ^ Math.imul(u3[1], 0x85ebca6b) ^ Math.imul(u3[2], 0xc2b2ae35);
+      h = (h ^ (h >>> 15)) & mask;
+      for (; slot[h] >= 0; h = (h + 1) & mask) {
+        let w = at[slot[h]];
+        if (p[w] === p[v] && p[w + 1] === p[v + 1] && p[w + 2] === p[v + 2]) return slot[h] * 3;
+      }
+      at[np] = v;
+      slot[h] = np;
+      return np++ * 3;
+    };
   for (let j = i0; j < i1; j += 3) {
     let a = l[j] * 3,
       b = l[j + 1] * 3,
@@ -1682,23 +1715,21 @@ function nWeld(p, o, l, i0, i1) {
       ny = uz * vx - ux * vz,
       nz = ux * vy - uy * vx,
       g = nx * o[a] + ny * o[a + 1] + nz * o[a + 2] < 0 ? -1 : 1;
-    for (let v of [a, b, c]) {
-      let k = K(v),
-        t = m.get(k);
-      if (!t) m.set(k, (t = [0, 0, 0]));
-      t[0] += nx * g;
-      t[1] += ny * g;
-      t[2] += nz * g;
+    for (let k = 0; k < 3; k++) {
+      let t = place(k ? (k > 1 ? c : b) : a);
+      T[t] += nx * g;
+      T[t + 1] += ny * g;
+      T[t + 2] += nz * g;
     }
   }
   for (let j = i0; j < i1; j++) {
     let v = l[j] * 3,
-      t = m.get(K(v)),
-      h = Math.hypot(t[0], t[1], t[2]);
+      t = place(v),
+      h = Math.hypot(T[t], T[t + 1], T[t + 2]);
     if (h) {
-      o[v] = (t[0] / h) * 32767;
-      o[v + 1] = (t[1] / h) * 32767;
-      o[v + 2] = (t[2] / h) * 32767;
+      o[v] = (T[t] / h) * 32767;
+      o[v + 1] = (T[t + 1] / h) * 32767;
+      o[v + 2] = (T[t + 2] / h) * 32767;
     }
   }
 }
@@ -4682,9 +4713,13 @@ function boneAxis(pos, out, v0, v1) {
 }
 
 // ---- Chunk building: one merged geometry per layer and body zone; a structure is a vertex range [v0, v1) and an index range [i0, i1).
+// The work is cut into steps, one per structure (chunkSteps): ingestModel hands the main thread back between them, buildChunk runs them all.
 var bi = new Vector3(),
   pm = new Matrix3();
 function buildChunk(i) {
+  for (let _ of chunkSteps(i));
+}
+function* chunkSteps(i) {
   let t = layers[i[0].st.sys],
     e = t.key === "muscular" || i[0].st.id === "Linea alba",
     n = 0,
@@ -4763,6 +4798,7 @@ function buildChunk(i) {
         for (let k = v.v0; k < v.v1; k++) c[k * 4 + 3] *= 2;
       })();
     f.union(v.box);
+    yield;
   }
   let d = {
       position: new BufferAttribute(r, 3),
@@ -4821,8 +4857,17 @@ function buildChunk(i) {
   t.group.add(p);
   chunks.push(y);
 }
-var LS = new Box3();
+var LS = new Box3(),
+  ingestLast = Promise.resolve(),
+  SLICE = 10,
+  yieldMain = () => (window.scheduler && scheduler.yield ? scheduler.yield() : new Promise((r) => setTimeout(r)));
+// One file at a time, in slices of SLICE ms: the page answers while a layer is put together.
 function ingestModel(i) {
+  let p = ingestLast.then(() => ingestScene(i));
+  ingestLast = p.catch(() => {});
+  return p;
+}
+async function ingestScene(i) {
   i.updateMatrixWorld(true);
   let t = new Map();
   i.traverse((e) => {
@@ -4842,8 +4887,13 @@ function ingestModel(i) {
       parts: s,
     });
   });
+  let t0 = performance.now();
   for (let e of t.values()) {
-    buildChunk(e);
+    for (let _ of chunkSteps(e))
+      if (performance.now() - t0 > SLICE) {
+        await yieldMain();
+        t0 = performance.now();
+      }
     bvAdd(e.map((x) => x.st.meshes[0]));
   }
   try {
@@ -4892,9 +4942,13 @@ function loadModelFile(i, t) {
         return n.json();
       })
       .then((n) => {
-        let s = atob(n.glb),
+        let r;
+        if (Uint8Array.fromBase64) r = Uint8Array.fromBase64(n.glb);
+        else {
+          let s = atob(n.glb);
           r = new Uint8Array(s.length);
-        for (let o = 0; o < s.length; o++) r[o] = s.charCodeAt(o);
+          for (let o = 0; o < s.length; o++) r[o] = s.charCodeAt(o);
+        }
         if (t)
           t({
             loaded: r.length,
