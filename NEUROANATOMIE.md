@@ -526,8 +526,8 @@ Titre dans la synthèse : « Cours 5: Etude du limen cérébri », pages 55-66.
 | Aqueduc de Sylvius | Aqueduc du mésencéphale | Aqueduct of midbrain | Système nerveux et organes des sens |
 | Ventricule latéral (corne frontale, atrium, corne temporale, corne occipitale) (les cornes ne sont pas distinguées) | Ventricule latéral | Lateral ventricle | Système nerveux et organes des sens |
 | Noyau caudé (tête, corps, queue) | Noyau caudé | Caudate nucleus | Système nerveux et organes des sens |
-| Noyau lenticulaire | Noyau lenticulaire | Lentiform nucleus | Système nerveux et organes des sens |
-| Globus pallidus | Globus pallidus | Globus pallidus | Système nerveux et organes des sens |
+| Noyau lenticulaire | Noyau lenticulaire (groupe : putamen, globe pâle externe, globe pâle interne) | Lentiform nucleus | Système nerveux et organes des sens |
+| Globus pallidus | Globe pâle externe, globe pâle interne | External / Internal segment of globus pallidus | Système nerveux et organes des sens |
 | Putamen | Putamen | Putamen | Système nerveux et organes des sens |
 | Strie terminale | Strie terminale | Stria terminalis | Système nerveux et organes des sens |
 | Noyau amygdalien (amygdale cérébrale) | Corps amygdaloïde | Amygdaloid body | Système nerveux et organes des sens |
@@ -608,9 +608,9 @@ Titre dans la synthèse : « Cours 6: La région inferieure », pages 67-77.
 | Strie terminale | Strie terminale | Stria terminalis | Système nerveux et organes des sens |
 | Septum pellucidum | Septum pellucidum | Septum pellucidum | Système nerveux et organes des sens |
 | Noyau caudé (tête, corps, queue) | Noyau caudé | Caudate nucleus | Système nerveux et organes des sens |
-| Noyau lenticulaire | Noyau lenticulaire | Lentiform nucleus | Système nerveux et organes des sens |
+| Noyau lenticulaire | Noyau lenticulaire (groupe : putamen, globe pâle externe, globe pâle interne) | Lentiform nucleus | Système nerveux et organes des sens |
 | Putamen | Putamen | Putamen | Système nerveux et organes des sens |
-| Globe pâle (glomus pallidus), externe et interne (les deux segments ne sont pas distingués) | Globus pallidus | Globus pallidus | Système nerveux et organes des sens |
+| Globe pâle (glomus pallidus), externe et interne | Globe pâle externe, globe pâle interne | External / Internal segment of globus pallidus | Système nerveux et organes des sens |
 | Noyau amygdalien (corps amygdaloïde) | Corps amygdaloïde | Amygdaloid body | Système nerveux et organes des sens |
 | Noyau rouge | Noyau rouge | Red nucleus | Système nerveux et organes des sens |
 | Centre ovale (de Vieussens) (substance blanche du télencéphale) | Substance blanche du télencéphale | White matter of telencephalon | Système nerveux et organes des sens |
@@ -722,9 +722,9 @@ Titre dans la synthèse : « Cours 7: Anatomie interne du cerveau en coupes », 
 | Corps mamillaires et leurs noyaux | Corps mamillaire | Mamillary body | Système nerveux et organes des sens |
 | Noyau amygdalien (noyaux antérieur, cortico-médial, baso-latéral) (ses noyaux ne sont pas distingués) | Corps amygdaloïde | Amygdaloid body | Système nerveux et organes des sens |
 | Noyau caudé (tête, corps, queue) | Noyau caudé | Caudate nucleus | Système nerveux et organes des sens |
-| Noyau lenticulaire | Noyau lenticulaire | Lentiform nucleus | Système nerveux et organes des sens |
+| Noyau lenticulaire | Noyau lenticulaire (groupe : putamen, globe pâle externe, globe pâle interne) | Lentiform nucleus | Système nerveux et organes des sens |
 | Putamen | Putamen | Putamen | Système nerveux et organes des sens |
-| Globe pâle (interne et externe) | Globus pallidus | Globus pallidus | Système nerveux et organes des sens |
+| Globe pâle (interne et externe) | Globe pâle externe, globe pâle interne | External / Internal segment of globus pallidus | Système nerveux et organes des sens |
 | Strie terminale | Strie terminale | Stria terminalis | Système nerveux et organes des sens |
 | Thalamus | Thalamus | Thalamus | Système nerveux et organes des sens |
 | Hypothalamus et ses noyaux (latéral, arqué, du tuber, de l'infundibulum) (les noyaux ne sont pas distingués) | Hypothalamus | Hypothalamus | Système nerveux et organes des sens |
@@ -854,7 +854,7 @@ Titre dans la synthèse : « Cours 8 (1): La Vascularisation du cerveau », page
 ### Citées en passant, non retenues dans le chapitre
 
 - Pont, pédoncules cérébraux, corps mamillaires, chiasma et bandelettes optiques : Pont, Base du pédoncule, Corps mamillaire, Chiasma optique, Tractus optique (repères du polygone ; non retenus pour ne charger que les vaisseaux)
-- Thalamus, noyau caudé, noyau lenticulaire, putamen, globe pâle, noyau amygdalien : Thalamus, Noyau caudé, Noyau lenticulaire, Putamen, Globus pallidus, Corps amygdaloïde (territoires des artères striées)
+- Thalamus, noyau caudé, noyau lenticulaire, putamen, globe pâle, noyau amygdalien : Thalamus, Noyau caudé, Noyau lenticulaire, Putamen, Globe pâle externe et interne, Corps amygdaloïde (territoires des artères striées)
 
 ## Cours 8 (2) · L'étage infratentoriel
 
