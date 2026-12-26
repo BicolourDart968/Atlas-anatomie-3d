@@ -110,6 +110,17 @@ node outils/leitner.test.mjs   # règles de la répétition espacée
 node outils/hors-ligne.mjs     # après tout changement de sw.js ou horsligne.js (jusqu'à 4 minutes)
 ```
 
+Performance (carte graphique réelle, pas SwiftShader) :
+
+```
+node outils/profil.mjs <nom> [--detaille] [--cpu 4]            # temps par phase (environ 1 minute) ; --couches : chaque couche seule
+node outils/profil-page.mjs <nom>…                             # flame graph : outils/captures/flamegraph.html
+node outils/geometrie.mjs <nom> [--detaille]                   # géométrie finale de chaque structure ; ORDRE=arteries,muscular… change l'ordre
+node outils/geometrie.mjs --compare avant apres                # doit dire « identique » après une optimisation
+```
+
+Règles tenues par le code : l'assemblage rend la main toutes les 10 ms (`chunkSteps`, `ingestScene`) ; corrections et poids des tendons partent une fois la couche complète, donc le résultat ne dépend pas de l'ordre d'arrivée ; les arbres de toucher (`bvWarm`) ne sont faits que pour les couches affichées ; les shaders sont demandés avant leur première image (`shaderWarm`) : un nouveau `#define` ou plan de coupe doit y être ajouté.
+
 Mouvements :
 
 ```
