@@ -139,7 +139,7 @@ const gpu = (label) => page.evaluate(async (label) => {
   const res = { label, timer: !!X, chunks: atlas.CHUNKS.filter((c) => c.mesh.visible && c.mesh.parent.visible).length };
   const layers = {};
   for (const c of atlas.CHUNKS) if (c.mesh.visible && c.mesh.parent.visible) {
-    const k = atlas.SYS[c.sys].key, n = Math.min(c.geo.drawRange.count, c.geo.index.count) / 3;
+    const k = atlas.SYS[c.sys].key, n = Math.min(c.mesh.geometry.drawRange.count, c.mesh.geometry.index.count) / 3;
     layers[k] = (layers[k] || 0) + n;
   }
   res.layers = layers;

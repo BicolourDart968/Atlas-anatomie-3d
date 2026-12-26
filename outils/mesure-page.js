@@ -90,7 +90,9 @@
     let triangles = 0, octets = 0;
     for (const c of atlas.CHUNKS) {
       for (const a of [...Object.values(c.geo.attributes), c.geo.index]) octets += a?.array?.byteLength || 0;
-      if (c.mesh.visible && c.mesh.parent?.visible) triangles += Math.min(c.geo.drawRange.count, c.geo.index.count) / 3;
+      const far = c.views[1]; // the copy for the view from afar
+      if (far) for (const a of [...Object.values(far.geo.attributes), far.attr]) octets += a.count * a.itemSize * (a.kind || far.all.constructor).BYTES_PER_ELEMENT;
+      if (c.mesh.visible && c.mesh.parent?.visible) triangles += Math.min(c.mesh.geometry.drawRange.count, c.mesh.geometry.index.count) / 3;
     }
     return { triangles: Math.round(triangles), octets, ...(performance.memory ? { tasJs: performance.memory.usedJSHeapSize } : {}) };
   };

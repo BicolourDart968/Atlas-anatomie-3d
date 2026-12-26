@@ -922,6 +922,7 @@ function frame(i) {
     s.el.hidden = Ji.z > 1;
     s.el.style.transform = `translate3d(${(((Ji.x + 1) / 2) * cw).toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(-50%,-50%)`;
   }
+  for (let c of chunks) if (c.far) farCopy(c);
   aoDraw();
 }
 
@@ -1250,10 +1251,72 @@ function rebuildChunkIndex(i) {
 // view moves, a chunk far enough is drawn with the triangles of farIndex (calculs.js, a sixth to a half of them), the still image with all.
 // A chunk has two views: 0 all its triangles, 1 those from afar. Each keeps the triangles of its shown structures: all (attr), or a
 // selection (draw), made when it is first drawn after a change (sig).
+// The view from afar has a geometry of its own (geo), with a copy of its few vertices alone (verts: their numbers in the chunk), made again
+// when the attribute it comes from changes (farCopy): corrections, tendons, exploded view, movements. Its triangles are asked of a worker once the layers shown
+// are loaded (farMake), and only where they serve: on a touch screen.
 // Far enough: a cube of farIndex is under FAR_PIXELS pixels (of the screen, not of the page) at the centre of the chunk. FX.far, for the bench: true, false, or null (by itself).
 var FAR_PIXELS = 5,
   farPin = null,
-  chunkView = (all, attr) => ({ all, attr, draw: null, drawAttr: null, sig: 0, index: attr, count: 1 / 0 });
+  chunkView = (geo, all, verts) => {
+    let attr = new BufferAttribute(all, 1);
+    return { geo, all, verts, attr, draw: null, drawAttr: null, sig: 0, index: attr, count: 1 / 0 };
+  },
+  farAsked = [],
+  farBusy = false;
+async function farMake() {
+  if (farBusy || (!isTouch && farPin === null)) return;
+  farBusy = true;
+  while (farAsked.length) {
+    // Not while a layer is awaited: its files come first, and the copies cost the page a few milliseconds.
+    while (layers.some((l) => l.on && l.state === "loading")) await new Promise((r) => setTimeout(r, 50));
+    let c = farAsked.shift(),
+      structs = c.structs.slice(),
+      msg = {
+        pos: c.pos.slice(),
+        normal: c.geo.attributes.normal.array.slice(),
+        index: c.all.slice(),
+        ranges: structs.map((s) => [s.v0, s.v1, s.i0, s.i1]),
+      };
+    ouvriers
+      .run("far", msg, { rank: () => 1, transfer: [msg.pos.buffer, msg.normal.buffer, msg.index.buffer] })
+      .then(({ out }) => {
+        c.farRanges = new Map(structs.map((s, k) => [s, out.ranges[k]]));
+        c.views[1] = chunkView(new BufferGeometry(), out.index, out.verts);
+        c.views[1].sig = -2; // to be made
+        farCopy(c);
+      })
+      .catch((e) => console.warn("Vue de loin", e)); // the chunk keeps all its triangles
+    await yieldMain();
+  }
+  farBusy = false;
+}
+// The graphics chip has the copy: the page does not keep its own.
+function farSent() {
+  this.array = null;
+}
+function farCopy(c) {
+  let { geo, verts } = c.views[1],
+    from = c.geo.attributes,
+    n = verts.length;
+  geo.boundingSphere = c.geo.boundingSphere;
+  for (let k in geo.attributes) if (!from[k]) geo.deleteAttribute(k);
+  for (let k in from) {
+    let a = from[k],
+      b = geo.attributes[k],
+      size = a.itemSize;
+    if (b && b.from === a && b.fromVersion === a.version) continue;
+    let array = new a.array.constructor(n * size);
+    for (let i = 0, o = 0; i < n; i++) for (let j = 0, v = verts[i] * size; j < size; j++) array[o++] = a.array[v++];
+    if (!b || b.itemSize !== size || b.kind !== array.constructor || b.normalized !== a.normalized) {
+      geo.setAttribute(k, (b = new BufferAttribute(array, size, a.normalized)));
+      b.kind = array.constructor;
+      b.onUpload(farSent);
+    } else b.array = array;
+    b.from = a;
+    b.fromVersion = a.version;
+    b.needsUpdate = true;
+  }
+}
 function showView(c) {
   let w = c.views[+c.far];
   if (w.sig !== c.sig) {
@@ -1262,13 +1325,13 @@ function showView(c) {
     w.count = 1 / 0;
     if (!c.structs.every(isShown)) {
       if (!w.draw) {
-        w.draw = new Uint32Array(w.all.length);
+        w.draw = new w.all.constructor(w.all.length);
         w.drawAttr = new BufferAttribute(w.draw, 1);
       }
       let n = 0;
       for (let s of c.structs) {
         if (!isShown(s)) continue;
-        let part = c.far ? w.all.subarray(s.f0, s.f1) : w.all.subarray(s.i0, s.i1);
+        let part = c.far ? w.all.subarray(...c.farRanges.get(s)) : w.all.subarray(s.i0, s.i1);
         w.draw.set(part, n);
         n += part.length;
       }
@@ -1277,13 +1340,15 @@ function showView(c) {
       w.count = n;
     }
   }
-  c.geo.setIndex(w.index);
-  c.geo.setDrawRange(0, w.count);
+  w.geo.setIndex(w.index);
+  w.geo.setDrawRange(0, w.count);
+  c.mesh.geometry = w.geo;
 }
 Object.defineProperty(FX, "far", {
   get: () => farPin,
   set: (v) => {
     farPin = v;
+    farMake();
     farViews(false);
     requestRender();
   },
@@ -1292,7 +1357,7 @@ function farViews(moving) {
   let reach = (FAR_CELL * canvas.clientHeight * Lo) / (2 * Math.tan(MathUtils.degToRad(camera.fov) / 2) * FAR_PIXELS);
   for (let c of chunks) {
     let b = c.geo.boundingSphere,
-      far = farPin ?? (moving && camera.position.distanceTo(b.center) > reach);
+      far = !!c.views[1] && (farPin ?? (moving && camera.position.distanceTo(b.center) > reach));
     if (far === c.far) continue;
     c.far = far;
     if (!c.empty) showView(c);
@@ -2205,13 +2270,12 @@ function chunkSpec(i) {
     })),
   };
 }
-function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, index: l, ranges, boxes, far, farRanges }) {
+function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, index: l, ranges, boxes }) {
   let t = layers[i[0].st.sys],
     e = !!c,
     f = new Box3();
   i.forEach(({ st: v }, k) => {
     [v.v0, v.v1, v.i0, v.i1] = ranges[k];
-    [v.f0, v.f1] = farRanges[k];
     v.rev = (v.rev || 0) + 1;
     let b = boxes[k];
     if (b) v.box = new Box3(new Vector3(b[0], b[1], b[2]), new Vector3(b[3], b[4], b[5]));
@@ -2232,8 +2296,8 @@ function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, 
     g.setAttribute("bo", new BufferAttribute(bo, 3, true));
     g.setAttribute("ba", new BufferAttribute(ba, 4, true));
   }
-  let _ = new BufferAttribute(l, 1);
-  g.setIndex(_);
+  let view = chunkView(g, l);
+  g.setIndex(view.attr);
   g.boundingBox = f;
   g.boundingSphere = f.getBoundingSphere(new Sphere());
   let m = e ? materials.muscle : t.key === "skeletal" ? materials.bone : t.key === "fascia" ? materials.fascia : materials.plain,
@@ -2245,7 +2309,7 @@ function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, 
     sys: t.i,
     structs: i.map((v) => v.st),
     all: l,
-    views: [chunkView(l, _), chunkView(far, new BufferAttribute(far, 1))],
+    views: [view, null],
     far: false,
     geo: g,
     mesh: p,
@@ -2272,6 +2336,8 @@ function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, 
   }
   t.group.add(p);
   chunks.push(y);
+  farAsked.push(y);
+  setTimeout(farMake);
   if (RECORD) for (let { st: v } of i) v.raw ||= { pos: r.slice(v.v0 * 3, v.v1 * 3), idx: l.slice(v.i0, v.i1).map((x) => x - v.v0), apw: ap && ap.slice(v.v0, v.v1) };
 }
 var LS = new Box3(),

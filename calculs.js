@@ -2391,16 +2391,15 @@ export function* assemble({ muscle, bone, structs }) {
     boxes.push(patch ? patched(patch, id, pos, index, apw, v0, u, i0, h) : null);
     yield;
   }
-  let { far, farRanges } = yield* farIndex(pos, normal, index, ranges);
-  return { pos, normal, color, fib, apw, bo, ba, index, ranges, boxes, far, farRanges };
+  return { pos, normal, color, fib, apw, bo, ba, index, ranges, boxes };
 }
 
-// ---- Triangles for the view from afar (Far view in app.js): the same vertices, fewer triangles. Space is cut in cubes; the vertices of a
+// ---- Triangles for the view from afar (Far view in app.js, job "far"): some of the vertices, fewer triangles. Space is cut in cubes; the vertices of a
 // structure in one cube, on one side of it (normals within a right angle), are drawn at the place of a single one of them, the nearest
-// to their mean, and the triangles left without surface go. No new vertex: hiding, colours, fibres and movements work unchanged.
+// to their mean, and the triangles left without surface go. No new vertex: colours, fibres and movements work unchanged.
 // The cube is FAR_CELL, less for what is thin (a vessel would lose its roundness): thickness from volume / area, r / 2 for a tube.
 export const FAR_CELL = 0.006;
-function* farIndex(pos, nor, index, ranges) {
+export function* farIndex({ pos, normal: nor, index, ranges }) {
   let far = new Uint32Array(index.length),
     farRanges = [],
     f = 0,
@@ -2510,7 +2509,100 @@ function* farIndex(pos, nor, index, ranges) {
     farRanges.push([f0, f]);
     yield;
   }
-  return { far: far.slice(0, f), farRanges };
+  return yield* farOrder(far, farRanges, pos.length / 3);
+}
+// The list made quick to draw. A graphics chip keeps the last few vertices it has transformed: the triangles of a structure are put in an
+// order that uses them again (Sander, Nehab, Barczak 2007: turn around a vertex, then go on from one still kept), and a triangle that came out
+// twice is drawn once. The vertices used, a third to a sixth of the chunk, are numbered in the order they are met (verts: their numbers in the chunk):
+// app.js copies them side by side, so that the chip does not fetch the others with them. Under 65,536 of them the list takes half the place.
+const FAR_KEPT = 16;
+function* farOrder(far, farRanges, n) {
+  let most = farRanges.reduce((m, [a, b]) => Math.max(m, b - a), 0),
+    local = new Int32Array(n).fill(-1), // number of a vertex in its structure
+    ids = new Int32Array(most),
+    tri = new Int32Array(most),
+    start = new Int32Array(most + 1), // triangles around each vertex: around[start[v] .. start[v + 1]]
+    fill = new Int32Array(most),
+    around = new Int32Array(most),
+    done = new Uint8Array(most / 3),
+    left = new Int32Array(most), // triangles still to draw around each vertex
+    seen = new Int32Array(most), // when it was last transformed
+    place = new Int32Array(most), // its number in verts
+    stack = new Int32Array(most),
+    index = new Uint32Array(far.length),
+    verts = new Uint32Array(n),
+    ranges = [],
+    count = 0,
+    w = 0;
+  for (let [f0, f1] of farRanges) {
+    let size = f1 - f0,
+      m = 0,
+      w0 = w;
+    for (let k = 0; k < size; k++) {
+      let v = far[f0 + k];
+      if (local[v] < 0) ids[(local[v] = m++)] = v;
+      tri[k] = local[v];
+    }
+    for (let v = 0; v < m; v++) local[ids[v]] = -1;
+    start.fill(0, 0, m + 1);
+    for (let k = 0; k < size; k++) start[tri[k] + 1]++;
+    for (let v = 0; v < m; v++) fill[v] = start[v + 1] += start[v];
+    for (let k = size - 1; k >= 0; k--) around[--fill[tri[k]]] = (k / 3) | 0; // in growing order
+    done.fill(0, 0, size / 3);
+    left.fill(0, 0, m);
+    for (let t = 0; t < size / 3; t++) {
+      let a = tri[t * 3],
+        b = tri[t * 3 + 1],
+        c = tri[t * 3 + 2];
+      for (let k = start[a]; around[k] < t; k++) {
+        let u = around[k] * 3,
+          j = tri[u] === a ? 0 : tri[u + 1] === a ? 1 : 2;
+        if (tri[u + ((j + 1) % 3)] === b && tri[u + ((j + 2) % 3)] === c) {
+          done[t] = 1;
+          break;
+        }
+      }
+      if (!done[t]) left[a]++, left[b]++, left[c]++;
+    }
+    seen.fill(0, 0, m);
+    place.fill(-1, 0, m);
+    let now = FAR_KEPT + 1,
+      top = 0,
+      cursor = 0,
+      v = m ? 0 : -1;
+    while (v >= 0) {
+      let from = w;
+      for (let k = start[v]; k < start[v + 1]; k++) {
+        let t = around[k];
+        if (done[t]) continue;
+        done[t] = 1;
+        for (let j = t * 3; j < t * 3 + 3; j++) {
+          let q = tri[j];
+          if (place[q] < 0) verts[(place[q] = count++)] = ids[q];
+          index[w++] = place[q];
+          stack[top++] = q;
+          left[q]--;
+          if (now - seen[q] > FAR_KEPT) seen[q] = now++;
+        }
+      }
+      // Next: the vertex just used that is the oldest still kept once its own triangles are drawn; else the last one with some left.
+      let best = -1,
+        age = -1;
+      for (let k = top - (w - from); k < top; k++) {
+        let q = stack[k];
+        if (!left[q]) continue;
+        let a = now - seen[q];
+        if (a + 2 * left[q] > FAR_KEPT) a = 0;
+        if (a > age) (age = a), (best = q);
+      }
+      while (best < 0 && top) if (left[stack[--top]]) best = stack[top];
+      while (best < 0 && cursor < m) if (left[cursor++]) best = cursor - 1;
+      v = best;
+    }
+    ranges.push([w0, w]);
+    yield;
+  }
+  return { index: (count < 65536 ? Uint16Array : Uint32Array).from(index.subarray(0, w)), ranges, verts: verts.slice(0, count) };
 }
 
 // ---- Corrections computed beforehand: data/calculs/<quality>/<layer>.bin, written by outils/precalcul.mjs (format there). The structures
@@ -2733,6 +2825,7 @@ var partsOf = (names) =>
 export var jobs = {
   fibres,
   assemble,
+  far: farIndex,
   // Fix n of a list on its targets: one as it is, a group gathered into one array (who[k] = which of ids) and scattered back.
   fix({ list, n, ids, targets, refs, anchors }) {
     let F = (list === 1 ? p1Fix : p2Fix)[n],
