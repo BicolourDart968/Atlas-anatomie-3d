@@ -173,6 +173,8 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 .navb:active { background: var(--raised); }
 .navb[aria-expanded="true"] { color: var(--text); }
 .navb[aria-pressed="true"] { color: var(--text); }
+/* Menu « Réviser » ouvert : c'est lui l'entrée en cours, pas le mode resté derrière. */
+.seg:has([aria-expanded="true"]) [aria-pressed="true"]:not([aria-expanded="true"]) { color: var(--text-2); background: none; }
 .navb:disabled { opacity: .45; }
 .navb[aria-pressed="true"]:disabled { opacity: 1; }
 
@@ -562,6 +564,11 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   #ctx { max-width: calc(100% - 400px); }
 }
 
+/* Mode Mouvement sur téléphone : même sortie en haut que les autres activités ; la navigation reste. */
+@media (max-width: 899px) {
+  body[data-mode="motion"] #modeBar { display: flex; }
+  body[data-mode="motion"] .brand, #mvQuit { display: none; }
+}
 /* Grand écran */
 @media (min-width: 900px) {
   :root { --nav: 0px; --ctl: 34px; }
@@ -574,6 +581,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
     border-radius: var(--r2); }
   .util { order: 4; margin-left: 0; }
   #modeBar { margin-right: auto; }
+  body[data-mode="motion"] .seg { margin-left: auto; }
   #q { height: 34px; font-size: 14px; padding-right: 34px; }
   .seg2 button { min-height: 28px; }
   #results { position: absolute; top: calc(100% + 6px); left: 50%; right: auto; width: max(100%, 440px); transform: translateX(-50%);
@@ -826,7 +834,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
     <div class="tiles">
       <button class="opt tile" data-mode="find"><svg class="ic"><use href="#i-target"/></svg><b>Localiser</b><small>Toucher la structure nommée</small></button>
       <button class="opt tile" data-mode="name"><svg class="ic"><use href="#i-tag"/></svg><b>Nommer</b><small>Reconnaître la structure montrée</small></button>
-      <button class="opt tile" data-mode="fiche"><svg class="ic"><use href="#i-cards"/></svg><b>Fiches musculaires</b><small>Origine, terminaison, action, innervation</small></button>
+      <button class="opt tile" data-mode="fiche"><svg class="ic"><use href="#i-cards"/></svg><b>Fiches musculaires</b><small>Origine, action, innervation</small></button>
     </div>
     <h3>Tout le programme</h3>
     <div class="tiles">

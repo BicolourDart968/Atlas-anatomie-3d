@@ -149,7 +149,7 @@ async function run(dir) {
       await page.waitForFunction(() => document.querySelector("#mvMain .mvchoices button") && atlas.motion.ready, null, { timeout: 180000 });
       await page.click("#mvMain .mvchoices button >> nth=0");
       await shot("4-quiz-mouvements-choix");
-      await page.click("#mvQuit");
+      await page.click("#mExplore");
       await page.waitForFunction(() => document.body.dataset.mode !== "motion");
       await idle(page);
     }
