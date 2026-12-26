@@ -72,6 +72,28 @@ try {
   // Les fenêtres privées de Playwright ne permettent jamais l'installation : seule erreur admise.
   check("manifeste valide, installable", !errors.length && installabilityErrors.every((e) => e.errorId === "in-incognito"), { errors, installabilityErrors });
 
+  // ---- « Ajouter à l'écran d'accueil » : une fenêtre privée ne propose jamais l'installation, l'événement du navigateur est donc imité.
+  const words = () => page.textContent("#installState"), press = () => page.click("#installGo"); // un vrai toucher : le bouton doit se voir
+  await page.click('[data-pop="settings"]');
+  await press();
+  check("icône : sans proposition du navigateur, le chemin par son menu", /menu du navigateur/.test(await words()), await words());
+  const propose = (outcome) => page.evaluate((outcome) => {
+    const e = new Event("beforeinstallprompt", { cancelable: true });
+    e.prompt = async () => { window.asked = (window.asked || 0) + 1; if (!outcome) throw new Error("refus"); };
+    e.userChoice = outcome ? Promise.resolve({ outcome }) : new Promise(() => {});
+    dispatchEvent(e);
+    return e.defaultPrevented;
+  }, outcome);
+  check("icône : la proposition du navigateur est gardée pour le bouton", await propose("accepted"));
+  await press();
+  check("icône : le bouton la lance", (await page.evaluate(() => window.asked)) === 1 && await until(async () => /Ajout en cours/.test(await words()), 3000), await words());
+  await propose(null);
+  await press();
+  check("icône : refusée par le navigateur, le chemin par son menu", await until(async () => /menu du navigateur/.test(await words()), 3000), await words());
+  await page.evaluate(() => dispatchEvent(new Event("appinstalled")));
+  check("icône : ajoutée, le bouton s'en va", /C'est fait/.test(await words()) && await page.evaluate(() => document.querySelector("#installGo").hidden));
+  await page.click("#settings [data-close]");
+
   site.mode = "panne";
   await reload(page);
   check("hors ligne : l'atlas s'ouvre et une structure se sélectionne", /humérus/i.test(await humerus(page)));
