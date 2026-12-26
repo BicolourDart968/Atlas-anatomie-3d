@@ -2224,12 +2224,14 @@ function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, 
 // of the body often share their meshes: they go in the same piece, which opens them once. Each structure is copied to its place in the
 // arrays of its chunk when it comes, so the result does not depend on the order.
 // order: a number per region, the lowest first. apart: the structures of the layers not shown (the veins, when the arteries open: they share
-// files) wait until those shown are complete, which do not need them.
+// files) wait until those shown are complete, which do not need them. Not for a layer that waits for all its files whatever they hold (one
+// of them is not apart: a file of corrections is missing): each would wait for the other.
 var PIECE = 10000;
 async function chunksMake(lists, order, apart = false) {
   let pieces = [],
     open = new Map(), // the piece being filled, by kind of chunk
     twins = new Map(),
+    failed = false,
     mesh = (x) => x.parts[0].packed || x.parts[0].geometry,
     items = lists.flatMap((list) => {
       let c = { list, n: 0, ni: 0, left: list.length, arrays: null, ranges: [], boxes: [], far: [] };
@@ -2272,14 +2274,21 @@ async function chunksMake(lists, order, apart = false) {
   await Promise.all(
     pieces.map(async ({ list, n, msg, buffers, after }) => {
       let layer = layers[list[0].x.st.sys];
-      while (apart && !layer.on && layers.some((l) => l.on && l.state === "loading")) await new Promise((r) => setTimeout(r, 30));
+      while (apart && !failed && !layer.on && layers.some((l) => l.on && l.state === "loading" && l.files.every((f) => listed.get(f) !== false)))
+        await new Promise((r) => setTimeout(r, 30));
+      if (failed) return;
       // The arrays of the decoder are given to the worker, not copied, unless two pieces share them. The heaviest structures go
       // first, then the regions by their distance to what the camera looks at.
       if (n > PIECE * 3) after = Math.min(after, 0);
       let { out } = await ouvriers.run("assemble", msg, { rank: () => (layer.on ? 0 : 1) + after, transfer: buffers.filter((b) => uses.get(b) === 1) });
-      list.forEach((o, k) => chunkPlace(o, out, k));
+      if (!failed) list.forEach((o, k) => chunkPlace(o, out, k));
     }),
-  );
+  ).catch((e) => {
+    // The chunks not finished are given up at once: another try makes them again, and must not find some of them coming late.
+    failed = true;
+    for (let c of new Set(items.map((it) => it.c))) if (c.left) zoneCount(c.list, -1);
+    throw e;
+  });
 }
 // Structure k of a piece goes to its chunk (o.c), which is finished with its last one.
 function chunkPlace({ c, k: at, v0, i0 }, out, k) {
@@ -2357,7 +2366,12 @@ async function ingestModel(i, file) {
   let apart = !COMPUTE && users.every((l) => l.ready || !READY.test(l.key));
   listed.set(file, apart);
   users.forEach(layerReveal);
-  await chunksMake(lists, order, apart);
+  try {
+    await chunksMake(lists, order, apart);
+  } catch (e) {
+    listed.delete(file);
+    throw e;
+  }
   loadFixMuscles();
   chunksDirty = true;
   requestRender();
