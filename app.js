@@ -140,7 +140,7 @@ var quality = window.atlasQuality,
   renderer,
   isTouch = matchMedia("(pointer: coarse)").matches,
   msaa = isTouch || (!isLite && Math.min(window.devicePixelRatio || 1, 2) < 1.5),
-  one = !isTouch || /[?&]passe-unique(&|$)/.test(location.search); // in the URL: a touch screen takes the way of the mouse (Frame pipeline), to be measured
+  one = !(isTouch && /[?&]deux-passes(&|$)/.test(location.search)); // see Frame pipeline
 try {
   renderer = new WebGLRenderer({
     canvas: canvas,
@@ -392,16 +392,17 @@ try {
 // ---- Frame pipeline. Measured on an integrated GPU with the detailed models (3 to 4 million triangles, several per pixel): a pass
 // over the geometry costs about 10 ms whatever its resolution or shader, 4x multisampling 8 ms more (mostly its resolve), and reading
 // the depth of a multisampled target back (a blit) as much as a pass. Drawing depth, then the multisampled scene, left no time: the
-// app used to drop to 60 % resolution without shadows as soon as the camera moved. With a mouse (one) the scene now goes to an
+// app used to drop to 60 % resolution without shadows as soon as the camera moved. The scene now goes (one) to an
 // offscreen target, flagged isXRRenderTarget so that three.js tone-maps and encodes it exactly as on screen, and one full-screen quad
 // copies it to the canvas times the occlusion (the canvas needs neither antialiasing nor depth). Two targets:
 // - R, a still frame: multisampled as the canvas was, its depth resolved for step 2. Slow, and the same image as before.
 // - M, a frame in motion (mot: the camera moved, or frames follow each other): no multisampling, so its depth texture is the one
 //   the scene was drawn with and the geometry is drawn once. Full resolution, shadows on; edges are smoothed in the quad (FXAA).
 //   The adaptive resolution (rsc, see Pm) shrinks this target only, the quad upscales.
-// Touch devices keep the older way, which tile-based GPUs handle well (nothing multisampled to store and resolve): depth in a pass of
-// its own at half resolution (R), the scene straight to the antialiased canvas, the quad blended over it. There the shadows are
-// dropped in motion, before any resolution, on a phone that cannot follow (noAo, see RSL): they cost a whole pass.
+// Touch devices had kept the older way until it was measured on a phone (Mali-G68, bones and muscles, the whole body turning: 41 images
+// per second at 85 % resolution without shadows, against 46 at full resolution with them). ?deux-passes in the URL brings it back on a
+// touch screen, to compare on another phone: depth in a pass of its own at half resolution (R), the scene straight to the antialiased
+// canvas, the quad blended over it, and the shadows dropped in motion, before any resolution, if the phone cannot follow (noAo, see RSL).
 // For the bench: FX.draw() draws one frame, FX.mot forces the motion (true) or still (false) variant, FX.aa = false leaves the
 // motion frame unsmoothed, FX.st is [adaptive resolution level (index in RSL), last frame drawn as motion, shadows dropped, scale], FX.pin
 // holds that level (a number), or gives it back to the adaptive resolution, from the start (null).
@@ -752,7 +753,7 @@ var shaderWarmLayer = (key) => {
 //   taken back and none is tried for the next 40 slow windows (rsX): the device is bound by the triangle count, not by the pixels
 //   (or the browser caps the frame rate), and would lose sharpness for nothing;
 // - a step up after rsW windows under 19 ms, twice as many each time, so the level cannot flicker.
-// On touch devices the first step down is not the resolution but the depth pass of the shadows (noAo): it draws the whole geometry a second
+// With ?deux-passes the first step down is not the resolution but the depth pass of the shadows (noAo): it draws the whole geometry a second
 // time. A phone slowed by the triangles gains nothing from fewer pixels, and rsStep gave up there with both passes still drawn.
 var RSL = one ? [1, 0.92, 0.85, 0.75, 0.65] : [1, 1, 0.85, 0.75, 0.65],
   noAo = false,
@@ -844,7 +845,7 @@ function frame(i) {
     chunksDirty && (updateChunks(), (needsRender = true)),
     !needsRender)
   ) {
-    if ((mot || noAo || (farPin === null && chunks.some((c) => c.far))) && i - Zh > (one ? 220 : 1200)) {
+    if ((mot || noAo || (farPin === null && chunks.some((c) => c.far))) && i - Zh > (!one ? 1200 : isTouch ? 500 : 220)) {
       if (!one) setResolutionScale(1);
       noAo = false;
       mot = false;
