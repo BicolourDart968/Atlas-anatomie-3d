@@ -2863,7 +2863,6 @@ function p3Join(st, g) {
   for (let k in st) {
     if (/^p[12]c/.test(k) && st[k] === c) st[k] = st.chunk;
   }
-  bvAdd(st.meshes);
   if (selected === st) setHighlight(st);
   chunksDirty = true;
 }
@@ -3013,8 +3012,7 @@ function p1Done(st) {
   c.geo.attributes.position.needsUpdate = true;
   c.geo.boundingBox.union(st.box);
   c.geo.boundingSphere = c.geo.boundingBox.getBoundingSphere(new Sphere());
-  if (m.geometry.boundsTree) m.geometry.boundsTree = null;
-  bvAdd([m]);
+  m.geometry.boundsTree = null;
 }
 // Run fix F on the loaded structures S(id): one target as it is, a group gathered into one array (who[k] = which id) and scattered back.
 function p1Run(F, S, P) {
@@ -3150,6 +3148,7 @@ function applyPhase1AnatomicalFixes() {
       else {
         requestRender();
         p1Busy = false;
+        bvWarm();
         p1RC.clear();
         p4All();
       }
@@ -4302,7 +4301,6 @@ function buildProceduralFascias(sd, S, P) {
           parts: [me],
         },
       ]);
-      bvAdd(st.meshes);
       chunksDirty = true;
       p1Log.push({
         id: st.id,
@@ -4736,6 +4734,11 @@ function boneAxis(pos, out, v0, v1) {
 
 // ---- Chunk building: one merged geometry per layer and body zone; a structure is a vertex range [v0, v1) and an index range [i0, i1).
 // The work is cut into steps, one per structure (chunkSteps): ingestModel hands the main thread back between them, buildChunk runs them all.
+// The tree that makes a raycast quick is built at idle (bvWarm), or here when a ray enters the box of a structure that has none yet
+// (acceleratedRaycast does it).
+function pickRaycast(ray, hits) {
+  if (ray.ray.intersectsBox(this.geometry.boundingBox)) acceleratedRaycast.call(this, ray, hits);
+}
 var bi = new Vector3(),
   pm = new Matrix3();
 function buildChunk(i) {
@@ -4870,7 +4873,7 @@ function* chunkSteps(i) {
     let T = new Mesh(x, highlightMaterial);
     T.matrixAutoUpdate = false;
     T.renderOrder = 2;
-    T.raycast = acceleratedRaycast;
+    T.raycast = pickRaycast;
     T.userData.st = v;
     v.chunk = y;
     v.meshes = [T];
@@ -4916,32 +4919,32 @@ async function ingestScene(i) {
         await yieldMain();
         t0 = performance.now();
       }
-    bvAdd(e.map((x) => x.st.meshes[0]));
   }
   loadFixMuscles();
   chunksDirty = true;
   requestRender();
 }
-var bvQ = [],
-  bvI = (f) =>
-    window.requestIdleCallback
-      ? requestIdleCallback(f, {
-          timeout: 400,
-        })
-      : setTimeout(f, 40);
-function bvRun(d) {
-  if (pointersDown || wzP || performance.now() - Zh < 500) return void bvI(bvRun);
-  let t = performance.now();
-  do {
-    let m = bvQ.pop();
-    if (m && !m.geometry.boundsTree) computeBoundsTree.call(m.geometry);
-  } while (bvQ.length && (d && !d.didTimeout ? d.timeRemaining() > 3 : performance.now() - t < 6));
-  if (bvQ.length) bvI(bvRun);
+var bvI = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 400 }) : setTimeout(f, 40)),
+  bvOn = false;
+// Raycast trees of the layers shown, built at idle once nothing loads, moves or is being corrected (a correction drops the tree).
+function bvWarm() {
+  if (bvOn) return;
+  bvOn = true;
+  bvI(bvRun);
 }
-function bvAdd(m) {
-  let e = !bvQ.length;
-  bvQ.push(...m);
-  if (e) bvI(bvRun);
+function bvRun(d) {
+  if (pointersDown || wzP || performance.now() - Zh < 500 || p1Busy || p1Q.length || twBusy || layers.some((s) => s.state === "loading"))
+    return void setTimeout(() => bvI(bvRun), 200);
+  let t = performance.now();
+  for (let a of layers) {
+    if (!a.on) continue;
+    for (let m of a.meshes) {
+      if (m.geometry.boundsTree) continue;
+      if (d && !d.didTimeout ? d.timeRemaining() < 3 : performance.now() - t > 6) return void bvI(bvRun);
+      computeBoundsTree.call(m.geometry);
+    }
+  }
+  bvOn = false;
 }
 
 // ---- Layer loading (loadModelFile, loadLayer, setLayer).
@@ -5027,6 +5030,7 @@ async function setLayer(i, t) {
   i.on = t;
   i.input.checked = t;
   if (t) await loadLayer(i);
+  if (t) bvWarm();
   i.group.visible = i.on && !examState.on;
   if (!i.on && isSelectedLayer(i.i)) deselect();
   requestRender();
@@ -5081,7 +5085,6 @@ function addedBuild(layer) {
   }
   for (let L of zones.values()) {
     buildChunk(L);
-    bvAdd(L.map((x) => x.st.meshes[0]));
     // The fibres and tendons of an added muscle are known: they replace what buildChunk guessed from the shape.
     for (let { st, m } of L) {
       let { fib, apw } = st.chunk.geo.attributes;
@@ -5833,7 +5836,7 @@ function zFocus(x, y, f) {
   for (let a of layers)
     if (a.on && a.state === "on" && a.group.visible)
       for (let c of a.meshes) {
-        if (c.geometry.boundsTree && isPickable(c.userData.st) && !isGhosted(c.userData.st)) ms.push(c);
+        if (isPickable(c.userData.st) && !isGhosted(c.userData.st)) ms.push(c);
       }
   if (!ms.length) return;
   camera.updateMatrixWorld();
