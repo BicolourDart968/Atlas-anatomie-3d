@@ -3707,7 +3707,15 @@ function renderSearch() {
 
 // ---- Wiring of the buttons of index.html.
 function wireUi() {
-  $("#btnLayers").onclick = () => toggleOverlay("#layers", "#btnLayers");
+  $("#btnLayers").onclick = () => {
+    toggleOverlay("#layers", "#btnLayers");
+    // A layer is likely to be asked for next: the workers (stopped when they rest) and its shaders are made ready while the list is read.
+    if (!$("#layers").hidden && layers[0]?.state === "on")
+      setTimeout(() => {
+        ouvriers.warm(1 / 0);
+        for (let k of ["muscular", "arteries"]) shaderWarmLayer(k);
+      }, 100);
+  };
   $("#btnQuiz").onclick = () => toggleOverlay("#quizMenu", "#btnQuiz");
   let i = $("#q"),
     t = () => {
