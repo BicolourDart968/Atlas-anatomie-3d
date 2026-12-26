@@ -4901,11 +4901,6 @@ async function ingestScene(i) {
   } catch (e) {
     console.error("Phase 1", e);
   }
-  try {
-    applyTendonWeights();
-  } catch (e) {
-    console.error("Tendon weights", e);
-  }
   chunksDirty = true;
   requestRender();
 }
@@ -4985,6 +4980,12 @@ function loadLayer(i) {
       i.state = "on";
       // The fascias are only corrected once their layer is on: without this pass they waited for the next layer to load.
       if (i.key === "fascia") applyPhase1AnatomicalFixes();
+      // Once per layer, not per file: with only some of the tendons known, the weights (and their time) were for nothing.
+      try {
+        applyTendonWeights();
+      } catch (e) {
+        console.error("Tendon weights", e);
+      }
       n(0);
       requestRender();
     })
@@ -9894,7 +9895,7 @@ async function main() {
     pick: pickStructure,
     p1: p1Log,
     get p1Busy() {
-      return p1Busy || !!p1Q.length;
+      return p1Busy || !!p1Q.length || twBusy;
     },
     p4: p4Move,
     fx: FX,
