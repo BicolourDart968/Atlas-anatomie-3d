@@ -542,6 +542,13 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 #quiz.cas #quizChoices small, #quiz.cas summary { color: var(--text-2); font-size: 12px; }
 #quiz.cas summary { padding: 6px 0; cursor: pointer; }
 #quiz.cas #quizBtns { position: sticky; bottom: -14px; background: var(--surface); margin: 2px 0 -14px; padding: 5px 0 9px; }
+/* QCM d'annales : une proposition par ligne, deux boutons ; à la correction, un filet vert ou rouge. */
+#quiz.cas .qcmp { padding: 6px 0; border-bottom: 1px solid var(--line); }
+#quiz.cas .qcmp.ok, #quiz.cas .qcmp.bad { padding-left: 9px; border-left: 3px solid var(--ok); margin-bottom: 5px; }
+#quiz.cas .qcmp.bad { border-left-color: var(--bad); }
+.qcmvf { display: flex; gap: 6px; margin-top: 4px; }
+#quiz.cas .qcmvf .btn { flex: 1; min-height: 38px; text-align: center; }
+.qcmvf .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 @media (max-width: 899px) and (min-height: 481px) {
   #quiz.cas { max-height: 62%; }
 }
@@ -816,6 +823,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
     <button class="opt" data-mode="fiche"><svg class="ic"><use href="#i-cards"/></svg><span><b>Fiches musculaires</b><small>Origine, terminaison, action et innervation des muscles du TP.</small></span></button>
     <button class="opt" data-mode="motion"><svg class="ic"><use href="#i-motion"/></svg><span><b>Mouvements</b><small>Touchez les muscles qui font un mouvement, ou trouvez le mouvement d'un muscle.</small></span></button>
     <button class="opt" id="qCases"><svg class="ic"><use href="#i-case"/></svg><span><b>Cas cliniques</b><small>Un patient, une lésion : touchez la structure ou trouvez le déficit.</small></span></button>
+    <button class="opt" id="qQcm"><svg class="ic"><use href="#i-cards"/></svg><span><b>QCM d'annales · neuro</b><small>Vrai ou faux sur le système nerveux central, chaque réponse justifiée.</small></span></button>
     <button class="opt" id="qMastery" data-pop="progress" aria-expanded="false" aria-controls="progress"><svg class="ic"><use href="#i-bars"/></svg><span><b>Ma maîtrise</b><small>Vos progrès par chapitre, et chaque chapitre coloré en 3D.</small></span></button>
   </section>
   <section data-pane="exam">
@@ -885,7 +893,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   <p><b>Explorer</b> : touchez une structure pour ouvrir sa fiche, puis masquez-la, isolez-la ou estompez le reste.</p>
   <p><b>Dissection</b> : chaque structure touchée est retirée, pour descendre plan par plan. « Annuler » la remet.</p>
   <p><b>Cerveau</b> : masque le crâne, les méninges, les vaisseaux et les nerfs pour ne garder que l'encéphale (hémisphères, tronc cérébral, cervelet), à faire tourner et disséquer. Un nouvel appui rend la vue d'avant.</p>
-  <p><b>Quiz</b> : localiser, nommer ou réviser les fiches musculaires, sur les couches affichées ou un chapitre du cours ; « À revoir aujourd'hui », cas cliniques et « Ma maîtrise ».</p>
+  <p><b>Quiz</b> : localiser, nommer ou réviser les fiches musculaires, sur les couches affichées ou un chapitre du cours ; « À revoir aujourd'hui », cas cliniques, QCM d'annales et « Ma maîtrise ».</p>
   <p><b>Examen</b> : des épingles numérotées dans une région, à nommer par écrit, corrigées à la fin.</p>
   <p><b>Mouvement</b> : choisissez un mouvement ; l'os tourne autour de l'articulation et les muscles qui le font s'allument (orange : moteurs, bleu : synergistes, violet : antagonistes). Faites défiler la barre, touchez un muscle pour sa fiche.</p>
 </section>

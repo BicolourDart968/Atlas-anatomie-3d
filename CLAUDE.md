@@ -60,6 +60,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 - Modes d'étude (révision, maîtrise, cas) : `studyEnter` quitte tout ce qui tourne ; `studySave` / `studyRestore` gardent et rendent couches, masquées, annulation, Estomper, transparence et caméra.
 - Maîtrise : `masteryList`, `enterMastery(theme)`, `leaveMastery` (appelée par `leaveBrain`, donc à l'entrée de tout autre mode), `masteryKeep` (filtre de `isShown`), `progressExport`, `progressImport`, `progressErase`.
 - Cas cliniques (`// ---- Clinical cases`) : `startCases`, `caseNext`, `caseSide` (vue de départ où la cible se voit), `caseTap`, `caseNear` (tolérance au doigt pour les cibles fines), `caseAnswer`, `casesEnd` ; filtre `caseKeep` de `isShown` ; `quizState.mode = "cas"`.
+- QCM d'annales (`// ---- QCM of past exams`) : `startQcm`, `qcmNext`, `qcmCorrect`, `qcmSection`, `qcmEnd` ; `quizState.mode = "qcm"` ; questions dans `data/qcm.json` (cinq propositions vrai ou faux justifiées), à compléter à la main, format en tête de `outils/coupes-qcm.mjs`.
 - Examen : `examState`, `startExam`, `showPin`, `finishExam`, `quitExam` (plans de coupe `renderer.clippingPlanes`).
 - Mouvement (section `// ---- Motion mode`) : `enterMotion`, `leaveMotion`, `motionSelect`, `motionBuild`, `motionSeek`, `motionIntersect`, `motionSegments`, `motionSkin`, `motionMenuBuild` (menu replié par région), `motionRolesOf`. Quiz Mouvements : `motionQuizStart` (score dans `quizState`).
 - Structures ajoutées (`// ---- Added structures`) : `addedMerge`, `addedBuild`, `addedColor`. `?ajouts=cou,tronc` dans l'URL lit les sources de ces régions, `?ajouts=` n'en charge aucune.
@@ -112,9 +113,10 @@ node outils/smoke.mjs --compare avant apres
 
 Il sert le dépôt sur un port libre, ouvre l'atlas en 390×844 (téléphone, Fluide) et 1440×900, sélectionne l'humérus, cherche « biceps », « œil » et « compartiment antérieur du bras », ouvre, isole et réaffiche un groupe, lance les quatre quiz (dont Mouvements), un examen (et sa correction), le mode Cerveau, chaque mouvement à 0, 50 et 100 % et une fiche de muscle, mesure le temps d'image en rotation et en mode Mouvement (`temps-image.json`) et échoue s'il y a une erreur console. `Math.random` est rejoué depuis une graine : les quiz sont identiques d'une passe à l'autre ; les épingles d'examen peuvent changer (three.js consomme aussi `Math.random` pendant le chargement). WebGL est logiciel (SwiftShader) : les temps d'image ne valent que pour comparer deux passes sur la même machine. Une passe complète prend environ 10 minutes (plus avec `--detaille`).
 
-`smoke.mjs` ne lance ni les cas cliniques, ni « À revoir », ni « Ma maîtrise », et bloque le service worker. Pour ceux-là :
+`smoke.mjs` ne lance ni les QCM d'annales, ni les cas cliniques, ni « À revoir », ni « Ma maîtrise », et bloque le service worker. Pour ceux-là :
 
 ```
+node outils/coupes-qcm.mjs     # coupes frontales commentées et QCM d'annales (20 s, carte graphique)
 node outils/leitner.test.mjs   # règles de la répétition espacée
 node outils/hors-ligne.mjs     # après tout changement de sw.js ou horsligne.js (jusqu'à 4 minutes)
 ```
