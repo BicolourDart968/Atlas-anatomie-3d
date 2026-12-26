@@ -6287,6 +6287,8 @@ async function startExam() {
   } catch {
     return;
   }
+  // The pins are set on the surface: wait for the anatomical fixes, which move nerves and vessels by up to 3 cm.
+  while (p1Busy || p1Q.length) await new Promise((p) => setTimeout(p, 50));
   // A quiz or another mode opened during the loading would stay on under the exam.
   studyEnter();
   await new Promise((p) => setTimeout(p, 40));
@@ -7709,7 +7711,7 @@ function motionAngle(mv, t) {
   return a0 + (a1 - a0) * e * e * (3 - 2 * e);
 }
 function motionAttributes(b) {
-  let n = Math.max(...chunks.map((c) => c.pos.length / 3));
+  let n = Math.max(0, ...chunks.map((c) => c.pos.length / 3));
   if (!motionZero || motionZero.count < n) motionZero = new BufferAttribute(new Uint8Array(n * 4), 4, true);
   for (let c of chunks) {
     let w = b && b.weights.get(c),
@@ -7799,6 +7801,7 @@ async function enterMotion(opts = {}) {
     t: controls.target.clone(),
     p: camera.position.clone(),
   };
+  let entry = motion.saved; // the mode can be left, and entered again, during each wait below: only the latest entry goes on
   Object.assign(motion, { on: true, ready: false, playing: false, quiz: null, card: null, b: null, mv: null });
   fadeOthers = false;
   for (let s of structures) s.hidden = false;
@@ -7816,16 +7819,17 @@ async function enterMotion(opts = {}) {
     motion.lists = { ...data.listes, ...data.listesRegions };
     motion.zones = data.zones;
   } catch {
+    if (motion.saved !== entry) return;
     toast("Les mouvements n'ont pas pu être chargés.");
     return leaveMotion();
   }
-  if (!motion.on) return;
+  if (!motion.on || motion.saved !== entry) return;
   motionMenuBuild(motion.zones);
   await shaderWarm("motion", motionMaterials().filter((m) => m !== aoS.dm), { motion: true });
-  if (!motion.on) return;
+  if (!motion.on || motion.saved !== entry) return;
   setMotionDefine(true);
   if (opts.quiz) motionQuizStart();
-  else await motionSelect(opts.id || motion.defs[0].id);
+  else if (!motion.mv) await motionSelect(opts.id || motion.defs[0].id);
 }
 function leaveMotion() {
   if (!motion.on) return;
