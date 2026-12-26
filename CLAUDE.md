@@ -8,7 +8,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 |---|---|
 | `index.html` | Tout le HTML et le CSS. Le script en tête choisit la qualité (`window.atlasQuality`) et demande d'un coup les fichiers de la première image : y ajouter tout nouveau fichier lu au démarrage. Les panneaux (`#sheet`, `#quiz`, `#exam`, `#quizMenu`, `#motion`, `#progress`, `#mastery`…) existent dès le départ, `app.js` les remplit et bascule `hidden`. |
 | `app.js` | Le code de l'atlas, un seul module formaté (Prettier, largeur 140), découpé en blocs `// ---- Section`. Importe three.js depuis `vendor/`. |
-| `ui.js` | Coquille d'interface : bascule Explorer / Quiz / Examen / Mouvement (`body[data-mode]`, `motion` verrouillé pendant l'examen), menus, vues, raccourcis, regroupement des couches. Ne remplace jamais les handlers d'`app.js` : lit le DOM et clique sur ses boutons. |
+| `ui.js` | Coquille d'interface : trois destinations, Explorer / Réviser / Mouvement (`body[data-mode]` vaut aussi `quiz` et `exam` : navigation et couches effacées, seule sortie `#modeQuit`), menu « Réviser » (`#quizMenu`, réglages de l'examen en seconde page), poignée de la fiche, menus, vues, raccourcis, regroupement des couches. Ne remplace jamais les handlers d'`app.js` : lit le DOM et clique sur ses boutons. |
 | `ajouts.js` | Structures ajoutées : `mergeIndex` (les ajoute à l'index), `buildMesh` (points de passage → maillage). Module partagé par le site et les outils. |
 | `leitner.js` | Répétition espacée, fonctions pures sans DOM ni stockage : carte `[boîte, jour dû]`, `answerCard`, `dueNames`, `requeue`, `parse`, `serialize`, `merge`. |
 | `moteur.js`, `moteur.wasm` | Boucles de géométrie en C compilé (WebAssembly) : mise en place des sommets, normales, fibres, poids des tendons, passes de `p1Push`, `p4Move`. `moteur.js` ne fait que passer les tableaux ; source : `outils/moteur.c`. `main` attend `moteur.start()`. |
@@ -83,6 +83,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 - Ne pas toucher à `models/` ni `lite/`. Un prétraitement se fait à l'exécution (avec cache) ou par un outil de `outils/` qui écrit un JSON léger dans `data/`.
 - Garder l'attribution des licences (BodyParts3D CC BY-SA 2.1 JP, Z-Anatomy CC BY-SA 4.0, Wikipédia CC BY-SA) dans `index.html` et le README.
 - `ui.js` ne remplace pas les handlers d'`app.js`.
+- Interface neutre : la couleur est réservée aux structures (pastilles des couches, sélection, rôles des muscles). Un bouton actif ou principal est clair sur sombre (`--solid`), jamais orange. Une commande qui ne sert que dans un état donné (annuler, réafficher, écarter, coupe) va dans `#ctx` et disparaît hors de cet état.
 - Ne pas ajouter d'appel à `Math.random` dans les quiz existants : leurs questions changeraient avec la graine de `smoke.mjs`.
 - Après tout changement dans `models/`, `lite/`, `vendor/` ou `draco/`, ou tout fichier ajouté ou retiré dans `data/` : `node outils/versions.mjs`, puis commiter `data/versions.json` (`smoke.mjs` échoue sinon).
 - Après tout changement dans `lite/` ou `models/`, ou du codage (`mesh` de `moteur.c`, `coder` de `outils/modeles.mjs`) : `node outils/modeles.mjs`, puis commiter `data/modeles/` et `data/versions.json` (`smoke.mjs` échoue sinon). Un format différent : changer `FORMAT` dans l'outil.
@@ -112,7 +113,7 @@ Test de non-régression, à relancer après chaque changement (ne pas en réécr
 cd outils && npm i && npx playwright install --only-shell chromium   # une fois
 node outils/smoke.mjs apres                # captures dans outils/captures/apres (ignoré par git)
 node outils/smoke.mjs apres --detaille     # ajoute une passe bureau en qualité Détaillée
-node outils/smoke.mjs apres --tel          # seulement la passe téléphone, pour itérer
+node outils/smoke.mjs apres --tel          # seulement la passe téléphone, pour itérer ; --bureau : seulement le bureau (les deux en parallèle vont plus vite)
 node outils/smoke.mjs --compare avant apres
 ```
 
