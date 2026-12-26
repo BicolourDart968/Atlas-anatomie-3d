@@ -1710,14 +1710,22 @@ function nWeld(p, o, l, i0, i1) {
 // signed volume, or given as sg for a cropped part): facing toward decreasing depth = entering. dir(x, y, z, out) is the unit direction of increasing depth. open: the line
 // starts at depth 0 inside the volume (a bone around the axis), so an exit met first closes an interval from 0. open = 2: an open sheet
 // (a fascia), the sorted crossing depths themselves.
+// Triangles and cells are flat arrays (T: 10 numbers per triangle; the triangles of cell c are list[start[c]..start[c + 1]], in the order of the
+// mesh, on which the result depends to the last bit): this runs for every fix, and text keys took most of its time.
 function p1Ray(parts, proj, dir, cell, open) {
-  let M = new Map(),
-    q = [0, 0, 0],
+  let q = [0, 0, 0],
     D = [0, 0, 0],
-    T = [];
-  for (let { pos: P, idx: I, i0, i1, sg: S0 } of parts) {
+    n = parts.reduce((k, p) => k + (p.i1 - p.i0) / 3, 0),
+    T = new Float64Array(n * 10),
+    C = new Int32Array(n * 4),
+    m = 0,
+    S0 = 1 / 0,
+    S1 = -1 / 0,
+    U0 = 1 / 0,
+    U1 = -1 / 0;
+  for (let { pos: P, idx: I, i0, i1, sg: given } of parts) {
     let V = 0;
-    if (!S0)
+    if (!given)
       for (let t = i0; t < i1; t += 3) {
         let a = I[t] * 3,
           b = I[t + 1] * 3,
@@ -1727,7 +1735,7 @@ function p1Ray(parts, proj, dir, cell, open) {
           P[a + 1] * ((P[b + 2] - P[a + 2]) * (P[c] - P[a]) - (P[b] - P[a]) * (P[c + 2] - P[a + 2])) +
           P[a + 2] * ((P[b] - P[a]) * (P[c + 1] - P[a + 1]) - (P[b + 1] - P[a + 1]) * (P[c] - P[a]));
       }
-    let sg = S0 || (V < 0 ? -1 : 1);
+    let sg = given || (V < 0 ? -1 : 1);
     for (let t = i0; t < i1; t += 3) {
       let a = I[t] * 3,
         b = I[t + 1] * 3,
@@ -1737,48 +1745,65 @@ function p1Ray(parts, proj, dir, cell, open) {
         uz = P[b + 2] - P[a + 2],
         vx = P[c] - P[a],
         vy = P[c + 1] - P[a + 1],
-        vz = P[c + 2] - P[a + 2];
+        vz = P[c + 2] - P[a + 2],
+        o = m * 10;
       dir((P[a] + P[b] + P[c]) / 3, (P[a + 1] + P[b + 1] + P[c + 1]) / 3, (P[a + 2] + P[b + 2] + P[c + 2]) / 3, D);
-      let f = ((uy * vz - uz * vy) * D[0] + (uz * vx - ux * vz) * D[1] + (ux * vy - uy * vx) * D[2]) * sg,
-        r = new Float64Array(10);
       for (let k = 0; k < 3; k++) {
         let v = I[t + k] * 3;
         proj(P[v], P[v + 1], P[v + 2], q);
-        r[k * 3] = q[0];
-        r[k * 3 + 1] = q[1];
-        r[k * 3 + 2] = q[2];
+        T[o + k * 3] = q[0];
+        T[o + k * 3 + 1] = q[1];
+        T[o + k * 3 + 2] = q[2];
       }
-      r[9] = f;
-      let j = T.push(r) - 1,
-        s0 = Math.floor(Math.min(r[0], r[3], r[6]) / cell),
-        s1 = Math.floor(Math.max(r[0], r[3], r[6]) / cell),
-        t0 = Math.floor(Math.min(r[1], r[4], r[7]) / cell),
-        t1 = Math.floor(Math.max(r[1], r[4], r[7]) / cell);
-      if ((s1 - s0 + 1) * (t1 - t0 + 1) > 400) continue;
-      for (let s = s0; s <= s1; s++)
-        for (let u = t0; u <= t1; u++) {
-          let k = s + "," + u;
-          (M.get(k) || M.set(k, []).get(k)).push(j);
-        }
+      T[o + 9] = ((uy * vz - uz * vy) * D[0] + (uz * vx - ux * vz) * D[1] + (ux * vy - uy * vx) * D[2]) * sg;
+      let s0 = Math.floor(Math.min(T[o], T[o + 3], T[o + 6]) / cell),
+        s1 = Math.floor(Math.max(T[o], T[o + 3], T[o + 6]) / cell),
+        t0 = Math.floor(Math.min(T[o + 1], T[o + 4], T[o + 7]) / cell),
+        t1 = Math.floor(Math.max(T[o + 1], T[o + 4], T[o + 7]) / cell);
+      // Across the seam of an angle, or a broken triangle.
+      if (!((s1 - s0 + 1) * (t1 - t0 + 1) <= 400)) continue;
+      C[m * 4] = s0;
+      C[m * 4 + 1] = s1;
+      C[m * 4 + 2] = t0;
+      C[m * 4 + 3] = t1;
+      if (s0 < S0) S0 = s0;
+      if (s1 > S1) S1 = s1;
+      if (t0 < U0) U0 = t0;
+      if (t1 > U1) U1 = t1;
+      m++;
     }
   }
+  if (!m) return () => [];
+  let nu = U1 - U0 + 1,
+    start = new Int32Array((S1 - S0 + 1) * nu + 1),
+    each = (f) => {
+      for (let j = 0; j < m; j++)
+        for (let s = C[j * 4]; s <= C[j * 4 + 1]; s++) for (let u = C[j * 4 + 2]; u <= C[j * 4 + 3]; u++) f((s - S0) * nu + u - U0, j);
+    };
+  each((c) => start[c + 1]++);
+  for (let c = 1; c < start.length; c++) start[c] += start[c - 1];
+  let list = new Int32Array(start[start.length - 1]),
+    at = start.slice();
+  each((c, j) => (list[at[c]++] = j));
   return (x, y, z) => {
     proj(x, y, z, q);
     let S = q[0],
       U = q[1],
-      l = M.get(Math.floor(S / cell) + "," + Math.floor(U / cell)),
+      s = Math.floor(S / cell),
+      u = Math.floor(U / cell),
       h = [];
-    if (!l) return h;
-    for (let j of l) {
-      let r = T[j],
-        d = (r[4] - r[7]) * (r[0] - r[6]) + (r[6] - r[3]) * (r[1] - r[7]);
+    if (!(s >= S0 && s <= S1 && u >= U0 && u <= U1)) return h;
+    let c0 = (s - S0) * nu + u - U0;
+    for (let i = start[c0]; i < start[c0 + 1]; i++) {
+      let r = list[i] * 10,
+        d = (T[r + 4] - T[r + 7]) * (T[r] - T[r + 6]) + (T[r + 6] - T[r + 3]) * (T[r + 1] - T[r + 7]);
       if (!d) continue;
-      let a = ((r[4] - r[7]) * (S - r[6]) + (r[6] - r[3]) * (U - r[7])) / d,
-        b = ((r[7] - r[1]) * (S - r[6]) + (r[0] - r[6]) * (U - r[7])) / d,
+      let a = ((T[r + 4] - T[r + 7]) * (S - T[r + 6]) + (T[r + 6] - T[r + 3]) * (U - T[r + 7])) / d,
+        b = ((T[r + 7] - T[r + 1]) * (S - T[r + 6]) + (T[r] - T[r + 6]) * (U - T[r + 7])) / d,
         c = 1 - a - b;
-      if (a >= 0 && b >= 0 && c >= 0) h.push([a * r[2] + b * r[5] + c * r[8], r[9]]);
+      if (a >= 0 && b >= 0 && c >= 0) h.push([a * T[r + 2] + b * T[r + 5] + c * T[r + 8], T[r + 9]]);
     }
-    h.sort((u, v) => u[0] - v[0]);
+    if (h.length > 1) h.sort((u, v) => u[0] - v[0]);
     let o = [],
       k = 0,
       s0 = 0;
@@ -1873,7 +1898,72 @@ function p1Radius(P, I, i0, i1) {
 // push found within 2.5 radii (the far side of the tube). The push spreads with a smooth falloff over `reach` metres, so the path bends
 // gently around the muscle instead of stepping at its edge, and fades to zero within 6 mm of the anchors (the parent vessel the structure must
 // stay attached to). Passes with a shrinking falloff: the wide one bends the path, the narrow ones take back what it overshot.
-// Returns how many vertices still miss their bounds by more than half a radius. ponytail: hash grid neighbours, a few thousand vertices.
+// Returns how many vertices still miss their bounds by more than half a radius.
+// Neighbours come from p1Grid. A vertex with no push within reach does not move: whole cells are passed over (busy), and once a pass has
+// nothing to push the next ones, which would start from the same place, are not run.
+// Cells of side R over the n points of P from v0: the points of cell c are list[start[c]..start[c + 1]], in ascending order; near(c, out)
+// writes the up to 27 cells around c in x, y, z order and returns how many (the sums below depend on both orders to the last bit).
+function p1Grid(P, v0, n, R) {
+  let X = new Int32Array(n * 3),
+    m = [1 / 0, 1 / 0, 1 / 0],
+    M = [-1 / 0, -1 / 0, -1 / 0];
+  for (let i = 0; i < n * 3; i++) {
+    let c = (X[i] = Math.floor(P[v0 * 3 + i] / R)),
+      k = i % 3;
+    if (c < m[k]) m[k] = c;
+    if (c > M[k]) M[k] = c;
+  }
+  // One cell of margin on each side: the key of a neighbour never wraps onto the next row.
+  let ny = M[1] - m[1] + 3,
+    nz = M[2] - m[2] + 3,
+    bits = 32 - Math.clz32(n * 2),
+    mask = (1 << bits) - 1,
+    slot = new Int32Array(1 << bits).fill(-1),
+    keys = new Float64Array(n),
+    cell = new Int32Array(n),
+    nc = 0,
+    find = (key) => {
+      let h = (Math.imul(key | 0, 0x9e3779b1) >>> 7) & mask;
+      while (slot[h] >= 0 && keys[slot[h]] !== key) h = (h + 1) & mask;
+      return h;
+    };
+  for (let k = 0; k < n; k++) {
+    let key = ((X[k * 3] - m[0] + 1) * ny + X[k * 3 + 1] - m[1] + 1) * nz + X[k * 3 + 2] - m[2] + 1,
+      h = find(key);
+    if (slot[h] < 0) {
+      slot[h] = nc;
+      keys[nc++] = key;
+    }
+    cell[k] = slot[h];
+  }
+  let start = new Int32Array(nc + 1),
+    list = new Int32Array(n);
+  for (let k = 0; k < n; k++) start[cell[k] + 1]++;
+  for (let c = 0; c < nc; c++) start[c + 1] += start[c];
+  let at = start.slice();
+  for (let k = 0; k < n; k++) list[at[cell[k]]++] = k;
+  return {
+    nc,
+    start,
+    list,
+    near(c, out) {
+      let o = 0;
+      for (let a = -1; a < 2; a++)
+        for (let b = -1; b < 2; b++)
+          for (let d = -1; d < 2; d++) {
+            let i = slot[find(keys[c] + (a * ny + b) * nz + d)];
+            if (i >= 0) out[o++] = i;
+          }
+      return o;
+    },
+    // Cells that hold a non-zero value of v.
+    busy(v) {
+      let o = new Uint8Array(nc);
+      for (let k = 0; k < n; k++) if (v[k]) o[cell[k]] = 1;
+      return o;
+    },
+  };
+}
 function p1Push(P, v0, v1, lim, dir, depth, r, reach, anchors) {
   let n = v1 - v0,
     D = [0, 0, 0],
@@ -1890,73 +1980,99 @@ function p1Push(P, v0, v1, lim, dir, depth, r, reach, anchors) {
       let f = Math.min(1, Math.sqrt(dm) / P1_FADE);
       aw[k] = f * f * (3 - 2 * f);
     }
-  let grid = (R) => {
-    let g = new Map(),
-      K = (x, y, z) => Math.floor(x / R) + "," + Math.floor(y / R) + "," + Math.floor(z / R);
-    for (let k = 0; k < n; k++) {
-      let i = (v0 + k) * 3,
-        key = K(P[i], P[i + 1], P[i + 2]);
-      (g.get(key) || g.set(key, []).get(key)).push(k);
-    }
-    return (k, f) => {
-      let i = (v0 + k) * 3,
-        cx = Math.floor(P[i] / R),
-        cy = Math.floor(P[i + 1] / R),
-        cz = Math.floor(P[i + 2] / R);
-      for (let a = -1; a < 2; a++)
-        for (let b = -1; b < 2; b++)
-          for (let c = -1; c < 2; c++) {
-            let l = g.get(cx + a + "," + (cy + b) + "," + (cz + c));
-            if (l)
-              for (let m of l) {
-                let j = (v0 + m) * 3,
-                  d2 = (P[j] - P[i]) ** 2 + (P[j + 1] - P[i + 1]) ** 2 + (P[j + 2] - P[i + 2]) ** 2;
-                if (d2 < R * R) f(m, d2);
-              }
-          }
-    };
-  };
-  let need = (k) => {
+  let free = false,
+    need = (k) => {
       let i = (v0 + k) * 3,
         d = depth(P[i], P[i + 1], P[i + 2]),
         b = lim(P[i], P[i + 1], P[i + 2], d, k);
-      if (!b) return 0;
+      free = !b;
+      if (free) return 0;
       let [lo, hi] = b;
       return lo > hi ? (lo + hi) / 2 - d : d < lo ? lo - d : d > hi ? hi - d : 0;
     },
     rc = Math.max(2.5 * r, 0.0015);
+  let nb = new Int32Array(27);
   for (let R of [reach, reach / 2, reach / 4, rc, rc]) {
     let s = new Float32Array(n),
-      c = new Float32Array(n);
-    for (let k = 0; k < n; k++) s[k] = need(k);
+      c = new Float32Array(n),
+      any = false;
+    for (let k = 0; k < n; k++) if ((s[k] = need(k))) any = true;
+    if (!any) break;
     // Strongest push within the cross-section (back and out kept apart, then summed: a tube squeezed between two sheets takes both).
-    let g = grid(rc);
-    for (let k = 0; k < n; k++) {
-      let lo = 0,
-        hi = 0;
-      g(k, (m) => {
-        lo = Math.min(lo, s[m]);
-        hi = Math.max(hi, s[m]);
-      });
-      c[k] = lo + hi;
+    let g = p1Grid(P, v0, n, rc),
+      on = g.busy(s),
+      R2 = rc * rc;
+    for (let e = 0; e < g.nc; e++) {
+      let nn = g.near(e, nb),
+        live = 0;
+      for (let u = 0; u < nn; u++) if (on[nb[u]]) nb[live++] = nb[u];
+      if (!live) continue;
+      for (let h = g.start[e]; h < g.start[e + 1]; h++) {
+        let k = g.list[h],
+          i = (v0 + k) * 3,
+          x = P[i],
+          y = P[i + 1],
+          z = P[i + 2],
+          lo = 0,
+          hi = 0;
+        for (let u = 0; u < live; u++)
+          for (let w = g.start[nb[u]], w1 = g.start[nb[u] + 1]; w < w1; w++) {
+            let m = g.list[w],
+              v = s[m];
+            if (v >= lo && v <= hi) continue;
+            let j = (v0 + m) * 3,
+              dx = P[j] - x,
+              dy = P[j + 1] - y,
+              dz = P[j + 2] - z;
+            if (dx * dx + dy * dy + dz * dz < R2) {
+              if (v < lo) lo = v;
+              if (v > hi) hi = v;
+            }
+          }
+        c[k] = lo + hi;
+      }
     }
-    let G = grid(R);
-    for (let k = 0; k < n; k++) {
-      let a = 0,
-        t = 0;
-      G(k, (m, d2) => {
-        let q = 1 - d2 / (R * R);
-        q *= q;
-        a += q * c[m];
-        t += q;
-      });
-      let v = t ? a / t : 0,
-        q = c[k];
-      if (q < 0 && v > q) v = q;
-      if (q > 0 && v < q) v = q;
-      s[k] = v * aw[k];
+    s.fill(0);
+    let G = R === rc ? g : p1Grid(P, v0, n, R);
+    on = G.busy(c);
+    R2 = R * R;
+    for (let e = 0; e < G.nc; e++) {
+      let nn = G.near(e, nb),
+        live = false;
+      for (let u = 0; u < nn; u++) if (on[nb[u]]) live = true;
+      if (!live) continue;
+      for (let h = G.start[e]; h < G.start[e + 1]; h++) {
+        let k = G.list[h],
+          i = (v0 + k) * 3,
+          x = P[i],
+          y = P[i + 1],
+          z = P[i + 2],
+          a = 0,
+          t = 0;
+        for (let u = 0; u < nn; u++)
+          for (let w = G.start[nb[u]], w1 = G.start[nb[u] + 1]; w < w1; w++) {
+            let m = G.list[w],
+              j = (v0 + m) * 3,
+              dx = P[j] - x,
+              dy = P[j + 1] - y,
+              dz = P[j + 2] - z,
+              d2 = dx * dx + dy * dy + dz * dz;
+            if (d2 < R2) {
+              let q = 1 - d2 / R2;
+              q *= q;
+              a += q * c[m];
+              t += q;
+            }
+          }
+        let v = t ? a / t : 0,
+          q = c[k];
+        if (q < 0 && v > q) v = q;
+        if (q > 0 && v < q) v = q;
+        s[k] = v * aw[k];
+      }
     }
     for (let k = 0; k < n; k++) {
+      if (!s[k]) continue;
       let i = (v0 + k) * 3;
       dir(P[i], P[i + 1], P[i + 2], D);
       P[i] += D[0] * s[k];
@@ -1968,10 +2084,9 @@ function p1Push(P, v0, v1, lim, dir, depth, r, reach, anchors) {
     tot = 0,
     mx = 0;
   for (let k = 0; k < n; k++) {
-    let i = (v0 + k) * 3;
-    if (!lim(P[i], P[i + 1], P[i + 2], depth(P[i], P[i + 1], P[i + 2]), k)) continue;
-    tot++;
     let e = Math.abs(need(k));
+    if (free) continue;
+    tot++;
     if (e > Math.max(0.5 * r, 3e-4)) bad++;
     mx = Math.max(mx, e);
   }
