@@ -1267,7 +1267,7 @@ function updateChunks() {
       t.dirty = false;
     }
     let e = !examState.on && (i || layers[t.sys].xray);
-    t.mesh.visible = !t.empty && !(i && !brainKeep && !isSelectedLayer(t.sys) && t.sys !== 0);
+    t.mesh.visible = !t.empty && (t.open || layers[t.sys].state !== "loading") && !(i && !brainKeep && !isSelectedLayer(t.sys) && t.sys !== 0);
     t.mesh.material = e ? (i && brainKeep ? nearMaterial : xrayMaterial) : masteryKeep ? masteryMat() : t.mat;
     t.mesh.renderOrder = e ? 1 : t.mat.p2ro || 0;
   }
@@ -2223,7 +2223,7 @@ function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, 
 // of the body often share their meshes: they go in the same piece, which opens them once. Each structure is copied to its place in the
 // arrays of its chunk when it comes, so the result does not depend on the order.
 var PIECE = 10000;
-async function chunksMake(lists, rank) {
+async function chunksMake(lists, rank, order) {
   let pieces = [],
     open = new Map(), // the piece being filled, by kind of chunk
     twins = new Map(),
@@ -2249,7 +2249,7 @@ async function chunksMake(lists, rank) {
       if (o.taken || o.x.st.sys !== st.sys) continue;
       let p = open.get(kind);
       if (!p || p.n >= PIECE) {
-        open.set(kind, (p = { list: [], n: 0 }));
+        open.set(kind, (p = { list: [], n: 0, after: 0.1 + Math.min(0.8, order[it.c.list.zone] / 3) }));
         pieces.push(p);
       }
       o.taken = true;
@@ -2267,10 +2267,11 @@ async function chunksMake(lists, rank) {
     for (let b of p.buffers) uses.set(b, (uses.get(b) || 0) + 1);
   }
   await Promise.all(
-    pieces.map(async ({ list, n, msg, buffers }) => {
-      // The arrays of the decoder are given to the worker, not copied, unless two pieces share them. The heaviest structures go first.
-      let first = n > PIECE * 3 ? 0 : 0.5,
-        { out } = await ouvriers.run("assemble", msg, { rank: () => rank() + first, transfer: buffers.filter((b) => uses.get(b) === 1) });
+    pieces.map(async ({ list, n, msg, buffers, after }) => {
+      // The arrays of the decoder are given to the worker, not copied, unless two pieces share them. The heaviest structures go
+      // first, then the regions by their distance to what the camera looks at.
+      if (n > PIECE * 3) after = 0;
+      let { out } = await ouvriers.run("assemble", msg, { rank: () => rank() + after, transfer: buffers.filter((b) => uses.get(b) === 1) });
       list.forEach((o, k) => chunkPlace(o, out, k));
     }),
   );
@@ -2292,6 +2293,30 @@ function chunkPlace({ c, k: at, v0, i0 }, out, k) {
     farRanges = c.far.map((x) => (far.set(x, f), [f, (f += x.length)]));
   chunkFinish(c.list, { ...c.arrays, index: c.index, ranges: c.ranges, boxes: c.boxes, far, farRanges });
   c.arrays = c.index = c.far = null;
+  let made = chunks.at(-1);
+  made.zone = c.list.zone;
+  made.mesh.visible = false; // until updateChunks, asked for by layerReveal or by the end of the layer
+  zoneCount(c.list, -1);
+  layerReveal(layers[c.list[0].st.sys]);
+}
+// ---- A layer opened by a tap appears region by region (bodyZone), each when all its chunks are there, those near what the camera looks at
+// first. Its state is still "loading": nothing can be picked or counted on before the end, as before. Only with the corrections already
+// made (layer.ready), once its shaders and its textures are there (layer.look), and never for the modes, which choose what they show.
+var ZONES = [[0, 1.6], [0.35, 1.05], [-0.35, 1.05], [0.12, 0.45], [-0.12, 0.45], [0, 1.27], [0, 0.98]], // about the middle of each
+  zoneLeft = new Map(), // chunks still to come, by layer and region
+  listed = new Set(), // files whose chunks are counted there
+  zoneCount = (list, by) => {
+    let k = list[0].st.sys + ":" + list.zone;
+    zoneLeft.set(k, (zoneLeft.get(k) || 0) + by);
+  };
+function layerReveal(layer) {
+  if (layer.state !== "loading" || !layer.on || !layer.gradual || !layer.look || examState.on) return;
+  if ((READY.test(layer.key) && !layer.ready) || !layer.files.every((f) => listed.has(f))) return;
+  for (let c of chunks)
+    if (c.sys === layer.i && !c.open && !zoneLeft.get(c.sys + ":" + c.zone)) {
+      c.open = layer.group.visible = chunksDirty = true;
+      requestRender();
+    }
 }
 var LS = new Box3(),
   SLICE = 10,
@@ -2308,15 +2333,21 @@ async function ingestModel(i, file) {
     if (!n || !s.length) continue;
     n.box = new Box3();
     for (let o of s) n.box.union(LS.copy(o.box).applyMatrix4(o.matrixWorld));
-    let r = n.sys + ":" + bodyZone(n.box.getCenter(bi)) + (n.id === "Linea alba" ? "f" : "");
-    if (!t.has(r)) t.set(r, []);
+    let zone = bodyZone(n.box.getCenter(bi)),
+      r = n.sys + ":" + zone + (n.id === "Linea alba" ? "f" : "");
+    if (!t.has(r)) t.set(r, Object.assign([], { zone }));
     t.get(r).push({
       st: n,
       parts: s,
     });
   }
+  let lists = [...t.values()],
+    order = ZONES.map(([x, y]) => Math.hypot(x - controls.target.x, y - controls.target.y));
+  lists.sort((a, b) => order[a.zone] - order[b.zone]);
+  for (let L of lists) zoneCount(L, 1);
+  listed.add(file);
   await Promise.all(layers.filter((l) => l.files.includes(file)).map(readyLoad));
-  await chunksMake([...t.values()], () => (shown() ? 0 : 1));
+  await chunksMake(lists, () => (shown() ? 0 : 1), order);
   loadFixMuscles();
   chunksDirty = true;
   requestRender();
@@ -2475,8 +2506,10 @@ function loadLayer(i) {
     };
   n(0.03);
   i.promise = Promise.all([
-    shaderWarmLayer(i.key).then(() => startMark("shaders")),
-    i.key === "muscular" && fibDraw(),
+    Promise.all([shaderWarmLayer(i.key).then(() => startMark("shaders")), i.key === "muscular" && fibDraw()]).then(() => {
+      i.look = true;
+      layerReveal(i);
+    }),
     readyLoad(i).then(() => (i.ready || !READY.test(i.key) ? null : coursesLoad())),
     ...i.files.map((s, r) =>
       loadModelFile(s, (o) => {
@@ -2489,6 +2522,7 @@ function loadLayer(i) {
       addedBuild(i);
       readyBuild(i);
       i.state = "on";
+      chunksDirty = true;
       for (let l of layers) l.failed = false; // the network is back
       // Once per layer, not per file: with only some of the tendons known, the weights (and their time) were for nothing. Asked for before
       // the fixes, which wait for the round to have read the muscles (fixPump).
@@ -2511,6 +2545,7 @@ function loadLayer(i) {
         (i.promise = null),
         (i.on = false),
         (i.input.checked = false),
+        (i.group.visible = false),
         n(0),
         (i.failed = true),
         p4All(), // the courses of the other layers were waiting for this one
@@ -2520,8 +2555,10 @@ function loadLayer(i) {
     });
   return i.promise;
 }
-async function setLayer(i, t) {
+// gradual: asked for by a tap, the layer may appear region by region (layerReveal).
+async function setLayer(i, t, gradual = false) {
   i.on = t;
+  i.gradual = gradual;
   i.input.checked = t;
   if (t) await loadLayer(i);
   if (t) bvWarm();
@@ -2674,7 +2711,7 @@ async function selectStructure(i, t = {}) {
   if (!e.on || e.state !== "on") {
     toast(`Chargement : ${e.fr}\u2026`, 6e4);
     try {
-      await setLayer(e, true);
+      await setLayer(e, true, true);
     } finally {
       toast("");
     }
@@ -3530,7 +3567,7 @@ function buildLayerList() {
     a.onchange = () => {
       let v = a.checked;
       if (v) leaveBrain();
-      setLayer(t, v).catch(() => {});
+      setLayer(t, v, true).catch(() => {});
     };
     t.input = a;
     t.bar = createEl("span", "bar");
@@ -7442,7 +7479,7 @@ async function main() {
     S: structures,
     SYS: layers,
     select: selectStructure,
-    setSystem: setLayer,
+    setSystem: (l, on) => setLayer(l, on, true),
     startQuiz: startQuiz,
     quiz: quizState,
     review: review,

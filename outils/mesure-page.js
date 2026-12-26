@@ -173,11 +173,19 @@
     while (performance.now() < end && (atlas.p1Busy || atlas.SYS.some((s) => s.state === "loading"))) await raf();
   };
   async function open(key) {
-    const l = layer(key), t0 = performance.now();
+    const l = layer(key), t0 = performance.now(), r = {};
     watch();
-    await atlas.setSystem(l, true);
+    // premiere: the first region on the screen; vue: the whole layer.
+    const look = async () => {
+      while (l.state !== "off" && !atlas.CHUNKS.some((c) => c.sys === l.i && c.mesh.visible && c.mesh.parent.visible)) await raf();
+      await raf();
+      r.premiere = Math.round(performance.now() - t0);
+    };
+    const open = atlas.setSystem(l, true), first = look();
+    await open;
     await raf(); await raf();
-    const r = { vue: Math.round(performance.now() - t0) };
+    r.vue = Math.round(performance.now() - t0);
+    await first;
     await quiet();
     r.finie = Math.round(performance.now() - t0);
     await sleep(400);
@@ -284,8 +292,8 @@
     (run.tours || []).forEach((d, k) => put(`Démarrage ${k + 1}`, `${sec(d.squelette)} · ` + Object.entries(d.reperes).map(([n, t]) => `${n} ${sec(t)}`).join(" · ")));
     put("Squelette visible (Wi-Fi)", boot(run.demarrage));
     put("Squelette visible (9 Mb/s)", boot(run.demarrage4g));
-    for (const [k, c] of Object.entries(run.couches)) put("Ouverture " + (window.atlas ? layer(k).fr.toLowerCase() : k), `${sec(c.vue)} · blocage ${c.blocage} ms`);
-    put("Ouverture muscles (9 Mb/s)", run.couches4g && `${sec(run.couches4g.muscular.vue)} · blocage ${run.couches4g.muscular.blocage} ms`);
+    for (const [k, c] of Object.entries(run.couches)) put("Ouverture " + (window.atlas ? layer(k).fr.toLowerCase() : k), (c.premiere ? `première région ${sec(c.premiere)} · tout ` : "") + `${sec(c.vue)} · blocage ${c.blocage} ms`);
+    put("Ouverture muscles (9 Mb/s)", run.couches4g && (run.couches4g.muscular.premiere ? `première région ${sec(run.couches4g.muscular.premiere)} · tout ` : "") + `${sec(run.couches4g.muscular.vue)} · blocage ${run.couches4g.muscular.blocage} ms`);
     for (const [k, n] of [["squelette", "Squelette"], ["muscles", "Os et muscles"], ["beaucoup", "Sept couches"], ["tout", "Neuf couches"]]) {
       put(n + ", corps entier", show(M[k]?.entier));
       put(n + ", de près", show(M[k]?.pres));
