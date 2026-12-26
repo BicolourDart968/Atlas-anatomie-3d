@@ -47,7 +47,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 - Chargement : `main`, `loadLayer`, `setLayer(layer, on)`, `loadModelFile`, `ingestModel` (assemblage dans les workers), `buildChunk` (dans la page), `chunkSpec`, `chunkFinish`.
 - Corrections prêtes : `readyLoad` (lit `data/calculs`, d'où `layer.ready`), `readyBuild` (maillages donnés entiers). `?calcul` dans l'URL les ignore et refait tout ; `?brut`, `?avant-os` et `?ajouts=` aussi.
 - Corrections calculées (outil, ou fichier manquant) : `applyPhase1AnatomicalFixes` les met en file (`fixAdd` : structures lues, structures écrites), `fixPump` lance ensemble celles qui ne se gênent pas et garde l'ordre des autres. Une correction nouvelle déclare tout ce qu'elle lit (`refs`, `anchors`, `opt`) et écrit (`id`, `cuts`), sinon le résultat dépend du hasard. Tendons : `tendonRounds`.
-- Rendu : `frame` (boucle, rend seulement si `needsRender` ; `requestRender()` le demande), `updateChunks`, `aoDraw` (AO + FXAA), `setResolutionScale`.
+- Rendu : `frame` (boucle, rend seulement si `needsRender` ; `requestRender()` le demande), `updateChunks`, `aoDraw` (AO + FXAA), `setResolutionScale`. Au tactile, `noAo` coupe la passe d'ombres en mouvement si le téléphone ne suit pas, avant de baisser la netteté (`RSL`).
 - Matériaux : `materials` (`bone`, `muscle`, `plain`, `fascia`), `withFibreShader`, `boneMat`, `highlightMaterial`, `xrayMaterial`.
 - Caméra : `flyTo`, `frameStructures(st | [st])`, `frameWholeBody`, `camGo`.
 - Sélection : `selectStructure(st, {focus, hit})`, `deselect`, `setHighlight`, `fillSheet`, `pickStructure` (tap), `isShown` / `isGhosted` / `isPickable`.

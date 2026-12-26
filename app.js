@@ -401,7 +401,7 @@ try {
 //   The adaptive resolution (rsc, see Pm) shrinks this target only, the quad upscales.
 // Touch devices keep the older way, which tile-based GPUs handle well (nothing multisampled to store and resolve): depth in a pass of
 // its own at half resolution (R), the scene straight to the antialiased canvas, the quad blended over it. There the shadows are
-// dropped below 85 % resolution: they cost a whole pass.
+// dropped in motion, before any resolution, on a phone that cannot follow (noAo, see RSL): they cost a whole pass.
 // For the bench: FX.draw() draws one frame, FX.mot forces the motion (true) or still (false) variant, FX.aa = false leaves the
 // motion frame unsmoothed, FX.st is [adaptive resolution level (index in RSL), last frame drawn as motion].
 var FX = {
@@ -596,7 +596,7 @@ return textureLod(tC,vUv+(hz?vec2(0.,f*st):vec2(f*st,0.)),0.);}`,
 function aoDraw() {
   FXU.w.value = +FX.wet;
   FXU.b.value = +FX.fas;
-  let ao = FX.ao && (one || rsc > 0.8);
+  let ao = FX.ao && !noAo;
   if (!one && !ao) {
     renderer.render(scene, camera);
     return;
@@ -739,7 +739,10 @@ var shaderWarmLayer = (key) => {
 //   taken back and none is tried for the next 40 slow windows (rsX): the device is bound by the triangle count, not by the pixels
 //   (or the browser caps the frame rate), and would lose sharpness for nothing;
 // - a step up after rsW windows under 19 ms, twice as many each time, so the level cannot flicker.
-var RSL = [1, 0.92, 0.85, 0.75, 0.65],
+// On touch devices the first step down is not the resolution but the depth pass of the shadows (noAo): it draws the whole geometry a second
+// time. A phone slowed by the triangles gains nothing from fewer pixels, and rsStep gave up there with both passes still drawn.
+var RSL = one ? [1, 0.92, 0.85, 0.75, 0.65] : [1, 1, 0.85, 0.75, 0.65],
+  noAo = false,
   rsl = 0,
   rsF = [],
   rsP = 0,
@@ -820,8 +823,9 @@ function frame(i) {
     chunksDirty && (updateChunks(), (needsRender = true)),
     !needsRender)
   ) {
-    if ((mot || (!one && rsc < 1)) && i - Zh > (one ? 220 : 1200)) {
+    if ((mot || noAo) && i - Zh > (one ? 220 : 1200)) {
       if (!one) setResolutionScale(1);
+      noAo = false;
       mot = false;
       Eo = 0;
       needsRender = true;
@@ -834,7 +838,10 @@ function frame(i) {
   if (t < 120) {
     Eo++;
     rsStep(rfD);
-    if (one || Eo > 2) setResolutionScale(RSL[rsl]);
+    if (one || Eo > 2) {
+      setResolutionScale(RSL[rsl]);
+      noAo = !one && rsl > 0;
+    }
   } else {
     Eo = 0;
     rsF.length = 0;
