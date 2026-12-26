@@ -674,6 +674,70 @@ FX.draw = aoDraw;
 Object.defineProperty(FX, "st", {
   get: () => [rsl, mot],
 });
+// ---- Shaders compiled ahead. The first frame that uses a shader waits for its compilation (0.2 to 0.9 s of frozen page). shaderWarm asks
+// for the programs before they are needed, while a file downloads, and resolves once the driver has them. A program belongs to a material
+// and to the state it is drawn in: define of the motion mode, number of clipping planes (three.js keeps it from the last render, hence
+// the empty one), side, target. That state is set, the programs asked for on a mesh of one triangle, and everything is put back; the
+// material keeps both programs.
+var warmScene = new Scene(),
+  warmMeshes = new Group(),
+  warmTarget = new WebGLRenderTarget(1, 1),
+  warmDone = new Map(),
+  warmGeo = null;
+function shaderWarm(key, list, { motion = false, planes = [] } = {}) {
+  if (warmDone.has(key)) return warmDone.get(key);
+  if (!aoS) aoS = aoInit();
+  if (!warmGeo) {
+    warmGeo = new BufferGeometry();
+    for (let [k, n] of Object.entries({ position: 3, normal: 3, color: 3, fib: 4, apw: 1, bo: 3, ba: 4, mvw: 4 }))
+      warmGeo.setAttribute(k, new BufferAttribute(new Float32Array(3 * n), n));
+  }
+  let old = new Set(renderer.info.programs),
+    clip = renderer.clippingPlanes,
+    clear = renderer.autoClear,
+    target = renderer.getRenderTarget(),
+    mats = (one ? list : [...list, aoS.dm]).map((m) => [m, m.defines, m.side]);
+  try {
+    renderer.clippingPlanes = planes;
+    renderer.autoClear = false;
+    renderer.setRenderTarget(warmTarget);
+    renderer.render(warmScene, camera);
+    for (let [m] of mats) {
+      if (motion) m.defines = { ...(m.defines || {}), MOTION: "" };
+      if (m === materials.bone || m === materials.muscle) m.side = planes.length ? DoubleSide : FrontSide;
+      m.needsUpdate = true;
+      renderer.setRenderTarget(m === aoS.dm ? aoS.R : one ? aoS.M : null);
+      warmMeshes.clear();
+      warmMeshes.add(new Mesh(warmGeo, m));
+      renderer.compile(warmMeshes, camera, scene);
+    }
+  } catch (e) {
+    console.error("Shaders", e);
+  }
+  for (let [m, d, s] of mats) {
+    m.defines = d;
+    m.side = s;
+    m.needsUpdate = true;
+  }
+  warmMeshes.clear();
+  renderer.clippingPlanes = clip;
+  renderer.autoClear = clear;
+  renderer.setRenderTarget(target);
+  requestRender();
+  let left = renderer.info.programs.filter((p) => !old.has(p)),
+    end = performance.now() + 5000,
+    done = new Promise((ok) => {
+      let look = () => ((left = left.filter((p) => !p.isReady())).length && performance.now() < end ? setTimeout(look, 20) : ok());
+      look();
+    });
+  warmDone.set(key, done);
+  return done;
+}
+var shaderWarmLayer = (key) => {
+  let k = { skeletal: "bone", muscular: "muscle", fascia: "fascia" }[key] || "plain";
+  return shaderWarm(k, k === "bone" ? [materials.bone, highlightMaterial] : [materials[k]]);
+};
+
 // ---- Adaptive resolution. A device that cannot hold the frame rate during a gesture draws fewer pixels (rsc: the motion target
 // shrinks, or the canvas on touch devices); still frames are always at full resolution. In small steps (RSL), and only on evidence:
 // - frames are judged in windows of 30 in a row within one gesture, by their mean interval without the 3 longest, so a hitch of a
@@ -4988,14 +5052,15 @@ function loadLayer(i) {
       i.bar.style.width = Math.min(100, s * 100) + "%";
     };
   n(0.03);
-  i.promise = Promise.all(
-    i.files.map((s, r) =>
+  i.promise = Promise.all([
+    shaderWarmLayer(i.key),
+    ...i.files.map((s, r) =>
       loadModelFile(s, (o) => {
         e[r] = o.loaded;
         n((e.reduce((a, c) => a + c, 0) / t) * 0.9);
       }),
     ),
-  )
+  ])
     .then(() => {
       addedBuild(i);
       i.state = "on";
@@ -7136,6 +7201,7 @@ async function toggleBrain() {
   markAllChunksDirty();
   updateHiddenChip();
   if (nv.state !== "on") toast(`Chargement : ${nv.fr}\u2026`, 6e4);
+  shaderWarm("cut", [materials.plain, highlightMaterial], { planes: [new Plane(new Vector3(0, 0, -1), 0)] });
   try {
     await setLayer(nv, true);
   } catch {
@@ -8173,6 +8239,8 @@ async function enterMotion(opts = {}) {
   }
   if (!motion.on) return;
   motionMenuBuild(motion.zones);
+  await shaderWarm("motion", motionMaterials().filter((m) => m !== aoS.dm), { motion: true });
+  if (!motion.on) return;
   setMotionDefine(true);
   if (opts.quiz) motionQuizStart();
   else await motionSelect(opts.id || motion.defs[0].id);
@@ -9794,6 +9862,7 @@ async function main() {
   onResize();
   frameWholeBody(true);
   requestAnimationFrame(frame);
+  shaderWarmLayer("skeletal");
   let [i, , t, kc] = await Promise.all([
     fetch("data/index.json").then((n) => n.json()),
     fetch("data/attach.json")
