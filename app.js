@@ -4929,6 +4929,8 @@ function loadLayer(i) {
     .then(() => {
       addedBuild(i);
       i.state = "on";
+      // The fascias are only corrected once their layer is on: without this pass they waited for the next layer to load.
+      if (i.key === "fascia") applyPhase1AnatomicalFixes();
       n(0);
       requestRender();
     })
