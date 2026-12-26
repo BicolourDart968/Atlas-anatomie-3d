@@ -2517,7 +2517,7 @@ export function readPatches(buffer) {
   for (let k of used) for (let i = 0; i < 105; i++) sets.fill(head.getUint8(at++) * 256 + 128, (k * 105 + i) * 2, (k * 105 + i) * 2 + 2);
   let patches = new Map();
   for (let [i, what, n, ni, length] of list) {
-    patches.set(i, { what, n, ni, step, sets, bytes: new Uint8Array(buffer, at, length) });
+    patches.set(i, { what, n, ni, step, sets, bytes: new Uint8Array(buffer, at, length).slice() }); // its own copy: a worker is sent these bytes, not the file
     at += length;
   }
   if (at !== buffer.byteLength) throw new Error("fichier de calculs incomplet");
