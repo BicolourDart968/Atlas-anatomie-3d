@@ -389,6 +389,7 @@ try {
 //    differences.
 // 3. The image is multiplied by the occlusion, blurred 4 x 4 (the size of the sample rotation pattern) between pixels of like depth.
 //    Shadows are warm, not grey. The canvas alpha is kept.
+// In motion: 8 samples, and 4 filtered reads for the blur (the noise that this leaves does not show on a picture that moves).
 // ---- Frame pipeline. Measured on an integrated GPU with the detailed models (3 to 4 million triangles, several per pixel): a pass
 // over the geometry costs about 10 ms whatever its resolution or shader, 4x multisampling 8 ms more (mostly its resolve), and reading
 // the depth of a multisampled target back (a blit) as much as a pass. Drawing depth, then the multisampled scene, left no time: the
@@ -490,17 +491,18 @@ function aoInit() {
       ),
     // Depth is read a quarter of a pixel off centre: when the depth texture is twice the size of this pass, the centre falls on the corner of four texels.
     mA = mk(
-      `uniform sampler2D tD;uniform mat4 pI;uniform vec2 px;uniform float rad,prj,asp;varying vec2 vUv;
+      `uniform sampler2D tD;uniform mat4 pI;uniform vec2 px;uniform float rad,prj,asp,mo;varying vec2 vUv;
 vec3 P3(vec2 u){vec4 p=pI*vec4(u*2.-1.,textureLod(tD,u+px*.25,0.).x*2.-1.,1.);return p.xyz/p.w;}
 void main(){
 if(textureLod(tD,vUv+px*.25,0.).x>=1.){gl_FragColor=vec4(1.);return;}
 vec3 P=P3(vUv),r=P3(vUv+vec2(px.x,0.))-P,l=P-P3(vUv-vec2(px.x,0.)),u=P3(vUv+vec2(0.,px.y))-P,d=P-P3(vUv-vec2(0.,px.y));
 vec3 N=normalize(cross(abs(r.z)<abs(l.z)?r:l,abs(u.z)<abs(d.z)?u:d));
 float rs=min(rad*prj/-P.z,.1),n=fract((mod(gl_FragCoord.x,4.)*5.+mod(gl_FragCoord.y,4.)*7.)/16.),o=0.;
-for(int i=0;i<14;i++){float f=(float(i)+.5)/14.,a=6.2831853*n+float(i)*2.3999632;vec3 v=P3(vUv+vec2(cos(a)/asp,sin(a))*sqrt(f)*rs)-P;float l2=dot(v,v);
+int nS=mo>.5?8:14;float nF=float(nS);for(int i=0;i<nS;i++){float f=(float(i)+.5)/nF,a=6.2831853*n+float(i)*2.3999632;vec3 v=P3(vUv+vec2(cos(a)/asp,sin(a))*sqrt(f)*rs)-P;float l2=dot(v,v);
 o+=max(0.,dot(N,v)*inversesqrt(l2+1e-9)-.12)*max(0.,1.-l2/(rad*rad));}
-gl_FragColor=vec4(vec3(1.-clamp(o/14.*5.,0.,1.)*smoothstep(1.,3.,rs/px.y)),1.);}`,
+gl_FragColor=vec4(vec3(1.-clamp(o/nF*5.,0.,1.)*smoothstep(1.,3.,rs/px.y)),1.);}`,
       {
+        mo: FXU.m,
         tD: {
           value: null,
         },
@@ -521,8 +523,9 @@ gl_FragColor=vec4(vec3(1.-clamp(o/14.*5.,0.,1.)*smoothstep(1.,3.,rs/px.y)),1.);}
         },
       },
     ),
+    // In motion (mo), four reads each between four texels of the occlusion, instead of sixteen.
     bl =
-      "float s=0.,w=0.;for(int j=0;j<4;j++)for(int i=0;i<4;i++){vec2 u=vUv+(vec2(float(i),float(j))-1.5)*px;float k=max(.02,1.-abs((1.-textureLod(tD,u,0.).x)/d0-1.)*25.);s+=textureLod(tA,u,0.).x*k;w+=k;}vec3 o=mix(vec3(.30,.17,.16),vec3(1.),s/w);",
+      "float s=0.,w=0.;int n=mo>.5?2:4;for(int j=0;j<n;j++)for(int i=0;i<n;i++){vec2 u=vUv+(mo>.5?vec2(float(i),float(j))*2.-1.:vec2(float(i),float(j))-1.5)*px;float k=max(.02,1.-abs((1.-textureLod(tD,u,0.).x)/d0-1.)*25.);s+=textureLod(tA,u,0.).x*k;w+=k;}vec3 o=mix(vec3(.30,.17,.16),vec3(1.),s/w);",
     // FXAA 3.11 (T. Lottes), quality variant with a short search, on the encoded colour (cp: its texel). The sub-pixel term is kept low:
     // it is the one that softens texture detail, and the fibres must stay as sharp in motion as at rest.
     fx = `float lm(vec2 u){return dot(textureLod(tC,u,0.).rgb,vec3(.299,.587,.114));}
@@ -543,7 +546,7 @@ float d1=hz?vUv.x-a.x:vUv.y-a.y,d2=hz?b.x-vUv.x:b.y-vUv.y,f=((d1<d2?ea:eb)<0.)!=
 float sp=smoothstep(0.,1.,clamp(abs((2.*(n+s+e+w)+ne+nw+se+sw)/12.-m)/rg,0.,1.));f=max(f,sp*sp*.35);
 return textureLod(tC,vUv+(hz?vec2(0.,f*st):vec2(f*st,0.)),0.);}`,
     mC = mk(
-      "uniform sampler2D tA,tD,tC;uniform vec2 px,cp;uniform float on,aa;varying vec2 vUv;" +
+      "uniform sampler2D tA,tD,tC;uniform vec2 px,cp;uniform float on,aa,mo;varying vec2 vUv;" +
         (one
           ? fx +
             "void main(){float d0=1.-textureLod(tD,vUv,0.).x;vec4 c=aa>.5?fxaa():textureLod(tC,vUv,0.);if(on<.5||d0<=0.){gl_FragColor=c;return;}" +
@@ -553,6 +556,7 @@ return textureLod(tC,vUv+(hz?vec2(0.,f*st):vec2(f*st,0.)),0.);}`,
             bl +
             "float a=textureLod(tC,vUv,0.).a,bm=step(.95,a)*step(a,.995);gl_FragColor=vec4(mix(o,vec3(1.),bm*.65),1.);}"),
       {
+        mo: FXU.m,
         tA: {
           value: A.texture,
         },
