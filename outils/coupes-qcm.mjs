@@ -56,7 +56,7 @@ async function run([name, viewport, quality]) {
     }));
     check(rows.length === Object.values(neuro.bilan).flat().length, `${name} ${c.fr} : ${rows.length} lignes`);
     for (const [label, seen] of rows) {
-      const has = label === "Capsula interna" ? crossed.some((x) => /capsulae internae$/.test(x)) : crossed.includes(label);
+      const has = label === "Capsule interne" ? crossed.some((x) => /capsule interne$/.test(x)) : crossed.includes(label);
       check(has === seen, `${name} ${c.fr} : ${label} annoncé ${seen ? "visible" : "non visible"}, le modèle dit le contraire`);
     }
   };
@@ -112,8 +112,8 @@ async function run([name, viewport, quality]) {
   await shot("qcm-vers-coupe");
   await page.click("#tBrain");
 
-  // Noms : latin affiché, français accepté par la recherche, noyau lenticulaire en trois parties.
-  for (const [ask, want] of [["noyau caudé", "Nucleus caudatus"], ["commissure blanche antérieure", "Commissura anterior"], ["globe pâle interne", "Globe pâle interne"], ["noyau lenticulaire", "Nucleus lentiformis"]]) {
+  // Noms : français affiché, latin accepté par la recherche, noyau lenticulaire en trois parties.
+  for (const [ask, want] of [["noyau caudé", "Noyau caudé"], ["nucleus caudatus", "Noyau caudé"], ["commissura anterior", "Commissure antérieure"], ["globe pâle interne", "Globe pâle interne"], ["noyau lenticulaire", "Noyau lenticulaire"]]) {
     await page.fill("#q", ask);
     const first = await page.textContent("#results .res >> nth=0");
     check(first.startsWith(want), `${name} : « ${ask} » donne ${first}`);
