@@ -3813,18 +3813,28 @@ function toggleOverlay(i, t) {
   $(i).hidden = !e;
   $(t).setAttribute("aria-expanded", e);
 }
+// Names short enough for a tile; the full name, the count and the size are in its title.
+const LAYER_SHORT = {
+  joints: "Articulations",
+  insertions: "Insertions",
+  fascia: "Fascias",
+  lymphoid: "Lymphatique",
+  nervous: "Nerfs et cerveau",
+  regions: "Régions",
+  reference: "Plans et axes",
+};
 function buildLayerList() {
   let i = $("#layerList");
   for (let t of layers) {
     let e = createEl("div", "layer"),
       n = createEl("span", "dot");
-    n.style.setProperty("--c", LAYER_COLORS[t.key]);
-    let s = createEl("label", "lname", t.fr),
+    e.style.setProperty("--c", LAYER_COLORS[t.key]);
+    let s = createEl("label", "lname", LAYER_SHORT[t.key] || t.fr),
       r = (t.bytes.reduce((c, l) => c + l, 0) / 1e6).toFixed(1).replace(".", ",");
-    s.append(
-      createEl("small", "", `${t.n} structures \xB7 ${r} Mo${t.shared ? " partag\xE9s entre art\xE8res, veines et c\u0153ur" : ""}`),
-    );
-    let o = createEl("button", "xr", "Transparent");
+    let o = createEl("button", "xr");
+    o.innerHTML = '<svg class="ic"><use href="#i-fade"/></svg>';
+    o.title = "Rendre transparent";
+    o.setAttribute("aria-label", `${t.fr} : rendre transparent`);
     o.setAttribute("aria-pressed", "false");
     o.onclick = () => {
       t.xray = !t.xray;
@@ -3834,6 +3844,7 @@ function buildLayerList() {
     let a = createEl("input");
     a.type = "checkbox";
     a.id = "layer-" + t.key;
+    a.title = `${t.fr} \xB7 ${t.n} structures \xB7 ${r} Mo${t.shared ? " partag\xE9s entre art\xE8res, veines et c\u0153ur" : ""}`;
     s.htmlFor = a.id;
     a.onchange = () => {
       let v = a.checked;

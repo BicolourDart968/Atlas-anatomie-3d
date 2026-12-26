@@ -74,6 +74,9 @@ function dock() {
   setDock(store.get("atlas-dock") !== "0");
   $("#btnDock").addEventListener("click", toggleLayers);
   $("#layersClose").addEventListener("click", toggleLayers);
+  $("#layerReset").addEventListener("click", () => {
+    for (const c of $$('#layerList input[type="checkbox"]')) c.checked !== (c.id === "layer-skeletal") && c.click();
+  });
 }
 
 // ---- View presets. The camera turns around the current orbit target at its current distance, so a preset also works zoomed in

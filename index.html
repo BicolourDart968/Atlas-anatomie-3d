@@ -49,11 +49,11 @@ if (/[?&]mesure(=|&|$)/.test(location.search)) document.write('<script src="outi
    La scène (#stage) porte le canvas, les épingles et le repère : app.js calcule leurs positions dans le repère du canvas, ils
    doivent donc partager sa boîte.
    Largeurs : app.js (fonction cf) décale la vue vers le haut dès que le canvas fait moins de 900 px de large, en supposant une
-   feuille en bas. Le panneau ancré n'existe donc qu'à partir de 1200 px (1200 - 296 = 904 px de canvas) : ne pas élargir
+   feuille en bas. Le panneau ancré n'existe donc qu'à partir de 1200 px (1200 - 264 = 936 px de canvas) : ne pas élargir
    --dock-w ni abaisser ce seuil sans revoir cf.
    Performance : le canvas est redessiné jusqu'en 2400 x 1350 sur une carte intégrée. Rien de flou ni d'animé au-dessus de lui
-   (pas de backdrop-filter, pas de fondu de panneau), les panneaux apparaissent d'un coup ; la seule transition est le curseur
-   des interrupteurs (transform). Le panneau ancré et les barres réduisent la surface du canvas au lieu de la recouvrir. */
+   (pas de backdrop-filter, pas de fondu de panneau), les panneaux apparaissent d'un coup, sans
+   transition. Le panneau ancré et les barres réduisent la surface du canvas au lieu de la recouvrir. */
 :root {
   color-scheme: dark;
   /* Couleurs, par rôle. L'interface est neutre : la couleur appartient aux structures (pastilles des couches, sélection). L'orange,
@@ -80,7 +80,7 @@ if (/[?&]mesure(=|&|$)/.test(location.search)) document.write('<script src="outi
   --r1: 6px; --r2: 10px; --r3: 14px;
   /* Corps : 11 (étiquettes d'icône), 12.5 (secondaire), 14 (interface), 15 (lecture), 18 et 21 (titres) */
   --ctl: 40px;          /* hauteur des contrôles : 40 px au doigt, 34 px à la souris (plus bas) */
-  --top: 48px; --nav: 56px; --dock: 0px; --dock-w: 296px;
+  --top: 48px; --nav: 56px; --dock: 0px; --dock-w: 264px;
   --shadow: 0 10px 30px rgba(0,0,0,.45);
 }
 * { box-sizing: border-box; }
@@ -119,7 +119,7 @@ kbd { font: 500 11px/1 var(--body); padding: 3px 5px; border: 1px solid var(--li
   .btn:hover:not(:disabled) { background: var(--hover); border-color: var(--line-2); }
   .btn[aria-pressed="true"]:hover:not(:disabled), .btn.primary:hover:not(:disabled) { background: #fff; border-color: #fff; }
   .iconb:hover, .tool:hover:not(:disabled):not([aria-pressed="true"]), .menu button:hover, .act:hover,
-  .res:hover, .opt:hover, .link:is(button):hover, .layer .xr:hover { background: var(--raised); color: var(--text); }
+  .res:hover, .opt:hover, .link:is(button):hover, .layer .xr:not([aria-pressed="true"]):hover { background: var(--raised); color: var(--text); }
   .seg button:hover:not(:disabled), .navb:hover { color: var(--text); }
 }
 
@@ -252,36 +252,36 @@ body[data-mode="exam"] #btnLayers { display: none; }
 .note a, .textlink { color: var(--text); }
 .textlink { background: none; border: 0; padding: 8px 0; margin: -8px 0; font-size: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
-#layers { position: absolute; left: 0; right: 0; bottom: var(--nav); z-index: 10; max-height: min(46%, 600px); display: flex;
+#layers { position: absolute; left: 0; right: 0; bottom: var(--nav); z-index: 10; max-height: min(52%, 600px); display: flex;
   flex-direction: column; background: var(--surface); border-top: 1px solid var(--line); border-radius: 16px 16px 0 0;
   box-shadow: var(--shadow); }
 body[data-mode="exam"] #layers { display: none !important; }  /* cocher une couche pendant l'examen la ferait disparaître de la région */
 .pscroll { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
-#layerList { padding-bottom: 8px; }
-#layerList + .note { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; }
-#layerList:empty::before { content: "Chargement des couches…"; display: block; padding: 12px 16px; color: var(--text-2); }
-.lgroup { font: 600 12.5px/1.2 var(--body); color: var(--text-2);
-  padding: 16px 16px 6px; }
-.lgroup:first-child { padding-top: 6px; }
-/* Une couche : pastille de couleur, nom (toute la ligne bascule la couche), interrupteur. « Transparent » et l'opacité des
-   fascias n'apparaissent qu'une fois la couche affichée. La barre du bas de ligne suit le chargement. */
-.layer { display: grid; grid-template-columns: 10px auto minmax(0, 1fr) auto; column-gap: 10px; align-items: center;
-  padding: 5px 16px; position: relative; }
-.layer .dot { grid-area: 1 / 1; }
-.layer .lname { grid-area: 1 / 2 / 2 / 4; cursor: pointer; font-weight: 500; line-height: 1.25; padding: 3px 0; }
-.layer small { display: block; color: var(--text-3); font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; margin-top: 1px; }
-.layer input[type="checkbox"] { grid-area: 1 / 4; appearance: none; -webkit-appearance: none; margin: 0; width: 38px; height: 22px;
-  border-radius: 11px; background: var(--line-2); position: relative; cursor: pointer; }
-.layer input[type="checkbox"]::before { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
-  border-radius: 50%; background: var(--text); transition: transform .12s; }
-.layer input[type="checkbox"]:checked { background: var(--solid); }
-.layer input[type="checkbox"]:checked::before { transform: translateX(16px); background: var(--on-solid); }
-.layer .xr { grid-area: 2 / 2; justify-self: start; min-height: 30px; margin: 2px 0 4px; padding: 2px 10px; font-size: 12.5px;
-  border-radius: 15px; background: none; border: 1px solid var(--line-2); color: var(--text-2); }
-.layer .xr[aria-pressed="true"] { border-color: var(--text-2); background: var(--soft); color: var(--text); }
-.layer .op { grid-area: 2 / 3 / 3 / 5; width: 100%; height: 20px; margin: 0; accent-color: var(--solid); }
+#layerList { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 12px 12px; }
+#layerList:empty::before { content: "Chargement des couches…"; color: var(--text-2); padding: 0 4px; }
+.lgroup { display: none; font: 600 12.5px/1.2 var(--body); color: var(--text-2); }
+/* Une couche : une tuile qui bascule d'un toucher n'importe où, la case à cocher (transparente) la couvre en entier. Affichée, la
+   pastille se remplit, la tuile prend un voile de la couleur de la couche et le bouton « transparent » apparaît, comme l'opacité des
+   fascias. Les 13 couches tiennent ainsi sans défiler sur téléphone. La barre du bas de tuile suit le chargement. */
+.layer { position: relative; display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; column-gap: 10px; align-items: center;
+  min-height: 42px; padding: 0 2px 0 12px; border-radius: var(--r2); background: var(--raised); overflow: hidden; }
+.layer:has(input:checked) { background: color-mix(in srgb, var(--c) 24%, var(--raised)); }
+.layer:has(input[type="checkbox"]:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+.layer .dot { background: none; box-shadow: inset 0 0 0 2px var(--c); }
+.layer:has(input:checked) .dot { background: var(--c); }
+.layer .lname { font-weight: 500; line-height: 1.2; color: var(--text-2); }
+.layer:has(input:checked) .lname { color: var(--text); }
+.layer input[type="checkbox"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.layer .xr { grid-area: 1 / 3; position: relative; z-index: 1; display: grid; place-items: center; width: 38px; height: 38px; padding: 0;
+  background: none; border: 0; border-radius: 8px; color: var(--text-2); }
+.layer .xr[aria-pressed="true"] { background: var(--solid); color: var(--on-solid); }
+.layer .op { grid-area: 2 / 1 / 3 / 4; position: relative; z-index: 1; width: calc(100% - 10px); height: 20px; margin: 0 0 10px;
+  accent-color: var(--solid); }
+.layer:has(.op):has(input:checked) { grid-column: 1 / -1; }
 .layer:not(:has(input:checked)) :is(.xr, .op) { display: none; }
-.layer .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--accent); width: 0; }
+.layer .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--c); width: 0; }
+#layerReset { display: none; }
+#layers:has(input:checked:not(#layer-skeletal)) #layerReset { display: inline-flex; }
 
 .pop { position: absolute; left: 0; right: 0; bottom: var(--nav); z-index: 30; max-height: min(74%, 640px); overflow: auto;
   overscroll-behavior: contain; background: var(--surface); border-top: 1px solid var(--line); border-radius: 16px 16px 0 0;
@@ -428,9 +428,8 @@ button.link { min-height: 30px; }
 
 /* Au doigt, les petits contrôles gardent leur taille mais répondent sur 40 px de haut au moins. */
 @media (pointer: coarse) {
-  .layer .xr, #sysFilter .chip, #examRes .verdict, button.link, .btn.sm { position: relative; }
-  :is(.layer .xr, #sysFilter .chip, #examRes .verdict, button.link, .btn.sm, .pin)::after { content: ""; position: absolute; inset: -7px -2px; }
-  .layer input[type="checkbox"]::after { content: ""; position: absolute; inset: -10px -6px; }
+  #sysFilter .chip, #examRes .verdict, button.link, .btn.sm { position: relative; }
+  :is(#sysFilter .chip, #examRes .verdict, button.link, .btn.sm, .pin)::after { content: ""; position: absolute; inset: -7px -2px; }
   .menu kbd, .only-fine { display: none; }  /* ni souris ni clavier : leurs raccourcis ne sont pas montrés */
 }
 
@@ -607,11 +606,17 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   #btnDock { display: flex; }
   body[data-mode="exam"] #btnDock { display: none; }
   #layers, #layers[hidden] { display: flex !important; top: var(--top); left: 0; bottom: 0; width: var(--dock-w); border: 0;
-    border-right: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+    border-radius: 0; box-shadow: none; background: var(--bg); }
   body.dock-off #layers { display: none !important; }
-  #layers .phead { border-radius: 0; }
+  #layers .phead { border-radius: 0; background: var(--bg); padding-left: 20px; }
+  /* Une colonne, regroupée par appareil ; seules les couches affichées ont un fond. */
+  #layerList { grid-template-columns: 1fr; gap: 2px; padding: 0 8px 12px; }
+  .lgroup { display: block; padding: 14px 12px 4px; }
+  .lgroup:first-child { padding-top: 0; }
+  .layer { min-height: 36px; }
+  .layer:not(:has(input:checked)) { background: none; }
+  .layer .xr { width: 32px; height: 32px; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
 </style>
 </head>
 <body data-mode="explore">
@@ -672,12 +677,11 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 <aside id="layers" hidden aria-label="Couches">
   <div class="phead">
     <h2>Couches</h2>
+    <button class="btn sm" id="layerReset" title="Masquer toutes les couches sauf le squelette">Squelette seul</button>
     <button class="iconb" id="layersClose" aria-label="Replier le panneau des couches" title="Replier (C)"><svg class="ic"><use href="#i-close"/></svg></button>
   </div>
   <div class="pscroll">
     <div id="layerList"></div>
-    <p class="note">Sur téléphone, évitez d'activer toutes les couches en même temps : l'ensemble reste lourd même en qualité fluide. Artères, veines et cœur s'affichent séparément.</p>
-    <p class="note">Modèles 3D : BodyParts3D et Z-Anatomy, CC BY-SA. <button class="textlink" data-pop="settings">Crédits et licences</button></p>
   </div>
 </aside>
 
@@ -884,7 +888,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
       <button data-q="fluide" aria-pressed="false">Fluide</button>
       <button data-q="detaille" aria-pressed="false">Détaillée</button>
     </div>
-    <small>Fluide : modèles allégés, conseillé sur téléphone. Le changement recharge la page.</small>
+    <small>Fluide : modèles allégés, conseillé sur téléphone. Le changement recharge la page. Sur téléphone, évitez d'afficher toutes les couches à la fois.</small>
   </div>
   <div id="install" class="setting" hidden>
     <h3>Écran d'accueil</h3>
