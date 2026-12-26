@@ -677,7 +677,7 @@ Object.defineProperty(FX, "st", {
 // ---- Shaders compiled ahead. The first frame that uses a shader waits for its compilation (0.2 to 0.9 s of frozen page). shaderWarm asks
 // for the programs before they are needed, while a file downloads, and resolves once the driver has them. A program belongs to a material
 // and to the state it is drawn in: define of the motion mode, number of clipping planes (three.js keeps it from the last render, hence
-// the empty one), side, target. That state is set, the programs asked for on a mesh of one triangle, and everything is put back; the
+// the empty one; it recompiles the shadow passes too), side, target. That state is set, the programs asked for on a mesh of one triangle, and everything is put back; the
 // material keeps both programs.
 var warmScene = new Scene(),
   warmMeshes = new Group(),
@@ -696,7 +696,7 @@ function shaderWarm(key, list, { motion = false, planes = [] } = {}) {
     clip = renderer.clippingPlanes,
     clear = renderer.autoClear,
     target = renderer.getRenderTarget(),
-    mats = (one ? list : [...list, aoS.dm]).map((m) => [m, m.defines, m.side]);
+    mats = [...list, ...(one ? [] : [aoS.dm]), ...(planes.length ? [aoS.mA, aoS.mC] : [])].map((m) => [m, m.defines, m.side]);
   try {
     renderer.clippingPlanes = planes;
     renderer.autoClear = false;
@@ -706,7 +706,7 @@ function shaderWarm(key, list, { motion = false, planes = [] } = {}) {
       if (motion) m.defines = { ...(m.defines || {}), MOTION: "" };
       if (m === materials.bone || m === materials.muscle) m.side = planes.length ? DoubleSide : FrontSide;
       m.needsUpdate = true;
-      renderer.setRenderTarget(m === aoS.dm ? aoS.R : one ? aoS.M : null);
+      renderer.setRenderTarget(m === aoS.dm ? aoS.R : m === aoS.mA ? aoS.A : one && m !== aoS.mC ? aoS.M : null);
       warmMeshes.clear();
       warmMeshes.add(new Mesh(warmGeo, m));
       renderer.compile(warmMeshes, camera, scene);
@@ -7220,7 +7220,9 @@ async function toggleBrain() {
   markAllChunksDirty();
   updateHiddenChip();
   if (nv.state !== "on") toast(`Chargement : ${nv.fr}\u2026`, 6e4);
-  shaderWarm("cut", [materials.plain, highlightMaterial], { planes: [new Plane(new Vector3(0, 0, -1), 0)] });
+  let face = new Texture();
+  face.colorSpace = "srgb";
+  shaderWarm("cut", [materials.plain, highlightMaterial, cutMaterial(face)], { planes: [new Plane(new Vector3(0, 0, -1), 0)] });
   try {
     await setLayer(nv, true);
   } catch {
@@ -7558,6 +7560,7 @@ function studyMenuBuild() {
 // intersections, the largest first), redrawn by updateChunks, so it follows hiding and selection. Ventricles are dark, as on a scan.
 // cut.id keeps the structure of each pixel: a tap on the section selects it. Seen from the front, from above or from the left.
 var cut = null;
+var cutMaterial = (map) => new MeshBasicMaterial({ map, side: DoubleSide, alphaTest: 0.5, toneMapped: false });
 function cutOpen(a, v) {
   let box = unionBoxes([...brainKeep].filter((s) => isShown(s) && s.meshes.length));
   if (box.isEmpty()) return;
@@ -7572,7 +7575,7 @@ function cutOpen(a, v) {
   geo.setAttribute("position", new BufferAttribute(new Float32Array(12), 3));
   geo.setAttribute("uv", new BufferAttribute(new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), 2));
   geo.setIndex([0, 1, 2, 0, 2, 3]);
-  let mesh = new Mesh(geo, new MeshBasicMaterial({ map, side: DoubleSide, alphaTest: 0.5, toneMapped: false }));
+  let mesh = new Mesh(geo, cutMaterial(map));
   mesh.frustumCulled = false;
   scene.add(mesh);
   cut = { a, v: MathUtils.clamp(v ?? (a ? (lo + hi) / 2 : 0.001), lo, hi), lo, hi, canvas, map, mesh, list: [] };
