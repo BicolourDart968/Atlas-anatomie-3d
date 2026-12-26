@@ -465,6 +465,70 @@ EXPORT(spread) void spread(const float *P, i32 n, float *s, const float *aw, dou
   }
 }
 
+// ---- Triangles of the view from afar (farIndex in calculs.js, which says what for): the vertices of a cube, on one side of the surface,
+// are drawn at the place of the one nearest to their mean, and the triangles left without surface go. The order of the sums is part of the
+// result. nor: 3 whole numbers per vertex. out: the triangles; returns their number of indices. tmp: 72 n + 4 << bits(2 n) bytes.
+EXPORT(far) i32 far(const float *P, const i16 *N, i32 n, const u32 *I, i32 ni, u32 v0, double cell, double least, u32 *out, double *tmp) {
+  double *sum = tmp, *near_ = sum + n * 4, volume = 0, area = 0, ox = P[0], oy = P[1], oz = P[2];
+  i32 *cells = (i32 *)(near_ + n), *own = cells + n * 3, *next = own + n, *first = next + n, *best = first + n, *heads = best + n, mask = (1 << bits_((u32)n * 2)) - 1, groups = 0, f = 0;
+  for (i32 k = 0; k < ni; k += 3) {
+    const float *a = P + (I[k] - v0) * 3, *b = P + (I[k + 1] - v0) * 3, *c = P + (I[k + 2] - v0) * 3;
+    double ax = a[0] - ox, ay = a[1] - oy, az = a[2] - oz, ux = b[0] - ox - ax, uy = b[1] - oy - ay, uz = b[2] - oz - az, vx = c[0] - ox - ax, vy = c[1] - oy - ay,
+      vz = c[2] - oz - az, x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx;
+    area += sqrt_(x * x + y * y + z * z) / 2;
+    volume += (ax * x + ay * y + az * z) / 6;
+  }
+  double step = max_(least, min_(cell, area ? 6 * abs_(volume) / area : 0));
+  for (i32 h = 0; h <= mask; h++) heads[h] = -1;
+  for (i32 v = 0; v < n; v++) {
+    const float *p = P + v * 3;
+    const i16 *m = N + v * 3;
+    i32 x = (i32)floor_(p[0] / step), y = (i32)floor_(p[1] / step), z = (i32)floor_(p[2] / step);
+    i32 h = (i32)(((u32)x * 73856093u ^ (u32)y * 19349663u ^ (u32)z * 83492791u) & (u32)mask), g = heads[h];
+    for (; g >= 0; g = next[g]) {
+      const i16 *q = N + first[g] * 3;
+      if (cells[g * 3] == x && cells[g * 3 + 1] == y && cells[g * 3 + 2] == z && (double)(q[0] * m[0]) + q[1] * m[1] + q[2] * m[2] >= 0) break;
+    }
+    if (g < 0) {
+      g = groups++;
+      next[g] = heads[h];
+      heads[h] = g;
+      first[g] = v;
+      cells[g * 3] = x, cells[g * 3 + 1] = y, cells[g * 3 + 2] = z;
+      near_[g] = INF;
+      sum[g * 4] = sum[g * 4 + 1] = sum[g * 4 + 2] = sum[g * 4 + 3] = 0;
+    }
+    own[v] = g;
+    for (i32 j = 0; j < 3; j++) sum[g * 4 + j] += p[j];
+    sum[g * 4 + 3]++;
+  }
+  for (i32 g = 0; g < groups; g++)
+    for (i32 j = 0; j < 3; j++) sum[g * 4 + j] /= sum[g * 4 + 3];
+  for (i32 v = 0; v < n; v++) {
+    i32 g = own[v];
+    double d = 0;
+    for (i32 j = 0; j < 3; j++) {
+      double e = P[v * 3 + j] - sum[g * 4 + j];
+      d += e * e;
+    }
+    if (d < near_[g]) near_[g] = d, best[g] = v;
+  }
+  for (i32 k = 0; k < ni; k += 3) {
+    i32 a = own[I[k] - v0], b = own[I[k + 1] - v0], c = own[I[k + 2] - v0];
+    if (a == b || b == c || a == c) continue;
+    a = best[a], b = best[b], c = best[c];
+    // A triangle turned over by the move would be seen from behind, a hole: its order is put right.
+    const float *A = P + a * 3, *B = P + b * 3, *C = P + c * 3;
+    const i16 *p = N + a * 3, *q = N + b * 3, *r = N + c * 3;
+    double ux = (double)B[0] - A[0], uy = (double)B[1] - A[1], uz = (double)B[2] - A[2], vx = (double)C[0] - A[0], vy = (double)C[1] - A[1], vz = (double)C[2] - A[2];
+    i32 turned = (uy * vz - uz * vy) * (p[0] + q[0] + r[0]) + (uz * vx - ux * vz) * (p[1] + q[1] + r[1]) + (ux * vy - uy * vx) * (p[2] + q[2] + r[2]) < 0;
+    out[f++] = a + v0;
+    out[f++] = (turned ? c : b) + v0;
+    out[f++] = (turned ? b : c) + v0;
+  }
+  return f;
+}
+
 // ---- Corrections computed beforehand (data/calculs, written by outils/precalcul.mjs, which holds the encoder: any change goes in both).
 // Binary range coder with adaptive models. A model is two probabilities of a 0 on 16 bits, one quick and one slow to adapt, averaged.
 typedef unsigned short u16;
@@ -639,7 +703,7 @@ static inline i32 named(Mesh *m, i32 set) {
   i32 k;
   return m->next - number(&m->r, m->sets + set * SET * 2, 1, &k);
 }
-// what: 1 normals as octahedral coordinates (2 numbers), 2 two bytes of relief. f: origin of the places (3) and their step, the same for the
+// what: 1 normals as octahedral coordinates (2 numbers), 2 two bytes of relief, 4 normals as glTF bytes (a 127th each). f: origin of the places (3) and their step, the same for the
 // normals (octahedral: the step alone). tmp: 36 n + 8 bytes.
 EXPORT(mesh) void mesh(const u8 *p, i32 len, u16 *sets, i32 what, i32 n, i32 ni, const float *f, u32 *idx, float *pos, float *nor, u8 *rel, i32 *tmp) {
   Mesh m = {{p, p + len, 0xffffffffu, 0}, sets, tmp, tmp + n * 3, tmp + n * 6, tmp + n * 7, what & 1 ? 2 : 3, what & 2, {0}, 0, 0, rel, (u8 *)(tmp + n * 8)};
@@ -696,6 +760,8 @@ EXPORT(mesh) void mesh(const u8 *p, i32 len, u16 *sets, i32 what, i32 n, i32 ni,
       float l = x * x + y * y + z * z, d = l < 1e-6f ? 0 : 1 / (float)sqrt_(l);
       nor[v * 3] = x * d, nor[v * 3 + 1] = y * d, nor[v * 3 + 2] = z * d;
     }
+  else if (what & 4)
+    for (i32 i = 0; i < n * 3; i++) nor[i] = (float)m.N[i] / 127;
   else
     for (i32 i = 0; i < n * 3; i++) nor[i] = (float)m.N[i] * f[7] + f[4 + i % 3];
 }

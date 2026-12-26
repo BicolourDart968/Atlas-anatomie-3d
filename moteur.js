@@ -95,6 +95,19 @@ export function smoothWeights(w, v0, idx, i0, i1, k) {
   w.set(work.view(Float32Array, p, w.length));
 }
 
+// Triangles of the view from afar (farIndex in calculs.js), for the vertices v0..v1 and triangles idx[i0..i1]. A view of the module's memory:
+// to copy before the next call.
+export function farTriangles(pos, nor, idx, v0, v1, i0, i1, cell, least) {
+  work.reset();
+  const n = v1 - v0,
+    P = work.put(pos.subarray(v0 * 3, v1 * 3)),
+    N = work.put(nor.subarray(v0 * 3, v1 * 3)),
+    l = work.put(idx.subarray(i0, i1)),
+    out = work.room((i1 - i0) * 4),
+    tmp = work.room(n * 72 + (4 << bitsOf(n * 2)));
+  return work.view(Uint32Array, out, work.fn.far(P, N, n, l, i1 - i0, v0, cell, least, out, tmp));
+}
+
 // ---- Tendon weights. tendonGrid: every tendon vertex known (place, chunk number, index in the chunk, distance to the flesh so far).
 let tendonD = 0,
   tendonN = 0;

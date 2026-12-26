@@ -35,7 +35,7 @@ async function dump(name) {
   page.setDefaultTimeout(120000);
   page.on("pageerror", (e) => { console.log("ERREUR", e.message); process.exitCode = 1; });
   page.on("console", (m) => { if (m.type() === "error") { console.log("ERREUR", m.text()); process.exitCode = 1; } });
-  await page.goto(`http://127.0.0.1:${srv.address().port}/${"?" + [process.env.FILS && "fils=" + process.env.FILS, process.env.CALCUL && "calcul", process.env.DRACO && "draco"].filter(Boolean).join("&")}#${args.includes("--detaille") ? "detaille" : "fluide"}`);
+  await page.goto(`http://127.0.0.1:${srv.address().port}/${"?" + ["tableaux", process.env.FILS && "fils=" + process.env.FILS, process.env.CALCUL && "calcul", process.env.DRACO && "draco"].filter(Boolean).join("&")}#${args.includes("--detaille") ? "detaille" : "fluide"}`);
   await page.waitForFunction(() => window.atlas && atlas.SYS[0].state === "on");
   const keys = await page.evaluate(() => atlas.SYS.map((s) => s.key));
   // Un ordre fixe, une couche à la fois : l'ordre des corrections dépend de celui des chargements.
@@ -51,8 +51,8 @@ async function dump(name) {
     const list = [];
     for (const s of atlas.S) {
       if (!s.chunk) continue;
-      const a = s.chunk.geo.attributes, parts = [];
-      for (const k of Object.keys(a)) parts.push([k, a[k].array.slice(s.v0 * a[k].itemSize, s.v1 * a[k].itemSize)]);
+      const c = s.chunk, n = c.pos.length / 3, parts = [];
+      for (const [k, a] of Object.entries({ position: c.pos, ...c.full })) parts.push([k, a.slice((s.v0 * a.length) / n, (s.v1 * a.length) / n)]);
       parts.push(["index", s.chunk.all.slice(s.i0, s.i1).map((v) => v - s.v0)]);
       list.push([s.id, parts]);
     }
@@ -62,6 +62,25 @@ async function dump(name) {
     return heads;
   });
   fs.writeFileSync(file(name, "json"), JSON.stringify(heads));
+  // Les sommets de la carte graphique (place, vx) : à jour après toutes les corrections, et leur écart avec les positions en mètres.
+  const carte = await page.evaluate(async () => {
+    const { PLACE, packVertices } = await import("./calculs.js"), r = { faux: new Set(), ecart: 0, octets: 0, sommets: 0 };
+    for (const c of atlas.CHUNKS) {
+      const n = c.pos.length / 3, neuf = { place: new Uint16Array(c.place.length), vx: new Uint32Array(c.vx.length) };
+      packVertices(neuf, 0, n, { pos: c.pos, ...c.full });
+      for (const s of c.structs)
+        for (const k of ["place", "vx"]) for (let v = (s.v0 * c[k].length) / n; v < (s.v1 * c[k].length) / n; v++) if (neuf[k][v] !== c[k][v]) r.faux.add(s.id);
+      for (let v = 0; v < n; v++) r.ecart = Math.max(r.ecart, Math.hypot(...[0, 1, 2].map((j) => (c.place[v * 4 + j] * PLACE.size[j]) / 65535 + PLACE.min[j] - c.pos[v * 3 + j])));
+      r.octets += c.place.byteLength + c.vx.byteLength;
+      r.sommets += n;
+    }
+    return { ...r, faux: [...r.faux] };
+  });
+  console.log(`sommets de la carte : ${(carte.octets / carte.sommets).toFixed(1)} octets, ${(carte.octets / 1e6).toFixed(1)} Mo, à ${(carte.ecart * 1e6).toFixed(1)} µm au plus de leur place`);
+  if (carte.faux.length || carte.ecart > 2e-5) {
+    console.log(`ERREUR ${carte.faux.length} structures dont les sommets compacts ne sont pas à jour : ${carte.faux.slice(0, 10).join(", ")}`);
+    process.exitCode = 1;
+  }
   const ms = await page.evaluate(() => atlas.p1.reduce((a, x) => a + (x.ms || 0), 0));
   console.log(`${heads.length} structures, corrections ${ms} ms`);
   await browser.close();

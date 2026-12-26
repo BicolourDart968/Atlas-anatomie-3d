@@ -90,9 +90,9 @@ async function hire() {
   }
 }
 
-// The first workers, started while the first file is on its way.
-export function warm() {
-  while (!local && workers.length < Math.min(2, limit)) hire();
+// Workers started before their first job: two while the first file is on its way, all when a layer is about to be asked for.
+export function warm(n = 2) {
+  while (!local && workers.length < Math.min(n, limit)) hire();
 }
 // Run a job of calculs.js. msg: its data, whose arrays in `transfer` are given away; shared: [{ key, kind, data() }], what it reads besides,
 // sent only to a worker that does not hold it; rank(): the lowest goes first; on: the worker that must do it.

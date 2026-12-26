@@ -1,12 +1,13 @@
 // Modèles de la qualité Fluide dans le format de l'atlas : data/modeles/<nom>.bin, lus par app.js (« Model files ») et décodés dans les workers par
-// moteur.c (mesh). Même géométrie que lite/ (ou models/ pour les couches sans version légère), au bit près : l'outil décode chaque fichier et le
+// moteur.c (mesh). Même géométrie que lite/ (ou models/ pour les couches sans version légère, data/ pour les structures reconstruites), au bit près : l'outil décode chaque fichier et le
 // compare à ce que donne Draco. Plus petit que le JSON d'origine, et bien plus vite décodé sur un téléphone.
 //   node outils/modeles.mjs            refait les fichiers, puis data/versions.json (moins d'une minute)
 //   node outils/modeles.mjs --check    échoue si un modèle ou le format a changé depuis (smoke.mjs le vérifie aussi)
 //
 // Format : « ATM1 », longueur de l'en-tête (u32), en-tête JSON {source, used, materials, nodes, meshes}, modèles de départ du codeur (un octet
 // chacun, 105 par ensemble de `used`), zéros jusqu'à un multiple de 4, nombres (f32 : 10 par nœud, translation, rotation, échelle ; 14 par morceau,
-// origine et pas des positions, des normales, boîte), puis une suite d'octets par morceau. materials : [nom, r, g, b] ; nodes : [structure, maillage] ;
+// origine et pas des positions, des normales, boîte), puis une suite d'octets par morceau. materials : [nom, r, g, b] ; nodes : [structure, maillage], et
+// le placement en double précision s'il le faut ;
 // meshes : morceaux [matériau, what, sommets, indices, octets]. Le codage d'un morceau est décrit dans moteur.c.
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -25,10 +26,11 @@ const f32 = Math.fround;
 // Couches sans version légère dans lite/ et trop lourdes pour un téléphone : distance permise à la surface d'origine, en mètres.
 const ALLEGER = { insertions: 1e-4 };
 
-// Les modèles que charge la qualité Fluide : la version de lite/ s'il y en a une. Ceux de data/ (snc) restent en glTF, sans Draco.
-const modeles = () => JSON.parse(fs.readFileSync(path.join(ROOT, "data/index.json"), "utf8")).files.filter((f) => !f.includes("/")).map((f) => {
-  const nom = f.replace(".glb", ""), lite = `lite/${nom}.json`;
-  return { nom, src: fs.existsSync(path.join(ROOT, lite)) ? lite : `models/${nom}.json` };
+// Les modèles que charge la qualité Fluide : la version de lite/ s'il y en a une. Ceux de data/ (snc, écrits par outils/snc/generer.py) sont
+// en glTF sans Draco.
+const modeles = () => JSON.parse(fs.readFileSync(path.join(ROOT, "data/index.json"), "utf8")).files.map((f) => {
+  const nom = f.replace(/^.*\//, "").replace(".glb", ""), lite = `lite/${nom}.json`;
+  return { nom, src: f.includes("/") ? `data/${nom}.json` : fs.existsSync(path.join(ROOT, lite)) ? lite : `models/${nom}.json` };
 });
 const empreinte = (b, nom) => crypto.createHash("sha256").update(FORMAT + (ALLEGER[nom] ?? "")).update(b).digest("hex").slice(0, 16);
 export function modelesCheck() {
@@ -79,6 +81,28 @@ function lireDraco(D, src) {
   }));
   return { g, meshes };
 }
+
+// Un modèle glTF sans Draco : positions en entiers de 16 bits, normales en octets. Le placement des nœuds y est écrit en double précision : il est
+// gardé tel quel dans l'en-tête, pour une géométrie identique au bit près.
+function lireEntiers(src) {
+  const b = Buffer.from(JSON.parse(fs.readFileSync(path.join(ROOT, src), "utf8")).glb, "base64"), long = b.readUInt32LE(12);
+  const g = JSON.parse(b.subarray(20, 20 + long)), bin = b.subarray(28 + long);
+  if (g.nodes.some((n) => n.children || n.matrix) || g.scenes[0].nodes.some((n, k) => n !== k)) throw new Error(`${src} : arbre de nœuds non prévu`);
+  const lire = (i, type, taille, dim, nom) => {
+    const a = g.accessors[i], v = g.bufferViews[a.bufferView], debut = (v.byteOffset || 0) + (a.byteOffset || 0), pas = v.byteStride || taille * dim;
+    if (a.componentType !== type || a.sparse) throw new Error(`${src} : attribut non prévu`);
+    return Int32Array.from({ length: a.count * dim }, (_, k) => bin[nom](debut + Math.floor(k / dim) * pas + (k % dim) * taille));
+  };
+  const meshes = g.meshes.map((m) => m.primitives.map((p) => {
+    const box = g.accessors[p.attributes.POSITION], P = lire(p.attributes.POSITION, 5122, 2, 3, "readInt16LE"), N = lire(p.attributes.NORMAL, 5120, 1, 3, "readInt8");
+    const idx = Uint32Array.from(lire(p.indices, 5123, 2, 1, "readUInt16LE"));
+    if (N.includes(-128)) throw new Error(`${src} : normale non prévue`);
+    return { mat: p.material, what: 4, n: P.length / 3, ni: idx.length, idx, P, N, dims: 3, rel: null, juste: { idx, pos: Float32Array.from(P), nor: Float32Array.from(N, (v) => v / 127) }, nombres: [0, 0, 0, 1, 0, 0, 0, 1, ...box.min, ...box.max] };
+  }));
+  for (const n of g.nodes) n.exact = place(n);
+  return { g, meshes };
+}
+const place = (n) => [...(n.translation || [0, 0, 0]), ...(n.rotation || [0, 0, 0, 1]), ...(n.scale || [1, 1, 1])];
 
 // Garde les sommets utiles (alleger.mjs). Leurs nombres ne changent pas : le reste de l'outil ne voit qu'un modèle plus petit.
 function reduire({ g, meshes }, erreur) {
@@ -168,11 +192,11 @@ function fichier({ g, meshes }, source) {
     }
   }
   const flux = new Map(list.map((m) => [m, coder(m, depart, seen)]));
-  const nombres = Float32Array.from([...g.nodes.flatMap((n) => [...(n.translation || [0, 0, 0]), ...(n.rotation || [0, 0, 0, 1]), ...(n.scale || [1, 1, 1])]), ...list.flatMap((m) => m.nombres)]);
+  const nombres = Float32Array.from([...g.nodes.flatMap(place), ...list.flatMap((m) => m.nombres)]);
   const entete = Buffer.from(JSON.stringify({
     source, used,
     materials: g.materials.map((m) => [m.name, ...m.pbrMetallicRoughness.baseColorFactor.slice(0, 3)]),
-    nodes: g.nodes.map((n) => [n.extras.zid, n.mesh]),
+    nodes: g.nodes.map((n) => [n.extras.zid, n.mesh, ...(n.exact ? [n.exact] : [])]),
     meshes: meshes.map((L) => L.map((m) => [m.mat, m.what, m.n, m.ni, flux.get(m).length])),
   }));
   const debut = Buffer.alloc(8);
@@ -194,7 +218,7 @@ function relire(b, { g, meshes }, nom) {
   }));
   lu.nodes.forEach((n, i) => {
     const s = g.nodes[i];
-    if (n.id !== s.extras.zid || n.mesh !== s.mesh || !pareil([...n.place], [...(s.translation || [0, 0, 0]), ...(s.rotation || [0, 0, 0, 1]), ...(s.scale || [1, 1, 1])].map(f32))) throw new Error(`${nom}, ${s.name} : placement mal relu`);
+    if (n.id !== s.extras.zid || n.mesh !== s.mesh || !pareil([...n.place], s.exact || place(s).map(f32))) throw new Error(`${nom}, ${s.name} : placement mal relu`);
   });
   return ms;
 }
@@ -210,7 +234,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   fs.mkdirSync(OUT, { recursive: true });
   for (const { nom, src } of modeles()) {
     if (seul && seul !== nom) continue;
-    const m = lireDraco(D, src);
+    const m = src.startsWith("data/") ? lireEntiers(src) : lireDraco(D, src);
     if (ALLEGER[nom]) reduire(m, ALLEGER[nom]);
     const brut = fs.readFileSync(path.join(ROOT, src)), b = fichier(m, empreinte(brut, nom)), ms = relire(b, m, nom);
     fs.writeFileSync(path.join(OUT, nom + ".bin"), b);

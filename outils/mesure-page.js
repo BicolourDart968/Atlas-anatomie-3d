@@ -90,7 +90,9 @@
     let triangles = 0, octets = 0;
     for (const c of atlas.CHUNKS) {
       for (const a of [...Object.values(c.geo.attributes), c.geo.index]) octets += a?.array?.byteLength || 0;
-      if (c.mesh.visible && c.mesh.parent?.visible) triangles += Math.min(c.geo.drawRange.count, c.geo.index.count) / 3;
+      const far = c.views[1]; // the copy for the view from afar
+      if (far) for (const a of [...Object.values(far.geo.attributes), far.attr]) octets += a.count * a.itemSize * (a.kind || far.all.constructor).BYTES_PER_ELEMENT;
+      if (c.mesh.visible && c.mesh.parent?.visible) triangles += Math.min(c.mesh.geometry.drawRange.count, c.mesh.geometry.index.count) / 3;
     }
     return { triangles: Math.round(triangles), octets, ...(performance.memory ? { tasJs: performance.memory.usedJSHeapSize } : {}) };
   };
@@ -172,14 +174,29 @@
     const end = performance.now() + max;
     while (performance.now() < end && (atlas.p1Busy || atlas.SYS.some((s) => s.state === "loading"))) await raf();
   };
+  // The lists for the view from afar come from the workers after the layers: what is measured before them has all its triangles.
+  const far = async (max = 15000) => {
+    const end = performance.now() + max;
+    while (performance.now() < end && matchMedia("(pointer: coarse)").matches && atlas.CHUNKS.some((c) => !c.views[1])) await raf();
+  };
   async function open(key) {
-    const l = layer(key), t0 = performance.now();
+    const l = layer(key), t0 = performance.now(), r = {};
     watch();
-    await atlas.setSystem(l, true);
+    // premiere: the first region on the screen; vue: the whole layer.
+    const look = async () => {
+      while (l.state !== "off" && !atlas.CHUNKS.some((c) => c.sys === l.i && c.mesh.visible && c.mesh.parent.visible)) await raf();
+      await raf();
+      r.premiere = Math.round(performance.now() - t0);
+    };
+    const open = atlas.setSystem(l, true), first = look();
+    await open;
     await raf(); await raf();
-    const r = { vue: Math.round(performance.now() - t0) };
+    r.vue = Math.round(performance.now() - t0);
+    await first;
     await quiet();
     r.finie = Math.round(performance.now() - t0);
+    await far();
+    r.loin = Math.round(performance.now() - t0);
     await sleep(400);
     return Object.assign(r, frozen(), drawn());
   }
@@ -198,6 +215,7 @@
     seen.squelette = Math.round(performance.now());
     await quiet();
     seen.fini = Math.round(performance.now());
+    await far();
     await sleep(1200);
     const files = performance.getEntriesByType("resource").filter((e) => e.name.startsWith(location.origin) && !/mesure-page|resultats|debit/.test(e.name));
     return Object.assign(seen, frozen(), {
@@ -284,8 +302,8 @@
     (run.tours || []).forEach((d, k) => put(`Démarrage ${k + 1}`, `${sec(d.squelette)} · ` + Object.entries(d.reperes).map(([n, t]) => `${n} ${sec(t)}`).join(" · ")));
     put("Squelette visible (Wi-Fi)", boot(run.demarrage));
     put("Squelette visible (9 Mb/s)", boot(run.demarrage4g));
-    for (const [k, c] of Object.entries(run.couches)) put("Ouverture " + (window.atlas ? layer(k).fr.toLowerCase() : k), `${sec(c.vue)} · blocage ${c.blocage} ms`);
-    put("Ouverture muscles (9 Mb/s)", run.couches4g && `${sec(run.couches4g.muscular.vue)} · blocage ${run.couches4g.muscular.blocage} ms`);
+    for (const [k, c] of Object.entries(run.couches)) put("Ouverture " + (window.atlas ? layer(k).fr.toLowerCase() : k), (c.premiere ? `première région ${sec(c.premiere)} · tout ` : "") + `${sec(c.vue)} · blocage ${c.blocage} ms`);
+    put("Ouverture muscles (9 Mb/s)", run.couches4g && (run.couches4g.muscular.premiere ? `première région ${sec(run.couches4g.muscular.premiere)} · tout ` : "") + `${sec(run.couches4g.muscular.vue)} · blocage ${run.couches4g.muscular.blocage} ms`);
     for (const [k, n] of [["squelette", "Squelette"], ["muscles", "Os et muscles"], ["beaucoup", "Sept couches"], ["tout", "Neuf couches"]]) {
       put(n + ", corps entier", show(M[k]?.entier));
       put(n + ", de près", show(M[k]?.pres));
