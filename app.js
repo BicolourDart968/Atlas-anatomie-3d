@@ -4705,10 +4705,11 @@ function skullList() {
   if (skullParts) return skullParts;
   let group = (en) => groupMembers(atlasIndex.groups.findIndex((e) => names[e[0]][0] === en));
   return (skullParts = [
-    ...structures.filter((s) => /^(Frontal|Parietal|Occipital|Temporal) bone(\.[lr])?$/.test(s.id) || /^(Temporalis muscle|Temporal fascia)\b/.test(names[s.n][0])),
+    ...structures.filter((s) => /^(Frontal|Parietal|Occipital|Temporal) bone(\.[lr])?$/.test(s.id) || /^(Temporalis muscle|Superficial layer of temporal fascia)\b/.test(names[s.n][0])),
     ...group("Bones of cranium").filter((s) => layers[s.sys].key === "insertions"),
     ...group("Epicranius muscle"),
-    ...group("Regions of epicranium"),
+    // groupMembers leaves the regions out: read from the structures themselves.
+    ...structures.filter((s) => layers[s.sys].key === "regions" && (names[atlasIndex.groups[s.grp]?.[0]]?.[0] === "Regions of epicranium" || /^Hairs of (head|eyebrow)/.test(s.id))),
   ]);
 }
 function lobeSync() {
