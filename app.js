@@ -3893,7 +3893,7 @@ function renderSearch() {
     let own = s.every((l) => a.k.includes(l));
     // A group also answers through the names of its ancestors (« œil » : Bulbe oculaire), after those that answer by their own.
     if (!own && !(grp && s.every((l) => a.k.includes(l) || a.pk.includes(l)))) continue;
-    let c = !own ? 3 : t ? (a.f.startsWith(t) || a.f2?.startsWith(t) ? 0 : a.f.includes(" " + t) ? 1 : 2) : 0;
+    let c = !own ? 3 : t ? (a.f.startsWith(t) ? 0 : a.f.includes(" " + t) ? 1 : 2) : 0;
     (grp ? gr : r).push([c, a]);
   }
   r.sort((a, c) => a[0] - c[0]);
@@ -7686,28 +7686,6 @@ function caseSummary() {
   viewOffset = -1;
 }
 
-// ---- Latin names of the central nervous system. Its structures, groups and landmarks are shown under their Latin name; the French one takes
-// the second place (sheet, search, quiz) and still answers the search and the exam. Only the display changes: data/index.json keeps
-// [English, French, Latin]. The two segments of the globus pallidus keep their French name.
-var FRENCH_KEPT = new Set(["External segment of globus pallidus", "Internal segment of globus pallidus"]);
-var latinShown = new Set();
-function latinNames() {
-  let G = atlasIndex.groups,
-    cns = G.map((_, g) => {
-      while (g >= 0 && names[G[g][0]][0] !== "Central nervous system") g = G[g][1];
-      return g >= 0;
-    }),
-    own = new Set(G.flatMap(([n], g) => (cns[g] ? [n] : [])));
-  for (let [, n, , , g] of atlasIndex.structs) if (cns[g]) own.add(n);
-  for (let [n, t] of atlasIndex.landmarks) if (cns[atlasIndex.structs[t][4]]) own.add(n);
-  for (let n of own) {
-    let [en, fr, la] = names[n];
-    if (!la || FRENCH_KEPT.has(en)) continue;
-    names[n].splice(1, 2, la, fr === la ? "" : fr);
-    latinShown.add(n);
-  }
-}
-
 // ---- QCM of past exams on the central nervous system (data/qcm.json, fetched when the quiz is opened; format in outils/coupes-qcm.mjs). A
 // question has five statements, each to be judged true or false; « Corriger » marks them and gives the reason of every one. The score counts
 // statements. It runs in the quiz panel (quizState.mode "qcm") and leaves the 3D view as it is; « Voir la coupe » ends the quiz and opens
@@ -7871,7 +7849,6 @@ async function main() {
   facts = t;
   await addedMerge();
   names = i.names;
-  latinNames();
   initCourse(kc);
   i.systems.forEach((n, s) => {
     let r = new Group();
@@ -7955,7 +7932,6 @@ async function main() {
   });
   for (let n of searchEntries) {
     n.f = fold(displayName(n.n));
-    if (latinShown.has(n.n)) n.f2 = fold(names[n.n][2]);
     n.k = fold(names[n.n].join(" "));
   }
   searchEntries.sort((n, s) => n.f.localeCompare(s.f));
