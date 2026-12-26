@@ -1,6 +1,6 @@
 // ---- Measurement on a real phone (?mesure in the URL, see outils/mesure.mjs). Loaded by index.html in that mode only, before app.js.
-// It runs by itself in two page loads: the first measures everything; the second (?mesure=suite&passe-unique) starts at 9 Mb/s and
-// draws the geometry once per frame, off screen, as with a mouse (Frame pipeline in app.js), instead of twice. The results are sent after each step, so a tab that crashes leaves
+// It runs by itself in two page loads: the first measures everything; the second (?mesure=suite) starts at 9 Mb/s.
+// ?mesure=demarrage only starts the atlas, four times (20 seconds). The results are sent after each step, so a tab that crashes leaves
 // what came before, and the step it died in.
 // Frames are timed in two ways:
 // - turn(): the camera turns as under a finger, the intervals between frames are kept. That is what is seen, but never faster than the
@@ -9,7 +9,7 @@
 //   longer overlap: for comparing settings with each other, not for a frame rate.
 (function () {
   "use strict";
-  const KEY = "atlas-mesure", STEPS = 28, second = new URLSearchParams(location.search).get("mesure") === "suite";
+  const KEY = "atlas-mesure", mode = new URLSearchParams(location.search).get("mesure"), second = mode === "suite", boots = mode === "demarrage", STEPS = boots ? 4 : 25;
   // &leger: one frame per setting in cost(), to try the page on a PC. Frames in a row hang the driver of an Intel Iris Xe (lost context, frozen PC).
   const LIGHT = /[?&]leger(&|$)/.test(location.search);
   const raf = () => new Promise(requestAnimationFrame), sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -19,9 +19,13 @@
   // ---- The run, kept across the two loads. part: 1 first load, 2 about to load again, 3 second load.
   let run = null, broken = false, sent = null, hidden = 0;
   try { run = JSON.parse(sessionStorage.getItem(KEY)); } catch {}
-  if (run && !run.fini && (second ? run.part === 3 : run.part === 1)) broken = true;
+  if (boots) {
+    if (!run?.tours || run.fini) run = null;
+  } else if (run?.tours) run = null;
+  if (boots && run) run.numero = run.tours.length;
+  else if (run && !run.fini && (second ? run.part === 3 : run.part === 1)) broken = true;
   else if (second && run?.part === 2) run.part = 3;
-  else run = { id: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 19).replace("T", "-").replace(/:/g, ""), part: second ? 3 : 1, numero: 0, etape: "démarrage", mesures: {}, couches: {}, erreurs: [], contextesPerdus: [] };
+  else run = { id: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 19).replace("T", "-").replace(/:/g, ""), part: second ? 3 : 1, numero: 0, etape: "démarrage", mesures: {}, couches: {}, erreurs: [], contextesPerdus: [], ...(boots ? { tours: [] } : {}) };
   const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(run)); } catch {} };
   keep();
   const send = async () => {
@@ -132,7 +136,7 @@
     atlas.fx.pin = 0;
     atlas.fx.ao = ao;
     atlas.fx.far = far;
-    atlas.fx.mot = second || null; // off screen, a frame in motion is another one than a still one
+    atlas.fx.mot = true; // a frame in motion is not drawn as a still one
     if (ratio) r.setPixelRatio(ratio);
     return () => {
       atlas.fx.ao = true;
@@ -198,6 +202,7 @@
     const files = performance.getEntriesByType("resource").filter((e) => e.name.startsWith(location.origin) && !/mesure-page|resultats|debit/.test(e.name));
     return Object.assign(seen, frozen(), {
       premierAffichage: Math.round(performance.getEntriesByName("first-contentful-paint")[0]?.startTime || 0),
+      reperes: Object.fromEntries([["code", seen.code], ...performance.getEntriesByType("mark").filter((m) => m.name.startsWith("atlas ")).map((m) => [m.name.slice(6), Math.round(m.startTime)])]),
       octetsRecus: sum(files.map((e) => e.encodedBodySize)),
       fichiers: files.map((e) => [e.name.slice(location.origin.length + 1).replace(/[?#].*/, ""), Math.round(e.startTime), Math.round(e.responseEnd), e.encodedBodySize]),
     });
@@ -250,18 +255,21 @@
     run.part = 2;
     await flow(9);
     await send();
-    location.replace(location.pathname + "?mesure=suite&passe-unique" + (LIGHT ? "&leger" : "") + location.hash);
+    location.replace(location.pathname + "?mesure=suite" + (LIGHT ? "&leger" : "") + location.hash);
     await sleep(1e9);
   }
   async function then() {
-    const M = run.mesures;
     await step("démarrage à 9 Mb/s", async () => (run.demarrage4g = await startup()), true);
     await step("muscles à 9 Mb/s", async () => (run.couches4g = { muscular: await open("muscular") }), true);
     await flow(0);
-    const names = ["complet", "loinOmbres", "loin"], P = (M.unique = {});
-    await step("une seule passe, corps entier", async () => (whole(), (P.entier = await turn(4500, 2000))));
-    await step("une seule passe, de près", async () => (close(), (P.pres = await turn(4500, 2000))));
-    await step("une seule passe, coût d'une image", async () => (whole(), (P.cout = await costs(names)), close(), (P.coutPres = await costs(names)), P));
+  }
+
+  async function starts() {
+    await step(`démarrage ${run.tours.length + 1} sur 4`, async () => { run.tours.push(await startup()); }, true);
+    if (run.tours.length === 4) return device();
+    keep();
+    location.reload();
+    await sleep(1e9);
   }
 
   // ---- Summary: [label, value] lines, shown here and by « node outils/mesure.mjs --lire ».
@@ -273,11 +281,12 @@
     put("Puce graphique", a.puce);
     put("Écran", a.dessin && `${a.dessin.join(" × ")} points · ratio ${num(a.ratio)} · ${Math.round(1000 / a.periode)} Hz`);
     put("Cœurs, mémoire", a.coeurs && `${a.coeurs} cœurs · ${a.memoire ? a.memoire + " Go" : "mémoire inconnue"}`);
+    (run.tours || []).forEach((d, k) => put(`Démarrage ${k + 1}`, `${sec(d.squelette)} · ` + Object.entries(d.reperes).map(([n, t]) => `${n} ${sec(t)}`).join(" · ")));
     put("Squelette visible (Wi-Fi)", boot(run.demarrage));
     put("Squelette visible (9 Mb/s)", boot(run.demarrage4g));
     for (const [k, c] of Object.entries(run.couches)) put("Ouverture " + (window.atlas ? layer(k).fr.toLowerCase() : k), `${sec(c.vue)} · blocage ${c.blocage} ms`);
     put("Ouverture muscles (9 Mb/s)", run.couches4g && `${sec(run.couches4g.muscular.vue)} · blocage ${run.couches4g.muscular.blocage} ms`);
-    for (const [k, n] of [["squelette", "Squelette"], ["muscles", "Os et muscles"], ["beaucoup", "Sept couches"], ["tout", "Neuf couches"], ["unique", "Os et muscles, une seule passe"]]) {
+    for (const [k, n] of [["squelette", "Squelette"], ["muscles", "Os et muscles"], ["beaucoup", "Sept couches"], ["tout", "Neuf couches"]]) {
       put(n + ", corps entier", show(M[k]?.entier));
       put(n + ", de près", show(M[k]?.pres));
     }
@@ -286,8 +295,6 @@
     costsOf(M.muscles?.cout, "entier");
     costsOf(M.muscles?.coutPres, "de près");
     costsOf(M.beaucoup?.cout, "sept couches");
-    costsOf(M.unique?.cout, "entier, une passe");
-    costsOf(M.unique?.coutPres, "de près, une passe");
     costsOf(M.muscles?.coutFin, "entier en fin de mesure");
     for (const [k, n] of [["cout", "Limite, corps entier"], ["coutPres", "Limite, de près"]]) {
       const c = M.muscles?.[k];
@@ -307,7 +314,7 @@
     run.etape = "fini";
     run.resume = summary();
     await send();
-    history.replaceState(null, "", location.pathname + "?mesure" + (LIGHT ? "&leger" : "") + location.hash);
+    history.replaceState(null, "", location.pathname + "?mesure" + (boots ? "=demarrage" : "") + (LIGHT ? "&leger" : "") + location.hash);
     panel.style.top = "0";
     panel.style.overflow = "auto";
     panel.innerHTML = '<h2 style="font-size:20px;margin:8px 0"></h2><p></p><p><button data-a="copy">Copier les résultats</button> <button data-a="again">Recommencer</button></p><table style="border-collapse:collapse;width:100%;font-size:14px"></table>';
@@ -349,7 +356,7 @@
       run.interruption = run.etape;
       flow(0);
     } else {
-      try { await (second ? then() : first()); } catch (e) { run.erreurs.push(`${run.etape} : ${e.message}`); }
+      try { await (boots ? starts() : second ? then() : first()); } catch (e) { run.erreurs.push(`${run.etape} : ${e.message}`); }
     }
     await finish();
   });

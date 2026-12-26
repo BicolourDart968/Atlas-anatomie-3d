@@ -2331,7 +2331,9 @@ function readyBuild(layer) {
 }
 
 // ---- Layer loading (loadModelFile, loadLayer, setLayer).
-var Rc = {};
+var Rc = {},
+  // Moments of the start, up to the skeleton, read by outils/mesure-page.js.
+  startMark = (name) => layers[0].state === "loading" && performance.mark("atlas " + name);
 function loadModelFile(i, t) {
   if (!Rc[i]) {
     let e = isLite && gS.test(atlasIndex.files[i]) ? "lite/" : "models/";
@@ -2341,6 +2343,7 @@ function loadModelFile(i, t) {
         return n.json();
       })
       .then((n) => {
+        startMark("reçu");
         let r;
         if (Uint8Array.fromBase64) r = Uint8Array.fromBase64(n.glb);
         else {
@@ -2354,7 +2357,8 @@ function loadModelFile(i, t) {
           });
         return gltfLoader.parseAsync(r.buffer, "");
       })
-      .then((n) => ingestModel(n.scene, i))
+      .then((n) => (startMark("décodé"), ingestModel(n.scene, i)))
+      .then((n) => (startMark("assemblé"), n))
       .catch((n) => {
         throw (delete Rc[i], n);
       });
@@ -2372,7 +2376,7 @@ function loadLayer(i) {
     };
   n(0.03);
   i.promise = Promise.all([
-    shaderWarmLayer(i.key),
+    shaderWarmLayer(i.key).then(() => startMark("shaders")),
     i.key === "muscular" && fibDraw(),
     readyLoad(i).then(() => (i.ready || !READY.test(i.key) ? null : coursesLoad())),
     ...i.files.map((s, r) =>
