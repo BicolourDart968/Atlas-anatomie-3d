@@ -2223,8 +2223,10 @@ function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, 
 // a phone has two quick cores and six slow ones, and a whole layer used to wait for its one big chunk, given to a slow core. The two sides
 // of the body often share their meshes: they go in the same piece, which opens them once. Each structure is copied to its place in the
 // arrays of its chunk when it comes, so the result does not depend on the order.
+// order: a number per region, the lowest first. apart: the structures of the layers not shown (the veins, when the arteries open: they share
+// files) wait until those shown are complete, which do not need them.
 var PIECE = 10000;
-async function chunksMake(lists, rank, order) {
+async function chunksMake(lists, order, apart = false) {
   let pieces = [],
     open = new Map(), // the piece being filled, by kind of chunk
     twins = new Map(),
@@ -2250,7 +2252,7 @@ async function chunksMake(lists, rank, order) {
       if (o.taken || o.x.st.sys !== st.sys) continue;
       let p = open.get(kind);
       if (!p || p.n >= PIECE) {
-        open.set(kind, (p = { list: [], n: 0, after: 0.1 + Math.min(0.8, order[it.c.list.zone] / 3) }));
+        open.set(kind, (p = { list: [], n: 0, after: Math.min(0.9, order[it.c.list.zone] / 3) }));
         pieces.push(p);
       }
       o.taken = true;
@@ -2269,10 +2271,12 @@ async function chunksMake(lists, rank, order) {
   }
   await Promise.all(
     pieces.map(async ({ list, n, msg, buffers, after }) => {
+      let layer = layers[list[0].x.st.sys];
+      while (apart && !layer.on && layers.some((l) => l.on && l.state === "loading")) await new Promise((r) => setTimeout(r, 30));
       // The arrays of the decoder are given to the worker, not copied, unless two pieces share them. The heaviest structures go
       // first, then the regions by their distance to what the camera looks at.
-      if (n > PIECE * 3) after = 0;
-      let { out } = await ouvriers.run("assemble", msg, { rank: () => rank() + after, transfer: buffers.filter((b) => uses.get(b) === 1) });
+      if (n > PIECE * 3) after = Math.min(after, 0);
+      let { out } = await ouvriers.run("assemble", msg, { rank: () => (layer.on ? 0 : 1) + after, transfer: buffers.filter((b) => uses.get(b) === 1) });
       list.forEach((o, k) => chunkPlace(o, out, k));
     }),
   );
@@ -2305,12 +2309,14 @@ function chunkPlace({ c, k: at, v0, i0 }, out, k) {
 // made (layer.ready), once its shaders and its textures are there (layer.look), and never for the modes, which choose what they show.
 var ZONES = [[0, 1.6], [0.35, 1.05], [-0.35, 1.05], [0.12, 0.45], [-0.12, 0.45], [0, 1.27], [0, 0.98]], // about the middle of each
   zoneLeft = new Map(), // chunks still to come, by layer and region
-  listed = new Set(), // files whose chunks are counted there
+  listed = new Map(), // files whose chunks are counted there; true: the layers of the file are complete each on its own (apart)
   zoneCount = (list, by) => {
-    let k = list[0].st.sys + ":" + list.zone;
-    zoneLeft.set(k, (zoneLeft.get(k) || 0) + by);
+    let { sys } = list[0].st;
+    for (let k of [sys + ":" + list.zone, sys]) zoneLeft.set(k, (zoneLeft.get(k) || 0) + by);
   };
+// Every chunk of the layer is there, whatever the other layers of its files still lack: loadLayer goes on (layer.whole).
 function layerReveal(layer) {
+  if (layer.whole && !zoneLeft.get(layer.i) && layer.files.every((f) => listed.get(f))) layer.whole();
   if (layer.state !== "loading" || !layer.on || !layer.gradual || !layer.look || examState.on) return;
   if ((READY.test(layer.key) && !layer.ready) || !layer.files.every((f) => listed.has(f))) return;
   for (let c of chunks)
@@ -2331,7 +2337,7 @@ async function ingestModel(i, file) {
   let t = new Map();
   for (let { id, parts: s } of i) {
     let n = structById.get(id);
-    if (!n || !s.length) continue;
+    if (!n || !s.length || n.chunk) continue; // chunk: made before a failure of the same file
     n.box = new Box3();
     for (let o of s) n.box.union(LS.copy(o.box).applyMatrix4(o.matrixWorld));
     let zone = bodyZone(n.box.getCenter(bi)),
@@ -2346,9 +2352,12 @@ async function ingestModel(i, file) {
     order = ZONES.map(([x, y]) => Math.hypot(x - controls.target.x, y - controls.target.y));
   lists.sort((a, b) => order[a.zone] - order[b.zone]);
   for (let L of lists) zoneCount(L, 1);
-  listed.add(file);
-  await Promise.all(layers.filter((l) => l.files.includes(file)).map(readyLoad));
-  await chunksMake(lists, () => (shown() ? 0 : 1), order);
+  let users = layers.filter((l) => l.files.includes(file));
+  await Promise.all(users.map(readyLoad));
+  let apart = !COMPUTE && users.every((l) => l.ready || !READY.test(l.key));
+  listed.set(file, apart);
+  users.forEach(layerReveal);
+  await chunksMake(lists, order, apart);
   loadFixMuscles();
   chunksDirty = true;
   requestRender();
@@ -2518,12 +2527,17 @@ function loadLayer(i) {
       layerReveal(i);
     }),
     readyLoad(i).then(() => (i.ready || !READY.test(i.key) ? null : coursesLoad())),
-    ...i.files.map((s, r) =>
-      loadModelFile(s, (o) => {
-        e[r] = o.loaded;
-        n((e.reduce((a, c) => a + c, 0) / t) * 0.9);
-      }),
-    ),
+    Promise.race([
+      new Promise((ok) => (i.whole = ok)),
+      Promise.all(
+        i.files.map((s, r) =>
+          loadModelFile(s, (o) => {
+            e[r] = o.loaded;
+            n((e.reduce((a, c) => a + c, 0) / t) * 0.9);
+          }),
+        ),
+      ),
+    ]),
   ])
     .then(() => addedBuild(i))
     .then(() => readyBuild(i))
@@ -2560,6 +2574,7 @@ function loadLayer(i) {
         s
       );
     });
+  layerReveal(i); // its files may be there already
   return i.promise;
 }
 // gradual: asked for by a tap, the layer may appear region by region (layerReveal).
@@ -2640,7 +2655,7 @@ async function addedBuild(layer) {
   }
   if (!list.length) return;
   for (let L of zones.values()) zoneCount(L, 1);
-  await chunksMake([...zones.values()], () => -1, ZONES.map(() => 0));
+  await chunksMake([...zones.values()], ZONES.map(() => -1));
   // The fibres and tendons of an added muscle are known: they replace what the assembly guessed from the shape.
   for (let { st, m } of list) {
     let { fib, apw } = st.chunk.geo.attributes;
