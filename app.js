@@ -40,7 +40,7 @@ import {
 } from "./vendor/three.bundle.js";
 import * as leitner from "./leitner.js";
 import * as moteur from "./moteur.js";
-import { FAR_CELL, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, readPatches } from "./calculs.js";
+import { FAR_CELL, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, readModel, readPatches } from "./calculs.js";
 import * as ouvriers from "./ouvriers.js";
 
 // ---- Shared helpers and global state: structures, layers, names, selection, undo stack (undoStack), exam state.
@@ -2134,12 +2134,10 @@ function chunkSpec(i) {
       attach: muscle ? fibAt(st.id) : null,
       patch: patchOf(st, 7),
       parts: parts.map((T) => {
-        let { position, normal, _relief: U } = T.geometry.attributes,
+        let { position, normal, _relief: U } = T.packed ? {} : T.geometry.attributes,
           { r, g, b, amp, fb } = FBR.test(st.id) && !FBX.test(st.id) ? FIV : CS(T.material, muscle);
         return {
-          position: floats(position),
-          normal: floats(normal),
-          index: T.geometry.index.array,
+          ...(T.packed ? { packed: T.packed } : { position: floats(position), normal: floats(normal), index: T.geometry.index.array }),
           matrix: Float64Array.from(T.matrixWorld.elements),
           normalMatrix: Float64Array.from(pm.getNormalMatrix(T.matrixWorld).elements),
           flip: T.matrixWorld.determinant() < 0,
@@ -2225,33 +2223,28 @@ var LS = new Box3(),
   yieldMain = () => (window.scheduler && scheduler.yield ? scheduler.yield() : new Promise((r) => setTimeout(r)));
 // A decoded file: its structures are grouped by zone of the body, and each group put together by a worker. Those loaded hidden, for the
 // corrections, wait until no shown layer is loading.
+// i: the structures of the file, [{ id, parts }] (sceneParts, packedParts).
 async function ingestModel(i, file) {
   let shown = () => layers.some((l) => l.on && l.files.includes(file));
   while (!shown() && layers.some((l) => l.on && l.state === "loading")) await new Promise((r) => setTimeout(r, 30));
-  i.updateMatrixWorld(true);
   let t = new Map();
-  i.traverse((e) => {
-    let n = structById.get(e.userData && e.userData.zid);
-    if (!n) return;
-    let s = (e.isMesh ? [e] : e.children.filter((o) => o.isMesh)).filter((o) => o.geometry.index && o.geometry.attributes.normal);
-    if (!s.length) return;
+  for (let { id, parts: s } of i) {
+    let n = structById.get(id);
+    if (!n || !s.length) continue;
     n.box = new Box3();
-    for (let o of s) {
-      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
-      n.box.union(LS.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld));
-    }
+    for (let o of s) n.box.union(LS.copy(o.box).applyMatrix4(o.matrixWorld));
     let r = n.sys + ":" + bodyZone(n.box.getCenter(bi)) + (n.id === "Linea alba" ? "f" : "");
     if (!t.has(r)) t.set(r, []);
     t.get(r).push({
       st: n,
       parts: s,
     });
-  });
+  }
   // The arrays of the decoder are given to the worker, not copied, unless two meshes share them.
   await Promise.all(layers.filter((l) => l.files.includes(file)).map(readyLoad));
   let uses = new Map(),
     list = [...t.values()].map((e) => ({ e, msg: chunkSpec(e) })),
-    arrays = (msg) => msg.structs.flatMap((s) => s.parts.flatMap((p) => [p.position, p.normal, p.index, ...(p.relief ? [p.relief.array] : [])]));
+    arrays = (msg) => msg.structs.flatMap((s) => s.parts.flatMap((p) => p.packed ? [] : [p.position, p.normal, p.index, ...(p.relief ? [p.relief.array] : [])]));
   for (let { msg } of list) for (let a of arrays(msg)) uses.set(a.buffer, (uses.get(a.buffer) || 0) + 1);
   let rank = () => (shown() ? 0 : 1),
     made = await Promise.all(
@@ -2331,8 +2324,59 @@ function readyBuild(layer) {
 }
 
 // ---- Layer loading (loadModelFile, loadLayer, setLayer).
-var Rc = {};
+var Rc = {},
+  // Moments of the start, up to the skeleton, read by outils/mesure-page.js.
+  startMark = (name) => layers[0].state === "loading" && performance.mark("atlas " + name);
+// ---- Model files, as the structures ingestModel takes: a part has material (name, color), box, matrixWorld, and geometry or packed.
+// - packedParts: data/modeles, the light quality, still packed (the workers open it, see mesh in moteur.c). The same geometry as Draco gives, to
+//   the bit, for a tenth of its time. ?draco in the URL reads the glTF files instead, to compare.
+// - sceneParts: a glTF scene, for the detailed quality and the files of data/.
+var PACKED = isLite && !/[?&]draco(&|$)/.test(location.search);
+function packedParts(buffer) {
+  let { materials, nodes, meshes } = readModel(buffer),
+    M = materials.map(([name, r, g, b]) => ({ name, color: new Color().setRGB(r, g, b) })),
+    boxes = new Map(meshes.flat().map((p) => [p, new Box3().setFromArray(p.box)]));
+  return nodes.map(({ id, mesh, place: p }) => {
+    let o = new Group();
+    o.position.fromArray(p, 0);
+    o.quaternion.fromArray(p, 3);
+    o.scale.fromArray(p, 7);
+    o.updateMatrixWorld(true);
+    return { id, parts: meshes[mesh].map((x) => ({ material: M[x.material], box: boxes.get(x), matrixWorld: o.matrixWorld, packed: x.packed })) };
+  });
+}
+function sceneParts(scene) {
+  let list = [];
+  scene.updateMatrixWorld(true);
+  scene.traverse((e) => {
+    if (!structById.has(e.userData && e.userData.zid)) return;
+    let parts = (e.isMesh ? [e] : e.children.filter((o) => o.isMesh)).filter((o) => o.geometry.index && o.geometry.attributes.normal);
+    for (let o of parts) {
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      o.box = o.geometry.boundingBox;
+    }
+    list.push({ id: e.userData.zid, parts });
+  });
+  return list;
+}
 function loadModelFile(i, t) {
+  if (!Rc[i] && PACKED && !atlasIndex.files[i].includes("/"))
+    Rc[i] = fetch("data/modeles/" + atlasIndex.files[i].replace(".glb", ".bin"))
+      .then((r) => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.arrayBuffer();
+      })
+      .then((b) => {
+        startMark("reçu");
+        if (t) t({ loaded: b.byteLength });
+        let list = packedParts(b);
+        startMark("décodé");
+        return ingestModel(list, i);
+      })
+      .then(() => startMark("assemblé"))
+      .catch((e) => {
+        throw (delete Rc[i], e);
+      });
   if (!Rc[i]) {
     let e = isLite && gS.test(atlasIndex.files[i]) ? "lite/" : "models/";
     Rc[i] = fetch(e + atlasIndex.files[i].replace(".glb", ".json"))
@@ -2341,6 +2385,7 @@ function loadModelFile(i, t) {
         return n.json();
       })
       .then((n) => {
+        startMark("reçu");
         let r;
         if (Uint8Array.fromBase64) r = Uint8Array.fromBase64(n.glb);
         else {
@@ -2354,7 +2399,8 @@ function loadModelFile(i, t) {
           });
         return gltfLoader.parseAsync(r.buffer, "");
       })
-      .then((n) => ingestModel(n.scene, i))
+      .then((n) => (startMark("décodé"), ingestModel(sceneParts(n.scene), i)))
+      .then((n) => (startMark("assemblé"), n))
       .catch((n) => {
         throw (delete Rc[i], n);
       });
@@ -2372,7 +2418,7 @@ function loadLayer(i) {
     };
   n(0.03);
   i.promise = Promise.all([
-    shaderWarmLayer(i.key),
+    shaderWarmLayer(i.key).then(() => startMark("shaders")),
     i.key === "muscular" && fibDraw(),
     readyLoad(i).then(() => (i.ready || !READY.test(i.key) ? null : coursesLoad())),
     ...i.files.map((s, r) =>

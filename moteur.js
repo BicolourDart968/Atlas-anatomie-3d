@@ -183,3 +183,20 @@ export function applyPatch({ what, n, ni, bytes, sets, step }, idx, i0, pos, apw
   if (what & 8) nor.set(work.view(Int16Array, N, n * 3));
   if (what & 12) idx.set(work.view(Uint32Array, l, ni), i0);
 }
+
+// ---- Mesh of a model file (data/modeles). packed: { what, n, ni, bytes, sets, floats }, one of readModel (calculs.js). Gives what glTF and Draco
+// gave: position and normal as plain floats, index; and relief, two bytes per vertex, or null.
+export function openMesh({ what, n, ni, bytes, sets, floats }) {
+  work.reset();
+  const b = work.put(bytes),
+    s = work.put(sets),
+    f = work.put(floats),
+    l = work.room(ni * 4),
+    P = work.room(n * 12),
+    N = work.room(n * 12),
+    R = work.room(what & 2 ? n * 2 : 0),
+    tmp = work.room(n * 36 + 8);
+  work.fn.mesh(b, bytes.length, s, what, n, ni, f, l, P, N, R, tmp);
+  const copy = (Type, p, size) => work.view(Type, p, size).slice();
+  return { position: copy(Float32Array, P, n * 3), normal: copy(Float32Array, N, n * 3), index: copy(Uint32Array, l, ni), relief: what & 2 ? copy(Uint8Array, R, n * 2) : null };
+}

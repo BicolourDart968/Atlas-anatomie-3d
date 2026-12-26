@@ -35,7 +35,7 @@ async function dump(name) {
   page.setDefaultTimeout(120000);
   page.on("pageerror", (e) => { console.log("ERREUR", e.message); process.exitCode = 1; });
   page.on("console", (m) => { if (m.type() === "error") { console.log("ERREUR", m.text()); process.exitCode = 1; } });
-  await page.goto(`http://127.0.0.1:${srv.address().port}/${"?" + [process.env.FILS && "fils=" + process.env.FILS, process.env.CALCUL && "calcul"].filter(Boolean).join("&")}#${args.includes("--detaille") ? "detaille" : "fluide"}`);
+  await page.goto(`http://127.0.0.1:${srv.address().port}/${"?" + [process.env.FILS && "fils=" + process.env.FILS, process.env.CALCUL && "calcul", process.env.DRACO && "draco"].filter(Boolean).join("&")}#${args.includes("--detaille") ? "detaille" : "fluide"}`);
   await page.waitForFunction(() => window.atlas && atlas.SYS[0].state === "on");
   const keys = await page.evaluate(() => atlas.SYS.map((s) => s.key));
   // Un ordre fixe, une couche à la fois : l'ordre des corrections dépend de celui des chargements.

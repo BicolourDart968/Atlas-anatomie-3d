@@ -2296,6 +2296,36 @@ function boneAxis(pos, out, v0, v1) {
   });
 }
 
+// ---- Model files of the light quality (data/modeles, written by outils/modeles.mjs, which describes the format): the structures (nodes: id,
+// mesh, place: translation, rotation, scale) and their meshes, each in parts still packed, opened by moteur.openMesh.
+export function readModel(buffer) {
+  let head = new DataView(buffer),
+    size = head.getUint32(4, true),
+    { used, materials, nodes, meshes } = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 8, size))),
+    at = 8 + size,
+    sets = new Uint16Array(54 * 105 * 2).fill(32768);
+  if (head.getUint32(0, true) !== 0x314d5441) throw new Error("modèle illisible");
+  for (let k of used) for (let i = 0; i < 105; i++) sets.fill(head.getUint8(at++) * 256 + 128, (k * 105 + i) * 2, (k * 105 + i) * 2 + 2);
+  at += -at & 3;
+  let numbers = (n) => new Float32Array(buffer, (at += n * 4) - n * 4, n).slice(),
+    places = nodes.map(() => numbers(10)),
+    floats = meshes.map((parts) => parts.map(() => numbers(14))),
+    out = {
+      materials,
+      nodes: nodes.map(([id, mesh], i) => ({ id, mesh, place: places[i] })),
+      meshes: meshes.map((parts, i) =>
+        parts.map(([material, what, n, ni, length], j) => {
+          let f = floats[i][j],
+            bytes = new Uint8Array(buffer, at, length).slice(); // its own copy: a worker is sent these bytes, not the file
+          at += length;
+          return { material, box: f.slice(8), packed: { what, n, ni, bytes, sets, floats: f.slice(0, 8) } };
+        }),
+      ),
+    };
+  if (at !== buffer.byteLength) throw new Error("modèle incomplet");
+  return out;
+}
+
 // ---- Assembly of a chunk (chunkSpec in app.js says what comes in): the structures one after the other in the same arrays. A generator, which
 // stops after each structure: the page, when it has to do it itself, stays responsive.
 export function* assemble({ muscle, bone, structs }) {
@@ -2303,8 +2333,8 @@ export function* assemble({ muscle, bone, structs }) {
     s = 0;
   for (let v of structs)
     for (let x of v.parts) {
-      n += x.position.length / 3;
-      s += x.index.length;
+      n += x.packed ? x.packed.n : x.position.length / 3;
+      s += x.packed ? x.packed.ni : x.index.length;
     }
   let pos = new Float32Array(n * 3),
     normal = new Int16Array(n * 3),
@@ -2321,7 +2351,9 @@ export function* assemble({ muscle, bone, structs }) {
   for (let { id, attach, parts, patch } of structs) {
     let v0 = u,
       i0 = h;
-    for (let { position, normal: N, index: I, matrix, normalMatrix, flip, color: L, relief, cartilage } of parts) {
+    for (let part of parts) {
+      let { matrix, normalMatrix, flip, color: L, cartilage } = part,
+        { position, normal: N, index: I, relief } = part.packed ? moteur.openMesh(part.packed) : part;
       let count = position.length / 3;
       moteur.placeVertices(position, N, matrix, normalMatrix, pos, normal, u);
       for (let k = u * 3, end = (u + count) * 3; k < end; k += 3) {
@@ -2332,8 +2364,8 @@ export function* assemble({ muscle, bone, structs }) {
       if (bone)
         for (let d = 0; d < count; d++) {
           let k = (u + d) * 3;
-          bo[k] = relief ? (relief.array[d * relief.size] / relief.unit) * 255 : 0;
-          bo[k + 1] = relief ? (relief.array[d * relief.size + 1] / relief.unit) * 255 : 0;
+          if (part.packed) (bo[k] = relief ? relief[d * 2] : 0), (bo[k + 1] = relief ? relief[d * 2 + 1] : 0);
+          else if (relief) for (let e = 0; e < 2; e++) bo[k + e] = (relief.array[d * relief.size + e] / relief.unit) * 255;
           bo[k + 2] = cartilage;
         }
       if (muscle) {
