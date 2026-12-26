@@ -1896,7 +1896,7 @@ function buildProceduralFascias(sd, S, P) {
 // (1024) and fibrous tissue (512). All filaments run along v and wrap in both directions, so they tile without seams.
 // Only the muscles need them, and drawing them freezes a phone for half a second: fibTex gives empty textures at once and draws them bit by
 // bit in the idle time that follows the first image (fibIdle), or whatever is left of them when the muscles arrive (fibFinish).
-var fibWork = null;
+var fibWork; // no initial value: fibTex has already run when this line is reached
 function fibFinish(until = Infinity) {
   while (fibWork && performance.now() < until) if (fibWork.next().done) fibWork = null;
 }
