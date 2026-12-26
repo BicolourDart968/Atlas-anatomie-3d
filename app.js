@@ -1980,15 +1980,22 @@ function p1Push(P, v0, v1, lim, dir, depth, r, reach, anchors) {
       let f = Math.min(1, Math.sqrt(dm) / P1_FADE);
       aw[k] = f * f * (3 - 2 * f);
     }
-  let free = false,
+  // Push that vertex k needs where it stands (want, free: nothing constrains it), measured again only once it has moved.
+  let free = new Uint8Array(n),
+    want = new Float64Array(n),
+    moved = new Uint8Array(n).fill(1),
     need = (k) => {
       let i = (v0 + k) * 3,
         d = depth(P[i], P[i + 1], P[i + 2]),
         b = lim(P[i], P[i + 1], P[i + 2], d, k);
-      free = !b;
-      if (free) return 0;
+      free[k] = b ? 0 : 1;
+      if (!b) return 0;
       let [lo, hi] = b;
       return lo > hi ? (lo + hi) / 2 - d : d < lo ? lo - d : d > hi ? hi - d : 0;
+    },
+    measure = () => {
+      for (let k = 0; k < n; k++) if (moved[k]) want[k] = need(k);
+      moved.fill(0);
     },
     rc = Math.max(2.5 * r, 0.0015);
   let nb = new Int32Array(27);
@@ -1996,7 +2003,8 @@ function p1Push(P, v0, v1, lim, dir, depth, r, reach, anchors) {
     let s = new Float32Array(n),
       c = new Float32Array(n),
       any = false;
-    for (let k = 0; k < n; k++) if ((s[k] = need(k))) any = true;
+    measure();
+    for (let k = 0; k < n; k++) if ((s[k] = want[k])) any = true;
     if (!any) break;
     // Strongest push within the cross-section (back and out kept apart, then summed: a tube squeezed between two sheets takes both).
     let g = p1Grid(P, v0, n, rc),
@@ -2073,6 +2081,7 @@ function p1Push(P, v0, v1, lim, dir, depth, r, reach, anchors) {
     }
     for (let k = 0; k < n; k++) {
       if (!s[k]) continue;
+      moved[k] = 1;
       let i = (v0 + k) * 3;
       dir(P[i], P[i + 1], P[i + 2], D);
       P[i] += D[0] * s[k];
@@ -2083,9 +2092,10 @@ function p1Push(P, v0, v1, lim, dir, depth, r, reach, anchors) {
   let bad = 0,
     tot = 0,
     mx = 0;
+  measure();
   for (let k = 0; k < n; k++) {
-    let e = Math.abs(need(k));
-    if (free) continue;
+    let e = Math.abs(want[k]);
+    if (free[k]) continue;
     tot++;
     if (e > Math.max(0.5 * r, 3e-4)) bad++;
     mx = Math.max(mx, e);
@@ -2848,8 +2858,9 @@ function p4Move(st, N, sg) {
       da = 1 / 0,
       db = 1 / 0;
     for (let k = 0; k < n; k++) {
+      let ey = N[k * 6 + 1] - y;
+      if (ey * ey >= db) continue;
       let ex = N[k * 6] - x,
-        ey = N[k * 6 + 1] - y,
         ez = N[k * 6 + 2] - z,
         d = ex * ex + ey * ey + ez * ez;
       if (d < da) {
