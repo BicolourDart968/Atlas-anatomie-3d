@@ -34,6 +34,8 @@ function early(rel, href, priority) {
   l.href = href;
   document.head.appendChild(l);
 }
+/* ?mesure: the measurement on a real phone (outils/mesure.mjs). Written, so that it runs before app.js; nothing is loaded without it. */
+if (/[?&]mesure(=|&|$)/.test(location.search)) document.write('<script src="outils/mesure-page.js"><\/script>');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

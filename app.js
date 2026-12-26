@@ -403,7 +403,8 @@ try {
 // its own at half resolution (R), the scene straight to the antialiased canvas, the quad blended over it. There the shadows are
 // dropped in motion, before any resolution, on a phone that cannot follow (noAo, see RSL): they cost a whole pass.
 // For the bench: FX.draw() draws one frame, FX.mot forces the motion (true) or still (false) variant, FX.aa = false leaves the
-// motion frame unsmoothed, FX.st is [adaptive resolution level (index in RSL), last frame drawn as motion].
+// motion frame unsmoothed, FX.st is [adaptive resolution level (index in RSL), last frame drawn as motion, shadows dropped, scale], FX.pin
+// holds that level (a number), or gives it back to the adaptive resolution, from the start (null).
 var FX = {
     ao: true,
     wet: true,
@@ -665,7 +666,17 @@ function aoDraw() {
 }
 FX.draw = aoDraw;
 Object.defineProperty(FX, "st", {
-  get: () => [rsl, mot],
+  get: () => [rsl, mot, noAo, rsc],
+});
+Object.defineProperty(FX, "pin", {
+  get: () => rsPin,
+  set: (l) => {
+    rsPin = l;
+    rsl = l || 0;
+    rsF = [];
+    rsP = rsG = rsX = 0;
+    rsW = 4;
+  },
 });
 // ---- Shaders compiled ahead. The first frame that uses a shader waits for its compilation (0.2 to 0.9 s of frozen page). shaderWarm asks
 // for the programs before they are needed, while a file downloads, and resolves once the driver has them. A program belongs to a material
@@ -733,9 +744,11 @@ var shaderWarmLayer = (key) => {
 
 // ---- Adaptive resolution. A device that cannot hold the frame rate during a gesture draws fewer pixels (rsc: the motion target
 // shrinks, or the canvas on touch devices); still frames are always at full resolution. In small steps (RSL), and only on evidence:
-// - frames are judged in windows of 30 in a row within one gesture, by their mean interval without the 3 longest, so a hitch of a
-//   few frames (a decode, a garbage collection) does nothing; nothing is counted while a layer loads or is being corrected;
-// - a step down when the mean is over 23.5 ms (under 43 images per second). If that step does not shorten the frames by 4 %, it is
+// - frames are judged in windows of 30 in a row within one gesture, or of one second if that is sooner (at least 8), by their mean interval
+//   without the longest tenth, so a hitch of a few frames (a decode, a garbage collection) does nothing; nothing is counted while a layer
+//   loads or is being corrected. Frames follow each other when the one before was drawn too, however long it took: a phone at 8 images
+//   per second is the one that needs this most;
+// - a step down when the mean is over 23.5 ms (under 43 images per second), two at once over 45 ms. If that step does not shorten the frames by 4 %, it is
 //   taken back and none is tried for the next 40 slow windows (rsX): the device is bound by the triangle count, not by the pixels
 //   (or the browser caps the frame rate), and would lose sharpness for nothing;
 // - a step up after rsW windows under 19 ms, twice as many each time, so the level cannot flicker.
@@ -749,19 +762,23 @@ var RSL = one ? [1, 0.92, 0.85, 0.75, 0.65] : [1, 1, 0.85, 0.75, 0.65],
   rsG = 0,
   rsW = 4,
   rsX = 0,
+  rsD = 1,
+  rsPin = null,
   cmP = new Matrix4();
 function rsStep(d) {
-  if (Eo < 5 || p1Busy || p1Q.length || layers.some((x) => x.state === "loading")) return;
-  if (rsF.push(Math.min(d, 100)) < 30) return;
-  let m =
-    rsF
-      .sort((x, y) => x - y)
-      .slice(0, 27)
-      .reduce((x, y) => x + y) / 27;
+  if (rsPin !== null || Eo < 5 || p1Busy || p1Q.length || layers.some((x) => x.state === "loading")) return;
+  rsF.push(Math.min(d, 200));
+  if (rsF.length < 30 && (rsF.length < 8 || rsF.reduce((x, y) => x + y) < 1000)) return;
+  let n = Math.floor(rsF.length * 0.9),
+    m =
+      rsF
+        .sort((x, y) => x - y)
+        .slice(0, n)
+        .reduce((x, y) => x + y) / n;
   rsF = [];
   if (rsP) {
     if (m > rsP * 0.96) {
-      rsl--;
+      rsl -= rsD;
       rsX = 40;
     }
     rsP = 0;
@@ -770,7 +787,8 @@ function rsStep(d) {
     if (rsX) rsX--;
     else if (rsl < RSL.length - 1) {
       rsP = m;
-      rsl++;
+      rsD = Math.min(m > 45 ? 2 : 1, RSL.length - 1 - rsl);
+      rsl += rsD;
     }
   } else if (m < 19 && rsl > 0 && ++rsG >= rsW) {
     rsl--;
@@ -789,10 +807,13 @@ function rsEnd() {
 }
 
 // ---- Render loop (frame): camera tween, controls, chunk index updates, landmark marker and exam pins, then aoDraw.
-var rfT = 0;
+var rfT = 0,
+  rfDrawn = false; // the frame before was drawn
 function frame(i) {
-  let rfD = i - rfT;
+  let rfD = i - rfT,
+    follows = rfDrawn && rfD < 1000;
   rfT = i;
+  rfDrawn = false;
   if (motion.on) motionTick(i);
   if ((requestAnimationFrame(frame), cameraTween)) {
     if (cameraTween.t0 == null) cameraTween.t0 = i;
@@ -833,9 +854,10 @@ function frame(i) {
     return;
   }
   needsRender = false;
+  rfDrawn = true;
   let t = i - Zh;
   Zh = i;
-  if (t < 120) {
+  if (t < 120 || follows) {
     Eo++;
     rsStep(rfD);
     if (one || Eo > 2) {

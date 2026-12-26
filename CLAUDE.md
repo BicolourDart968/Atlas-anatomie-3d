@@ -135,6 +135,15 @@ node outils/precalcul.mjs                                      # refait data/cal
 node outils/geometrie.mjs --compare avant apres                # doit dire « identique » après une optimisation. CALCUL=1 aux deux relevés : le calcul lui-même ; sans : les fichiers, arrondis à 10 µm
 ```
 
+Sur un vrai téléphone (seule preuve de fluidité) :
+
+```
+node outils/mesure.mjs                 # sert l'atlas au téléphone sur le même Wi-Fi ; ouvrir l'adresse affichée (…/?mesure#fluide), 2 minutes
+node outils/mesure.mjs --lire [a] [b]  # résumé du dernier relevé, ou de deux côte à côte (outils/captures/telephone-*.json)
+```
+
+La page de mesure est `outils/mesure-page.js`, chargée par `index.html` seulement avec `?mesure`. `atlas.fx.pin` fixe le niveau de la résolution adaptative (`null` : automatique).
+
 Règles tenues par le code : assemblage, corrections et tendons se font dans les workers (`ouvriers.js`), la page rend la main toutes les 10 ms (`ingestModel`) ; corrections et poids des tendons partent une fois la couche complète, donc le résultat ne dépend pas de l'ordre d'arrivée des fichiers d'une couche, ni de celui des couches (`p4All` : corrections, puis trajets, puis fascias) ; les arbres de toucher (`bvWarm`) ne sont faits que pour les couches affichées ; les shaders sont demandés avant leur première image (`shaderWarm`) : un nouveau `#define` ou plan de coupe doit y être ajouté.
 
 Mouvements :
