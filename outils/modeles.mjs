@@ -23,7 +23,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE
 const FORMAT = "1", SETS = 54, POS = 0, NOR = 15, REL = 30, VERT = 45, BITS = 52;
 const f32 = Math.fround;
 // Couches sans version légère dans lite/ et trop lourdes pour un téléphone : distance permise à la surface d'origine, en mètres.
-const ALLEGER = {};
+const ALLEGER = { insertions: 1e-4 };
 
 // Les modèles que charge la qualité Fluide : la version de lite/ s'il y en a une. Ceux de data/ (snc) restent en glTF, sans Draco.
 const modeles = () => JSON.parse(fs.readFileSync(path.join(ROOT, "data/index.json"), "utf8")).files.filter((f) => !f.includes("/")).map((f) => {
