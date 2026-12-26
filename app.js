@@ -409,6 +409,9 @@ try {
 // holds that level (a number), or gives it back to the adaptive resolution, from the start (null).
 var FX = {
     ao: true,
+    // The finest scale of the muscle fibres in a frame in motion. Without it the muscles are smoother while they turn, and a close-up turns
+    // faster on a phone: a touch screen goes without (Maxime's choice). A still frame always has it.
+    fine: !isTouch,
     wet: true,
     fas: true,
     aa: true,
@@ -420,7 +423,7 @@ var FX = {
     b: {
       value: 1,
     },
-    // 1 while the frame is one in motion: the shaders leave out what does not show then.
+    // 1 while the frame is one in motion: the shaders leave out what does not show then; 2 when the fine fibres go too (FX.fine).
     m: {
       value: 0,
     },
@@ -634,7 +637,7 @@ function aoDraw() {
     mo = one && (FX.mot == null ? mot : FX.mot),
     D = mo ? M : R,
     k = mo ? rsc : 1;
-  FXU.m.value = +mo;
+  FXU.m.value = mo ? (FX.fine ? 1 : 2) : 0;
   fibSharp(!mo);
   renderer.getDrawingBufferSize(sz);
   let dw = Math.max(1, one ? Math.round(sz.x * k) : sz.x >> 1),
@@ -1052,8 +1055,8 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
   vec3 maA, mbA, maB, mbB;
   // Fascicles (fNor: 8 cm across, 16 cm along). Gluteus maximus and deltoid (|w| = 0.4) have the coarsest bundles of the body: 8 mm.
   vec2 fasS = vec2(abs(vFib.w) > 0.3 ? 1.1 : 2.0, 1.0);
-  // In motion, no fine scale once a pixel covers more than 1.1 mm (7 texels): its mip level is nearly flat.
-  bool fibFar = fxM > 0.5 && max(dot(dxA, dxA), dot(dyA, dyA)) > 4.9e-5;
+  // In motion, no fine scale once a pixel covers more than 1.1 mm (7 texels): its mip level is nearly flat. None at all with FX.fine off.
+  bool fibFar = fxM > 1.5 || (fxM > 0.5 && max(dot(dxA, dxA), dot(dyA, dyA)) > 4.9e-5);
   if (fxM < 0.5) {
     mnA = texture2D(mNor, uvA); mcA = texture2D(mNor, uvA * 0.25 + vec2(0.19, 0.43));
     maA = texture2D(mAlb, uvA).rgb; mbA = texture2D(mAlb, uvA * 0.25 + vec2(0.19, 0.43)).rgb;
@@ -1142,7 +1145,7 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
 #include <opaque_fragment>`,
         );
     }),
-    (i.customProgramCacheKey = () => "fib7"),
+    (i.customProgramCacheKey = () => "fib8"),
     i
   ),
   jh = (i) =>
