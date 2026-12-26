@@ -639,7 +639,7 @@ static inline i32 named(Mesh *m, i32 set) {
   i32 k;
   return m->next - number(&m->r, m->sets + set * SET * 2, 1, &k);
 }
-// what: 1 normals as octahedral coordinates (2 numbers), 2 two bytes of relief. f: origin of the places (3) and their step, the same for the
+// what: 1 normals as octahedral coordinates (2 numbers), 2 two bytes of relief, 4 normals as glTF bytes (a 127th each). f: origin of the places (3) and their step, the same for the
 // normals (octahedral: the step alone). tmp: 36 n + 8 bytes.
 EXPORT(mesh) void mesh(const u8 *p, i32 len, u16 *sets, i32 what, i32 n, i32 ni, const float *f, u32 *idx, float *pos, float *nor, u8 *rel, i32 *tmp) {
   Mesh m = {{p, p + len, 0xffffffffu, 0}, sets, tmp, tmp + n * 3, tmp + n * 6, tmp + n * 7, what & 1 ? 2 : 3, what & 2, {0}, 0, 0, rel, (u8 *)(tmp + n * 8)};
@@ -696,6 +696,8 @@ EXPORT(mesh) void mesh(const u8 *p, i32 len, u16 *sets, i32 what, i32 n, i32 ni,
       float l = x * x + y * y + z * z, d = l < 1e-6f ? 0 : 1 / (float)sqrt_(l);
       nor[v * 3] = x * d, nor[v * 3 + 1] = y * d, nor[v * 3 + 2] = z * d;
     }
+  else if (what & 4)
+    for (i32 i = 0; i < n * 3; i++) nor[i] = (float)m.N[i] / 127;
   else
     for (i32 i = 0; i < n * 3; i++) nor[i] = (float)m.N[i] * f[7] + f[4 + i % 3];
 }

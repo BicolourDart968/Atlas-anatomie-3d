@@ -2424,7 +2424,7 @@ var Rc = {},
 // ---- Model files, as the structures ingestModel takes: a part has material (name, color), box, matrixWorld, and geometry or packed.
 // - packedParts: data/modeles, the light quality, still packed (the workers open it, see mesh in moteur.c). The same geometry as Draco gives, to
 //   the bit, for a tenth of its time. ?draco in the URL reads the glTF files instead, to compare.
-// - sceneParts: a glTF scene, for the detailed quality and the files of data/.
+// - sceneParts: a glTF scene, for the detailed quality.
 var PACKED = isLite && !/[?&]draco(&|$)/.test(location.search);
 function packedParts(buffer) {
   let { materials, nodes, meshes } = readModel(buffer),
@@ -2454,8 +2454,8 @@ function sceneParts(scene) {
   return list;
 }
 function loadModelFile(i, t) {
-  if (!Rc[i] && PACKED && !atlasIndex.files[i].includes("/"))
-    Rc[i] = fetch("data/modeles/" + atlasIndex.files[i].replace(".glb", ".bin"))
+  if (!Rc[i] && PACKED)
+    Rc[i] = fetch("data/modeles/" + atlasIndex.files[i].replace(/^.*\//, "").replace(".glb", ".bin"))
       .then((r) => {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.arrayBuffer();

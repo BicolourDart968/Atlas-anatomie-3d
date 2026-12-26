@@ -2312,7 +2312,7 @@ export function readModel(buffer) {
     floats = meshes.map((parts) => parts.map(() => numbers(14))),
     out = {
       materials,
-      nodes: nodes.map(([id, mesh], i) => ({ id, mesh, place: places[i] })),
+      nodes: nodes.map(([id, mesh, exact], i) => ({ id, mesh, place: exact || places[i] })),
       meshes: meshes.map((parts, i) =>
         parts.map(([material, what, n, ni, length], j) => {
           let f = floats[i][j],
