@@ -165,3 +165,21 @@ export function spreadPush(pos, v0, n, s, anchorWeight, section, reach) {
   work.fn.spread(P, n, S, aw, section, reach, tmp);
   s.set(work.view(Float32Array, S, n));
 }
+
+// ---- Corrections computed beforehand (data/calculs). patch: { what, n, ni, bytes, sets, step }, one structure of readPatches (calculs.js),
+// applied to its vertices from v0 on and its triangles from i0 on. what: 1 pos, 2 apw, 4 closed triangles, 8 whole mesh, with its normals (nor).
+export function applyPatch({ what, n, ni, bytes, sets, step }, idx, i0, pos, apw, v0, nor) {
+  work.reset();
+  const b = work.put(bytes),
+    s = work.put(sets),
+    l = work.put(idx.subarray(i0, i0 + ni)),
+    P = work.put(pos.subarray(v0 * 3, (v0 + n) * 3)),
+    A = work.room(what & 2 ? n * 4 : 0),
+    N = work.room(what & 8 ? n * 6 : 0),
+    tmp = work.room(n * 16 + ni * 8 + 8);
+  work.fn.patch(b, bytes.length, s, what, n, ni, v0, step, l, P, A, N, tmp);
+  if (what & 9) pos.set(work.view(Float32Array, P, n * 3), v0 * 3);
+  if (what & 2) apw.set(work.view(Float32Array, A, n), v0);
+  if (what & 8) nor.set(work.view(Int16Array, N, n * 3));
+  if (what & 12) idx.set(work.view(Uint32Array, l, ni), i0);
+}

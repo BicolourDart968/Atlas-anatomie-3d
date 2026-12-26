@@ -2315,9 +2315,10 @@ export function* assemble({ muscle, bone, structs }) {
     ba = bone && new Int8Array(n * 4),
     index = new Uint32Array(s),
     ranges = [],
+    boxes = [],
     u = 0,
     h = 0;
-  for (let { id, attach, parts } of structs) {
+  for (let { id, attach, parts, patch } of structs) {
     let v0 = u,
       i0 = h;
     for (let { position, normal: N, index: I, matrix, normalMatrix, flip, color: L, relief, cartilage } of parts) {
@@ -2355,9 +2356,45 @@ export function* assemble({ muscle, bone, structs }) {
       PS(pos, fib, v0, u, id, attach);
       if (/^(gluteus maximus|.*deltoid) muscle/i.test(id)) for (let k = v0; k < u; k++) fib[k * 4 + 3] *= 2;
     }
+    boxes.push(patch ? patched(patch, id, pos, index, apw, v0, u, i0, h) : null);
     yield;
   }
-  return { pos, normal, color, fib, apw, bo, ba, index, ranges };
+  return { pos, normal, color, fib, apw, bo, ba, index, ranges, boxes };
+}
+
+// ---- Corrections computed beforehand: data/calculs/<quality>/<layer>.bin, written by outils/precalcul.mjs (format there). The structures
+// of a file by number, each with what moteur.applyPatch needs.
+export function readPatches(buffer) {
+  let head = new DataView(buffer),
+    size = head.getUint32(4, true),
+    { step, used, list } = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 8, size))),
+    at = 8 + size,
+    sets = new Uint16Array(9 * 9 * 105 * 2).fill(32768);
+  if (head.getUint32(0, true) !== 0x31435441) throw new Error("fichier de calculs illisible");
+  for (let k of used) for (let i = 0; i < 105; i++) sets.fill(head.getUint8(at++) * 256 + 128, (k * 105 + i) * 2, (k * 105 + i) * 2 + 2);
+  let patches = new Map();
+  for (let [i, what, n, ni, length] of list) {
+    patches.set(i, { what, n, ni, step, sets, bytes: new Uint8Array(buffer, at, length) });
+    at += length;
+  }
+  if (at !== buffer.byteLength) throw new Error("fichier de calculs incomplet");
+  return patches;
+}
+// Applied to a structure just put together. Returns its box, or null if it did not move.
+function patched(patch, id, pos, index, apw, v0, v1, i0, i1) {
+  if (patch.n !== v1 - v0 || patch.ni !== i1 - i0) {
+    console.error(`${id} : corrections d'un autre modèle, lancez node outils/precalcul.mjs`);
+    return null;
+  }
+  moteur.applyPatch(patch, index, i0, pos, apw, v0);
+  if (!(patch.what & 1)) return null;
+  let box = [1 / 0, 1 / 0, 1 / 0, -1 / 0, -1 / 0, -1 / 0];
+  for (let k = v0 * 3; k < v1 * 3; k++) {
+    let j = k % 3;
+    if (pos[k] < box[j]) box[j] = pos[k];
+    if (pos[k] > box[j + 3]) box[j + 3] = pos[k];
+  }
+  return box;
 }
 
 // ---- Jobs, by name: what they are given (g), and the arrays they give back. shared: what several jobs read, sent once to each worker and

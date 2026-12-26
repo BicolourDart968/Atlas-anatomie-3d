@@ -1,4 +1,4 @@
-// Écrit data/versions.json, lu par sw.js : empreinte et taille des fichiers lourds (models, lite, vendor, draco), taille des données à garder
+// Écrit data/versions.json, lu par sw.js : empreinte et taille des fichiers lourds (models, lite, vendor, draco, data/calculs), taille des données à garder
 // hors ligne. À relancer dès qu'un de ces fichiers change, est ajouté ou retiré, sinon les visiteurs gardent l'ancien modèle.
 //   node outils/versions.mjs            écrit le fichier
 //   node outils/versions.mjs --check    échoue s'il n'est plus à jour (smoke.mjs le vérifie aussi)
@@ -14,14 +14,14 @@ const list = (dir) => fs.readdirSync(path.join(ROOT, dir), { recursive: true, wi
 
 function compute() {
   const files = {}, data = {};
-  for (const f of ["draco", "lite", "models", "vendor"].flatMap(list)) {
+  for (const f of ["draco", "lite", "models", "vendor", "data/calculs"].flatMap(list)) {
     let b = fs.readFileSync(path.join(ROOT, f));
     // Fins de ligne de Windows ignorées, comme dans sw.js (heavyHash).
     if (f.endsWith(".js")) b = b.filter((c) => c !== 13);
     files[f] = [b.length, crypto.createHash("sha256").update(b).digest("hex").slice(0, 16)];
   }
-  // reliefs.json ne sert qu'aux outils.
-  for (const f of list("data")) if (f.endsWith(".json") && !["data/versions.json", "data/reliefs.json"].includes(f)) data[f] = fs.statSync(path.join(ROOT, f)).size;
+  // reliefs.json ne sert qu'aux outils ; trajets.json et hors-os.json, qu'à eux et si data/calculs manque.
+  for (const f of list("data")) if (f.endsWith(".json") && !["data/versions.json", "data/reliefs.json", "data/trajets.json", "data/hors-os.json"].includes(f)) data[f] = fs.statSync(path.join(ROOT, f)).size;
   return { files, data };
 }
 

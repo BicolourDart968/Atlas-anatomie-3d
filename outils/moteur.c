@@ -464,3 +464,131 @@ EXPORT(spread) void spread(const float *P, i32 n, float *s, const float *aw, dou
     }
   }
 }
+
+// ---- Corrections computed beforehand (data/calculs, written by outils/precalcul.mjs, which holds the encoder: any change goes in both).
+// Binary range coder with adaptive models. A model is two probabilities of a 0 on 16 bits, one quick and one slow to adapt, averaged.
+typedef unsigned short u16;
+typedef struct { const u8 *p, *end; u32 range, code; } Rc;
+static inline void refill(Rc *r) {
+  while (r->range < 1u << 24) {
+    r->code = r->code << 8 | (r->p < r->end ? *r->p++ : 0);
+    r->range <<= 8;
+  }
+}
+static inline i32 bit(Rc *r, u16 *m) {
+  u32 p = ((u32)m[0] + m[1]) >> 5;
+  p = p < 1 ? 1 : p > 4095 ? 4095 : p;
+  u32 bound = (r->range >> 12) * p;
+  i32 b = r->code >= bound;
+  if (b) {
+    r->code -= bound;
+    r->range -= bound;
+    m[0] -= m[0] >> 4;
+    m[1] -= m[1] >> 7;
+  } else {
+    r->range = bound;
+    m[0] += (65535 - m[0]) >> 4;
+    m[1] += (65535 - m[1]) >> 7;
+  }
+  refill(r);
+  return b;
+}
+static inline i32 plain(Rc *r) {
+  r->range >>= 1;
+  i32 b = r->code >= r->range;
+  if (b) r->code -= r->range;
+  refill(r);
+  return b;
+}
+// A number: its bit length (5 bits, a tree of models), the two bits under the first one by models, the rest plain, its sign.
+#define SET 105 // models of a set: 32 for the length, 1 for the sign, 3 for each length
+static i32 number(Rc *r, u16 *set, i32 sign, i32 *length) {
+  i32 k = 1;
+  for (i32 i = 0; i < 5; i++) k = k << 1 | bit(r, set + k * 2);
+  *length = k -= 32;
+  if (!k) return 0;
+  u16 *m = set + (33 + (k > 23 ? 23 : k) * 3) * 2;
+  i32 v = 1;
+  if (k > 1) {
+    i32 a = bit(r, m);
+    v = v << 1 | a;
+    if (k > 2) v = v << 1 | bit(r, m + 2 + a * 2);
+    for (i32 i = 3; i < k; i++) v = v << 1 | plain(r);
+  }
+  return sign && bit(r, set + 64) ? -v : v;
+}
+// For each vertex, the vertices before it that share an edge: list[start[v]..start[v + 1]].
+static void earlier(const u32 *idx, i32 ni, u32 v0, i32 n, i32 *start, i32 *list) {
+  for (i32 i = 0; i <= n; i++) start[i] = 0;
+  for (i32 pass = 0; pass < 2; pass++) {
+    for (i32 t = 0; t < ni; t += 3)
+      for (i32 e = 0; e < 3; e++) {
+        i32 a = (i32)(idx[t + e] - v0), b = (i32)(idx[t + (e + 1) % 3] - v0);
+        if (a == b) continue;
+        i32 hi = a > b ? a : b, lo = a > b ? b : a;
+        if (pass) list[--start[hi + 1]] = lo;
+        else start[hi + 1]++;
+      }
+    if (!pass)
+      for (i32 i = 0; i < n; i++) start[i + 1] += start[i];
+  }
+  // Filled from the end of each run: start[v + 1] is now where v begins.
+  for (i32 i = 0; i < n; i++) start[i] = start[i + 1];
+  start[n] = 0;
+  i32 total = 0;
+  for (i32 t = 0; t < ni; t += 3) total += (idx[t] != idx[t + 1]) + (idx[t + 1] != idx[t + 2]) + (idx[t + 2] != idx[t]);
+  start[n] = total;
+}
+// dim whole numbers per vertex, each told as its distance to the mean of the vertices before it on the mesh.
+static void field(Rc *r, u16 *sets, i32 n, i32 dim, const i32 *start, const i32 *list, i32 *d) {
+  i32 before[3] = {0, 0, 0};
+  for (i32 v = 0; v < n; v++) {
+    i32 a = start[v], c = start[v + 1] - a, last = before[dim - 1];
+    for (i32 k = 0; k < dim; k++) {
+      i32 q = 0, ctx = 8;
+      if (c) {
+        for (i32 j = 0; j < c; j++) q += d[list[a + j] * dim + k];
+        i32 num = q * 2 + c, den = c * 2;
+        q = num / den - (num % den < 0);
+        ctx = (before[k] + last + 1) >> 1;
+        if (ctx > 7) ctx = 7;
+      }
+      d[v * dim + k] = q + number(r, sets + (k * 9 + ctx) * SET * 2, 1, &last);
+      before[k] = last;
+    }
+  }
+}
+// One structure. what: 1 moves its vertices (pos), 2 gives its tendon weights (apw), 4 closes triangles, 8 gives the whole mesh (idx from
+// v0 = 0, then pos, then nor). sets: models by use (0-2 place, 3 weight, 4 indices, 5 closed triangles, 6-8 normal), 9 sets each. tmp: 16 n + 8 ni + 8 bytes.
+EXPORT(patch) void patch(const u8 *p, i32 len, u16 *sets, i32 what, i32 n, i32 ni, u32 v0, double step, u32 *idx, float *pos, float *apw, i16 *nor, i32 *tmp) {
+  Rc r = {p, p + len, 0xffffffffu, 0};
+  for (i32 i = 0; i < 4; i++) r.code = r.code << 8 | *r.p++;
+  i32 *start = tmp, *list = start + n + 1, *d = list + ni, k;
+  if (what & 8) {
+    u32 top = 0;
+    for (i32 i = 0; i < ni; i++) {
+      idx[i] = top - (u32)number(&r, sets + (4 * 9 + i % 3) * SET * 2, 0, &k);
+      if (idx[i] == top) top++;
+    }
+    for (i32 i = 0; i < n * 3; i++) pos[i] = 0;
+  }
+  earlier(idx, ni, v0, n, start, list);
+  if (what & 9) {
+    field(&r, sets, n, 3, start, list, d);
+    for (i32 i = 0; i < n * 3; i++) pos[i] = (float)(pos[i] + d[i] * step);
+  }
+  if (what & 8) {
+    field(&r, sets + 6 * 9 * SET * 2, n, 3, start, list, d);
+    for (i32 i = 0; i < n * 3; i++) nor[i] = (i16)(d[i] * 258);
+  }
+  if (what & 2) {
+    field(&r, sets + 3 * 9 * SET * 2, n, 1, start, list, d);
+    for (i32 i = 0; i < n; i++) apw[i] = (float)(d[i] / 63.0);
+  }
+  if (what & 4) {
+    u16 *m = sets + 5 * 9 * SET * 2;
+    i32 b = 0;
+    for (i32 t = 0; t < ni; t += 3)
+      if ((b = bit(&r, m + b * 2))) idx[t + 1] = idx[t + 2] = idx[t];
+  }
+}

@@ -2,6 +2,7 @@
 // ne doit rien déplacer (corrections anatomiques, assemblage des couches).
 //   node outils/geometrie.mjs <nom> [--detaille]     écrit outils/captures/geo-<nom>.bin et .json, affiche la durée de chaque couche
 //   FILS=N node outils/geometrie.mjs …               N workers (0 : tout dans la page) ; ORDRE=arteries,muscular… change l'ordre des couches
+//   CALCUL=1 node outils/geometrie.mjs …             corrections calculées dans le navigateur, sans lire data/calculs
 //   node outils/geometrie.mjs --compare A B          plus grand écart par attribut (positions en micromètres), structures touchées
 import http from "node:http";
 import fs from "node:fs";
@@ -34,7 +35,7 @@ async function dump(name) {
   page.setDefaultTimeout(120000);
   page.on("pageerror", (e) => { console.log("ERREUR", e.message); process.exitCode = 1; });
   page.on("console", (m) => { if (m.type() === "error") { console.log("ERREUR", m.text()); process.exitCode = 1; } });
-  await page.goto(`http://127.0.0.1:${srv.address().port}/${process.env.FILS ? "?fils=" + process.env.FILS : ""}#${args.includes("--detaille") ? "detaille" : "fluide"}`);
+  await page.goto(`http://127.0.0.1:${srv.address().port}/${"?" + [process.env.FILS && "fils=" + process.env.FILS, process.env.CALCUL && "calcul"].filter(Boolean).join("&")}#${args.includes("--detaille") ? "detaille" : "fluide"}`);
   await page.waitForFunction(() => window.atlas && atlas.SYS[0].state === "on");
   const keys = await page.evaluate(() => atlas.SYS.map((s) => s.key));
   // Un ordre fixe, une couche à la fois : l'ordre des corrections dépend de celui des chargements.

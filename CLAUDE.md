@@ -13,6 +13,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 | `leitner.js` | Répétition espacée, fonctions pures sans DOM ni stockage : carte `[boîte, jour dû]`, `answerCard`, `dueNames`, `requeue`, `parse`, `serialize`, `merge`. |
 | `moteur.js`, `moteur.wasm` | Boucles de géométrie en C compilé (WebAssembly) : mise en place des sommets, normales, fibres, poids des tendons, passes de `p1Push`, `p4Move`. `moteur.js` ne fait que passer les tableaux ; source : `outils/moteur.c`. `main` attend `moteur.start()`. |
 | `calculs.js` | Géométrie sans page ni three.js : assemblage d'un chunk (`assemble`), fibres (`PS`), corrections anatomiques (`p1Fix`, `p2Fix`), fascias et nerfs générés (`p2Gen`, `p3Gen`), tendons. Le même fichier tourne dans les workers et, s'ils ne démarrent pas, dans la page. Une tâche (`jobs`) ne voit que les tableaux qu'on lui donne. |
+| `data/calculs/<qualité>/<couche>.bin` | Corrections, poids des tendons et fascias générés, calculés d'avance par `outils/precalcul.mjs` et décodés en C (`patch` de `moteur.c`) pendant l'assemblage. Fichiers produits, jamais modifiés à la main. S'il en manque un, l'atlas fait les calculs lui-même. |
 | `ouvriers.js` | Le groupe de workers : un par cœur moins un, créés à la demande, arrêtés après 15 s sans travail. `run(tâche, données, {transfer, shared, rank, on})`. `?fils=N` dans l'URL fixe leur nombre (0 : tout dans la page). |
 | `sw.js` | Service worker. Un cache par version mise en ligne pour le code et les données (liste `CORE`, à compléter pour tout nouveau module .js, .wasm ou fichier lu au démarrage) ; modèles en cache sous leur empreinte ; jamais de mélange de versions. |
 | `horsligne.js` | Enregistre `sw.js` (https ou localhost), bouton « Garder l'atlas hors ligne », bandeau de nouvelle version. `app.js` ne le connaît pas. |
@@ -44,7 +45,8 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 ## Fonctions clés (cherchez le nom, les sections `// ----` donnent le plan)
 
 - Chargement : `main`, `loadLayer`, `setLayer(layer, on)`, `loadModelFile`, `ingestModel` (assemblage dans les workers), `buildChunk` (dans la page), `chunkSpec`, `chunkFinish`.
-- Corrections : `applyPhase1AnatomicalFixes` les met en file (`fixAdd` : structures lues, structures écrites), `fixPump` lance ensemble celles qui ne se gênent pas et garde l'ordre des autres. Une correction nouvelle déclare tout ce qu'elle lit (`refs`, `anchors`, `opt`) et écrit (`id`, `cuts`), sinon le résultat dépend du hasard. Tendons : `tendonRounds`.
+- Corrections prêtes : `readyLoad` (lit `data/calculs`, d'où `layer.ready`), `readyBuild` (maillages donnés entiers). `?calcul` dans l'URL les ignore et refait tout ; `?brut`, `?avant-os` et `?ajouts=` aussi.
+- Corrections calculées (outil, ou fichier manquant) : `applyPhase1AnatomicalFixes` les met en file (`fixAdd` : structures lues, structures écrites), `fixPump` lance ensemble celles qui ne se gênent pas et garde l'ordre des autres. Une correction nouvelle déclare tout ce qu'elle lit (`refs`, `anchors`, `opt`) et écrit (`id`, `cuts`), sinon le résultat dépend du hasard. Tendons : `tendonRounds`.
 - Rendu : `frame` (boucle, rend seulement si `needsRender` ; `requestRender()` le demande), `updateChunks`, `aoDraw` (AO + FXAA), `setResolutionScale`.
 - Matériaux : `materials` (`bone`, `muscle`, `plain`, `fascia`), `withFibreShader`, `boneMat`, `highlightMaterial`, `xrayMaterial`.
 - Caméra : `flyTo`, `frameStructures(st | [st])`, `frameWholeBody`, `camGo`.
@@ -78,6 +80,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 - `ui.js` ne remplace pas les handlers d'`app.js`.
 - Ne pas ajouter d'appel à `Math.random` dans les quiz existants : leurs questions changeraient avec la graine de `smoke.mjs`.
 - Après tout changement dans `models/`, `lite/`, `vendor/` ou `draco/`, ou tout fichier ajouté ou retiré dans `data/` : `node outils/versions.mjs`, puis commiter `data/versions.json` (`smoke.mjs` échoue sinon).
+- Après tout changement de la géométrie (`calculs.js`, `outils/moteur.c`, `ajouts.js`, modèles, `data/index.json`, `ajouts.json`, `trajets.json`, `hors-os.json`, ou une des fonctions d'`app.js` listées dans `outils/precalcul.mjs`) : `node outils/precalcul.mjs`, puis commiter `data/calculs/` et `data/versions.json` (`smoke.mjs` échoue sinon).
 - Un nom anglais changé dans `index.json` : relancer `node outils/cas.mjs <dossier>`, qui vérifie chaque nom.
 - Un commit par changement, réversible seul.
 
@@ -87,6 +90,7 @@ Lire `outils/ajouts/LISEZMOI.md`. Modifier `outils/ajouts/<région>.json` (`basm
 node outils/ajouts-mesure.mjs <région>   # mesure contre la géométrie, les deux côtés, les deux qualités
 node outils/ajouts-voir.mjs <région> <mot>   # captures à regarder
 node outils/ajouts.mjs                   # refait data/ajouts.json
+node outils/precalcul.mjs                # refait data/calculs (sinon l'ajout n'a pas ses corrections)
 node outils/themes.cjs                   # refait les chapitres Synthèse de data/cours.json
 node outils/ajouts-test.mjs              # recherche, fiche, isolement, groupe, quiz, coût
 ```
@@ -127,7 +131,8 @@ Performance (carte graphique réelle, pas SwiftShader) :
 node outils/profil.mjs <nom> [--detaille] [--cpu 4]            # temps par phase (environ 1 minute) ; --couches : chaque couche seule
 node outils/profil-page.mjs <nom>…                             # flame graph : outils/captures/flamegraph.html
 node outils/geometrie.mjs <nom> [--detaille]                   # géométrie finale de chaque structure ; ORDRE=arteries,muscular… change l'ordre, FILS=0 : sans worker
-node outils/geometrie.mjs --compare avant apres                # doit dire « identique » après une optimisation
+node outils/precalcul.mjs                                      # refait data/calculs, 25 s ; --check : est-il à jour ?
+node outils/geometrie.mjs --compare avant apres                # doit dire « identique » après une optimisation. CALCUL=1 aux deux relevés : le calcul lui-même ; sans : les fichiers, arrondis à 10 µm
 ```
 
 Règles tenues par le code : assemblage, corrections et tendons se font dans les workers (`ouvriers.js`), la page rend la main toutes les 10 ms (`ingestModel`) ; corrections et poids des tendons partent une fois la couche complète, donc le résultat ne dépend pas de l'ordre d'arrivée des fichiers d'une couche, ni de celui des couches (`p4All` : corrections, puis trajets, puis fascias) ; les arbres de toucher (`bvWarm`) ne sont faits que pour les couches affichées ; les shaders sont demandés avant leur première image (`shaderWarm`) : un nouveau `#define` ou plan de coupe doit y être ajouté.

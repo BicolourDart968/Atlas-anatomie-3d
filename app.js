@@ -40,7 +40,7 @@ import {
 } from "./vendor/three.bundle.js";
 import * as leitner from "./leitner.js";
 import * as moteur from "./moteur.js";
-import { assemble, p1Fix, p2Fix, p2Gen, p3Gen } from "./calculs.js";
+import { assemble, p1Fix, p2Fix, p2Gen, p3Gen, readPatches } from "./calculs.js";
 import * as ouvriers from "./ouvriers.js";
 
 // ---- Shared helpers and global state: structures, layers, names, selection, undo stack (undoStack), exam state.
@@ -1478,7 +1478,7 @@ function p4All() {
   for (let sd of ["l", "r"])
     for (let id of new Set([...Object.keys(P4), ...Object.keys(P5)])) {
       let st = structById.get(id + "." + sd) || structById.get(id);
-      if (!st || !st.chunk || st.p4 === st.chunk) continue;
+      if (!st || !st.chunk || layers[st.sys].ready || st.p4 === st.chunk) continue;
       if (p1Fix.some((F, fi) => (F.ids || [F.id]).includes(id) && st["p1c" + fi] !== st.chunk) || p3Gen.some((G) => G.id === id && !st.p3))
         continue;
       let sg = st.id.endsWith(".r") || (st.id === id && structById.has(id + ".l")) ? -1 : 1; // some right copies have no suffix
@@ -1494,15 +1494,21 @@ function p4All() {
     }
   fixStart();
 }
-if (/[?&]brut(&|$)/.test(location.search)) P4 = {};
-else
-  Promise.all(["trajets", ...(/[?&]avant-os(&|$)/.test(location.search) ? [] : ["hors-os"])].map((f) => fetch("data/" + f + ".json").then((r) => (r.ok ? r.json() : {}))))
+// Read only when a layer has to be corrected here.
+var coursesP;
+function coursesLoad() {
+  if (/[?&]brut(&|$)/.test(location.search)) P4 = {};
+  if (P4) return;
+  return (coursesP ||= Promise.all(
+    ["trajets", ...(/[?&]avant-os(&|$)/.test(location.search) ? [] : ["hors-os"])].map((f) => fetch("data/" + f + ".json").then((r) => (r.ok ? r.json() : {}))),
+  )
     .then((J) => {
       for (let j of J) for (let k in j) j[k] = Float32Array.from(j[k], (v) => v / 1e4);
       [P4, P5 = {}] = J;
     })
-    .catch(() => (P4 = {}))
-    .then(() => applyPhase1AnatomicalFixes()); // 2. Abdominal wall: aponeurotic weight 0..1 per vertex (the muscle shader sharpens it with the fibre noise into pearly ivory), fleshy parts left as they are. Landmarks from the real geometry: the
+    .catch(() => void (P4 = {})));
+}
+// 2. Abdominal wall: aponeurotic weight 0..1 per vertex (the muscle shader sharpens it with the fibre noise into pearly ivory), fleshy parts left as they are. Landmarks from the real geometry: the
 // linea semilunaris is the lateral border of rectus abdominis (per height), the anterior superior iliac spine is the bony landmark.
 // Transversus and internal oblique turn aponeurotic at the linea semilunaris. External oblique: its fleshy fibres end on a line from the
 // top of the linea semilunaris (9th costal cartilage) to the ASIS, and none run in front of / below the ASIS (inguinal ligament,
@@ -1686,7 +1692,7 @@ var p1Log = [],
   p1Q = [],
   p1Busy = false;
 function loadFixMuscles() {
-  if (layers.some((s) => /^(nervous|arteries|veins)$/.test(s.key) && s.state !== "off")) {
+  if (layers.some((s) => /^(nervous|arteries|veins)$/.test(s.key) && s.state !== "off" && !s.ready)) {
     let m = layers.find((s) => s.key === "muscular");
     if (m && m.state === "off" && !m.promise && !m.failed) loadLayer(m).catch(() => {});
   }
@@ -1702,13 +1708,13 @@ function applyPhase1AnatomicalFixes() {
       let ids = F.ids || [F.id],
         sts = ids.map(S).filter(Boolean),
         key = "p1c" + fi;
-      if (!sts.length || sts.some((s) => !s.chunk) || sts.every((s) => s[key] === s.chunk) || F.refs.some((k) => !P(k))) return;
+      if (!sts.length || sts.some((s) => !s.chunk || layers[s.sys].ready) || sts.every((s) => s[key] === s.chunk) || F.refs.some((k) => !P(k))) return;
       sts.forEach((s) => (s[key] = s.chunk));
       fixRun(1, fi, S, () => sts.every((s) => s[key] === s.chunk));
     });
     p3Gen.forEach((G, n) => {
       let st = S(G.id);
-      if (!st || !st.chunk || st.p3 || G.refs.some((k) => !P(k))) return;
+      if (!st || !st.chunk || layers[st.sys].ready || st.p3 || G.refs.some((k) => !P(k))) return;
       st.p3 = 1;
       fixAdd({
         reads: G.refs.map(S),
@@ -1728,7 +1734,7 @@ function applyPhase1AnatomicalFixes() {
     if (!ra || !ra.chunk || !hip) continue;
     for (let id of P1_APO) {
       let st = S(id);
-      if (!st || !st.chunk || st.p1a === st.chunk) continue;
+      if (!st || !st.chunk || layers[st.sys].ready || st.p1a === st.chunk) continue;
       let g = st.chunk.geo.attributes;
       // Written in the weights that come before any tendon (see tendonRounds), then in those shown.
       let A = g.apw.array,
@@ -1819,7 +1825,7 @@ if (typeof canvas < "u")
 // queue and ray cache. A generated fascia is merged like a loaded one (IS): selection, highlight, hiding and search work the same.
 function applyPhase2FasciaFixes(sd, S, P) {
   let fa = layers.find((s) => s.key === "fascia");
-  if (!fa || fa.state !== "on") return;
+  if (!fa || fa.state !== "on" || fa.ready) return;
   for (let k of ["muscular", "veins"]) {
     let s = layers.find((x) => x.key === k);
     if (s && s.state === "off" && !s.promise && !s.failed) loadLayer(s).catch(() => {});
@@ -1849,6 +1855,18 @@ function p2Open(st, cut) {
   st.meshes[0].geometry.index.needsUpdate = true;
   p1Done(st);
 }
+function fasciaBuild(st, m) {
+  let g = new BufferGeometry();
+  g.setAttribute("position", new BufferAttribute(m.pos, 3));
+  g.setIndex(new BufferAttribute(m.idx, 1));
+  g.computeVertexNormals();
+  g.computeBoundingBox();
+  let me = new Mesh(g, { color: new Color(14866118), name: "p2" });
+  me.updateMatrixWorld();
+  st.box = g.boundingBox.clone();
+  buildChunk([{ st, parts: [me] }]);
+  chunksDirty = true;
+}
 function buildProceduralFascias(sd, S, P) {
   for (let [n, G] of p2Gen.entries()) {
     let st = S(G.id);
@@ -1865,24 +1883,7 @@ function buildProceduralFascias(sd, S, P) {
       done(m) {
         if (!m) return { id: st.id, gen: 0 };
         if (m.cut) p2Open(S("Fascia lata"), m.cut);
-        let g = new BufferGeometry();
-        g.setAttribute("position", new BufferAttribute(m.pos, 3));
-        g.setIndex(new BufferAttribute(m.idx, 1));
-        g.computeVertexNormals();
-        g.computeBoundingBox();
-        let me = new Mesh(g, {
-          color: new Color(14866118),
-          name: "p2",
-        });
-        me.updateMatrixWorld();
-        st.box = g.boundingBox.clone();
-        buildChunk([
-          {
-            st,
-            parts: [me],
-          },
-        ]);
-        chunksDirty = true;
+        fasciaBuild(st, m);
         return { id: st.id, gen: m.idx.length / 3 };
       },
     });
@@ -2203,6 +2204,7 @@ function chunkSpec(i) {
     structs: i.map(({ st, parts }) => ({
       id: st.id,
       attach: muscle ? fibAt(st.id) : null,
+      patch: patchOf(st, 7),
       parts: parts.map((T) => {
         let { position, normal, _relief: U } = T.geometry.attributes,
           { r, g, b, amp, fb } = FBR.test(st.id) && !FBX.test(st.id) ? FIV : CS(T.material, muscle);
@@ -2221,13 +2223,15 @@ function chunkSpec(i) {
     })),
   };
 }
-function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, index: l, ranges }) {
+function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, index: l, ranges, boxes }) {
   let t = layers[i[0].st.sys],
     e = !!c,
     f = new Box3();
   i.forEach(({ st: v }, k) => {
     [v.v0, v.v1, v.i0, v.i1] = ranges[k];
     v.rev = (v.rev || 0) + 1;
+    let b = boxes[k];
+    if (b) v.box = new Box3(new Vector3(b[0], b[1], b[2]), new Vector3(b[3], b[4], b[5]));
     f.union(v.box);
   });
   let d = {
@@ -2254,7 +2258,7 @@ function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, 
   p.matrixAutoUpdate = false;
   p.raycast = () => {};
   let y = {
-    fb: ap && Uint8Array.from(ap),
+    fb: ap && !t.ready && Uint8Array.from(ap),
     sys: t.i,
     structs: i.map((v) => v.st),
     all: l,
@@ -2286,6 +2290,7 @@ function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, 
   }
   t.group.add(p);
   chunks.push(y);
+  if (RECORD) for (let { st: v } of i) v.raw ||= { pos: r.slice(v.v0 * 3, v.v1 * 3), idx: l.slice(v.i0, v.i1).map((x) => x - v.v0), apw: ap && ap.slice(v.v0, v.v1) };
 }
 var LS = new Box3(),
   SLICE = 10,
@@ -2315,6 +2320,7 @@ async function ingestModel(i, file) {
     });
   });
   // The arrays of the decoder are given to the worker, not copied, unless two meshes share them.
+  await Promise.all(layers.filter((l) => l.files.includes(file)).map(readyLoad));
   let uses = new Map(),
     list = [...t.values()].map((e) => ({ e, msg: chunkSpec(e) })),
     arrays = (msg) => msg.structs.flatMap((s) => s.parts.flatMap((p) => [p.position, p.normal, p.index, ...(p.relief ? [p.relief.array] : [])]));
@@ -2341,7 +2347,7 @@ var bvI = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout:
   bvOn = false;
 // Raycast trees of the layers shown, built at idle once nothing loads, moves or is being corrected (a correction drops the tree).
 function bvWarm() {
-  if (bvOn) return;
+  if (bvOn || RECORD) return; // building a tree sorts the triangles
   bvOn = true;
   bvI(bvRun);
 }
@@ -2358,6 +2364,42 @@ function bvRun(d) {
     }
   }
   bvOn = false;
+}
+
+// ---- Corrections computed beforehand (data/calculs/<quality>/<layer>.bin, written by outils/precalcul.mjs): the places after the fixes and
+// the courses, the tendon weights, the generated sheets. A layer that has its file (layer.ready: patches by structure number) needs none
+// of the fixes below, nor the layers they read. Without it (missing file), or with ?calcul in the URL, everything is computed as before:
+// this is how the tool makes the files (?calcul=releve keeps what each structure was before the fixes, in st.raw).
+var READY = /^(muscular|nervous|arteries|veins|fascia)$/,
+  COMPUTE = /[?&](calcul|brut|avant-os|ajouts)(=|&|$)/.test(location.search),
+  RECORD = /[?&]calcul=releve(&|$)/.test(location.search),
+  patchOf = (st, what) => {
+    let p = layers[st.sys].ready && layers[st.sys].ready.get(st.i);
+    return p && p.what & what ? p : null;
+  };
+function readyLoad(layer) {
+  if (COMPUTE || !READY.test(layer.key)) return Promise.resolve();
+  return (layer.readyP ||= fetch(`data/calculs/${isLite ? "fluide" : "detaille"}/${layer.key}.bin`)
+    .then((r) => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.arrayBuffer();
+    })
+    .then((b) => void (layer.ready = readPatches(b)))
+    .catch((e) => console.warn("Corrections à calculer : " + layer.key, e)));
+}
+// The meshes given whole: sheets that no model has, and structures that a fix lengthens.
+function readyBuild(layer) {
+  for (let [i, p] of layer.ready || []) {
+    let st = structures[i];
+    if (!(p.what & 8) || st.full) continue;
+    let m = { pos: new Float32Array(p.n * 3), idx: new Uint32Array(p.ni) },
+      nor = new Int16Array(p.n * 3);
+    moteur.applyPatch(p, m.idx, 0, m.pos, null, 0, nor);
+    st.full = true;
+    if (st.chunk) p3Join(st, { ...m, rep: 1 });
+    else fasciaBuild(st, m);
+    st.chunk.geo.attributes.normal.array.set(nor);
+  }
 }
 
 // ---- Layer loading (loadModelFile, loadLayer, setLayer).
@@ -2403,6 +2445,7 @@ function loadLayer(i) {
   n(0.03);
   i.promise = Promise.all([
     shaderWarmLayer(i.key),
+    readyLoad(i).then(() => (i.ready || !READY.test(i.key) ? null : coursesLoad())),
     ...i.files.map((s, r) =>
       loadModelFile(s, (o) => {
         e[r] = o.loaded;
@@ -2412,6 +2455,7 @@ function loadLayer(i) {
   ])
     .then(() => {
       addedBuild(i);
+      readyBuild(i);
       i.state = "on";
       for (let l of layers) l.failed = false; // the network is back
       // Once per layer, not per file: with only some of the tendons known, the weights (and their time) were for nothing. Asked for before
@@ -2507,7 +2551,8 @@ function addedBuild(layer) {
     for (let { st, m } of L) {
       let { fib, apw } = st.chunk.geo.attributes;
       if (fib) fib.array.set(m.fib, st.v0 * 4);
-      if (apw) apw.array.set(m.apw, st.v0);
+      if (apw && !patchOf(st, 2)) apw.array.set(m.apw, st.v0);
+      if (RECORD && apw) st.raw.apw = Float32Array.from(m.apw);
     }
   }
   chunksDirty = true;
