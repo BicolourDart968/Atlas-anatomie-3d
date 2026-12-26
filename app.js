@@ -403,7 +403,8 @@ try {
 // its own at half resolution (R), the scene straight to the antialiased canvas, the quad blended over it. There the shadows are
 // dropped in motion, before any resolution, on a phone that cannot follow (noAo, see RSL): they cost a whole pass.
 // For the bench: FX.draw() draws one frame, FX.mot forces the motion (true) or still (false) variant, FX.aa = false leaves the
-// motion frame unsmoothed, FX.st is [adaptive resolution level (index in RSL), last frame drawn as motion].
+// motion frame unsmoothed, FX.st is [adaptive resolution level (index in RSL), last frame drawn as motion, shadows dropped, scale], FX.pin
+// holds that level (a number), or gives it back to the adaptive resolution, from the start (null).
 var FX = {
     ao: true,
     wet: true,
@@ -665,7 +666,17 @@ function aoDraw() {
 }
 FX.draw = aoDraw;
 Object.defineProperty(FX, "st", {
-  get: () => [rsl, mot],
+  get: () => [rsl, mot, noAo, rsc],
+});
+Object.defineProperty(FX, "pin", {
+  get: () => rsPin,
+  set: (l) => {
+    rsPin = l;
+    rsl = l || 0;
+    rsF = [];
+    rsP = rsG = rsX = 0;
+    rsW = 4;
+  },
 });
 // ---- Shaders compiled ahead. The first frame that uses a shader waits for its compilation (0.2 to 0.9 s of frozen page). shaderWarm asks
 // for the programs before they are needed, while a file downloads, and resolves once the driver has them. A program belongs to a material
@@ -749,9 +760,10 @@ var RSL = one ? [1, 0.92, 0.85, 0.75, 0.65] : [1, 1, 0.85, 0.75, 0.65],
   rsG = 0,
   rsW = 4,
   rsX = 0,
+  rsPin = null,
   cmP = new Matrix4();
 function rsStep(d) {
-  if (Eo < 5 || p1Busy || p1Q.length || layers.some((x) => x.state === "loading")) return;
+  if (rsPin !== null || Eo < 5 || p1Busy || p1Q.length || layers.some((x) => x.state === "loading")) return;
   if (rsF.push(Math.min(d, 100)) < 30) return;
   let m =
     rsF
