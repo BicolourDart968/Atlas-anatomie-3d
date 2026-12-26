@@ -2218,6 +2218,81 @@ function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, 
   chunks.push(y);
   if (RECORD) for (let { st: v } of i) v.raw ||= { pos: r.slice(v.v0 * 3, v.v1 * 3), idx: l.slice(v.i0, v.i1).map((x) => x - v.v0), apw: ap && ap.slice(v.v0, v.v1) };
 }
+// The chunks of a file (lists of structures, as chunkSpec takes them) are put together in pieces of about PIECE vertices by all the workers:
+// a phone has two quick cores and six slow ones, and a whole layer used to wait for its one big chunk, given to a slow core. The two sides
+// of the body often share their meshes: they go in the same piece, which opens them once. Each structure is copied to its place in the
+// arrays of its chunk when it comes, so the result does not depend on the order.
+var PIECE = 10000;
+async function chunksMake(lists, rank) {
+  let pieces = [],
+    open = new Map(), // the piece being filled, by kind of chunk
+    twins = new Map(),
+    mesh = (x) => x.parts[0].packed || x.parts[0].geometry,
+    items = lists.flatMap((list) => {
+      let c = { list, n: 0, ni: 0, left: list.length, arrays: null, ranges: [], boxes: [], far: [] };
+      return list.map((x, k) => {
+        let it = { x, c, k, v0: c.n, i0: c.ni, n: 0, taken: false };
+        for (let T of x.parts) {
+          it.n += T.packed ? T.packed.n : T.geometry.attributes.position.count;
+          c.ni += T.packed ? T.packed.ni : T.geometry.index.count;
+        }
+        c.n += it.n;
+        if (!twins.has(mesh(x))) twins.set(mesh(x), []);
+        twins.get(mesh(x)).push(it);
+        return it;
+      });
+    });
+  for (let it of items) {
+    let { st } = it.x,
+      kind = st.sys + (st.id === "Linea alba" ? "f" : "");
+    for (let o of it.n > PIECE ? [it] : twins.get(mesh(it.x))) {
+      if (o.taken || o.x.st.sys !== st.sys) continue;
+      let p = open.get(kind);
+      if (!p || p.n >= PIECE) {
+        open.set(kind, (p = { list: [], n: 0 }));
+        pieces.push(p);
+      }
+      o.taken = true;
+      p.list.push(o);
+      p.n += o.n;
+    }
+  }
+  let uses = new Map(),
+    buffers = (msg) =>
+      new Set(msg.structs.flatMap((s) => s.parts.flatMap((p) => (p.packed ? [] : [p.position, p.normal, p.index, ...(p.relief ? [p.relief.array] : [])]))).map((a) => a.buffer));
+  for (let p of pieces) {
+    p.msg = chunkSpec(p.list.map((o) => o.x));
+    p.list.forEach((o, k) => (p.msg.structs[k].at = o.v0));
+    p.buffers = [...buffers(p.msg)];
+    for (let b of p.buffers) uses.set(b, (uses.get(b) || 0) + 1);
+  }
+  await Promise.all(
+    pieces.map(async ({ list, n, msg, buffers }) => {
+      // The arrays of the decoder are given to the worker, not copied, unless two pieces share them. The heaviest structures go first.
+      let first = n > PIECE * 3 ? 0 : 0.5,
+        { out } = await ouvriers.run("assemble", msg, { rank: () => rank() + first, transfer: buffers.filter((b) => uses.get(b) === 1) });
+      list.forEach((o, k) => chunkPlace(o, out, k));
+    }),
+  );
+}
+// Structure k of a piece goes to its chunk (o.c), which is finished with its last one.
+function chunkPlace({ c, k: at, v0, i0 }, out, k) {
+  let [a, b, d, e] = out.ranges[k],
+    size = (name) => out[name].length / (out.pos.length / 3);
+  c.arrays ||= Object.fromEntries(["pos", "normal", "color", "fib", "apw", "bo", "ba"].filter((x) => out[x]).map((x) => [x, new out[x].constructor(c.n * size(x))]));
+  c.index ||= new Uint32Array(c.ni);
+  for (let x in c.arrays) c.arrays[x].set(out[x].subarray(a * size(x), b * size(x)), v0 * size(x));
+  c.index.set(out.index.subarray(d, e), i0);
+  c.ranges[at] = [v0, v0 + b - a, i0, i0 + e - d];
+  c.boxes[at] = out.boxes[k];
+  c.far[at] = out.far.subarray(...out.farRanges[k]);
+  if (--c.left) return;
+  let far = new Uint32Array(c.far.reduce((s, x) => s + x.length, 0)),
+    f = 0,
+    farRanges = c.far.map((x) => (far.set(x, f), [f, (f += x.length)]));
+  chunkFinish(c.list, { ...c.arrays, index: c.index, ranges: c.ranges, boxes: c.boxes, far, farRanges });
+  c.arrays = c.index = c.far = null;
+}
 var LS = new Box3(),
   SLICE = 10,
   yieldMain = () => (window.scheduler && scheduler.yield ? scheduler.yield() : new Promise((r) => setTimeout(r)));
@@ -2240,26 +2315,8 @@ async function ingestModel(i, file) {
       parts: s,
     });
   }
-  // The arrays of the decoder are given to the worker, not copied, unless two meshes share them.
   await Promise.all(layers.filter((l) => l.files.includes(file)).map(readyLoad));
-  let uses = new Map(),
-    list = [...t.values()].map((e) => ({ e, msg: chunkSpec(e) })),
-    arrays = (msg) => msg.structs.flatMap((s) => s.parts.flatMap((p) => p.packed ? [] : [p.position, p.normal, p.index, ...(p.relief ? [p.relief.array] : [])]));
-  for (let { msg } of list) for (let a of arrays(msg)) uses.set(a.buffer, (uses.get(a.buffer) || 0) + 1);
-  let rank = () => (shown() ? 0 : 1),
-    made = await Promise.all(
-      list.map(({ msg }) =>
-        ouvriers.run("assemble", msg, { rank, transfer: [...new Set(arrays(msg).map((a) => a.buffer))].filter((b) => uses.get(b) === 1) }),
-      ),
-    ),
-    t0 = performance.now();
-  for (let [k, { out }] of made.entries()) {
-    chunkFinish(list[k].e, out);
-    if (performance.now() - t0 > SLICE) {
-      await yieldMain();
-      t0 = performance.now();
-    }
-  }
+  await chunksMake([...t.values()], () => (shown() ? 0 : 1));
   loadFixMuscles();
   chunksDirty = true;
   requestRender();

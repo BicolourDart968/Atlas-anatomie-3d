@@ -2327,7 +2327,8 @@ export function readModel(buffer) {
 }
 
 // ---- Assembly of a chunk (chunkSpec in app.js says what comes in): the structures one after the other in the same arrays. A generator, which
-// stops after each structure: the page, when it has to do it itself, stays responsive.
+// stops after each structure: the page, when it has to do it itself, stays responsive. at (of a structure): the number of its first vertex in
+// the chunk, when it is not its place here (chunksMake in app.js); its triangles count from there. A mesh that serves both sides is opened once.
 export function* assemble({ muscle, bone, structs }) {
   let n = 0,
     s = 0;
@@ -2346,6 +2347,8 @@ export function* assemble({ muscle, bone, structs }) {
     index = new Uint32Array(s),
     ranges = [],
     boxes = [],
+    opened = new Map(),
+    open = (packed) => opened.get(packed) || opened.set(packed, moteur.openMesh(packed)).get(packed),
     u = 0,
     h = 0;
   for (let { id, attach, parts, patch } of structs) {
@@ -2353,7 +2356,7 @@ export function* assemble({ muscle, bone, structs }) {
       i0 = h;
     for (let part of parts) {
       let { matrix, normalMatrix, flip, color: L, cartilage } = part,
-        { position, normal: N, index: I, relief } = part.packed ? moteur.openMesh(part.packed) : part;
+        { position, normal: N, index: I, relief } = part.packed ? open(part.packed) : part;
       let count = position.length / 3;
       moteur.placeVertices(position, N, matrix, normalMatrix, pos, normal, u);
       for (let k = u * 3, end = (u + count) * 3; k < end; k += 3) {
@@ -2392,6 +2395,13 @@ export function* assemble({ muscle, bone, structs }) {
     yield;
   }
   let { far, farRanges } = yield* farIndex(pos, normal, index, ranges);
+  structs.forEach(({ at }, k) => {
+    let [v0, , i0, i1] = ranges[k],
+      [f0, f1] = farRanges[k],
+      by = (at ?? v0) - v0;
+    for (let j = i0; by && j < i1; j++) index[j] += by;
+    for (let j = f0; by && j < f1; j++) far[j] += by;
+  });
   return { pos, normal, color, fib, apw, bo, ba, index, ranges, boxes, far, farRanges };
 }
 
