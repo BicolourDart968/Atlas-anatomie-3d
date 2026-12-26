@@ -701,6 +701,7 @@ Object.defineProperty(FX, "pin", {
   set: (l) => {
     rsPin = l;
     rsl = l ?? RS0;
+    if (one && l !== null) setResolutionScale(RSL[l]); // at once: FX.draw() does not go through frame
     rsF = [];
     rsP = rsG = rsX = 0;
     rsW = 4;
