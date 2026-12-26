@@ -1,6 +1,6 @@
 # Atlas d'anatomie 3D — notes pour les agents
 
-Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape de build), utilisé surtout sur téléphone pour réviser.
+Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à construire pour le publier), utilisé surtout sur téléphone pour réviser.
 
 ## Architecture
 
@@ -11,7 +11,8 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 | `ui.js` | Coquille d'interface : bascule Explorer / Quiz / Examen / Mouvement (`body[data-mode]`, `motion` verrouillé pendant l'examen), menus, vues, raccourcis, regroupement des couches. Ne remplace jamais les handlers d'`app.js` : lit le DOM et clique sur ses boutons. |
 | `ajouts.js` | Structures ajoutées : `mergeIndex` (les ajoute à l'index), `buildMesh` (points de passage → maillage). Module partagé par le site et les outils. |
 | `leitner.js` | Répétition espacée, fonctions pures sans DOM ni stockage : carte `[boîte, jour dû]`, `answerCard`, `dueNames`, `requeue`, `parse`, `serialize`, `merge`. |
-| `sw.js` | Service worker. Un cache par version mise en ligne pour le code et les données (liste `CORE`, à compléter pour tout nouveau module .js ou fichier lu au démarrage) ; modèles en cache sous leur empreinte ; jamais de mélange de versions. |
+| `moteur.js`, `moteur.wasm` | Boucles de géométrie en C compilé (WebAssembly) : mise en place des sommets, normales, fibres, poids des tendons, passes de `p1Push`, `p4Move`. `moteur.js` ne fait que passer les tableaux ; source : `outils/moteur.c`. `main` attend `moteur.ready`. |
+| `sw.js` | Service worker. Un cache par version mise en ligne pour le code et les données (liste `CORE`, à compléter pour tout nouveau module .js, .wasm ou fichier lu au démarrage) ; modèles en cache sous leur empreinte ; jamais de mélange de versions. |
 | `horsligne.js` | Enregistre `sw.js` (https ou localhost), bouton « Garder l'atlas hors ligne », bandeau de nouvelle version. `app.js` ne le connaît pas. |
 | `manifest.webmanifest`, `icones/` | Installation comme application ; icônes dessinées par `outils/icones.py`. |
 | `vendor/three.bundle.js` | three.js r170 + OrbitControls, GLTFLoader, DRACOLoader, three-mesh-bvh, minifiés tels que sortis d'esbuild. Ne pas modifier ni remplacer ; `app.js` importe ses classes sous des alias lisibles (`C as Vector3`…). |
@@ -67,7 +68,8 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 
 - Texte d'interface en **français** ; commentaires du code en **anglais**, un bloc `// ----` d'en-tête par ajout, noms parlants.
 - **Téléphone d'abord** : la qualité Fluide doit rester fluide sur un téléphone moyen. Ne pas charger de couche inutile ; mesurer le temps d'image avant/après (le test le fait).
-- Pas d'étape de build, pas de dépendance chargée par le site : il est servi tel quel.
+- **Langage compilé permis là où il y gagne** (décision de Maxime, décembre 2026) : une boucle de calcul lourde peut être écrite en C dans `outils/moteur.c` et livrée compilée dans `moteur.wasm`. Conditions : gain mesuré avec `profil.mjs`, géométrie inchangée (`geometrie.mjs --compare`), `moteur.wasm` commité avec sa source (`smoke.mjs` échoue si l'un ne vient pas de l'autre), pas de SIMD (Safari avant 16.4), pas de copie de secours en JavaScript. L'interface, les quiz et ce qui touche au DOM ou à three.js restent en JavaScript.
+- Hors de ce fichier compilé, pas d'étape de build, et pas de dépendance chargée par le site : il est servi tel quel.
 - Ne pas toucher à `models/` ni `lite/`. Un prétraitement se fait à l'exécution (avec cache) ou par un outil de `outils/` qui écrit un JSON léger dans `data/`.
 - Garder l'attribution des licences (BodyParts3D CC BY-SA 2.1 JP, Z-Anatomy CC BY-SA 4.0, Wikipédia CC BY-SA) dans `index.html` et le README.
 - `ui.js` ne remplace pas les handlers d'`app.js`.
@@ -108,6 +110,12 @@ Il sert le dépôt sur un port libre, ouvre l'atlas en 390×844 (téléphone, Fl
 ```
 node outils/leitner.test.mjs   # règles de la répétition espacée
 node outils/hors-ligne.mjs     # après tout changement de sw.js ou horsligne.js (jusqu'à 4 minutes)
+```
+
+Moteur compilé, après tout changement de `outils/moteur.c` (Zig 0.17, archive à décompresser depuis https://ziglang.org/download, rien à installer) :
+
+```
+ZIG=chemin/zig.exe node outils/moteur.mjs     # refait moteur.wasm ; --check : est-il à jour ?
 ```
 
 Performance (carte graphique réelle, pas SwiftShader) :

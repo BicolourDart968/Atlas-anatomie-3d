@@ -39,6 +39,7 @@ import {
   yt as Matrix4,
 } from "./vendor/three.bundle.js";
 import * as leitner from "./leitner.js";
+import * as moteur from "./moteur.js";
 
 // ---- Shared helpers and global state: structures, layers, names, selection, undo stack (undoStack), exam state.
 var $ = (i) => document.querySelector(i),
@@ -959,7 +960,7 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
   // Texture coordinates aligned with the fibres, no distortion on curved surfaces. u = across the fibres, v = along them (the textures
   // are all longitudinal filaments). Sheets: u is the width in the sheet plane. Round muscles (w < 0): the two across-fibre axes
   // (fq.x, fq.y) are the two planes of a biplanar projection, blended by the angle around the axis (the normal of a round section is
-  // radial), so there is no seam and no stretching. The fan convergence is already in these coordinates (fibSt).
+  // radial), so there is no seam and no stretching. The fan convergence is already in these coordinates (moteur.fibreSlices).
   bool fibR = vFib.w < 0.0;
   vec2 fq = fibR ? vFib.x * normalize(vFib.yz + 1e-9) : vFib.yz;
   float fqL = max(length(fq), 1e-6);
@@ -1466,55 +1467,30 @@ function PS(i, t, e, n, id) {
     cd = [],
     q = new Vector3();
   let l1 = mul(u.clone()).dot(u);
+  let axes = [];
   for (let k = 0; k < 16 && zs < 0.5; k++) {
     if (l2 < 0.12 * l1 && Math.abs(Math.sin((k * Math.PI) / 16)) > 0.4) continue;
-    let A = u
-      .clone()
-      .multiplyScalar(Math.cos((k * Math.PI) / 16))
-      .addScaledVector(w2, Math.sin((k * Math.PI) / 16));
-    if (!A.lengthSq()) continue;
-    let t0 = 1 / 0,
-      t1 = -1 / 0;
-    for (let d = e; d < n; d += s) {
-      let x = (i[d * 3] - o) * A.x + (i[d * 3 + 1] - a) * A.y + (i[d * 3 + 2] - c) * A.z;
-      if (x < t0) t0 = x;
-      if (x > t1) t1 = x;
-    }
-    let L = t1 - t0;
-    if (!(L > 0)) continue;
-    let sl = [
-      [0, new Vector3(), 0],
-      [0, new Vector3(), 0],
-    ];
-    for (let d = e; d < n; d += s) {
-      let x = (i[d * 3] - o) * A.x + (i[d * 3 + 1] - a) * A.y + (i[d * 3 + 2] - c) * A.z,
-        k = x < t0 + L * 0.2 ? 0 : x > t1 - L * 0.2 ? 1 : -1;
-      if (!(k < 0)) {
-        sl[k][0]++;
-        sl[k][1].add(q.set(i[d * 3], i[d * 3 + 1], i[d * 3 + 2]));
-      }
-    }
-    if (!sl[0][0] || !sl[1][0]) continue;
-    for (let z of sl) z[1].divideScalar(z[0]);
-    for (let d = e; d < n; d += s) {
-      let x = (i[d * 3] - o) * A.x + (i[d * 3 + 1] - a) * A.y + (i[d * 3 + 2] - c) * A.z,
-        k = x < t0 + L * 0.2 ? 0 : x > t1 - L * 0.2 ? 1 : -1;
-      if (k < 0) continue;
-      q.set(i[d * 3], i[d * 3 + 1], i[d * 3 + 2]).sub(sl[k][1]);
-      let h = q.dot(A);
-      sl[k][2] += q.lengthSq() - h * h;
-    }
-    let W = sl.map((z) => Math.sqrt(z[2] / z[0])),
+    axes.push(
+      u
+        .clone()
+        .multiplyScalar(Math.cos((k * Math.PI) / 16))
+        .addScaledVector(w2, Math.sin((k * Math.PI) / 16)),
+    );
+  }
+  // For each axis A: length L of the muscle along it, centre and spread of the slices at its two ends (a fifth of the length each).
+  moteur.endSlices(i, e, n, s, [o, a, c], axes).forEach(({ L, centre, spread: W }, k) => {
+    if (!(L > 0) || !W) return;
+    let A = axes[k],
       nk = W[0] < W[1] ? 0 : 1,
-      rr = W[nk] / Math.max(W[1 - nk], 1e-9);
+      ends = centre.map((v) => new Vector3(...v));
     cd.push({
-      rr,
+      rr: W[nk] / Math.max(W[1 - nk], 1e-9),
       A: A.clone().multiplyScalar(nk ? 1 : -1),
-      end: sl[nk][1],
-      D: Math.abs(sl[1][1].clone().sub(sl[0][1]).dot(A)),
+      end: ends[nk],
+      D: Math.abs(ends[1].clone().sub(ends[0]).dot(A)),
       L,
     });
-  }
+  });
   for (let z of cd) {
     if (!best || z.rr < best.rr) best = z;
   }
@@ -1638,7 +1614,10 @@ function PS(i, t, e, n, id) {
     t[d * 4 + 1] = g * h.x + _ * h.y + m * h.z;
     t[d * 4 + 2] = zs < 0.5 ? 0 : (g * f.x + _ * f.y + m * f.z) * zs;
   }
-  fibSt(t, e, n, zs < 0.5);
+  // Slice coordinates: centre each slice across the fibre axis and (wide) scale its width to the muscle's mean width.
+  // A fibre keeps its relative place from end to end, so fibres follow a bulging belly and converge into narrow tendons. Centre and width
+  // are smooth cubic fits along the axis: piecewise values would put a kink in every fibre at each slice boundary.
+  moteur.fibreSlices(t, e, n, zs < 0.5);
   if (!(zs < 0.5)) fibRd(t, e, n, zs);
 }
 // Round muscles: the shader keeps only the angle around the fibre axis, laid on a circle of the muscle's mean radius (stored in x; a
@@ -1659,143 +1638,16 @@ function fibRd(t, e, n, zs) {
     t[d * 4 + 3] *= -1;
   }
 }
-// Slice coordinates: centre each slice across the fibre axis and (wide) scale its width to the muscle's mean width.
-// A fibre keeps its relative place from end to end, so fibres follow a bulging belly and converge into narrow tendons. Centre and width
-// are smooth cubic fits along the axis: piecewise values would put a kink in every fibre at each slice boundary.
-function fibSt(t, e, n, wide) {
-  let x0 = 1 / 0,
-    x1 = -1 / 0;
-  for (let d = e; d < n; d++) {
-    let x = t[d * 4];
-    if (x < x0) x0 = x;
-    if (x > x1) x1 = x;
-  }
-  if (!(x1 > x0)) return;
-  let X = (d) => ((t[d * 4] - x0) / (x1 - x0)) * 2 - 1,
-    fit = (f) => {
-      let A = new Float64Array(16),
-        b = new Float64Array(4);
-      for (let d = e; d < n; d++) {
-        let x = X(d),
-          y = x * x,
-          z = x * x * x,
-          v = f(d);
-        b[0] += v;
-        b[1] += x * v;
-        b[2] += y * v;
-        b[3] += z * v;
-        A[1] += x;
-        A[2] += y;
-        A[3] += z;
-        A[5] += x * x;
-        A[6] += x * y;
-        A[7] += x * z;
-        A[10] += y * y;
-        A[11] += y * z;
-        A[15] += z * z;
-      }
-      A[0] = n - e;
-      for (let r = 1; r < 4; r++) for (let c = 0; c < r; c++) A[r * 4 + c] = A[c * 4 + r];
-      for (let r = 0; r < 4; r++) A[r * 5] += 1e-9 * (A[0] + 1);
-      for (let c = 0; c < 4; c++) {
-        let m = c;
-        for (let r = c + 1; r < 4; r++) {
-          if (Math.abs(A[r * 4 + c]) > Math.abs(A[m * 4 + c])) m = r;
-        }
-        for (let k = 0; k < 4; k++) [A[c * 4 + k], A[m * 4 + k]] = [A[m * 4 + k], A[c * 4 + k]];
-        [b[c], b[m]] = [b[m], b[c]];
-        for (let r = 0; r < 4; r++) {
-          if (r === c) continue;
-          let g = A[r * 4 + c] / A[c * 5];
-          for (let k = 0; k < 4; k++) A[r * 4 + k] -= g * A[c * 4 + k];
-          b[r] -= g * b[c];
-        }
-      }
-      let q = [0, 1, 2, 3].map((r) => b[r] / A[r * 5]);
-      return (d) => {
-        let x = X(d);
-        return q[0] + x * (q[1] + x * (q[2] + x * q[3]));
-      };
-    };
-  for (let k = 1; k < 3; k++) {
-    let m = fit((d) => t[d * 4 + k]),
-      mv = new Float64Array(n - e);
-    for (let d = e; d < n; d++) mv[d - e] = m(d);
-    for (let d = e; d < n; d++) t[d * 4 + k] -= mv[d - e];
-    if (k > 1 || !wide) continue;
-    let G = 0;
-    for (let d = e; d < n; d++) G += t[d * 4 + k] ** 2;
-    G = Math.sqrt(G / (n - e));
-    if (!(G > 0)) continue;
-    let r2 = fit((d) => t[d * 4 + k] ** 2),
-      sc = new Float64Array(n - e);
-    for (let d = e; d < n; d++) sc[d - e] = G / Math.max(Math.sqrt(Math.max(r2(d), 0)), G / 3);
-    for (let d = e; d < n; d++) t[d * 4 + k] *= sc[d - e];
-  }
-}
 // Flat-shaded structures (each triangle with its own three vertices and its face normal: external oblique, multifidus) show as facets.
 // Give the vertices that share a position one normal, the area-weighted mean of their faces.
-function nWeld(p, o, l, i0, i1) {
+function nWeld(p, o, l, v0, v1, i0, i1) {
   for (let j = i0; j < Math.min(i1, i0 + 90); j += 3) {
     let a = l[j] * 3,
       b = l[j + 1] * 3,
       c = l[j + 2] * 3;
     for (let k = 0; k < 3; k++) if (o[a + k] !== o[b + k] || o[a + k] !== o[c + k]) return;
   }
-  // Places by hash of the three coordinates: slot holds a place, at one of its vertices (+ 0 turns -0 into 0), T the sum of its normals.
-  let bits = 33 - Math.clz32(i1 - i0),
-    mask = (1 << bits) - 1,
-    slot = new Int32Array(1 << bits).fill(-1),
-    at = new Int32Array(i1 - i0),
-    T = new Float64Array((i1 - i0) * 3),
-    np = 0,
-    f3 = new Float32Array(3),
-    u3 = new Uint32Array(f3.buffer),
-    place = (v) => {
-      f3[0] = p[v] + 0;
-      f3[1] = p[v + 1] + 0;
-      f3[2] = p[v + 2] + 0;
-      let h = Math.imul(u3[0], 0x9e3779b1) ^ Math.imul(u3[1], 0x85ebca6b) ^ Math.imul(u3[2], 0xc2b2ae35);
-      h = (h ^ (h >>> 15)) & mask;
-      for (; slot[h] >= 0; h = (h + 1) & mask) {
-        let w = at[slot[h]];
-        if (p[w] === p[v] && p[w + 1] === p[v + 1] && p[w + 2] === p[v + 2]) return slot[h] * 3;
-      }
-      at[np] = v;
-      slot[h] = np;
-      return np++ * 3;
-    };
-  for (let j = i0; j < i1; j += 3) {
-    let a = l[j] * 3,
-      b = l[j + 1] * 3,
-      c = l[j + 2] * 3,
-      ux = p[b] - p[a],
-      uy = p[b + 1] - p[a + 1],
-      uz = p[b + 2] - p[a + 2],
-      vx = p[c] - p[a],
-      vy = p[c + 1] - p[a + 1],
-      vz = p[c + 2] - p[a + 2],
-      nx = uy * vz - uz * vy,
-      ny = uz * vx - ux * vz,
-      nz = ux * vy - uy * vx,
-      g = nx * o[a] + ny * o[a + 1] + nz * o[a + 2] < 0 ? -1 : 1;
-    for (let k = 0; k < 3; k++) {
-      let t = place(k ? (k > 1 ? c : b) : a);
-      T[t] += nx * g;
-      T[t + 1] += ny * g;
-      T[t + 2] += nz * g;
-    }
-  }
-  for (let j = i0; j < i1; j++) {
-    let v = l[j] * 3,
-      t = place(v),
-      h = Math.hypot(T[t], T[t + 1], T[t + 2]);
-    if (h) {
-      o[v] = (T[t] / h) * 32767;
-      o[v + 1] = (T[t + 1] / h) * 32767;
-      o[v + 2] = (T[t + 2] / h) * 32767;
-    }
-  }
+  moteur.weldNormals(p, o, l, v0, v1, i0, i1);
 }
 // ---- Phase 1 anatomical fixes (thoracic wall, axilla, shoulder, arm, abdominal wall). Vessels and nerves are moved after decoding,
 // against the real surfaces of the muscles they must lie on or under; the Draco data stay as they are, so models/ and lite/ match.
@@ -1994,87 +1846,17 @@ function p1Radius(P, I, i0, i1) {
 // gently around the muscle instead of stepping at its edge, and fades to zero within 6 mm of the anchors (the parent vessel the structure must
 // stay attached to). Passes with a shrinking falloff: the wide one bends the path, the narrow ones take back what it overshot.
 // Returns how many vertices still miss their bounds by more than half a radius.
-// Neighbours come from p1Grid. A vertex with no push within reach does not move: whole cells are passed over (busy), and once a pass has
-// nothing to push the next ones, which would start from the same place, are not run.
-// Cells of side R over the n points of P from v0: the points of cell c are list[start[c]..start[c + 1]], in ascending order; near(c, out)
-// writes the up to 27 cells around c in x, y, z order and returns how many (the sums below depend on both orders to the last bit).
-function p1Grid(P, v0, n, R) {
-  let X = new Int32Array(n * 3),
-    m = [1 / 0, 1 / 0, 1 / 0],
-    M = [-1 / 0, -1 / 0, -1 / 0];
-  for (let i = 0; i < n * 3; i++) {
-    let c = (X[i] = Math.floor(P[v0 * 3 + i] / R)),
-      k = i % 3;
-    if (c < m[k]) m[k] = c;
-    if (c > M[k]) M[k] = c;
-  }
-  // One cell of margin on each side: the key of a neighbour never wraps onto the next row.
-  let ny = M[1] - m[1] + 3,
-    nz = M[2] - m[2] + 3,
-    bits = 32 - Math.clz32(n * 2),
-    mask = (1 << bits) - 1,
-    slot = new Int32Array(1 << bits).fill(-1),
-    keys = new Float64Array(n),
-    cell = new Int32Array(n),
-    nc = 0,
-    find = (key) => {
-      let h = (Math.imul(key | 0, 0x9e3779b1) >>> 7) & mask;
-      while (slot[h] >= 0 && keys[slot[h]] !== key) h = (h + 1) & mask;
-      return h;
-    };
-  for (let k = 0; k < n; k++) {
-    let key = ((X[k * 3] - m[0] + 1) * ny + X[k * 3 + 1] - m[1] + 1) * nz + X[k * 3 + 2] - m[2] + 1,
-      h = find(key);
-    if (slot[h] < 0) {
-      slot[h] = nc;
-      keys[nc++] = key;
-    }
-    cell[k] = slot[h];
-  }
-  let start = new Int32Array(nc + 1),
-    list = new Int32Array(n);
-  for (let k = 0; k < n; k++) start[cell[k] + 1]++;
-  for (let c = 0; c < nc; c++) start[c + 1] += start[c];
-  let at = start.slice();
-  for (let k = 0; k < n; k++) list[at[cell[k]]++] = k;
-  return {
-    nc,
-    start,
-    list,
-    near(c, out) {
-      let o = 0;
-      for (let a = -1; a < 2; a++)
-        for (let b = -1; b < 2; b++)
-          for (let d = -1; d < 2; d++) {
-            let i = slot[find(keys[c] + (a * ny + b) * nz + d)];
-            if (i >= 0) out[o++] = i;
-          }
-      return o;
-    },
-    // Cells that hold a non-zero value of v.
-    busy(v) {
-      let o = new Uint8Array(nc);
-      for (let k = 0; k < n; k++) if (v[k]) o[cell[k]] = 1;
-      return o;
-    },
-  };
-}
+// The passes themselves are compiled (spreadPush): a vertex with no push within reach does not move, and once a pass has nothing to push the
+// next ones, which would start from the same place, are not run.
 function p1Push(P, v0, v1, lim, dir, depth, r, reach, anchors) {
   let n = v1 - v0,
     D = [0, 0, 0],
     aw = new Float32Array(n).fill(1);
   if (anchors && anchors.length)
-    for (let k = 0; k < n; k++) {
-      let i = (v0 + k) * 3,
-        dm = 1 / 0;
-      for (let A of anchors)
-        for (let j = A.v0; j < A.v1; j++) {
-          let d2 = (A.pos[j * 3] - P[i]) ** 2 + (A.pos[j * 3 + 1] - P[i + 1]) ** 2 + (A.pos[j * 3 + 2] - P[i + 2]) ** 2;
-          if (d2 < dm) dm = d2;
-        }
-      let f = Math.min(1, Math.sqrt(dm) / P1_FADE);
+    moteur.nearestSquared(P, v0, v1, anchors).forEach((d2, k) => {
+      let f = Math.min(1, Math.sqrt(d2) / P1_FADE);
       aw[k] = f * f * (3 - 2 * f);
-    }
+    });
   // Push that vertex k needs where it stands (want, free: nothing constrains it), measured again only once it has moved.
   let free = new Uint8Array(n),
     want = new Float64Array(n),
@@ -2093,87 +1875,14 @@ function p1Push(P, v0, v1, lim, dir, depth, r, reach, anchors) {
       moved.fill(0);
     },
     rc = Math.max(2.5 * r, 0.0015);
-  let nb = new Int32Array(27);
   for (let R of [reach, reach / 2, reach / 4, rc, rc]) {
     let s = new Float32Array(n),
-      c = new Float32Array(n),
       any = false;
     measure();
     for (let k = 0; k < n; k++) if ((s[k] = want[k])) any = true;
     if (!any) break;
-    // Strongest push within the cross-section (back and out kept apart, then summed: a tube squeezed between two sheets takes both).
-    let g = p1Grid(P, v0, n, rc),
-      on = g.busy(s),
-      R2 = rc * rc;
-    for (let e = 0; e < g.nc; e++) {
-      let nn = g.near(e, nb),
-        live = 0;
-      for (let u = 0; u < nn; u++) if (on[nb[u]]) nb[live++] = nb[u];
-      if (!live) continue;
-      for (let h = g.start[e]; h < g.start[e + 1]; h++) {
-        let k = g.list[h],
-          i = (v0 + k) * 3,
-          x = P[i],
-          y = P[i + 1],
-          z = P[i + 2],
-          lo = 0,
-          hi = 0;
-        for (let u = 0; u < live; u++)
-          for (let w = g.start[nb[u]], w1 = g.start[nb[u] + 1]; w < w1; w++) {
-            let m = g.list[w],
-              v = s[m];
-            if (v >= lo && v <= hi) continue;
-            let j = (v0 + m) * 3,
-              dx = P[j] - x,
-              dy = P[j + 1] - y,
-              dz = P[j + 2] - z;
-            if (dx * dx + dy * dy + dz * dz < R2) {
-              if (v < lo) lo = v;
-              if (v > hi) hi = v;
-            }
-          }
-        c[k] = lo + hi;
-      }
-    }
-    s.fill(0);
-    let G = R === rc ? g : p1Grid(P, v0, n, R);
-    on = G.busy(c);
-    R2 = R * R;
-    for (let e = 0; e < G.nc; e++) {
-      let nn = G.near(e, nb),
-        live = false;
-      for (let u = 0; u < nn; u++) if (on[nb[u]]) live = true;
-      if (!live) continue;
-      for (let h = G.start[e]; h < G.start[e + 1]; h++) {
-        let k = G.list[h],
-          i = (v0 + k) * 3,
-          x = P[i],
-          y = P[i + 1],
-          z = P[i + 2],
-          a = 0,
-          t = 0;
-        for (let u = 0; u < nn; u++)
-          for (let w = G.start[nb[u]], w1 = G.start[nb[u] + 1]; w < w1; w++) {
-            let m = G.list[w],
-              j = (v0 + m) * 3,
-              dx = P[j] - x,
-              dy = P[j + 1] - y,
-              dz = P[j + 2] - z,
-              d2 = dx * dx + dy * dy + dz * dz;
-            if (d2 < R2) {
-              let q = 1 - d2 / R2;
-              q *= q;
-              a += q * c[m];
-              t += q;
-            }
-          }
-        let v = t ? a / t : 0,
-          q = c[k];
-        if (q < 0 && v > q) v = q;
-        if (q > 0 && v < q) v = q;
-        s[k] = v * aw[k];
-      }
-    }
+    // Strongest push within the cross-section (back and out kept apart, then summed: a tube squeezed between two sheets takes both), then its falloff.
+    moteur.spreadPush(P, v0, n, s, aw, rc, R);
     for (let k = 0; k < n; k++) {
       if (!s[k]) continue;
       moved[k] = 1;
@@ -2941,41 +2650,7 @@ function p3Join(st, g) {
 var P4 = null,
   P5 = {};
 function p4Move(st, N, sg) {
-  let P = st.chunk.pos,
-    n = N.length / 6;
-  for (let i = st.v0; i < st.v1; i++) {
-    let x = P[i * 3] * sg,
-      y = P[i * 3 + 1],
-      z = P[i * 3 + 2],
-      a = 0,
-      b = -1,
-      da = 1 / 0,
-      db = 1 / 0;
-    for (let k = 0; k < n; k++) {
-      let ey = N[k * 6 + 1] - y;
-      if (ey * ey >= db) continue;
-      let ex = N[k * 6] - x,
-        ez = N[k * 6 + 2] - z,
-        d = ex * ex + ey * ey + ez * ez;
-      if (d < da) {
-        b = a;
-        db = da;
-        a = k;
-        da = d;
-      } else if (d < db) {
-        b = k;
-        db = d;
-      }
-    }
-    let wa = 1 / (da + 1e-8),
-      wb = b < 0 ? 0 : 1 / (db + 1e-8),
-      s = wa + wb;
-    a *= 6;
-    b = b < 0 ? a : b * 6;
-    P[i * 3] += (sg * (wa * N[a + 3] + wb * N[b + 3])) / s;
-    P[i * 3 + 1] += (wa * N[a + 4] + wb * N[b + 4]) / s;
-    P[i * 3 + 2] += (wa * N[a + 5] + wb * N[b + 5]) / s;
-  }
+  moteur.followNodes(st.chunk.pos, st.v0, st.v1, N, sg);
   p1Done(st);
 }
 function p4All() {
@@ -3183,7 +2858,7 @@ function applyPhase1AnatomicalFixes() {
       p1Apo(p1Part(st), p1Part(ra), hip.p, id === P1_APO[0], g.apw.array);
       {
         let w = g.apw.array.slice(st.v0, st.v1);
-        twSmooth(w, st.v0, st.chunk.all, st.i0, st.i1, 10);
+        moteur.smoothWeights(w, st.v0, st.chunk.all, st.i0, st.i1, 10);
         g.apw.array.set(w, st.v0);
       }
       g.apw.needsUpdate = true;
@@ -4558,85 +4233,40 @@ function fibTex() {
 // on one triangle; the shader turns the weight into the glaze and the ivory. Runs per decoded file, over every muscular chunk loaded so far
 // (a muscle and its tendon are often in different files), one structure per idle callback.
 // ponytail: nearest tendon vertex, not nearest surface point; on coarse lite tendons the contact distance is off by a vertex spacing.
-var twK = (x, y, z) => (Math.floor(x / 0.014) + 512) * 1048576 + (Math.floor(y / 0.014) + 512) * 1024 + Math.floor(z / 0.014) + 512,
-  twG = new Map(),
-  twN = new Set(),
-  twP = [],
-  twC = [],
-  twI = [],
+var twC = [], // chunks with fibrous vertices, by number
   twV = 0,
   twQ = [],
-  twBusy = false,
-  twSm = (t) => t * t * (3 - 2 * t);
-// key(j), when given, welds the vertices that share a place: the tendon part of a muscle mesh has its own copy of the border vertices, and
-// smoothing each side alone pulled them apart again (flesh 0.3, tendon 0.85 across one edge: the white teeth along the triangles).
-function twSmooth(w, v0, I, i0, i1, k, key) {
-  let n = w.length,
-    s = new Float32Array(n),
-    c = new Float32Array(n),
-    id = new Int32Array(n);
-  if (key) {
-    let m = new Map();
-    for (let j = 0; j < n; j++) {
-      let q = key(j),
-        g = m.get(q);
-      if (g === void 0) {
-        m.set(q, j);
-        id[j] = j;
-      } else {
-        id[j] = g;
-        w[g] = Math.max(w[g], w[j]);
-      }
-    }
-  } else for (let j = 0; j < n; j++) id[j] = j;
-  for (let p = 0; p < k; p++) {
-    s.fill(0);
-    c.fill(0);
-    for (let t = i0; t < i1; t += 3) {
-      let a = id[I[t] - v0],
-        b = id[I[t + 1] - v0],
-        d = id[I[t + 2] - v0];
-      s[a] += w[b] + w[d];
-      s[b] += w[a] + w[d];
-      s[d] += w[a] + w[b];
-      c[a] += 2;
-      c[b] += 2;
-      c[d] += 2;
-    }
-    for (let j = 0; j < n; j++) {
-      if (c[j]) w[j] = 0.4 * w[j] + (0.6 * s[j]) / c[j];
-    }
-  }
-  if (key) for (let j = 0; j < n; j++) w[j] = w[id[j]];
-}
+  twBusy = false;
 function applyTendonWeights() {
   let cs = chunks.filter((c) => c.fb),
     add = false;
   for (let c of cs) {
-    if (c.twT) continue;
-    c.twT = 1;
+    if (twC.includes(c)) continue;
+    twC.push(c);
     c.twD = new Float32Array(c.fb.length).fill(1);
-    for (let v = 0; v < c.fb.length; v++) {
-      if (!c.fb[v]) continue;
-      add = true;
-      let x = c.pos[v * 3],
-        y = c.pos[v * 3 + 1],
-        z = c.pos[v * 3 + 2],
-        k = twK(x, y, z),
-        l = twG.get(k);
-      if (!l) {
-        twG.set(k, (l = []));
-        for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) for (let d = -1; d < 2; d++) twN.add(k + a * 1048576 + b * 1024 + d);
-      }
-      l.push(twP.length / 3);
-      twP.push(x, y, z);
-      twC.push(c);
-      twI.push(v);
-    }
+    if (c.fb.includes(1)) add = true;
   }
-  if (add) twV++;
-  let R = 0.014,
-    q = [];
+  let q = [];
+  if (add) {
+    twV++;
+    let n = 0;
+    for (let c of twC) n += c.fb.reduce((a, b) => a + b, 0);
+    let P = new Float32Array(n * 3),
+      C = new Int32Array(n),
+      V = new Int32Array(n),
+      D = new Float32Array(n),
+      i = 0;
+    twC.forEach((c, k) => {
+      for (let v = 0; v < c.fb.length; v++) {
+        if (!c.fb[v]) continue;
+        for (let j = 0; j < 3; j++) P[i * 3 + j] = c.pos[v * 3 + j];
+        C[i] = k;
+        V[i] = v;
+        D[i++] = c.twD[v];
+      }
+    });
+    moteur.tendonGrid(P, C, V, D);
+  }
   for (let c of cs) for (let st of c.structs) if (st.twC !== c || st.twV !== twV) q.push([st, c]);
   // Two rounds over the structures. First the flesh: each vertex finds its nearest tendon vertex and tells it how near the flesh is. Then,
   // once every tendon knows that distance whatever the order of the structures, the tendon side, the smoothing and the writing. After the
@@ -4648,100 +4278,29 @@ function applyTendonWeights() {
       ([st, c]) =>
       () => {
         if (st.twC === c && st.twV === twV) return;
-        let n = st.v1 - st.v0,
-          w = (st.twW = new Float32Array(n)),
-          X = (st.twX = new Uint8Array(n)),
-          P = c.pos;
-        for (let j = 0; j < n; j++) {
-          let v = st.v0 + j;
-          if (c.fb[v]) continue;
-          let x = P[v * 3],
-            y = P[v * 3 + 1],
-            z = P[v * 3 + 2],
-            k = twK(x, y, z);
-          if (!twN.has(k)) continue;
-          // Its own cell first (rank 13 of 27), then the others that can still hold a nearer one; at equal distance the lowest rank wins.
-          let dm = R * R,
-            bs = -1,
-            br = 27,
-            fx = x - Math.floor(x / R) * R,
-            fy = y - Math.floor(y / R) * R,
-            fz = z - Math.floor(z / R) * R;
-          for (let u = -1; u < 27; u++) {
-            if (u === 13) continue;
-            let r = u < 0 ? 13 : u,
-              a = ((r / 9) | 0) - 1,
-              b = (((r / 3) | 0) % 3) - 1,
-              d = (r % 3) - 1,
-              ex = a < 0 ? fx : a > 0 ? R - fx : 0,
-              ey = b < 0 ? fy : b > 0 ? R - fy : 0,
-              ez = d < 0 ? fz : d > 0 ? R - fz : 0;
-            if (ex * ex + ey * ey + ez * ez > dm + 1e-9) continue;
-            let l = twG.get(k + a * 1048576 + b * 1024 + d);
-            if (l)
-              for (let id of l) {
-                let d2 = (twP[id * 3] - x) ** 2 + (twP[id * 3 + 1] - y) ** 2 + (twP[id * 3 + 2] - z) ** 2;
-                if (d2 < dm || (d2 === dm && bs >= 0 && r < br)) {
-                  dm = d2;
-                  bs = id;
-                  br = r;
-                }
-              }
-          }
-          if (bs < 0) continue;
-          let d = Math.sqrt(dm);
-          w[j] = 0.7 * (1 - twSm(d / R));
-          let T = twC[bs],
-            ti = twI[bs];
-          if (d < T.twD[ti]) T.twD[ti] = d;
-          X[j] = T !== c || ti < st.v0 || ti >= st.v1 ? 1 : 0;
-        }
+        st.twW = moteur.fleshWeights(c.pos, c.fb, twC.indexOf(c), st.v0, st.v1);
       },
+    distances = () => {
+      let D = moteur.tendonDistances(),
+        i = 0;
+      for (let c of twC) for (let v = 0; v < c.fb.length; v++) if (c.fb[v]) c.twD[v] = D[i++];
+    },
     ph2 =
       ([st, c]) =>
       () => {
-        let w = st.twW,
-          X = st.twX;
+        let w = st.twW;
         if (!w) return;
-        st.twW = st.twX = null;
-        let n = st.v1 - st.v0,
-          P = c.pos,
-          A = c.geo.attributes.apw.array,
-          any = false;
-        let nf = 0;
-        for (let j = 0; j < n; j++) {
-          let v = st.v0 + j;
-          if (c.fb[v]) {
-            nf++;
-            w[j] = 1 - 0.32 * (1 - twSm(Math.min(c.twD[v], R) / R));
-          }
-          if (w[j]) any = true;
-        }
+        st.twW = null;
+        let { apw, normal } = c.geo.attributes,
+          dist = c.twD.subarray(st.v0, st.v1).filter((_, j) => c.fb[st.v0 + j]);
         // Welded by position (a mesh with both flesh and tendon; key = the three coordinates in tenths of a millimetre), the 0.4 mm lift of the
-        // fibrous vertices (IS) taken back first; 6 passes: the ramp spans two rings of triangles on each side.
-        if (any) {
-          let w0 = w.slice(),
-            Nn = c.geo.attributes.normal.array,
-            K = (j) => {
-              let q = (st.v0 + j) * 3,
-                o = c.fb[st.v0 + j] ? 4e-4 / 32767 : 0;
-              return (
-                ((Math.round((P[q] - Nn[q] * o) * 1e4) + 3e4) * 65536 + Math.round((P[q + 1] - Nn[q + 1] * o) * 1e4) + 3e4) * 65536 +
-                Math.round((P[q + 2] - Nn[q + 2] * o) * 1e4) +
-                3e4
-              );
-            };
-          twSmooth(w, st.v0, c.all, st.i0, st.i1, 6, nf && nf < n ? K : null);
-          for (let j = 0; j < n; j++) {
-            let v = st.v0 + j;
-            A[v] = c.fb[v] ? Math.min(w[j], w0[j]) : Math.max(A[v], w[j], w0[j] * (X[j] ? 0.75 : 1));
-          }
-        }
-        c.geo.attributes.apw.needsUpdate = true;
+        // fibrous vertices taken back first; 6 passes: the ramp spans two rings of triangles on each side.
+        moteur.blendWeights(w, c.fb, dist, c.pos, normal.array, c.all, apw.array, st.v0, st.v1, st.i0, st.i1);
+        apw.needsUpdate = true;
         st.twC = c;
         st.twV = twV;
       };
-  twQ = [...q.map(ph1), ...q.map(ph2)];
+  twQ = q.length ? [...q.map(ph1), distances, ...q.map(ph2)] : [];
   if (twQ.length && !twBusy) {
     twBusy = true;
     let step = () => {
@@ -4808,6 +4367,11 @@ var bi = new Vector3(),
 function buildChunk(i) {
   for (let _ of chunkSteps(i));
 }
+// Values of an attribute as plain floats, whatever its storage.
+var floats = (a) =>
+  a.array instanceof Float32Array && !a.isInterleavedBufferAttribute
+    ? a.array
+    : Float32Array.from({ length: a.count * 3 }, (_, k) => a.getComponent((k / 3) | 0, k % 3));
 function* chunkSteps(i) {
   let t = layers[i[0].st.sys],
     e = t.key === "muscular" || i[0].st.id === "Linea alba",
@@ -4843,39 +4407,35 @@ function* chunkSteps(i) {
         K = /cartilage/i.test(T.material.name) ? 255 : 0;
       pm.getNormalMatrix(M);
       let L = FBR.test(v.id) && !FBX.test(v.id) ? FIV : CS(T.material, e);
-      for (let D = 0; D < E.count; D++) {
-        let N = (u + D) * 3;
-        bi.fromBufferAttribute(E, D).applyMatrix4(M);
-        r[N] = bi.x;
-        r[N + 1] = bi.y;
-        r[N + 2] = bi.z;
-        bi.fromBufferAttribute(P, D).applyMatrix3(pm).normalize();
-        o[N] = bi.x * 32767;
-        o[N + 1] = bi.y * 32767;
-        o[N + 2] = bi.z * 32767;
-        a[N] = L.r;
-        a[N + 1] = L.g;
-        a[N + 2] = L.b;
-        if (bo) {
+      moteur.placeVertices(floats(E), floats(P), M.elements, pm.elements, r, o, u);
+      let { r: red, g: green, b: blue, amp, fb } = L;
+      for (let N = u * 3, end = (u + E.count) * 3; N < end; N += 3) {
+        a[N] = red;
+        a[N + 1] = green;
+        a[N + 2] = blue;
+      }
+      if (bo)
+        for (let D = 0; D < E.count; D++) {
+          let N = (u + D) * 3;
           bo[N] = U ? U.getX(D) * 255 : 0;
           bo[N + 1] = U ? U.getY(D) * 255 : 0;
           bo[N + 2] = K;
         }
-        if (c) {
-          c[(u + D) * 4 + 3] = L.amp;
-          ap[u + D] = L.fb;
-        }
+      if (c) {
+        for (let k = u * 4 + 3, end = (u + E.count) * 4; k < end; k += 4) c[k] = amp;
+        ap.fill(fb, u, u + E.count);
       }
+      let I = S.array;
       for (let D = 0; D < S.count; D += 3) {
-        l[h++] = S.getX(D) + u;
-        l[h++] = S.getX(D + (R ? 2 : 1)) + u;
-        l[h++] = S.getX(D + (R ? 1 : 2)) + u;
+        l[h++] = I[D] + u;
+        l[h++] = I[D + (R ? 2 : 1)] + u;
+        l[h++] = I[D + (R ? 1 : 2)] + u;
       }
       u += E.count;
     }
     v.v1 = u;
     v.i1 = h;
-    nWeld(r, o, l, v.i0, v.i1);
+    nWeld(r, o, l, v.v0, v.v1, v.i0, v.i1);
     if (bo && !/\b(ribs?|cartilage|sternum|nasal|canine|incisor|premolar|molar)\b/i.test(v.id)) boneAxis(r, ba, v.v0, v.v1);
     if (c)
       (() => {
@@ -9897,6 +9457,7 @@ async function main() {
     fetch("data/cours.json")
       .then((n) => n.json())
       .catch(() => null),
+    moteur.ready,
   ]);
   atlasIndex = i;
   facts = t;

@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { checkVersions } from "./versions.mjs";
+import { moteurCheck } from "./moteur.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "outils", "captures");
@@ -62,7 +63,7 @@ async function run(dir) {
   const base = `http://127.0.0.1:${srv.address().port}/`;
   const browser = await chromium.launch({ args: browserArgs });
   // Sans service worker (hors-ligne.mjs le teste), mais avec la liste d'empreintes dont il dépend.
-  const errors = [checkVersions()].filter(Boolean), frames = {};
+  const errors = [checkVersions(), moteurCheck()].filter(Boolean), frames = {};
   const runs = [["tel", { width: 390, height: 844 }, "fluide", true], ["bureau", { width: 1440, height: 900 }, "fluide", false]];
   if (args.includes("--detaille")) runs.push(["bureau-detaille", { width: 1440, height: 900 }, "detaille", false]);
   // --tel : seulement la passe téléphone (plus rapide, pour itérer).
