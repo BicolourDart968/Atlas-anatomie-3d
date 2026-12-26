@@ -1,4 +1,5 @@
-// ---- Offline use: registers sw.js, runs « Garder l'atlas hors ligne » in the settings and tells when a new version is ready. The caches and
+// ---- Offline use: registers sw.js, runs « Garder l'atlas hors ligne » in the settings and tells when a new version is ready; and the icon on the
+// home screen, at the end. The caches and
 // the versions are the business of sw.js; this file only sends it messages. Loaded after app.js, which does not know it exists.
 const $ = (s) => document.querySelector(s);
 const sw = navigator.serviceWorker;
@@ -106,3 +107,41 @@ async function start() {
   addEventListener("pageshow", (e) => e.persisted && worker.postMessage({ do: "page", stamp: Date.parse(document.lastModified) }));
 }
 if (usable) start();
+
+// ---- Icon on the home screen. Chrome, Edge and Samsung Internet offer the installation themselves (beforeinstallprompt, https only): the event is
+// kept for the button. The others have no way to ask: the button tells where it is in their menu. Nothing on a computer
+// (its browser has its own icon in the address bar), nor in the installed atlas.
+const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1); // an iPad says it is a Mac
+const phone = matchMedia("(pointer: coarse)").matches;
+let offer = null;
+const installSays = (text) => ($("#installState").textContent = text);
+async function install() {
+  if (!offer)
+    return installSays(
+      apple
+        ? "Touchez le bouton Partager du navigateur (parfois rangé dans son menu « ⋯ »), puis « Sur l'écran d'accueil », puis « Ajouter ». L'icône a sa propre progression : pour y retrouver la vôtre, exportez-la ici, puis importez-la là-bas (Quiz, « Ma maîtrise »)."
+        : "Ouvrez le menu du navigateur (⋮ ou ≡), puis touchez « Ajouter à l'écran d'accueil » ou « Installer ». Si l'icône existe déjà, il n'y a rien à faire.",
+    );
+  const asked = offer;
+  offer = null; // it serves once
+  try {
+    await asked.prompt();
+    if ((await asked.userChoice).outcome === "accepted") installSays("Ajout en cours : l'icône arrive sur l'écran d'accueil.");
+  } catch {
+    install(); // refused by the browser: its menu is left
+  }
+}
+if (phone && !installed) {
+  addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    offer = e;
+  });
+  addEventListener("appinstalled", () => {
+    offer = null;
+    $("#installGo").hidden = true;
+    installSays("C'est fait : l'atlas s'ouvre maintenant depuis son icône.");
+  });
+  $("#installGo").onclick = install;
+  $("#install").hidden = false;
+}

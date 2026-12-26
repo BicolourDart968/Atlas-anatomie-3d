@@ -19,6 +19,7 @@ Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : 4 131 struct
 - « Ma maîtrise » : progrès par chapitre, et chaque chapitre coloré en 3D selon le niveau. La progression reste sur l'appareil ; elle s'exporte, s'importe et s'efface.
 - Cas cliniques : 72 courtes histoires de patients. On touche la structure lésée ou on choisit le déficit, puis la correction s'affiche en 3D. Contenu écrit par IA pour réviser, non relu par un médecin.
 - Hors ligne : l'atlas s'installe comme une application. Ce qui a déjà été ouvert reste disponible sans réseau ; Réglages > « Garder l'atlas hors ligne » télécharge tout (environ 33 Mo en Fluide). Sur iPhone, l'ajouter d'abord à l'écran d'accueil.
+- Icône sur l'écran d'accueil : Réglages > « Ajouter à l'écran d'accueil ».
 - Examen de dissection : épingles numérotées dans les régions des TP (abords postérieur et antérieur des membres pelvien et thoracique), placées sur les structures du dossier de TP, en plan superficiel ou profond.
 - Vocabulaire du cours reconnu (« nerf honteux », « malléole tibiale », « EIAS »…). `COUVERTURE.md` liste ce que le cours contient et ce qui manque en 3D.
 - Deux qualités : « Fluide » (modèles allégés, par défaut sur téléphone) et « Détaillée ».

@@ -16,7 +16,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 | `data/calculs/<qualité>/<couche>.bin` | Corrections, poids des tendons et fascias générés, calculés d'avance par `outils/precalcul.mjs` et décodés en C (`patch` de `moteur.c`) pendant l'assemblage. Fichiers produits, jamais modifiés à la main. S'il en manque un, l'atlas fait les calculs lui-même. |
 | `ouvriers.js` | Le groupe de workers : un par cœur moins un, créés à la demande, arrêtés après 15 s sans travail. `run(tâche, données, {transfer, shared, rank, on})`. `?fils=N` dans l'URL fixe leur nombre (0 : tout dans la page). |
 | `sw.js` | Service worker. Un cache par version mise en ligne pour le code et les données (liste `CORE`, à compléter pour tout nouveau module .js, .wasm ou fichier lu au démarrage) ; modèles en cache sous leur empreinte ; jamais de mélange de versions. |
-| `horsligne.js` | Enregistre `sw.js` (https ou localhost), bouton « Garder l'atlas hors ligne », bandeau de nouvelle version. `app.js` ne le connaît pas. |
+| `horsligne.js` | Enregistre `sw.js` (https ou localhost), bouton « Garder l'atlas hors ligne », bandeau de nouvelle version, bouton « Ajouter à l'écran d'accueil » (`install`). `app.js` ne le connaît pas. |
 | `manifest.webmanifest`, `icones/` | Installation comme application ; icônes dessinées par `outils/icones.py`. |
 | `vendor/three.bundle.js` | three.js r170 + OrbitControls, GLTFLoader, DRACOLoader, three-mesh-bvh, minifiés tels que sortis d'esbuild. Ne pas modifier ni remplacer ; `app.js` importe ses classes sous des alias lisibles (`C as Vector3`…). |
 | `draco/` | Décodeur Draco (JS), pour la qualité Détaillée et `outils/modeles.mjs`. |
