@@ -2069,12 +2069,19 @@ var twC = [], // chunks with fibrous vertices, by number
   twV = 0, // goes up when new tendons come: every weight is then made again
   twRound = 0,
   twBusy = false,
-  twAgain = false;
+  twAgain = false,
+  twFailed = false;
 function applyTendonWeights() {
   if (twBusy) return void (twAgain = true);
   twBusy = true;
   tendonRounds()
-    .catch((e) => console.error("Tendon weights", e))
+    .then(() => (twFailed = false))
+    .catch((e) => {
+      // A worker lost on the way takes its part of the round with it: once more.
+      if (twFailed) console.error("Tendon weights", e);
+      else twAgain = true;
+      twFailed = !twFailed;
+    })
     .finally(() => {
       twBusy = false;
       requestRender();
@@ -2137,10 +2144,11 @@ async function tendonRounds() {
     q.map(async ({ st, c, on }, id) => {
       let { apw, normal } = c.geo.attributes,
         dist = c.twD.subarray(st.v0, st.v1).filter((_, j) => c.fb[st.v0 + j]),
-        msg = { id, dist, normal: normal.array.slice(st.v0 * 3, st.v1 * 3), index: c.all.slice(st.i0, st.i1), v0: st.v0, apw: apw.array.slice(st.v0, st.v1) },
+        msg = { id, dist, normal: normal.array.slice(st.v0 * 3, st.v1 * 3), index: c.all.slice(st.i0, st.i1), v0: st.v0, apw: new Float32Array(st.v1 - st.v0) },
         { out } = await ouvriers.run("blend", msg, { on, rank, transfer: [msg.normal.buffer, msg.index.buffer, msg.apw.buffer] });
       if (st.chunk !== c) return;
-      apw.array.set(out, st.v0);
+      // Merged with the weights as they stand now: those of the aponeuroses (p1Apo) may have come while the worker was busy.
+      for (let j = 0, k = st.v0, A = apw.array; j < out.length; j++, k++) if (c.fb[k] || out[j] > A[k]) A[k] = out[j];
       st.twC = c;
       st.twV = v;
     }),

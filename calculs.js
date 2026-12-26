@@ -2435,9 +2435,11 @@ var buffersOf = (x, out = new Set()) => {
   return out;
 };
 export function serve() {
+  let failed = (e) => self.postMessage({ failed: String(e) });
+  self.onmessageerror = () => failed("message illisible");
   let ready = new Promise((ok) => {
     self.onmessage = async ({ data }) => {
-      if (data.module) return ok(moteur.start(data.module).then(() => self.postMessage({ ready: true })));
+      if (data.module) return ok(moteur.start(data.module).then(() => self.postMessage({ ready: true }), failed));
       await ready;
       if (data.forget) return forget();
       let t = performance.now();

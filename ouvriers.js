@@ -13,6 +13,7 @@ const asked = new URLSearchParams(location.search).get("fils"),
 let workers = [],
   waiting = [],
   number = 0,
+  limit = LIMIT, // lowered when the browser refuses one more
   local = !LIMIT, // the page does the work
   localBusy = false,
   rest = 0,
@@ -41,15 +42,21 @@ function giveUp(e) {
 async function hire() {
   const w = { jobs: new Map(), keys: new Set(), ready: false, dead: false, thread: null };
   workers.push(w);
-  const late = setTimeout(() => giveUp("ouvrier trop lent"), 10000);
+  const late = setTimeout(() => lost("ouvrier trop lent"), 10000);
   const lost = (e) => {
     clearTimeout(late);
     if (w.dead) return;
     w.dead = true;
     w.thread?.terminate();
     workers = workers.filter((x) => x !== w);
-    for (const j of w.jobs.values()) j.ko(new Error("ouvrier perdu"));
-    if (!w.ready) giveUp(e);
+    // Its jobs go to another one, once, if the page still has their data.
+    for (const j of w.jobs.values())
+      if (j.on || j.transfer.length || j.again) j.ko(new Error("ouvrier perdu"));
+      else (j.again = true), waiting.push(j);
+    if (!w.ready) {
+      limit = workers.length;
+      giveUp(e);
+    }
     pump();
   };
   try {
@@ -57,11 +64,13 @@ async function hire() {
     if (w.dead) return clearTimeout(late);
     w.thread = new Worker(url, { type: "module" });
     w.thread.onerror = (e) => lost(e.message || "ouvrier en erreur");
+    w.thread.onmessageerror = () => lost("message illisible");
     w.thread.onmessage = ({ data }) => {
+      if (data.failed) return lost(data.failed);
       if (data.ready) {
         clearTimeout(late);
         w.ready = true;
-        if (LIMIT) local = false;
+        local = false;
         return pump();
       }
       const j = w.jobs.get(data.id);
@@ -78,7 +87,7 @@ async function hire() {
 
 // The first workers, started while the first file is on its way.
 export function warm() {
-  while (!local && workers.length < Math.min(2, LIMIT)) hire();
+  while (!local && workers.length < Math.min(2, limit)) hire();
 }
 // Run a job of calculs.js. msg: its data, whose arrays in `transfer` are given away; shared: [{ key, kind, data() }], what it reads besides,
 // sent only to a worker that does not hold it; rank(): the lowest goes first; on: the worker that must do it.
@@ -123,7 +132,7 @@ function pump() {
   waiting = left;
   if (waiting.some((j) => j.on === "page" || (local && !j.on))) runHere();
   // One more worker for each job that found none free.
-  let room = local ? 0 : Math.min(LIMIT - workers.length, waiting.filter((j) => !j.on).length - workers.filter((w) => !w.ready).length);
+  let room = local ? 0 : Math.min(limit - workers.length, waiting.filter((j) => !j.on).length - workers.filter((w) => !w.ready).length);
   while (room-- > 0) hire();
   if (!rest && workers.length && !waiting.length && workers.every((w) => w.ready && !w.jobs.size)) rest = setTimeout(dismiss, REST);
 }
@@ -188,4 +197,4 @@ async function runHere() {
   }
   localBusy = false;
 }
-export const state = () => ({ limit: LIMIT, workers: workers.length, local, waiting: waiting.length, running: workers.reduce((n, w) => n + w.jobs.size, 0) });
+export const state = () => ({ limit, workers: workers.length, local, waiting: waiting.length, running: workers.reduce((n, w) => n + w.jobs.size, 0) });
