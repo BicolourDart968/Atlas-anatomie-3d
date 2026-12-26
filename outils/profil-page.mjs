@@ -1,11 +1,13 @@
 // Flame graph (page HTML autonome) des rapports écrits par profil.mjs.
 //   node outils/profil-page.mjs <nom> [nom…]     lit outils/captures/profil-<nom>.json, écrit outils/captures/flamegraph.html
+//   nom=Titre@chemin/app.js                      titre de la mesure, et l'app.js qu'elle a mesuré s'il a changé depuis
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(HERE, "captures");
-const src = fs.readFileSync(path.join(HERE, "..", "app.js"), "utf8").split("\n");
+let src = [];
+const readSrc = (file = path.join(HERE, "..", "app.js")) => (src = fs.readFileSync(file, "utf8").split("\n"));
 
 // Noms lisibles des fonctions minifiées de vendor/three.bundle.js (fichier figé), par ligne:colonne.
 const THREE = {
@@ -44,8 +46,9 @@ const catOf = (n, up) => {
   const f = m[1] === "(anonyme)" || m[1] === "step" ? owner(+m[2]) : m[1];
   if (/^(applyPhase|p1|p2|p3|p4)/.test(f)) return "fix";
   if (f === "applyTendonWeights") return "ten";
-  if (f === "ingestModel" || f === "loadModelFile" || f === "addedBuild") return "geo";
-  if (f === "bvRun") return "bvh";
+  if (/^(ingest|chunkSteps|loadModelFile|addedBuild)/.test(f)) return "geo";
+  if (/^bv(Run|Warm)/.test(f)) return "bvh";
+  if (/^shaderWarm/.test(f)) return "sha";
   if (f === "cutDraw") return "cou";
   if (/^motion|^enterMotion/.test(f)) return "mou";
   if (f === "frame") return "ren";
@@ -61,12 +64,13 @@ const build = (t, up, min, cats) => {
 
 export function writePage(reports, file) {
   const data = reports.map((r) => {
+    readSrc(r.app);
     const phases = r.phases.map((p) => {
       const cats = {}, tree = p.main.c.map((x) => build(x, "aut", Math.max(400, p.main.v / 700), cats));
       return { l: p.label, ready: Math.round(p.ready), done: Math.round(p.done), busy: Math.round(p.busy), longest: Math.round(p.longest), blocking: Math.round(p.blocking), workers: Math.round(p.workerBusy), v: p.main.v, cats, tree };
     });
     const gpus = r.gpus.map((g) => ({ l: g.label, tris: g.fixe.tris, calls: g.fixe.calls, ms: +g.mouvement.passes.reduce((a, b) => a + b, 0).toFixed(1) }));
-    return { name: r.name, quality: r.quality, cpu: r.cpu, card: r.card, fixes: r.fixes.slice(0, 12), fixTotal: r.fixes.reduce((a, x) => a + x[1], 0), gpus, phases };
+    return { name: r.name, title: r.title, quality: r.quality, cpu: r.cpu, card: r.card, fixes: r.fixes.slice(0, 12), fixTotal: r.fixes.reduce((a, x) => a + x[1], 0), gpus, phases };
   });
   const json = JSON.stringify({ cats: CATS, data }).replace(/</g, "\\u003c");
   fs.writeFileSync(file, fs.readFileSync(path.join(HERE, "profil-page.html"), "utf8").replace("/*DONNEES*/", () => json));
@@ -74,7 +78,10 @@ export function writePage(reports, file) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const data = writePage(process.argv.slice(2).map((n) => JSON.parse(fs.readFileSync(path.join(OUT, `profil-${n}.json`)))), path.join(OUT, "flamegraph.html"));
+  const data = writePage(process.argv.slice(2).map((arg) => {
+    const [n, more = ""] = arg.split("="), [title, app] = more.split("@");
+    return { ...JSON.parse(fs.readFileSync(path.join(OUT, `profil-${n}.json`))), title, app };
+  }), path.join(OUT, "flamegraph.html"));
   for (const r of data) {
     const sum = {};
     for (const p of r.phases) for (const k in p.cats) sum[k] = (sum[k] || 0) + p.cats[k];
