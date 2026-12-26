@@ -709,7 +709,7 @@ function shaderWarm(key, list, { motion = false, planes = [] } = {}) {
       renderer.setRenderTarget(m === aoS.dm ? aoS.R : m === aoS.mA ? aoS.A : one && m !== aoS.mC ? aoS.M : null);
       warmMeshes.clear();
       warmMeshes.add(new Mesh(warmGeo, m));
-      renderer.compile(warmMeshes, camera, scene);
+      renderer.compile(warmMeshes, camera, m === aoS.mA || m === aoS.mC ? warmScene : scene); // the shadow passes are drawn without lights
     }
   } catch (e) {
     console.error("Shaders", e);
