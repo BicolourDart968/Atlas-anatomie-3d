@@ -592,3 +592,110 @@ EXPORT(patch) void patch(const u8 *p, i32 len, u16 *sets, i32 what, i32 n, i32 n
       if ((b = bit(&r, m + b * 2))) idx[t + 1] = idx[t + 2] = idx[t];
   }
 }
+
+// ---- Mesh of a model file (data/modeles, written by outils/modeles.mjs, which holds the encoder: any change goes in both). Same range coder
+// and numbers as above. The triangles come as Draco left them, almost always on the last edge of the one before (p1 p2): each is a symbol,
+// 0 fan (its third vertex is the one before p1 on the open border, before[]), 1 and 2 a new vertex, 3 a vertex told by its number, 4 three
+// vertices told. A vertex is decoded when a triangle first names it: its place from the parallelogram across the edge, the rest from the mean of the edge.
+#define M_POS 0 // number sets: 15 for each field, by the lengths of the numbers before
+#define M_NOR 15
+#define M_REL 30
+#define M_VERT 45 // a vertex told, then the three of a lone triangle, after another one (+3) or not
+#define M_BITS 52 // plain models: 25 trees of 8 for the symbol by the two before, 1 for the side of the edge, 2 for a place told again
+typedef struct {
+  Rc r;
+  u16 *sets;
+  i32 *P, *N, *before, *after, dims, relief, lengths[8], again, next;
+  u8 *R, *seen;
+} Mesh;
+static inline i32 told(Mesh *m, i32 set, i32 *last, i32 carry) {
+  i32 ctx = *last + carry;
+  return number(&m->r, m->sets + (set + (ctx > 14 ? 14 : ctx)) * SET * 2, 1, last);
+}
+// a, b: the edge, or -1; c: the vertex across it, or -1.
+static void vertex(Mesh *m, i32 v, i32 a, i32 b, i32 c) {
+  i32 *p = m->P + v * 3, *q = m->N + v * m->dims, *l = m->lengths, k;
+  m->seen[v] = 1;
+  m->again = bit(&m->r, m->sets + (M_BITS * SET + 201 + m->again) * 2);
+  if (m->again) p[0] = p[-3], p[1] = p[-2], p[2] = p[-1];
+  else
+    for (k = 0; k < 3; k++) {
+      i32 g = a < 0 ? (v ? p[k - 3] : 0) : c < 0 ? m->P[a * 3 + k] : m->P[a * 3 + k] + m->P[b * 3 + k] - m->P[c * 3 + k];
+      p[k] = g + told(m, M_POS, l + k, l[k ? k - 1 : 2]);
+    }
+  l += 3;
+  for (k = 0; k < m->dims; k++) {
+    i32 g = a < 0 ? (v ? q[k - m->dims] : 0) : (m->N[a * m->dims + k] + m->N[b * m->dims + k]) >> 1;
+    q[k] = g + told(m, M_NOR, l + k, l[k ? k - 1 : m->dims - 1]);
+  }
+  l += 3;
+  if (m->relief)
+    for (k = 0; k < 2; k++) {
+      i32 g = a < 0 ? 0 : (m->R[a * 2 + k] + m->R[b * 2 + k]) >> 1;
+      m->R[v * 2 + k] = (u8)(g + told(m, M_REL, l + k, l[1 - k]));
+    }
+}
+static inline i32 named(Mesh *m, i32 set) {
+  i32 k;
+  return m->next - number(&m->r, m->sets + set * SET * 2, 1, &k);
+}
+// what: 1 normals as octahedral coordinates (2 numbers), 2 two bytes of relief. f: origin of the places (3) and their step, the same for the
+// normals (octahedral: the step alone). tmp: 36 n + 8 bytes.
+EXPORT(mesh) void mesh(const u8 *p, i32 len, u16 *sets, i32 what, i32 n, i32 ni, const float *f, u32 *idx, float *pos, float *nor, u8 *rel, i32 *tmp) {
+  Mesh m = {{p, p + len, 0xffffffffu, 0}, sets, tmp, tmp + n * 3, tmp + n * 6, tmp + n * 7, what & 1 ? 2 : 3, what & 2, {0}, 0, 0, rel, (u8 *)(tmp + n * 8)};
+  for (i32 i = 0; i < 4; i++) m.r.code = m.r.code << 8 | *m.r.p++;
+  for (i32 i = 0; i < n * 6; i++) tmp[i] = 0;
+  for (i32 i = 0; i < n; i++) m.before[i] = m.after[i] = -1, m.seen[i] = 0;
+  i32 t[3] = {-1, -1, -1}, s1 = 0, s2 = 0;
+  u16 *trees = sets + M_BITS * SET * 2;
+  for (i32 i = 0; i < ni; i += 3) {
+    u16 *tree = trees + (s1 * 5 + s2) * 16;
+    i32 s = 1;
+    for (i32 k = 0; k < 3; k++) s = s << 1 | bit(&m.r, tree + s * 2);
+    s -= 8;
+    s2 = s1, s1 = s;
+    if (s == 4) {
+      i32 lone = s2 == 4 ? 3 : 0;
+      for (i32 k = 0; k < 3; k++) {
+        t[k] = named(&m, M_VERT + 1 + lone + k);
+        if (t[k] >= n || t[k] < 0) return; // a damaged file
+        if (!m.seen[t[k]]) vertex(&m, t[k], k ? t[0] : -1, k ? t[k - 1] : -1, -1);
+        if (t[k] >= m.next) m.next = t[k] + 1;
+      }
+    } else {
+      i32 p0 = t[0], p1 = t[1], p2 = t[2], middle = s == 0 || s == 2, x = m.next;
+      if (s == 3) middle = bit(&m.r, trees + 200 * 2), x = named(&m, M_VERT);
+      else if (!s) x = m.before[p1];
+      if (x >= n || x < 0) return;
+      if (!m.seen[x]) vertex(&m, x, p1, p2, p0);
+      if (x >= m.next) m.next = x + 1;
+      if (middle) t[0] = p1, t[1] = x, t[2] = p2;
+      else t[0] = p2, t[1] = p1, t[2] = x;
+    }
+    // The open border: before[v] and after[v], the vertices next to v along it.
+    i32 open = 0;
+    for (i32 k = 0; k < 3; k++) {
+      i32 u = t[k], w = t[(k + 1) % 3];
+      idx[i + k] = u;
+      if (m.after[w] == u) {
+        m.after[w] = -1;
+        if (m.before[u] == w) m.before[u] = -1;
+      } else open |= 1 << k;
+    }
+    for (i32 k = 0; k < 3; k++)
+      if (open >> k & 1) m.after[t[k]] = t[(k + 1) % 3], m.before[t[(k + 1) % 3]] = t[k];
+  }
+  for (i32 v = 0; v < n; v++)
+    if (!m.seen[v]) vertex(&m, v, -1, -1, -1);
+  for (i32 i = 0; i < n * 3; i++) pos[i] = (float)m.P[i] * f[3] + f[i % 3];
+  if (what & 1)
+    for (i32 v = 0; v < n; v++) {
+      float y = (float)m.N[v * 2] * f[7] - 1, z = (float)m.N[v * 2 + 1] * f[7] - 1, x = 1 - (float)abs_(y) - (float)abs_(z), o = x < 0 ? -x : 0;
+      y += y < 0 ? o : -o;
+      z += z < 0 ? o : -o;
+      float l = x * x + y * y + z * z, d = l < 1e-6f ? 0 : 1 / (float)sqrt_(l);
+      nor[v * 3] = x * d, nor[v * 3 + 1] = y * d, nor[v * 3 + 2] = z * d;
+    }
+  else
+    for (i32 i = 0; i < n * 3; i++) nor[i] = (float)m.N[i] * f[7] + f[4 + i % 3];
+}

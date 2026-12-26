@@ -19,8 +19,9 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 | `horsligne.js` | Enregistre `sw.js` (https ou localhost), bouton « Garder l'atlas hors ligne », bandeau de nouvelle version. `app.js` ne le connaît pas. |
 | `manifest.webmanifest`, `icones/` | Installation comme application ; icônes dessinées par `outils/icones.py`. |
 | `vendor/three.bundle.js` | three.js r170 + OrbitControls, GLTFLoader, DRACOLoader, three-mesh-bvh, minifiés tels que sortis d'esbuild. Ne pas modifier ni remplacer ; `app.js` importe ses classes sous des alias lisibles (`C as Vector3`…). |
-| `draco/` | Décodeur Draco (JS). |
+| `draco/` | Décodeur Draco (JS), pour la qualité Détaillée et `outils/modeles.mjs`. |
 | `models/`, `lite/` | Modèles glTF+Draco encodés en base64 dans du JSON, un fichier par couche ou morceau. `models/` = qualité Détaillée, `lite/` = Fluide. **Ne jamais les modifier.** |
+| `data/modeles/<nom>.bin` | Ce que lit la qualité Fluide à la place de `lite/` (et de `models/` pour les couches sans version légère) : la même géométrie au bit près, dans un format décodé en C dans les workers (`mesh` de `moteur.c`, `readModel` de `calculs.js`). Fichiers produits par `node outils/modeles.mjs`. `?draco` dans l'URL relit les glTF, pour comparer (`DRACO=1 node outils/geometrie.mjs`). |
 | `data/` | `index.json` (structures, noms, groupes, repères), `facts.json`, `attach.json`, `cours.json`, `desc/<couche>.json`, `fiches/<desc>.json`, `reliefs*.json`, `trajets.json` puis `hors-os.json` (déplacements des nerfs et vaisseaux), `mouvements.json`, `cas.json` (écrit par `node outils/cas.mjs <dossier>`, format en tête de l'outil), `ajouts.json` (structures ajoutées, fichier produit), `versions.json` (écrit par `node outils/versions.mjs`, jamais à la main). |
 | `outils/` | Outils hors navigateur : `smoke.mjs` (test de non-régression), générateurs Python/Node (reliefs, méninges, attaches, trajets, hors-os), structures ajoutées (`ajouts/`, `ajouts*.mjs`), mouvements par région (`mouvements/`, `mouvements.mjs`), chapitres de quiz (`themes.cjs`). `outils/package.json` ne sert qu'aux outils. |
 
@@ -81,6 +82,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 - `ui.js` ne remplace pas les handlers d'`app.js`.
 - Ne pas ajouter d'appel à `Math.random` dans les quiz existants : leurs questions changeraient avec la graine de `smoke.mjs`.
 - Après tout changement dans `models/`, `lite/`, `vendor/` ou `draco/`, ou tout fichier ajouté ou retiré dans `data/` : `node outils/versions.mjs`, puis commiter `data/versions.json` (`smoke.mjs` échoue sinon).
+- Après tout changement dans `lite/` ou `models/`, ou du codage (`mesh` de `moteur.c`, `coder` de `outils/modeles.mjs`) : `node outils/modeles.mjs`, puis commiter `data/modeles/` et `data/versions.json` (`smoke.mjs` échoue sinon). Un format différent : changer `FORMAT` dans l'outil.
 - Après tout changement de la géométrie (`calculs.js`, `moteur.js`, `outils/moteur.c`, `ajouts.js`, modèles, `data/index.json`, `ajouts.json`, `trajets.json`, `hors-os.json`, ou une des fonctions et constantes d'`app.js` listées dans `outils/precalcul.mjs`) : `node outils/precalcul.mjs`, puis commiter `data/calculs/` et `data/versions.json` (`smoke.mjs` échoue sinon).
 - Un nom anglais changé dans `index.json` : relancer `node outils/cas.mjs <dossier>`, qui vérifie chaque nom.
 - Un commit par changement, réversible seul.

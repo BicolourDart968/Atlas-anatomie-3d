@@ -64,7 +64,7 @@ try {
   await shown(page);
   await settled(page);
   await humerus(page);
-  check("première visite : le squelette déjà vu est gardé", await until(async () => (await cached(page)).some((f) => f.startsWith("modeles lite/skeletal.json"))), await cached(page));
+  check("première visite : le squelette déjà vu est gardé", await until(async () => (await cached(page)).some((f) => f.startsWith("modeles data/modeles/skeletal.bin"))), await cached(page));
   check("première visite : les textes déjà lus aussi", await until(async () => (await cached(page)).some((f) => f.endsWith("data/desc/skeletal.json"))));
   check("première visite : aucune autre couche téléchargée", !(await cached(page)).some((f) => /(muscular|nervous|models)/.test(f)), await cached(page));
   const cdp = await ctx.newCDPSession(page);
@@ -82,12 +82,12 @@ try {
 
   // ---- Mise en ligne : tout de suite la nouvelle version, sans retélécharger les modèles inchangés.
   site.mode = "ok";
-  const modelHits = site.hits["lite/skeletal.json"];
+  const modelHits = site.hits["data/modeles/skeletal.bin"];
   deploy({ "index.html": (s) => s.replace("<title>", '<title data-v="2">'), "app.js": (s) => s + "\nwindow.v = 2;", "data/facts.json": (s) => s.replace("{", '{"v":2,'), "data/desc/skeletal.json": (s) => s.replace("{", '{"v":2,') });
   await reload(page);
   const versions = () => page.evaluate(async () => [document.querySelector("title").dataset.v, String(window.v), String((await (await fetch("data/facts.json")).json()).v), String((await (await fetch("data/desc/skeletal.json")).json()).v)].join());
   check("mise en ligne : page, code et données nouveaux au premier rechargement", (await versions()) === "2,2,2,2", await versions());
-  check("mise en ligne : modèle inchangé non retéléchargé", site.hits["lite/skeletal.json"] === modelHits, [modelHits, site.hits["lite/skeletal.json"]]);
+  check("mise en ligne : modèle inchangé non retéléchargé", site.hits["data/modeles/skeletal.bin"] === modelHits, [modelHits, site.hits["data/modeles/skeletal.bin"]]);
   check("mise en ligne : l'ancien cache est supprimé", await until(async () => (await snapshots(page)) === 1));
   site.mode = "panne";
   await reload(page);
@@ -96,12 +96,13 @@ try {
   // ---- Un modèle change.
   site.mode = "ok";
   const { createHash } = await import("node:crypto");
-  const model = read("lite/skeletal.json") + " ";
-  deploy({ "lite/skeletal.json": () => model, "data/versions.json": (s) => { const v = JSON.parse(s); v.files["lite/skeletal.json"] = [model.length, createHash("sha256").update(model).digest("hex").slice(0, 16)]; return JSON.stringify(v); } });
+  const model = fs.readFileSync(path.join(ROOT, "data/modeles/skeletal.bin"));
+  model[model.indexOf('"source":"') + 10] ^= 1; // le reste doit rester lisible
+  deploy({ "data/modeles/skeletal.bin": () => model, "data/versions.json": (s) => { const v = JSON.parse(s); v.files["data/modeles/skeletal.bin"] = [model.length, createHash("sha256").update(model).digest("hex").slice(0, 16)]; return JSON.stringify(v); } });
   await reload(page);
-  const length = await page.evaluate(async () => (await (await fetch("lite/skeletal.json")).text()).length);
-  check("modèle modifié : le nouveau est servi", length === model.length, [length, model.length]);
-  check("modèle modifié : l'ancien est supprimé", await until(async () => (await cached(page)).filter((f) => f.includes("lite/skeletal.json")).length === 1), await cached(page));
+  const hash = async (b) => createHash("sha256").update(Buffer.from(b)).digest("hex"), served = await page.evaluate(async () => [...new Uint8Array(await (await fetch("data/modeles/skeletal.bin")).arrayBuffer())]);
+  check("modèle modifié : le nouveau est servi", (await hash(served)) === (await hash(model)), served.length);
+  check("modèle modifié : l'ancien est supprimé", await until(async () => (await cached(page)).filter((f) => f.includes("data/modeles/skeletal.bin")).length === 1), await cached(page));
 
   // ---- Serveur muet : la copie après un court délai. Mise en ligne à moitié faite : l'ancienne version, entière.
   await until(async () => (await snapshots(page)) === 1);

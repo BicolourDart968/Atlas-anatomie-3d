@@ -1,4 +1,4 @@
-// Écrit data/versions.json, lu par sw.js : empreinte et taille des fichiers lourds (models, lite, vendor, draco, data/calculs), taille des données à garder
+// Écrit data/versions.json, lu par sw.js : empreinte et taille des fichiers lourds (models, lite, vendor, draco, data/calculs, data/modeles), taille des données à garder
 // hors ligne. À relancer dès qu'un de ces fichiers change, est ajouté ou retiré, sinon les visiteurs gardent l'ancien modèle.
 //   node outils/versions.mjs            écrit le fichier
 //   node outils/versions.mjs --check    échoue s'il n'est plus à jour (smoke.mjs le vérifie aussi)
@@ -14,7 +14,7 @@ const list = (dir) => fs.readdirSync(path.join(ROOT, dir), { recursive: true, wi
 
 function compute() {
   const files = {}, data = {};
-  for (const f of ["draco", "lite", "models", "vendor", "data/calculs"].flatMap(list)) {
+  for (const f of ["draco", "lite", "models", "vendor", "data/calculs", "data/modeles"].flatMap(list)) {
     let b = fs.readFileSync(path.join(ROOT, f));
     // Fins de ligne de Windows ignorées, comme dans sw.js (heavyHash).
     if (f.endsWith(".js")) b = b.filter((c) => c !== 13);

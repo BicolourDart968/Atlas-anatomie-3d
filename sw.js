@@ -147,7 +147,7 @@ async function tidyUp() {
 // Every file of a quality kept offline, as [path, bytes]. A layer without a light version uses the detailed one, as in app.js.
 function wanted(man, quality) {
   return [...Object.entries(man.files).map(([p, f]) => [p, f[0]]).filter(([p]) =>
-    p.startsWith("data/calculs/") ? p.startsWith("data/calculs/" + quality + "/") : quality === "fluide" ? !(p.startsWith("models/") && man.files["lite/" + p.slice(7)]) : !p.startsWith("lite/")), ...Object.entries(man.data)];
+    p.startsWith("data/calculs/") ? p.startsWith("data/calculs/" + quality + "/") : quality === "fluide" ? !/^(models|lite|draco)\//.test(p) : !/^(lite|data\/modeles)\//.test(p)), ...Object.entries(man.data)];
 }
 
 // ---- Heavy files

@@ -20,7 +20,8 @@ import { readPatches } from "../calculs.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, ".."), OUT = path.join(ROOT, "data", "calculs");
 const QUALITES = ["fluide", "detaille"], COUCHES = ["muscular", "nervous", "arteries", "veins", "fascia"];
-const PAS = 1e-5, SET = 105, SETS = 9 * 9;
+export const SET = 105;
+const PAS = 1e-5, SETS = 9 * 9;
 
 // ---- Ce dont dépend la géométrie.
 const FICHIERS = ["calculs.js", "moteur.js", "outils/moteur.c", "ajouts.js", "data/index.json", "data/ajouts.json", "data/trajets.json", "data/hors-os.json"];
@@ -56,7 +57,7 @@ export function precalculCheck() {
 }
 
 // ---- Codeur, l'inverse de patch dans moteur.c. model : numéro d'un modèle ; seen compte ses 0 et ses 1.
-class Codeur {
+export class Codeur {
   constructor(depart, seen) {
     this.m = depart.slice();
     this.seen = seen;
