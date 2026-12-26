@@ -307,7 +307,7 @@ def index():
         a=nom(en,fr,la)
         for x,c in ((1,'.l'),(-1,'.r')) if z+'.l' in num else ((1,''),): d['landmarks'].append([a,num[z+c],round(x*p[0]/1000,4),round(p[1]/1000+1.6,4),round(p[2]/1000,4)])
     for s in d['systems']:
-        v={'nervous':0,'arteries':1,'veins':1,'heart':1}.get(s['key'])
+        v={'nervous':0,'arteries':1,'veins':1}.get(s['key']) # le cœur n'a rien dans snc-vaisseaux
         if v is not None: q=[(a,b) for a,b in zip(s['files'],s['bytes']) if a<n0]+[(n0+v,TAILLE[v])];s['files'],s['bytes']=[a for a,_ in q],[b for _,b in q]
         s['n']=sum(1 for x in d['structs'] if x[3]==sy.index(s['key']))
     json.dump(d,open(f,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
