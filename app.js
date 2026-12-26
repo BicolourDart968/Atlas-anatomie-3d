@@ -1334,10 +1334,14 @@ vec4 bNoise(vec3 x){vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f),du=6.*f*(1.-f);
   float bFade=(1.-bCart)*(1.-smoothstep(5e-4,1.5e-3,length(fwidth(vWp))));
   vec3 bD=vBa.xyz,bQ=vWp-bD*dot(vWp,bD)*.88;
   float bLong=dot(bD,bD),bSh=vBa.w*bLong,bEp=bLong-bSh;
-  vec4 bG=bNoise(bQ*650.);
-  #ifndef BONE_LITE
-  bG+=.5*bNoise(bQ*1700.+7.);
-  #endif
+  // From afar bFade is zero: the fine grain and the pores have no weight, and are not computed.
+  vec4 bG=vec4(0.);
+  if(bFade>0.){
+    bG=bNoise(bQ*650.);
+    #ifndef BONE_LITE
+    bG+=.5*bNoise(bQ*1700.+7.);
+    #endif
+  }
   vec4 bM=bNoise(vWp*48.+3.);
   vec3 bGr=(bG.yzw-bD*dot(bG.yzw,bD)*.88)*(mix(.05,.24,bRug)+.06*bSh)*bFade+bM.yzw*.06*(1.-bCart);
   vec3 bGv=(viewMatrix*vec4(bGr,0.)).xyz;
@@ -1346,8 +1350,13 @@ vec4 bNoise(vec3 x){vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f),du=6.*f*(1.-f);
   vec3 bTint=mix(vec3(1.),vec3(.95,.87,.72),smoothstep(.4,.8,bL)*.7)*(1.+.05*(bL-.5));
   bTint*=mix(vec3(1.),vec3(.95,.9,.8),.6*bEp)*(1.-.07*bSh*bFade*smoothstep(.6,1.2,bG.x));
   bTint=mix(bTint,bTint*vec3(.9,.82,.66),bCav*.7);
-  vec3 bPc=vWp*700.,bPi=floor(bPc),bPj=vec3(bHash(bPi+3.),bHash(bPi+5.),bHash(bPi+9.))-.5;
-  float bPr=.08+.14*bHash(bPi+13.),bPo=step(.975-.05*bEp,bHash(bPi+11.))*smoothstep(bPr,bPr*.4,length(fract(bPc)-.5-bPj*.5))*bFade;
+  float bPo=0.;
+  vec3 bPc=vWp*700.,bPi=floor(bPc);
+  if(bFade>0.&&bHash(bPi+11.)>=.975-.05*bEp){
+    vec3 bPj=vec3(bHash(bPi+3.),bHash(bPi+5.),bHash(bPi+9.))-.5;
+    float bPr=.08+.14*bHash(bPi+13.);
+    bPo=smoothstep(bPr,bPr*.4,length(fract(bPc)-.5-bPj*.5))*bFade;
+  }
   bTint*=1.-.3*bPo;
   diffuseColor.rgb=mix(mix(diffuseColor.rgb,vec3(.7,.77,.79),.55)*(1.-.2*bCav),diffuseColor.rgb*bTint,1.-bCart);
   #ifdef STANDARD
@@ -1391,7 +1400,7 @@ function boneMat() {
       .replace("#include <aomap_fragment>", "#include <aomap_fragment>" + BONE_AO)
       .replace("#include <opaque_fragment>", BONE_RAKE);
   };
-  m.customProgramCacheKey = () => "bone3";
+  m.customProgramCacheKey = () => "bone4";
   return m;
 }
 function CS(i, t) {
