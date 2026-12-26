@@ -2329,7 +2329,7 @@ function layerReveal(layer) {
   if (layer.state !== "loading" || !layer.on || !layer.gradual || !layer.look || examState.on) return;
   if ((READY.test(layer.key) && !layer.ready) || !layer.files.every((f) => listed.has(f))) return;
   for (let c of chunks)
-    if (c.sys === layer.i && !c.open && !zoneLeft.get(c.sys + ":" + c.zone)) {
+    if (c.sys === layer.i && (!c.open || !layer.group.visible) && !zoneLeft.get(c.sys + ":" + c.zone)) {
       c.open = layer.group.visible = chunksDirty = true;
       requestRender();
     }
@@ -2526,7 +2526,7 @@ function loadModelFile(i, t) {
 }
 function loadLayer(i) {
   if (i.state === "on") return Promise.resolve();
-  if (i.promise) return i.promise;
+  if (i.promise) return layerReveal(i), i.promise; // closed, then asked for again
   i.state = "loading";
   let t = i.bytes.reduce((s, r) => s + r, 0),
     e = i.files.map(() => 0),
