@@ -154,9 +154,11 @@ kbd { font: 500 11px/1 var(--body); padding: 3px 5px; border: 1px solid var(--li
 #sysFilter { display: flex; gap: 6px; padding: 10px; overflow-x: auto; border-bottom: 1px solid var(--line);
   position: sticky; top: 0; background: var(--surface); }
 #sysFilter .chip { min-height: 32px; }
+#sysFilter.browse { position: static; flex-wrap: wrap; gap: 8px; padding: 4px 14px 14px; border: 0; }
+#sysFilter.browse .chip { min-height: 36px; border-color: transparent; }
+#results h3 { font: 600 12.5px/1.2 var(--body); color: var(--text-2); padding: 14px 14px 6px; }
 .res { display: flex; gap: 10px; align-items: baseline; width: 100%; min-height: 44px; text-align: left; background: none;
-  border: 0; border-bottom: 1px solid var(--line); padding: 10px 14px; }
-.res:last-child { border-bottom: 0; }
+  border: 0; padding: 8px 14px; }
 .res small { color: var(--text-2); display: block; font-style: italic; }
 .res .tag { margin-left: auto; color: var(--text-3); font-size: 12px; white-space: nowrap; }
 .hint { padding: 14px; color: var(--text-2); margin: 0; }
