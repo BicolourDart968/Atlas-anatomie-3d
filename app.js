@@ -700,7 +700,7 @@ Object.defineProperty(FX, "pin", {
   get: () => rsPin,
   set: (l) => {
     rsPin = l;
-    rsl = l || 0;
+    rsl = l ?? RS0;
     rsF = [];
     rsP = rsG = rsX = 0;
     rsW = 4;
@@ -776,15 +776,18 @@ var shaderWarmLayer = (key) => {
 //   without the longest tenth, so a hitch of a few frames (a decode, a garbage collection) does nothing; nothing is counted while a layer
 //   loads or is being corrected. Frames follow each other when the one before was drawn too, however long it took: a phone at 8 images
 //   per second is the one that needs this most;
-// - a step down when the mean is over 23.5 ms (under 43 images per second), two at once over 45 ms. If that step does not shorten the frames by 4 %, it is
+// - a step down when the mean is over 18.5 ms (one image in five late on a 60 Hz screen), two at once over 45 ms. If that step does not shorten the frames by 4 %, it is
 //   taken back and none is tried for the next 40 slow windows (rsX): the device is bound by the triangle count, not by the pixels
 //   (or the browser caps the frame rate), and would lose sharpness for nothing;
-// - a step up after rsW windows under 19 ms, twice as many each time, so the level cannot flicker.
+// - a step up after rsW windows under 17.5 ms, twice as many each time, so the level cannot flicker.
+// It used to wait for 23.5 ms: a phone stayed at 41 to 49 images per second, sharp, when the eye follows a turning body better at 60 than it sees
+// a softer picture. The steps are larger than they were, so that each one is seen in the frames, and a touch screen starts on the second.
 // With ?deux-passes the first step down is not the resolution but the depth pass of the shadows (noAo): it draws the whole geometry a second
 // time. A phone slowed by the triangles gains nothing from fewer pixels, and rsStep gave up there with both passes still drawn.
-var RSL = one ? [1, 0.92, 0.85, 0.75, 0.65] : [1, 1, 0.85, 0.75, 0.65],
+var RSL = one ? [1, 0.85, 0.72, 0.6] : [1, 1, 0.85, 0.75, 0.65],
+  RS0 = one && isTouch ? 1 : 0,
   noAo = false,
-  rsl = 0,
+  rsl = RS0,
   rsF = [],
   rsP = 0,
   rsG = 0,
@@ -810,7 +813,7 @@ function rsStep(d) {
       rsX = 40;
     }
     rsP = 0;
-  } else if (m > 23.5) {
+  } else if (m > 18.5) {
     rsG = 0;
     if (rsX) rsX--;
     else if (rsl < RSL.length - 1) {
@@ -818,7 +821,7 @@ function rsStep(d) {
       rsD = Math.min(m > 45 ? 2 : 1, RSL.length - 1 - rsl);
       rsl += rsD;
     }
-  } else if (m < 19 && rsl > 0 && ++rsG >= rsW) {
+  } else if (m < 17.5 && rsl > 0 && ++rsG >= rsW) {
     rsl--;
     rsG = 0;
     rsW *= 2;
