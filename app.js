@@ -376,7 +376,7 @@ addEventListener("keydown", (e) => {
 try {
   if (matchMedia("(pointer:fine)").matches && !localStorage.atlasHint2)
     setTimeout(() => {
-      toast("Clic gauche : tourner · Clic droit ou Maj + glisser : déplacer · Molette, pincer ou + / − : zoomer · R : recentrer", 9000);
+      toast("Glissez pour tourner, molette pour zoomer, clic pour identifier.", 6000);
       localStorage.atlasHint2 = 1;
     }, 5000);
 } catch {}
@@ -2929,7 +2929,7 @@ function updateHiddenChip() {
   let i = structures.reduce((e, n) => e + (n.hidden && (!brainKeep || brainKeep.has(n)) ? 1 : 0), 0),
     t = $("#hiddenChip");
   t.hidden = !i || quizState.on;
-  t.textContent = `${i} masqu\xE9e${i > 1 ? "s" : ""} \xB7 tout r\xE9afficher`;
+  t.textContent = `Tout r\xE9afficher (${i})`;
   $("#tUndo").disabled = !undoStack.length;
   $("#aShowAround").hidden = !lastIsolation || !undoStack.includes(lastIsolation);
   $("#explode").hidden = t.hidden || examState.on || motion.on || !!cut;
