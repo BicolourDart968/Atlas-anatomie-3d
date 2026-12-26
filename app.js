@@ -40,7 +40,7 @@ import {
 } from "./vendor/three.bundle.js";
 import * as leitner from "./leitner.js";
 import * as moteur from "./moteur.js";
-import { FAR_CELL, PLACE, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, packVertices, readModel, readPatches } from "./calculs.js";
+import { FAR_CELL, FAR_THIN, PLACE, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, packVertices, readModel, readPatches } from "./calculs.js";
 import * as ouvriers from "./ouvriers.js";
 
 // ---- Shared helpers and global state: structures, layers, names, selection, undo stack (undoStack), exam state.
@@ -389,6 +389,7 @@ try {
 //    differences.
 // 3. The image is multiplied by the occlusion, blurred 4 x 4 (the size of the sample rotation pattern) between pixels of like depth.
 //    Shadows are warm, not grey. The canvas alpha is kept.
+// In motion: 8 samples, and 4 filtered reads for the blur (the noise that this leaves does not show on a picture that moves).
 // ---- Frame pipeline. Measured on an integrated GPU with the detailed models (3 to 4 million triangles, several per pixel): a pass
 // over the geometry costs about 10 ms whatever its resolution or shader, 4x multisampling 8 ms more (mostly its resolve), and reading
 // the depth of a multisampled target back (a blit) as much as a pass. Drawing depth, then the multisampled scene, left no time: the
@@ -418,6 +419,10 @@ var FX = {
     },
     b: {
       value: 1,
+    },
+    // 1 while the frame is one in motion: the shaders leave out what does not show then.
+    m: {
+      value: 0,
     },
   },
   aoS = null,
@@ -487,17 +492,18 @@ function aoInit() {
       ),
     // Depth is read a quarter of a pixel off centre: when the depth texture is twice the size of this pass, the centre falls on the corner of four texels.
     mA = mk(
-      `uniform sampler2D tD;uniform mat4 pI;uniform vec2 px;uniform float rad,prj,asp;varying vec2 vUv;
+      `uniform sampler2D tD;uniform mat4 pI;uniform vec2 px;uniform float rad,prj,asp,mo;varying vec2 vUv;
 vec3 P3(vec2 u){vec4 p=pI*vec4(u*2.-1.,textureLod(tD,u+px*.25,0.).x*2.-1.,1.);return p.xyz/p.w;}
 void main(){
 if(textureLod(tD,vUv+px*.25,0.).x>=1.){gl_FragColor=vec4(1.);return;}
 vec3 P=P3(vUv),r=P3(vUv+vec2(px.x,0.))-P,l=P-P3(vUv-vec2(px.x,0.)),u=P3(vUv+vec2(0.,px.y))-P,d=P-P3(vUv-vec2(0.,px.y));
 vec3 N=normalize(cross(abs(r.z)<abs(l.z)?r:l,abs(u.z)<abs(d.z)?u:d));
 float rs=min(rad*prj/-P.z,.1),n=fract((mod(gl_FragCoord.x,4.)*5.+mod(gl_FragCoord.y,4.)*7.)/16.),o=0.;
-for(int i=0;i<14;i++){float f=(float(i)+.5)/14.,a=6.2831853*n+float(i)*2.3999632;vec3 v=P3(vUv+vec2(cos(a)/asp,sin(a))*sqrt(f)*rs)-P;float l2=dot(v,v);
+int nS=mo>.5?8:14;float nF=float(nS);for(int i=0;i<nS;i++){float f=(float(i)+.5)/nF,a=6.2831853*n+float(i)*2.3999632;vec3 v=P3(vUv+vec2(cos(a)/asp,sin(a))*sqrt(f)*rs)-P;float l2=dot(v,v);
 o+=max(0.,dot(N,v)*inversesqrt(l2+1e-9)-.12)*max(0.,1.-l2/(rad*rad));}
-gl_FragColor=vec4(vec3(1.-clamp(o/14.*5.,0.,1.)*smoothstep(1.,3.,rs/px.y)),1.);}`,
+gl_FragColor=vec4(vec3(1.-clamp(o/nF*5.,0.,1.)*smoothstep(1.,3.,rs/px.y)),1.);}`,
       {
+        mo: FXU.m,
         tD: {
           value: null,
         },
@@ -518,8 +524,9 @@ gl_FragColor=vec4(vec3(1.-clamp(o/14.*5.,0.,1.)*smoothstep(1.,3.,rs/px.y)),1.);}
         },
       },
     ),
+    // In motion (mo), four reads each between four texels of the occlusion, instead of sixteen.
     bl =
-      "float s=0.,w=0.;for(int j=0;j<4;j++)for(int i=0;i<4;i++){vec2 u=vUv+(vec2(float(i),float(j))-1.5)*px;float k=max(.02,1.-abs((1.-textureLod(tD,u,0.).x)/d0-1.)*25.);s+=textureLod(tA,u,0.).x*k;w+=k;}vec3 o=mix(vec3(.30,.17,.16),vec3(1.),s/w);",
+      "float s=0.,w=0.;int n=mo>.5?2:4;for(int j=0;j<n;j++)for(int i=0;i<n;i++){vec2 u=vUv+(mo>.5?vec2(float(i),float(j))*2.-1.:vec2(float(i),float(j))-1.5)*px;float k=max(.02,1.-abs((1.-textureLod(tD,u,0.).x)/d0-1.)*25.);s+=textureLod(tA,u,0.).x*k;w+=k;}vec3 o=mix(vec3(.30,.17,.16),vec3(1.),s/w);",
     // FXAA 3.11 (T. Lottes), quality variant with a short search, on the encoded colour (cp: its texel). The sub-pixel term is kept low:
     // it is the one that softens texture detail, and the fibres must stay as sharp in motion as at rest.
     fx = `float lm(vec2 u){return dot(textureLod(tC,u,0.).rgb,vec3(.299,.587,.114));}
@@ -540,7 +547,7 @@ float d1=hz?vUv.x-a.x:vUv.y-a.y,d2=hz?b.x-vUv.x:b.y-vUv.y,f=((d1<d2?ea:eb)<0.)!=
 float sp=smoothstep(0.,1.,clamp(abs((2.*(n+s+e+w)+ne+nw+se+sw)/12.-m)/rg,0.,1.));f=max(f,sp*sp*.35);
 return textureLod(tC,vUv+(hz?vec2(0.,f*st):vec2(f*st,0.)),0.);}`,
     mC = mk(
-      "uniform sampler2D tA,tD,tC;uniform vec2 px,cp;uniform float on,aa;varying vec2 vUv;" +
+      "uniform sampler2D tA,tD,tC;uniform vec2 px,cp;uniform float on,aa,mo;varying vec2 vUv;" +
         (one
           ? fx +
             "void main(){float d0=1.-textureLod(tD,vUv,0.).x;vec4 c=aa>.5?fxaa():textureLod(tC,vUv,0.);if(on<.5||d0<=0.){gl_FragColor=c;return;}" +
@@ -550,6 +557,7 @@ return textureLod(tC,vUv+(hz?vec2(0.,f*st):vec2(f*st,0.)),0.);}`,
             bl +
             "float a=textureLod(tC,vUv,0.).a,bm=step(.95,a)*step(a,.995);gl_FragColor=vec4(mix(o,vec3(1.),bm*.65),1.);}"),
       {
+        mo: FXU.m,
         tA: {
           value: A.texture,
         },
@@ -596,6 +604,23 @@ return textureLod(tC,vUv+(hz?vec2(0.,f*st):vec2(f*st,0.)),0.);}`,
     sz: new Vector2(),
   };
 }
+// The fibre textures are read with the anisotropy of the graphics chip (16 on most: up to 16 reads in one on a surface seen at an angle), but
+// with 2 in a frame in motion: the fibres soften a little on the edge of the muscles. It is a setting of the texture, not a shader.
+var fibAni = 0; // the setting in force, 0 until the textures are sent
+function fibSharp(still) {
+  let x = renderer.extensions.get("EXT_texture_filter_anisotropic"),
+    most = renderer.capabilities.getMaxAnisotropy(),
+    n = still ? most : Math.min(2, most);
+  if (!x || n === fibAni) return;
+  let gl = renderer.getContext(),
+    sent = Object.values(fT).map((t) => t.image && renderer.properties.get(t).__webglTexture);
+  if (!sent.every(Boolean)) return;
+  for (let t of sent) {
+    renderer.state.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameterf(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, n);
+  }
+  fibAni = n;
+}
 function aoDraw() {
   FXU.w.value = +FX.wet;
   FXU.b.value = +FX.fas;
@@ -609,6 +634,8 @@ function aoDraw() {
     mo = one && (FX.mot == null ? mot : FX.mot),
     D = mo ? M : R,
     k = mo ? rsc : 1;
+  FXU.m.value = +mo;
+  fibSharp(!mo);
   renderer.getDrawingBufferSize(sz);
   let dw = Math.max(1, one ? Math.round(sz.x * k) : sz.x >> 1),
     dh = Math.max(1, one ? Math.round(sz.y * k) : sz.y >> 1),
@@ -674,7 +701,8 @@ Object.defineProperty(FX, "pin", {
   get: () => rsPin,
   set: (l) => {
     rsPin = l;
-    rsl = l || 0;
+    rsl = l ?? RS0;
+    if (one && l !== null) setResolutionScale(RSL[l]); // at once: FX.draw() does not go through frame
     rsF = [];
     rsP = rsG = rsX = 0;
     rsW = 4;
@@ -751,15 +779,18 @@ var shaderWarmLayer = (key) => {
 //   without the longest tenth, so a hitch of a few frames (a decode, a garbage collection) does nothing; nothing is counted while a layer
 //   loads or is being corrected. Frames follow each other when the one before was drawn too, however long it took: a phone at 8 images
 //   per second is the one that needs this most;
-// - a step down when the mean is over 23.5 ms (under 43 images per second), two at once over 45 ms. If that step does not shorten the frames by 4 %, it is
+// - a step down when the mean is over 18.5 ms (one image in five late on a 60 Hz screen), two at once over 45 ms. If that step does not shorten the frames by 4 %, it is
 //   taken back and none is tried for the next 40 slow windows (rsX): the device is bound by the triangle count, not by the pixels
 //   (or the browser caps the frame rate), and would lose sharpness for nothing;
-// - a step up after rsW windows under 19 ms, twice as many each time, so the level cannot flicker.
+// - a step up after rsW windows under 17.5 ms, twice as many each time, so the level cannot flicker.
+// It used to wait for 23.5 ms: a phone stayed at 41 to 49 images per second, sharp, when the eye follows a turning body better at 60 than it sees
+// a softer picture. The steps are larger than they were, so that each one is seen in the frames, and a touch screen starts on the second.
 // With ?deux-passes the first step down is not the resolution but the depth pass of the shadows (noAo): it draws the whole geometry a second
 // time. A phone slowed by the triangles gains nothing from fewer pixels, and rsStep gave up there with both passes still drawn.
-var RSL = one ? [1, 0.92, 0.85, 0.75, 0.65] : [1, 1, 0.85, 0.75, 0.65],
+var RSL = one ? [1, 0.85, 0.72, 0.6] : [1, 1, 0.85, 0.75, 0.65],
+  RS0 = one && isTouch ? 1 : 0,
   noAo = false,
-  rsl = 0,
+  rsl = RS0,
   rsF = [],
   rsP = 0,
   rsG = 0,
@@ -785,7 +816,7 @@ function rsStep(d) {
       rsX = 40;
     }
     rsP = 0;
-  } else if (m > 23.5) {
+  } else if (m > 18.5) {
     rsG = 0;
     if (rsX) rsX--;
     else if (rsl < RSL.length - 1) {
@@ -793,7 +824,7 @@ function rsStep(d) {
       rsD = Math.min(m > 45 ? 2 : 1, RSL.length - 1 - rsl);
       rsl += rsD;
     }
-  } else if (m < 19 && rsl > 0 && ++rsG >= rsW) {
+  } else if (m < 17.5 && rsl > 0 && ++rsG >= rsW) {
     rsl--;
     rsG = 0;
     rsW *= 2;
@@ -897,6 +928,7 @@ function frame(i) {
     s.el.hidden = Ji.z > 1;
     s.el.style.transform = `translate3d(${(((Ji.x + 1) / 2) * cw).toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(-50%,-50%)`;
   }
+  for (let c of chunks) if (c.far) farCopy(c);
   aoDraw();
 }
 
@@ -948,6 +980,7 @@ vFib.w = float(fibW) * 0.2; vApW = vxBytes(vx.y).w; vObj = transformed;`,
       };
       t.uniforms.fxW = FXU.w;
       t.uniforms.fxB = FXU.b;
+      t.uniforms.fxM = FXU.m;
       t.uniforms.fNor = {
         value: fT.f,
       };
@@ -956,7 +989,7 @@ vFib.w = float(fibW) * 0.2; vApW = vxBytes(vx.y).w; vObj = transformed;`,
           "#include <common>",
           `#include <common>
 uniform sampler2D mAlb, mNor, tAlb, tNor, fNor;
-uniform float fxW, fxB;
+uniform float fxW, fxB, fxM;
 float gCr;
 // Wet flesh, per light (direction L, colour C): small glints on the crests of the bundles (cr), on the shaded normal N, so they break
 // into streaks along the fibres. A broad sheen on the smooth normal of the mesh made the muscle a plastic shell.
@@ -978,6 +1011,19 @@ vec3 fibPert(vec3 N, vec3 q0, vec3 q1, vec2 uv, vec3 m) {
   float d = max(dot(T, T), dot(B, B)), sc = d == 0.0 ? 0.0 : inversesqrt(d);
   return normalize(mat3(T * sc, B * sc, N) * m);
 }
+// The five reads of one plane, with the derivatives of uv: fine normal (mn) and colour (ma), the same 4x coarser (mc, mb), fascicles (fa).
+// far: the fine scale is left out.
+void fibRead(vec2 uv, vec2 dx, vec2 dy, vec2 shift, vec2 S, bool far, out vec4 mn, out vec4 mc, out vec3 ma, out vec3 mb, out vec4 fa) {
+  mc = textureGrad(mNor, uv * 0.25 + shift, dx * 0.25, dy * 0.25);
+  mb = textureGrad(mAlb, uv * 0.25 + shift, dx * 0.25, dy * 0.25).rgb;
+  fa = textureGrad(fNor, uv * S, dx * S, dy * S);
+  mn = vec4(0.5, 0.5, 0.5, 1.0);
+  ma = mb;
+  if (!far) {
+    mn = textureGrad(mNor, uv, dx, dy);
+    ma = textureGrad(mAlb, uv, dx, dy).rgb;
+  }
+}
 vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, sqrt(max(0.0, 1.0 - dot(v, v)))); }`,
         )
         .replace(
@@ -993,6 +1039,8 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
   float fqL = max(length(fq), 1e-6);
   float fwA = fibR ? pow(abs(fq.y) / fqL, 4.0) : 1.0, fwB = fibR ? pow(abs(fq.x) / fqL, 4.0) : 0.0;
   fwB = fwB / (fwA + fwB + 1e-6);
+  // In motion the two planes are blended over a narrow band only: elsewhere one of them is enough (5 reads instead of 10).
+  if (fxM > 0.5) fwB = smoothstep(0.35, 0.65, fwB);
   float fal = fibR ? dot(vObj, vec3(0.3, 0.9, 0.3)) : vFib.x;
   vec2 uvA = vec2(fq.x, fal) / 0.16, uvB = vec2(fq.y, fal) / 0.16 + vec2(0.37, 0.61);
   // 18 texture reads in all, and on a close-up they are most of the frame. Those whose weight is exactly zero are skipped: the second
@@ -1000,16 +1048,20 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
   // the image is the same. Inside a branch the mip level must come from derivatives taken outside it (textureGrad).
   vec2 dxA = dFdx(uvA), dyA = dFdy(uvA), dxB = dFdx(uvB), dyB = dFdy(uvB);
   // Flesh: fine scale (about 19 fibres/cm) plus the same texture 4x coarser, which carries the fibres at normal viewing distance.
-  vec4 mnA = texture2D(mNor, uvA), mcA = texture2D(mNor, uvA * 0.25 + vec2(0.19, 0.43)), mnB = mnA, mcB = mcA;
-  vec3 maA = texture2D(mAlb, uvA).rgb, mbA = texture2D(mAlb, uvA * 0.25 + vec2(0.19, 0.43)).rgb, maB = maA, mbB = mbA;
+  vec4 mnA, mcA, faA, mnB, mcB, faB;
+  vec3 maA, mbA, maB, mbB;
   // Fascicles (fNor: 8 cm across, 16 cm along). Gluteus maximus and deltoid (|w| = 0.4) have the coarsest bundles of the body: 8 mm.
   vec2 fasS = vec2(abs(vFib.w) > 0.3 ? 1.1 : 2.0, 1.0);
-  vec4 faA = texture2D(fNor, uvA * fasS), faB = faA;
-  if (fibR) {
-    mnB = textureGrad(mNor, uvB, dxB, dyB); mcB = textureGrad(mNor, uvB * 0.25 + vec2(0.71, 0.13), dxB * 0.25, dyB * 0.25);
-    maB = textureGrad(mAlb, uvB, dxB, dyB).rgb; mbB = textureGrad(mAlb, uvB * 0.25 + vec2(0.71, 0.13), dxB * 0.25, dyB * 0.25).rgb;
-    faB = textureGrad(fNor, uvB * fasS, dxB * fasS, dyB * fasS);
-  }
+  // In motion, no fine scale once a pixel covers more than 1.1 mm (7 texels): its mip level is nearly flat.
+  bool fibFar = fxM > 0.5 && max(dot(dxA, dxA), dot(dyA, dyA)) > 4.9e-5;
+  if (fxM < 0.5) {
+    mnA = texture2D(mNor, uvA); mcA = texture2D(mNor, uvA * 0.25 + vec2(0.19, 0.43));
+    maA = texture2D(mAlb, uvA).rgb; mbA = texture2D(mAlb, uvA * 0.25 + vec2(0.19, 0.43)).rgb;
+    faA = texture2D(fNor, uvA * fasS);
+  } else if (fwB < 1.0) fibRead(uvA, dxA, dyA, vec2(0.19, 0.43), fasS, fibFar, mnA, mcA, maA, mbA, faA);
+  if (fibR && (fxM < 0.5 || fwB > 0.0)) fibRead(uvB, dxB, dyB, vec2(0.71, 0.13), fasS, fibFar, mnB, mcB, maB, mbB, faB);
+  else { mnB = mnA; mcB = mcA; maB = maA; mbB = mbA; faB = faA; }
+  if (fxM > 0.5 && fwB >= 1.0) { mnA = mnB; mcA = mcB; maA = maB; mbA = mbB; faA = faB; }
   vec3 texM = mix(mix(maA, maB, fwB), mix(mbA, mbB, fwB), 0.45);
   float fibHt = mix(mix(mnA.b, mnB.b, fwB), mix(mcA.b, mcB.b, fwB), 0.35);
   float fasH = mix(faA.b, faB.b, fwB), fasT = mix(faA.g, faB.g, fwB);
@@ -1090,7 +1142,7 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
 #include <opaque_fragment>`,
         );
     }),
-    (i.customProgramCacheKey = () => "fib6"),
+    (i.customProgramCacheKey = () => "fib7"),
     i
   ),
   jh = (i) =>
@@ -1261,10 +1313,97 @@ function rebuildChunkIndex(i) {
 // view moves, a chunk far enough is drawn with the triangles of farIndex (calculs.js, a sixth to a half of them), the still image with all.
 // A chunk has two views: 0 all its triangles, 1 those from afar. Each keeps the triangles of its shown structures: all (attr), or a
 // selection (draw), made when it is first drawn after a change (sig).
+// The view from afar has a geometry of its own (geo), with a copy of its few vertices alone (verts: their numbers in the chunk), made again
+// when the attribute it comes from changes (farCopy): corrections, tendons, exploded view, movements. Its triangles are asked of a worker once the layers shown
+// are loaded (farMake), and only where they serve: on a touch screen.
 // Far enough: a cube of farIndex is under FAR_PIXELS pixels (of the screen, not of the page) at the centre of the chunk. FX.far, for the bench: true, false, or null (by itself).
 var FAR_PIXELS = 5,
+  FAR_JOBS = 4,
   farPin = null,
-  chunkView = (all, attr) => ({ all, attr, draw: null, drawAttr: null, sig: 0, index: attr, count: 1 / 0 });
+  chunkView = (geo, all, verts) => {
+    let attr = new BufferAttribute(all, 1);
+    return { geo, all, verts, attr, draw: null, drawAttr: null, sig: 0, index: attr, count: 1 / 0 };
+  },
+  farSize = (c) => FAR_THIN[layers[c.sys].key] || FAR_CELL,
+  farAsked = [],
+  farBusy = false;
+// A geometry draws its identifier with Math.random, at a moment that depends on the workers: smoke.mjs, which replays Math.random from a seed,
+// would no longer get the same quiz questions. This identifier is not used.
+function farGeometry() {
+  let random = Math.random;
+  Math.random = () => 0;
+  try {
+    return new BufferGeometry();
+  } finally {
+    Math.random = random;
+  }
+}
+async function farMake() {
+  if (farBusy || (!isTouch && farPin === null)) return;
+  farBusy = true;
+  let running = new Set();
+  while (farAsked.length) {
+    // Not while a layer is awaited: its files come first, and the copies cost the page a few milliseconds.
+    while (layers.some((l) => l.on && l.state === "loading")) await new Promise((r) => setTimeout(r, 50));
+    // A few at a time: each one carries a copy of its chunk, and all of them together would take as much memory as the layers.
+    while (running.size >= FAR_JOBS) await Promise.race(running);
+    let c = farAsked.shift(),
+      structs = c.structs.slice(),
+      msg = {
+        pos: c.pos.slice(),
+        vx: c.vx.slice(),
+        index: c.all.slice(),
+        ranges: structs.map((s) => [s.v0, s.v1, s.i0, s.i1]),
+        size: farSize(c),
+      };
+    let job = ouvriers
+      .run("far", msg, { rank: () => 1, transfer: [msg.pos.buffer, msg.vx.buffer, msg.index.buffer] })
+      .then(({ out }) => {
+        c.farRanges = new Map(structs.map((s, k) => [s, out.ranges[k]]));
+        c.views[1] = chunkView(farGeometry(), out.index, out.verts);
+        c.views[1].sig = -2; // to be made
+        farCopy(c);
+      })
+      .catch((e) => console.warn("Vue de loin", e)) // the chunk keeps all its triangles
+      .then(() => running.delete(job));
+    running.add(job);
+    await yieldMain();
+  }
+  farBusy = false;
+}
+// The graphics chip has the copy: the page does not keep its own.
+function farSent() {
+  this.array = null;
+}
+// A graphics context lost (a phone does it to a page in the background) and given back: three.js sends every attribute again, but these have
+// nothing left to send. They are copied again, all of them (frame), and the setting of the fibre textures too.
+canvas.addEventListener("webglcontextrestored", () => {
+  for (let c of chunks) if (c.views[1]) for (let a of Object.values(c.views[1].geo.attributes)) a.from = null;
+  fibAni = 0;
+});
+function farCopy(c) {
+  let { geo, verts } = c.views[1],
+    from = c.geo.attributes,
+    n = verts.length;
+  geo.boundingSphere = c.geo.boundingSphere;
+  for (let k in geo.attributes) if (!from[k]) geo.deleteAttribute(k);
+  for (let k in from) {
+    let a = from[k],
+      b = geo.attributes[k],
+      size = a.itemSize;
+    if (b && b.from === a && b.fromVersion === a.version) continue;
+    let array = new a.array.constructor(n * size);
+    for (let i = 0, o = 0; i < n; i++) for (let j = 0, v = verts[i] * size; j < size; j++) array[o++] = a.array[v++];
+    if (!b || b.itemSize !== size || b.kind !== array.constructor || b.normalized !== a.normalized) {
+      geo.setAttribute(k, (b = new BufferAttribute(array, size, a.normalized)));
+      b.kind = array.constructor;
+      b.onUpload(farSent);
+    } else b.array = array;
+    b.from = a;
+    b.fromVersion = a.version;
+    b.needsUpdate = true;
+  }
+}
 function showView(c) {
   let w = c.views[+c.far];
   if (w.sig !== c.sig) {
@@ -1273,13 +1412,13 @@ function showView(c) {
     w.count = 1 / 0;
     if (!c.structs.every(isShown)) {
       if (!w.draw) {
-        w.draw = new Uint32Array(w.all.length);
+        w.draw = new w.all.constructor(w.all.length);
         w.drawAttr = new BufferAttribute(w.draw, 1);
       }
       let n = 0;
       for (let s of c.structs) {
         if (!isShown(s)) continue;
-        let part = c.far ? w.all.subarray(s.f0, s.f1) : w.all.subarray(s.i0, s.i1);
+        let part = c.far ? w.all.subarray(...c.farRanges.get(s)) : w.all.subarray(s.i0, s.i1);
         w.draw.set(part, n);
         n += part.length;
       }
@@ -1288,22 +1427,24 @@ function showView(c) {
       w.count = n;
     }
   }
-  c.geo.setIndex(w.index);
-  c.geo.setDrawRange(0, w.count);
+  w.geo.setIndex(w.index);
+  w.geo.setDrawRange(0, w.count);
+  c.mesh.geometry = w.geo;
 }
 Object.defineProperty(FX, "far", {
   get: () => farPin,
   set: (v) => {
     farPin = v;
+    farMake();
     farViews(false);
     requestRender();
   },
 });
 function farViews(moving) {
-  let reach = (FAR_CELL * canvas.clientHeight * Lo) / (2 * Math.tan(MathUtils.degToRad(camera.fov) / 2) * FAR_PIXELS);
+  let reach = (canvas.clientHeight * Lo) / (2 * Math.tan(MathUtils.degToRad(camera.fov) / 2) * FAR_PIXELS);
   for (let c of chunks) {
     let b = c.geo.boundingSphere,
-      far = farPin ?? (moving && camera.position.distanceTo(b.center) > reach);
+      far = !!c.views[1] && (farPin ?? (moving && camera.position.distanceTo(b.center) > reach * farSize(c)));
     if (far === c.far) continue;
     c.far = far;
     if (!c.empty) showView(c);
@@ -1392,10 +1533,14 @@ vec4 bNoise(vec3 x){vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f),du=6.*f*(1.-f);
   float bFade=(1.-bCart)*(1.-smoothstep(5e-4,1.5e-3,length(fwidth(vWp))));
   vec3 bD=vBa.xyz,bQ=vWp-bD*dot(vWp,bD)*.88;
   float bLong=dot(bD,bD),bSh=vBa.w*bLong,bEp=bLong-bSh;
-  vec4 bG=bNoise(bQ*650.);
-  #ifndef BONE_LITE
-  bG+=.5*bNoise(bQ*1700.+7.);
-  #endif
+  // From afar bFade is zero: the fine grain and the pores have no weight, and are not computed.
+  vec4 bG=vec4(0.);
+  if(bFade>0.){
+    bG=bNoise(bQ*650.);
+    #ifndef BONE_LITE
+    bG+=.5*bNoise(bQ*1700.+7.);
+    #endif
+  }
   vec4 bM=bNoise(vWp*48.+3.);
   vec3 bGr=(bG.yzw-bD*dot(bG.yzw,bD)*.88)*(mix(.05,.24,bRug)+.06*bSh)*bFade+bM.yzw*.06*(1.-bCart);
   vec3 bGv=(viewMatrix*vec4(bGr,0.)).xyz;
@@ -1404,8 +1549,13 @@ vec4 bNoise(vec3 x){vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f),du=6.*f*(1.-f);
   vec3 bTint=mix(vec3(1.),vec3(.95,.87,.72),smoothstep(.4,.8,bL)*.7)*(1.+.05*(bL-.5));
   bTint*=mix(vec3(1.),vec3(.95,.9,.8),.6*bEp)*(1.-.07*bSh*bFade*smoothstep(.6,1.2,bG.x));
   bTint=mix(bTint,bTint*vec3(.9,.82,.66),bCav*.7);
-  vec3 bPc=vWp*700.,bPi=floor(bPc),bPj=vec3(bHash(bPi+3.),bHash(bPi+5.),bHash(bPi+9.))-.5;
-  float bPr=.08+.14*bHash(bPi+13.),bPo=step(.975-.05*bEp,bHash(bPi+11.))*smoothstep(bPr,bPr*.4,length(fract(bPc)-.5-bPj*.5))*bFade;
+  float bPo=0.;
+  vec3 bPc=vWp*700.,bPi=floor(bPc);
+  if(bFade>0.&&bHash(bPi+11.)>=.975-.05*bEp){
+    vec3 bPj=vec3(bHash(bPi+3.),bHash(bPi+5.),bHash(bPi+9.))-.5;
+    float bPr=.08+.14*bHash(bPi+13.);
+    bPo=smoothstep(bPr,bPr*.4,length(fract(bPc)-.5-bPj*.5))*bFade;
+  }
   bTint*=1.-.3*bPo;
   diffuseColor.rgb=mix(mix(diffuseColor.rgb,vec3(.7,.77,.79),.55)*(1.-.2*bCav),diffuseColor.rgb*bTint,1.-bCart);
   #ifdef STANDARD
@@ -1449,7 +1599,7 @@ function boneMat() {
       .replace("#include <aomap_fragment>", "#include <aomap_fragment>" + BONE_AO)
       .replace("#include <opaque_fragment>", BONE_RAKE);
   };
-  m.customProgramCacheKey = () => "bone4";
+  m.customProgramCacheKey = () => "bone5";
   return m;
 }
 function CS(i, t) {
@@ -2224,13 +2374,12 @@ function tintOf(st) {
     w = vx[(st.v0 * 4 * vx.length) / place.length + 1];
   return [w & 255, (w >> 8) & 255, (w >> 16) & 255];
 }
-function chunkFinish(i, { pos: r, place, vx, full, index: l, ranges, boxes, far, farRanges }) {
+function chunkFinish(i, { pos: r, place, vx, full, index: l, ranges, boxes }) {
   let t = layers[i[0].st.sys],
     ap = full && full.apw,
     f = new Box3();
   i.forEach(({ st: v }, k) => {
     [v.v0, v.v1, v.i0, v.i1] = ranges[k];
-    [v.f0, v.f1] = farRanges[k];
     v.rev = (v.rev || 0) + 1;
     let b = boxes[k];
     if (b) v.box = new Box3(new Vector3(b[0], b[1], b[2]), new Vector3(b[3], b[4], b[5]));
@@ -2239,8 +2388,8 @@ function chunkFinish(i, { pos: r, place, vx, full, index: l, ranges, boxes, far,
   let g = new BufferGeometry();
   g.setAttribute("place", new BufferAttribute(place, 4));
   g.setAttribute("vx", new BufferAttribute(vx, (vx.length * 4) / place.length));
-  let _ = new BufferAttribute(l, 1);
-  g.setIndex(_);
+  let view = chunkView(g, l);
+  g.setIndex(view.attr);
   g.boundingBox = f;
   g.boundingSphere = f.getBoundingSphere(new Sphere());
   let m = t.key === "muscular" || i[0].st.id === "Linea alba" ? materials.muscle : t.key === "skeletal" ? materials.bone : t.key === "fascia" ? materials.fascia : materials.plain,
@@ -2252,7 +2401,7 @@ function chunkFinish(i, { pos: r, place, vx, full, index: l, ranges, boxes, far,
     sys: t.i,
     structs: i.map((v) => v.st),
     all: l,
-    views: [chunkView(l, _), chunkView(far, new BufferAttribute(far, 1))],
+    views: [view, null],
     far: false,
     geo: g,
     mesh: p,
@@ -2282,6 +2431,8 @@ function chunkFinish(i, { pos: r, place, vx, full, index: l, ranges, boxes, far,
   }
   t.group.add(p);
   chunks.push(y);
+  farAsked.push(y);
+  setTimeout(farMake);
   if (RECORD) for (let { st: v } of i) v.raw ||= { pos: r.slice(v.v0 * 3, v.v1 * 3), idx: l.slice(v.i0, v.i1).map((x) => x - v.v0), apw: ap && ap.slice(v.v0, v.v1) };
 }
 // The chunks of a file (lists of structures, as chunkSpec takes them) are put together in pieces of about PIECE vertices by all the workers:
@@ -2299,7 +2450,7 @@ async function chunksMake(lists, order, apart = false) {
     failed = false,
     mesh = (x) => x.parts[0].packed || x.parts[0].geometry,
     items = lists.flatMap((list) => {
-      let c = { list, n: 0, ni: 0, left: list.length, arrays: null, ranges: [], boxes: [], far: [] };
+      let c = { list, n: 0, ni: 0, left: list.length, arrays: null, ranges: [], boxes: [] };
       return list.map((x, k) => {
         let it = { x, c, k, v0: c.n, i0: c.ni, n: 0, taken: false };
         for (let T of x.parts) {
@@ -2370,14 +2521,10 @@ function chunkPlace({ c, k: at, v0, i0 }, out, k) {
   c.index.set(out.index.subarray(d, e), i0);
   c.ranges[at] = [v0, v0 + b - a, i0, i0 + e - d];
   c.boxes[at] = out.boxes[k];
-  c.far[at] = out.far.subarray(...out.farRanges[k]);
   if (--c.left) return;
-  let far = new Uint32Array(c.far.reduce((s, x) => s + x.length, 0)),
-    f = 0,
-    farRanges = c.far.map((x) => (far.set(x, f), [f, (f += x.length)]));
   let { pos, place, vx, ...full } = c.arrays;
-  chunkFinish(c.list, { pos, place, vx, full: out.full ? full : null, index: c.index, ranges: c.ranges, boxes: c.boxes, far, farRanges });
-  c.arrays = c.index = c.far = null;
+  chunkFinish(c.list, { pos, place, vx, full: out.full ? full : null, index: c.index, ranges: c.ranges, boxes: c.boxes });
+  c.arrays = c.index = null;
   let made = chunks.at(-1);
   made.zone = c.list.zone;
   made.mesh.visible = false; // until updateChunks, asked for by layerReveal or by the end of the layer

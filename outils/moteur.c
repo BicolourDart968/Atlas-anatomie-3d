@@ -468,7 +468,7 @@ EXPORT(spread) void spread(const float *P, i32 n, float *s, const float *aw, dou
 // ---- Triangles of the view from afar (farIndex in calculs.js, which says what for): the vertices of a cube, on one side of the surface,
 // are drawn at the place of the one nearest to their mean, and the triangles left without surface go. The order of the sums is part of the
 // result. nor: 3 whole numbers per vertex. out: the triangles; returns their number of indices. tmp: 72 n + 4 << bits(2 n) bytes.
-EXPORT(far) i32 far(const float *P, const i16 *N, i32 n, const u32 *I, i32 ni, u32 v0, double cell, u32 *out, double *tmp) {
+EXPORT(far) i32 far(const float *P, const i16 *N, i32 n, const u32 *I, i32 ni, u32 v0, double cell, double least, u32 *out, double *tmp) {
   double *sum = tmp, *near_ = sum + n * 4, volume = 0, area = 0, ox = P[0], oy = P[1], oz = P[2];
   i32 *cells = (i32 *)(near_ + n), *own = cells + n * 3, *next = own + n, *first = next + n, *best = first + n, *heads = best + n, mask = (1 << bits_((u32)n * 2)) - 1, groups = 0, f = 0;
   for (i32 k = 0; k < ni; k += 3) {
@@ -478,7 +478,7 @@ EXPORT(far) i32 far(const float *P, const i16 *N, i32 n, const u32 *I, i32 ni, u
     area += sqrt_(x * x + y * y + z * z) / 2;
     volume += (ax * x + ay * y + az * z) / 6;
   }
-  double step = max_(0.001, min_(cell, area ? 6 * abs_(volume) / area : 0));
+  double step = max_(least, min_(cell, area ? 6 * abs_(volume) / area : 0));
   for (i32 h = 0; h <= mask; h++) heads[h] = -1;
   for (i32 v = 0; v < n; v++) {
     const float *p = P + v * 3;
