@@ -3,11 +3,11 @@
 // (conditional requests, so little is transferred when nothing changed): if it all comes from one deployment it becomes the current
 // snapshot and the page is served from it; if the network is silent the page gets the last complete snapshot. A page keeps the snapshot
 // it was opened with (state.pins) until it is closed. The other data files (descriptions, reliefs…) join the snapshot when first used.
-// Heavy files (models, lite, vendor, draco) are cached at first use under their content hash, listed in data/versions.json
+// Heavy files (models, lite, vendor, draco, data/calculs) are cached at first use under their content hash, listed in data/versions.json
 // (outils/versions.mjs): a changed file has a new key, an unchanged one survives a deployment.
 // GitHub Pages stamps every file of a deployment with the same Last-Modified, within seconds: sameDeploy() relies on it. Other servers
 // (the local ones) carry no such mark, there a file is trusted as it comes.
-const CORE = ["./", "app.js", "ui.js", "ajouts.js", "leitner.js", "horsligne.js", "data/versions.json", "data/index.json",
+const CORE = ["./", "app.js", "ui.js", "ajouts.js", "leitner.js", "moteur.js", "moteur.wasm", "calculs.js", "ouvriers.js", "horsligne.js", "data/versions.json", "data/index.json",
   "data/attach.json", "data/facts.json", "data/cours.json", "data/ajouts.json"];
 const VERSIONS = "data/versions.json";
 const FIRST_ANSWER = 3000, WHOLE_CORE = 10000, ONE_FILE = 4000; // ms before the cached copy is used
@@ -147,7 +147,7 @@ async function tidyUp() {
 // Every file of a quality kept offline, as [path, bytes]. A layer without a light version uses the detailed one, as in app.js.
 function wanted(man, quality) {
   return [...Object.entries(man.files).map(([p, f]) => [p, f[0]]).filter(([p]) =>
-    quality === "fluide" ? !(p.startsWith("models/") && man.files["lite/" + p.slice(7)]) : !p.startsWith("lite/")), ...Object.entries(man.data)];
+    p.startsWith("data/calculs/") ? p.startsWith("data/calculs/" + quality + "/") : quality === "fluide" ? !(p.startsWith("models/") && man.files["lite/" + p.slice(7)]) : !p.startsWith("lite/")), ...Object.entries(man.data)];
 }
 
 // ---- Heavy files

@@ -1,5 +1,5 @@
 // Correcteur de trajets : replace les nerfs, artères et veines pour que les rapports de rapports-liste.js tiennent, et produit
-// data/trajets.json (lu par app.js au chargement). Outil de développement, à lancer dans la console de l'atlas ouvert avec ?brut
+// data/trajets.json (sans effet tant que node outils/precalcul.mjs n'a pas refait data/calculs ; ?calcul dans l'URL pour voir avant). Outil de développement, à lancer dans la console de l'atlas ouvert avec ?brut
 // (sans les trajets déjà enregistrés) en qualité détaillée, soit http://localhost:8765/?brut#detaille :
 //   let r = await import('./outils/rapports.js'), t = await import('./outils/trajets.js'); await r.couches();
 //   let x = await t.trajets(); console.table(x.bilan); console.log(x.journal)      // 2 à 3 minutes ; window.TPROG donne l'avancement

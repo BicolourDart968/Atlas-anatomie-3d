@@ -1,7 +1,7 @@
 // Géométrie de l'atlas hors du navigateur, pour poser les ajouts (outils/ajouts/LISEZMOI.md).
 // La géométrie finale (recalages d'app.js et data/trajets.json appliqués, sans aucun ajout) est relevée une fois avec Playwright, environ
 // une minute par qualité, et gardée dans outils/captures/geo-<qualité>-<clé>.bin ; les questions se posent ensuite dans Node, en une seconde.
-// Le relevé se refait seul quand app.js, index.json ou trajets.json changent. Coordonnées en millimètres : x > 0 = gauche du sujet,
+// Le relevé se refait seul quand app.js, calculs.js, moteur.js, moteur.wasm, index.json ou trajets.json changent. Coordonnées en millimètres : x > 0 = gauche du sujet,
 // y = haut, z > 0 = avant.
 //   node outils/ajouts-geo.mjs cherche <mots>              structures et groupes dont le nom (anglais, français, latin) contient ces mots
 //   node outils/ajouts-geo.mjs structure "<id>"            boîte, centre, sections de 10 en 10 mm ; ligne centrale d'un nerf ou vaisseau
@@ -142,7 +142,7 @@ async function relever(qualite, fichier) {
 export async function charger(qualite = "detaille", source = regions()) {
   // La section des ajouts d'app.js ne change pas la géométrie d'origine : la retoucher ne périme pas le relevé.
   const texte = (f) => fs.readFileSync(path.join(ROOT, f), "utf8").replace(/\r/g, "").replace(/\/\/ ---- Added structures[^]*?(?=\n\/\/ ---- )/, "");
-  const cle = createHash("sha1").update(["app.js", "data/index.json", "data/trajets.json", "data/hors-os.json"].map(texte).join()).digest("hex");
+  const cle = createHash("sha1").update(["app.js", "calculs.js", "moteur.js", "moteur.wasm", "data/index.json", "data/trajets.json", "data/hors-os.json"].map(texte).join()).digest("hex");
   const fichier = path.join(CAPTURES, `geo-${qualite}-${cle.slice(0, 8)}.bin`);
   if (!fs.existsSync(fichier)) await relever(qualite, fichier);
   const ouvrir = () => {

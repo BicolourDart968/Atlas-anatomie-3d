@@ -15,7 +15,7 @@ ensuite comme les autres structures : couche, recherche, fiche, masquage, groupe
 5. `node outils/ajouts-voir.mjs <région> <mot>` et **regarder** les images : une mesure juste ne garantit pas une forme juste.
 6. `node outils/ajouts.mjs --verifie <région>`, puis commit de la seule source de la région.
 
-`data/ajouts.json` est un fichier produit : une seule personne le refait (`node outils/ajouts.mjs`, puis `node outils/themes.cjs` pour les
+`data/ajouts.json` est un fichier produit : une seule personne le refait (`node outils/ajouts.mjs`, puis `node outils/precalcul.mjs` et `node outils/themes.cjs` pour les
 chapitres de quiz), une fois toutes les régions finies. Chaque région se travaille et se regarde sans lui.
 
 ## Format

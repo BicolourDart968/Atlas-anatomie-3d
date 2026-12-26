@@ -1,17 +1,21 @@
 # Atlas d'anatomie 3D — notes pour les agents
 
-Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape de build), utilisé surtout sur téléphone pour réviser.
+Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à construire pour le publier), utilisé surtout sur téléphone pour réviser.
 
 ## Architecture
 
 | Chemin | Rôle |
 |---|---|
-| `index.html` | Tout le HTML et le CSS. Les panneaux (`#sheet`, `#quiz`, `#exam`, `#quizMenu`, `#motion`, `#progress`, `#mastery`…) existent dès le départ, `app.js` les remplit et bascule `hidden`. |
+| `index.html` | Tout le HTML et le CSS. Le script en tête choisit la qualité (`window.atlasQuality`) et demande d'un coup les fichiers de la première image : y ajouter tout nouveau fichier lu au démarrage. Les panneaux (`#sheet`, `#quiz`, `#exam`, `#quizMenu`, `#motion`, `#progress`, `#mastery`…) existent dès le départ, `app.js` les remplit et bascule `hidden`. |
 | `app.js` | Le code de l'atlas, un seul module formaté (Prettier, largeur 140), découpé en blocs `// ---- Section`. Importe three.js depuis `vendor/`. |
 | `ui.js` | Coquille d'interface : bascule Explorer / Quiz / Examen / Mouvement (`body[data-mode]`, `motion` verrouillé pendant l'examen), menus, vues, raccourcis, regroupement des couches. Ne remplace jamais les handlers d'`app.js` : lit le DOM et clique sur ses boutons. |
 | `ajouts.js` | Structures ajoutées : `mergeIndex` (les ajoute à l'index), `buildMesh` (points de passage → maillage). Module partagé par le site et les outils. |
 | `leitner.js` | Répétition espacée, fonctions pures sans DOM ni stockage : carte `[boîte, jour dû]`, `answerCard`, `dueNames`, `requeue`, `parse`, `serialize`, `merge`. |
-| `sw.js` | Service worker. Un cache par version mise en ligne pour le code et les données (liste `CORE`, à compléter pour tout nouveau module .js ou fichier lu au démarrage) ; modèles en cache sous leur empreinte ; jamais de mélange de versions. |
+| `moteur.js`, `moteur.wasm` | Boucles de géométrie en C compilé (WebAssembly) : mise en place des sommets, normales, fibres, poids des tendons, passes de `p1Push`, `p4Move`. `moteur.js` ne fait que passer les tableaux ; source : `outils/moteur.c`. `main` attend `moteur.start()`. |
+| `calculs.js` | Géométrie sans page ni three.js : assemblage d'un chunk (`assemble`), fibres (`PS`), corrections anatomiques (`p1Fix`, `p2Fix`), fascias et nerfs générés (`p2Gen`, `p3Gen`), tendons ; et le dessin des textures de fibres (`fibres`, demandé par `fibDraw`). Le même fichier tourne dans les workers et, s'ils ne démarrent pas, dans la page. Une tâche (`jobs`) ne voit que les tableaux qu'on lui donne. |
+| `data/calculs/<qualité>/<couche>.bin` | Corrections, poids des tendons et fascias générés, calculés d'avance par `outils/precalcul.mjs` et décodés en C (`patch` de `moteur.c`) pendant l'assemblage. Fichiers produits, jamais modifiés à la main. S'il en manque un, l'atlas fait les calculs lui-même. |
+| `ouvriers.js` | Le groupe de workers : un par cœur moins un, créés à la demande, arrêtés après 15 s sans travail. `run(tâche, données, {transfer, shared, rank, on})`. `?fils=N` dans l'URL fixe leur nombre (0 : tout dans la page). |
+| `sw.js` | Service worker. Un cache par version mise en ligne pour le code et les données (liste `CORE`, à compléter pour tout nouveau module .js, .wasm ou fichier lu au démarrage) ; modèles en cache sous leur empreinte ; jamais de mélange de versions. |
 | `horsligne.js` | Enregistre `sw.js` (https ou localhost), bouton « Garder l'atlas hors ligne », bandeau de nouvelle version. `app.js` ne le connaît pas. |
 | `manifest.webmanifest`, `icones/` | Installation comme application ; icônes dessinées par `outils/icones.py`. |
 | `vendor/three.bundle.js` | three.js r170 + OrbitControls, GLTFLoader, DRACOLoader, three-mesh-bvh, minifiés tels que sortis d'esbuild. Ne pas modifier ni remplacer ; `app.js` importe ses classes sous des alias lisibles (`C as Vector3`…). |
@@ -40,8 +44,10 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 
 ## Fonctions clés (cherchez le nom, les sections `// ----` donnent le plan)
 
-- Chargement : `main`, `loadLayer`, `setLayer(layer, on)`, `loadModelFile`, `ingestModel`, `buildChunk`.
-- Rendu : `frame` (boucle, rend seulement si `needsRender` ; `requestRender()` le demande), `updateChunks`, `aoDraw` (AO + FXAA), `setResolutionScale`.
+- Chargement : `main`, `loadLayer`, `setLayer(layer, on)`, `loadModelFile`, `ingestModel` (assemblage dans les workers), `buildChunk` (dans la page), `chunkSpec`, `chunkFinish`.
+- Corrections prêtes : `readyLoad` (lit `data/calculs`, d'où `layer.ready`), `readyBuild` (maillages donnés entiers). `?calcul` dans l'URL les ignore et refait tout ; `?brut`, `?avant-os` et `?ajouts=` aussi.
+- Corrections calculées (outil, ou fichier manquant) : `applyPhase1AnatomicalFixes` les met en file (`fixAdd` : structures lues, structures écrites), `fixPump` lance ensemble celles qui ne se gênent pas et garde l'ordre des autres. Une correction nouvelle déclare tout ce qu'elle lit (`refs`, `anchors`, `opt`) et écrit (`id`, `cuts`), sinon le résultat dépend du hasard. Tendons : `tendonRounds`.
+- Rendu : `frame` (boucle, rend seulement si `needsRender` ; `requestRender()` le demande), `updateChunks`, `aoDraw` (AO + FXAA), `setResolutionScale`. Au tactile, `noAo` coupe la passe d'ombres en mouvement si le téléphone ne suit pas, avant de baisser la netteté (`RSL`).
 - Matériaux : `materials` (`bone`, `muscle`, `plain`, `fascia`), `withFibreShader`, `boneMat`, `highlightMaterial`, `xrayMaterial`.
 - Caméra : `flyTo`, `frameStructures(st | [st])`, `frameWholeBody`, `camGo`.
 - Sélection : `selectStructure(st, {focus, hit})`, `deselect`, `setHighlight`, `fillSheet`, `pickStructure` (tap), `isShown` / `isGhosted` / `isPickable`.
@@ -58,7 +64,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 - Mouvement (section `// ---- Motion mode`) : `enterMotion`, `leaveMotion`, `motionSelect`, `motionBuild`, `motionSeek`, `motionIntersect`, `motionSegments`, `motionSkin`, `motionMenuBuild` (menu replié par région), `motionRolesOf`. Quiz Mouvements : `motionQuizStart` (score dans `quizState`).
 - Structures ajoutées (`// ---- Added structures`) : `addedMerge`, `addedBuild`, `addedColor`. `?ajouts=cou,tronc` dans l'URL lit les sources de ces régions, `?ajouts=` n'en charge aucune.
 - Vue éclatée : `explodeSet(k)` (curseur « Écarter » sous le compteur de masqués ; remis à 0 dès qu'on masque ou réaffiche, pas de sélection au tap tant que k > 0).
-- Neuroanatomie : `toggleBrain`, `leaveBrain`, `brainKeep` (filtre de `isShown`). Lobes : `lobeSet(lobes, côtés, en place)`, `lobeList`, `LOBE_OF` (sillons entre deux lobes).
+- Neuroanatomie : `toggleBrain`, `leaveBrain`, `brainKeep` (filtre de `isShown`). Lobes (mode cerveau, ou dès que le système nerveux est affiché avec le reste : `lobeReady` ; « Ouvrir le crâne » : `skullList`) : `lobeSet(lobes, côtés, en place)`, `lobeList`, `LOBE_OF` (sillons entre deux lobes).
 - Étude du SNC (dans le mode cerveau) : `studyOpen(thème)`, `studyShow(ensemble)`, `studyNear(i)` (structure et voisines), `neuroSheet` (rapports dans la fiche) ; textes et thèmes dans `data/neuro.json` (liens `[nom anglais|texte]`), voisines dans `data/neuro-voisins.json` (généré par `outils/snc/voisins.py`). Coupes : `cutOpen(axe, position)`, `cutDraw` (section remplie, refaite par `updateChunks`), `cutPick`, `cutClose`.
 - Structures reconstruites (`atlasIndex.snc.structs <= i.i < atlasIndex.snc.end` ; les structures d'`ajouts.json` viennent après) : `data/snc.json`, `data/snc-vaisseaux.json` et la fin de `data/index.json`, écrits par `outils/snc/generer.py` ; relancer ensuite `voisins.py`.
 - `window.atlas` expose de quoi tester depuis la console ou Playwright (`S`, `SYS`, `select`, `setSystem`, `startQuiz`, `startExam`, `quiz`, `review`, `cases`, `camera`, `controls`, `motion` {`ready`, `state`, `enter`, `leave`, `select`, `seek` (met en pause)}…).
@@ -67,12 +73,14 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (pas d'étape 
 
 - Texte d'interface en **français** ; commentaires du code en **anglais**, un bloc `// ----` d'en-tête par ajout, noms parlants.
 - **Téléphone d'abord** : la qualité Fluide doit rester fluide sur un téléphone moyen. Ne pas charger de couche inutile ; mesurer le temps d'image avant/après (le test le fait).
-- Pas d'étape de build, pas de dépendance chargée par le site : il est servi tel quel.
+- **Langage compilé permis là où il y gagne** (décision de Maxime, décembre 2026) : une boucle de calcul lourde peut être écrite en C dans `outils/moteur.c` et livrée compilée dans `moteur.wasm`. Conditions : gain mesuré avec `profil.mjs`, géométrie inchangée (`geometrie.mjs --compare`), `moteur.wasm` commité avec sa source (`smoke.mjs` échoue si l'un ne vient pas de l'autre), pas de SIMD (Safari avant 16.4), pas de copie de secours en JavaScript. L'interface, les quiz et ce qui touche au DOM ou à three.js restent en JavaScript.
+- Hors de ce fichier compilé, pas d'étape de build, et pas de dépendance chargée par le site : il est servi tel quel.
 - Ne pas toucher à `models/` ni `lite/`. Un prétraitement se fait à l'exécution (avec cache) ou par un outil de `outils/` qui écrit un JSON léger dans `data/`.
 - Garder l'attribution des licences (BodyParts3D CC BY-SA 2.1 JP, Z-Anatomy CC BY-SA 4.0, Wikipédia CC BY-SA) dans `index.html` et le README.
 - `ui.js` ne remplace pas les handlers d'`app.js`.
 - Ne pas ajouter d'appel à `Math.random` dans les quiz existants : leurs questions changeraient avec la graine de `smoke.mjs`.
 - Après tout changement dans `models/`, `lite/`, `vendor/` ou `draco/`, ou tout fichier ajouté ou retiré dans `data/` : `node outils/versions.mjs`, puis commiter `data/versions.json` (`smoke.mjs` échoue sinon).
+- Après tout changement de la géométrie (`calculs.js`, `moteur.js`, `outils/moteur.c`, `ajouts.js`, modèles, `data/index.json`, `ajouts.json`, `trajets.json`, `hors-os.json`, ou une des fonctions et constantes d'`app.js` listées dans `outils/precalcul.mjs`) : `node outils/precalcul.mjs`, puis commiter `data/calculs/` et `data/versions.json` (`smoke.mjs` échoue sinon).
 - Un nom anglais changé dans `index.json` : relancer `node outils/cas.mjs <dossier>`, qui vérifie chaque nom.
 - Un commit par changement, réversible seul.
 
@@ -82,6 +90,7 @@ Lire `outils/ajouts/LISEZMOI.md`. Modifier `outils/ajouts/<région>.json` (`basm
 node outils/ajouts-mesure.mjs <région>   # mesure contre la géométrie, les deux côtés, les deux qualités
 node outils/ajouts-voir.mjs <région> <mot>   # captures à regarder
 node outils/ajouts.mjs                   # refait data/ajouts.json
+node outils/precalcul.mjs                # refait data/calculs (sinon l'ajout n'a pas ses corrections)
 node outils/themes.cjs                   # refait les chapitres Synthèse de data/cours.json
 node outils/ajouts-test.mjs              # recherche, fiche, isolement, groupe, quiz, coût
 ```
@@ -109,6 +118,24 @@ Il sert le dépôt sur un port libre, ouvre l'atlas en 390×844 (téléphone, Fl
 node outils/leitner.test.mjs   # règles de la répétition espacée
 node outils/hors-ligne.mjs     # après tout changement de sw.js ou horsligne.js (jusqu'à 4 minutes)
 ```
+
+Moteur compilé, après tout changement de `outils/moteur.c` (Zig 0.17, archive à décompresser depuis https://ziglang.org/download, rien à installer) :
+
+```
+ZIG=chemin/zig.exe node outils/moteur.mjs     # refait moteur.wasm ; --check : est-il à jour ?
+```
+
+Performance (carte graphique réelle, pas SwiftShader) :
+
+```
+node outils/profil.mjs <nom> [--detaille] [--cpu 4]            # temps par phase (environ 1 minute) ; --couches : chaque couche seule
+node outils/profil-page.mjs <nom>…                             # flame graph : outils/captures/flamegraph.html
+node outils/geometrie.mjs <nom> [--detaille]                   # géométrie finale de chaque structure ; ORDRE=arteries,muscular… change l'ordre, FILS=0 : sans worker
+node outils/precalcul.mjs                                      # refait data/calculs, 25 s ; --check : est-il à jour ?
+node outils/geometrie.mjs --compare avant apres                # doit dire « identique » après une optimisation. CALCUL=1 aux deux relevés : le calcul lui-même ; sans : les fichiers, arrondis à 10 µm
+```
+
+Règles tenues par le code : assemblage, corrections et tendons se font dans les workers (`ouvriers.js`), la page rend la main toutes les 10 ms (`ingestModel`) ; corrections et poids des tendons partent une fois la couche complète, donc le résultat ne dépend pas de l'ordre d'arrivée des fichiers d'une couche, ni de celui des couches (`p4All` : corrections, puis trajets, puis fascias) ; les arbres de toucher (`bvWarm`) ne sont faits que pour les couches affichées ; les shaders sont demandés avant leur première image (`shaderWarm`) : un nouveau `#define` ou plan de coupe doit y être ajouté.
 
 Mouvements :
 

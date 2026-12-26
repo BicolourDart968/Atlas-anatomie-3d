@@ -11,6 +11,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { checkVersions } from "./versions.mjs";
+import { moteurCheck } from "./moteur.mjs";
+import { precalculCheck } from "./precalcul.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "outils", "captures");
@@ -62,7 +64,7 @@ async function run(dir) {
   const base = `http://127.0.0.1:${srv.address().port}/`;
   const browser = await chromium.launch({ args: browserArgs });
   // Sans service worker (hors-ligne.mjs le teste), mais avec la liste d'empreintes dont il dépend.
-  const errors = [checkVersions()].filter(Boolean), frames = {};
+  const errors = [checkVersions(), moteurCheck(), precalculCheck()].filter(Boolean), frames = {};
   const runs = [["tel", { width: 390, height: 844 }, "fluide", true], ["bureau", { width: 1440, height: 900 }, "fluide", false]];
   if (args.includes("--detaille")) runs.push(["bureau-detaille", { width: 1440, height: 900 }, "detaille", false]);
   // --tel : seulement la passe téléphone (plus rapide, pour itérer).
@@ -195,6 +197,27 @@ async function run(dir) {
     if (!(await page.$('#sheetBody .link:text-is("Thalamus")'))) errors.push(`${name}: la coupe CF3 ne traverse pas le thalamus`);
     await page.click("#tBrain");
     await shot("8-retour");
+    // Les muscles ont leur couleur : une texture absente les rend noirs sans aucune erreur console.
+    const rouge = await page.evaluate(() => {
+      window.atlas.fx.draw();
+      const g = window.atlas.renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, d = new Uint8Array(w * h * 4);
+      g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, d);
+      let n = 0;
+      for (let k = 0; k < d.length; k += 4) if (d[k] > 90 && d[k] > 1.6 * d[k + 1]) n++;
+      return (100 * n) / (w * h);
+    });
+    if (rouge < 10) errors.push(`${name}: muscles sans leur couleur (${rouge.toFixed(1)} % de pixels rouges)`);
+    // Lobes avec le corps entier : crâne ouvert, un lobe retiré, puis tout remis.
+    await page.evaluate(() => window.atlas.setSystem(window.atlas.SYS.find((s) => s.key === "nervous"), true));
+    await page.click("#tLobes");
+    await page.click("#lobeSkull");
+    await page.click('#lobeGrid [data-l="F"][data-side="1"]');
+    await shot("8-lobes-corps-entier");
+    if (await page.evaluate(() => { const s = (i) => window.atlas.S.find((x) => x.id === i).hidden; return !s("Superior frontal gyrus.l") || s("Superior frontal gyrus.r") || !s("Frontal bone") || s("Sphenoid bone"); })) errors.push(`${name}: « Lobes » avec le corps entier n'a pas retiré la voûte et le lobe frontal gauche`);
+    await page.click('#lobeGrid [data-l="F"][data-side="1"]');
+    await page.click("#lobeSkull");
+    await page.click("#tLobes");
+    await page.evaluate(() => window.atlas.setSystem(window.atlas.SYS.find((s) => s.key === "nervous"), false));
 
     // Mode Mouvement, s'il existe : chaque mouvement à 0, 50 et 100 % de sa chronologie, la carte d'un muscle, le temps d'image en lecture.
     if (await page.$("#mMotion")) {

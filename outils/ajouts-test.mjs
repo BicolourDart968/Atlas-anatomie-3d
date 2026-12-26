@@ -103,10 +103,11 @@ try {
     if (!vu) mal("le quiz ne demande aucun ajout");
   }
 
-  // ---- Coût. Construction seule (mesurée dans la page), puis chargement des couches concernées et temps d'image, avec et sans ajouts.
+  // ---- Coût. Construction seule (mesurée dans la page), puis chargement des couches concernées et temps d'image, avec et sans ajouts
+  // (corrections calculées dans la page des deux côtés).
   if (!o.rapide) {
     const temps = {};
-    for (const [nom, requete] of [["avec", region ? "?ajouts=" + region : ""], ["sans", "?ajouts="], ["avec", region ? "?ajouts=" + region : ""], ["sans", "?ajouts="]]) {
+    for (const [nom, requete] of [["avec", region ? "?ajouts=" + region : "?calcul"], ["sans", "?ajouts="], ["avec", region ? "?ajouts=" + region : "?calcul"], ["sans", "?ajouts="]]) {
       const page = await ouvrir(requete);
       const t = await page.evaluate(async (K) => {
         const t0 = performance.now();

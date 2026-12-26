@@ -39,6 +39,9 @@ import {
   yt as Matrix4,
 } from "./vendor/three.bundle.js";
 import * as leitner from "./leitner.js";
+import * as moteur from "./moteur.js";
+import { assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, readPatches } from "./calculs.js";
+import * as ouvriers from "./ouvriers.js";
 
 // ---- Shared helpers and global state: structures, layers, names, selection, undo stack (undoStack), exam state.
 var $ = (i) => document.querySelector(i),
@@ -129,18 +132,8 @@ var $ = (i) => document.querySelector(i),
   THIN_LAYERS = new Set(["arteries", "veins", "nervous", "lymphoid"]);
 
 // ---- Quality (Fluide = lite/, Détaillée = models/), renderer, scene, camera, lights and orbit controls.
-function pickQuality() {
-  let i = location.hash.replace("#", "");
-  if (i === "fluide" || i === "detaille") return i;
-  try {
-    let n = localStorage.getItem("atlas-qualite");
-    if (n === "fluide" || n === "detaille") return n;
-  } catch {}
-  let t = matchMedia("(pointer: coarse)").matches || Math.min(innerWidth, innerHeight) < 700,
-    e = navigator.deviceMemory && navigator.deviceMemory <= 4;
-  return t || e ? "fluide" : "detaille";
-}
-var quality = pickQuality(),
+// index.html chooses the quality, before anything loads: it already asks for the skeleton of that quality.
+var quality = window.atlasQuality,
   isLite = quality === "fluide",
   gS = /^(skeletal|muscular|cardiovascular|nervous|joints|visceral)/,
   canvas = $("#view"),
@@ -408,7 +401,7 @@ try {
 //   The adaptive resolution (rsc, see Pm) shrinks this target only, the quad upscales.
 // Touch devices keep the older way, which tile-based GPUs handle well (nothing multisampled to store and resolve): depth in a pass of
 // its own at half resolution (R), the scene straight to the antialiased canvas, the quad blended over it. There the shadows are
-// dropped below 85 % resolution: they cost a whole pass.
+// dropped in motion, before any resolution, on a phone that cannot follow (noAo, see RSL): they cost a whole pass.
 // For the bench: FX.draw() draws one frame, FX.mot forces the motion (true) or still (false) variant, FX.aa = false leaves the
 // motion frame unsmoothed, FX.st is [adaptive resolution level (index in RSL), last frame drawn as motion].
 var FX = {
@@ -603,7 +596,7 @@ return textureLod(tC,vUv+(hz?vec2(0.,f*st):vec2(f*st,0.)),0.);}`,
 function aoDraw() {
   FXU.w.value = +FX.wet;
   FXU.b.value = +FX.fas;
-  let ao = FX.ao && (one || rsc > 0.8);
+  let ao = FX.ao && !noAo;
   if (!one && !ao) {
     renderer.render(scene, camera);
     return;
@@ -674,6 +667,70 @@ FX.draw = aoDraw;
 Object.defineProperty(FX, "st", {
   get: () => [rsl, mot],
 });
+// ---- Shaders compiled ahead. The first frame that uses a shader waits for its compilation (0.2 to 0.9 s of frozen page). shaderWarm asks
+// for the programs before they are needed, while a file downloads, and resolves once the driver has them. A program belongs to a material
+// and to the state it is drawn in: define of the motion mode, number of clipping planes (three.js keeps it from the last render, hence
+// the empty one; it recompiles the shadow passes too), side, target. That state is set, the programs asked for on a mesh of one triangle, and everything is put back; the
+// material keeps both programs.
+var warmScene = new Scene(),
+  warmMeshes = new Group(),
+  warmTarget = new WebGLRenderTarget(1, 1),
+  warmDone = new Map(),
+  warmGeo = null;
+function shaderWarm(key, list, { motion = false, planes = [] } = {}) {
+  if (warmDone.has(key)) return warmDone.get(key);
+  if (!aoS) aoS = aoInit();
+  if (!warmGeo) {
+    warmGeo = new BufferGeometry();
+    for (let [k, n] of Object.entries({ position: 3, normal: 3, color: 3, fib: 4, apw: 1, bo: 3, ba: 4, mvw: 4 }))
+      warmGeo.setAttribute(k, new BufferAttribute(new Float32Array(3 * n), n));
+  }
+  let old = new Set(renderer.info.programs),
+    clip = renderer.clippingPlanes,
+    clear = renderer.autoClear,
+    target = renderer.getRenderTarget(),
+    mats = [...list, ...(one ? [] : [aoS.dm]), ...(planes.length ? [aoS.mA, aoS.mC] : [])].map((m) => [m, m.defines, m.side]);
+  try {
+    renderer.clippingPlanes = planes;
+    renderer.autoClear = false;
+    renderer.setRenderTarget(warmTarget);
+    renderer.render(warmScene, camera);
+    for (let [m] of mats) {
+      if (motion) m.defines = { ...(m.defines || {}), MOTION: "" };
+      if (m === materials.bone || m === materials.muscle) m.side = planes.length ? DoubleSide : FrontSide;
+      m.needsUpdate = true;
+      renderer.setRenderTarget(m === aoS.dm ? aoS.R : m === aoS.mA ? aoS.A : one && m !== aoS.mC ? aoS.M : null);
+      warmMeshes.clear();
+      warmMeshes.add(new Mesh(warmGeo, m));
+      renderer.compile(warmMeshes, camera, m === aoS.mA || m === aoS.mC ? warmScene : scene); // the shadow passes are drawn without lights
+    }
+  } catch (e) {
+    console.error("Shaders", e);
+  }
+  for (let [m, d, s] of mats) {
+    m.defines = d;
+    m.side = s;
+    m.needsUpdate = true;
+  }
+  warmMeshes.clear();
+  renderer.clippingPlanes = clip;
+  renderer.autoClear = clear;
+  renderer.setRenderTarget(target);
+  requestRender();
+  let left = renderer.info.programs.filter((p) => !old.has(p)),
+    end = performance.now() + 5000,
+    done = new Promise((ok) => {
+      let look = () => ((left = left.filter((p) => !p.isReady())).length && performance.now() < end ? setTimeout(look, 20) : ok());
+      look();
+    });
+  warmDone.set(key, done);
+  return done;
+}
+var shaderWarmLayer = (key) => {
+  let k = { skeletal: "bone", muscular: "muscle", fascia: "fascia" }[key] || "plain";
+  return shaderWarm(k, k === "bone" ? [materials.bone, highlightMaterial] : [materials[k]]);
+};
+
 // ---- Adaptive resolution. A device that cannot hold the frame rate during a gesture draws fewer pixels (rsc: the motion target
 // shrinks, or the canvas on touch devices); still frames are always at full resolution. In small steps (RSL), and only on evidence:
 // - frames are judged in windows of 30 in a row within one gesture, by their mean interval without the 3 longest, so a hitch of a
@@ -682,7 +739,10 @@ Object.defineProperty(FX, "st", {
 //   taken back and none is tried for the next 40 slow windows (rsX): the device is bound by the triangle count, not by the pixels
 //   (or the browser caps the frame rate), and would lose sharpness for nothing;
 // - a step up after rsW windows under 19 ms, twice as many each time, so the level cannot flicker.
-var RSL = [1, 0.92, 0.85, 0.75, 0.65],
+// On touch devices the first step down is not the resolution but the depth pass of the shadows (noAo): it draws the whole geometry a second
+// time. A phone slowed by the triangles gains nothing from fewer pixels, and rsStep gave up there with both passes still drawn.
+var RSL = one ? [1, 0.92, 0.85, 0.75, 0.65] : [1, 1, 0.85, 0.75, 0.65],
+  noAo = false,
   rsl = 0,
   rsF = [],
   rsP = 0,
@@ -763,8 +823,9 @@ function frame(i) {
     chunksDirty && (updateChunks(), (needsRender = true)),
     !needsRender)
   ) {
-    if ((mot || (!one && rsc < 1)) && i - Zh > (one ? 220 : 1200)) {
+    if ((mot || noAo) && i - Zh > (one ? 220 : 1200)) {
       if (!one) setResolutionScale(1);
+      noAo = false;
       mot = false;
       Eo = 0;
       needsRender = true;
@@ -777,7 +838,10 @@ function frame(i) {
   if (t < 120) {
     Eo++;
     rsStep(rfD);
-    if (one || Eo > 2) setResolutionScale(RSL[rsl]);
+    if (one || Eo > 2) {
+      setResolutionScale(RSL[rsl]);
+      noAo = !one && rsl > 0;
+    }
   } else {
     Eo = 0;
     rsF.length = 0;
@@ -814,7 +878,8 @@ var dracoLoader = new DRACOLoader().setDecoderPath("draco/");
 dracoLoader.setDecoderConfig({
   type: "js",
 });
-dracoLoader.setWorkerLimit(2);
+ouvriers.warm();
+dracoLoader.setWorkerLimit(Math.min(4, Math.max(2, (navigator.hardwareConcurrency || 2) >> 1))); // each takes tens of MB
 var gltfLoader = new GLTFLoader().setDRACOLoader(dracoLoader),
   displayName = (i) => names[i][1] || names[i][0],
   structureLabel = (i) => displayName(i.n) + (i.side ? ` (${SIDE_NAMES[i.side]})` : ""),
@@ -895,7 +960,7 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
   // Texture coordinates aligned with the fibres, no distortion on curved surfaces. u = across the fibres, v = along them (the textures
   // are all longitudinal filaments). Sheets: u is the width in the sheet plane. Round muscles (w < 0): the two across-fibre axes
   // (fq.x, fq.y) are the two planes of a biplanar projection, blended by the angle around the axis (the normal of a round section is
-  // radial), so there is no seam and no stretching. The fan convergence is already in these coordinates (fibSt).
+  // radial), so there is no seam and no stretching. The fan convergence is already in these coordinates (moteur.fibreSlices).
   bool fibR = vFib.w < 0.0;
   vec2 fq = fibR ? vFib.x * normalize(vFib.yz + 1e-9) : vFib.yz;
   float fqL = max(length(fq), 1e-6);
@@ -1298,18 +1363,7 @@ function CS(i, t) {
   return e;
 }
 
-// ---- Muscle fibre field (fib attribute): directions, attachments, round and flat muscles.
-// Fibres set by hand where the data below gets them wrong (left side; x is mirrored on the right). Three numbers: their direction. A fourth
-// one: the point they converge on. Abdominal wall (sheets wrapping the trunk, no narrow end): external oblique down and medially, internal
-// oblique up and medially, transversus horizontal. Latissimus dorsi: its insertion surface in the data is the slip on the scapula, not
-// the humerus.
-var fDir = {
-  "External abdominal oblique muscle": [-0.6, -0.75, 0.25],
-  "Internal abdominal oblique muscle": [-0.6, 0.75, 0.25],
-  "Transversus abdominis muscle": [-1, 0, 0.3],
-  "Latissimus dorsi muscle": [0.19, 1.36, 0, 1],
-  Platysma: [0.35, -1, 0.1],
-};
+// ---- Attachment surfaces, which guide the muscle fibres (PS in calculs.js).
 // Attachment surfaces of a muscle (data/attach.json: centre and radius of its origin and insertion; which is which is not reliable there,
 // only the places are). Its own (o, e), then for a head or part those of the whole muscle (po, pe: the heads of pectoralis major share
 // one insertion). A side missing on the left is mirrored from the right.
@@ -1332,7 +1386,7 @@ function fibAt(id) {
           ]) {
             if (!(r[pre + k] || v[j] == null))
               r[pre + k] = {
-                p: new Vector3(v[j] * sg, v[j + 1], v[j + 2]),
+                p: [v[j] * sg, v[j + 1], v[j + 2]],
                 r: v[j + 3],
               };
           }
@@ -1342,1333 +1396,7 @@ function fibAt(id) {
   if (par) get(par[1][0].toUpperCase() + par[1].slice(1), "p");
   return r;
 }
-function PS(i, t, e, n, id) {
-  let s = Math.max(1, Math.floor((n - e) / 2e3)),
-    r = 0,
-    o = 0,
-    a = 0,
-    c = 0;
-  for (let d = e; d < n; d += s) {
-    o += i[d * 3];
-    a += i[d * 3 + 1];
-    c += i[d * 3 + 2];
-    r++;
-  }
-  o /= r;
-  a /= r;
-  c /= r;
-  let l = [0, 0, 0, 0, 0, 0];
-  for (let d = e; d < n; d += s) {
-    let g = i[d * 3] - o,
-      _ = i[d * 3 + 1] - a,
-      m = i[d * 3 + 2] - c;
-    l[0] += g * g;
-    l[1] += g * _;
-    l[2] += g * m;
-    l[3] += _ * _;
-    l[4] += _ * m;
-    l[5] += m * m;
-  }
-  let mul = (v) => v.set(l[0] * v.x + l[1] * v.y + l[2] * v.z, l[1] * v.x + l[3] * v.y + l[4] * v.z, l[2] * v.x + l[4] * v.y + l[5] * v.z),
-    u = new Vector3(/\.r$/.test(id || "") ? -0.3 : 0.3, 1, 0.2).normalize();
-  for (let d = 0; d < 40; d++) {
-    if ((mul(u), !u.lengthSq())) {
-      u.set(0, 1, 0);
-      break;
-    }
-    u.normalize();
-  }
-  let w2 = new Vector3().crossVectors(u, Math.abs(u.y) < 0.9 ? new Vector3(0, 1, 0) : new Vector3(1, 0, 0)).normalize();
-  for (let d = 0; d < 40; d++) {
-    mul(w2);
-    w2.addScaledVector(u, -w2.dot(u));
-    if (!w2.lengthSq()) break;
-    w2.normalize();
-  }
-  // Flatness zs: thickness over width, 0.05 (sheet) to 1 (round). Sheets (zs < 0.5) keep a single across-fibre coordinate, their width in the
-  // sheet's plane, so fibres run unbroken over the bumps of the surface. ponytail: fibres widen where a sheet turns away from its mean plane
-  // (flank of the abdominal wall); unroll the sheet (arc length) if that shows.
-  let th = new Vector3().crossVectors(u, w2);
-  if (th.lengthSq() < 0.5) th.set(0, 0, 0);
-  let l3 = th.lengthSq() ? mul(th.clone()).dot(th) : 0,
-    l2 = w2.lengthSq() ? mul(w2.clone()).dot(w2) : 0,
-    zs = l2 > 0 ? Math.min(1, Math.max(0.05, (Math.sqrt(l3 / l2) - 0.15) * 1.6)) : 1,
-    fx = id && fDir[id.replace(/\.[lr]$/, "")];
-  if (fx) zs = Math.min(zs, 0.3); // Fan sheets with no attachment data: fibres converge toward the narrower end. For each candidate axis in the sheet's plane compare
-  // the spread of its two end slices. Sheets only: on a round muscle any crosswise direction ends in a narrow slice. On a narrow sheet
-  // (width under a third of the length) the axis must stay near its length: across a strap that tapers into a tendon, one edge slice is
-  // shorter than the other.
-  let best = null,
-    cd = [],
-    q = new Vector3();
-  let l1 = mul(u.clone()).dot(u);
-  for (let k = 0; k < 16 && zs < 0.5; k++) {
-    if (l2 < 0.12 * l1 && Math.abs(Math.sin((k * Math.PI) / 16)) > 0.4) continue;
-    let A = u
-      .clone()
-      .multiplyScalar(Math.cos((k * Math.PI) / 16))
-      .addScaledVector(w2, Math.sin((k * Math.PI) / 16));
-    if (!A.lengthSq()) continue;
-    let t0 = 1 / 0,
-      t1 = -1 / 0;
-    for (let d = e; d < n; d += s) {
-      let x = (i[d * 3] - o) * A.x + (i[d * 3 + 1] - a) * A.y + (i[d * 3 + 2] - c) * A.z;
-      if (x < t0) t0 = x;
-      if (x > t1) t1 = x;
-    }
-    let L = t1 - t0;
-    if (!(L > 0)) continue;
-    let sl = [
-      [0, new Vector3(), 0],
-      [0, new Vector3(), 0],
-    ];
-    for (let d = e; d < n; d += s) {
-      let x = (i[d * 3] - o) * A.x + (i[d * 3 + 1] - a) * A.y + (i[d * 3 + 2] - c) * A.z,
-        k = x < t0 + L * 0.2 ? 0 : x > t1 - L * 0.2 ? 1 : -1;
-      if (!(k < 0)) {
-        sl[k][0]++;
-        sl[k][1].add(q.set(i[d * 3], i[d * 3 + 1], i[d * 3 + 2]));
-      }
-    }
-    if (!sl[0][0] || !sl[1][0]) continue;
-    for (let z of sl) z[1].divideScalar(z[0]);
-    for (let d = e; d < n; d += s) {
-      let x = (i[d * 3] - o) * A.x + (i[d * 3 + 1] - a) * A.y + (i[d * 3 + 2] - c) * A.z,
-        k = x < t0 + L * 0.2 ? 0 : x > t1 - L * 0.2 ? 1 : -1;
-      if (k < 0) continue;
-      q.set(i[d * 3], i[d * 3 + 1], i[d * 3 + 2]).sub(sl[k][1]);
-      let h = q.dot(A);
-      sl[k][2] += q.lengthSq() - h * h;
-    }
-    let W = sl.map((z) => Math.sqrt(z[2] / z[0])),
-      nk = W[0] < W[1] ? 0 : 1,
-      rr = W[nk] / Math.max(W[1 - nk], 1e-9);
-    cd.push({
-      rr,
-      A: A.clone().multiplyScalar(nk ? 1 : -1),
-      end: sl[nk][1],
-      D: Math.abs(sl[1][1].clone().sub(sl[0][1]).dot(A)),
-      L,
-    });
-  }
-  for (let z of cd) {
-    if (!best || z.rr < best.rr) best = z;
-  }
-  // Re-aim the fibre axis; the thickness axis stays the muscle's own normal (least spread), made perpendicular to the new axis.
-  let aim = (A) => {
-      u = A.clone().normalize();
-      if (th.lengthSq()) {
-        th.addScaledVector(u, -th.dot(u));
-        if (th.lengthSq() < 1e-6) th.set(0, 0, 0);
-        else th.normalize();
-      }
-    },
-    c0 = new Vector3(o, a, c),
-    sx = /\.r$/.test(id) ? -1 : 1,
-    ap = null,
-    ax = null;
-  // Where the fibres go, in order of trust: set by hand, from the attachment surfaces, from the shape alone. A surface counts if it lies on
-  // the muscle (within 3 cm). A head with one surface of its own borrows the whole muscle's farthest one.
-  let near = (P) => {
-      for (let d = e; d < n; d += s) if (q.set(i[d * 3], i[d * 3 + 1], i[d * 3 + 2]).distanceToSquared(P.p) < 9e-4) return true;
-    },
-    A = fx || !id ? {} : fibAt(id),
-    own = [A.o, A.e].filter((P) => P && near(P)),
-    par = [A.po, A.pe].filter((P) => P && near(P)),
-    pk =
-      own.length > 1
-        ? own
-        : own.length
-          ? [own[0], par.sort((x, y) => y.p.distanceTo(own[0].p) - x.p.distanceTo(own[0].p))[0]].filter(Boolean)
-          : par;
-  pk.sort((x, y) => x.r - y.r);
-  if (fx) {
-    if (fx[3])
-      pk = [
-        {
-          p: new Vector3(fx[0] * sx, fx[1], fx[2]),
-          r: 0.01,
-          k: 1,
-        },
-      ];
-    else aim(new Vector3(fx[0] * sx, fx[1], fx[2]));
-  }
-  // From the narrower surface N, fibres run to the other one (or to the middle of the muscle). On a sheet they fan out from N when N is
-  // small next to the far end of the muscle and that end is the wide one (pectoral, lower trapezius, gluteus medius): rays from a point
-  // just behind N. A strap that narrows again at the far end keeps parallel fibres, which follow its outline.
-  if (pk.length) {
-    let N = pk[0],
-      d = (pk[1] ? pk[1].p : c0).clone().sub(N.p).normalize(),
-      x0 = 1 / 0,
-      x1 = -1 / 0,
-      X = (k) =>
-        q
-          .set(i[k * 3], i[k * 3 + 1], i[k * 3 + 2])
-          .sub(N.p)
-          .dot(d);
-    for (let k = e; k < n; k += s) {
-      let x = X(k);
-      if (x < x0) x0 = x;
-      if (x > x1) x1 = x;
-    }
-    let wA = 0,
-      nA = 0,
-      wF = 0,
-      xF = 0,
-      nF = 0;
-    for (let k = e; k < n; k += s) {
-      let x = X(k),
-        w = q.lengthSq() - x * x;
-      wA += w;
-      nA++;
-      if (x > x1 - 0.2 * (x1 - x0)) {
-        wF += w;
-        xF += x;
-        nF++;
-      }
-    }
-    wA = Math.sqrt(wA / nA);
-    wF = Math.sqrt(wF / nF);
-    xF /= nF;
-    if (zs < 0.5 && (N.k || (N.r < 0.4 * wF && wF >= wA))) {
-      ax = d;
-      ap = N.p.clone().addScaledVector(d, -Math.max((xF * N.r) / (wF - N.r), 0.08 * xF));
-    } else if (d.lengthSq()) aim(d);
-  } else if (!fx && best && best.rr < 0.4) {
-    ax = best.A.clone().negate();
-    ap = best.end.clone().addScaledVector(best.A, Math.max((best.D * best.rr) / (1 - best.rr), best.L * 0.12));
-  }
-  if (ap) {
-    let L0 = q.copy(c0).sub(ap).dot(ax),
-      f = th.lengthSq()
-        ? th.clone().addScaledVector(ax, -th.dot(ax)).normalize()
-        : new Vector3().crossVectors(ax, Math.abs(ax.y) < 0.9 ? new Vector3(0, 1, 0) : new Vector3(1, 0, 0)).normalize(),
-      h = new Vector3().crossVectors(f, ax).normalize();
-    for (let d = e; d < n; d++) {
-      q.set(i[d * 3], i[d * 3 + 1], i[d * 3 + 2]).sub(ap);
-      let al = Math.max(q.dot(ax), L0 * 0.1),
-        k = L0 / al;
-      t[d * 4] = al;
-      t[d * 4 + 1] = q.dot(h) * k;
-      t[d * 4 + 2] = 0;
-    }
-    return;
-  }
-  let f = th.lengthSq() ? th : new Vector3().crossVectors(u, Math.abs(u.y) < 0.9 ? new Vector3(0, 1, 0) : new Vector3(1, 0, 0)).normalize(),
-    h = new Vector3().crossVectors(f, u).normalize();
-  // Ring muscles around an opening (orbicularis oculi, sphincters): fibres circle its centre, so the across-fibre coordinate is the distance to it.
-  if (/orbicularis oculi|sphincter/i.test(id)) {
-    for (let d = e; d < n; d++) {
-      q.set(i[d * 3], i[d * 3 + 1], i[d * 3 + 2]).sub(c0);
-      t[d * 4] = 0;
-      t[d * 4 + 1] = Math.hypot(q.dot(u), q.dot(h));
-      t[d * 4 + 2] = 0;
-    }
-    return;
-  }
-  for (let d = e; d < n; d++) {
-    let g = i[d * 3],
-      _ = i[d * 3 + 1],
-      m = i[d * 3 + 2];
-    t[d * 4] = g * u.x + _ * u.y + m * u.z;
-    t[d * 4 + 1] = g * h.x + _ * h.y + m * h.z;
-    t[d * 4 + 2] = zs < 0.5 ? 0 : (g * f.x + _ * f.y + m * f.z) * zs;
-  }
-  fibSt(t, e, n, zs < 0.5);
-  if (!(zs < 0.5)) fibRd(t, e, n, zs);
-}
-// Round muscles: the shader keeps only the angle around the fibre axis, laid on a circle of the muscle's mean radius (stored in x; a
-// negative amplitude flags it). Fibres then run unbroken over the bumps of the surface and converge where the muscle narrows.
-function fibRd(t, e, n, zs) {
-  let a = 0,
-    b = 0;
-  for (let d = e; d < n; d++) {
-    a += t[d * 4 + 1] ** 2;
-    b += (t[d * 4 + 2] / zs) ** 2;
-  }
-  a = Math.sqrt(a / (n - e));
-  b = Math.sqrt(b / (n - e));
-  if (!(a > 0 && b > 0)) return;
-  for (let d = e; d < n; d++) {
-    t[d * 4] = a * Math.SQRT2;
-    t[d * 4 + 2] *= a / b / zs;
-    t[d * 4 + 3] *= -1;
-  }
-}
-// Slice coordinates: centre each slice across the fibre axis and (wide) scale its width to the muscle's mean width.
-// A fibre keeps its relative place from end to end, so fibres follow a bulging belly and converge into narrow tendons. Centre and width
-// are smooth cubic fits along the axis: piecewise values would put a kink in every fibre at each slice boundary.
-function fibSt(t, e, n, wide) {
-  let x0 = 1 / 0,
-    x1 = -1 / 0;
-  for (let d = e; d < n; d++) {
-    let x = t[d * 4];
-    if (x < x0) x0 = x;
-    if (x > x1) x1 = x;
-  }
-  if (!(x1 > x0)) return;
-  let X = (d) => ((t[d * 4] - x0) / (x1 - x0)) * 2 - 1,
-    fit = (f) => {
-      let A = new Float64Array(16),
-        b = new Float64Array(4);
-      for (let d = e; d < n; d++) {
-        let x = X(d),
-          p = [1, x, x * x, x * x * x],
-          v = f(d);
-        for (let r = 0; r < 4; r++) {
-          b[r] += p[r] * v;
-          for (let c = 0; c < 4; c++) A[r * 4 + c] += p[r] * p[c];
-        }
-      }
-      for (let r = 0; r < 4; r++) A[r * 5] += 1e-9 * (A[0] + 1);
-      for (let c = 0; c < 4; c++) {
-        let m = c;
-        for (let r = c + 1; r < 4; r++) {
-          if (Math.abs(A[r * 4 + c]) > Math.abs(A[m * 4 + c])) m = r;
-        }
-        for (let k = 0; k < 4; k++) [A[c * 4 + k], A[m * 4 + k]] = [A[m * 4 + k], A[c * 4 + k]];
-        [b[c], b[m]] = [b[m], b[c]];
-        for (let r = 0; r < 4; r++) {
-          if (r === c) continue;
-          let g = A[r * 4 + c] / A[c * 5];
-          for (let k = 0; k < 4; k++) A[r * 4 + k] -= g * A[c * 4 + k];
-          b[r] -= g * b[c];
-        }
-      }
-      let q = [0, 1, 2, 3].map((r) => b[r] / A[r * 5]);
-      return (d) => {
-        let x = X(d);
-        return q[0] + x * (q[1] + x * (q[2] + x * q[3]));
-      };
-    };
-  for (let k = 1; k < 3; k++) {
-    let m = fit((d) => t[d * 4 + k]),
-      mv = new Float64Array(n - e);
-    for (let d = e; d < n; d++) mv[d - e] = m(d);
-    for (let d = e; d < n; d++) t[d * 4 + k] -= mv[d - e];
-    if (k > 1 || !wide) continue;
-    let G = 0;
-    for (let d = e; d < n; d++) G += t[d * 4 + k] ** 2;
-    G = Math.sqrt(G / (n - e));
-    if (!(G > 0)) continue;
-    let r2 = fit((d) => t[d * 4 + k] ** 2),
-      sc = new Float64Array(n - e);
-    for (let d = e; d < n; d++) sc[d - e] = G / Math.max(Math.sqrt(Math.max(r2(d), 0)), G / 3);
-    for (let d = e; d < n; d++) t[d * 4 + k] *= sc[d - e];
-  }
-}
-// Flat-shaded structures (each triangle with its own three vertices and its face normal: external oblique, multifidus) show as facets.
-// Give the vertices that share a position one normal, the area-weighted mean of their faces.
-function nWeld(p, o, l, i0, i1) {
-  for (let j = i0; j < Math.min(i1, i0 + 90); j += 3) {
-    let a = l[j] * 3,
-      b = l[j + 1] * 3,
-      c = l[j + 2] * 3;
-    for (let k = 0; k < 3; k++) if (o[a + k] !== o[b + k] || o[a + k] !== o[c + k]) return;
-  }
-  let m = new Map(),
-    K = (v) => p[v] + "," + p[v + 1] + "," + p[v + 2];
-  for (let j = i0; j < i1; j += 3) {
-    let a = l[j] * 3,
-      b = l[j + 1] * 3,
-      c = l[j + 2] * 3,
-      ux = p[b] - p[a],
-      uy = p[b + 1] - p[a + 1],
-      uz = p[b + 2] - p[a + 2],
-      vx = p[c] - p[a],
-      vy = p[c + 1] - p[a + 1],
-      vz = p[c + 2] - p[a + 2],
-      nx = uy * vz - uz * vy,
-      ny = uz * vx - ux * vz,
-      nz = ux * vy - uy * vx,
-      g = nx * o[a] + ny * o[a + 1] + nz * o[a + 2] < 0 ? -1 : 1;
-    for (let v of [a, b, c]) {
-      let k = K(v),
-        t = m.get(k);
-      if (!t) m.set(k, (t = [0, 0, 0]));
-      t[0] += nx * g;
-      t[1] += ny * g;
-      t[2] += nz * g;
-    }
-  }
-  for (let j = i0; j < i1; j++) {
-    let v = l[j] * 3,
-      t = m.get(K(v)),
-      h = Math.hypot(t[0], t[1], t[2]);
-    if (h) {
-      o[v] = (t[0] / h) * 32767;
-      o[v + 1] = (t[1] / h) * 32767;
-      o[v + 2] = (t[2] / h) * 32767;
-    }
-  }
-}
-// ---- Phase 1 anatomical fixes (thoracic wall, axilla, shoulder, arm, abdominal wall). Vessels and nerves are moved after decoding,
-// against the real surfaces of the muscles they must lie on or under; the Draco data stay as they are, so models/ and lite/ match.
-// Ray casts through muscle volumes. Each triangle is projected to (s, t, depth) by proj and bucketed by its (s, t) footprint; a query
-// point gives the line of constant (s, t) through it, and the function returns where that line is inside the meshes: sorted
-// [enter, exit] depth intervals (union of all parts). Faces are told apart by their outward normal (orientation fixed from each mesh's
-// signed volume, or given as sg for a cropped part): facing toward decreasing depth = entering. dir(x, y, z, out) is the unit direction of increasing depth. open: the line
-// starts at depth 0 inside the volume (a bone around the axis), so an exit met first closes an interval from 0. open = 2: an open sheet
-// (a fascia), the sorted crossing depths themselves.
-function p1Ray(parts, proj, dir, cell, open) {
-  let M = new Map(),
-    q = [0, 0, 0],
-    D = [0, 0, 0],
-    T = [];
-  for (let { pos: P, idx: I, i0, i1, sg: S0 } of parts) {
-    let V = 0;
-    if (!S0)
-      for (let t = i0; t < i1; t += 3) {
-        let a = I[t] * 3,
-          b = I[t + 1] * 3,
-          c = I[t + 2] * 3;
-        V +=
-          P[a] * ((P[b + 1] - P[a + 1]) * (P[c + 2] - P[a + 2]) - (P[b + 2] - P[a + 2]) * (P[c + 1] - P[a + 1])) +
-          P[a + 1] * ((P[b + 2] - P[a + 2]) * (P[c] - P[a]) - (P[b] - P[a]) * (P[c + 2] - P[a + 2])) +
-          P[a + 2] * ((P[b] - P[a]) * (P[c + 1] - P[a + 1]) - (P[b + 1] - P[a + 1]) * (P[c] - P[a]));
-      }
-    let sg = S0 || (V < 0 ? -1 : 1);
-    for (let t = i0; t < i1; t += 3) {
-      let a = I[t] * 3,
-        b = I[t + 1] * 3,
-        c = I[t + 2] * 3,
-        ux = P[b] - P[a],
-        uy = P[b + 1] - P[a + 1],
-        uz = P[b + 2] - P[a + 2],
-        vx = P[c] - P[a],
-        vy = P[c + 1] - P[a + 1],
-        vz = P[c + 2] - P[a + 2];
-      dir((P[a] + P[b] + P[c]) / 3, (P[a + 1] + P[b + 1] + P[c + 1]) / 3, (P[a + 2] + P[b + 2] + P[c + 2]) / 3, D);
-      let f = ((uy * vz - uz * vy) * D[0] + (uz * vx - ux * vz) * D[1] + (ux * vy - uy * vx) * D[2]) * sg,
-        r = new Float64Array(10);
-      for (let k = 0; k < 3; k++) {
-        let v = I[t + k] * 3;
-        proj(P[v], P[v + 1], P[v + 2], q);
-        r[k * 3] = q[0];
-        r[k * 3 + 1] = q[1];
-        r[k * 3 + 2] = q[2];
-      }
-      r[9] = f;
-      let j = T.push(r) - 1,
-        s0 = Math.floor(Math.min(r[0], r[3], r[6]) / cell),
-        s1 = Math.floor(Math.max(r[0], r[3], r[6]) / cell),
-        t0 = Math.floor(Math.min(r[1], r[4], r[7]) / cell),
-        t1 = Math.floor(Math.max(r[1], r[4], r[7]) / cell);
-      if ((s1 - s0 + 1) * (t1 - t0 + 1) > 400) continue;
-      for (let s = s0; s <= s1; s++)
-        for (let u = t0; u <= t1; u++) {
-          let k = s + "," + u;
-          (M.get(k) || M.set(k, []).get(k)).push(j);
-        }
-    }
-  }
-  return (x, y, z) => {
-    proj(x, y, z, q);
-    let S = q[0],
-      U = q[1],
-      l = M.get(Math.floor(S / cell) + "," + Math.floor(U / cell)),
-      h = [];
-    if (!l) return h;
-    for (let j of l) {
-      let r = T[j],
-        d = (r[4] - r[7]) * (r[0] - r[6]) + (r[6] - r[3]) * (r[1] - r[7]);
-      if (!d) continue;
-      let a = ((r[4] - r[7]) * (S - r[6]) + (r[6] - r[3]) * (U - r[7])) / d,
-        b = ((r[7] - r[1]) * (S - r[6]) + (r[0] - r[6]) * (U - r[7])) / d,
-        c = 1 - a - b;
-      if (a >= 0 && b >= 0 && c >= 0) h.push([a * r[2] + b * r[5] + c * r[8], r[9]]);
-    }
-    h.sort((u, v) => u[0] - v[0]);
-    let o = [],
-      k = 0,
-      s0 = 0;
-    if (open === 2) return h.map((v) => v[0]);
-    for (let [d, f] of h) {
-      if (f < 0) {
-        if (!k++) s0 = d;
-      } else if (k > 0) {
-        if (!--k) o.push([s0, d]);
-      } else if (open) o.push([0, d]);
-    }
-    return o;
-  };
-}
-// Projections. Front: the pectorals face forward, depth = z (anterior). Radial: the lateral wall of the thorax, depth = distance to the
-// trunk's vertical axis (x = 0, the model's plane of symmetry; z = zc), (s, t) = (arc length on a circle of radius r0, height).
-var p1Front = (x, y, z, q) => ((q[0] = x), (q[1] = y), (q[2] = z), q),
-  p1Rad = (zc, r0) => (x, y, z, q) => ((q[0] = Math.atan2(z - zc, Math.abs(x)) * r0), (q[1] = y), (q[2] = Math.hypot(x, z - zc)), q);
-// Bounds for a vertex at depth d: allowed range [lo, hi] less the inside of the volumes `ins` (each kept clear by m). The free stretch
-// nearest to d is returned; when nothing is free (two muscles that touch or overlap in the model) the middle of [lo, hi] is the
-// target, so the tube lies along their contact; pf < 0 keeps it at lo instead (out of the lower muscle), pf > 0 at hi.
-function p1Gap(d, ins, lo, hi, m, pf) {
-  let g = [],
-    a = lo;
-  for (let [u, v] of ins) {
-    if (v + m <= a) continue;
-    if (u - m >= hi) break;
-    if (u - m > a) g.push([a, u - m]);
-    a = Math.max(a, v + m);
-  }
-  if (a < hi) g.push([a, hi]);
-  let b = null,
-    bd = 1 / 0;
-  for (let [u, v] of g) {
-    let e = d < u ? u - d : d > v ? d - v : 0;
-    if (e < bd) {
-      bd = e;
-      b = [u, v];
-    }
-  }
-  return b || (pf < 0 ? [lo, lo] : pf > 0 ? [hi, hi] : lo > -1 / 0 && hi < 1 / 0 ? [(lo + hi) / 2, (lo + hi) / 2] : [lo, hi]);
-}
-// Deep face of the outermost layer of a muscle on that line: its top interval, merged downward through gaps under 3 mm.
-function p1Deep(ins) {
-  let i = ins.length - 1,
-    a = ins[i][0];
-  for (; i > 0 && a - ins[i - 1][1] < 0.003; i--) a = ins[i - 1][0];
-  return a;
-}
-var p1Merge = (...L) => {
-  let a = [].concat(...L).sort((u, v) => u[0] - v[0]),
-    o = [];
-  for (let v of a) {
-    if (o.length && v[0] <= o[o.length - 1][1]) o[o.length - 1][1] = Math.max(o[o.length - 1][1], v[1]);
-    else o.push([v[0], v[1]]);
-  }
-  return o;
-};
-// Tube radius of a mesh: r = 2 V / A (cylinder: V = pi r^2 L, A = 2 pi r L). Vessel meshes are open at their ends, so the volume is taken
-// from the mesh's own centroid, which keeps the missing end caps' share small.
-function p1Radius(P, I, i0, i1) {
-  let V = 0,
-    A = 0,
-    o = [0, 0, 0],
-    n = 0;
-  for (let t = i0; t < i1; t++)
-    for (let k = 0; k < 3; k++) {
-      o[k] += P[I[t] * 3 + k];
-      n += k ? 0 : 1;
-    }
-  o = o.map((v) => v / n);
-  for (let t = i0; t < i1; t += 3) {
-    let a = I[t] * 3,
-      b = I[t + 1] * 3,
-      c = I[t + 2] * 3,
-      ux = P[b] - P[a],
-      uy = P[b + 1] - P[a + 1],
-      uz = P[b + 2] - P[a + 2],
-      vx = P[c] - P[a],
-      vy = P[c + 1] - P[a + 1],
-      vz = P[c + 2] - P[a + 2],
-      nx = uy * vz - uz * vy,
-      ny = uz * vx - ux * vz,
-      nz = ux * vy - uy * vx;
-    A += Math.hypot(nx, ny, nz) / 2;
-    V += ((P[a] - o[0]) * nx + (P[a + 1] - o[1]) * ny + (P[a + 2] - o[2]) * nz) / 6;
-  }
-  return A > 0 ? Math.min(0.004, Math.max(2e-4, (2 * Math.abs(V)) / A)) : 0.001;
-}
-// Move the vertices v0..v1 of a vessel or nerve so that each one's depth (along dir) stays within the bounds [lo, hi] that
-// lim(x, y, z, d, k) returns for vertex k (null where nothing constrains it). The whole cross-section moves together: each vertex takes the strongest
-// push found within 2.5 radii (the far side of the tube). The push spreads with a smooth falloff over `reach` metres, so the path bends
-// gently around the muscle instead of stepping at its edge, and fades to zero within 6 mm of the anchors (the parent vessel the structure must
-// stay attached to). Passes with a shrinking falloff: the wide one bends the path, the narrow ones take back what it overshot.
-// Returns how many vertices still miss their bounds by more than half a radius. ponytail: hash grid neighbours, a few thousand vertices.
-function p1Push(P, v0, v1, lim, dir, depth, r, reach, anchors) {
-  let n = v1 - v0,
-    D = [0, 0, 0],
-    aw = new Float32Array(n).fill(1);
-  if (anchors && anchors.length)
-    for (let k = 0; k < n; k++) {
-      let i = (v0 + k) * 3,
-        dm = 1 / 0;
-      for (let A of anchors)
-        for (let j = A.v0; j < A.v1; j++) {
-          let d2 = (A.pos[j * 3] - P[i]) ** 2 + (A.pos[j * 3 + 1] - P[i + 1]) ** 2 + (A.pos[j * 3 + 2] - P[i + 2]) ** 2;
-          if (d2 < dm) dm = d2;
-        }
-      let f = Math.min(1, Math.sqrt(dm) / P1_FADE);
-      aw[k] = f * f * (3 - 2 * f);
-    }
-  let grid = (R) => {
-    let g = new Map(),
-      K = (x, y, z) => Math.floor(x / R) + "," + Math.floor(y / R) + "," + Math.floor(z / R);
-    for (let k = 0; k < n; k++) {
-      let i = (v0 + k) * 3,
-        key = K(P[i], P[i + 1], P[i + 2]);
-      (g.get(key) || g.set(key, []).get(key)).push(k);
-    }
-    return (k, f) => {
-      let i = (v0 + k) * 3,
-        cx = Math.floor(P[i] / R),
-        cy = Math.floor(P[i + 1] / R),
-        cz = Math.floor(P[i + 2] / R);
-      for (let a = -1; a < 2; a++)
-        for (let b = -1; b < 2; b++)
-          for (let c = -1; c < 2; c++) {
-            let l = g.get(cx + a + "," + (cy + b) + "," + (cz + c));
-            if (l)
-              for (let m of l) {
-                let j = (v0 + m) * 3,
-                  d2 = (P[j] - P[i]) ** 2 + (P[j + 1] - P[i + 1]) ** 2 + (P[j + 2] - P[i + 2]) ** 2;
-                if (d2 < R * R) f(m, d2);
-              }
-          }
-    };
-  };
-  let need = (k) => {
-      let i = (v0 + k) * 3,
-        d = depth(P[i], P[i + 1], P[i + 2]),
-        b = lim(P[i], P[i + 1], P[i + 2], d, k);
-      if (!b) return 0;
-      let [lo, hi] = b;
-      return lo > hi ? (lo + hi) / 2 - d : d < lo ? lo - d : d > hi ? hi - d : 0;
-    },
-    rc = Math.max(2.5 * r, 0.0015);
-  for (let R of [reach, reach / 2, reach / 4, rc, rc]) {
-    let s = new Float32Array(n),
-      c = new Float32Array(n);
-    for (let k = 0; k < n; k++) s[k] = need(k);
-    // Strongest push within the cross-section (back and out kept apart, then summed: a tube squeezed between two sheets takes both).
-    let g = grid(rc);
-    for (let k = 0; k < n; k++) {
-      let lo = 0,
-        hi = 0;
-      g(k, (m) => {
-        lo = Math.min(lo, s[m]);
-        hi = Math.max(hi, s[m]);
-      });
-      c[k] = lo + hi;
-    }
-    let G = grid(R);
-    for (let k = 0; k < n; k++) {
-      let a = 0,
-        t = 0;
-      G(k, (m, d2) => {
-        let q = 1 - d2 / (R * R);
-        q *= q;
-        a += q * c[m];
-        t += q;
-      });
-      let v = t ? a / t : 0,
-        q = c[k];
-      if (q < 0 && v > q) v = q;
-      if (q > 0 && v < q) v = q;
-      s[k] = v * aw[k];
-    }
-    for (let k = 0; k < n; k++) {
-      let i = (v0 + k) * 3;
-      dir(P[i], P[i + 1], P[i + 2], D);
-      P[i] += D[0] * s[k];
-      P[i + 1] += D[1] * s[k];
-      P[i + 2] += D[2] * s[k];
-    }
-  }
-  let bad = 0,
-    tot = 0,
-    mx = 0;
-  for (let k = 0; k < n; k++) {
-    let i = (v0 + k) * 3;
-    if (!lim(P[i], P[i + 1], P[i + 2], depth(P[i], P[i + 1], P[i + 2]), k)) continue;
-    tot++;
-    let e = Math.abs(need(k));
-    if (e > Math.max(0.5 * r, 3e-4)) bad++;
-    mx = Math.max(mx, e);
-  }
-  return {
-    tot,
-    bad,
-    max: mx,
-  };
-}
-// The fixes. Each: target structure (id), or several moved as one (ids: a nerve plexus, so its parts stay joined), the muscles it is
-// placed against (refs), the parents it stays attached to (anchors, used when loaded), and run(T, R, A) with T the target part, R / A
-// the ref / anchor parts by name. A part: {pos, idx, v0, v1, i0, i1}; a group target also has who[k], the index in ids of vertex k.
-var P1_PM = [
-    "Sternocostal head of pectoralis major muscle",
-    "Clavicular head of pectoralis major muscle",
-    "(Abdominal part of pectoralis major muscle)",
-  ],
-  P1_ZF = (x, y, z, o) => ((o[0] = 0), (o[1] = 0), (o[2] = 1), o),
-  P1_Z = (x, y, z) => z,
-  P1_M = 3e-4,
-  P1_C = 0.004,
-  P1_FADE = 0.006,
-  P1_SA = "Serratus anterior muscle",
-  P1_SS = "Subscapularis muscle",
-  P1_TM = "Teres major muscle",
-  P1_LD = "Latissimus dorsi muscle",
-  P1_pm = "Pectoralis minor muscle",
-  P1_IC = ["Innermost intercostal muscles", "Internal intercostal muscles", "External intercostal muscles"],
-  P1_BI = ["Long head of biceps brachii", "Short head of biceps brachii"],
-  P1_DE = ["Clavicular part of deltoid muscle", "Acromial part of deltoid muscle"],
-  P1_BR = "Brachialis muscle",
-  P1_CB = "Coracobrachialis muscle",
-  P1_HU = "Humerus",
-  P1_PX = [
-    "Roots of brachial plexus",
-    "Superior trunk of brachial plexus",
-    "Middle trunk of brachial plexus",
-    "Inferior trunk of brachial plexus",
-    "Anterior division of superior trunk of brachial plexus",
-    "Anterior division of middle trunk of brachial plexus",
-    "Anterior division of inferior trunk of brachial plexus",
-    "Posterior division of superior trunk of brachial plexus",
-    "Posterior division of middle trunk of brachial plexus",
-    "Posterior division of inferior trunk of brachial plexus",
-  ],
-  P1_SN = ["Superior subscapular nerve", "Inferior subscapular nerve"];
-// Ray structures are built once per muscle set and projection, shared by every fix that uses them, and dropped when the queue is done.
-// The key carries the side (sign of x of the first vertex): the left and right limbs are mirrored chunks with the same layout, and
-// without it the right arm reused the left arm's rays (its fixes then did nothing).
-var p1RC = new Map();
-function p1C(key, L, proj, dir, open) {
-  let k =
-      key +
-      (open ? "o" + open : "") +
-      "|" +
-      L.map((p) => p.pos.length + ":" + p.v0 + ":" + p.i0 + (p.pos[p.v0 * 3] < 0 ? "r" : "")).join(","),
-    r = p1RC.get(k);
-  if (!r) p1RC.set(k, (r = p1Ray(L, proj, dir, P1_C, open)));
-  return r;
-}
-var p1Top = (I) => (I.length ? I[I.length - 1][1] : -1 / 0);
-// Pectoral region: rays front to back (depth = z).
-var p1Pec = (R) => [
-  p1C(
-    "front",
-    P1_PM.map((k) => R[k]),
-    p1Front,
-    P1_ZF,
-  ),
-  p1C("front", [R[P1_pm]], p1Front, P1_ZF),
-];
-// Thoracic lateral wall: radial depth around the trunk axis, centred on the serratus anterior (z centre of its bounding box, mean radius).
-function p1Wall(sa) {
-  let z0 = 1 / 0,
-    z1 = -1 / 0,
-    r = 0,
-    n = 0,
-    P = sa.pos;
-  for (let i = sa.v0; i < sa.v1; i++) {
-    z0 = Math.min(z0, P[i * 3 + 2]);
-    z1 = Math.max(z1, P[i * 3 + 2]);
-  }
-  let zc = (z0 + z1) / 2;
-  for (let i = sa.v0; i < sa.v1; i++) {
-    r += Math.hypot(P[i * 3], P[i * 3 + 2] - zc);
-    n++;
-  }
-  let dir = (x, y, z, o) => {
-      let L = Math.hypot(x, z - zc) || 1;
-      o[0] = x / L;
-      o[1] = 0;
-      o[2] = (z - zc) / L;
-      return o;
-    },
-    proj = p1Rad(zc, r / n),
-    key = "wall" + P.length + ":" + sa.v0;
-  return {
-    proj,
-    dir,
-    depth: (x, y, z) => Math.hypot(x, z - zc),
-    ray: (L) => p1C(key, L, proj, dir),
-  };
-}
-// Arm: radial depth from the shaft axis of the humerus (its principal axis through its centroid); (s, t) = (arc length around the axis,
-// measured from the front so the seam is behind the bone, position along it).
-function p1Hum(h) {
-  let P = h.pos,
-    c = [0, 0, 0],
-    n = h.v1 - h.v0;
-  for (let i = h.v0; i < h.v1; i++) for (let k = 0; k < 3; k++) c[k] += P[i * 3 + k] / n;
-  let M = [0, 0, 0, 0, 0, 0, 0, 0, 0];
-  for (let i = h.v0; i < h.v1; i++) {
-    let d = [0, 1, 2].map((k) => P[i * 3 + k] - c[k]);
-    for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) M[a * 3 + b] += d[a] * d[b];
-  }
-  let a = [0, 1, 0];
-  for (let it = 0; it < 50; it++) {
-    let v = [0, 1, 2].map((r) => M[r * 3] * a[0] + M[r * 3 + 1] * a[1] + M[r * 3 + 2] * a[2]),
-      L = Math.hypot(...v);
-    a = v.map((x) => x / L);
-  }
-  let e1 = [-a[2] * a[0], -a[2] * a[1], 1 - a[2] * a[2]],
-    L1 = Math.hypot(...e1);
-  e1 = e1.map((x) => x / L1);
-  let e2 = [a[1] * e1[2] - a[2] * e1[1], a[2] * e1[0] - a[0] * e1[2], a[0] * e1[1] - a[1] * e1[0]],
-    r0 = 0.015,
-    loc = (x, y, z) => {
-      let d = [x - c[0], y - c[1], z - c[2]],
-        t = d[0] * a[0] + d[1] * a[1] + d[2] * a[2],
-        u = [d[0] - t * a[0], d[1] - t * a[1], d[2] - t * a[2]];
-      return [t, u];
-    },
-    key = "hum" + P.length + ":" + h.v0,
-    proj = (x, y, z, q) => {
-      let [t, u] = loc(x, y, z);
-      q[0] = Math.atan2(u[0] * e2[0] + u[1] * e2[1] + u[2] * e2[2], u[0] * e1[0] + u[1] * e1[1] + u[2] * e1[2]) * r0;
-      q[1] = t;
-      q[2] = Math.hypot(...u);
-      return q;
-    },
-    dir = (x, y, z, o) => {
-      let u = loc(x, y, z)[1],
-        L = Math.hypot(...u) || 1;
-      o[0] = u[0] / L;
-      o[1] = u[1] / L;
-      o[2] = u[2] / L;
-      return o;
-    };
-  return {
-    proj,
-    dir,
-    depth: (x, y, z) => Math.hypot(...loc(x, y, z)[1]),
-    ray: (L, open) => p1C(key, L, proj, dir, open),
-  };
-}
-// On the outer face of serratus anterior (deepest point `off` radii off it, or off the intercostal muscles where the serratus is absent),
-// clear of the muscles `ob` they run under or beside. Where no serratus or intercostal lies on the ray but an obstacle does, the nearest
-// free place outside it.
-function p1OnWall(T, R, A, ob, an, off, ic) {
-  let W = p1Wall(R[P1_SA]),
-    sa = W.ray([R[P1_SA]]),
-    o = ob.length && W.ray(ob.map((k) => R[k])),
-    w = ic && W.ray(P1_IC.map((k) => R[k]));
-  return p1Push(
-    T.pos,
-    T.v0,
-    T.v1,
-    (x, y, z, d) => {
-      let c = sa(x, y, z),
-        t = Math.max(p1Top(c), w ? p1Top(w(x, y, z)) : -1 / 0),
-        O = o ? o(x, y, z) : [];
-      return t > -1 / 0 ? p1Gap(d, O, t + off * T.r, 1 / 0, P1_M) : O.length ? p1Gap(d, O, -1 / 0, 1 / 0, P1_M) : null;
-    },
-    W.dir,
-    W.depth,
-    T.r,
-    0.012,
-    an.map((k) => A[k]).filter(Boolean),
-  );
-}
-var p1Fix = [
-  // 1A-1. Lateral pectoral nerve (course: « nerf pectoral supérieur »): under the deep face of pectoralis major, on pectoralis minor.
-  // 1B. Pectoral branches of the thoraco-acromial artery: same interpectoral plane, still joined to their trunk. Where the two muscles touch
-  // they stay on pectoralis minor (course: the branch supplies pectoralis minor, then « traverse le grand pectoral »).
-  ...[
-    ["Lateral pectoral nerve", []],
-    ["Pectoral branches of thoraco-acromial artery", ["Thoraco-acromial artery"]],
-  ].map(([id, an]) => ({
-    id,
-    refs: [...P1_PM, P1_pm],
-    anchors: an,
-    run(T, R, A) {
-      let [PM, pm] = p1Pec(R);
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let a = PM(x, y, z),
-            b = pm(x, y, z);
-          if (!a.length && !b.length) return null;
-          return p1Gap(
-            d,
-            p1Merge(a, b),
-            b.length ? p1Top(b) + P1_M : -1 / 0,
-            a.length ? p1Deep(a) - P1_M : 1 / 0,
-            P1_M,
-            an.length ? -1 : 0,
-          );
-        },
-        P1_ZF,
-        P1_Z,
-        T.r,
-        0.012,
-        an.map((k) => A[k]).filter(Boolean),
-      );
-    },
-  })),
-  // 1A-3. Medial pectoral nerve: behind pectoralis minor, through it (back to front) halfway down its stretch over the muscle, then between
-  // it and the deep face of pectoralis major. The nerve runs downward, so "proximal" is above the middle height yp of that stretch.
-  {
-    id: "Medial pectoral nerve",
-    refs: [...P1_PM, P1_pm],
-    run(T, R) {
-      let [PM, pm] = p1Pec(R),
-        y0 = 1 / 0,
-        y1 = -1 / 0,
-        P = T.pos;
-      for (let i = T.v0; i < T.v1; i++) {
-        if (pm(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]).length) {
-          y0 = Math.min(y0, P[i * 3 + 1]);
-          y1 = Math.max(y1, P[i * 3 + 1]);
-        }
-      }
-      let yp = (y0 + y1) / 2;
-      return p1Push(
-        P,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let a = PM(x, y, z),
-            b = pm(x, y, z),
-            hi = a.length ? p1Deep(a) - P1_M : 1 / 0;
-          if (!a.length && !b.length) return null;
-          return b.length
-            ? y > yp
-              ? p1Gap(d, p1Merge(a, b), -1 / 0, b[0][0] - P1_M, P1_M)
-              : p1Gap(d, p1Merge(a, b), p1Top(b) + P1_M, hi, P1_M)
-            : p1Gap(d, a, -1 / 0, hi, P1_M);
-        },
-        P1_ZF,
-        P1_Z,
-        T.r,
-        0.008,
-      );
-    },
-  },
-  // 1A-4/5. Lateral thoracic vein and artery, thoracodorsal vein: centre 1.5 radii out from the serratus anterior (the artery also off the
-  // intercostal muscles below the serratus), clear of the pectorals near the axilla.
-  // 1B. Thoracodorsal artery, subscapular vein: same outer face, in the posterior axillary space (clear of subscapularis, teres major and
-  // latissimus dorsi), next to the thoracodorsal nerve and vein.
-  ...[
-    ["Lateral thoracic vein", ["Axillary vein"], [P1_pm]],
-    ["Thoracodorsal vein", ["Subscapular vein", "Axillary vein"], [P1_pm, ...P1_PM]],
-    ["Lateral thoracic artery", ["Axillary artery"], [P1_pm], 1],
-    ["Thoracodorsal artery", ["Subscapular artery"], [P1_SS, P1_TM, P1_LD]],
-    ["Subscapular vein", ["Axillary vein"], [P1_SS, P1_TM, P1_LD]],
-  ].map(([id, an, ob, ic]) => ({
-    id,
-    refs: [P1_SA, ...ob, ...(ic ? P1_IC : [])],
-    anchors: an,
-    run(T, R, A) {
-      return p1OnWall(T, R, A, ob, an, 0.5, ic);
-    },
-  })),
-  // 1A-6. Long thoracic nerve: pressed on the outer face of serratus anterior (deepest point 0.1 to 2.4 radii off it), outside latissimus
-  // dorsi. Thoracodorsal nerve: outside serratus anterior and under the deep face of latissimus dorsi.
-  {
-    id: "Long thoracic nerve",
-    refs: [P1_SA, P1_LD],
-    run(T, R) {
-      let W = p1Wall(R[P1_SA]),
-        sa = W.ray([R[P1_SA]]),
-        ld = W.ray([R[P1_LD]]);
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let c = sa(x, y, z);
-          if (!c.length) return null;
-          let t = p1Top(c);
-          return p1Gap(d, ld(x, y, z), t + 0.1 * T.r, t + 2.4 * T.r, P1_M);
-        },
-        W.dir,
-        W.depth,
-        T.r,
-        0.012,
-      );
-    },
-  },
-  {
-    id: "Thoracodorsal nerve",
-    refs: [P1_SA, P1_LD],
-    run(T, R) {
-      let W = p1Wall(R[P1_SA]),
-        sa = W.ray([R[P1_SA]]),
-        ld = W.ray([R[P1_LD]]);
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let c = sa(x, y, z),
-            l = ld(x, y, z);
-          if (!c.length && !l.length) return null;
-          return p1Gap(d, p1Merge(c, l), c.length ? p1Top(c) + 0.3 * T.r : -1 / 0, l.length ? l[0][0] - P1_M : 1 / 0, P1_M);
-        },
-        W.dir,
-        W.depth,
-        T.r,
-        0.012,
-      );
-    },
-  },
-  // 1B. Brachial plexus in the neck: trunks and divisions out of the omohyoid, which crosses them (course: superior trunk above its tendon,
-  // inferior trunk against the clavicle), to the nearest free side. Roots, trunks and divisions move as one so they stay joined.
-  {
-    ids: P1_PX,
-    refs: ["Omohyoid muscle"],
-    run(T, R) {
-      let o = p1C("front", [R["Omohyoid muscle"]], p1Front, P1_ZF);
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let I = o(x, y, z);
-          return I.length ? p1Gap(d, I, -1 / 0, 1 / 0, P1_M) : null;
-        },
-        P1_ZF,
-        P1_Z,
-        T.r,
-        0.012,
-      );
-    },
-  },
-  // 1B. Posterior cord, divisions and subscapular nerves in the axilla: out of the serratus anterior. The subscapular nerves lie on the
-  // front of subscapularis (course: « à la face antérieure de la scapula »), between it and the serratus (the two overlap a few mm in the
-  // model: the nerves then sit on the serratus, in the subscapularis' front layer); the plexus parts in the axilla.
-  // Moved as one, attached to the nerves that leave them (axillary, radial, thoracodorsal).
-  {
-    ids: [...P1_PX.slice(1), "Posterior cord of brachial plexus", ...P1_SN],
-    refs: [P1_SA, P1_SS, P1_TM],
-    anchors: ["Axillary nerve", "Radial nerve"],
-    run(T, R, A) {
-      let W = p1Wall(R[P1_SA]),
-        sa = W.ray([R[P1_SA]]),
-        ss = W.ray([R[P1_SS], R[P1_TM]]),
-        nS = T.ids.length - 2;
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d, k) => {
-          let c = sa(x, y, z);
-          if (!c.length) return null;
-          let s = ss(x, y, z),
-            O = p1Merge(c, s);
-          return T.who[k] >= nS
-            ? p1Gap(d, O, p1Top(c) + 0.3 * T.r, s.length ? s[0][0] - P1_M : 1 / 0, P1_M, -1)
-            : p1Gap(d, O, p1Top(c) + 0.5 * T.r, 1 / 0, P1_M);
-        },
-        W.dir,
-        W.depth,
-        T.r,
-        0.012,
-        this.anchors.map((k) => A[k]).filter(Boolean),
-      );
-    },
-  },
-  // 1B. Anterior circumflex humeral artery and vein: deep to the deltoid, on the front of the surgical neck, under the tendons of
-  // coracobrachialis and the short head of biceps (course: « passe au-devant de l'humérus, en dessous des tendons du coraco-brachial et
-  // du chef court du biceps »). Where the deltoid covers them.
-  ...[
-    ["Anterior circumflex humeral artery", "Axillary artery"],
-    ["Anterior circumflex humeral vein", "Axillary vein"],
-  ].map(([id, an]) => ({
-    id,
-    refs: [P1_HU, ...P1_DE, P1_CB, ...P1_BI],
-    anchors: [an],
-    run(T, R, A) {
-      let H = p1Hum(R[P1_HU]),
-        de = H.ray(P1_DE.map((k) => R[k])),
-        hu = H.ray([R[P1_HU]], 1),
-        tn = H.ray([R[P1_CB], ...P1_BI.map((k) => R[k])]);
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let D = de(x, y, z);
-          if (!D.length) return null;
-          let b = hu(x, y, z);
-          return p1Gap(d, p1Merge(D, b, tn(x, y, z)), b.length ? p1Top(b) + 0.5 * T.r : -1 / 0, D[0][0] - P1_M, P1_M);
-        },
-        H.dir,
-        H.depth,
-        T.r,
-        0.01,
-        [A[an]].filter(Boolean),
-      );
-    },
-  })),
-  // 1B. Musculocutaneous nerve: after piercing coracobrachialis (left as it is), between biceps in front and brachialis behind (course:
-  // « chemine entre le muscle brachial et le muscle biceps brachial »).
-  {
-    id: "Musculocutaneous nerve",
-    refs: [P1_HU, ...P1_BI, P1_BR],
-    run(T, R) {
-      let H = p1Hum(R[P1_HU]),
-        bi = H.ray(P1_BI.map((k) => R[k])),
-        br = H.ray([R[P1_BR]]);
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let B = bi(x, y, z),
-            b = br(x, y, z);
-          if (!B.length && !b.length) return null;
-          return p1Gap(d, p1Merge(B, b), b.length ? p1Top(b) + P1_M : -1 / 0, B.length ? B[0][0] - P1_M : 1 / 0, P1_M);
-        },
-        H.dir,
-        H.depth,
-        T.r,
-        0.012,
-      );
-    },
-  },
-  // 1C. Median and ulnar nerves in the arm: with the brachial artery in the medial bicipital groove, medial to coracobrachialis and the
-  // biceps (only the musculocutaneous nerve pierces coracobrachialis). In the model both nerves run 1.5 to 2 cm lateral to the artery,
-  // inside the medial edge of the two muscles. Their stretch along the muscles is brought against the artery (centres 4.5 mm apart):
-  // the median nerve in front of it, on its lateral side above and crossing to its medial side toward the elbow, as it already does;
-  // the ulnar nerve behind and medial to it, down to mid-arm where it leaves for the posterior compartment. Each cross-section moves as
-  // one, so the tube keeps its shape; the shift fades over 2.5 to 4 cm at both ends, where the model's own course is kept.
-  // P1_BA: centre line of the model's left brachial artery (x mirrored on the right), so the nerves do not wait for the artery layer.
-  ...[
-    ["Median nerve", 1.2, 1.17, 0.3, 0.95, 1],
-    ["Ulnar nerve", 1.25, 1.21, -0.6, -0.8, 0],
-  ].map(([id, ya, yb, dx, dz, cross]) => ({
-    id,
-    refs: [],
-    run(T) {
-      let P = T.pos,
-        sg = P[T.v0 * 3] < 0 ? -1 : 1,
-        B = new Map(),
-        st = (a, b, v) => {
-          let t = Math.min(1, Math.max(0, (v - a) / (b - a)));
-          return t * t * (3 - 2 * t);
-        },
-        at = (L, y) => {
-          let i = 1;
-          for (; i < L.length - 1 && L[i][1] > y; i++);
-          let a = L[i - 1],
-            b = L[i],
-            t = Math.min(1, Math.max(0, (a[1] - y) / (a[1] - b[1])));
-          return [a[0] + (b[0] - a[0]) * t, a[2] + (b[2] - a[2]) * t];
-        };
-      for (let i = T.v0; i < T.v1; i++) {
-        let y = P[i * 3 + 1];
-        if (y < yb - 0.01 || y > 1.39) continue;
-        let k = Math.round(y * 100),
-          b = B.get(k);
-        if (!b) B.set(k, (b = [0, 0, 0, 0]));
-        b[0] += P[i * 3];
-        b[1] += y;
-        b[2] += P[i * 3 + 2];
-        b[3]++;
-      }
-      let C = [...B.values()].map((b) => [b[0] / b[3], b[1] / b[3], b[2] / b[3]]).sort((a, b) => b[1] - a[1]),
-        tot = 0,
-        mx = 0;
-      if (C.length < 2)
-        return {
-          tot: 0,
-          bad: 0,
-          max: 0,
-        };
-      for (let i = T.v0; i < T.v1; i++) {
-        let y = P[i * 3 + 1],
-          w = st(1.372, 1.347, y) * st(yb, ya, y);
-        if (!w) continue;
-        let [ax, az] = at(P1_BA, y),
-          [nx, nz] = at(C, y);
-        ax *= sg;
-        let l = cross ? Math.min(1, Math.max(-1, ((nx - ax) * sg) / 0.008)) : 1,
-          ux = sg * dx * l,
-          L = Math.hypot(ux, dz),
-          ex = (ax + (ux / L) * 0.0045 - nx) * w,
-          ez = (az + (dz / L) * 0.0045 - nz) * w;
-        P[i * 3] += ex;
-        P[i * 3 + 2] += ez;
-        tot++;
-        mx = Math.max(mx, Math.hypot(ex, ez));
-      }
-      return {
-        tot,
-        bad: 0,
-        max: mx,
-      };
-    },
-  })),
-];
-var P1_BA = [
-  [0.136, 1.366, -0.012],
-  [0.138, 1.36, -0.012],
-  [0.142, 1.35, -0.012],
-  [0.146, 1.34, -0.013],
-  [0.149, 1.33, -0.015],
-  [0.151, 1.32, -0.017],
-  [0.155, 1.31, -0.019],
-  [0.159, 1.3, -0.02],
-  [0.163, 1.29, -0.021],
-  [0.167, 1.28, -0.023],
-  [0.169, 1.27, -0.024],
-  [0.171, 1.261, -0.024],
-  [0.173, 1.25, -0.025],
-  [0.174, 1.24, -0.025],
-  [0.176, 1.23, -0.025],
-  [0.177, 1.22, -0.025],
-  [0.179, 1.209, -0.024],
-  [0.181, 1.2, -0.024],
-  [0.183, 1.19, -0.023],
-  [0.186, 1.18, -0.022],
-  [0.19, 1.17, -0.019],
-  [0.194, 1.16, -0.016],
-];
-// 3. Missing stretches of nerves, built from the neighbouring structures and merged into the loaded structure (same name, selection,
-// sheet). Musculocutaneous nerve: the model's nerve starts under the biceps, 8 cm below the plexus, and never meets coracobrachialis.
-// Its first part is added: from the lateral cord (the model has no separate cord: the first stretch of the median nerve stands for it),
-// obliquely down and out through coracobrachialis (course: « perfore le muscle coraco-brachial »), to the loaded nerve, which then runs
-// between biceps and brachialis. It enters the deep medial face of the muscle about 4 cm below the tip of the coracoid process.
-// A tube along a Catmull-Rom curve through C[1]..C[n-2] (C[0] and C[n-1] only shape the ends), radius r, 8 sides, normals outward.
-function p3Tube(C, r) {
-  let L = [],
-    cr = (a, b, c, d, t) => 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
-  for (let s = 1; s < C.length - 2; s++)
-    for (let k = 0; k < (s === C.length - 3 ? 11 : 10); k++)
-      L.push([0, 1, 2].map((j) => cr(C[s - 1][j], C[s][j], C[s + 1][j], C[s + 2][j], k / 10)));
-  let N = null,
-    F = L.map((p, i) => {
-      let a = L[Math.max(0, i - 1)],
-        b = L[Math.min(L.length - 1, i + 1)],
-        T = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
-        l = Math.hypot(...T) || 1;
-      T = T.map((v) => v / l);
-      N = N || [1, 0, 0];
-      let d = N[0] * T[0] + N[1] * T[1] + N[2] * T[2];
-      N = N.map((v, j) => v - d * T[j]);
-      l = Math.hypot(...N) || 1;
-      N = N.map((v) => v / l);
-      return [p, N, [T[1] * N[2] - T[2] * N[1], T[2] * N[0] - T[0] * N[2], T[0] * N[1] - T[1] * N[0]]];
-    });
-  return p2Grid(9, L.length, (u, v) => {
-    let [p, n, b] = F[Math.round(v * (L.length - 1))],
-      c = Math.cos(u * 2 * Math.PI) * r,
-      s = Math.sin(u * 2 * Math.PI) * r;
-    return [p[0] + n[0] * c + b[0] * s, p[1] + n[1] * c + b[1] * s, p[2] + n[2] * c + b[2] * s];
-  });
-}
-// Centre of the vertices of part p within h of height y (null if none).
-function p3Mid(p, y, h) {
-  let c = [0, 0, 0],
-    n = 0,
-    P = p.pos;
-  for (let i = p.v0; i < p.v1; i++)
-    if (Math.abs(P[i * 3 + 1] - y) < h) {
-      c[0] += P[i * 3];
-      c[1] += P[i * 3 + 1];
-      c[2] += P[i * 3 + 2];
-      n++;
-    }
-  return n ? c.map((v) => v / n) : null;
-}
-var p3Gen = [
-  {
-    id: "Musculocutaneous nerve",
-    refs: [P1_CB, "Median nerve", P1_HU, ...P1_BI, P1_BR],
-    gen(T, R) {
-      let y1 = -1 / 0;
-      for (let i = T.v0; i < T.v1; i++) y1 = Math.max(y1, T.pos[i * 3 + 1]);
-      let cb = R[P1_CB],
-        me = R["Median nerve"],
-        C = [
-          p3Mid(me, y1 + 0.075, 0.004),
-          p3Mid(me, y1 + 0.062, 0.004),
-          p3Mid(cb, y1 + 0.028, 0.004),
-          p3Mid(cb, y1 + 0.012, 0.004),
-          p3Mid(T, y1 - 0.002, 0.003),
-          p3Mid(T, y1 - 0.014, 0.004),
-        ];
-      return C.every(Boolean) ? p3Tube(C, p1Radius(T.pos, T.idx, T.i0, T.i1)) : null;
-    },
-  },
-  // Brachial veins: the model's mesh is one flattened ribbon, 1.5 to 2 cm lateral to and behind the artery, with a 3 cm sideways hook
-  // at mid-arm that no move can straighten. It is replaced (rep) by the two brachial veins of the course (« deux veines satellites de
-  // l'artère brachiale »), 3 mm across, against the artery: both begin at the union of the radial and ulnar veins at the elbow, the
-  // medial one on the medial side of the artery, the lateral one on its anterolateral side. In the lower third of the arm the lateral one
-  // crosses in front of the artery and ends in the medial one; the medial one ends in the basilic vein where the basilic comes alongside
-  // the artery, behind the median nerve, which crosses to the front of the artery there. Above, the model has no room for them: the biceps
-  // lies against the front and lateral side of the artery, the median nerve in front of it, the basilic vein medial to it, the ulnar nerve
-  // behind; the basilic vein carries the blood on to the axillary vein. Points (left side, x mirrored on the right) placed on the model as
-  // corrected (data/trajets.json applied), clear of the muscles, the nerves, the basilic vein and the artery.
-  {
-    id: "Brachial veins",
-    refs: [],
-    gen(T) {
-      let sg = T.pos[T.v0 * 3] < 0 ? -1 : 1,
-        t = (C) =>
-          p3Tube(
-            C.map((p) => [p[0] * sg, p[1], p[2]]),
-            0.0015,
-          ),
-        a = t(P3_BV[0]),
-        b = t(P3_BV[1]),
-        pos = new Float32Array(a.pos.length + b.pos.length),
-        idx = new Uint32Array(a.idx.length + b.idx.length);
-      pos.set(a.pos);
-      pos.set(b.pos, a.pos.length);
-      idx.set(a.idx);
-      for (let k = 0; k < b.idx.length; k++) idx[a.idx.length + k] = b.idx[k] + a.pos.length / 3;
-      return {
-        pos,
-        idx,
-        rep: 1,
-      };
-    },
-  },
-  // Saphenous nerve: the loaded nerve is cut above the ankle. Its last part is added: in front of the medial malleolus beside the great
-  // saphenous vein, to the medial border of the foot (points on the left side, x mirrored; the first one is the loaded end).
-  {
-    id: "Saphenous nerve",
-    refs: [],
-    gen(T) {
-      let sg = T.pos[T.v0 * 3] < 0 ? -1 : 1,
-        y = 1 / 0;
-      for (let i = T.v0; i < T.v1; i++) y = Math.min(y, T.pos[i * 3 + 1]);
-      let a = p3Mid(T, y + 0.002, 0.004);
-      return p3Tube([[a[0], a[1] + 0.02, a[2]], a, ...P3_SA.map((p) => [p[0] * sg, p[1], p[2]])], 0.001);
-    },
-  },
-];
-var P3_SA = [
-  [0.0655, 0.097, -0.01],
-  [0.063, 0.087, -0.004],
-  [0.063, 0.08, 0.004],
-  [0.0645, 0.074, 0.014],
-  [0.066, 0.069, 0.024],
-  [0.067, 0.064, 0.034],
-  [0.068, 0.059, 0.044],
-];
-var P3_BV = [
-  [
-    [0.232, 1.064, -0.016],
-    [0.23, 1.074, -0.0148],
-    [0.2305, 1.078, -0.01],
-    [0.2268, 1.081, -0.0062],
-    [0.2205, 1.087, -0.0075],
-    [0.2185, 1.094, -0.009],
-    [0.2182, 1.1, -0.0097],
-    [0.2161, 1.11, -0.0106],
-    [0.2125, 1.12, -0.0111],
-    [0.2065, 1.13, -0.0102],
-    [0.1992, 1.14, -0.0096],
-    [0.1918, 1.15, -0.0125],
-    [0.1867, 1.16, -0.0174],
-    [0.1822, 1.17, -0.0225],
-    [0.1805, 1.177, -0.0245],
-    [0.1774, 1.185, -0.027],
-  ],
-  [
-    [0.232, 1.064, -0.016],
-    [0.23, 1.074, -0.0148],
-    [0.2318, 1.083, -0.0105],
-    [0.2312, 1.092, -0.0062],
-    [0.2262, 1.1, -0.0047],
-    [0.2226, 1.11, -0.0068],
-    [0.218, 1.12, -0.0065],
-    [0.2107, 1.13, -0.0052],
-    [0.2025, 1.14, -0.0044],
-    [0.1949, 1.15, -0.0065],
-    [0.1885, 1.155, -0.0104],
-    [0.1867, 1.16, -0.0174],
-    [0.1845, 1.166, -0.02],
-  ],
-];
+// ---- Phase 1 anatomical fixes: the fixes themselves are in calculs.js (p1Fix, p3Gen); here, their data, their order and their results.
 // Add the mesh g {pos, idx} to a loaded structure (or put it in place of its own mesh if g.rep): the structure is rebuilt in a chunk of its own (its vertices + g) and leaves the
 // shared chunk's draw list; the fixes already applied keep their marks (they follow the new chunk).
 function p3Join(st, g) {
@@ -2707,7 +1435,6 @@ function p3Join(st, g) {
   for (let k in st) {
     if (/^p[12]c/.test(k) && st[k] === c) st[k] = st.chunk;
   }
-  bvAdd(st.meshes);
   if (selected === st) setHighlight(st);
   chunksDirty = true;
 }
@@ -2721,68 +1448,68 @@ function p3Join(st, g) {
 // vessels out of the bones and puts the cut ends of the nerves back on their trunk. ?avant-os in the URL loads without it.
 var P4 = null,
   P5 = {};
+// One structure at once, for outils/trajets.js.
 function p4Move(st, N, sg) {
-  let P = st.chunk.pos,
-    n = N.length / 6;
-  for (let i = st.v0; i < st.v1; i++) {
-    let x = P[i * 3] * sg,
-      y = P[i * 3 + 1],
-      z = P[i * 3 + 2],
-      a = 0,
-      b = -1,
-      da = 1 / 0,
-      db = 1 / 0;
-    for (let k = 0; k < n; k++) {
-      let ex = N[k * 6] - x,
-        ey = N[k * 6 + 1] - y,
-        ez = N[k * 6 + 2] - z,
-        d = ex * ex + ey * ey + ez * ez;
-      if (d < da) {
-        b = a;
-        db = da;
-        a = k;
-        da = d;
-      } else if (d < db) {
-        b = k;
-        db = d;
-      }
-    }
-    let wa = 1 / (da + 1e-8),
-      wb = b < 0 ? 0 : 1 / (db + 1e-8),
-      s = wa + wb;
-    a *= 6;
-    b = b < 0 ? a : b * 6;
-    P[i * 3] += (sg * (wa * N[a + 3] + wb * N[b + 3])) / s;
-    P[i * 3 + 1] += (wa * N[a + 4] + wb * N[b + 4]) / s;
-    P[i * 3 + 2] += (wa * N[a + 5] + wb * N[b + 5]) / s;
-  }
+  moteur.followNodes(st.chunk.pos, st.v0, st.v1, N, sg);
   p1Done(st);
 }
 function p4All() {
-  if (!P4 || p1Busy || p1Q.length) return;
-  let n = 0;
+  // Always in this order, whatever the layer that came first: phase 1, these courses, then the fascias, which lean on both.
+  if (!P4 || p1Busy || p1Q.length || layers.some((s) => s.state === "loading")) return;
+  let batch = [],
+    size = 0,
+    flush = () => {
+      let L = batch;
+      batch = [];
+      size = 0;
+      if (!L.length) return;
+      fixAdd({
+        writes: L.map((x) => x.st),
+        make: () => ({
+          kind: "follow",
+          msg: { list: L.map(({ st, moves, sg }) => ({ pos: st.chunk.pos.slice(st.v0 * 3, st.v1 * 3), moves, sg })) },
+        }),
+        done: (out) => L.forEach(({ st }, k) => (st.chunk.pos.set(out[k], st.v0 * 3), p1Done(st))),
+      });
+    };
   for (let sd of ["l", "r"])
     for (let id of new Set([...Object.keys(P4), ...Object.keys(P5)])) {
       let st = structById.get(id + "." + sd) || structById.get(id);
-      if (!st || !st.chunk || st.p4 === st.chunk) continue;
+      if (!st || !st.chunk || layers[st.sys].ready || st.p4 === st.chunk) continue;
       if (p1Fix.some((F, fi) => (F.ids || [F.id]).includes(id) && st["p1c" + fi] !== st.chunk) || p3Gen.some((G) => G.id === id && !st.p3))
         continue;
       let sg = st.id.endsWith(".r") || (st.id === id && structById.has(id + ".l")) ? -1 : 1; // some right copies have no suffix
-      if (P4[id]) p4Move(st, P4[id], sg);
-      if (P5[id]) p4Move(st, P5[id], sg);
+      batch.push({ st, moves: [P4[id], P5[id]].filter(Boolean), sg });
+      if ((size += st.v1 - st.v0) > 20000) flush();
       st.p4 = st.chunk;
-      n++;
     }
-  if (n) requestRender();
+  flush();
+  if (!p1Q.length)
+    for (let sd of ["l", "r"]) {
+      let S = (k) => structById.get(k + "." + sd) || structById.get(k);
+      applyPhase2FasciaFixes(sd, S, (k) => p1Part(S(k)));
+    }
+  fixStart();
 }
-if (!/[?&]brut(&|$)/.test(location.search))
-  Promise.all(["trajets", ...(/[?&]avant-os(&|$)/.test(location.search) ? [] : ["hors-os"])].map((f) => fetch("data/" + f + ".json").then((r) => (r.ok ? r.json() : {}))))
+// Read only when a layer has to be corrected here.
+var coursesP;
+function coursesLoad() {
+  if (/[?&]brut(&|$)/.test(location.search)) P4 = {};
+  if (P4) return;
+  return (coursesP ||= Promise.all(
+    ["trajets", ...(/[?&]avant-os(&|$)/.test(location.search) ? [] : ["hors-os"])].map((f) => fetch("data/" + f + ".json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(f + " " + r.status))))),
+  )
     .then((J) => {
       for (let j of J) for (let k in j) j[k] = Float32Array.from(j[k], (v) => v / 1e4);
       [P4, P5 = {}] = J;
-      applyPhase1AnatomicalFixes();
     })
-    .catch(() => {}); // 2. Abdominal wall: aponeurotic weight 0..1 per vertex (the muscle shader sharpens it with the fibre noise into pearly ivory), fleshy parts left as they are. Landmarks from the real geometry: the
+    .catch((e) => {
+      // Without them the nerves would stay out of place with no sign of it: the layer fails, and asks again at the next tap.
+      coursesP = null;
+      throw e;
+    }));
+}
+// 2. Abdominal wall: aponeurotic weight 0..1 per vertex (the muscle shader sharpens it with the fibre noise into pearly ivory), fleshy parts left as they are. Landmarks from the real geometry: the
 // linea semilunaris is the lateral border of rectus abdominis (per height), the anterior superior iliac spine is the bony landmark.
 // Transversus and internal oblique turn aponeurotic at the linea semilunaris. External oblique: its fleshy fibres end on a line from the
 // top of the linea semilunaris (9th costal cartilage) to the ASIS, and none run in front of / below the ASIS (inguinal ligament,
@@ -2856,62 +1583,125 @@ function p1Done(st) {
   c.geo.attributes.position.needsUpdate = true;
   c.geo.boundingBox.union(st.box);
   c.geo.boundingSphere = c.geo.boundingBox.getBoundingSphere(new Sphere());
-  if (m.geometry.boundsTree) m.geometry.boundsTree = null;
-  bvAdd([m]);
+  m.geometry.boundsTree = null;
+  st.rev++;
 }
-// Run fix F on the loaded structures S(id): one target as it is, a group gathered into one array (who[k] = which id) and scattered back.
-function p1Run(F, S, P) {
-  let ids = (F.ids || [F.id]).filter((k) => S(k) && S(k).chunk),
-    R = {},
-    A = {};
-  for (let k of F.refs) R[k] = P(k);
-  for (let k of F.anchors || []) A[k] = P(k);
-  let Ts = ids.map(P),
-    n = Ts.reduce((s, t) => s + t.v1 - t.v0, 0),
-    T =
-      Ts.length > 1
-        ? {
-            pos: new Float32Array(n * 3),
-            v0: 0,
-            v1: n,
-            who: new Uint8Array(n),
-            ids,
-          }
-        : Ts[0],
-    o = 0,
-    r = 0;
-  for (let [j, t] of Ts.entries()) {
-    r += p1Radius(t.pos, t.idx, t.i0, t.i1) / Ts.length;
-    if (T !== t) {
-      T.pos.set(t.pos.subarray(t.v0 * 3, t.v1 * 3), o * 3);
-      T.who.fill(j, o, o + t.v1 - t.v0);
-      o += t.v1 - t.v0;
-    }
+// A structure as the jobs of calculs.js read it: to move (partCopy), or only to lean on (partShared: sent once to each worker as long as it
+// does not move, st.rev).
+var partCopy = (st) => ({ pos: st.chunk.pos.slice(st.v0 * 3, st.v1 * 3), idx: st.chunk.all.slice(st.i0, st.i1), base: st.v0 }),
+  partKey = (st) => st.id + "#" + st.rev,
+  partShared = (st) => ({ key: partKey(st), kind: "part", data: () => partCopy(st) });
+// refs of a job: name -> structure, or both sides for a name ending in *.
+function partRefs(names, S) {
+  let refs = {},
+    shared = [],
+    use = (st) => (shared.push(partShared(st)), partKey(st));
+  for (let k of names) {
+    let L = k.endsWith("*") ? ["l", "r"].map((s) => structById.get(k.slice(0, -1) + "." + s)) : S(k);
+    if (Array.isArray(L)) refs[k] = L.filter((st) => st && st.chunk).map(use);
+    else if (L && L.chunk) refs[k] = use(L);
   }
-  T.r = F.r || r;
-  let res = F.run(T, R, A);
-  o = 0;
-  for (let t of Ts) {
-    if (T !== t) {
-      t.pos.set(T.pos.subarray(o * 3, (o + t.v1 - t.v0) * 3), t.v0 * 3);
-      o += t.v1 - t.v0;
-    }
+  return { refs, shared };
+}
+// Fix n of a list (1: p1Fix, 2: p2Fix) on its loaded targets.
+function fixRun(list, n, S, valid) {
+  let F = (list === 1 ? p1Fix : p2Fix)[n],
+    ids = F.ids || [F.id],
+    names = [...F.refs, ...(F.anchors || [])],
+    Ts;
+  fixAdd({
+    reads: names.flatMap((k) => (k.endsWith("*") ? ["l", "r"].map((s) => structById.get(k.slice(0, -1) + "." + s)) : S(k))),
+    writes: ids.map(S),
+    make() {
+      if (!valid()) return null;
+      let on = ids.filter((k) => S(k) && S(k).chunk),
+        R = partRefs(F.refs, S),
+        A = partRefs(F.anchors || [], S);
+      Ts = on.map(S);
+      return {
+        kind: "fix",
+        msg: { list, n, ids: on, targets: Ts.map(partCopy), refs: R.refs, anchors: A.refs },
+        shared: [...R.shared, ...A.shared],
+      };
+    },
+    done({ res, pos, cut }) {
+      Ts.forEach((st, k) => {
+        st.chunk.pos.set(pos[k], st.v0 * 3);
+        p1Done(st);
+      });
+      if (cut) p2Open(Ts[0], cut);
+      return { id: Ts.map((st) => st.id).join(" + "), ...res };
+    },
+  });
+}
+
+// ---- Queue of the fixes. Each runs in a worker, on copies of what it reads; two run at the same time unless one writes what the other
+// reads or writes, in which case they keep their order: the result is that of the queue run one by one.
+// A fix: reads, writes (structures), make() -> job of calculs.js { kind, msg, shared } or null, done(result) -> line of the log.
+function fixAdd(F) {
+  p1Q.push({ reads: [], ...F, reads: (F.reads || []).filter(Boolean), writes: F.writes.filter(Boolean), on: false });
+}
+function fixStart() {
+  if (!p1Q.length || p1Busy) return;
+  p1Busy = true;
+  fixPump();
+}
+var fixWait = 0;
+function fixPump() {
+  if (!p1Q.length) {
+    // One frame at the end: each one sends whole chunks to the graphics card again.
+    requestRender();
+    p1Busy = false;
+    bvWarm();
+    ouvriers.forget();
+    return p4All();
   }
-  ids.forEach((k) => p1Done(S(k)));
-  return {
-    id: ids.join(" + "),
-    ...res,
-  };
+  // Nor while a round of tendon weights is to come: it reads the muscles as they are before the fixes.
+  if (twAgain || layers.some((s) => s.state === "loading")) {
+    fixWait ||= setTimeout(() => ((fixWait = 0), fixPump()), 60);
+    return;
+  }
+  let R = new Set(),
+    W = new Set();
+  for (let F of p1Q.slice()) {
+    if (!F.on && !F.writes.some((s) => R.has(s) || W.has(s)) && !F.reads.some((s) => W.has(s))) fixLaunch(F);
+    F.reads.forEach((s) => R.add(s));
+    F.writes.forEach((s) => W.add(s));
+  }
+}
+async function fixLaunch(F) {
+  F.on = true;
+  try {
+    let J = F.make();
+    if (J) {
+      let at = F.writes.map((s) => s.chunk),
+        { out, ms } = await ouvriers.run(J.kind, J.msg, { shared: J.shared, rank: () => 2 });
+      if (F.writes.every((s, k) => s.chunk === at[k])) {
+        let line = F.done(out);
+        if (line) p1Log.push({ ...line, ms: Math.round(ms) });
+      }
+    }
+  } catch (e) {
+    console.error("Phase 1", e);
+  }
+  await null; // a fix with nothing to do ends after the loop that launched it
+  p1Q.splice(p1Q.indexOf(F), 1);
+  fixPump();
 }
 // The muscles are loaded (hidden) with the nerves and vessels, so their corrected courses do not depend on the layers shown.
 var p1Log = [],
   p1Q = [],
   p1Busy = false;
-function applyPhase1AnatomicalFixes() {
-  if (layers.some((s) => /^(nervous|arteries|veins)$/.test(s.key) && s.state !== "off")) {
+function loadFixMuscles() {
+  if (layers.some((s) => /^(nervous|arteries|veins)$/.test(s.key) && s.state !== "off" && !s.ready)) {
     let m = layers.find((s) => s.key === "muscular");
-    if (m && m.state === "off" && !m.promise) loadLayer(m).catch(() => {});
+    if (m && m.state === "off" && !m.promise && !m.failed) loadLayer(m).catch(() => {});
   }
+}
+// Run when a layer is complete, not file by file, and the queue waits for the layers on their way: a fix that uses what is loaded of its
+// group or anchors gave another result when a file came late.
+function applyPhase1AnatomicalFixes() {
+  loadFixMuscles();
   for (let sd of ["l", "r"]) {
     let S = (k) => structById.get(k + "." + sd) || structById.get(k),
       P = (k) => p1Part(S(k));
@@ -2919,34 +1709,25 @@ function applyPhase1AnatomicalFixes() {
       let ids = F.ids || [F.id],
         sts = ids.map(S).filter(Boolean),
         key = "p1c" + fi;
-      if (!sts.length || sts.some((s) => !s.chunk) || sts.every((s) => s[key] === s.chunk) || F.refs.some((k) => !P(k))) return;
+      if (!sts.length || sts.some((s) => !s.chunk || layers[s.sys].ready) || sts.every((s) => s[key] === s.chunk) || F.refs.some((k) => !P(k))) return;
       sts.forEach((s) => (s[key] = s.chunk));
-      p1Q.push(() => {
-        if (sts.some((s) => s[key] !== s.chunk)) return;
-        let t = performance.now(),
-          r = p1Run(F, S, P);
-        p1Log.push({
-          ...r,
-          id: r.id + "." + sd,
-          ms: Math.round(performance.now() - t),
-        });
-      });
+      fixRun(1, fi, S, () => sts.every((s) => s[key] === s.chunk));
     });
-    p3Gen.forEach((G) => {
+    p3Gen.forEach((G, n) => {
       let st = S(G.id);
-      if (!st || !st.chunk || st.p3 || G.refs.some((k) => !P(k))) return;
+      if (!st || !st.chunk || layers[st.sys].ready || st.p3 || G.refs.some((k) => !P(k))) return;
       st.p3 = 1;
-      p1Q.push(() => {
-        let R = {},
-          t = performance.now();
-        for (let k of G.refs) R[k] = P(k);
-        let g = G.gen(P(G.id), R);
-        if (g) p3Join(st, g);
-        p1Log.push({
-          id: st.id,
-          gen: g ? g.idx.length / 3 : 0,
-          ms: Math.round(performance.now() - t),
-        });
+      fixAdd({
+        reads: G.refs.map(S),
+        writes: [st],
+        make() {
+          let { refs, shared } = partRefs(G.refs, S);
+          return { kind: "generate", msg: { list: 3, n, target: partCopy(st), refs }, shared };
+        },
+        done(g) {
+          if (g) p3Join(st, g);
+          return { id: st.id, gen: g ? g.idx.length / 3 : 0 };
+        },
       });
     });
     let ra = S("Rectus abdominis muscle"),
@@ -2954,14 +1735,17 @@ function applyPhase1AnatomicalFixes() {
     if (!ra || !ra.chunk || !hip) continue;
     for (let id of P1_APO) {
       let st = S(id);
-      if (!st || !st.chunk || st.p1a === st.chunk) continue;
+      if (!st || !st.chunk || layers[st.sys].ready || st.p1a === st.chunk) continue;
       let g = st.chunk.geo.attributes;
-      p1Apo(p1Part(st), p1Part(ra), hip.p, id === P1_APO[0], g.apw.array);
-      {
-        let w = g.apw.array.slice(st.v0, st.v1);
-        twSmooth(w, st.v0, st.chunk.all, st.i0, st.i1, 10);
-        g.apw.array.set(w, st.v0);
-      }
+      // Written in the weights that come before any tendon (see tendonRounds), then in those shown.
+      let A = g.apw.array,
+        base = (st.chunk.apwBase ||= A.slice()),
+        fb = st.chunk.fb;
+      p1Apo(p1Part(st), p1Part(ra), hip.p, id === P1_APO[0], base);
+      let w = base.slice(st.v0, st.v1);
+      moteur.smoothWeights(w, st.v0, st.chunk.all, st.i0, st.i1, 10);
+      base.set(w, st.v0);
+      for (let k = st.v0; k < st.v1; k++) if (!fb || !fb[k]) A[k] = Math.max(A[k], base[k]);
       g.apw.needsUpdate = true;
       st.p1a = st.chunk;
       p1Log.push({
@@ -2970,28 +1754,8 @@ function applyPhase1AnatomicalFixes() {
       });
     }
   }
-  for (let sd of ["l", "r"]) {
-    let S = (k) => structById.get(k + "." + sd) || structById.get(k);
-    applyPhase2FasciaFixes(sd, S, (k) => p1Part(S(k)));
-  }
-  if (p1Q.length && !p1Busy) {
-    p1Busy = true;
-    let step = () => {
-      try {
-        p1Q.shift()();
-      } catch (e) {
-        console.error("Phase 1", e);
-      }
-      requestRender();
-      if (p1Q.length) bvI(step);
-      else {
-        p1Busy = false;
-        p1RC.clear();
-        p4All();
-      }
-    };
-    bvI(step);
-  } else p4All();
+  if (p1Q.length) fixStart();
+  else p4All();
 }
 // ---- Phase 2: fascias. Translucent connective-tissue veil, opacity slider and clicks that go through it, recalage of the fascia sheets
 // against the real muscle surfaces (same ray structures and queue as phase 1), and the fascias the course needs that the model lacks.
@@ -3056,1013 +1820,16 @@ if (typeof canvas < "u")
       p2Alt = e.altKey;
     },
     true,
-  ); // Limb and trunk frames. p2Axis: principal axis of some bones through their centroid; radial depth from it (s = arc around it measured
-// from the front, t = along it) or, for septa, circumferential depth (arc length around the axis at the point's own radius).
-function p2Axis(L, circ) {
-  let c = [0, 0, 0],
-    n = 0;
-  for (let p of L) for (let i = p.v0; i < p.v1; i++, n++) for (let k = 0; k < 3; k++) c[k] += p.pos[i * 3 + k];
-  c = c.map((v) => v / n);
-  let M = [0, 0, 0, 0, 0, 0, 0, 0, 0];
-  for (let p of L)
-    for (let i = p.v0; i < p.v1; i++) {
-      let d = [0, 1, 2].map((k) => p.pos[i * 3 + k] - c[k]);
-      for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) M[a * 3 + b] += d[a] * d[b];
-    }
-  let a = [0, 1, 0];
-  for (let it = 0; it < 50; it++) {
-    let v = [0, 1, 2].map((r) => M[r * 3] * a[0] + M[r * 3 + 1] * a[1] + M[r * 3 + 2] * a[2]),
-      l = Math.hypot(...v);
-    a = v.map((x) => x / l);
-  }
-  let e1 = [-a[2] * a[0], -a[2] * a[1], 1 - a[2] * a[2]],
-    l1 = Math.hypot(...e1);
-  e1 = e1.map((x) => x / l1);
-  let e2 = [a[1] * e1[2] - a[2] * e1[1], a[2] * e1[0] - a[0] * e1[2], a[0] * e1[1] - a[1] * e1[0]],
-    loc = (x, y, z) => {
-      let d = [x - c[0], y - c[1], z - c[2]],
-        t = d[0] * a[0] + d[1] * a[1] + d[2] * a[2],
-        u = [d[0] - t * a[0], d[1] - t * a[1], d[2] - t * a[2]];
-      return [t, u, Math.hypot(...u), Math.atan2(u[0] * e2[0] + u[1] * e2[1] + u[2] * e2[2], u[0] * e1[0] + u[1] * e1[1] + u[2] * e1[2])];
-    },
-    key = (circ ? "axc" : "axr") + L.map((p) => p.pos.length + ":" + p.v0).join(","),
-    proj,
-    dir,
-    depth;
-  if (circ) {
-    proj = (x, y, z, q) => {
-      let [t, , r, f] = loc(x, y, z);
-      q[0] = r;
-      q[1] = t;
-      q[2] = f * r;
-      return q;
-    };
-    depth = (x, y, z) => {
-      let [, , r, f] = loc(x, y, z);
-      return f * r;
-    };
-    dir = (x, y, z, o) => {
-      let [, u, r] = loc(x, y, z),
-        w = [a[1] * u[2] - a[2] * u[1], a[2] * u[0] - a[0] * u[2], a[0] * u[1] - a[1] * u[0]];
-      r = r || 1;
-      o[0] = w[0] / r;
-      o[1] = w[1] / r;
-      o[2] = w[2] / r;
-      return o;
-    };
-  } else {
-    proj = (x, y, z, q) => {
-      let [t, , r, f] = loc(x, y, z);
-      q[0] = f * 0.015;
-      q[1] = t;
-      q[2] = r;
-      return q;
-    };
-    depth = (x, y, z) => loc(x, y, z)[2];
-    dir = (x, y, z, o) => {
-      let [, u, r] = loc(x, y, z);
-      r = r || 1;
-      o[0] = u[0] / r;
-      o[1] = u[1] / r;
-      o[2] = u[2] / r;
-      return o;
-    };
-  }
-  return {
-    proj,
-    dir,
-    depth,
-    ray: (L2, open) => p1C(key, L2, proj, dir, open),
-  };
-}
-// Trunk: radial depth from the vertical axis at the abdominal wall's centre (x = 0, z = centre of transversus abdominis on both sides).
-function p2Trunk(L) {
-  let z0 = 1 / 0,
-    z1 = -1 / 0,
-    r = 0,
-    n = 0;
-  for (let p of L)
-    for (let i = p.v0; i < p.v1; i++) {
-      z0 = Math.min(z0, p.pos[i * 3 + 2]);
-      z1 = Math.max(z1, p.pos[i * 3 + 2]);
-    }
-  let zc = (z0 + z1) / 2;
-  for (let p of L)
-    for (let i = p.v0; i < p.v1; i++) {
-      r += Math.hypot(p.pos[i * 3], p.pos[i * 3 + 2] - zc);
-      n++;
-    }
-  let proj = p1Rad(zc, r / n),
-    dir = (x, y, z, o) => {
-      let l = Math.hypot(x, z - zc) || 1;
-      o[0] = x / l;
-      o[1] = 0;
-      o[2] = (z - zc) / l;
-      return o;
-    };
-  return {
-    proj,
-    dir,
-    depth: (x, y, z) => Math.hypot(x, z - zc),
-    ray: (L2, open) => p1C("trunk" + zc.toFixed(4), L2, proj, dir, open),
-  };
-}
-var P2_PM = P1_PM,
-  P2_FR = [p1Front, P1_ZF, P1_Z],
-  p2Flat = (R) => [].concat(...Object.values(R)).filter(Boolean),
-  P2_BACK = [
-    "Iliocostalis lumborum muscle",
-    "Iliocostalis thoracis muscle",
-    "Longissimus thoracis muscle",
-    "Spinalis thoracis muscle",
-    "Multifidus lumborum muscle",
-    "Multifidus thoracis muscle",
-    "Quadratus lumborum muscle",
-    "Psoas major",
-    P1_LD,
-    "Serratus posterior inferior muscle",
-    "Transversus abdominis muscle",
-    "Internal abdominal oblique muscle",
-  ],
-  P2_THIGH = [
-    "Vastus medialis muscle",
-    "Vastus lateralis muscle",
-    "Vastus intermedius muscle",
-    "Rectus femoris muscle",
-    "Sartorius muscle",
-    "Gracilis muscle",
-    "Adductor longus",
-    "Adductor brevis",
-    "Adductor magnus",
-    "Long head of biceps femoris",
-    "Short head of biceps femoris",
-    "Semimembranosus muscle",
-    "Semitendinosus muscle",
-  ],
-  P2_LEG = [
-    "Tibialis anterior muscle",
-    "Extensor digitorum longus",
-    "Extensor hallucis longus",
-    "Fibularis longus muscle",
-    "Fibularis brevis muscle",
-    "Soleus muscle",
-    "Medial head of gastrocnemius",
-    "Lateral head of gastrocnemius",
-    "Tibialis posterior muscle",
-    "Flexor digitorum longus",
-    "Flexor hallucis longus",
-    "Popliteus muscle",
-  ],
-  P2_POP = [
-    "Medial head of gastrocnemius",
-    "Lateral head of gastrocnemius",
-    "Semimembranosus muscle",
-    "Semitendinosus muscle",
-    "Long head of biceps femoris",
-    "Short head of biceps femoris",
-    "Plantaris muscle",
-    "Popliteus muscle",
-  ],
-  P2_DEL = [...P1_DE, "Scapular spinal part of deltoid muscle"],
-  P2_VEINS = ["Cephalic vein", "Basilic vein", "Median antebrachial vein", "Median cubital vein"];
-// Triangles of sheet T to open where the tubes L pass: centroid inside one of them (front-to-back or side rays) or within g of its surface.
-function p2Cut(T, L, g) {
-  let R = [
-      p1Ray(L, p1Front, P1_ZF, P1_C),
-      p1Ray(
-        L,
-        (x, y, z, q) => ((q[0] = y), (q[1] = z), (q[2] = x), q),
-        (x, y, z, o) => ((o[0] = 1), (o[1] = 0), (o[2] = 0), o),
-        P1_C,
-      ),
-    ],
-    o = [],
-    P = T.pos,
-    I = T.idx;
-  for (let t = T.i0; t < T.i1; t += 3) {
-    let c = [0, 1, 2].map((k) => (P[I[t] * 3 + k] + P[I[t + 1] * 3 + k] + P[I[t + 2] * 3 + k]) / 3);
-    if (R[0](...c).some(([u, w]) => c[2] > u - g && c[2] < w + g) || R[1](...c).some(([u, w]) => c[0] > u - g && c[0] < w + g)) o.push(t);
-  }
-  return o;
-}
-// Sheet out of the volumes L along the axis (x, y or z) nearest each vertex's normal, to the nearest free side: one pass per axis.
-var P2_AX = [
-  [(x, y, z, q) => ((q[0] = y), (q[1] = z), (q[2] = x), q), (x, y, z, o) => ((o[0] = 1), (o[1] = 0), (o[2] = 0), o), (x, y, z) => x, "ax0"],
-  [(x, y, z, q) => ((q[0] = z), (q[1] = x), (q[2] = y), q), (x, y, z, o) => ((o[0] = 0), (o[1] = 1), (o[2] = 0), o), (x, y, z) => y, "ax1"],
-  [p1Front, P1_ZF, P1_Z, "front"],
-];
-// Obstacles cropped to the box of the sheet (+5 cm, so the muscles crossing its rays stay whole): only their triangles there, with the orientation of the whole mesh.
-function p2Crop(L, T) {
-  let m = [1 / 0, 1 / 0, 1 / 0],
-    M = [-1 / 0, -1 / 0, -1 / 0];
-  for (let i = T.v0; i < T.v1; i++)
-    for (let k = 0; k < 3; k++) {
-      m[k] = Math.min(m[k], T.pos[i * 3 + k] - 0.05);
-      M[k] = Math.max(M[k], T.pos[i * 3 + k] + 0.05);
-    }
-  return L.map((p) => {
-    let P = p.pos,
-      I = p.idx,
-      V = 0,
-      o = [];
-    for (let t = p.i0; t < p.i1; t += 3) {
-      let a = I[t] * 3,
-        b = I[t + 1] * 3,
-        c = I[t + 2] * 3;
-      V +=
-        P[a] * ((P[b + 1] - P[a + 1]) * (P[c + 2] - P[a + 2]) - (P[b + 2] - P[a + 2]) * (P[c + 1] - P[a + 1])) +
-        P[a + 1] * ((P[b + 2] - P[a + 2]) * (P[c] - P[a]) - (P[b] - P[a]) * (P[c + 2] - P[a + 2])) +
-        P[a + 2] * ((P[b] - P[a]) * (P[c + 1] - P[a + 1]) - (P[b + 1] - P[a + 1]) * (P[c] - P[a]));
-      let ok = 0;
-      for (let k = 0; k < 3; k++) {
-        let lo = Math.min(P[a + k], P[b + k], P[c + k]),
-          hi = Math.max(P[a + k], P[b + k], P[c + k]);
-        if (hi >= m[k] && lo <= M[k]) ok++;
-      }
-      if (ok === 3) o.push(I[t], I[t + 1], I[t + 2]);
-    }
-    return {
-      pos: P,
-      idx: Uint32Array.from(o),
-      v0: p.v0,
-      v1: p.v1,
-      i0: 0,
-      i1: o.length,
-      sg: V < 0 ? -1 : 1,
-    };
-  }).filter((p) => p.i1);
-}
-function p2Out3(T, L) {
-  L = p2Crop(L, T);
-  let N = p2Normals(T),
-    w = new Uint8Array(T.v1 - T.v0),
-    r = {
-      tot: 0,
-      bad: 0,
-      max: 0,
-    };
-  for (let k = 0; k < w.length; k++) {
-    let a = Math.abs(N[k * 3]),
-      b = Math.abs(N[k * 3 + 1]),
-      c = Math.abs(N[k * 3 + 2]);
-    w[k] = a >= b && a >= c ? 0 : b >= c ? 1 : 2;
-  }
-  P2_AX.forEach(([pr, dr, dp, key], j) => {
-    let I = p1Ray(L, pr, dr, P1_C),
-      q = [0, 0, 0],
-      s = p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d, k) => {
-          if (w[k] !== j) return null;
-          let a = I(x, y, z);
-          return a.length ? p1Gap(d, a, -1 / 0, 1 / 0, P1_M) : null;
-        },
-        dr,
-        dp,
-        T.r,
-        0.008,
-      );
-    r.tot += s.tot;
-    r.bad += s.bad;
-    r.max = Math.max(r.max, s.max);
-  });
-  return r;
-}
-// Sheet out of the volumes on its ray, to the nearest free side.
-var p2Out = (T, ray, F) =>
-  p1Push(
-    T.pos,
-    T.v0,
-    T.v1,
-    (x, y, z, d) => {
-      let I = ray(x, y, z);
-      return I.length ? p1Gap(d, I, -1 / 0, 1 / 0, P1_M) : null;
-    },
-    F.dir,
-    F.depth,
-    T.r,
-    0.01,
   );
-// Tube T off sheet S (circumferential rays around the bones' axis), to the side where part G lies (its compartment), 1.5 radii clear.
-function p2OffSheet(T, S, bones, G, an) {
-  let A = p2Axis(bones, 1),
-    h = A.ray([S], 2),
-    c = [0, 0, 0],
-    n = 0;
-  for (let i = G.v0; i < G.v1; i++, n++) for (let k = 0; k < 3; k++) c[k] += G.pos[i * 3 + k];
-  c = c.map((v) => v / n);
-  let ag = A.depth(...c) / Math.max(1e-6, A.proj(...c, [0, 0, 0])[0]);
-  return p1Push(
-    T.pos,
-    T.v0,
-    T.v1,
-    (x, y, z, d) => {
-      let H = h(x, y, z);
-      if (!H.length) return null;
-      let q = A.proj(x, y, z, [0, 0, 0]),
-        s = ag * q[0] > d ? 1 : -1;
-      return s > 0 ? [H[H.length - 1] + 1.5 * T.r, 1 / 0] : [-1 / 0, H[0] - 1.5 * T.r];
-    },
-    A.dir,
-    A.depth,
-    T.r,
-    0.015,
-    an,
-  );
-}
-// Fixes: same form as phase 1 (r: fixed half-thickness for a sheet; refs ending in * take both sides, for a midline fascia).
-var p2Fix = [
-  // 1. Clavipectoral fascia: out of pectoralis major and minor, subclavius and the clavicle (front-to-back rays).
-  // Its lower part (clavi-pectoro-axillary) reaches the axilla: out of the muscles there too.
-  {
-    id: "Clavipectoral fascia",
-    r: 4e-4,
-    refs: [
-      ...P2_PM,
-      P1_pm,
-      "Subclavius muscle",
-      "Clavicle",
-      P1_LD,
-      P1_TM,
-      P1_SA,
-      P1_CB,
-      "Short head of biceps brachii",
-      "Medial head of triceps brachii",
-      ...P1_IC,
-    ],
-    run(T, R) {
-      return p2Out3(T, p2Flat(R));
-    },
-  },
-  // 2. Pectoral fascia: strictly on the front of pectoralis major. Above the muscle (infraclavicular part) the pectoral nerves are kept
-  // under it: they reach the muscle through the clavipectoral fascia, not through this one.
-  {
-    id: "Pectoral fascia",
-    r: 4e-4,
-    refs: P2_PM,
-    run(T, R) {
-      let I = p1C(
-        "front",
-        P2_PM.map((k) => R[k]),
-        p1Front,
-        P1_ZF,
-      );
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let a = I(x, y, z);
-          return a.length ? [p1Top(a) + P1_M, 1 / 0] : null;
-        },
-        P1_ZF,
-        P1_Z,
-        T.r,
-        0.01,
-      );
-    },
-  },
-  ...["Lateral pectoral nerve", "Medial pectoral nerve"].map((id) => ({
-    id,
-    refs: [...P2_PM, "Pectoral fascia"],
-    run(T, R) {
-      let I = p1C(
-          "front",
-          P2_PM.map((k) => R[k]),
-          p1Front,
-          P1_ZF,
-        ),
-        h = p1C("front", [R["Pectoral fascia"]], p1Front, P1_ZF, 2);
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          if (I(x, y, z).length) return null;
-          let H = h(x, y, z);
-          return H.length ? [-1 / 0, H[0] - 1.5 * T.r] : null;
-        },
-        P1_ZF,
-        P1_Z,
-        T.r,
-        0.008,
-      );
-    },
-  })),
-  // 4. Thoracolumbar fascia, three layers: out of the back muscles (erector spinae, quadratus lumborum, psoas, latissimus dorsi...).
-  ...["Anterior", "Middle", "Posterior"].map((l) => ({
-    id: l + " layer of thoracolumbar fascia",
-    r: 4e-4,
-    refs: P2_BACK,
-    run(T, R) {
-      return p2Out(T, p1C("front", p2Flat(R), p1Front, P1_ZF), {
-        dir: P1_ZF,
-        depth: P1_Z,
-      });
-    },
-  })),
-  // 5. Transversalis fascia: on the deep face of the first muscle met from the inside (transversus, rectus, quadratus lumborum, psoas,
-  // iliacus), 1.6 to 2.4 mm in, which leaves room for the posterior layer of the rectus sheath.
-  {
-    id: "Transversalis fascia",
-    r: 4e-4,
-    refs: ["Transversus abdominis muscle*", "Rectus abdominis muscle*", "Quadratus lumborum muscle*", "Psoas major*", "Iliacus muscle*"],
-    run(T, R) {
-      let L = p2Flat(R),
-        W = p2Trunk(R["Transversus abdominis muscle*"]),
-        I = W.ray(L);
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let a = I(x, y, z);
-          return a.length ? [a[0][0] - 0.0024, a[0][0] - 0.0016] : null;
-        },
-        W.dir,
-        W.depth,
-        T.r,
-        0.012,
-      );
-    },
-  },
-  // 6. Intermuscular septa of the thigh: out of the muscles around the femur (circumferential rays); the medial one also off the femoral vessels.
-  // 7. Superficial fibular nerve off the anterior septum of the leg, to the side of fibularis longus (lateral compartment), before the
-  // septa move so they then clear it.
-  ...[["Superficial fibular nerve", "Anterior intermuscular septum of leg", ["Tibia", "Fibula"], "Fibularis longus muscle", []]].map(
-    ([id, sp, bo, g, an]) => ({
-      id,
-      refs: [sp, ...bo, g],
-      anchors: an,
-      run(T, R, A) {
-        return p2OffSheet(
-          T,
-          R[sp],
-          bo.map((k) => R[k]),
-          R[g],
-          an.map((k) => A[k]).filter(Boolean),
-        );
-      },
-    }),
-  ),
-  // The femoral vessels run across the medial septum's surface in the model: the septum is opened where they pass (cut: its triangles
-  // inside the vessels' lumen, about an eighth of it).
-  ...[
-    ["Medial femoral intermuscular septum", ["Femoral artery", "Femoral vein"]],
-    ["Lateral femoral intermuscular septum", []],
-  ].map(([id, ex]) => ({
-    id,
-    r: 4e-4,
-    refs: [...P2_THIGH, "Gluteus maximus muscle", ...ex],
-    run(T, R) {
-      return p2Out3(
-        T,
-        [...P2_THIGH, "Gluteus maximus muscle"].map((k) => R[k]),
-      );
-    },
-    cut: ex.length
-      ? (T, R) =>
-          p2Cut(
-            T,
-            ex.map((k) => R[k]),
-            0,
-          )
-      : null,
-  })),
-  // 7. Septa of the leg: anterior and posterior around the tibia and fibula (circumferential), transverse radial; the anterior one also
-  // off the superficial fibular nerve.
-  ...[
-    ["Anterior intermuscular septum of leg", 1, ["Superficial fibular nerve"]],
-    ["Posterior intermuscular septum of leg", 1, []],
-    ["Transverse intermuscular septum of leg", 0, []],
-  ].map(([id, circ, ex]) => ({
-    id,
-    r: 4e-4,
-    refs: [...P2_LEG, "Plantaris muscle", ...ex],
-    run(T, R) {
-      return p2Out3(
-        T,
-        [...P2_LEG, "Plantaris muscle", ...ex].map((k) => R[k]),
-      );
-    },
-  })),
-  // 7. Superficial fibular nerve: deep to the crural fascia, then through it in the lower third of the leg (course: it becomes
-  // subcutaneous in the lower part of the leg).
-  {
-    id: "Superficial fibular nerve",
-    refs: ["Tibia", "Fibula", "Crural fascia"],
-    run(T, R) {
-      let A = p2Axis([R.Tibia, R.Fibula]),
-        h = A.ray([R["Crural fascia"]], 2),
-        y0 = 1 / 0,
-        y1 = -1 / 0;
-      for (let i = R.Tibia.v0; i < R.Tibia.v1; i++) {
-        y0 = Math.min(y0, R.Tibia.pos[i * 3 + 1]);
-        y1 = Math.max(y1, R.Tibia.pos[i * 3 + 1]);
-      }
-      let yl = y0 + (y1 - y0) / 3;
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let H = h(x, y, z);
-          if (!H.length) return null;
-          return y > yl ? [-1 / 0, H[0] - 1.5 * T.r] : [H[H.length - 1] + 1.5 * T.r, 1 / 0];
-        },
-        A.dir,
-        A.depth,
-        T.r,
-        0.012,
-      );
-    },
-  },
-  // 8. Popliteal fascia: on the muscles bordering the popliteal fossa (back-to-front rays), left spanning the fossa where they are farther than 8 mm.
-  {
-    id: "Popliteal fascia",
-    r: 4e-4,
-    refs: P2_POP,
-    run(T, R) {
-      let pr = (x, y, z, q) => ((q[0] = x), (q[1] = y), (q[2] = -z), q),
-        dr = (x, y, z, o) => ((o[0] = 0), (o[1] = 0), (o[2] = -1), o),
-        I = p1C(
-          "back",
-          P2_POP.map((k) => R[k]),
-          pr,
-          dr,
-        );
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let a = I(x, y, z);
-          if (!a.length) return null;
-          let t = p1Top(a);
-          return d - t > 0.008 ? null : [t + P1_M, t + 0.0015];
-        },
-        dr,
-        (x, y, z) => -z,
-        T.r,
-        0.01,
-      );
-    },
-  },
-  // 9. Deltoid fascia on the outer face of the deltoid (radial from the humerus); superficial temporal fascia on the outer face of temporalis.
-  {
-    id: "Deltoid fascia",
-    r: 4e-4,
-    refs: P2_DEL,
-    run(T, R) {
-      return p2Out3(
-        T,
-        P2_DEL.map((k) => R[k]),
-      );
-    },
-  },
-  {
-    id: "Superficial layer of temporal fascia",
-    r: 4e-4,
-    refs: ["Temporalis muscle", "Temporoparietalis muscle"],
-    run(T, R) {
-      let pr = (x, y, z, q) => ((q[0] = y), (q[1] = z), (q[2] = Math.abs(x)), q),
-        dr = (x, y, z, o) => ((o[0] = Math.sign(x) || 1), (o[1] = 0), (o[2] = 0), o);
-      return p2Out3(T, [R["Temporalis muscle"], R["Temporoparietalis muscle"]]);
-    },
-  },
-  // 8. Small saphenous vein: superficial to the crural fascia in the calf, through the popliteal fascia halfway up it, deep to it above,
-  // to the popliteal vein (back-to-front rays; kept attached to the popliteal vein).
-  {
-    id: "Small saphenous vein",
-    refs: ["Popliteal fascia", "Crural fascia"],
-    anchors: ["Popliteal vein"],
-    run(T, R, A) {
-      let pr = (x, y, z, q) => ((q[0] = x), (q[1] = y), (q[2] = -z), q),
-        dr = (x, y, z, o) => ((o[0] = 0), (o[1] = 0), (o[2] = -1), o),
-        pf = R["Popliteal fascia"],
-        h = p1C("back", [pf, R["Crural fascia"]], pr, dr, 2),
-        y0 = 1 / 0,
-        y1 = -1 / 0;
-      for (let i = pf.v0; i < pf.v1; i++) {
-        y0 = Math.min(y0, pf.pos[i * 3 + 1]);
-        y1 = Math.max(y1, pf.pos[i * 3 + 1]);
-      }
-      let yp = (y0 + y1) / 2;
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let H = h(x, y, z);
-          if (!H.length) return null;
-          return y < yp ? [H[H.length - 1] + 1.5 * T.r, 1 / 0] : [-1 / 0, H[0] - 1.5 * T.r];
-        },
-        dr,
-        (x, y, z) => -z,
-        T.r,
-        0.012,
-        [A["Popliteal vein"]].filter(Boolean),
-      );
-    },
-  },
-  // 3. Superficial veins of the forearm: over the antebrachial fascia, centre 1.5 radii out (radial from the radius and ulna).
-  ...P2_VEINS.map((id) => ({
-    id,
-    refs: ["Radius", "Ulna", "Antebrachial fascia"],
-    run(T, R) {
-      let A = p2Axis([R.Radius, R.Ulna]),
-        h = A.ray([R["Antebrachial fascia"]], 2);
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let H = h(x, y, z);
-          return H.length ? [H[H.length - 1] + 1.5 * T.r, 1 / 0] : null;
-        },
-        A.dir,
-        A.depth,
-        T.r,
-        0.012,
-      );
-    },
-  })),
-];
-// Procedural fascias (course: data/ syntheses). Each generator takes the loaded parts it is built on and returns {pos, idx} in world space
-// (hiatus: also cut, the fascia lata triangles to open). Built from the real surfaces; no fixed coordinates.
-// Vertex normals of a part (area-weighted, outward from its signed volume).
-function p2Normals(p) {
-  let P = p.pos,
-    I = p.idx,
-    N = new Float32Array((p.v1 - p.v0) * 3),
-    V = 0;
-  for (let t = p.i0; t < p.i1; t += 3) {
-    let a = I[t] * 3,
-      b = I[t + 1] * 3,
-      c = I[t + 2] * 3;
-    V +=
-      P[a] * ((P[b + 1] - P[a + 1]) * (P[c + 2] - P[a + 2]) - (P[b + 2] - P[a + 2]) * (P[c + 1] - P[a + 1])) +
-      P[a + 1] * ((P[b + 2] - P[a + 2]) * (P[c] - P[a]) - (P[b] - P[a]) * (P[c + 2] - P[a + 2])) +
-      P[a + 2] * ((P[b] - P[a]) * (P[c + 1] - P[a + 1]) - (P[b + 1] - P[a + 1]) * (P[c] - P[a]));
-  }
-  let sg = V < 0 ? -1 : 1;
-  for (let t = p.i0; t < p.i1; t += 3) {
-    let a = I[t],
-      b = I[t + 1],
-      c = I[t + 2],
-      ux = P[b * 3] - P[a * 3],
-      uy = P[b * 3 + 1] - P[a * 3 + 1],
-      uz = P[b * 3 + 2] - P[a * 3 + 2],
-      vx = P[c * 3] - P[a * 3],
-      vy = P[c * 3 + 1] - P[a * 3 + 1],
-      vz = P[c * 3 + 2] - P[a * 3 + 2],
-      n = [(uy * vz - uz * vy) * sg, (uz * vx - ux * vz) * sg, (ux * vy - uy * vx) * sg];
-    for (let v of [a, b, c]) for (let k = 0; k < 3; k++) N[(v - p.v0) * 3 + k] += n[k];
-  }
-  for (let i = 0; i < N.length; i += 3) {
-    let l = Math.hypot(N[i], N[i + 1], N[i + 2]) || 1;
-    N[i] /= l;
-    N[i + 1] /= l;
-    N[i + 2] /= l;
-  }
-  return N;
-}
-// Grid of (nu x nv) points f(u, v) -> [x, y, z] as a triangle mesh; skip(i, j) leaves a cell out (a hole).
-function p2Grid(nu, nv, f, skip) {
-  let pos = new Float32Array(nu * nv * 3),
-    idx = [];
-  for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) pos.set(f(i / (nu - 1), j / (nv - 1)), (j * nu + i) * 3);
-  for (let j = 0; j < nv - 1; j++)
-    for (let i = 0; i < nu - 1; i++) {
-      if (skip && skip(i, j, pos)) continue;
-      let a = j * nu + i;
-      idx.push(a, a + 1, a + nu, a + 1, a + nu + 1, a + nu);
-    }
-  return {
-    pos,
-    idx: new Uint32Array(idx),
-  };
-}
-// Rectus sheath: the rectus abdominis surface offset outward, front layer whole (1.2 mm off), back layer (0.8 mm off) only above the
-// arcuate line, at a quarter of the muscle's height from its lower end: below it only the transversalis fascia lies behind the muscle.
-// The model's internal oblique already wraps the rectus (its aponeurosis forms the sheath), so the sheet is then kept out of the broad
-// muscles, which leaves no coplanar faces for z-fighting.
-function p2RectusSheath(R) {
-  let p = R["Rectus abdominis muscle"],
-    N = p2Normals(p),
-    P = p.pos,
-    I = p.idx,
-    y0 = 1 / 0,
-    y1 = -1 / 0;
-  for (let i = p.v0; i < p.v1; i++) {
-    y0 = Math.min(y0, P[i * 3 + 1]);
-    y1 = Math.max(y1, P[i * 3 + 1]);
-  }
-  let ya = y0 + (y1 - y0) / 4,
-    pos = [],
-    idx = [];
-  for (let [front, off] of [
-    [1, 0.0012],
-    [0, 8e-4],
-  ]) {
-    let map = new Map();
-    for (let t = p.i0; t < p.i1; t += 3) {
-      let v = [I[t], I[t + 1], I[t + 2]],
-        nz = v.reduce((s, k) => s + N[(k - p.v0) * 3 + 2], 0) / 3,
-        cy = v.reduce((s, k) => s + P[k * 3 + 1], 0) / 3;
-      if (front ? nz < -0.25 : nz >= -0.25 || cy < ya) continue;
-      for (let k of v) {
-        if (!map.has(k)) {
-          map.set(k, pos.length / 3);
-          pos.push(...[0, 1, 2].map((c) => P[k * 3 + c] + N[(k - p.v0) * 3 + c] * off));
-        }
-      }
-      idx.push(...v.map((k) => map.get(k)));
-    }
-  }
-  let g = {
-    pos: new Float32Array(pos),
-    idx: new Uint32Array(idx),
-    arc: ya,
-  };
-  return p2Clear(
-    g,
-    ["Internal abdominal oblique muscle", "Transversus abdominis muscle", "External abdominal oblique muscle"].map((k) => R[k]),
-  );
-}
-// Axillary fascia: the floor of the axilla, a concave sheet (domed up into the axilla) between the lower border of pectoralis major in
-// front, latissimus dorsi and teres major behind, the serratus anterior medially and the arm muscles laterally, at the height of the
-// anterior axillary fold; then kept out of the muscles (vertical rays).
-function p2Axillary(R) {
-  let pm = P1_PM.map((k) => R[k]),
-    ld = [R[P1_LD], R[P1_TM]],
-    sa = [R[P1_SA]],
-    arm = [R[P1_CB], R["Short head of biceps brachii"], R["Long head of triceps brachii"]],
-    each = (L, f) => {
-      for (let p of L)
-        for (let i = p.v0; i < p.v1; i++) f(Math.abs(p.pos[i * 3]), p.pos[i * 3 + 1], p.pos[i * 3 + 2], Math.sign(p.pos[i * 3]));
-    };
-  let sx = 1;
-  each(sa, (x, y, z, s) => {
-    sx = s;
-  });
-  let yF = 1 / 0;
-  each(pm, (x, y) => {
-    if (x > 0.12 && x < 0.17) yF = Math.min(yF, y);
-  });
-  // lateral wall (serratus) and arm, within 3 cm under the fold
-  let xm = 0,
-    xa = 1 / 0,
-    zA = 1 / 0,
-    zP = -1 / 0;
-  each(sa, (x, y, z) => {
-    if (y < yF + 0.01 && y > yF - 0.03) xm = Math.max(xm, x);
-  });
-  each(arm, (x, y, z) => {
-    if (y < yF + 0.01 && y > yF - 0.04 && x > xm) xa = Math.min(xa, x);
-  });
-  // front and back edges: the nearest pectoralis major and latissimus dorsi / teres major points over that span, the window widened
-  // (1 cm steps) until both are found.
-  for (let e = 0; e < 6 && !(zA < 1 / 0 && zP > -1 / 0); e++) {
-    let g = 0.01 * e;
-    if (!(zA < 1 / 0))
-      each(pm, (x, y, z) => {
-        if (x > xm - g && x < xa + g && y < yF + 0.03 + g) zA = Math.min(zA, z);
-      });
-    if (!(zP > -1 / 0))
-      each(ld, (x, y, z) => {
-        if (x > xm - 0.01 - g && x < xa + g && y < yF + 0.03 + g) zP = Math.max(zP, z);
-      });
-  }
-  if (![xm, xa, zA, zP, yF].every(Number.isFinite) || !(xa > xm && zA > zP)) return null;
-  // at the level of the anterior axillary fold (the posterior muscles go much lower down the trunk, so their low point is not the fold),
-  // domed 30 % of the span up into the axilla; then kept out of the muscles
-  let w = Math.min(xa - xm, zA - zP),
-    g = p2Grid(14, 10, (u, v) => [
-      sx * (xm + (xa - xm) * u),
-      yF + 0.3 * w * Math.sin(Math.PI * u) * Math.sin(Math.PI * v),
-      zP + (zA - zP) * v,
-    ]);
-  return p2Clear(g, [...pm, ...ld, ...sa, ...arm]);
-}
-// Keep a generated sheet out of the volumes L (3-axis exit, as for the loaded fascias).
-function p2Clear(g, L) {
-  let T = {
-    pos: g.pos,
-    idx: g.idx,
-    v0: 0,
-    v1: g.pos.length / 3,
-    i0: 0,
-    i1: g.idx.length,
-    r: 4e-4,
-  };
-  p2Out3(T, L.filter(Boolean));
-  return g;
-}
-// Saphenous opening and cribriform fascia: where the great saphenous vein turns deep to join the femoral vein, an oval opening
-// (3.5 x 2 cm, long axis vertical) is cut in the fascia lata and filled by a thin membrane 0.5 mm deeper, holed where the great
-// saphenous vein and the anterior cutaneous branches of the femoral nerve pass.
-function p2Hiatus(R) {
-  let G = R["Great saphenous vein"],
-    V = R["Femoral vein"],
-    FL = R["Fascia lata"],
-    J = null,
-    bd = 1 / 0;
-  for (let i = G.v0; i < G.v1; i++)
-    for (let j = V.v0; j < V.v1; j += 2) {
-      let d = (G.pos[i * 3] - V.pos[j * 3]) ** 2 + (G.pos[i * 3 + 1] - V.pos[j * 3 + 1]) ** 2 + (G.pos[i * 3 + 2] - V.pos[j * 3 + 2]) ** 2;
-      if (d < bd) {
-        bd = d;
-        J = [G.pos[i * 3], G.pos[i * 3 + 1], G.pos[i * 3 + 2]];
-      }
-    }
-  // centre: the fascia lata vertex nearest the junction; frame: x and y in the sheet (it faces forward there)
-  let C = null;
-  bd = 1 / 0;
-  for (let i = FL.v0; i < FL.v1; i++) {
-    let d = (FL.pos[i * 3] - J[0]) ** 2 + (FL.pos[i * 3 + 1] - J[1]) ** 2 + (FL.pos[i * 3 + 2] - J[2]) ** 2;
-    if (d < bd) {
-      bd = d;
-      C = [FL.pos[i * 3], FL.pos[i * 3 + 1], FL.pos[i * 3 + 2]];
-    }
-  }
-  if (bd > 0.03 ** 2) return null;
-  // only the front of the sheet near the opening (the fascia lata wraps the whole thigh: its back face has the same x, y)
-  let ea = 0.0175,
-    eb = 0.01,
-    inE = (x, y, s, z) => Math.abs(z - C[2]) < 0.015 && ((y - C[1]) / (ea * s)) ** 2 + ((x - C[0]) / (eb * s)) ** 2 < 1,
-    cut = [];
-  for (let t = FL.i0; t < FL.i1; t += 3) {
-    let cx = 0,
-      cy = 0,
-      cz = 0;
-    for (let k = 0; k < 3; k++) {
-      cx += FL.pos[FL.idx[t + k] * 3] / 3;
-      cy += FL.pos[FL.idx[t + k] * 3 + 1] / 3;
-      cz += FL.pos[FL.idx[t + k] * 3 + 2] / 3;
-    }
-    if (inE(cx, cy, 1, cz)) cut.push(t);
-  }
-  // membrane: z from the nearest fascia lata vertex outside the opening, 0.5 mm deeper; holes around the passing vessels and nerves
-  let rim = [];
-  for (let i = FL.v0; i < FL.v1; i++) {
-    let x = FL.pos[i * 3],
-      y = FL.pos[i * 3 + 1],
-      z = FL.pos[i * 3 + 2];
-    if (!inE(x, y, 1, z) && inE(x, y, 1.6, z)) rim.push([x, y, z]);
-  }
-  if (rim.length < 6) return null;
-  let zAt = (x, y) => {
-    let s = 0,
-      w = 0;
-    for (let r of rim) {
-      let d = 1 / ((r[0] - x) ** 2 + (r[1] - y) ** 2 + 1e-8);
-      s += d * r[2];
-      w += d;
-    }
-    return s / w - 5e-4;
-  };
-  let pass = [G, R["Anterior cutaneous branches of femoral nerve"]].filter(Boolean),
-    hole = (x, y, z) =>
-      pass.some((p) => {
-        for (let i = p.v0; i < p.v1; i += 2)
-          if ((p.pos[i * 3] - x) ** 2 + (p.pos[i * 3 + 1] - y) ** 2 + (p.pos[i * 3 + 2] - z) ** 2 < 0.003 ** 2) return true;
-      }),
-    n = 16;
-  let g = p2Grid(
-    n,
-    n,
-    (u, v) => {
-      let a = u * 2 - 1,
-        b = v * 2 - 1,
-        r = Math.max(Math.abs(a), Math.abs(b)),
-        s = r ? Math.hypot(a, b) / r : 1,
-        x = C[0] + (a / s) * eb * 1.02,
-        y = C[1] + (b / s) * ea * 1.02;
-      return [x, y, zAt(x, y)];
-    },
-    (i, j, P) => {
-      let k = (j * n + i) * 3;
-      return hole(P[k], P[k + 1], P[k + 2]);
-    },
-  );
-  return {
-    ...g,
-    cut,
-    centre: C,
-  };
-}
-// Vastoadductor membrane: roof of the adductor canal, between vastus medialis and the adductors (longus, magnus), in front of the femoral
-// vessels and deep to sartorius. Each slice through the canal (where sartorius lies over the femoral artery) gives a curve from the
-// vastus point nearest the artery to the adductor point nearest it, as an arc around the artery on the sartorius side, never nearer
-// than its radius + 4 mm.
-function p2Vasto(R) {
-  let VM = R["Vastus medialis muscle"],
-    AD = [R["Adductor longus"], R["Adductor magnus"]],
-    SAR = R["Sartorius muscle"],
-    FA = R["Femoral artery"],
-    slice = (L, y) => {
-      let o = [];
-      for (let p of L)
-        for (let i = p.v0; i < p.v1; i++) {
-          if (Math.abs(p.pos[i * 3 + 1] - y) < 0.004) o.push([p.pos[i * 3], p.pos[i * 3 + 1], p.pos[i * 3 + 2]]);
-        }
-      return o;
-    },
-    cen = (a) => [0, 1, 2].map((k) => a.reduce((s, p) => s + p[k], 0) / a.length);
-  let rows = [];
-  for (let y = 0.5; y < 0.95; y += 0.01) {
-    let fa = slice([FA], y),
-      sr = slice([SAR], y),
-      vm = slice([VM], y),
-      ad = slice(AD, y);
-    if (fa.length < 3 || sr.length < 3 || vm.length < 3 || ad.length < 3) continue;
-    let F = cen(fa),
-      S = cen(sr);
-    if (Math.hypot(F[0] - S[0], F[2] - S[2]) > 0.025) continue;
-    let near = (a) => a.reduce((b, p) => (Math.hypot(p[0] - F[0], p[2] - F[2]) < Math.hypot(b[0] - F[0], b[2] - F[2]) ? p : b)),
-      A = near(vm),
-      B = near(ad),
-      d = [S[0] - F[0], S[2] - F[2]],
-      l = Math.hypot(...d) || 1,
-      rf = Math.sqrt(fa.reduce((s, p) => s + (p[0] - F[0]) ** 2 + (p[2] - F[2]) ** 2, 0) / fa.length),
-      an = (p) => Math.atan2(p[2] - F[2], p[0] - F[0]),
-      tA = an(A),
-      tB = an(B),
-      tS = Math.atan2(d[1], d[0]),
-      w = (t) => (((t - tA) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI),
-      dB = w(tB);
-    // sweep from A to B the way that passes the sartorius side
-    let sw = w(tS) < dB ? dB : dB - 2 * Math.PI;
-    rows.push([F, tA, sw, Math.hypot(A[0] - F[0], A[2] - F[2]), Math.hypot(B[0] - F[0], B[2] - F[2]), rf + 0.004, y]);
-  }
-  if (rows.length < 4) return null;
-  let nv = rows.length,
-    g = {
-      ...p2Grid(17, nv, (u, v) => {
-        let [F, t0, sw, rA, rB, rm, y] = rows[Math.round(v * (nv - 1))],
-          t = t0 + sw * u,
-          r = Math.max(rA + (rB - rA) * u, u > 0.1 && u < 0.9 ? rm : 0);
-        return [F[0] + r * Math.cos(t), y, F[2] + r * Math.sin(t)];
-      }),
-      span: [rows[0][6], rows[nv - 1][6]],
-    };
-  p2Clear(g, [VM, ...AD, SAR, FA, R["Femoral vein"]]);
-  // refused (null: the membrane stays documented, not drawn) if it still cuts through the femoral artery: no artefact patch
-  return p2Cut(
-    {
-      pos: g.pos,
-      idx: g.idx,
-      i0: 0,
-      i1: g.idx.length,
-    },
-    [FA],
-    0,
-  ).length >
-    (0.01 * g.idx.length) / 3
-    ? null
-    : g;
-}
-var p2Gen = [
-  {
-    id: "Axillary fascia",
-    refs: [...P1_PM, P1_LD, P1_TM, P1_SA, P1_CB, "Short head of biceps brachii", "Long head of triceps brachii"],
-    gen: p2Axillary,
-  },
-  {
-    id: "Rectus sheath",
-    refs: [
-      "Rectus abdominis muscle",
-      "Internal abdominal oblique muscle",
-      "Transversus abdominis muscle",
-      "External abdominal oblique muscle",
-    ],
-    gen: p2RectusSheath,
-  },
-  {
-    id: "Cribriform fascia",
-    refs: ["Fascia lata", "Great saphenous vein", "Femoral vein"],
-    opt: ["Anterior cutaneous branches of femoral nerve"],
-    gen: p2Hiatus,
-  },
-  {
-    id: "Vastoadductor membrane",
-    refs: ["Vastus medialis muscle", "Adductor longus", "Adductor magnus", "Sartorius muscle", "Femoral artery"],
-    opt: ["Femoral vein"],
-    gen: p2Vasto,
-  },
-];
 // Phase 2 pass, per side, from the phase-1 pass once the fascia layer is loaded. The muscles and veins they lean on are loaded with it
 // (hidden), so the corrections and the generated fascias appear even if those layers stay off. Fixes and generators share the phase-1
 // queue and ray cache. A generated fascia is merged like a loaded one (IS): selection, highlight, hiding and search work the same.
 function applyPhase2FasciaFixes(sd, S, P) {
   let fa = layers.find((s) => s.key === "fascia");
-  if (!fa || fa.state !== "on") return;
-  for (let k of ["muscular", "veins"]) {
+  if (!fa || fa.state !== "on" || layers.every((l) => l.ready || !READY.test(l.key))) return;
+  for (let k of fa.ready ? [] : ["muscular", "veins"]) {
     let s = layers.find((x) => x.key === k);
-    if (s && s.state === "off" && !s.promise) loadLayer(s).catch(() => {});
+    if (s && s.state === "off" && !s.promise && !s.failed) loadLayer(s).catch(() => {});
   }
   let P2 = (k) => (k.endsWith("*") ? ["l", "r"].map((s) => p1Part(structById.get(k.slice(0, -1) + "." + s))).filter(Boolean) : P(k)),
     miss = (k) => {
@@ -4072,258 +1839,101 @@ function applyPhase2FasciaFixes(sd, S, P) {
   p2Fix.forEach((F, fi) => {
     let st = S(F.id),
       key = "p2c" + fi;
-    if (!st || !st.chunk || st[key] === st.chunk || F.refs.some(miss)) return;
+    if (!st || !st.chunk || layers[st.sys].ready || st[key] === st.chunk || F.refs.some(miss)) return;
     st[key] = st.chunk;
-    p1Q.push(() => {
-      if (st[key] !== st.chunk) return;
-      let t = performance.now(),
-        r = p1Run(F, S, P2);
-      if (F.cut) {
-        let R = {};
-        F.refs.forEach((k) => (R[k] = P2(k)));
-        p2Open(st, F.cut(P(F.id), R));
-      }
-      p1Log.push({
-        ...r,
-        id: st.id,
-        ms: Math.round(performance.now() - t),
-      });
-    });
+    fixRun(2, fi, S, () => st[key] === st.chunk);
   });
-  buildProceduralFascias(sd, S, P);
+  if (!fa.ready) buildProceduralFascias(sd, S, P);
 }
-// Open triangles (absolute offsets in the chunk's index) of a loaded structure: made degenerate, so they draw and pick nothing.
+// Open triangles (offsets in the structure's own index) of a loaded structure: made degenerate, so they draw and pick nothing.
 function p2Open(st, cut) {
   let c = st.chunk,
     I = c.all;
-  for (let t of cut) I[t + 1] = I[t + 2] = I[t];
+  for (let t of cut) I[st.i0 + t + 1] = I[st.i0 + t + 2] = I[st.i0 + t];
   c.allAttr.needsUpdate = true;
   c.sig = -1;
   c.dirty = true;
   st.meshes[0].geometry.index.needsUpdate = true;
   p1Done(st);
 }
+function fasciaBuild(st, m) {
+  let g = new BufferGeometry();
+  g.setAttribute("position", new BufferAttribute(m.pos, 3));
+  g.setIndex(new BufferAttribute(m.idx, 1));
+  g.computeVertexNormals();
+  g.computeBoundingBox();
+  let me = new Mesh(g, { color: new Color(14866118), name: "p2" });
+  me.updateMatrixWorld();
+  st.box = g.boundingBox.clone();
+  buildChunk([{ st, parts: [me] }]);
+  chunksDirty = true;
+}
 function buildProceduralFascias(sd, S, P) {
-  for (let G of p2Gen) {
+  for (let [n, G] of p2Gen.entries()) {
     let st = S(G.id);
     if (!st || st.chunk || st.p2g || G.refs.some((k) => !P(k))) continue;
     st.p2g = 1;
-    p1Q.push(() => {
-      let R = {},
-        t = performance.now();
-      for (let k of [...G.refs, ...(G.opt || [])]) R[k] = P(k);
-      let m = G.gen(R);
-      if (!m) {
-        p1Log.push({
-          id: st.id,
-          gen: 0,
-        });
-        return;
-      }
-      if (m.cut) p2Open(S("Fascia lata"), m.cut);
-      let g = new BufferGeometry();
-      g.setAttribute("position", new BufferAttribute(m.pos, 3));
-      g.setIndex(new BufferAttribute(m.idx, 1));
-      g.computeVertexNormals();
-      g.computeBoundingBox();
-      let me = new Mesh(g, {
-        color: new Color(14866118),
-        name: "p2",
-      });
-      me.updateMatrixWorld();
-      st.box = g.boundingBox.clone();
-      buildChunk([
-        {
-          st,
-          parts: [me],
-        },
-      ]);
-      bvAdd(st.meshes);
-      chunksDirty = true;
-      p1Log.push({
-        id: st.id,
-        gen: m.idx.length / 3,
-        ms: Math.round(performance.now() - t),
-      });
+    let names = [...G.refs, ...(G.opt || [])];
+    fixAdd({
+      reads: names.map(S),
+      writes: [st, ...(G.cuts ? [S(G.cuts)] : [])],
+      make() {
+        let { refs, shared } = partRefs(names, S);
+        return { kind: "generate", msg: { list: 2, n, refs }, shared };
+      },
+      done(m) {
+        if (!m) return { id: st.id, gen: 0 };
+        if (m.cut) p2Open(S("Fascia lata"), m.cut);
+        fasciaBuild(st, m);
+        return { id: st.id, gen: m.idx.length / 3 };
+      },
     });
   }
 }
 
 // ---- Fibre textures and tendon weights (apw attribute).
-// Fibre textures, drawn once on off-screen canvases: albedo and a normal map (height in the blue channel, z rebuilt in the shader) for flesh
-// (1024) and fibrous tissue (512). All filaments run along v and wrap in both directions, so they tile without seams.
+// Fibre textures of the muscles: drawn once by the "fibres" job of calculs.js, in a worker, once the skeleton is on screen or as soon as the
+// muscles are asked for (fibDraw). On the page they froze a phone for half a second. fibTex gives them empty at first.
 function fibTex() {
-  let sd = 12345,
-    R = () => {
-      sd = (sd + 1831565813) | 0;
-      let t = Math.imul(sd ^ (sd >>> 15), 1 | sd);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    },
-    cv = (n) => {
-      let c = document.createElement("canvas");
-      c.width = c.height = n;
-      return c.getContext("2d", {
-        willReadFrequently: true,
-      });
-    },
-    ln = (g, n, x, w, a, al, st) => {
-      let k = 1 + ((R() * 3) | 0),
-        ph = R() * 6.3;
-      g.globalAlpha = al;
-      g.strokeStyle = st;
-      g.lineWidth = w;
-      for (let o of [-n, 0, n]) {
-        g.beginPath();
-        for (let y = 0; y <= n; y += n / 16) {
-          let X = x + o + a * Math.sin((k * 6.2832 * y) / n + ph);
-          if (y) g.lineTo(X, y);
-          else g.moveTo(X, y);
-        }
-        g.stroke();
-      }
-    },
-    rg = (a, b) => a + R() * (b - a),
-    gray = (v) => `rgb(${v},${v},${v})`,
-    mk = (n, base, fil, groove, peri, nf, np, pa) => {
-      let A = cv(n),
-        H = cv(n),
-        W = n / 1024;
-      A.fillStyle = base;
-      A.fillRect(0, 0, n, n);
-      H.fillStyle = gray(128);
-      H.fillRect(0, 0, n, n);
-      for (let i = 0; i < nf; i++) {
-        let x = ((i + R() * 0.8) * n) / nf,
-          w = rg(1, 4) * W,
-          f = fil[(R() * fil.length) | 0],
-          a = rg(0.3, 1.2) * W;
-        ln(A, n, x, w, a, rg(0.55, 0.9), f);
-        ln(H, n, x, w, a, 0.9, gray((150 + R() * 80) | 0));
-        if (R() < 0.7) {
-          ln(A, n, x + w * 0.6, Math.max(0.8, W), a, rg(0.5, 0.85), groove);
-          ln(H, n, x + w * 0.6, Math.max(0.8, W), a, 0.9, gray(40));
-        }
-      }
-      for (let i = 0; i < np; i++) {
-        let x = ((i + rg(0.1, 0.9)) * n) / np + rg(-8, 8),
-          w = rg(1, 2) * W,
-          a = rg(0.3, 1) * W;
-        ln(A, n, x, w, a, rg(pa[0], pa[1]), peri[(R() * peri.length) | 0]);
-        ln(H, n, x, w, a, 0.6, gray(70));
-      }
-      {
-        let N = cv(128),
-          z = N.getImageData(0, 0, 128, 128),
-          p = z.data;
-        for (let i = 0; i < p.length; i += 4) {
-          p[i] = p[i + 1] = p[i + 2] = R() * 255;
-          p[i + 3] = 255;
-        }
-        N.putImageData(z, 0, 0);
-        A.globalAlpha = 0.05;
-        A.globalCompositeOperation = "overlay";
-        A.fillStyle = A.createPattern(N.canvas, "repeat");
-        A.fillRect(0, 0, n, n);
-        A.globalCompositeOperation = "source-over";
-        A.globalAlpha = 1;
-      }
-      let hd = H.getImageData(0, 0, n, n).data,
-        h = new Uint8Array(n * n);
-      for (let i = 0; i < n * n; i++) h[i] = hd[i * 4];
-      let o = H.createImageData(n, n),
-        q = o.data;
-      for (let y = 0; y < n; y++) {
-        let u = ((y + n - 1) % n) * n,
-          m = y * n,
-          w = ((y + 1) % n) * n;
-        for (let x = 0; x < n; x++) {
-          let l = (x + n - 1) % n,
-            r = (x + 1) % n,
-            dx = h[u + r] + 2 * h[m + r] + h[w + r] - h[u + l] - 2 * h[m + l] - h[w + l],
-            dy = h[w + l] + 2 * h[w + x] + h[w + r] - h[u + l] - 2 * h[u + x] - h[u + r],
-            nx = -dx / 340,
-            ny = dy / 340,
-            s = 0.5 / Math.sqrt(nx * nx + ny * ny + 1),
-            i = (m + x) * 4;
-          q[i] = (nx * s + 0.5) * 255;
-          q[i + 1] = (ny * s + 0.5) * 255;
-          q[i + 2] = h[m + x];
-          q[i + 3] = 255;
-        }
-      }
-      H.putImageData(o, 0, 0);
-      return [A.canvas, H.canvas];
-    },
-    tx = (c, srgb) => {
-      let t = new Texture(c);
-      t.wrapS = t.wrapT = 1e3;
-      t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      if (srgb) t.colorSpace = "srgb";
-      t.needsUpdate = true;
-      return t;
-    },
-    m = mk(1024, "#b4483f", ["#a33b33", "#c0574d", "#b4483f"], "#7b2620", ["#dfa59b", "#ebd0c8", "#e6bcb2"], 340, 26, [0.25, 0.45]),
-    e = mk(512, "#e3ddd4", ["#cbc3b7", "#efeae2", "#e3ddd4"], "#cbc3b7", ["#efeae2", "#d6cec3"], 230, 10, [0.4, 0.65]),
-    // Fascicles: the bundles of fibres that give a muscle its corded surface. The fibre textures above are flat streaks; without bundles a
-    // broad muscle (pectoralis major, gluteus maximus) reads as a painted shell. 18 bundles across the tile (8 cm: 0.6 to 8 mm wide, 4.4 mm
-    // on average), rounded tops and narrow V grooves. Along the tile (16 cm) the borders wander and each groove fades out and back, so
-    // bundles merge and split. R = slope across the fibres (normal x), G = tone of the bundle, B = height.
-    fas = (n) => {
-      let g = cv(n),
-        o = g.createImageData(n, n),
-        q = o.data,
-        N = 18,
-        h = new Float32Array(n),
-        tn = [],
-        jt = [],
-        ph = [],
-        b = new Float32Array(N + 1),
-        d = new Float32Array(N + 1);
-      for (let i = 0; i < N; i++) {
-        tn.push(R());
-        jt.push(rg(-0.22, 0.22));
-        ph.push([R() * 6.3, R() * 6.3, R() * 6.3, 1 + ((R() * 3) | 0), 1 + ((R() * 3) | 0)]);
-      }
-      for (let y = 0; y < n; y++) {
-        let a = (6.2832 * y) / n;
-        for (let i = 0; i < N; i++) {
-          let p = ph[i];
-          b[i] = ((i + jt[i] + 0.15 * Math.sin(p[3] * a + p[0]) + 0.06 * Math.sin(4 * a + p[1])) * n) / N;
-          d[i] = Math.min(1, Math.max(0, 0.7 + 0.65 * Math.sin(p[4] * a + p[2])));
-        }
-        b[N] = b[0] + n;
-        d[N] = d[0];
-        for (let x = 0; x < n; x++) {
-          let X = x < b[0] ? x + n : x,
-            i = 0;
-          while (i < N - 1 && b[i + 1] <= X) i++;
-          let l = 0.22 * (b[i + 1] - b[i]) + 0.5,
-            eL = Math.exp(-(X - b[i]) / l),
-            eR = Math.exp(-(b[i + 1] - X) / l),
-            t = tn[i];
-          h[x] = 1 - Math.max(d[i] * eL, d[i + 1] * eR);
-          t += (tn[(i + N - 1) % N] - t) * 0.5 * eL * (1 - d[i]) + (tn[(i + 1) % N] - t) * 0.5 * eR * (1 - d[i + 1]);
-          q[(y * n + x) * 4 + 1] = t * 255;
-        }
-        for (let x = 0; x < n; x++) {
-          let k = (y * n + x) * 4,
-            sl = (h[(x + 1) % n] - h[(x + n - 1) % n]) * 0.5;
-          q[k] = Math.max(0, Math.min(255, (0.5 - sl * 2.5) * 255));
-          q[k + 2] = h[x] * 255;
-          q[k + 3] = 255;
-        }
-      }
-      g.putImageData(o, 0, 0);
-      return g.canvas;
-    };
-  return {
-    a: tx(m[0], true),
-    n: tx(m[1]),
-    ta: tx(e[0], true),
-    tn: tx(e[1]),
-    f: tx(fas(512)),
+  let tx = (srgb) => {
+    let t = new Texture();
+    t.wrapS = t.wrapT = 1e3;
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    if (srgb) t.colorSpace = "srgb";
+    return t;
   };
+  return { a: tx(true), n: tx(), ta: tx(true), tn: tx(), f: tx() };
+}
+var fibP; // no initial value: a var is only set when its line is reached, and main() may come first
+function fibDraw() {
+  return (fibP ||= ouvriers
+    .run("fibres", null, { rank: () => 2 })
+    .then((r) => r.out)
+    .catch(async () => {
+      // No canvas in the workers of this browser: drawn here, in slices.
+      let work = jobs.fibres(),
+        t = performance.now();
+      for (;;) {
+        let step = work.next();
+        if (step.done) return step.value;
+        if (performance.now() - t > SLICE) {
+          await yieldMain();
+          t = performance.now();
+        }
+      }
+    })
+    .then((out) => {
+      for (let k of Object.keys(out)) {
+        let n = Math.sqrt(out[k].length / 4);
+        fT[k].image = new ImageData(out[k], n, n);
+        fT[k].needsUpdate = true;
+      }
+      requestRender();
+    })
+    .catch((e) => {
+      fibP = null;
+      console.error("Fibres", e);
+    }));
 }
 // Tendon weights (vApW in the shader). A tendon is a set of vertices flagged fibrous (c.fb: whole tendon meshes, or the tendon parts of a
 // muscle mesh), and its meeting with the flesh is a triangle-sized jagged intersection. Both sides get a weight that meets in the middle:
@@ -4332,312 +1942,167 @@ function fibTex() {
 // on one triangle; the shader turns the weight into the glaze and the ivory. Runs per decoded file, over every muscular chunk loaded so far
 // (a muscle and its tendon are often in different files), one structure per idle callback.
 // ponytail: nearest tendon vertex, not nearest surface point; on coarse lite tendons the contact distance is off by a vertex spacing.
-var twK = (x, y, z) => (Math.floor(x / 0.014) + 512) * 1048576 + (Math.floor(y / 0.014) + 512) * 1024 + Math.floor(z / 0.014) + 512,
-  twG = new Map(),
-  twN = new Set(),
-  twP = [],
-  twC = [],
-  twI = [],
-  twV = 0,
-  twQ = [],
+var twC = [], // chunks with fibrous vertices, by number
+  twV = 0, // goes up when new tendons come: every weight is then made again
+  twRound = 0,
   twBusy = false,
-  twSm = (t) => t * t * (3 - 2 * t);
-// key(j), when given, welds the vertices that share a place: the tendon part of a muscle mesh has its own copy of the border vertices, and
-// smoothing each side alone pulled them apart again (flesh 0.3, tendon 0.85 across one edge: the white teeth along the triangles).
-function twSmooth(w, v0, I, i0, i1, k, key) {
-  let n = w.length,
-    s = new Float32Array(n),
-    c = new Float32Array(n),
-    id = new Int32Array(n);
-  if (key) {
-    let m = new Map();
-    for (let j = 0; j < n; j++) {
-      let q = key(j),
-        g = m.get(q);
-      if (g === void 0) {
-        m.set(q, j);
-        id[j] = j;
-      } else {
-        id[j] = g;
-        w[g] = Math.max(w[g], w[j]);
-      }
-    }
-  } else for (let j = 0; j < n; j++) id[j] = j;
-  for (let p = 0; p < k; p++) {
-    s.fill(0);
-    c.fill(0);
-    for (let t = i0; t < i1; t += 3) {
-      let a = id[I[t] - v0],
-        b = id[I[t + 1] - v0],
-        d = id[I[t + 2] - v0];
-      s[a] += w[b] + w[d];
-      s[b] += w[a] + w[d];
-      s[d] += w[a] + w[b];
-      c[a] += 2;
-      c[b] += 2;
-      c[d] += 2;
-    }
-    for (let j = 0; j < n; j++) {
-      if (c[j]) w[j] = 0.4 * w[j] + (0.6 * s[j]) / c[j];
-    }
-  }
-  if (key) for (let j = 0; j < n; j++) w[j] = w[id[j]];
-}
+  twAgain = false,
+  twFailed = false;
 function applyTendonWeights() {
+  if (twBusy) return void (twAgain = true);
+  twBusy = true;
+  tendonRounds()
+    .then(() => (twFailed = false))
+    .catch((e) => {
+      // A worker lost on the way takes its part of the round with it: once more.
+      if (twFailed) console.error("Tendon weights", e);
+      else twAgain = true;
+      twFailed = !twFailed;
+    })
+    .finally(() => {
+      twBusy = false;
+      requestRender();
+      if (twAgain) applyTendonWeights();
+    });
+  twAgain = false;
+}
+async function tendonRounds() {
   let cs = chunks.filter((c) => c.fb),
-    add = false;
+    known = twV,
+    q = [];
   for (let c of cs) {
-    if (c.twT) continue;
-    c.twT = 1;
+    if (twC.includes(c)) continue;
+    twC.push(c);
     c.twD = new Float32Array(c.fb.length).fill(1);
+    c.apwBase ||= c.geo.attributes.apw.array.slice();
+    if (c.fb.includes(1)) twV++;
+  }
+  // New tendons: every distance is found again, since the flesh may have a nearer tendon than the one it told before.
+  if (twV !== known) for (let c of twC) c.twD.fill(1);
+  for (let c of cs) for (let st of c.structs) if (st.twC !== c || st.twV !== twV) q.push({ st, c });
+  if (!q.length) return;
+  let v = twV,
+    n = 0,
+    i = 0;
+  for (let c of twC) for (let f of c.fb) n += f;
+  let P = new Float32Array(n * 3),
+    C = new Int32Array(n),
+    V = new Int32Array(n),
+    D = new Float32Array(n);
+  twC.forEach((c, k) => {
     for (let v = 0; v < c.fb.length; v++) {
       if (!c.fb[v]) continue;
-      add = true;
-      let x = c.pos[v * 3],
-        y = c.pos[v * 3 + 1],
-        z = c.pos[v * 3 + 2],
-        k = twK(x, y, z),
-        l = twG.get(k);
-      if (!l) {
-        twG.set(k, (l = []));
-        for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) for (let d = -1; d < 2; d++) twN.add(k + a * 1048576 + b * 1024 + d);
-      }
-      l.push(twP.length / 3);
-      twP.push(x, y, z);
-      twC.push(c);
-      twI.push(v);
+      for (let j = 0; j < 3; j++) P[i * 3 + j] = c.pos[v * 3 + j];
+      C[i] = k;
+      V[i] = v;
+      D[i++] = c.twD[v];
     }
-  }
-  if (add) twV++;
-  let R = 0.014,
-    q = [];
-  for (let c of cs) for (let st of c.structs) if (st.twC !== c || st.twV !== twV) q.push([st, c]);
+  });
   // Two rounds over the structures. First the flesh: each vertex finds its nearest tendon vertex and tells it how near the flesh is. Then,
-  // once every tendon knows that distance whatever the order of the structures, the tendon side, the smoothing and the writing. After the
-  // smoothing the flesh keeps at least, and the tendon at most, its distance ramp: the two sides meet on the contact even when the
-  // tendon is a structure of its own, which no smoothing can join to the muscle. Next to the tendon of another structure the flesh keeps
-  // three quarters of the ramp only: a belly lying under a tendon that is not its own (vastus lateralis under the iliotibial tract)
-  // must not turn white along it.
-  let ph1 =
-      ([st, c]) =>
-      () => {
-        if (st.twC === c && st.twV === twV) return;
-        let n = st.v1 - st.v0,
-          w = (st.twW = new Float32Array(n)),
-          X = (st.twX = new Uint8Array(n)),
-          P = c.pos;
-        for (let j = 0; j < n; j++) {
-          let v = st.v0 + j;
-          if (c.fb[v]) continue;
-          let x = P[v * 3],
-            y = P[v * 3 + 1],
-            z = P[v * 3 + 2],
-            k = twK(x, y, z);
-          if (!twN.has(k)) continue;
-          let dm = R * R,
-            bs = -1;
-          for (let a = -1; a < 2; a++)
-            for (let b = -1; b < 2; b++)
-              for (let d = -1; d < 2; d++) {
-                let l = twG.get(k + a * 1048576 + b * 1024 + d);
-                if (l)
-                  for (let id of l) {
-                    let d2 = (twP[id * 3] - x) ** 2 + (twP[id * 3 + 1] - y) ** 2 + (twP[id * 3 + 2] - z) ** 2;
-                    if (d2 < dm) {
-                      dm = d2;
-                      bs = id;
-                    }
-                  }
-              }
-          if (bs < 0) continue;
-          let d = Math.sqrt(dm);
-          w[j] = 0.7 * (1 - twSm(d / R));
-          let T = twC[bs],
-            ti = twI[bs];
-          if (d < T.twD[ti]) T.twD[ti] = d;
-          X[j] = T !== c || ti < st.v0 || ti >= st.v1 ? 1 : 0;
-        }
-      },
-    ph2 =
-      ([st, c]) =>
-      () => {
-        let w = st.twW,
-          X = st.twX;
-        if (!w) return;
-        st.twW = st.twX = null;
-        let n = st.v1 - st.v0,
-          P = c.pos,
-          A = c.geo.attributes.apw.array,
-          any = false;
-        let nf = 0;
-        for (let j = 0; j < n; j++) {
-          let v = st.v0 + j;
-          if (c.fb[v]) {
-            nf++;
-            w[j] = 1 - 0.32 * (1 - twSm(Math.min(c.twD[v], R) / R));
-          }
-          if (w[j]) any = true;
-        }
-        // Welded by position (a mesh with both flesh and tendon; key = the three coordinates in tenths of a millimetre), the 0.4 mm lift of the
-        // fibrous vertices (IS) taken back first; 6 passes: the ramp spans two rings of triangles on each side.
-        if (any) {
-          let w0 = w.slice(),
-            Nn = c.geo.attributes.normal.array,
-            K = (j) => {
-              let q = (st.v0 + j) * 3,
-                o = c.fb[st.v0 + j] ? 4e-4 / 32767 : 0;
-              return (
-                ((Math.round((P[q] - Nn[q] * o) * 1e4) + 3e4) * 65536 + Math.round((P[q + 1] - Nn[q + 1] * o) * 1e4) + 3e4) * 65536 +
-                Math.round((P[q + 2] - Nn[q + 2] * o) * 1e4) +
-                3e4
-              );
-            };
-          twSmooth(w, st.v0, c.all, st.i0, st.i1, 6, nf && nf < n ? K : null);
-          for (let j = 0; j < n; j++) {
-            let v = st.v0 + j;
-            A[v] = c.fb[v] ? Math.min(w[j], w0[j]) : Math.max(A[v], w[j], w0[j] * (X[j] ? 0.75 : 1));
-          }
-        }
-        c.geo.attributes.apw.needsUpdate = true;
-        st.twC = c;
-        st.twV = twV;
-      };
-  twQ = [...q.map(ph1), ...q.map(ph2)];
-  if (twQ.length && !twBusy) {
-    twBusy = true;
-    let step = () => {
-      let t = performance.now();
-      try {
-        do {
-          if (twQ.length) twQ.shift()();
-        } while (twQ.length && performance.now() - t < 6);
-      } catch (e) {
-        console.error("Tendon weights", e);
-      }
-      requestRender();
-      if (twQ.length) bvI(step);
-      else twBusy = false;
-    };
-    bvI(step);
-  }
+  // once every tendon knows that distance whatever the order of the structures (the least of what each worker found), the tendon side, the
+  // smoothing and the writing. After the smoothing the flesh keeps at least, and the tendon at most, its distance ramp: the two sides meet on
+  // the contact even when the tendon is a structure of its own, which no smoothing can join to the muscle. Next to the tendon of another
+  // structure the flesh keeps three quarters of the ramp only: a belly lying under a tendon that is not its own (vastus lateralis under the
+  // iliotibial tract) must not turn white along it.
+  let shared = [{ key: "grid" + ++twRound, kind: "grid", data: () => ({ P, C, V, D }) }],
+    rank = () => 3;
+  q.sort((a, b) => b.st.v1 - b.st.v0 - (a.st.v1 - a.st.v0));
+  // Everything is copied now, before the first wait: the fixes move the same structures meanwhile.
+  await Promise.all(
+    q.map(async (x, id) => {
+      let { st, c } = x,
+        pos = c.pos.slice(st.v0 * 3, st.v1 * 3),
+        fb = c.fb.slice(st.v0, st.v1);
+      x.normal = c.geo.attributes.normal.array.slice(st.v0 * 3, st.v1 * 3);
+      x.index = c.all.slice(st.i0, st.i1);
+      x.on = (await ouvriers.run("flesh", { id, chunk: twC.indexOf(c), v0: st.v0, pos, fb }, { shared, rank, transfer: [pos.buffer, fb.buffer] })).worker;
+    }),
+  );
+  for (let { out } of await Promise.all([...new Set(q.map((x) => x.on))].map((on) => ouvriers.run("distances", null, { on, rank }))))
+    for (let k = 0; k < n; k++) if (out[k] < D[k]) D[k] = out[k];
+  i = 0;
+  for (let c of twC) for (let v = 0; v < c.fb.length; v++) if (c.fb[v]) c.twD[v] = D[i++];
+  // Welded by position (a mesh with both flesh and tendon; key = the three coordinates in tenths of a millimetre), the 0.4 mm lift of the
+  // fibrous vertices taken back first; 6 passes: the ramp spans two rings of triangles on each side.
+  await Promise.all(
+    q.map(async ({ st, c, on, normal, index }, id) => {
+      let { apw } = c.geo.attributes,
+        dist = c.twD.subarray(st.v0, st.v1).filter((_, j) => c.fb[st.v0 + j]),
+        msg = { id, dist, normal, index, v0: st.v0, apw: new Float32Array(st.v1 - st.v0) },
+        { out } = await ouvriers.run("blend", msg, { on, rank, transfer: [msg.normal.buffer, msg.index.buffer, msg.apw.buffer] });
+      if (st.chunk !== c) return;
+      // On top of what was there before any tendon (the aponeuroses of p1Apo, which may have come while the worker was busy): the result does
+      // not depend on the rounds already made.
+      for (let j = 0, k = st.v0, A = apw.array; j < out.length; j++, k++) A[k] = c.fb[k] ? out[j] : Math.max(c.apwBase[k], out[j]);
+      st.twC = c;
+      st.twV = v;
+    }),
+  );
+  for (let c of cs) c.geo.attributes.apw.needsUpdate = true;
 }
 
-// Axis of a long bone (principal axis of its vertices, when it is over 2.6 times longer than wide) and, per vertex, how much it belongs
-// to the shaft: 1 in the middle, 0 at the ends. Other bones keep zeros, and so do the ribs, too curved for one axis.
-function boneAxis(pos, out, v0, v1) {
-  let n = v1 - v0,
-    m = [0, 0, 0],
-    C = [0, 0, 0, 0, 0, 0, 0, 0, 0],
-    each = (f) => {
-      for (let k = v0; k < v1; k++) f(pos[k * 3] - m[0], pos[k * 3 + 1] - m[1], pos[k * 3 + 2] - m[2], k);
-    },
-    c = [0, 0, 0];
-  each((x, y, z) => ((c[0] += x / n), (c[1] += y / n), (c[2] += z / n)));
-  m = c;
-  each((...p) => {
-    for (let i = 0; i < 9; i++) C[i] += (p[(i / 3) | 0] * p[i % 3]) / n;
-  });
-  let mul = (u) => [0, 3, 6].map((i) => C[i] * u[0] + C[i + 1] * u[1] + C[i + 2] * u[2]),
-    d = [0.3, 0.9, 0.31],
-    l = 0;
-  for (let k = 0; k < 40; k++) {
-    d = mul(d);
-    l = Math.hypot(...d);
-    d = d.map((x) => x / l);
-  }
-  // l: variance along the axis; the rest is shared by the two others
-  if (l < 6.8 * ((C[0] + C[4] + C[8] - l) / 2)) return;
-  let half = 0;
-  each((x, y, z) => (half = Math.max(half, Math.abs(x * d[0] + y * d[1] + z * d[2]))));
-  each((x, y, z, k) => {
-    let t = Math.abs(x * d[0] + y * d[1] + z * d[2]) / half;
-    out.set([...d.map((q) => Math.round(q * 127)), Math.round(127 * (1 - MathUtils.smoothstep(t, 0.5, 0.85)))], k * 4);
-  });
-}
 
 // ---- Chunk building: one merged geometry per layer and body zone; a structure is a vertex range [v0, v1) and an index range [i0, i1).
+// The arrays are filled by assemble (calculs.js): in a worker for the files of the models (ingestScene), here for the few structures made by
+// the page (buildChunk). chunkSpec says what goes in, chunkFinish makes the drawable chunk of what comes out.
+// The tree that makes a raycast quick is built at idle (bvWarm), or here when a ray enters the box of a structure that has none yet
+// (acceleratedRaycast does it).
+function pickRaycast(ray, hits) {
+  if (ray.ray.intersectsBox(this.geometry.boundingBox)) acceleratedRaycast.call(this, ray, hits);
+}
 var bi = new Vector3(),
   pm = new Matrix3();
 function buildChunk(i) {
+  let step,
+    job = assemble(chunkSpec(i));
+  while (!(step = job.next()).done);
+  chunkFinish(i, step.value);
+}
+// Values of an attribute as plain floats, whatever its storage.
+var floats = (a) =>
+  a.array instanceof Float32Array && !a.isInterleavedBufferAttribute
+    ? a.array
+    : Float32Array.from({ length: a.count * 3 }, (_, k) => a.getComponent((k / 3) | 0, k % 3));
+function chunkSpec(i) {
   let t = layers[i[0].st.sys],
-    e = t.key === "muscular" || i[0].st.id === "Linea alba",
-    n = 0,
-    s = 0;
-  for (let v of i)
-    for (let x of v.parts) {
-      n += x.geometry.attributes.position.count;
-      s += x.geometry.index.count;
-    }
-  let r = new Float32Array(n * 3),
-    o = new Int16Array(n * 3),
-    a = new Uint8Array(n * 3),
-    c = e ? new Float32Array(n * 4) : null,
-    ap = e ? new Float32Array(n) : null,
-    bo = t.key === "skeletal" ? new Uint8Array(n * 3) : null,
-    ba = bo && new Int8Array(n * 4),
-    l = new Uint32Array(s),
-    u = 0,
-    h = 0,
+    muscle = t.key === "muscular" || i[0].st.id === "Linea alba",
+    bone = t.key === "skeletal";
+  return {
+    muscle,
+    bone,
+    structs: i.map(({ st, parts }) => ({
+      id: st.id,
+      attach: muscle ? fibAt(st.id) : null,
+      patch: patchOf(st, 7),
+      parts: parts.map((T) => {
+        let { position, normal, _relief: U } = T.geometry.attributes,
+          { r, g, b, amp, fb } = FBR.test(st.id) && !FBX.test(st.id) ? FIV : CS(T.material, muscle);
+        return {
+          position: floats(position),
+          normal: floats(normal),
+          index: T.geometry.index.array,
+          matrix: Float64Array.from(T.matrixWorld.elements),
+          normalMatrix: Float64Array.from(pm.getNormalMatrix(T.matrixWorld).elements),
+          flip: T.matrixWorld.determinant() < 0,
+          color: { r, g, b, amp, fb },
+          relief: bone && U ? { array: U.array, size: U.itemSize, unit: U.normalized ? { Uint8Array: 255, Uint16Array: 65535 }[U.array.constructor.name] : 1 } : null,
+          cartilage: /cartilage/i.test(T.material.name) ? 255 : 0,
+        };
+      }),
+    })),
+  };
+}
+function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, index: l, ranges, boxes }) {
+  let t = layers[i[0].st.sys],
+    e = !!c,
     f = new Box3();
-  for (let { st: v, parts: x } of i) {
-    v.v0 = u;
-    v.i0 = h;
-    for (let T of x) {
-      let w = T.geometry,
-        E = w.attributes.position,
-        P = w.attributes.normal,
-        S = w.index,
-        M = T.matrixWorld,
-        R = M.determinant() < 0,
-        U = w.attributes._relief,
-        K = /cartilage/i.test(T.material.name) ? 255 : 0;
-      pm.getNormalMatrix(M);
-      let L = FBR.test(v.id) && !FBX.test(v.id) ? FIV : CS(T.material, e);
-      for (let D = 0; D < E.count; D++) {
-        let N = (u + D) * 3;
-        bi.fromBufferAttribute(E, D).applyMatrix4(M);
-        r[N] = bi.x;
-        r[N + 1] = bi.y;
-        r[N + 2] = bi.z;
-        bi.fromBufferAttribute(P, D).applyMatrix3(pm).normalize();
-        o[N] = bi.x * 32767;
-        o[N + 1] = bi.y * 32767;
-        o[N + 2] = bi.z * 32767;
-        a[N] = L.r;
-        a[N + 1] = L.g;
-        a[N + 2] = L.b;
-        if (bo) {
-          bo[N] = U ? U.getX(D) * 255 : 0;
-          bo[N + 1] = U ? U.getY(D) * 255 : 0;
-          bo[N + 2] = K;
-        }
-        if (c) {
-          c[(u + D) * 4 + 3] = L.amp;
-          ap[u + D] = L.fb;
-        }
-      }
-      for (let D = 0; D < S.count; D += 3) {
-        l[h++] = S.getX(D) + u;
-        l[h++] = S.getX(D + (R ? 2 : 1)) + u;
-        l[h++] = S.getX(D + (R ? 1 : 2)) + u;
-      }
-      u += E.count;
-    }
-    v.v1 = u;
-    v.i1 = h;
-    nWeld(r, o, l, v.i0, v.i1);
-    if (bo && !/\b(ribs?|cartilage|sternum|nasal|canine|incisor|premolar|molar)\b/i.test(v.id)) boneAxis(r, ba, v.v0, v.v1);
-    if (c)
-      (() => {
-        for (let k = v.v0; k < v.v1; k++) if (ap[k]) for (let j = 0; j < 3; j++) r[k * 3 + j] += (o[k * 3 + j] / 32767) * 4e-4;
-      })();
-    if (c) PS(r, c, v.v0, v.v1, v.id);
-    if (c && /^(gluteus maximus|.*deltoid) muscle/i.test(v.id))
-      (() => {
-        for (let k = v.v0; k < v.v1; k++) c[k * 4 + 3] *= 2;
-      })();
+  i.forEach(({ st: v }, k) => {
+    [v.v0, v.v1, v.i0, v.i1] = ranges[k];
+    v.rev = (v.rev || 0) + 1;
+    let b = boxes[k];
+    if (b) v.box = new Box3(new Vector3(b[0], b[1], b[2]), new Vector3(b[3], b[4], b[5]));
     f.union(v.box);
-  }
+  });
   let d = {
       position: new BufferAttribute(r, 3),
       normal: new BufferAttribute(o, 3, true),
@@ -4662,7 +2127,7 @@ function buildChunk(i) {
   p.matrixAutoUpdate = false;
   p.raycast = () => {};
   let y = {
-    fb: ap && Uint8Array.from(ap),
+    fb: ap && !t.ready && Uint8Array.from(ap),
     sys: t.i,
     structs: i.map((v) => v.st),
     all: l,
@@ -4686,7 +2151,7 @@ function buildChunk(i) {
     let T = new Mesh(x, highlightMaterial);
     T.matrixAutoUpdate = false;
     T.renderOrder = 2;
-    T.raycast = acceleratedRaycast;
+    T.raycast = pickRaycast;
     T.userData.st = v;
     v.chunk = y;
     v.meshes = [T];
@@ -4694,9 +2159,16 @@ function buildChunk(i) {
   }
   t.group.add(p);
   chunks.push(y);
+  if (RECORD) for (let { st: v } of i) v.raw ||= { pos: r.slice(v.v0 * 3, v.v1 * 3), idx: l.slice(v.i0, v.i1).map((x) => x - v.v0), apw: ap && ap.slice(v.v0, v.v1) };
 }
-var LS = new Box3();
-function ingestModel(i) {
+var LS = new Box3(),
+  SLICE = 10,
+  yieldMain = () => (window.scheduler && scheduler.yield ? scheduler.yield() : new Promise((r) => setTimeout(r)));
+// A decoded file: its structures are grouped by zone of the body, and each group put together by a worker. Those loaded hidden, for the
+// corrections, wait until no shown layer is loading.
+async function ingestModel(i, file) {
+  let shown = () => layers.some((l) => l.on && l.files.includes(file));
+  while (!shown() && layers.some((l) => l.on && l.state === "loading")) await new Promise((r) => setTimeout(r, 30));
   i.updateMatrixWorld(true);
   let t = new Map();
   i.traverse((e) => {
@@ -4716,43 +2188,87 @@ function ingestModel(i) {
       parts: s,
     });
   });
-  for (let e of t.values()) {
-    buildChunk(e);
-    bvAdd(e.map((x) => x.st.meshes[0]));
+  // The arrays of the decoder are given to the worker, not copied, unless two meshes share them.
+  await Promise.all(layers.filter((l) => l.files.includes(file)).map(readyLoad));
+  let uses = new Map(),
+    list = [...t.values()].map((e) => ({ e, msg: chunkSpec(e) })),
+    arrays = (msg) => msg.structs.flatMap((s) => s.parts.flatMap((p) => [p.position, p.normal, p.index, ...(p.relief ? [p.relief.array] : [])]));
+  for (let { msg } of list) for (let a of arrays(msg)) uses.set(a.buffer, (uses.get(a.buffer) || 0) + 1);
+  let rank = () => (shown() ? 0 : 1),
+    made = await Promise.all(
+      list.map(({ msg }) =>
+        ouvriers.run("assemble", msg, { rank, transfer: [...new Set(arrays(msg).map((a) => a.buffer))].filter((b) => uses.get(b) === 1) }),
+      ),
+    ),
+    t0 = performance.now();
+  for (let [k, { out }] of made.entries()) {
+    chunkFinish(list[k].e, out);
+    if (performance.now() - t0 > SLICE) {
+      await yieldMain();
+      t0 = performance.now();
+    }
   }
-  try {
-    applyPhase1AnatomicalFixes();
-  } catch (e) {
-    console.error("Phase 1", e);
-  }
-  try {
-    applyTendonWeights();
-  } catch (e) {
-    console.error("Tendon weights", e);
-  }
+  loadFixMuscles();
   chunksDirty = true;
   requestRender();
 }
-var bvQ = [],
-  bvI = (f) =>
-    window.requestIdleCallback
-      ? requestIdleCallback(f, {
-          timeout: 400,
-        })
-      : setTimeout(f, 40);
-function bvRun(d) {
-  if (pointersDown || wzP || performance.now() - Zh < 500) return void bvI(bvRun);
-  let t = performance.now();
-  do {
-    let m = bvQ.pop();
-    if (m && !m.geometry.boundsTree) computeBoundsTree.call(m.geometry);
-  } while (bvQ.length && (d && !d.didTimeout ? d.timeRemaining() > 3 : performance.now() - t < 6));
-  if (bvQ.length) bvI(bvRun);
+var bvI = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 400 }) : setTimeout(f, 40)),
+  bvOn = false;
+// Raycast trees of the layers shown, built at idle once nothing loads, moves or is being corrected (a correction drops the tree).
+function bvWarm() {
+  if (bvOn || RECORD) return; // building a tree sorts the triangles
+  bvOn = true;
+  bvI(bvRun);
 }
-function bvAdd(m) {
-  let e = !bvQ.length;
-  bvQ.push(...m);
-  if (e) bvI(bvRun);
+function bvRun(d) {
+  if (pointersDown || wzP || performance.now() - Zh < 500 || p1Busy || p1Q.length || twBusy || layers.some((s) => s.state === "loading"))
+    return void setTimeout(() => bvI(bvRun), 200);
+  let t = performance.now();
+  for (let a of layers) {
+    if (!a.on) continue;
+    for (let m of a.meshes) {
+      if (m.geometry.boundsTree) continue;
+      if (d && !d.didTimeout ? d.timeRemaining() < 3 : performance.now() - t > 6) return void bvI(bvRun);
+      computeBoundsTree.call(m.geometry);
+    }
+  }
+  bvOn = false;
+}
+
+// ---- Corrections computed beforehand (data/calculs/<quality>/<layer>.bin, written by outils/precalcul.mjs): the places after the fixes and
+// the courses, the tendon weights, the generated sheets. A layer that has its file (layer.ready: patches by structure number) needs none
+// of the fixes below, nor the layers they read. Without it (missing file), or with ?calcul in the URL, everything is computed as before:
+// this is how the tool makes the files (?calcul=releve keeps what each structure was before the fixes, in st.raw).
+var READY = /^(muscular|nervous|arteries|veins|fascia)$/,
+  COMPUTE = /[?&](calcul|brut|avant-os|ajouts)(=|&|$)/.test(location.search),
+  RECORD = /[?&]calcul=releve(&|$)/.test(location.search),
+  patchOf = (st, what) => {
+    let p = layers[st.sys].ready && layers[st.sys].ready.get(st.i);
+    return p && p.what & what ? p : null;
+  };
+function readyLoad(layer) {
+  if (COMPUTE || !READY.test(layer.key)) return Promise.resolve();
+  return (layer.readyP ||= fetch(`data/calculs/${isLite ? "fluide" : "detaille"}/${layer.key}.bin`)
+    .then((r) => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.arrayBuffer();
+    })
+    .then((b) => void (layer.ready = readPatches(b)))
+    .catch((e) => console.warn("Corrections à calculer : " + layer.key, e)));
+}
+// The meshes given whole: sheets that no model has, and structures that a fix lengthens.
+function readyBuild(layer) {
+  for (let [i, p] of layer.ready || []) {
+    let st = structures[i];
+    if (!(p.what & 8) || st.full) continue;
+    let m = { pos: new Float32Array(p.n * 3), idx: new Uint32Array(p.ni) },
+      nor = new Int16Array(p.n * 3);
+    moteur.applyPatch(p, m.idx, 0, m.pos, null, 0, nor);
+    st.full = true;
+    if (st.chunk) p3Join(st, { ...m, rep: 1 });
+    else fasciaBuild(st, m);
+    st.chunk.geo.attributes.normal.array.set(nor);
+  }
 }
 
 // ---- Layer loading (loadModelFile, loadLayer, setLayer).
@@ -4766,16 +2282,20 @@ function loadModelFile(i, t) {
         return n.json();
       })
       .then((n) => {
-        let s = atob(n.glb),
+        let r;
+        if (Uint8Array.fromBase64) r = Uint8Array.fromBase64(n.glb);
+        else {
+          let s = atob(n.glb);
           r = new Uint8Array(s.length);
-        for (let o = 0; o < s.length; o++) r[o] = s.charCodeAt(o);
+          for (let o = 0; o < s.length; o++) r[o] = s.charCodeAt(o);
+        }
         if (t)
           t({
             loaded: r.length,
           });
         return gltfLoader.parseAsync(r.buffer, "");
       })
-      .then((n) => ingestModel(n.scene))
+      .then((n) => ingestModel(n.scene, i))
       .catch((n) => {
         throw (delete Rc[i], n);
       });
@@ -4792,17 +2312,34 @@ function loadLayer(i) {
       i.bar.style.width = Math.min(100, s * 100) + "%";
     };
   n(0.03);
-  i.promise = Promise.all(
-    i.files.map((s, r) =>
+  i.promise = Promise.all([
+    shaderWarmLayer(i.key),
+    i.key === "muscular" && fibDraw(),
+    readyLoad(i).then(() => (i.ready || !READY.test(i.key) ? null : coursesLoad())),
+    ...i.files.map((s, r) =>
       loadModelFile(s, (o) => {
         e[r] = o.loaded;
         n((e.reduce((a, c) => a + c, 0) / t) * 0.9);
       }),
     ),
-  )
+  ])
     .then(() => {
       addedBuild(i);
+      readyBuild(i);
       i.state = "on";
+      for (let l of layers) l.failed = false; // the network is back
+      // Once per layer, not per file: with only some of the tendons known, the weights (and their time) were for nothing. Asked for before
+      // the fixes, which wait for the round to have read the muscles (fixPump).
+      try {
+        applyTendonWeights();
+      } catch (e) {
+        console.error("Tendon weights", e);
+      }
+      try {
+        applyPhase1AnatomicalFixes();
+      } catch (e) {
+        console.error("Phase 1", e);
+      }
       n(0);
       requestRender();
     })
@@ -4813,6 +2350,8 @@ function loadLayer(i) {
         (i.on = false),
         (i.input.checked = false),
         n(0),
+        (i.failed = true),
+        p4All(), // the courses of the other layers were waiting for this one
         toast(`Le chargement de \xAB ${i.fr} \xBB a \xE9chou\xE9. V\xE9rifiez la connexion puis r\xE9essayez.`),
         s
       );
@@ -4823,8 +2362,10 @@ async function setLayer(i, t) {
   i.on = t;
   i.input.checked = t;
   if (t) await loadLayer(i);
+  if (t) bvWarm();
   i.group.visible = i.on && !examState.on;
   if (!i.on && isSelectedLayer(i.i)) deselect();
+  lobeSync();
   requestRender();
 }
 
@@ -4877,12 +2418,12 @@ function addedBuild(layer) {
   }
   for (let L of zones.values()) {
     buildChunk(L);
-    bvAdd(L.map((x) => x.st.meshes[0]));
     // The fibres and tendons of an added muscle are known: they replace what buildChunk guessed from the shape.
     for (let { st, m } of L) {
       let { fib, apw } = st.chunk.geo.attributes;
       if (fib) fib.array.set(m.fib, st.v0 * 4);
-      if (apw) apw.array.set(m.apw, st.v0);
+      if (apw && !patchOf(st, 2)) apw.array.set(m.apw, st.v0);
+      if (RECORD && apw) st.raw.apw = Float32Array.from(m.apw);
     }
   }
   chunksDirty = true;
@@ -5629,7 +3170,7 @@ function zFocus(x, y, f) {
   for (let a of layers)
     if (a.on && a.state === "on" && a.group.visible)
       for (let c of a.meshes) {
-        if (c.geometry.boundsTree && isPickable(c.userData.st) && !isGhosted(c.userData.st)) ms.push(c);
+        if (isPickable(c.userData.st) && !isGhosted(c.userData.st)) ms.push(c);
       }
   if (!ms.length) return;
   camera.updateMatrixWorld();
@@ -6436,6 +3977,8 @@ async function startExam() {
   } catch {
     return;
   }
+  // The pins are set on the surface: wait for the anatomical fixes, which move nerves and vessels by up to 3 cm.
+  while (p1Busy || p1Q.length || layers.some((l) => l.state === "loading")) await new Promise((p) => setTimeout(p, 50));
   // A quiz or another mode opened during the loading would stay on under the exam.
   studyEnter();
   await new Promise((p) => setTimeout(p, 40));
@@ -6895,7 +4438,7 @@ function askFiche(P, f) {
 var brainKeep = null,
   brainSaved = null;
 function frameBrain(dir) {
-  let b = unionBoxes([...brainKeep]);
+  let b = unionBoxes([...(brainKeep || groupMembers(atlasIndex.groups.findIndex((g) => names[g[0]][0] === "Brain")).filter((s) => s.chunk))]);
   if (b.isEmpty()) return;
   let s = b.getBoundingSphere(new Sphere());
   flyTo(s.center, s.radius * 0.9, (dir || new Vector3(1, 0.2, 0.5)).normalize());
@@ -6929,6 +4472,9 @@ async function toggleBrain() {
   markAllChunksDirty();
   updateHiddenChip();
   if (nv.state !== "on") toast(`Chargement : ${nv.fr}\u2026`, 6e4);
+  let face = new Texture();
+  face.colorSpace = "srgb";
+  shaderWarm("cut", [materials.plain, highlightMaterial, cutMaterial(face)], { planes: [new Plane(new Vector3(0, 0, -1), 0)] });
   try {
     await setLayer(nv, true);
   } catch {
@@ -6940,7 +4486,8 @@ async function toggleBrain() {
     frameBrain();
   }
 }
-// ---- Lobes (#tLobes, brain mode only): takes away or puts back at once a whole hemisphere, or one lobe of one side, never gyrus by
+// ---- Lobes (#tLobes, in brain mode, or whenever the nervous layer is shown among the others; there, « Ouvrir le crâne » takes away what
+// covers the brain: the bones of the vault with their muscles, insertions and regions, the base stays): takes away or puts back at once a whole hemisphere, or one lobe of one side, never gyrus by
 // gyrus. LOBES: [key, French name, group in the index]. A sulcus between two lobes goes with either; the telencephalic white matter (a
 // hemisphere-shaped shell that hides everything deep) goes with the first lobe of its side. The hippocampus, in the limbic lobe of the
 // model, is deep and stays. Undoable like any hiding; the buttons read what is hidden, so dissection and « tout réafficher » keep them right.
@@ -6996,9 +4543,31 @@ function lobeSet(ks, sides, on) {
   if (on) showStructures(out);
   else hideStructures(out);
 }
+function lobeReady() {
+  let nv = layers.find((r) => r.key === "nervous");
+  return !!brainKeep || (!!nv && nv.on && nv.state === "on" && !quizState.on && !examState.on && !motion.on && !masteryKeep);
+}
+var skullParts = null;
+function skullList() {
+  if (skullParts) return skullParts;
+  let group = (en) => groupMembers(atlasIndex.groups.findIndex((e) => names[e[0]][0] === en));
+  return (skullParts = [
+    ...structures.filter((s) => /^(Frontal|Parietal|Occipital|Temporal) bone(\.[lr])?$/.test(s.id) || /^(Temporalis muscle|Superficial layer of temporal fascia)\b/.test(names[s.n][0])),
+    ...group("Bones of cranium").filter((s) => layers[s.sys].key === "insertions"),
+    ...group("Epicranius muscle"),
+    // groupMembers leaves the regions out: read from the structures themselves.
+    ...structures.filter((s) => layers[s.sys].key === "regions" && (names[atlasIndex.groups[s.grp]?.[0]]?.[0] === "Regions of epicranium" || /^Hairs of (head|eyebrow)/.test(s.id))),
+  ]);
+}
 function lobeSync() {
-  $("#tLobes").hidden = $("#tStudy").hidden = !brainKeep;
-  if (!brainKeep) return void ($("#lobeMenu").hidden = $("#studyMenu").hidden = true);
+  let ready = lobeReady();
+  $("#tLobes").hidden = !ready;
+  $("#tStudy").hidden = !brainKeep;
+  if (!brainKeep) $("#studyMenu").hidden = true;
+  if (!ready) return void ($("#lobeMenu").hidden = true);
+  let bones = layers.find((r) => r.key === "skeletal");
+  $("#lobeSkull").hidden = !!brainKeep || !bones.on;
+  $("#lobeSkull").setAttribute("aria-pressed", skullList().every((s) => s.hidden || layers[s.sys] !== bones));
   let any = false;
   for (let b of document.querySelectorAll("#lobeGrid button")) {
     let on = [...b.dataset.l].some((k) => lobeIn(k, +b.dataset.side));
@@ -7022,6 +4591,11 @@ function lobeMenuBuild() {
       $("#lobeGrid").append(b);
     }
   }
+  $("#lobeSkull").onclick = () => {
+    if ($("#lobeSkull").getAttribute("aria-pressed") === "true") return showStructures(skullList());
+    hideStructures(skullList());
+    frameBrain();
+  };
   $("#lobeDeep").onclick = () => {
     let on = $("#lobeDeep").getAttribute("aria-pressed") === "true";
     lobeSet(LOBE_ALL, [1, 2], on);
@@ -7266,6 +4840,7 @@ function studyMenuBuild() {
 // intersections, the largest first), redrawn by updateChunks, so it follows hiding and selection. Ventricles are dark, as on a scan.
 // cut.id keeps the structure of each pixel: a tap on the section selects it. Seen from the front, from above or from the left.
 var cut = null;
+var cutMaterial = (map) => new MeshBasicMaterial({ map, side: DoubleSide, alphaTest: 0.5, toneMapped: false });
 function cutOpen(a, v) {
   let box = unionBoxes([...brainKeep].filter((s) => isShown(s) && s.meshes.length));
   if (box.isEmpty()) return;
@@ -7280,7 +4855,7 @@ function cutOpen(a, v) {
   geo.setAttribute("position", new BufferAttribute(new Float32Array(12), 3));
   geo.setAttribute("uv", new BufferAttribute(new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), 2));
   geo.setIndex([0, 1, 2, 0, 2, 3]);
-  let mesh = new Mesh(geo, new MeshBasicMaterial({ map, side: DoubleSide, alphaTest: 0.5, toneMapped: false }));
+  let mesh = new Mesh(geo, cutMaterial(map));
   mesh.frustumCulled = false;
   scene.add(mesh);
   cut = { a, v: MathUtils.clamp(v ?? (a ? (lo + hi) / 2 : 0.001), lo, hi), lo, hi, canvas, map, mesh, list: [] };
@@ -7854,7 +5429,7 @@ function motionAngle(mv, t) {
   return a0 + (a1 - a0) * e * e * (3 - 2 * e);
 }
 function motionAttributes(b) {
-  let n = Math.max(...chunks.map((c) => c.pos.length / 3));
+  let n = Math.max(0, ...chunks.map((c) => c.pos.length / 3));
   if (!motionZero || motionZero.count < n) motionZero = new BufferAttribute(new Uint8Array(n * 4), 4, true);
   for (let c of chunks) {
     let w = b && b.weights.get(c),
@@ -7944,6 +5519,7 @@ async function enterMotion(opts = {}) {
     t: controls.target.clone(),
     p: camera.position.clone(),
   };
+  let entry = motion.saved; // the mode can be left, and entered again, during each wait below: only the latest entry goes on
   Object.assign(motion, { on: true, ready: false, playing: false, quiz: null, card: null, b: null, mv: null });
   fadeOthers = false;
   for (let s of structures) s.hidden = false;
@@ -7961,14 +5537,17 @@ async function enterMotion(opts = {}) {
     motion.lists = { ...data.listes, ...data.listesRegions };
     motion.zones = data.zones;
   } catch {
+    if (motion.saved !== entry) return;
     toast("Les mouvements n'ont pas pu être chargés.");
     return leaveMotion();
   }
-  if (!motion.on) return;
+  if (!motion.on || motion.saved !== entry) return;
   motionMenuBuild(motion.zones);
+  await shaderWarm("motion", motionMaterials().filter((m) => m !== aoS.dm), { motion: true });
+  if (!motion.on || motion.saved !== entry) return;
   setMotionDefine(true);
   if (opts.quiz) motionQuizStart();
-  else await motionSelect(opts.id || motion.defs[0].id);
+  else if (!motion.mv) await motionSelect(opts.id || motion.defs[0].id);
 }
 function leaveMotion() {
   if (!motion.on) return;
@@ -9587,6 +7166,7 @@ async function main() {
   onResize();
   frameWholeBody(true);
   requestAnimationFrame(frame);
+  shaderWarmLayer("skeletal");
   let [i, , t, kc] = await Promise.all([
     fetch("data/index.json").then((n) => n.json()),
     fetch("data/attach.json")
@@ -9599,6 +7179,7 @@ async function main() {
     fetch("data/cours.json")
       .then((n) => n.json())
       .catch(() => null),
+    moteur.start(),
   ]);
   atlasIndex = i;
   facts = t;
@@ -9711,8 +7292,9 @@ async function main() {
     controls: controls,
     pick: pickStructure,
     p1: p1Log,
+    ouvriers: ouvriers.state,
     get p1Busy() {
-      return p1Busy || !!p1Q.length;
+      return p1Busy || !!p1Q.length || twBusy;
     },
     p4: p4Move,
     fx: FX,
@@ -9740,6 +7322,7 @@ async function main() {
   toast("Chargement du squelette\u2026", 6e4);
   try {
     await setLayer(layers[0], true);
+    fibDraw();
     toast("Touchez une structure pour voir son nom.", 3500);
   } catch {}
 }
