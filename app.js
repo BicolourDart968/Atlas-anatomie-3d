@@ -419,6 +419,10 @@ var FX = {
     b: {
       value: 1,
     },
+    // 1 while the frame is one in motion: the shaders leave out what does not show then.
+    m: {
+      value: 0,
+    },
   },
   aoS = null,
   mot = false;
@@ -608,6 +612,7 @@ function aoDraw() {
     mo = one && (FX.mot == null ? mot : FX.mot),
     D = mo ? M : R,
     k = mo ? rsc : 1;
+  FXU.m.value = +mo;
   renderer.getDrawingBufferSize(sz);
   let dw = Math.max(1, one ? Math.round(sz.x * k) : sz.x >> 1),
     dh = Math.max(1, one ? Math.round(sz.y * k) : sz.y >> 1),
@@ -946,6 +951,7 @@ vFib = fib; vApW = apw; vObj = position;`,
       };
       t.uniforms.fxW = FXU.w;
       t.uniforms.fxB = FXU.b;
+      t.uniforms.fxM = FXU.m;
       t.uniforms.fNor = {
         value: fT.f,
       };
@@ -954,7 +960,7 @@ vFib = fib; vApW = apw; vObj = position;`,
           "#include <common>",
           `#include <common>
 uniform sampler2D mAlb, mNor, tAlb, tNor, fNor;
-uniform float fxW, fxB;
+uniform float fxW, fxB, fxM;
 float gCr;
 // Wet flesh, per light (direction L, colour C): small glints on the crests of the bundles (cr), on the shaded normal N, so they break
 // into streaks along the fibres. A broad sheen on the smooth normal of the mesh made the muscle a plastic shell.
@@ -976,6 +982,19 @@ vec3 fibPert(vec3 N, vec3 q0, vec3 q1, vec2 uv, vec3 m) {
   float d = max(dot(T, T), dot(B, B)), sc = d == 0.0 ? 0.0 : inversesqrt(d);
   return normalize(mat3(T * sc, B * sc, N) * m);
 }
+// The five reads of one plane, with the derivatives of uv: fine normal (mn) and colour (ma), the same 4x coarser (mc, mb), fascicles (fa).
+// far: the fine scale is left out.
+void fibRead(vec2 uv, vec2 dx, vec2 dy, vec2 shift, vec2 S, bool far, out vec4 mn, out vec4 mc, out vec3 ma, out vec3 mb, out vec4 fa) {
+  mc = textureGrad(mNor, uv * 0.25 + shift, dx * 0.25, dy * 0.25);
+  mb = textureGrad(mAlb, uv * 0.25 + shift, dx * 0.25, dy * 0.25).rgb;
+  fa = textureGrad(fNor, uv * S, dx * S, dy * S);
+  mn = vec4(0.5, 0.5, 0.5, 1.0);
+  ma = mb;
+  if (!far) {
+    mn = textureGrad(mNor, uv, dx, dy);
+    ma = textureGrad(mAlb, uv, dx, dy).rgb;
+  }
+}
 vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, sqrt(max(0.0, 1.0 - dot(v, v)))); }`,
         )
         .replace(
@@ -991,6 +1010,8 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
   float fqL = max(length(fq), 1e-6);
   float fwA = fibR ? pow(abs(fq.y) / fqL, 4.0) : 1.0, fwB = fibR ? pow(abs(fq.x) / fqL, 4.0) : 0.0;
   fwB = fwB / (fwA + fwB + 1e-6);
+  // In motion the two planes are blended over a narrow band only: elsewhere one of them is enough (5 reads instead of 10).
+  if (fxM > 0.5) fwB = smoothstep(0.35, 0.65, fwB);
   float fal = fibR ? dot(vObj, vec3(0.3, 0.9, 0.3)) : vFib.x;
   vec2 uvA = vec2(fq.x, fal) / 0.16, uvB = vec2(fq.y, fal) / 0.16 + vec2(0.37, 0.61);
   // 18 texture reads in all, and on a close-up they are most of the frame. Those whose weight is exactly zero are skipped: the second
@@ -998,16 +1019,20 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
   // the image is the same. Inside a branch the mip level must come from derivatives taken outside it (textureGrad).
   vec2 dxA = dFdx(uvA), dyA = dFdy(uvA), dxB = dFdx(uvB), dyB = dFdy(uvB);
   // Flesh: fine scale (about 19 fibres/cm) plus the same texture 4x coarser, which carries the fibres at normal viewing distance.
-  vec4 mnA = texture2D(mNor, uvA), mcA = texture2D(mNor, uvA * 0.25 + vec2(0.19, 0.43)), mnB = mnA, mcB = mcA;
-  vec3 maA = texture2D(mAlb, uvA).rgb, mbA = texture2D(mAlb, uvA * 0.25 + vec2(0.19, 0.43)).rgb, maB = maA, mbB = mbA;
+  vec4 mnA, mcA, faA, mnB, mcB, faB;
+  vec3 maA, mbA, maB, mbB;
   // Fascicles (fNor: 8 cm across, 16 cm along). Gluteus maximus and deltoid (|w| = 0.4) have the coarsest bundles of the body: 8 mm.
   vec2 fasS = vec2(abs(vFib.w) > 0.3 ? 1.1 : 2.0, 1.0);
-  vec4 faA = texture2D(fNor, uvA * fasS), faB = faA;
-  if (fibR) {
-    mnB = textureGrad(mNor, uvB, dxB, dyB); mcB = textureGrad(mNor, uvB * 0.25 + vec2(0.71, 0.13), dxB * 0.25, dyB * 0.25);
-    maB = textureGrad(mAlb, uvB, dxB, dyB).rgb; mbB = textureGrad(mAlb, uvB * 0.25 + vec2(0.71, 0.13), dxB * 0.25, dyB * 0.25).rgb;
-    faB = textureGrad(fNor, uvB * fasS, dxB * fasS, dyB * fasS);
-  }
+  // In motion, no fine scale once a pixel covers more than 1.1 mm (7 texels): its mip level is nearly flat.
+  bool fibFar = fxM > 0.5 && max(dot(dxA, dxA), dot(dyA, dyA)) > 4.9e-5;
+  if (fxM < 0.5) {
+    mnA = texture2D(mNor, uvA); mcA = texture2D(mNor, uvA * 0.25 + vec2(0.19, 0.43));
+    maA = texture2D(mAlb, uvA).rgb; mbA = texture2D(mAlb, uvA * 0.25 + vec2(0.19, 0.43)).rgb;
+    faA = texture2D(fNor, uvA * fasS);
+  } else if (fwB < 1.0) fibRead(uvA, dxA, dyA, vec2(0.19, 0.43), fasS, fibFar, mnA, mcA, maA, mbA, faA);
+  if (fibR && (fxM < 0.5 || fwB > 0.0)) fibRead(uvB, dxB, dyB, vec2(0.71, 0.13), fasS, fibFar, mnB, mcB, maB, mbB, faB);
+  else { mnB = mnA; mcB = mcA; maB = maA; mbB = mbA; faB = faA; }
+  if (fxM > 0.5 && fwB >= 1.0) { mnA = mnB; mcA = mcB; maA = maB; mbA = mbB; faA = faB; }
   vec3 texM = mix(mix(maA, maB, fwB), mix(mbA, mbB, fwB), 0.45);
   float fibHt = mix(mix(mnA.b, mnB.b, fwB), mix(mcA.b, mcB.b, fwB), 0.35);
   float fasH = mix(faA.b, faB.b, fwB), fasT = mix(faA.g, faB.g, fwB);
@@ -1088,7 +1113,7 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
 #include <opaque_fragment>`,
         );
     }),
-    (i.customProgramCacheKey = () => "fib5"),
+    (i.customProgramCacheKey = () => "fib6"),
     i
   ),
   jh = (i) =>
