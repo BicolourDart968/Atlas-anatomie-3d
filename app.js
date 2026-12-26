@@ -3445,7 +3445,7 @@ function renderSearch() {
     let own = s.every((l) => a.k.includes(l));
     // A group also answers through the names of its ancestors (« œil » : Bulbe oculaire), after those that answer by their own.
     if (!own && !(grp && s.every((l) => a.k.includes(l) || a.pk.includes(l)))) continue;
-    let c = !own ? 3 : t ? (a.f.startsWith(t) ? 0 : a.f.includes(" " + t) ? 1 : 2) : 0;
+    let c = !own ? 3 : t ? (a.f.startsWith(t) || a.f2?.startsWith(t) ? 0 : a.f.includes(" " + t) ? 1 : 2) : 0;
     (grp ? gr : r).push([c, a]);
   }
   r.sort((a, c) => a[0] - c[0]);
@@ -7185,6 +7185,7 @@ function caseSummary() {
 // the second place (sheet, search, quiz) and still answers the search and the exam. Only the display changes: data/index.json keeps
 // [English, French, Latin]. The two segments of the globus pallidus keep their French name.
 var FRENCH_KEPT = new Set(["External segment of globus pallidus", "Internal segment of globus pallidus"]);
+var latinShown = new Set();
 function latinNames() {
   let G = atlasIndex.groups,
     cns = G.map((_, g) => {
@@ -7196,7 +7197,9 @@ function latinNames() {
   for (let [n, t] of atlasIndex.landmarks) if (cns[atlasIndex.structs[t][4]]) own.add(n);
   for (let n of own) {
     let [en, fr, la] = names[n];
-    if (la && !FRENCH_KEPT.has(en)) names[n].splice(1, 2, la, fr === la ? "" : fr);
+    if (!la || FRENCH_KEPT.has(en)) continue;
+    names[n].splice(1, 2, la, fr === la ? "" : fr);
+    latinShown.add(n);
   }
 }
 
@@ -7310,6 +7313,7 @@ async function main() {
   });
   for (let n of searchEntries) {
     n.f = fold(displayName(n.n));
+    if (latinShown.has(n.n)) n.f2 = fold(names[n.n][2]);
     n.k = fold(names[n.n].join(" "));
   }
   searchEntries.sort((n, s) => n.f.localeCompare(s.f));
