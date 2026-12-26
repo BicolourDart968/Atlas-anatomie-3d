@@ -2406,8 +2406,8 @@ export function* assemble({ muscle, bone, structs, keep }) {
 // - vx, Uint32 x 2 or 3. First word: the normal, octahedral, 2 x 14 bits (0.01 degree), and for a muscle fib.w x 5 in the 4 bits left (-2 to
 //   2). Second: the colour, and in its last byte the cartilage of a bone (bo.z) or the tendon weight of a muscle (apw). Third: the axis of a
 //   bone (ba), or the fibres of a muscle.
-// Fibres: on a sheet (fib.w >= 0) fib.z is 0, fib.x has 32 bits (word 3, low half, then place.w), fib.y 16. On a round muscle (fib.w < 0)
-// fib.x is a radius (place.w), and y and z are kept relative to it. The shaders open this in withPlace (app.js).
+// Fibres: on a sheet (fib.w >= 0) the shader does not read fib.z, so it is not kept; fib.x has 32 bits (word 3, low half, then place.w), fib.y
+// 16. On a round muscle (fib.w < 0) fib.x is a radius (place.w), and y and z are kept relative to it. The shaders open this in withPlace (app.js).
 export const PLACE = { min: [-0.45, -0.1, -0.45], size: [0.9, 1.9, 0.9] };
 // Writes the vertices v0..v1 of a chunk; src: the arrays given, among pos, normal, color, fib, apw, bo, ba, are read from vertex `at` on.
 export function packVertices({ place, vx }, v0, v1, { pos, normal, color, fib, apw, bo, ba }, at = v0) {

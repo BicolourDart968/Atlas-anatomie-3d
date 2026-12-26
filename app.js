@@ -2214,8 +2214,8 @@ var KEEP = /[?&](calcul|tableaux)(=|&|$)/.test(location.search);
 // New values of the vertices v0..v1 of a chunk, for the card (packVertices).
 function chunkWrite(c, v0, v1, src, at) {
   packVertices(c, v0, v1, src, at);
-  if (src.pos || src.fib) c.geo.attributes.place.needsUpdate = true;
-  if (!src.pos) c.geo.attributes.vx.needsUpdate = true;
+  if (src.pos || src.fib || src.bo) c.geo.attributes.place.needsUpdate = true;
+  if (Object.keys(src).some((k) => k !== "pos")) c.geo.attributes.vx.needsUpdate = true;
 }
 // Colour of a structure, three numbers out of 255.
 function tintOf(st) {
