@@ -2296,15 +2296,46 @@ function boneAxis(pos, out, v0, v1) {
   });
 }
 
+// ---- Model files of the light quality (data/modeles, written by outils/modeles.mjs, which describes the format): the structures (nodes: id,
+// mesh, place: translation, rotation, scale) and their meshes, each in parts still packed, opened by moteur.openMesh.
+export function readModel(buffer) {
+  let head = new DataView(buffer),
+    size = head.getUint32(4, true),
+    { used, materials, nodes, meshes } = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 8, size))),
+    at = 8 + size,
+    sets = new Uint16Array(54 * 105 * 2).fill(32768);
+  if (head.getUint32(0, true) !== 0x314d5441) throw new Error("modèle illisible");
+  for (let k of used) for (let i = 0; i < 105; i++) sets.fill(head.getUint8(at++) * 256 + 128, (k * 105 + i) * 2, (k * 105 + i) * 2 + 2);
+  at += -at & 3;
+  let numbers = (n) => new Float32Array(buffer, (at += n * 4) - n * 4, n).slice(),
+    places = nodes.map(() => numbers(10)),
+    floats = meshes.map((parts) => parts.map(() => numbers(14))),
+    out = {
+      materials,
+      nodes: nodes.map(([id, mesh, exact], i) => ({ id, mesh, place: exact || places[i] })),
+      meshes: meshes.map((parts, i) =>
+        parts.map(([material, what, n, ni, length], j) => {
+          let f = floats[i][j],
+            bytes = new Uint8Array(buffer, at, length).slice(); // its own copy: a worker is sent these bytes, not the file
+          at += length;
+          return { material, box: f.slice(8), packed: { what, n, ni, bytes, sets, floats: f.slice(0, 8) } };
+        }),
+      ),
+    };
+  if (at !== buffer.byteLength) throw new Error("modèle incomplet");
+  return out;
+}
+
 // ---- Assembly of a chunk (chunkSpec in app.js says what comes in): the structures one after the other in the same arrays. A generator, which
-// stops after each structure: the page, when it has to do it itself, stays responsive.
-export function* assemble({ muscle, bone, structs }) {
+// stops after each structure: the page, when it has to do it itself, stays responsive. at (of a structure): the number of its first vertex in
+// the chunk, when it is not its place here (chunksMake in app.js); its triangles count from there. A mesh that serves both sides is opened once.
+export function* assemble({ muscle, bone, structs, keep }) {
   let n = 0,
     s = 0;
   for (let v of structs)
     for (let x of v.parts) {
-      n += x.position.length / 3;
-      s += x.index.length;
+      n += x.packed ? x.packed.n : x.position.length / 3;
+      s += x.packed ? x.packed.ni : x.index.length;
     }
   let pos = new Float32Array(n * 3),
     normal = new Int16Array(n * 3),
@@ -2316,12 +2347,16 @@ export function* assemble({ muscle, bone, structs }) {
     index = new Uint32Array(s),
     ranges = [],
     boxes = [],
+    opened = new Map(),
+    open = (packed) => opened.get(packed) || opened.set(packed, moteur.openMesh(packed)).get(packed),
     u = 0,
     h = 0;
   for (let { id, attach, parts, patch } of structs) {
     let v0 = u,
       i0 = h;
-    for (let { position, normal: N, index: I, matrix, normalMatrix, flip, color: L, relief, cartilage } of parts) {
+    for (let part of parts) {
+      let { matrix, normalMatrix, flip, color: L, cartilage } = part,
+        { position, normal: N, index: I, relief } = part.packed ? open(part.packed) : part;
       let count = position.length / 3;
       moteur.placeVertices(position, N, matrix, normalMatrix, pos, normal, u);
       for (let k = u * 3, end = (u + count) * 3; k < end; k += 3) {
@@ -2332,8 +2367,8 @@ export function* assemble({ muscle, bone, structs }) {
       if (bone)
         for (let d = 0; d < count; d++) {
           let k = (u + d) * 3;
-          bo[k] = relief ? (relief.array[d * relief.size] / relief.unit) * 255 : 0;
-          bo[k + 1] = relief ? (relief.array[d * relief.size + 1] / relief.unit) * 255 : 0;
+          if (part.packed) (bo[k] = relief ? relief[d * 2] : 0), (bo[k + 1] = relief ? relief[d * 2 + 1] : 0);
+          else if (relief) for (let e = 0; e < 2; e++) bo[k + e] = (relief.array[d * relief.size + e] / relief.unit) * 255;
           bo[k + 2] = cartilage;
         }
       if (muscle) {
@@ -2359,7 +2394,227 @@ export function* assemble({ muscle, bone, structs }) {
     boxes.push(patch ? patched(patch, id, pos, index, apw, v0, u, i0, h) : null);
     yield;
   }
-  return { pos, normal, color, fib, apw, bo, ba, index, ranges, boxes };
+  let place = new Uint16Array(n * 4),
+    vx = new Uint32Array(n * (muscle || bone ? 3 : 2)),
+    full = { normal, color, ...(muscle && { fib, apw }), ...(bone && { bo, ba }) };
+  packVertices({ place, vx }, 0, n, { pos, ...full });
+  structs.forEach(({ at }, k) => {
+    let [v0, , i0, i1] = ranges[k],
+      by = (at ?? v0) - v0;
+    for (let j = i0; by && j < i1; j++) index[j] += by;
+  });
+  return { pos, place, vx, full: keep ? full : null, index, ranges, boxes };
+}
+
+// ---- Compact vertices: what the graphics card reads, apart from pos (Float32, metres), which every computation keeps using. 16 bytes per
+// vertex, 20 for the bones and the muscles, instead of 21, 28 and 41, all of it aligned on 4 bytes:
+// - place, Uint16 x 4: x, y, z in the box PLACE, the same for the whole atlas, so that two structures that touch still do (at most 7 µm off
+//   in x and z, 15 in y); w: for a bone, hollow and roughness (bo.x, bo.y), a byte each; for a muscle, the third number of its fibres;
+// - vx, Uint32 x 2 or 3. First word: the normal, octahedral, 2 x 14 bits (0.01 degree), and for a muscle fib.w x 5 in the 4 bits left (-2 to
+//   2). Second: the colour, and in its last byte the cartilage of a bone (bo.z) or the tendon weight of a muscle (apw). Third: the axis of a
+//   bone (ba), or the fibres of a muscle.
+// Fibres: on a sheet (fib.w >= 0) the shader does not read fib.z, so it is not kept; fib.x has 32 bits (word 3, low half, then place.w), fib.y
+// 16. On a round muscle (fib.w < 0) fib.x is a radius (place.w), and y and z are kept relative to it. The shaders open this in withPlace (app.js).
+export const PLACE = { min: [-0.45, -0.1, -0.45], size: [0.9, 1.9, 0.9] };
+// Writes the vertices v0..v1 of a chunk; src: the arrays given, among pos, normal, color, fib, apw, bo, ba, are read from vertex `at` on.
+export function packVertices({ place, vx }, v0, v1, { pos, normal, color, fib, apw, bo, ba }, at = v0) {
+  let words = (vx.length / place.length) * 4,
+    n = v1 - v0,
+    fit = (x, top) => (x > 0 ? (x < top ? Math.floor(x + 0.5) : top) : 0),
+    snorm = (x) => Math.floor(Math.max(-1, Math.min(1, x)) * 32767 + 0.5);
+  if (pos) {
+    let [x0, y0, z0] = PLACE.min,
+      [kx, ky, kz] = PLACE.size.map((s) => 65535 / s);
+    for (let i = 0, o = v0 * 4, k = at * 3; i < n; i++, o += 4, k += 3) {
+      place[o] = fit((pos[k] - x0) * kx, 65535);
+      place[o + 1] = fit((pos[k + 1] - y0) * ky, 65535);
+      place[o + 2] = fit((pos[k + 2] - z0) * kz, 65535);
+    }
+  }
+  if (normal)
+    for (let i = 0, o = v0 * words, k = at * 3; i < n; i++, o += words, k += 3) {
+      let x = normal[k],
+        y = normal[k + 1],
+        z = normal[k + 2],
+        l = 8191 / (Math.abs(x) + Math.abs(y) + Math.abs(z) || 1);
+      x *= l;
+      y *= l;
+      if (z < 0) {
+        let t = 8191 - Math.abs(x) - Math.abs(y);
+        x += x < 0 ? -t : t;
+        y += y < 0 ? -t : t;
+      }
+      vx[o] = (vx[o] & 0xf0000000) | ((Math.floor(y + 0.5) & 0x3fff) << 14) | (Math.floor(x + 0.5) & 0x3fff);
+    }
+  if (color)
+    for (let i = 0, o = v0 * words + 1, k = at * 3; i < n; i++, o += words, k += 3)
+      vx[o] = (vx[o] & 0xff000000) | color[k] | (color[k + 1] << 8) | (color[k + 2] << 16);
+  if (apw) for (let i = 0, o = v0 * words + 1; i < n; i++, o += words) vx[o] = (vx[o] & 0xffffff) | (fit(apw[at + i] * 255, 255) << 24);
+  if (bo)
+    for (let i = 0; i < n; i++) {
+      let k = (at + i) * 3,
+        o = (v0 + i) * words + 1;
+      place[(v0 + i) * 4 + 3] = bo[k] | (bo[k + 1] << 8);
+      vx[o] = (vx[o] & 0xffffff) | (bo[k + 2] << 24);
+    }
+  if (ba)
+    for (let i = 0, o = v0 * words + 2, k = at * 4; i < n; i++, o += words, k += 4)
+      vx[o] = (ba[k] & 255) | ((ba[k + 1] & 255) << 8) | ((ba[k + 2] & 255) << 16) | (ba[k + 3] << 24);
+  if (fib)
+    for (let i = 0; i < n; i++) {
+      let k = (at + i) * 4,
+        o = (v0 + i) * words,
+        w = Math.round(fib[k + 3] * 5),
+        a,
+        b;
+      if (w < 0) {
+        let r = fib[k];
+        place[(v0 + i) * 4 + 3] = fit(r * 131070, 65535);
+        a = r > 0 ? snorm(fib[k + 1] / (r * 8)) : 0;
+        b = r > 0 ? snorm(fib[k + 2] / (r * 8)) : 0;
+      } else {
+        let x = Math.floor(fib[k] * 268435456 + 0.5);
+        place[(v0 + i) * 4 + 3] = x & 65535;
+        a = x >> 16;
+        b = snorm(fib[k + 1] * 2);
+      }
+      vx[o] = (vx[o] & 0xfffffff) | (w << 28);
+      vx[o + 2] = (a & 65535) | (b << 16);
+    }
+}
+// The normals of packed vertices, as whole numbers (Int16, 32767 for 1): what is left of them when chunk.full is not kept.
+function unpackNormals(vx, n) {
+  let normal = new Int16Array(n * 3),
+    words = vx.length / n;
+  for (let i = 0, o = 0; i < n; i++, o += words) {
+    let x = ((vx[o] << 18) >> 18) / 8191,
+      y = ((vx[o] << 4) >> 18) / 8191,
+      z = 1 - Math.abs(x) - Math.abs(y),
+      t = Math.max(-z, 0);
+    x += x < 0 ? t : -t;
+    y += y < 0 ? t : -t;
+    let l = 32767 / Math.hypot(x, y, z);
+    normal[i * 3] = Math.round(x * l);
+    normal[i * 3 + 1] = Math.round(y * l);
+    normal[i * 3 + 2] = Math.round(z * l);
+  }
+  return normal;
+}
+
+// ---- Triangles for the view from afar (Far view in app.js, job "far"): some of the vertices, fewer triangles. Space is cut in cubes; the vertices of a
+// structure in one cube, on one side of it (normals within a right angle), are drawn at the place of a single one of them, the nearest
+// to their mean, and the triangles left without surface go. No new vertex: colours, fibres and movements work unchanged.
+// The cube is FAR_CELL, less for what is thin (a vessel would lose its roundness): thickness from volume / area, r / 2 for a tube.
+// Loop: far in moteur.c. normal, or vx (packVertices).
+// The layers of vessels and nerves have a cube of 3 mm: almost everything in them is thinner than that, so they have as few triangles,
+// and are drawn so from twice as near. Below 1.5 mm (a pixel, from as far as the cubes serve) a cube saves nothing that shows.
+export const FAR_CELL = 0.006,
+  FAR_THIN = { arteries: 0.003, veins: 0.003, nervous: 0.003, lymphoid: 0.003 };
+export function* farIndex({ pos, normal, vx, index, ranges, size: large = FAR_CELL }) {
+  let nor = normal || unpackNormals(vx, pos.length / 3),
+    far = new Uint32Array(index.length),
+    farRanges = [],
+    f = 0;
+  for (let [v0, v1, i0, i1] of ranges) {
+    let part = moteur.farTriangles(pos, nor, index, v0, v1, i0, i1, large, large === FAR_CELL ? 0.001 : 0.0015);
+    far.set(part, f);
+    farRanges.push([f, (f += part.length)]);
+    yield;
+  }
+  return yield* farOrder(far, farRanges, pos.length / 3);
+}
+// The list made quick to draw. A graphics chip keeps the last few vertices it has transformed: the triangles of a structure are put in an
+// order that uses them again (Sander, Nehab, Barczak 2007: turn around a vertex, then go on from one still kept), and a triangle that came out
+// twice is drawn once. The vertices used, a third to a sixth of the chunk, are numbered in the order they are met (verts: their numbers in the chunk):
+// app.js copies them side by side, so that the chip does not fetch the others with them. Under 65,536 of them the list takes half the place.
+const FAR_KEPT = 16;
+function* farOrder(far, farRanges, n) {
+  let most = farRanges.reduce((m, [a, b]) => Math.max(m, b - a), 0),
+    local = new Int32Array(n).fill(-1), // number of a vertex in its structure
+    ids = new Int32Array(most),
+    tri = new Int32Array(most),
+    start = new Int32Array(most + 1), // triangles around each vertex: around[start[v] .. start[v + 1]]
+    fill = new Int32Array(most),
+    around = new Int32Array(most),
+    done = new Uint8Array(most / 3),
+    left = new Int32Array(most), // triangles still to draw around each vertex
+    seen = new Int32Array(most), // when it was last transformed
+    place = new Int32Array(most), // its number in verts
+    stack = new Int32Array(most),
+    index = new Uint32Array(far.length),
+    verts = new Uint32Array(n),
+    ranges = [],
+    count = 0,
+    w = 0;
+  for (let [f0, f1] of farRanges) {
+    let size = f1 - f0,
+      m = 0,
+      w0 = w;
+    for (let k = 0; k < size; k++) {
+      let v = far[f0 + k];
+      if (local[v] < 0) ids[(local[v] = m++)] = v;
+      tri[k] = local[v];
+    }
+    for (let v = 0; v < m; v++) local[ids[v]] = -1;
+    start.fill(0, 0, m + 1);
+    for (let k = 0; k < size; k++) start[tri[k] + 1]++;
+    for (let v = 0; v < m; v++) fill[v] = start[v + 1] += start[v];
+    for (let k = size - 1; k >= 0; k--) around[--fill[tri[k]]] = (k / 3) | 0; // in growing order
+    done.fill(0, 0, size / 3);
+    left.fill(0, 0, m);
+    for (let t = 0; t < size / 3; t++) {
+      let a = tri[t * 3],
+        b = tri[t * 3 + 1],
+        c = tri[t * 3 + 2];
+      for (let k = start[a]; around[k] < t; k++) {
+        let u = around[k] * 3,
+          j = tri[u] === a ? 0 : tri[u + 1] === a ? 1 : 2;
+        if (tri[u + ((j + 1) % 3)] === b && tri[u + ((j + 2) % 3)] === c) {
+          done[t] = 1;
+          break;
+        }
+      }
+      if (!done[t]) left[a]++, left[b]++, left[c]++;
+    }
+    seen.fill(0, 0, m);
+    place.fill(-1, 0, m);
+    let now = FAR_KEPT + 1,
+      top = 0,
+      cursor = 0,
+      v = m ? 0 : -1;
+    while (v >= 0) {
+      let from = w;
+      for (let k = start[v]; k < start[v + 1]; k++) {
+        let t = around[k];
+        if (done[t]) continue;
+        done[t] = 1;
+        for (let j = t * 3; j < t * 3 + 3; j++) {
+          let q = tri[j];
+          if (place[q] < 0) verts[(place[q] = count++)] = ids[q];
+          index[w++] = place[q];
+          stack[top++] = q;
+          left[q]--;
+          if (now - seen[q] > FAR_KEPT) seen[q] = now++;
+        }
+      }
+      // Next: the vertex just used that is the oldest still kept once its own triangles are drawn; else the last one with some left.
+      let best = -1,
+        age = -1;
+      for (let k = top - (w - from); k < top; k++) {
+        let q = stack[k];
+        if (!left[q]) continue;
+        let a = now - seen[q];
+        if (a + 2 * left[q] > FAR_KEPT) a = 0;
+        if (a > age) (age = a), (best = q);
+      }
+      while (best < 0 && top) if (left[stack[--top]]) best = stack[top];
+      while (best < 0 && cursor < m) if (left[cursor++]) best = cursor - 1;
+      v = best;
+    }
+    ranges.push([w0, w]);
+    yield;
+  }
+  return { index: (count < 65536 ? Uint16Array : Uint32Array).from(index.subarray(0, w)), ranges, verts: verts.slice(0, count) };
 }
 
 // ---- Corrections computed beforehand: data/calculs/<quality>/<layer>.bin, written by outils/precalcul.mjs (format there). The structures
@@ -2374,7 +2629,7 @@ export function readPatches(buffer) {
   for (let k of used) for (let i = 0; i < 105; i++) sets.fill(head.getUint8(at++) * 256 + 128, (k * 105 + i) * 2, (k * 105 + i) * 2 + 2);
   let patches = new Map();
   for (let [i, what, n, ni, length] of list) {
-    patches.set(i, { what, n, ni, step, sets, bytes: new Uint8Array(buffer, at, length) });
+    patches.set(i, { what, n, ni, step, sets, bytes: new Uint8Array(buffer, at, length).slice() }); // its own copy: a worker is sent these bytes, not the file
     at += length;
   }
   if (at !== buffer.byteLength) throw new Error("fichier de calculs incomplet");
@@ -2582,6 +2837,7 @@ var partsOf = (names) =>
 export var jobs = {
   fibres,
   assemble,
+  far: farIndex,
   // Fix n of a list on its targets: one as it is, a group gathered into one array (who[k] = which of ids) and scattered back.
   fix({ list, n, ids, targets, refs, anchors }) {
     let F = (list === 1 ? p1Fix : p2Fix)[n],

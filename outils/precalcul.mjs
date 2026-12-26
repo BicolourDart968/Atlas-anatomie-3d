@@ -20,11 +20,12 @@ import { readPatches } from "../calculs.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, ".."), OUT = path.join(ROOT, "data", "calculs");
 const QUALITES = ["fluide", "detaille"], COUCHES = ["muscular", "nervous", "arteries", "veins", "fascia"];
-const PAS = 1e-5, SET = 105, SETS = 9 * 9;
+export const SET = 105;
+const PAS = 1e-5, SETS = 9 * 9;
 
 // ---- Ce dont dépend la géométrie.
 const FICHIERS = ["calculs.js", "moteur.js", "outils/moteur.c", "ajouts.js", "data/index.json", "data/ajouts.json", "data/trajets.json", "data/hors-os.json"];
-const FONCTIONS = ["bodyZone", "chunkSpec", "chunkFinish", "addedBuild", "fasciaBuild", "buildProceduralFascias", "p3Join", "p2Open", "p1Done", "p1Apo", "p4All",
+const FONCTIONS = ["bodyZone", "chunkSpec", "chunksMake", "chunkPlace", "chunkFinish", "addedMake", "addedBuild", "fasciaBuild", "buildProceduralFascias", "p3Join", "p2Open", "p1Done", "p1Apo", "p4All",
   "applyPhase1AnatomicalFixes", "applyPhase2FasciaFixes", "fixPump", "fixRun", "partRefs", "tendonRounds",
   "applyTendonWeights", "loadFixMuscles", "p1Part", "CS"];
 // Et le texte de ces constantes, jusqu'à la fin de leur ligne (FIV : de leur accolade).
@@ -56,7 +57,7 @@ export function precalculCheck() {
 }
 
 // ---- Codeur, l'inverse de patch dans moteur.c. model : numéro d'un modèle ; seen compte ses 0 et ses 1.
-class Codeur {
+export class Codeur {
   constructor(depart, seen) {
     this.m = depart.slice();
     this.seen = seen;
@@ -265,8 +266,8 @@ async function relever(chromium, qualite) {
       const tetes = [], blobs = [];
       for (const s of atlas.S) {
         if (!s.chunk) continue;
-        const c = s.chunk, a = c.geo.attributes.apw, couche = atlas.SYS[s.sys].key;
-        const apres = [c.pos.slice(s.v0 * 3, s.v1 * 3), c.all.slice(s.i0, s.i1).map((v) => v - s.v0), a ? a.array.slice(s.v0, s.v1) : new Float32Array(0), Float32Array.from(c.geo.attributes.normal.array.subarray(s.v0 * 3, s.v1 * 3))];
+        const c = s.chunk, a = c.full.apw, couche = atlas.SYS[s.sys].key;
+        const apres = [c.pos.slice(s.v0 * 3, s.v1 * 3), c.all.slice(s.i0, s.i1).map((v) => v - s.v0), a ? a.slice(s.v0, s.v1) : new Float32Array(0), Float32Array.from(c.full.normal.subarray(s.v0 * 3, s.v1 * 3))];
         const avant = [s.raw.pos, s.raw.idx, s.raw.apw || new Float32Array(0), new Float32Array(0)];
         if (!couches.includes(couche)) {
           if (apres.slice(0, 3).some((x, k) => x.length !== avant[k].length || x.some((v, j) => v !== avant[k][j]))) throw new Error(`${s.id} : la couche ${couche} est corrigée, à ajouter à COUCHES et à READY (app.js)`);

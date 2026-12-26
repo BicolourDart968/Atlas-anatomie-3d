@@ -1,6 +1,6 @@
 // ---- Measurement on a real phone (?mesure in the URL, see outils/mesure.mjs). Loaded by index.html in that mode only, before app.js.
-// It runs by itself in two page loads: the first measures everything; the second (?mesure=suite) starts at 9 Mb/s and draws without
-// antialiasing, which only a new WebGL context can switch off. The results are sent after each step, so a tab that crashes leaves
+// It runs by itself in two page loads: the first measures everything; the second (?mesure=suite) starts at 9 Mb/s.
+// ?mesure=demarrage only starts the atlas, four times (20 seconds). The results are sent after each step, so a tab that crashes leaves
 // what came before, and the step it died in.
 // Frames are timed in two ways:
 // - turn(): the camera turns as under a finger, the intervals between frames are kept. That is what is seen, but never faster than the
@@ -9,7 +9,9 @@
 //   longer overlap: for comparing settings with each other, not for a frame rate.
 (function () {
   "use strict";
-  const KEY = "atlas-mesure", STEPS = 27, second = new URLSearchParams(location.search).get("mesure") === "suite";
+  const KEY = "atlas-mesure", mode = new URLSearchParams(location.search).get("mesure"), second = mode === "suite", boots = mode === "demarrage", STEPS = boots ? 4 : 25;
+  // &leger: one frame per setting in cost(), to try the page on a PC. Frames in a row hang the driver of an Intel Iris Xe (lost context, frozen PC).
+  const LIGHT = /[?&]leger(&|$)/.test(location.search);
   const raf = () => new Promise(requestAnimationFrame), sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
   const r1 = (x) => Math.round(x * 10) / 10, sum = (a) => a.reduce((x, y) => x + y, 0);
   const quant = (a, q) => (a.length ? r1([...a].sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(a.length * q))]) : null);
@@ -17,9 +19,13 @@
   // ---- The run, kept across the two loads. part: 1 first load, 2 about to load again, 3 second load.
   let run = null, broken = false, sent = null, hidden = 0;
   try { run = JSON.parse(sessionStorage.getItem(KEY)); } catch {}
-  if (run && !run.fini && (second ? run.part === 3 : run.part === 1)) broken = true;
+  if (boots) {
+    if (!run?.tours || run.fini) run = null;
+  } else if (run?.tours) run = null;
+  if (boots && run) run.numero = run.tours.length;
+  else if (run && !run.fini && (second ? run.part === 3 : run.part === 1)) broken = true;
   else if (second && run?.part === 2) run.part = 3;
-  else run = { id: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 19).replace("T", "-").replace(/:/g, ""), part: second ? 3 : 1, numero: 0, etape: "démarrage", mesures: {}, couches: {}, erreurs: [], contextesPerdus: [] };
+  else run = { id: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 19).replace("T", "-").replace(/:/g, ""), part: second ? 3 : 1, numero: 0, etape: "démarrage", mesures: {}, couches: {}, erreurs: [], contextesPerdus: [], ...(boots ? { tours: [] } : {}) };
   const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(run)); } catch {} };
   keep();
   const send = async () => {
@@ -33,10 +39,6 @@
   addEventListener("webglcontextlost", () => (run.contextesPerdus.push(run.etape), keep()), true);
   document.addEventListener("visibilitychange", () => (document.hidden ? hidden++ : awake()));
   const awake = () => navigator.wakeLock?.request("screen").catch(() => {});
-  if (second) {
-    const get = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (kind, o) { return get.call(this, kind, /^webgl/.test(kind) ? { ...o, antialias: false } : o); };
-  }
 
   // ---- Freezes: the longest time without a frame since watch() was called. Long tasks tell the page's own share, where the browser has them.
   let gap = 0, gapLast = 0, tasks = [];
@@ -88,7 +90,9 @@
     let triangles = 0, octets = 0;
     for (const c of atlas.CHUNKS) {
       for (const a of [...Object.values(c.geo.attributes), c.geo.index]) octets += a?.array?.byteLength || 0;
-      if (c.mesh.visible && c.mesh.parent?.visible) triangles += Math.min(c.geo.drawRange.count, c.geo.index.count) / 3;
+      const far = c.views[1]; // the copy for the view from afar
+      if (far) for (const a of [...Object.values(far.geo.attributes), far.attr]) octets += a.count * a.itemSize * (a.kind || far.all.constructor).BYTES_PER_ELEMENT;
+      if (c.mesh.visible && c.mesh.parent?.visible) triangles += Math.min(c.mesh.geometry.drawRange.count, c.mesh.geometry.index.count) / 3;
     }
     return { triangles: Math.round(triangles), octets, ...(performance.memory ? { tasJs: performance.memory.usedJSHeapSize } : {}) };
   };
@@ -108,14 +112,15 @@
       const st = atlas.fx.st;
       cam.position.copy(t).add(from);
       let at = 0;
-      const d = all.filter((x) => (at += x) > skip), p = run.appareil.periode || 16.7;
+      const d = all.filter((x) => (at += x) > skip), p = run.appareil?.periode || 16.7;
       ok({ parSeconde: r1((1000 * d.length) / sum(d)), mediane: quant(d, 0.5), p90: quant(d, 0.9), max: quant(d, 1), lentes: Math.round((100 * d.filter((x) => x > p * 1.5).length) / d.length), niveau: st[0], sansOmbres: st[2], echelle: st[3], intervalles: all });
     };
     requestAnimationFrame(tick);
   });
   const pixel = new Uint8Array(4);
-  function cost(n = 5) {
+  function cost(n = LIGHT ? 1 : 5) {
     const g = gl(), total = [], page = [];
+    if (g.isContextLost()) throw new Error("contexte WebGL perdu");
     for (let k = 0; k <= n; k++) {
       const a = performance.now();
       atlas.fx.draw();
@@ -126,32 +131,25 @@
     return { total, page };
   }
 
-  // ---- Settings, one change each from "sansOmbres" (from "complet" for the first). tiers draws a third of each chunk's triangles: whole
-  // structures go, so fewer pixels too, but it bounds what levels of detail can give.
-  const SETS = { complet: {}, sansOmbres: { ao: false }, ratio1: { ao: false, ratio: 1 }, ratioDemi: { ao: false, ratio: 0.5 }, sansOs: { ao: false, bones: false }, tiers: { ao: false, part: 1 / 3 } };
-  function set({ ao = true, ratio = 0, bones = true, part = 1 }) {
-    const r = atlas.renderer, old = r.getPixelRatio(), cut = [];
+  // ---- Settings, one change each from "sansOmbres" (from "complet" for the first). loin: the triangles of the far view everywhere.
+  const SETS = { complet: {}, sansOmbres: { ao: false }, ratio1: { ao: false, ratio: 1 }, ratioDemi: { ao: false, ratio: 0.5 }, loin: { ao: false, far: true }, loinOmbres: { far: true } };
+  function set({ ao = true, ratio = 0, far = false }) {
+    const r = atlas.renderer, old = r.getPixelRatio();
     atlas.fx.pin = 0;
     atlas.fx.ao = ao;
+    atlas.fx.far = far;
+    atlas.fx.mot = true; // a frame in motion is not drawn as a still one
     if (ratio) r.setPixelRatio(ratio);
-    if (!bones) layer("skeletal").group.visible = false;
-    if (part < 1) for (const c of atlas.CHUNKS) {
-      const { start, count } = c.geo.drawRange;
-      cut.push([c.geo, start, count]);
-      c.geo.setDrawRange(start, Math.floor((Math.min(count, c.geo.index.count) * part) / 3) * 3);
-    }
     return () => {
       atlas.fx.ao = true;
       if (ratio) r.setPixelRatio(old);
-      if (!bones) layer("skeletal").group.visible = true;
-      for (const [g, s, c] of cut) g.setDrawRange(s, c);
-      atlas.fx.pin = null;
+      atlas.fx.pin = atlas.fx.far = atlas.fx.mot = null;
     };
   }
   // Three rounds, there and back, so that a phone that warms up slows every setting alike.
   async function costs(names) {
     const got = Object.fromEntries(names.map((n) => [n, { total: [], page: [] }]));
-    for (let k = 0; k < 3; k++)
+    for (let k = 0; k < (LIGHT ? 1 : 3); k++)
       for (const n of k % 2 ? [...names].reverse() : names) {
         const undo = set(SETS[n]);
         const c = cost();
@@ -176,20 +174,38 @@
     const end = performance.now() + max;
     while (performance.now() < end && (atlas.p1Busy || atlas.SYS.some((s) => s.state === "loading"))) await raf();
   };
+  // The lists for the view from afar come from the workers after the layers: what is measured before them has all its triangles.
+  const far = async (max = 15000) => {
+    const end = performance.now() + max;
+    while (performance.now() < end && matchMedia("(pointer: coarse)").matches && atlas.CHUNKS.some((c) => !c.views[1])) await raf();
+  };
   async function open(key) {
-    const l = layer(key), t0 = performance.now();
+    const l = layer(key), t0 = performance.now(), r = {};
     watch();
-    await atlas.setSystem(l, true);
+    // premiere: the first region on the screen; vue: the whole layer.
+    const look = async () => {
+      while (l.state !== "off" && !atlas.CHUNKS.some((c) => c.sys === l.i && c.mesh.visible && c.mesh.parent.visible)) await raf();
+      await raf();
+      r.premiere = Math.round(performance.now() - t0);
+    };
+    const open = atlas.setSystem(l, true), first = look();
+    await open;
     await raf(); await raf();
-    const r = { vue: Math.round(performance.now() - t0) };
+    r.vue = Math.round(performance.now() - t0);
+    await first;
     await quiet();
     r.finie = Math.round(performance.now() - t0);
+    await far();
+    r.loin = Math.round(performance.now() - t0);
     await sleep(400);
     return Object.assign(r, frozen(), drawn());
   }
   async function startup() {
     const seen = {};
-    while (!window.atlas) await raf();
+    while (!window.atlas) {
+      if (!document.querySelector("#fatal").hidden || performance.now() > 90000) throw new Error("l'atlas n'a pas démarré");
+      await raf();
+    }
     seen.code = Math.round(performance.now());
     while (atlas.SYS[0].state !== "on") {
       if (atlas.SYS[0].failed) throw new Error("le squelette n'a pas pu être chargé");
@@ -199,10 +215,12 @@
     seen.squelette = Math.round(performance.now());
     await quiet();
     seen.fini = Math.round(performance.now());
+    await far();
     await sleep(1200);
     const files = performance.getEntriesByType("resource").filter((e) => e.name.startsWith(location.origin) && !/mesure-page|resultats|debit/.test(e.name));
     return Object.assign(seen, frozen(), {
       premierAffichage: Math.round(performance.getEntriesByName("first-contentful-paint")[0]?.startTime || 0),
+      reperes: Object.fromEntries([["code", seen.code], ...performance.getEntriesByType("mark").filter((m) => m.name.startsWith("atlas ")).map((m) => [m.name.slice(6), Math.round(m.startTime)])]),
       octetsRecus: sum(files.map((e) => e.encodedBodySize)),
       fichiers: files.map((e) => [e.name.slice(location.origin.length + 1).replace(/[?#].*/, ""), Math.round(e.startTime), Math.round(e.responseEnd), e.encodedBodySize]),
     });
@@ -243,7 +261,7 @@
     M.beaucoup = {};
     await step("sept couches, corps entier", async () => (whole(), (M.beaucoup.entier = await turn(5500, 2500))));
     await step("sept couches, de près", async () => (close(), (M.beaucoup.pres = await turn(5500, 2500))));
-    await step("sept couches, coût d'une image", async () => (whole(), (M.beaucoup.cout = await costs(["complet", "sansOmbres", "tiers"]))));
+    await step("sept couches, coût d'une image", async () => (whole(), (M.beaucoup.cout = await costs(["complet", "sansOmbres", "loin", "loinOmbres"]))));
     for (const k of ["insertions", "fascia"]) await step("ouverture : " + layer(k).fr.toLowerCase(), async () => (run.couches[k] = await open(k)), true);
     M.tout = {};
     await step("neuf couches, corps entier", async () => (whole(), (M.tout.entier = await turn(4000, 1500))));
@@ -255,17 +273,21 @@
     run.part = 2;
     await flow(9);
     await send();
-    location.replace(location.pathname + "?mesure=suite" + location.hash);
+    location.replace(location.pathname + "?mesure=suite" + (LIGHT ? "&leger" : "") + location.hash);
     await sleep(1e9);
   }
   async function then() {
-    const M = run.mesures;
     await step("démarrage à 9 Mb/s", async () => (run.demarrage4g = await startup()), true);
     await step("muscles à 9 Mb/s", async () => (run.couches4g = { muscular: await open("muscular") }), true);
     await flow(0);
-    M.sansLissage = {};
-    await step("sans lissage, corps entier", async () => (whole(), (M.sansLissage.reglages = await turns(["complet", "sansOmbres"], 2200)), (M.sansLissage.cout = await costs(["complet", "sansOmbres"]))));
-    await step("sans lissage, de près", async () => (close(), (M.sansLissage.coutPres = await costs(["complet", "sansOmbres"])), M.sansLissage));
+  }
+
+  async function starts() {
+    await step(`démarrage ${run.tours.length + 1} sur 4`, async () => { run.tours.push(await startup()); }, true);
+    if (run.tours.length === 4) return device();
+    keep();
+    location.reload();
+    await sleep(1e9);
   }
 
   // ---- Summary: [label, value] lines, shown here and by « node outils/mesure.mjs --lire ».
@@ -277,20 +299,20 @@
     put("Puce graphique", a.puce);
     put("Écran", a.dessin && `${a.dessin.join(" × ")} points · ratio ${num(a.ratio)} · ${Math.round(1000 / a.periode)} Hz`);
     put("Cœurs, mémoire", a.coeurs && `${a.coeurs} cœurs · ${a.memoire ? a.memoire + " Go" : "mémoire inconnue"}`);
+    (run.tours || []).forEach((d, k) => put(`Démarrage ${k + 1}`, `${sec(d.squelette)} · ` + Object.entries(d.reperes).map(([n, t]) => `${n} ${sec(t)}`).join(" · ")));
     put("Squelette visible (Wi-Fi)", boot(run.demarrage));
     put("Squelette visible (9 Mb/s)", boot(run.demarrage4g));
-    for (const [k, c] of Object.entries(run.couches)) put("Ouverture " + (window.atlas ? layer(k).fr.toLowerCase() : k), `${sec(c.vue)} · blocage ${c.blocage} ms`);
-    put("Ouverture muscles (9 Mb/s)", run.couches4g && `${sec(run.couches4g.muscular.vue)} · blocage ${run.couches4g.muscular.blocage} ms`);
+    for (const [k, c] of Object.entries(run.couches)) put("Ouverture " + (window.atlas ? layer(k).fr.toLowerCase() : k), (c.premiere ? `première région ${sec(c.premiere)} · tout ` : "") + `${sec(c.vue)} · blocage ${c.blocage} ms`);
+    put("Ouverture muscles (9 Mb/s)", run.couches4g && (run.couches4g.muscular.premiere ? `première région ${sec(run.couches4g.muscular.premiere)} · tout ` : "") + `${sec(run.couches4g.muscular.vue)} · blocage ${run.couches4g.muscular.blocage} ms`);
     for (const [k, n] of [["squelette", "Squelette"], ["muscles", "Os et muscles"], ["beaucoup", "Sept couches"], ["tout", "Neuf couches"]]) {
       put(n + ", corps entier", show(M[k]?.entier));
       put(n + ", de près", show(M[k]?.pres));
     }
-    const NAMES = { complet: "complet", sansOmbres: "sans ombres", ratio1: "sans ombres, ratio 1", ratioDemi: "sans ombres, ratio 0,5", sansOs: "sans ombres ni os", tiers: "sans ombres, 1/3 des triangles" };
+    const NAMES = { complet: "complet", sansOmbres: "sans ombres", ratio1: "sans ombres, ratio 1", ratioDemi: "sans ombres, ratio 0,5", loin: "simplifié, sans ombres", loinOmbres: "simplifié" };
     const costsOf = (c, where) => { for (const [k, v] of Object.entries(c || {})) put(`Coût ${where}, ${NAMES[k]}`, `${num(v.total)} ms (dont page ${num(v.page)})`); };
     costsOf(M.muscles?.cout, "entier");
     costsOf(M.muscles?.coutPres, "de près");
-    costsOf(M.sansLissage?.cout, "entier sans lissage");
-    costsOf(M.sansLissage?.coutPres, "de près sans lissage");
+    costsOf(M.beaucoup?.cout, "sept couches");
     costsOf(M.muscles?.coutFin, "entier en fin de mesure");
     for (const [k, n] of [["cout", "Limite, corps entier"], ["coutPres", "Limite, de près"]]) {
       const c = M.muscles?.[k];
@@ -310,7 +332,7 @@
     run.etape = "fini";
     run.resume = summary();
     await send();
-    history.replaceState(null, "", location.pathname + "?mesure" + location.hash);
+    history.replaceState(null, "", location.pathname + "?mesure" + (boots ? "=demarrage" : "") + (LIGHT ? "&leger" : "") + location.hash);
     panel.style.top = "0";
     panel.style.overflow = "auto";
     panel.innerHTML = '<h2 style="font-size:20px;margin:8px 0"></h2><p></p><p><button data-a="copy">Copier les résultats</button> <button data-a="again">Recommencer</button></p><table style="border-collapse:collapse;width:100%;font-size:14px"></table>';
@@ -352,7 +374,7 @@
       run.interruption = run.etape;
       flow(0);
     } else {
-      try { await (second ? then() : first()); } catch (e) { run.erreurs.push(`${run.etape} : ${e.message}`); }
+      try { await (boots ? starts() : second ? then() : first()); } catch (e) { run.erreurs.push(`${run.etape} : ${e.message}`); }
     }
     await finish();
   });

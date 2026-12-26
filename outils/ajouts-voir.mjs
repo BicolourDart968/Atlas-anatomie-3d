@@ -51,9 +51,9 @@ try {
       const L = new Set(garde);
       for (const s of atlas.S) s.hidden = !L.has(s.i);
       for (const i of vif) {
-        const s = atlas.S[i], c = s.chunk.geo.attributes.color;
-        for (let v = s.v0; v < s.v1; v++) c.array.set([0, 150, 40], v * 3);
-        c.needsUpdate = true;
+        const s = atlas.S[i], { vx, place, geo } = s.chunk, w = (vx.length * 4) / place.length;
+        for (let v = s.v0; v < s.v1; v++) vx[v * w + 1] = (vx[v * w + 1] & 0xff000000) | 0x289600;
+        geo.attributes.vx.needsUpdate = true;
       }
       for (const c of atlas.CHUNKS) c.dirty = true;
       // Une sélection puis sa fermeture font refaire les index des morceaux.

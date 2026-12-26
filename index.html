@@ -23,8 +23,9 @@ window.atlasQuality = (function () {
   return matchMedia("(pointer: coarse)").matches || Math.min(innerWidth, innerHeight) < 700 || (navigator.deviceMemory && navigator.deviceMemory <= 4) ? "fluide" : "detaille";
 })();
 ["app.js", "vendor/three.bundle.js", "leitner.js", "ajouts.js", "moteur.js", "calculs.js", "ouvriers.js"].forEach(function (f) { early("modulepreload", f); });
-["moteur.wasm", "data/index.json", "data/ajouts.json", "data/facts.json", "data/cours.json", "data/attach.json", "draco/draco_decoder.js"].forEach(function (f) { early("preload", f); });
-early("preload", (window.atlasQuality === "fluide" ? "lite" : "models") + "/skeletal.json", "low");
+["moteur.wasm", "data/index.json", "data/ajouts.json", "data/facts.json", "data/cours.json", "data/attach.json"].forEach(function (f) { early("preload", f); });
+if (window.atlasQuality === "detaille" || /[?&]draco(&|$)/.test(location.search)) early("preload", "draco/draco_decoder.js");
+early("preload", /[?&]draco(&|$)/.test(location.search) && window.atlasQuality === "fluide" ? "lite/skeletal.json" : window.atlasQuality === "fluide" ? "data/modeles/skeletal.bin" : "models/skeletal.json", "low");
 function early(rel, href, priority) {
   var l = document.createElement("link");
   l.rel = rel;
@@ -311,11 +312,11 @@ body[data-mode="exam"] #layers { display: none !important; }  /* cocher une couc
 #quality { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 0 16px 4px; }
 #quality > span { flex: 1; font-weight: 500; }
 #quality small { flex-basis: 100%; color: var(--text-2); font-size: 12.5px; }
-#offline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 0 16px 4px; }
-#offline[hidden] { display: none; }
-#offline > :is(h3, small, progress) { flex-basis: 100%; }
-#offline h3 { margin: 16px 0 0; }
-#offline small { color: var(--text-2); font-size: 12.5px; }
+.setting { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 0 16px 4px; }
+.setting[hidden] { display: none; }
+.setting > :is(h3, small, progress) { flex-basis: 100%; }
+.setting h3 { margin: 16px 0 0; }
+.setting small { color: var(--text-2); font-size: 12.5px; }
 #offline progress { height: 6px; accent-color: var(--accent); }
 .seg2 { display: flex; padding: 2px; gap: 2px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r2); }
 .seg2 button { min-height: var(--ctl); padding: 0 14px; background: none; border: 0; border-radius: 8px;
@@ -909,13 +910,18 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
     </div>
     <small>Fluide : modèles allégés, conseillé sur téléphone. Le changement recharge la page.</small>
   </div>
-  <div id="offline" hidden>
+  <div id="install" class="setting" hidden>
+    <h3>Écran d'accueil</h3>
+    <button class="btn" id="installGo">Ajouter à l'écran d'accueil</button>
+    <small id="installState" role="status">Une icône ouvre directement l'atlas, en plein écran, comme une application.</small>
+  </div>
+  <div id="offline" class="setting" hidden>
     <h3>Hors ligne</h3>
     <button class="btn" id="offlineGo">Garder l'atlas hors ligne</button>
     <button class="btn" id="offlineForget" hidden>Supprimer</button>
     <progress id="offlineBar" max="1" value="0" aria-label="Téléchargement" hidden></progress>
     <small id="offlineState" role="status"></small>
-    <small>Pour l'ouvrir comme une application : menu du navigateur, puis « Installer » ou « Sur l'écran d'accueil ». Sur iPhone, installez d'abord, puis téléchargez depuis l'application.</small>
+    <small>Sur iPhone, ajoutez d'abord l'atlas à l'écran d'accueil, puis téléchargez depuis l'icône.</small>
   </div>
   <h3>Crédits et licences</h3>
   <p>Modèles 3D : « BodyParts3D, © The Database Center for Life Science », licence CC BY-SA 2.1 Japon, modifiés par Z-Anatomy (CC BY-SA 4.0). Textes descriptifs : Wikipédia en anglais (CC BY-SA). Les fiches en français sont rédigées par IA d'après ces articles (adaptation, CC BY-SA) et le cours ; elles sont à vérifier en cas de doute.</p>
