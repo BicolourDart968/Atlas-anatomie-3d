@@ -40,7 +40,7 @@ import {
 } from "./vendor/three.bundle.js";
 import * as leitner from "./leitner.js";
 import * as moteur from "./moteur.js";
-import { FAR_CELL, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, readModel, readPatches } from "./calculs.js";
+import { FAR_CELL, FAR_THIN, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, readModel, readPatches } from "./calculs.js";
 import * as ouvriers from "./ouvriers.js";
 
 // ---- Shared helpers and global state: structures, layers, names, selection, undo stack (undoStack), exam state.
@@ -1261,6 +1261,7 @@ var FAR_PIXELS = 5,
     let attr = new BufferAttribute(all, 1);
     return { geo, all, verts, attr, draw: null, drawAttr: null, sig: 0, index: attr, count: 1 / 0 };
   },
+  farSize = (c) => FAR_THIN[layers[c.sys].key] || FAR_CELL,
   farAsked = [],
   farBusy = false;
 async function farMake() {
@@ -1276,6 +1277,7 @@ async function farMake() {
         normal: c.geo.attributes.normal.array.slice(),
         index: c.all.slice(),
         ranges: structs.map((s) => [s.v0, s.v1, s.i0, s.i1]),
+        size: farSize(c),
       };
     ouvriers
       .run("far", msg, { rank: () => 1, transfer: [msg.pos.buffer, msg.normal.buffer, msg.index.buffer] })
@@ -1354,10 +1356,10 @@ Object.defineProperty(FX, "far", {
   },
 });
 function farViews(moving) {
-  let reach = (FAR_CELL * canvas.clientHeight * Lo) / (2 * Math.tan(MathUtils.degToRad(camera.fov) / 2) * FAR_PIXELS);
+  let reach = (canvas.clientHeight * Lo) / (2 * Math.tan(MathUtils.degToRad(camera.fov) / 2) * FAR_PIXELS);
   for (let c of chunks) {
     let b = c.geo.boundingSphere,
-      far = !!c.views[1] && (farPin ?? (moving && camera.position.distanceTo(b.center) > reach));
+      far = !!c.views[1] && (farPin ?? (moving && camera.position.distanceTo(b.center) > reach * farSize(c)));
     if (far === c.far) continue;
     c.far = far;
     if (!c.empty) showView(c);

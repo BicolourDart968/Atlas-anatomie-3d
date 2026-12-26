@@ -2398,8 +2398,11 @@ export function* assemble({ muscle, bone, structs }) {
 // structure in one cube, on one side of it (normals within a right angle), are drawn at the place of a single one of them, the nearest
 // to their mean, and the triangles left without surface go. No new vertex: colours, fibres and movements work unchanged.
 // The cube is FAR_CELL, less for what is thin (a vessel would lose its roundness): thickness from volume / area, r / 2 for a tube.
-export const FAR_CELL = 0.006;
-export function* farIndex({ pos, normal: nor, index, ranges }) {
+// The layers of vessels and nerves have a cube of 3 mm: almost everything in them is thinner than that, so they have as few triangles,
+// and are drawn so from twice as near. Below 1.5 mm (a pixel, from as far as the cubes serve) a cube saves nothing that shows.
+export const FAR_CELL = 0.006,
+  FAR_THIN = { arteries: 0.003, veins: 0.003, nervous: 0.003, lymphoid: 0.003 };
+export function* farIndex({ pos, normal: nor, index, ranges, size: large = FAR_CELL }) {
   let far = new Uint32Array(index.length),
     farRanges = [],
     f = 0,
@@ -2439,7 +2442,7 @@ export function* farIndex({ pos, normal: nor, index, ranges }) {
       area += Math.sqrt(x * x + y * y + z * z) / 2;
       volume += (ax * x + ay * y + az * z) / 6;
     }
-    let step = Math.max(0.001, Math.min(FAR_CELL, area ? (6 * Math.abs(volume)) / area : 0)),
+    let step = Math.max(large === FAR_CELL ? 0.001 : 0.0015, Math.min(large, area ? (6 * Math.abs(volume)) / area : 0)),
       groups = 0;
     heads.fill(-1);
     sum.fill(0, 0, (v1 - v0) * 4);
