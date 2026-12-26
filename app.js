@@ -4003,7 +4003,7 @@ function wireUi() {
     let e = $("#sheet").classList.toggle("mini");
     requestRender();
     $("#sToggle").setAttribute("aria-expanded", !e);
-    $("#sToggle").textContent = e ? "Fiche" : "R\xE9duire";
+    $("#sToggle").setAttribute("aria-label", e ? "D\xE9plier la fiche" : "R\xE9duire la fiche");
   };
   $("#aHide").onclick = () => selected && hideStructures([selected]);
   $("#explode input").oninput = (e) => explodeSet(e.target.value / 100);

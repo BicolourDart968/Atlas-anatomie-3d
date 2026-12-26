@@ -75,6 +75,22 @@ function menus() {
   document.addEventListener("pointerdown", e => { pops.some(p => p.contains(e.target)) || e.target.closest?.("[data-pop]") || closePops() });
 }
 
+// ---- Structure sheet on a phone: the head is a handle. A drag up unfolds, a drag down folds then closes, a tap on the name toggles.
+// Nothing follows the finger: moving the sheet over the canvas at each event would cost frames.
+function sheetDrag() {
+  const head = $("#sheetHead"), toggle = $("#sToggle"), folded = () => $("#sheet").classList.contains("mini");
+  let from = null;
+  head.addEventListener("pointerdown", e => { from = toggle.offsetParent && !e.target.closest("button") ? e.clientY : null, from !== null && head.setPointerCapture(e.pointerId) });
+  head.addEventListener("pointercancel", () => { from = null });
+  head.addEventListener("pointerup", e => {
+    if (from === null) return;
+    const dy = e.clientY - from;
+    from = null;
+    if (Math.abs(dy) < 8 || (dy < -20) === folded() && Math.abs(dy) > 20) toggle.click();
+    else if (dy > 20 && folded()) $("#sClose").click();
+  });
+}
+
 function dock() {
   setDock(store.get("atlas-dock") !== "0");
   $("#btnDock").addEventListener("click", toggleLayers);
@@ -148,4 +164,4 @@ function layerList() {
   o.observe($("#layerList"), { childList: !0 });
 }
 
-for (const part of [modes, menus, dock, views, keys, layerList]) try { part() } catch (e) { console.error("ui.js", part.name, e) }
+for (const part of [modes, menus, sheetDrag, dock, views, keys, layerList]) try { part() } catch (e) { console.error("ui.js", part.name, e) }
