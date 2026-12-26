@@ -40,7 +40,7 @@ import {
 } from "./vendor/three.bundle.js";
 import * as leitner from "./leitner.js";
 import * as moteur from "./moteur.js";
-import { assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, readPatches } from "./calculs.js";
+import { FAR_CELL, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, readPatches } from "./calculs.js";
 import * as ouvriers from "./ouvriers.js";
 
 // ---- Shared helpers and global state: structures, layers, names, selection, undo stack (undoStack), exam state.
@@ -140,7 +140,7 @@ var quality = window.atlasQuality,
   renderer,
   isTouch = matchMedia("(pointer: coarse)").matches,
   msaa = isTouch || (!isLite && Math.min(window.devicePixelRatio || 1, 2) < 1.5),
-  one = !isTouch;
+  one = !(isTouch && /[?&]deux-passes(&|$)/.test(location.search)); // see Frame pipeline
 try {
   renderer = new WebGLRenderer({
     canvas: canvas,
@@ -392,16 +392,17 @@ try {
 // ---- Frame pipeline. Measured on an integrated GPU with the detailed models (3 to 4 million triangles, several per pixel): a pass
 // over the geometry costs about 10 ms whatever its resolution or shader, 4x multisampling 8 ms more (mostly its resolve), and reading
 // the depth of a multisampled target back (a blit) as much as a pass. Drawing depth, then the multisampled scene, left no time: the
-// app used to drop to 60 % resolution without shadows as soon as the camera moved. With a mouse (one) the scene now goes to an
+// app used to drop to 60 % resolution without shadows as soon as the camera moved. The scene now goes (one) to an
 // offscreen target, flagged isXRRenderTarget so that three.js tone-maps and encodes it exactly as on screen, and one full-screen quad
 // copies it to the canvas times the occlusion (the canvas needs neither antialiasing nor depth). Two targets:
 // - R, a still frame: multisampled as the canvas was, its depth resolved for step 2. Slow, and the same image as before.
 // - M, a frame in motion (mot: the camera moved, or frames follow each other): no multisampling, so its depth texture is the one
 //   the scene was drawn with and the geometry is drawn once. Full resolution, shadows on; edges are smoothed in the quad (FXAA).
 //   The adaptive resolution (rsc, see Pm) shrinks this target only, the quad upscales.
-// Touch devices keep the older way, which tile-based GPUs handle well (nothing multisampled to store and resolve): depth in a pass of
-// its own at half resolution (R), the scene straight to the antialiased canvas, the quad blended over it. There the shadows are
-// dropped in motion, before any resolution, on a phone that cannot follow (noAo, see RSL): they cost a whole pass.
+// Touch devices had kept the older way until it was measured on a phone (Mali-G68, bones and muscles, the whole body turning: 41 images
+// per second at 85 % resolution without shadows, against 46 at full resolution with them). ?deux-passes in the URL brings it back on a
+// touch screen, to compare on another phone: depth in a pass of its own at half resolution (R), the scene straight to the antialiased
+// canvas, the quad blended over it, and the shadows dropped in motion, before any resolution, if the phone cannot follow (noAo, see RSL).
 // For the bench: FX.draw() draws one frame, FX.mot forces the motion (true) or still (false) variant, FX.aa = false leaves the
 // motion frame unsmoothed, FX.st is [adaptive resolution level (index in RSL), last frame drawn as motion, shadows dropped, scale], FX.pin
 // holds that level (a number), or gives it back to the adaptive resolution, from the start (null).
@@ -752,7 +753,7 @@ var shaderWarmLayer = (key) => {
 //   taken back and none is tried for the next 40 slow windows (rsX): the device is bound by the triangle count, not by the pixels
 //   (or the browser caps the frame rate), and would lose sharpness for nothing;
 // - a step up after rsW windows under 19 ms, twice as many each time, so the level cannot flicker.
-// On touch devices the first step down is not the resolution but the depth pass of the shadows (noAo): it draws the whole geometry a second
+// With ?deux-passes the first step down is not the resolution but the depth pass of the shadows (noAo): it draws the whole geometry a second
 // time. A phone slowed by the triangles gains nothing from fewer pixels, and rsStep gave up there with both passes still drawn.
 var RSL = one ? [1, 0.92, 0.85, 0.75, 0.65] : [1, 1, 0.85, 0.75, 0.65],
   noAo = false,
@@ -844,10 +845,11 @@ function frame(i) {
     chunksDirty && (updateChunks(), (needsRender = true)),
     !needsRender)
   ) {
-    if ((mot || noAo) && i - Zh > (one ? 220 : 1200)) {
+    if ((mot || noAo || (farPin === null && chunks.some((c) => c.far))) && i - Zh > (!one ? 1200 : isTouch ? 500 : 220)) {
       if (!one) setResolutionScale(1);
       noAo = false;
       mot = false;
+      farViews(false);
       Eo = 0;
       needsRender = true;
     }
@@ -863,6 +865,7 @@ function frame(i) {
     if (one || Eo > 2) {
       setResolutionScale(RSL[rsl]);
       noAo = !one && rsl > 0;
+      farViews(isTouch);
     }
   } else {
     Eo = 0;
@@ -1194,25 +1197,59 @@ function rebuildChunkIndex(i) {
     else e += s.i + 1;
   }
   if (e === i.sig || ((i.sig = e), (i.empty = t === 0), i.empty)) return;
-  if (t === i.all.length) {
-    i.geo.setIndex(i.allAttr);
-    i.geo.setDrawRange(0, 1 / 0);
-    return;
-  }
-  if (!i.draw) {
-    i.draw = new Uint32Array(i.all.length);
-    i.drawAttr = new BufferAttribute(i.draw, 1);
-  }
-  let n = 0;
-  for (let s of i.structs) {
-    if (isShown(s)) {
-      i.draw.set(i.all.subarray(s.i0, s.i1), n);
-      n += s.i1 - s.i0;
+  showView(i);
+}
+// ---- Far view. Seen whole on a phone, the body has several triangles per pixel: they cost most of the frame and are not seen. While the
+// view moves, a chunk far enough is drawn with the triangles of farIndex (calculs.js, a sixth to a half of them), the still image with all.
+// A chunk has two views: 0 all its triangles, 1 those from afar. Each keeps the triangles of its shown structures: all (attr), or a
+// selection (draw), made when it is first drawn after a change (sig).
+// Far enough: a cube of farIndex is under FAR_PIXELS pixels (of the screen, not of the page) at the centre of the chunk. FX.far, for the bench: true, false, or null (by itself).
+var FAR_PIXELS = 5,
+  farPin = null,
+  chunkView = (all, attr) => ({ all, attr, draw: null, drawAttr: null, sig: 0, index: attr, count: 1 / 0 });
+function showView(c) {
+  let w = c.views[+c.far];
+  if (w.sig !== c.sig) {
+    w.sig = c.sig;
+    w.index = w.attr;
+    w.count = 1 / 0;
+    if (!c.structs.every(isShown)) {
+      if (!w.draw) {
+        w.draw = new Uint32Array(w.all.length);
+        w.drawAttr = new BufferAttribute(w.draw, 1);
+      }
+      let n = 0;
+      for (let s of c.structs) {
+        if (!isShown(s)) continue;
+        let part = c.far ? w.all.subarray(s.f0, s.f1) : w.all.subarray(s.i0, s.i1);
+        w.draw.set(part, n);
+        n += part.length;
+      }
+      w.drawAttr.needsUpdate = true;
+      w.index = w.drawAttr;
+      w.count = n;
     }
   }
-  i.drawAttr.needsUpdate = true;
-  i.geo.setIndex(i.drawAttr);
-  i.geo.setDrawRange(0, t);
+  c.geo.setIndex(w.index);
+  c.geo.setDrawRange(0, w.count);
+}
+Object.defineProperty(FX, "far", {
+  get: () => farPin,
+  set: (v) => {
+    farPin = v;
+    farViews(false);
+    requestRender();
+  },
+});
+function farViews(moving) {
+  let reach = (FAR_CELL * canvas.clientHeight * Lo) / (2 * Math.tan(MathUtils.degToRad(camera.fov) / 2) * FAR_PIXELS);
+  for (let c of chunks) {
+    let b = c.geo.boundingSphere,
+      far = farPin ?? (moving && camera.position.distanceTo(b.center) > reach);
+    if (far === c.far) continue;
+    c.far = far;
+    if (!c.empty) showView(c);
+  }
 }
 function updateChunks() {
   chunksDirty = false;
@@ -1872,7 +1909,7 @@ function p2Open(st, cut) {
   let c = st.chunk,
     I = c.all;
   for (let t of cut) I[st.i0 + t + 1] = I[st.i0 + t + 2] = I[st.i0 + t];
-  c.allAttr.needsUpdate = true;
+  c.views[0].attr.needsUpdate = true;
   c.sig = -1;
   c.dirty = true;
   st.meshes[0].geometry.index.needsUpdate = true;
@@ -2114,12 +2151,13 @@ function chunkSpec(i) {
     })),
   };
 }
-function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, index: l, ranges, boxes }) {
+function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, index: l, ranges, boxes, far, farRanges }) {
   let t = layers[i[0].st.sys],
     e = !!c,
     f = new Box3();
   i.forEach(({ st: v }, k) => {
     [v.v0, v.v1, v.i0, v.i1] = ranges[k];
+    [v.f0, v.f1] = farRanges[k];
     v.rev = (v.rev || 0) + 1;
     let b = boxes[k];
     if (b) v.box = new Box3(new Vector3(b[0], b[1], b[2]), new Vector3(b[3], b[4], b[5]));
@@ -2153,9 +2191,8 @@ function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, 
     sys: t.i,
     structs: i.map((v) => v.st),
     all: l,
-    allAttr: _,
-    draw: null,
-    drawAttr: null,
+    views: [chunkView(l, _), chunkView(far, new BufferAttribute(far, 1))],
+    far: false,
     geo: g,
     mesh: p,
     mat: m,

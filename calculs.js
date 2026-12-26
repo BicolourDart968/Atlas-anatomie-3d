@@ -2359,7 +2359,126 @@ export function* assemble({ muscle, bone, structs }) {
     boxes.push(patch ? patched(patch, id, pos, index, apw, v0, u, i0, h) : null);
     yield;
   }
-  return { pos, normal, color, fib, apw, bo, ba, index, ranges, boxes };
+  let { far, farRanges } = yield* farIndex(pos, normal, index, ranges);
+  return { pos, normal, color, fib, apw, bo, ba, index, ranges, boxes, far, farRanges };
+}
+
+// ---- Triangles for the view from afar (Far view in app.js): the same vertices, fewer triangles. Space is cut in cubes; the vertices of a
+// structure in one cube, on one side of it (normals within a right angle), are drawn at the place of a single one of them, the nearest
+// to their mean, and the triangles left without surface go. No new vertex: hiding, colours, fibres and movements work unchanged.
+// The cube is FAR_CELL, less for what is thin (a vessel would lose its roundness): thickness from volume / area, r / 2 for a tube.
+export const FAR_CELL = 0.006;
+function* farIndex(pos, nor, index, ranges) {
+  let far = new Uint32Array(index.length),
+    farRanges = [],
+    f = 0,
+    most = ranges.reduce((m, [a, b]) => Math.max(m, b - a), 0),
+    size = 1 << (32 - Math.clz32(most * 2)),
+    heads = new Int32Array(size),
+    own = new Int32Array(most), // group of each vertex
+    next = new Int32Array(most),
+    cell = new Int32Array(most * 3), // of each group, with the normal of its first vertex, the sum of its places, its best vertex
+    first = new Int32Array(most),
+    sum = new Float64Array(most * 4),
+    best = new Int32Array(most),
+    near = new Float64Array(most);
+  for (let [v0, v1, i0, i1] of ranges) {
+    let f0 = f,
+      volume = 0,
+      area = 0,
+      ox = pos[v0 * 3],
+      oy = pos[v0 * 3 + 1],
+      oz = pos[v0 * 3 + 2];
+    for (let k = i0; k < i1; k += 3) {
+      let a = index[k] * 3,
+        b = index[k + 1] * 3,
+        c = index[k + 2] * 3,
+        ax = pos[a] - ox,
+        ay = pos[a + 1] - oy,
+        az = pos[a + 2] - oz,
+        ux = pos[b] - ox - ax,
+        uy = pos[b + 1] - oy - ay,
+        uz = pos[b + 2] - oz - az,
+        vx = pos[c] - ox - ax,
+        vy = pos[c + 1] - oy - ay,
+        vz = pos[c + 2] - oz - az,
+        x = uy * vz - uz * vy,
+        y = uz * vx - ux * vz,
+        z = ux * vy - uy * vx;
+      area += Math.sqrt(x * x + y * y + z * z) / 2;
+      volume += (ax * x + ay * y + az * z) / 6;
+    }
+    let step = Math.max(0.001, Math.min(FAR_CELL, area ? (6 * Math.abs(volume)) / area : 0)),
+      groups = 0;
+    heads.fill(-1);
+    sum.fill(0, 0, (v1 - v0) * 4);
+    for (let v = v0; v < v1; v++) {
+      let p = v * 3,
+        x = Math.floor(pos[p] / step),
+        y = Math.floor(pos[p + 1] / step),
+        z = Math.floor(pos[p + 2] / step),
+        h = (Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791)) & (size - 1),
+        g = heads[h];
+      while (g >= 0) {
+        let q = first[g] * 3;
+        if (cell[g * 3] === x && cell[g * 3 + 1] === y && cell[g * 3 + 2] === z && nor[q] * nor[p] + nor[q + 1] * nor[p + 1] + nor[q + 2] * nor[p + 2] >= 0) break;
+        g = next[g];
+      }
+      if (g < 0) {
+        g = groups++;
+        next[g] = heads[h];
+        heads[h] = g;
+        first[g] = v;
+        cell[g * 3] = x;
+        cell[g * 3 + 1] = y;
+        cell[g * 3 + 2] = z;
+        near[g] = 1 / 0;
+      }
+      own[v - v0] = g;
+      for (let j = 0; j < 3; j++) sum[g * 4 + j] += pos[p + j];
+      sum[g * 4 + 3]++;
+    }
+    for (let v = v0; v < v1; v++) {
+      let g = own[v - v0],
+        n = sum[g * 4 + 3],
+        d = 0;
+      for (let j = 0; j < 3; j++) d += (pos[v * 3 + j] - sum[g * 4 + j] / n) ** 2;
+      if (d < near[g]) {
+        near[g] = d;
+        best[g] = v;
+      }
+    }
+    for (let k = i0; k < i1; k += 3) {
+      let a = own[index[k] - v0],
+        b = own[index[k + 1] - v0],
+        c = own[index[k + 2] - v0];
+      if (a === b || b === c || a === c) continue;
+      a = best[a];
+      b = best[b];
+      c = best[c];
+      // A triangle turned over by the move would be seen from behind, a hole: its order is put right.
+      let A = a * 3,
+        B = b * 3,
+        C = c * 3,
+        ux = pos[B] - pos[A],
+        uy = pos[B + 1] - pos[A + 1],
+        uz = pos[B + 2] - pos[A + 2],
+        vx = pos[C] - pos[A],
+        vy = pos[C + 1] - pos[A + 1],
+        vz = pos[C + 2] - pos[A + 2],
+        turned =
+          (uy * vz - uz * vy) * (nor[A] + nor[B] + nor[C]) +
+            (uz * vx - ux * vz) * (nor[A + 1] + nor[B + 1] + nor[C + 1]) +
+            (ux * vy - uy * vx) * (nor[A + 2] + nor[B + 2] + nor[C + 2]) <
+          0;
+      far[f++] = a;
+      far[f++] = turned ? c : b;
+      far[f++] = turned ? b : c;
+    }
+    farRanges.push([f0, f]);
+    yield;
+  }
+  return { far: far.slice(0, f), farRanges };
 }
 
 // ---- Corrections computed beforehand: data/calculs/<quality>/<layer>.bin, written by outils/precalcul.mjs (format there). The structures
