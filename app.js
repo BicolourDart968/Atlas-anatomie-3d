@@ -1267,6 +1267,17 @@ var FAR_PIXELS = 5,
   farSize = (c) => FAR_THIN[layers[c.sys].key] || FAR_CELL,
   farAsked = [],
   farBusy = false;
+// A geometry draws its identifier with Math.random, at a moment that depends on the workers: smoke.mjs, which replays Math.random from a seed,
+// would no longer get the same quiz questions. This identifier is not used.
+function farGeometry() {
+  let random = Math.random;
+  Math.random = () => 0;
+  try {
+    return new BufferGeometry();
+  } finally {
+    Math.random = random;
+  }
+}
 async function farMake() {
   if (farBusy || (!isTouch && farPin === null)) return;
   farBusy = true;
@@ -1286,7 +1297,7 @@ async function farMake() {
       .run("far", msg, { rank: () => 1, transfer: [msg.pos.buffer, msg.normal.buffer, msg.index.buffer] })
       .then(({ out }) => {
         c.farRanges = new Map(structs.map((s, k) => [s, out.ranges[k]]));
-        c.views[1] = chunkView(new BufferGeometry(), out.index, out.verts);
+        c.views[1] = chunkView(farGeometry(), out.index, out.verts);
         c.views[1].sig = -2; // to be made
         farCopy(c);
       })
