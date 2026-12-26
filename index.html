@@ -318,7 +318,7 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 .opt b { display: block; font-weight: 600; }
 .opt small { display: block; color: var(--text-2); font-size: 13px; line-height: 1.35; }
 /* La révision du jour passe avant tout le reste quand il y en a une ; sinon elle s'efface. */
-#qReview, #qMastery { width: calc(100% - 32px); margin: 0 16px; border-radius: var(--r2); background: var(--raised); }
+#qReview, #qMastery, #btnHelp { width: calc(100% - 32px); margin: 0 16px; border-radius: var(--r2); background: var(--raised); }
 #qReview:not(:disabled) { background: var(--solid); color: var(--on-solid); }
 #qReview:not(:disabled) :is(small, .ic) { color: #4c565f; }
 #qReview:disabled { background: none; border: 1px solid var(--line); }
@@ -708,8 +708,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   </div>
   <div id="modeBar"><button class="btn sm" id="modeQuit"><svg class="ic"><use href="#i-back"/></svg>Quitter</button><span id="modeName"></span></div>
   <div class="util">
-    <button class="iconb" id="btnHelp" data-pop="help" aria-expanded="false" aria-controls="help" aria-label="Aide" title="Aide : souris, tactile, clavier (?)"><svg class="ic"><use href="#i-help"/></svg></button>
-    <button class="iconb" id="btnSettings" data-pop="settings" aria-expanded="false" aria-controls="settings" aria-label="Réglages" title="Réglages et crédits"><svg class="ic"><use href="#i-settings"/></svg></button>
+    <button class="iconb" id="btnSettings" data-pop="settings" aria-expanded="false" aria-controls="settings" aria-label="Réglages et aide" title="Réglages et aide"><svg class="ic"><use href="#i-settings"/></svg></button>
   </div>
 </header>
 
@@ -917,17 +916,20 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
     <dt>Deux doigts</dt><dd>Déplacer ; pincer pour zoomer</dd>
     <dt>Toucher</dt><dd>Sélectionner une structure ; dans le vide, fermer la fiche</dd>
   </dl>
-  <h3>Modes et outils</h3>
-  <p><b>Explorer</b> : touchez une structure pour ouvrir sa fiche, puis masquez-la, isolez-la ou estompez le reste.</p>
+  <h3>Explorer</h3>
+  <p><b>Fiche</b> : touchez une structure, puis glissez la fiche vers le haut pour la lire, vers le bas pour la fermer. De là, masquez la structure, isolez-la ou estompez le reste.</p>
+  <p><b>Couches</b> : touchez une couche pour l'afficher ; le demi-disque la rend transparente.</p>
   <p><b>Dissection</b> : chaque structure touchée est retirée, pour descendre plan par plan. « Annuler » la remet.</p>
-  <p><b>Cerveau</b> : masque le crâne, les méninges, les vaisseaux et les nerfs pour ne garder que l'encéphale (hémisphères, tronc cérébral, cervelet), à faire tourner et disséquer. Un nouvel appui rend la vue d'avant.</p>
-  <p><b>Quiz</b> : localiser, nommer ou réviser les fiches musculaires, sur les couches affichées ou un chapitre du cours ; « À revoir aujourd'hui », cas cliniques et « Ma maîtrise ».</p>
-  <p><b>Examen</b> : des épingles numérotées dans une région, à nommer par écrit, corrigées à la fin.</p>
-  <p><b>Mouvement</b> : choisissez un mouvement ; l'os tourne autour de l'articulation et les muscles qui le font s'allument (orange : moteurs, bleu : synergistes, violet : antagonistes). Faites défiler la barre, touchez un muscle pour sa fiche.</p>
+  <p><b>Cerveau</b> : ne garde que l'encéphale, à faire tourner et disséquer. Un nouvel appui rend la vue d'avant.</p>
+  <h3>Réviser</h3>
+  <p>Quiz sur les couches affichées ou un chapitre du cours, révision du jour, cas cliniques, examen de TP et progression. « Quitter », en haut à gauche, ramène au modèle.</p>
+  <h3>Mouvement</h3>
+  <p>Choisissez un mouvement : l'os tourne autour de l'articulation et les muscles qui le font s'allument (orange : moteurs, bleu : synergistes, violet : antagonistes). Faites défiler la barre, touchez un muscle pour sa fiche.</p>
 </section>
 
 <section id="settings" class="pop" hidden aria-label="Réglages">
-  <div class="phead"><h2>Réglages</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="phead"><h2>Réglages et aide</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <button class="opt" id="btnHelp" data-pop="help" aria-expanded="false" aria-controls="help"><svg class="ic"><use href="#i-help"/></svg><span><b>Aide</b><small>Gestes, souris, raccourcis clavier et modes.</small></span></button>
   <h3>Affichage</h3>
   <div id="quality">
     <span>Qualité</span>
