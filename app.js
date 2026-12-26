@@ -1887,6 +1887,18 @@ function buildProceduralFascias(sd, S, P) {
 // ---- Fibre textures and tendon weights (apw attribute).
 // Fibre textures, drawn once on off-screen canvases: albedo and a normal map (height in the blue channel, z rebuilt in the shader) for flesh
 // (1024) and fibrous tissue (512). All filaments run along v and wrap in both directions, so they tile without seams.
+// Only the muscles need them, and drawing them freezes a phone for half a second: fibTex gives empty textures at once and draws them bit by
+// bit in the idle time that follows the first image (fibIdle), or whatever is left of them when the muscles arrive (fibFinish).
+var fibWork = null;
+function fibFinish(until = Infinity) {
+  while (fibWork && performance.now() < until) if (fibWork.next().done) fibWork = null;
+}
+function fibIdle() {
+  bvI(() => {
+    fibFinish(performance.now() + 8);
+    if (fibWork) fibIdle();
+  });
+}
 function fibTex() {
   let sd = 12345,
     R = () => {
@@ -1920,7 +1932,7 @@ function fibTex() {
     },
     rg = (a, b) => a + R() * (b - a),
     gray = (v) => `rgb(${v},${v},${v})`,
-    mk = (n, base, fil, groove, peri, nf, np, pa) => {
+    mk = function* (n, base, fil, groove, peri, nf, np, pa) {
       let A = cv(n),
         H = cv(n),
         W = n / 1024;
@@ -1929,6 +1941,7 @@ function fibTex() {
       H.fillStyle = gray(128);
       H.fillRect(0, 0, n, n);
       for (let i = 0; i < nf; i++) {
+        if (i % 16 === 15) yield;
         let x = ((i + R() * 0.8) * n) / nf,
           w = rg(1, 4) * W,
           f = fil[(R() * fil.length) | 0],
@@ -1969,6 +1982,7 @@ function fibTex() {
       let o = H.createImageData(n, n),
         q = o.data;
       for (let y = 0; y < n; y++) {
+        if (y % 64 === 63) yield;
         let u = ((y + n - 1) % n) * n,
           m = y * n,
           w = ((y + 1) % n) * n;
@@ -1990,16 +2004,13 @@ function fibTex() {
       H.putImageData(o, 0, 0);
       return [A.canvas, H.canvas];
     },
-    tx = (c, srgb) => {
-      let t = new Texture(c);
+    tx = (srgb) => {
+      let t = new Texture();
       t.wrapS = t.wrapT = 1e3;
       t.anisotropy = renderer.capabilities.getMaxAnisotropy();
       if (srgb) t.colorSpace = "srgb";
-      t.needsUpdate = true;
       return t;
     },
-    m = mk(1024, "#b4483f", ["#a33b33", "#c0574d", "#b4483f"], "#7b2620", ["#dfa59b", "#ebd0c8", "#e6bcb2"], 340, 26, [0.25, 0.45]),
-    e = mk(512, "#e3ddd4", ["#cbc3b7", "#efeae2", "#e3ddd4"], "#cbc3b7", ["#efeae2", "#d6cec3"], 230, 10, [0.4, 0.65]),
     // Fascicles: the bundles of fibres that give a muscle its corded surface. The fibre textures above are flat streaks; without bundles a
     // broad muscle (pectoralis major, gluteus maximus) reads as a painted shell. 18 bundles across the tile (8 cm: 0.6 to 8 mm wide, 4.4 mm
     // on average), rounded tops and narrow V grooves. Along the tile (16 cm) the borders wander and each groove fades out and back, so
@@ -2052,13 +2063,23 @@ function fibTex() {
       g.putImageData(o, 0, 0);
       return g.canvas;
     };
-  return {
-    a: tx(m[0], true),
-    n: tx(m[1]),
-    ta: tx(e[0], true),
-    tn: tx(e[1]),
-    f: tx(fas(512)),
-  };
+  let T = { a: tx(true), n: tx(), ta: tx(true), tn: tx(), f: tx() },
+    drawn = (t, c) => {
+      t.image = c;
+      t.needsUpdate = true;
+    };
+  fibWork = (function* () {
+    let m = yield* mk(1024, "#b4483f", ["#a33b33", "#c0574d", "#b4483f"], "#7b2620", ["#dfa59b", "#ebd0c8", "#e6bcb2"], 340, 26, [0.25, 0.45]),
+      e = yield* mk(512, "#e3ddd4", ["#cbc3b7", "#efeae2", "#e3ddd4"], "#cbc3b7", ["#efeae2", "#d6cec3"], 230, 10, [0.4, 0.65]);
+    yield;
+    drawn(T.f, fas(512));
+    drawn(T.a, m[0]);
+    drawn(T.n, m[1]);
+    drawn(T.ta, e[0]);
+    drawn(T.tn, e[1]);
+    requestRender();
+  })();
+  return T;
 }
 // Tendon weights (vApW in the shader). A tendon is a set of vertices flagged fibrous (c.fb: whole tendon meshes, or the tendon parts of a
 // muscle mesh), and its meeting with the flesh is a triangle-sized jagged intersection. Both sides get a weight that meets in the middle:
@@ -2448,6 +2469,7 @@ function loadLayer(i) {
     ),
   ])
     .then(() => {
+      if (i.key === "muscular") fibFinish();
       addedBuild(i);
       readyBuild(i);
       i.state = "on";
@@ -7445,6 +7467,7 @@ async function main() {
   toast("Chargement du squelette\u2026", 6e4);
   try {
     await setLayer(layers[0], true);
+    fibIdle();
     toast("Touchez une structure pour voir son nom.", 3500);
   } catch {}
 }
