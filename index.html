@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Atlas d'anatomie 3D</title>
-<meta name="theme-color" content="#151c24">
+<meta name="theme-color" content="#0e1114">
 <link rel="icon" href="icones/icone-192.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -40,7 +40,7 @@ if (/[?&]mesure(=|&|$)/.test(location.search)) document.write('<script src="outi
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 /* Mise en page : une coque d'application où chaque chose a sa place.
    Grand écran : barre du haut (nom, couches, recherche, modes, aide, réglages), panneau « Couches » ancré à gauche, scène 3D,
@@ -56,26 +56,29 @@ if (/[?&]mesure(=|&|$)/.test(location.search)) document.write('<script src="outi
    des interrupteurs (transform). Le panneau ancré et les barres réduisent la surface du canvas au lieu de la recouvrir. */
 :root {
   color-scheme: dark;
-  /* Couleurs, par rôle */
-  --bg: #0d1217;        /* fond de l'application, creux des champs */
-  --surface: #151c24;   /* barres et panneaux */
-  --raised: #1d2731;    /* boutons, lignes actives */
-  --hover: #263240;
-  --line: #2a3745;
-  --line-2: #3b4b5d;
-  --text: #ece6d8;
-  --text-2: #9ba8b5;    /* texte secondaire */
-  --text-3: #7d8a97;    /* indices, icônes au repos */
+  /* Couleurs, par rôle. L'interface est neutre : la couleur appartient aux structures (pastilles des couches, sélection). L'orange,
+     couleur de la sélection dans la vue 3D, ne sert dans l'interface qu'à désigner cette sélection et l'épingle en cours. */
+  --bg: #0e1114;        /* fond de l'application et bords de la scène, creux des champs */
+  --surface: #171b20;   /* panneaux */
+  --raised: #21272d;    /* boutons, lignes actives */
+  --hover: #2b3239;
+  --line: #262c33;
+  --line-2: #3a424b;
+  --text: #f1f3f4;
+  --text-2: #a7b0b8;    /* texte secondaire */
+  --text-3: #848e97;    /* indices, icônes au repos */
+  --solid: #f1f3f4;     /* action principale, état actif : clair sur sombre */
+  --on-solid: #12161a;
+  --soft: #2f363d;      /* état actif discret */
+  --focus: #8ab8ff;
   --accent: #e4572e;
   --accent-2: #f0734f;
-  --accent-soft: color-mix(in srgb, var(--accent) 20%, var(--surface));
   --ok: #4caf7d;
   --bad: #e05263;
-  --display: "Fraunces", Georgia, "Times New Roman", serif;
   --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Espacements : 4, 8, 12, 16, 24. Rayons : 6 (petits contrôles), 10 (boutons, champs), 14 (panneaux). */
   --r1: 6px; --r2: 10px; --r3: 14px;
-  /* Corps : 11 (étiquettes d'icône), 12.5 (secondaire), 14 (interface), 15 (lecture), 18 et 21 (titres, Fraunces) */
+  /* Corps : 11 (étiquettes d'icône), 12.5 (secondaire), 14 (interface), 15 (lecture), 18 et 21 (titres) */
   --ctl: 40px;          /* hauteur des contrôles : 40 px au doigt, 34 px à la souris (plus bas) */
   --top: 48px; --nav: 56px; --dock: 0px; --dock-w: 296px;
   --shadow: 0 10px 30px rgba(0,0,0,.45);
@@ -89,7 +92,7 @@ body {
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; }
-:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 [hidden] { display: none !important; }
 h2, h3 { margin: 0; }
 kbd { font: 500 11px/1 var(--body); padding: 3px 5px; border: 1px solid var(--line-2); border-bottom-width: 2px;
@@ -102,7 +105,7 @@ kbd { font: 500 11px/1 var(--body); padding: 3px 5px; border: 1px solid var(--li
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--ctl); padding: 4px 12px;
   background: var(--raised); border: 1px solid var(--line); border-radius: var(--r2); font-weight: 500; white-space: nowrap; }
 .btn:active { background: var(--bg); }
-.btn[aria-pressed="true"], .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn[aria-pressed="true"], .btn.primary { background: var(--solid); border-color: var(--solid); color: var(--on-solid); }
 .btn:disabled { opacity: .4; }
 .btn.sm { min-height: 32px; padding: 2px 10px; font-size: 13px; }
 .iconb { display: inline-grid; place-items: center; width: var(--ctl); height: var(--ctl); flex: none; padding: 0;
@@ -110,11 +113,11 @@ kbd { font: 500 11px/1 var(--body); padding: 3px 5px; border: 1px solid var(--li
 .iconb:active, .iconb[aria-expanded="true"] { background: var(--raised); color: var(--text); }
 .chip { border: 1px solid var(--line); background: var(--raised); border-radius: 999px; padding: 4px 10px;
   font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
-.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.chip[aria-pressed="true"] { border-color: var(--text-2); background: var(--soft); }
 .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--c, var(--text-2)); }
 @media (hover: hover) {
   .btn:hover:not(:disabled) { background: var(--hover); border-color: var(--line-2); }
-  .btn[aria-pressed="true"]:hover:not(:disabled), .btn.primary:hover:not(:disabled) { background: var(--accent-2); border-color: var(--accent-2); }
+  .btn[aria-pressed="true"]:hover:not(:disabled), .btn.primary:hover:not(:disabled) { background: #fff; border-color: #fff; }
   .iconb:hover, .tool:hover:not(:disabled):not([aria-pressed="true"]), .menu button:hover, .act:hover,
   .res:hover, .opt:hover, .link:is(button):hover, .layer .xr:hover { background: var(--raised); color: var(--text); }
   .seg button:hover:not(:disabled), .navb:hover { color: var(--text); }
@@ -122,12 +125,9 @@ kbd { font: 500 11px/1 var(--body); padding: 3px 5px; border: 1px solid var(--li
 
 /* Barre du haut */
 #top { position: absolute; top: 0; left: 0; right: 0; height: var(--top); z-index: 20; display: flex; align-items: center;
-  gap: 8px; padding: 0 4px 0 10px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  gap: 8px; padding: 0 4px 0 10px; background: var(--bg); }
 .brand { display: flex; align-items: center; gap: 10px; flex: none; }
-.brand-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--accent);
-  color: #fff; font: 600 17px/1 var(--display); }
-.brand-name { display: none; font: 600 16px/1 var(--display); white-space: nowrap; }
-.brand-name b { color: var(--accent-2); font-weight: 600; }
+.brand-name { display: none; font: 600 16px/1 var(--body); white-space: nowrap; }
 body[data-mode="exam"] .brand-name { display: block; }
 #btnDock { display: none; }
 .util { display: flex; flex: none; margin-left: auto; }
@@ -156,7 +156,7 @@ body[data-mode="exam"] .brand-name { display: block; }
 /* Navigation : couches et modes. Une seule liste de boutons, en barre du bas sur téléphone, dissoute dans la barre du haut
    sur grand écran (display: contents). Le mode en cours porte aria-pressed, le panneau ouvert aria-expanded (ui.js). */
 #nav { position: fixed; left: 0; right: 0; bottom: 0; height: var(--nav); z-index: 20; display: flex;
-  background: var(--surface); border-top: 1px solid var(--line); }
+  background: var(--bg); }
 body[data-mode="exam"] { --nav: 0px; }
 body[data-mode="exam"] #nav { display: none; }
 .seg { display: contents; }
@@ -165,8 +165,7 @@ body[data-mode="exam"] #nav { display: none; }
 .navb .ic { width: 22px; height: 22px; }
 .navb:active { background: var(--raised); }
 .navb[aria-expanded="true"] { color: var(--text); }
-.navb[aria-pressed="true"] { color: var(--text); box-shadow: inset 0 2px 0 var(--accent); }
-.navb[aria-pressed="true"] .ic { color: var(--accent-2); }
+.navb[aria-pressed="true"] { color: var(--text); }
 .navb:disabled { opacity: .45; }
 .navb[aria-pressed="true"]:disabled { opacity: 1; }
 body[data-mode="exam"] #btnLayers { display: none; }
@@ -174,7 +173,7 @@ body[data-mode="exam"] #btnLayers { display: none; }
 /* Scène */
 #stage { position: absolute; top: var(--top); left: var(--dock); right: 0; bottom: var(--nav); overflow: hidden; z-index: 0; }
 #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none;
-  background: radial-gradient(ellipse at 50% 35%, #223040 0%, #141c25 55%, #0c1116 100%); }
+  background: radial-gradient(closest-side at 50% 46%, #252c33 0%, #191e23 55%, var(--bg) 100%); }
 #pins { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
 .pin { position: absolute; left: 0; top: 0; will-change: transform; transform: translate(-50%, -50%); width: 26px; height: 26px;
   border-radius: 50%; padding: 0; background: var(--text); color: var(--bg); border: 2px solid var(--bg);
@@ -207,23 +206,23 @@ body[data-mode="exam"] #btnLayers { display: none; }
   font-size: 10.5px; font-weight: 500; line-height: 1.1; }
 .tool .ic { width: 20px; height: 20px; }
 .tool:active, .tool[aria-expanded="true"] { background: var(--raised); color: var(--text); }
-.tool[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.tool[aria-pressed="true"] { background: var(--solid); color: var(--on-solid); }
 .tool:disabled { opacity: .38; }
 .menu { position: absolute; top: 0; right: calc(100% + 8px); min-width: 184px; padding: 4px; background: var(--surface);
   border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
-.menu h3 { font: 600 11px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); padding: 9px 10px 7px; }
+.menu h3 { font: 600 12.5px/1.2 var(--body); color: var(--text-2); padding: 9px 10px 7px; }
 .menu button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: var(--ctl);
   padding: 0 10px; background: none; border: 0; border-radius: 8px; text-align: left; }
 .menu button:active { background: var(--raised); }
 /* Lobes : une ligne par lobe, un bouton par côté (plein = en place, barré = retiré). */
 #lobeMenu { top: auto; left: 8px; right: 8px; bottom: 8px; z-index: 6; }
 #lobeMenu #lobeDeep, #lobeMenu #lobeSkull:not([hidden]) { justify-content: center; font-weight: 600; border: 1px solid var(--line-2); }
-#lobeDeep[aria-pressed="true"], #lobeSkull[aria-pressed="true"] { background: var(--accent); color: #fff; }
+#lobeDeep[aria-pressed="true"], #lobeSkull[aria-pressed="true"] { background: var(--solid); color: var(--on-solid); }
 #lobeGrid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); grid-auto-columns: 1fr; gap: 4px; align-items: center; }
 #lobeGrid span { font-size: 11px; text-align: center; }
 #lobeGrid span:first-child { font-weight: 700; }
 #lobeGrid button { justify-content: center; padding: 0; border: 1px solid var(--line-2); font-weight: 600; }
-#lobeGrid button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+#lobeGrid button[aria-pressed="true"] { background: var(--soft); border-color: var(--text-2); }
 #lobeGrid button[aria-pressed="false"] { color: var(--text-3); text-decoration: line-through; }
 /* Étude du système nerveux central : thèmes sur deux colonnes, coupes du cours, barre du plan de coupe. */
 #studyMenu { top: auto; left: 8px; right: 8px; bottom: 8px; z-index: 6; max-height: calc(100% - 16px); overflow: auto; }
@@ -231,24 +230,24 @@ body[data-mode="exam"] #btnLayers { display: none; }
 #studyCuts { grid-template-columns: repeat(3, 1fr); }
 #studyMenu button { border: 1px solid var(--line-2); font-size: 13.5px; line-height: 1.2; padding: 4px 10px; }
 #studyCuts button { justify-content: center; padding: 4px; font-weight: 600; }
-#studyThemes button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+#studyThemes button[aria-pressed="true"] { background: var(--soft); border-color: var(--text-2); }
 #cutBar { position: absolute; top: calc(var(--ctl) + 14px); left: 8px; z-index: 4; display: flex; align-items: center; gap: 4px;
   min-height: var(--ctl); padding: 3px 4px; background: var(--surface); border-color: var(--line-2); }
 #cutBar button { min-height: calc(var(--ctl) - 8px); padding: 0 8px; background: none; border: 0; border-radius: 8px; font-size: 12.5px; font-weight: 600; }
-#cutBar button[aria-pressed="true"] { background: var(--accent); color: #fff; }
-#cutBar input { width: 84px; accent-color: var(--accent); }
+#cutBar button[aria-pressed="true"] { background: var(--solid); color: var(--on-solid); }
+#cutBar input { width: 84px; accent-color: var(--solid); }
 #hiddenChip { position: absolute; top: 8px; left: 8px; z-index: 4; min-height: var(--ctl); padding: 4px 14px; background: var(--surface);
   border-color: var(--line-2); font-weight: 500; }
 /* Vue éclatée : sous la puce des masquées, visible seulement quand quelque chose est masqué (isolement). */
 #explode { position: absolute; top: calc(var(--ctl) + 14px); left: 8px; z-index: 4; display: flex; align-items: center; gap: 8px;
   min-height: var(--ctl); padding: 4px 14px; background: var(--surface); border-color: var(--line-2); font-weight: 500; }
 #explode[hidden] { display: none; }
-#explode input { width: 120px; accent-color: var(--accent); }
+#explode input { width: 120px; accent-color: var(--solid); }
 
 /* Panneaux. Feuilles du bas sur téléphone ; sur grand écran, « Couches » s'ancre à gauche et les autres se posent en haut à droite. */
 .phead { display: flex; align-items: center; gap: 8px; flex: none; padding: 8px 8px 8px 16px; position: sticky; top: 0; z-index: 1;
   background: var(--surface); border-radius: 16px 16px 0 0; }
-.phead h2 { flex: 1; font: 600 18px/1.2 var(--display); }
+.phead h2 { flex: 1; font: 600 18px/1.2 var(--body); }
 .note { color: var(--text-2); font-size: 12.5px; padding: 0 16px; margin: 0 0 12px; }
 .note a, .textlink { color: var(--text); }
 .textlink { background: none; border: 0; padding: 8px 0; margin: -8px 0; font-size: inherit; text-decoration: underline; text-underline-offset: 2px; }
@@ -261,7 +260,7 @@ body[data-mode="exam"] #layers { display: none !important; }  /* cocher une couc
 #layerList { padding-bottom: 8px; }
 #layerList + .note { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; }
 #layerList:empty::before { content: "Chargement des couches…"; display: block; padding: 12px 16px; color: var(--text-2); }
-.lgroup { font: 600 11px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3);
+.lgroup { font: 600 12.5px/1.2 var(--body); color: var(--text-2);
   padding: 16px 16px 6px; }
 .lgroup:first-child { padding-top: 6px; }
 /* Une couche : pastille de couleur, nom (toute la ligne bascule la couche), interrupteur. « Transparent » et l'opacité des
@@ -275,12 +274,12 @@ body[data-mode="exam"] #layers { display: none !important; }  /* cocher une couc
   border-radius: 11px; background: var(--line-2); position: relative; cursor: pointer; }
 .layer input[type="checkbox"]::before { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
   border-radius: 50%; background: var(--text); transition: transform .12s; }
-.layer input[type="checkbox"]:checked { background: var(--accent); }
-.layer input[type="checkbox"]:checked::before { transform: translateX(16px); }
+.layer input[type="checkbox"]:checked { background: var(--solid); }
+.layer input[type="checkbox"]:checked::before { transform: translateX(16px); background: var(--on-solid); }
 .layer .xr { grid-area: 2 / 2; justify-self: start; min-height: 30px; margin: 2px 0 4px; padding: 2px 10px; font-size: 12.5px;
   border-radius: 15px; background: none; border: 1px solid var(--line-2); color: var(--text-2); }
-.layer .xr[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
-.layer .op { grid-area: 2 / 3 / 3 / 5; width: 100%; height: 20px; margin: 0; accent-color: var(--accent); }
+.layer .xr[aria-pressed="true"] { border-color: var(--text-2); background: var(--soft); color: var(--text); }
+.layer .op { grid-area: 2 / 3 / 3 / 5; width: 100%; height: 20px; margin: 0; accent-color: var(--solid); }
 .layer:not(:has(input:checked)) :is(.xr, .op) { display: none; }
 .layer .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--accent); width: 0; }
 
@@ -288,7 +287,7 @@ body[data-mode="exam"] #layers { display: none !important; }  /* cocher une couc
   overscroll-behavior: contain; background: var(--surface); border-top: 1px solid var(--line); border-radius: 16px 16px 0 0;
   box-shadow: var(--shadow); }
 .pop p { color: var(--text-2); margin: 0 16px 12px; font-size: 13.5px; }
-.pop h3 { font: 600 11px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin: 16px 16px 8px; }
+.pop h3 { font: 600 12.5px/1.2 var(--body); color: var(--text-2); margin: 16px 16px 8px; }
 .pop .phead + h3, .pop .phead + div > h3:first-child { margin-top: 4px; }
 /* Quiz et examen partagent #quizMenu : ui.js y pose data-tab pour n'en montrer qu'un. Sans ui.js, les deux se suivent. */
 #quizMenu[data-tab="quiz"] [data-pane="exam"], #quizMenu[data-tab="exam"] [data-pane="quiz"] { display: none; }
@@ -302,7 +301,7 @@ body[data-mode="exam"] #layers { display: none !important; }  /* cocher une couc
   border-top: 1px solid var(--line); padding: 10px 16px; }
 .opt:active { background: var(--raised); }
 .opt:disabled { opacity: .6; }
-.opt > .ic { width: 22px; height: 22px; color: var(--accent-2); }
+.opt > .ic { width: 22px; height: 22px; color: var(--text-2); }
 .opt b { display: block; font-weight: 600; }
 .opt small { display: block; color: var(--text-2); font-size: 13px; }
 .keys { display: grid; grid-template-columns: 42% 1fr; gap: 8px 14px; align-items: baseline; margin: 0 16px 8px; font-size: 13.5px; }
@@ -317,11 +316,11 @@ body[data-mode="exam"] #layers { display: none !important; }  /* cocher une couc
 .setting > :is(h3, small, progress) { flex-basis: 100%; }
 .setting h3 { margin: 16px 0 0; }
 .setting small { color: var(--text-2); font-size: 12.5px; }
-#offline progress { height: 6px; accent-color: var(--accent); }
+#offline progress { height: 6px; accent-color: var(--solid); }
 .seg2 { display: flex; padding: 2px; gap: 2px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r2); }
 .seg2 button { min-height: var(--ctl); padding: 0 14px; background: none; border: 0; border-radius: 8px;
   color: var(--text-2); font-weight: 500; }
-.seg2 button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.seg2 button[aria-pressed="true"] { background: var(--solid); color: var(--on-solid); }
 
 /* Fiche de la structure. #sheet défile en entier et #sheetBody se dissout (display: contents) : la pastille du système et le
    fil d'Ariane, qu'app.js écrit dans le corps, remontent ainsi au-dessus des actions. Ordre : nom, latin, système et
@@ -332,9 +331,9 @@ body[data-mode="exam"] #layers { display: none !important; }  /* cocher une couc
 #sheet > *, #sheetBody > * { flex: none; }
 #sheetHead { position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px;
   padding: 12px 8px 10px 16px; background: var(--surface); border-radius: 16px 16px 0 0; }
-#sName { font: 600 21px/1.2 var(--display); margin: 0; text-wrap: balance; align-self: end; }
+#sName { font: 600 21px/1.2 var(--body); margin: 0; text-wrap: balance; align-self: end; }
 #sSub { grid-column: 1; margin: 0; color: var(--text-2); font-size: 13.5px; }
-#sSub i { font-family: var(--display); font-size: 14.5px; }
+#sSub i { font-family: var(--body); font-size: 14.5px; }
 #sheetBtns { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 4px; align-items: center; align-self: start; }
 #actions { order: 2; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 0 12px 10px; }
 .act { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px;
@@ -342,17 +341,17 @@ body[data-mode="exam"] #layers { display: none !important; }  /* cocher une couc
   font-size: 11.5px; font-weight: 500; line-height: 1.1; }
 .act .ic { width: 20px; height: 20px; }
 .act:active { background: var(--raised); color: var(--text); }
-.act[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.act[aria-pressed="true"] { border-color: var(--text-2); background: var(--soft); color: var(--text); }
 #sheetBody { display: contents; font-size: 15px; }
 #sheet.mini #sheetBody { display: none; }
 #sheetBody > * { order: 3; margin-left: 16px; margin-right: 16px; }
 #sheetBody > :last-child { margin-bottom: 18px; }
 #sheetBody > .chip { order: 1; align-self: flex-start; margin-bottom: 6px; background: none; }
 #sheetBody > .crumbs { order: 1; }
-#sheetBody h3 { font: 600 11px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3);
+#sheetBody h3 { font: 600 12.5px/1.2 var(--body); color: var(--text-2);
   margin-top: 14px; margin-bottom: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
 #sheetBody div > h3 { margin-left: 0; margin-right: 0; }
-#sheetBody h4 { font: 600 15px/1.3 var(--display); margin: 14px 0 4px; }
+#sheetBody h4 { font: 600 15px/1.3 var(--body); margin: 14px 0 4px; }
 #sheetBody p { margin-top: 0; margin-bottom: 8px; max-width: 65ch; font-size: 15px; line-height: 1.55; }
 #sheetBody dl { margin-top: 0; margin-bottom: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 14px; }
 #sheetBody dt { color: var(--text-2); }
@@ -386,21 +385,19 @@ button.link { min-height: 30px; }
 .fiche p { margin: 0; }
 .mvcard > .btn { position: sticky; bottom: 0; width: 100%; }
 
-/* Quiz et examen en cours : un panneau à bandeau orangé, en bas sur téléphone, à droite sur grand écran. Le modèle reste visible. */
+/* Quiz et examen en cours : un panneau, en bas sur téléphone, à droite sur grand écran. Le modèle reste visible. */
 #quiz, #exam { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--surface);
-  border-top: 3px solid var(--accent); border-radius: 16px 16px 0 0; padding: 12px 16px 14px; box-shadow: var(--shadow); }
+  border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; padding: 12px 16px 14px; box-shadow: var(--shadow); }
 #quiz { max-height: 70%; overflow: auto; overscroll-behavior: contain; }
 #exam { max-height: 58%; display: flex; flex-direction: column; }
 #quizTop, #examTop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; color: var(--text-2);
   font-size: 12.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
-#quizMode::before { content: "Quiz · "; color: var(--accent-2); }
-#examTitle::before { content: "Examen · "; color: var(--accent-2); }
 #quizScore, #examCount { color: var(--text); font-weight: 600; }
-#quizPrompt { font: 600 20px/1.25 var(--display); margin: 8px 0 12px; text-wrap: balance; }
+#quizPrompt { font: 600 20px/1.25 var(--body); margin: 8px 0 12px; text-wrap: balance; }
 #quizPrompt small { display: block; font: 400 13px var(--body); color: var(--text-2); margin-top: 4px; }
 #quizChoices { display: grid; gap: 6px; }
 #quizChoices .btn { justify-content: flex-start; text-align: left; white-space: normal; padding: 8px 12px; }
-#quizChoices > b { margin-top: 8px; font: 600 16px/1.3 var(--display); }
+#quizChoices > b { margin-top: 8px; font: 600 16px/1.3 var(--body); }
 #quizChoices dl { margin: 2px 0 6px; font-size: 13.5px; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
 #quizChoices dt { color: var(--text-2); }
 #quizChoices dd { margin: 0; }
@@ -437,11 +434,11 @@ button.link { min-height: 30px; }
   .menu kbd, .only-fine { display: none; }  /* ni souris ni clavier : leurs raccourcis ne sont pas montrés */
 }
 
-/* Mode Mouvement : même panneau à bandeau que le quiz. Le titre ouvre la liste des mouvements, repliée par région du corps, à
+/* Mode Mouvement : même panneau que le quiz. Le titre ouvre la liste des mouvements, repliée par région du corps, à
    la place du reste du panneau. Barre de temps avec ses phases, une ligne par muscle (rôle, état, raccourcissement, courbe sur la
    durée du mouvement avec le curseur courant). */
 #motion { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--surface); max-height: 52%; overflow: auto;
-  overscroll-behavior: contain; border-top: 3px solid var(--accent); border-radius: 16px 16px 0 0; padding: 8px 12px 10px; box-shadow: var(--shadow); }
+  overscroll-behavior: contain; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; padding: 8px 12px 10px; box-shadow: var(--shadow); }
 #mvTop { display: flex; align-items: center; gap: 8px; }
 #mvPick { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; min-height: 44px;
   padding: 5px 14px 5px 12px; text-align: left; color: var(--text); background: var(--raised); border: 1px solid var(--line); border-radius: var(--r2); }
@@ -450,7 +447,7 @@ button.link { min-height: 30px; }
 #mvPick[aria-expanded="true"]::after, #mvList [open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
 #mvPick:disabled { padding-left: 0; background: none; border-color: transparent; opacity: 1; }
 #mvPick:disabled::after { display: none; }
-#mvTitle { font: 600 16px/1.2 var(--display); }
+#mvTitle { font: 600 16px/1.2 var(--body); }
 #mvZone { color: var(--text-3); font-size: 11.5px; }
 #mvZone:empty { display: none; }
 #mvList:not([hidden]) ~ * { display: none; }
@@ -462,10 +459,10 @@ button.link { min-height: 30px; }
 .mvzone { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0 12px; }
 .mvzone .chip { min-height: 40px; padding: 4px 14px; font-size: 14px; }
 .mvtl { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; }
-.mvtrack input { width: 100%; margin: 0; accent-color: var(--accent); }
+.mvtrack input { width: 100%; margin: 0; accent-color: var(--solid); }
 .mvphases { display: flex; color: var(--text-3); font-size: 11px; }
 .mvphases span { border-left: 1px solid var(--line); padding-left: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mvangle { font: 600 20px/1 var(--display); min-width: 3.2ch; text-align: right; font-variant-numeric: tabular-nums; }
+.mvangle { font: 600 20px/1 var(--body); min-width: 3.2ch; text-align: right; font-variant-numeric: tabular-nums; }
 .mvrows { display: flex; flex-direction: column; margin-top: 6px; }
 .mvrow { display: grid; grid-template-columns: auto 1fr auto auto 60px; align-items: center; gap: 8px; text-align: left; min-height: 40px;
   padding: 4px 2px; background: none; border: 0; border-top: 1px solid var(--line); color: var(--text); font-size: 13.5px; }
@@ -478,15 +475,15 @@ button.link { min-height: 30px; }
 .spark .zero { stroke: var(--line); stroke-width: 1; }
 .spark .cur { stroke: var(--accent-2); stroke-width: 1.5; }
 #mvNote { margin: 8px 0 0; color: var(--text-3); font-size: 11.5px; line-height: 1.4; }
-.mvcard h3 { font: 600 17px/1.25 var(--display); margin: 4px 0 6px; }
-.mvcard h4 { font: 600 11px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin: 10px 0 6px; }
+.mvcard h3 { font: 600 17px/1.25 var(--body); margin: 4px 0 6px; }
+.mvcard h4 { font: 600 12.5px/1.2 var(--body); color: var(--text-2); margin: 10px 0 6px; }
 .mvcard dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 13.5px; margin: 10px 0 4px; }
 .mvcard dt { color: var(--text-2); }
 .mvcard dd { margin: 0; }
 .mvcard .en { color: var(--text-3); font-size: 12px; }
 .mvcard .btn { margin-top: 8px; }
 .mvqtop { display: flex; justify-content: space-between; color: var(--text-2); font-size: 12.5px; }
-.mvprompt { font: 600 18px/1.25 var(--display); margin: 6px 0 10px; }
+.mvprompt { font: 600 18px/1.25 var(--body); margin: 6px 0 10px; }
 .mvprompt small { display: block; font: 400 13px var(--body); color: var(--text-2); margin-top: 4px; }
 .mvqbtns { display: flex; gap: 6px; }
 .mvchoices { display: grid; gap: 6px; }
@@ -512,9 +509,9 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 .pbar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
 .pbar span { min-width: 4px; flex: 0 1 0; }
 #mastery { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--surface); max-height: 52%; overflow: auto;
-  border-top: 3px solid var(--accent); border-radius: 16px 16px 0 0; padding: 10px 16px 12px; box-shadow: var(--shadow); }
+  border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; padding: 10px 16px 12px; box-shadow: var(--shadow); }
 #maTop { display: flex; align-items: center; gap: 8px; }
-#maTitle { flex: 1; font: 600 17px/1.2 var(--display); }
+#maTitle { flex: 1; font: 600 17px/1.2 var(--body); }
 #maLegend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 10px 0 8px; font-size: 13.5px; }
 .malv { display: flex; align-items: center; gap: 8px; }
 #maInfo { margin: 0; color: var(--text-2); font-size: 13.5px; min-height: 2.8em; }
@@ -524,7 +521,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 #quiz.cas { padding-top: 9px; }
 #quiz.cas #quizPrompt { font: 400 14px/1.4 var(--body); margin: 5px 0 7px; text-wrap: pretty; }
 #quiz.cas #quizPrompt > * { display: block; }
-#quiz.cas #quizPrompt b { font: 600 16px/1.3 var(--display); margin-bottom: 3px; }
+#quiz.cas #quizPrompt b { font: 600 16px/1.3 var(--body); margin-bottom: 3px; }
 #quiz.cas #quizPrompt strong { font-weight: 600; margin-top: 4px; }
 #quiz.cas #quizChoices { font-size: 13.5px; line-height: 1.4; }
 #quiz.cas #quizChoices .btn { font-size: 13.5px; line-height: 1.3; padding: 5px 10px; }
@@ -564,11 +561,10 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   .navb { flex: none; flex-direction: row; gap: 6px; height: 28px; padding: 0 10px; border-radius: 8px; font-size: 13.5px; }
   .navb .ic { width: 16px; height: 16px; }
   .navb[aria-expanded="true"] { background: var(--raised); }
-  .navb[aria-pressed="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+  .navb[aria-pressed="true"] { background: var(--soft); }
   #btnLayers, #btnDock { height: 34px; padding: 0 12px; background: var(--raised); border: 1px solid var(--line);
     border-radius: var(--r2); color: var(--text); }
-  #btnLayers[aria-expanded="true"], #btnDock[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent);
-    box-shadow: none; }
+  #btnLayers[aria-expanded="true"], #btnDock[aria-pressed="true"] { background: var(--soft); border-color: transparent; }
 
   #toolbar { top: 12px; left: 12px; right: auto; }
   .tool { width: 64px; min-height: 50px; }
@@ -593,7 +589,6 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 
   #sheet, #quiz, #exam, #motion, #mastery { left: auto; top: 12px; right: 12px; bottom: auto; width: 372px; max-height: calc(100% - 24px);
     border: 1px solid var(--line); border-radius: var(--r3); }
-  #quiz, #exam, #motion, #mastery { border-top: 3px solid var(--accent); }
   #sheet.mini #sheetBody { display: contents; }
   #sToggle { display: none; }
   #exAns { height: 38px; font-size: 14px; }
@@ -651,7 +646,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 </svg>
 
 <header id="top">
-  <div class="brand"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-name">Atlas d'anatomie <b>3D</b></span></div>
+  <div class="brand"><span class="brand-name">Atlas d'anatomie</span></div>
   <button class="navb" id="btnDock" aria-pressed="true" aria-controls="layers" title="Afficher ou replier le panneau des couches (C)"><svg class="ic"><use href="#i-panel"/></svg><span>Couches</span></button>
   <nav id="nav" aria-label="Couches et modes">
     <button class="navb" id="btnLayers" aria-expanded="false" aria-controls="layers" title="Couches (C)"><svg class="ic"><use href="#i-layers"/></svg><span>Couches</span></button>
