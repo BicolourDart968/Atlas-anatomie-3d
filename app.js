@@ -40,7 +40,7 @@ import {
 } from "./vendor/three.bundle.js";
 import * as leitner from "./leitner.js";
 import * as moteur from "./moteur.js";
-import { assemble, p1Fix, p2Fix, p2Gen, p3Gen, readPatches } from "./calculs.js";
+import { assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, readPatches } from "./calculs.js";
 import * as ouvriers from "./ouvriers.js";
 
 // ---- Shared helpers and global state: structures, layers, names, selection, undo stack (undoStack), exam state.
@@ -1892,201 +1892,48 @@ function buildProceduralFascias(sd, S, P) {
 }
 
 // ---- Fibre textures and tendon weights (apw attribute).
-// Fibre textures, drawn once on off-screen canvases: albedo and a normal map (height in the blue channel, z rebuilt in the shader) for flesh
-// (1024) and fibrous tissue (512). All filaments run along v and wrap in both directions, so they tile without seams.
-// Only the muscles need them, and drawing them freezes a phone for half a second: fibTex gives empty textures at once and draws them bit by
-// bit in the idle time that follows the first image (fibIdle), or whatever is left of them when the muscles arrive (fibFinish).
-var fibWork; // no initial value: fibTex has already run when this line is reached
-function fibFinish(until = Infinity) {
-  while (fibWork && performance.now() < until) if (fibWork.next().done) fibWork = null;
-}
-function fibIdle() {
-  bvI(() => {
-    fibFinish(performance.now() + 8);
-    if (fibWork) fibIdle();
-  });
-}
+// Fibre textures of the muscles: drawn once by the "fibres" job of calculs.js, in a worker, once the skeleton is on screen or as soon as the
+// muscles are asked for (fibDraw). On the page they froze a phone for half a second. fibTex gives them empty at first.
 function fibTex() {
-  let sd = 12345,
-    R = () => {
-      sd = (sd + 1831565813) | 0;
-      let t = Math.imul(sd ^ (sd >>> 15), 1 | sd);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    },
-    cv = (n) => {
-      let c = document.createElement("canvas");
-      c.width = c.height = n;
-      return c.getContext("2d", {
-        willReadFrequently: true,
-      });
-    },
-    ln = (g, n, x, w, a, al, st) => {
-      let k = 1 + ((R() * 3) | 0),
-        ph = R() * 6.3;
-      g.globalAlpha = al;
-      g.strokeStyle = st;
-      g.lineWidth = w;
-      for (let o of [-n, 0, n]) {
-        g.beginPath();
-        for (let y = 0; y <= n; y += n / 16) {
-          let X = x + o + a * Math.sin((k * 6.2832 * y) / n + ph);
-          if (y) g.lineTo(X, y);
-          else g.moveTo(X, y);
-        }
-        g.stroke();
-      }
-    },
-    rg = (a, b) => a + R() * (b - a),
-    gray = (v) => `rgb(${v},${v},${v})`,
-    mk = function* (n, base, fil, groove, peri, nf, np, pa) {
-      let A = cv(n),
-        H = cv(n),
-        W = n / 1024;
-      A.fillStyle = base;
-      A.fillRect(0, 0, n, n);
-      H.fillStyle = gray(128);
-      H.fillRect(0, 0, n, n);
-      for (let i = 0; i < nf; i++) {
-        if (i % 16 === 15) yield;
-        let x = ((i + R() * 0.8) * n) / nf,
-          w = rg(1, 4) * W,
-          f = fil[(R() * fil.length) | 0],
-          a = rg(0.3, 1.2) * W;
-        ln(A, n, x, w, a, rg(0.55, 0.9), f);
-        ln(H, n, x, w, a, 0.9, gray((150 + R() * 80) | 0));
-        if (R() < 0.7) {
-          ln(A, n, x + w * 0.6, Math.max(0.8, W), a, rg(0.5, 0.85), groove);
-          ln(H, n, x + w * 0.6, Math.max(0.8, W), a, 0.9, gray(40));
+  let tx = (srgb) => {
+    let t = new Texture();
+    t.wrapS = t.wrapT = 1e3;
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    if (srgb) t.colorSpace = "srgb";
+    return t;
+  };
+  return { a: tx(true), n: tx(), ta: tx(true), tn: tx(), f: tx() };
+}
+var fibP; // no initial value: a var is only set when its line is reached, and main() may come first
+function fibDraw() {
+  return (fibP ||= ouvriers
+    .run("fibres", null, { rank: () => 2 })
+    .then((r) => r.out)
+    .catch(async () => {
+      // No canvas in the workers of this browser: drawn here, in slices.
+      let work = jobs.fibres(),
+        t = performance.now();
+      for (;;) {
+        let step = work.next();
+        if (step.done) return step.value;
+        if (performance.now() - t > SLICE) {
+          await yieldMain();
+          t = performance.now();
         }
       }
-      for (let i = 0; i < np; i++) {
-        let x = ((i + rg(0.1, 0.9)) * n) / np + rg(-8, 8),
-          w = rg(1, 2) * W,
-          a = rg(0.3, 1) * W;
-        ln(A, n, x, w, a, rg(pa[0], pa[1]), peri[(R() * peri.length) | 0]);
-        ln(H, n, x, w, a, 0.6, gray(70));
+    })
+    .then((out) => {
+      for (let k of Object.keys(out)) {
+        let n = Math.sqrt(out[k].length / 4);
+        fT[k].image = new ImageData(out[k], n, n);
+        fT[k].needsUpdate = true;
       }
-      {
-        let N = cv(128),
-          z = N.getImageData(0, 0, 128, 128),
-          p = z.data;
-        for (let i = 0; i < p.length; i += 4) {
-          p[i] = p[i + 1] = p[i + 2] = R() * 255;
-          p[i + 3] = 255;
-        }
-        N.putImageData(z, 0, 0);
-        A.globalAlpha = 0.05;
-        A.globalCompositeOperation = "overlay";
-        A.fillStyle = A.createPattern(N.canvas, "repeat");
-        A.fillRect(0, 0, n, n);
-        A.globalCompositeOperation = "source-over";
-        A.globalAlpha = 1;
-      }
-      let hd = H.getImageData(0, 0, n, n).data,
-        h = new Uint8Array(n * n);
-      for (let i = 0; i < n * n; i++) h[i] = hd[i * 4];
-      let o = H.createImageData(n, n),
-        q = o.data;
-      for (let y = 0; y < n; y++) {
-        if (y % 64 === 63) yield;
-        let u = ((y + n - 1) % n) * n,
-          m = y * n,
-          w = ((y + 1) % n) * n;
-        for (let x = 0; x < n; x++) {
-          let l = (x + n - 1) % n,
-            r = (x + 1) % n,
-            dx = h[u + r] + 2 * h[m + r] + h[w + r] - h[u + l] - 2 * h[m + l] - h[w + l],
-            dy = h[w + l] + 2 * h[w + x] + h[w + r] - h[u + l] - 2 * h[u + x] - h[u + r],
-            nx = -dx / 340,
-            ny = dy / 340,
-            s = 0.5 / Math.sqrt(nx * nx + ny * ny + 1),
-            i = (m + x) * 4;
-          q[i] = (nx * s + 0.5) * 255;
-          q[i + 1] = (ny * s + 0.5) * 255;
-          q[i + 2] = h[m + x];
-          q[i + 3] = 255;
-        }
-      }
-      H.putImageData(o, 0, 0);
-      return [A.canvas, H.canvas];
-    },
-    tx = (srgb) => {
-      let t = new Texture();
-      t.wrapS = t.wrapT = 1e3;
-      t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      if (srgb) t.colorSpace = "srgb";
-      return t;
-    },
-    // Fascicles: the bundles of fibres that give a muscle its corded surface. The fibre textures above are flat streaks; without bundles a
-    // broad muscle (pectoralis major, gluteus maximus) reads as a painted shell. 18 bundles across the tile (8 cm: 0.6 to 8 mm wide, 4.4 mm
-    // on average), rounded tops and narrow V grooves. Along the tile (16 cm) the borders wander and each groove fades out and back, so
-    // bundles merge and split. R = slope across the fibres (normal x), G = tone of the bundle, B = height.
-    fas = (n) => {
-      let g = cv(n),
-        o = g.createImageData(n, n),
-        q = o.data,
-        N = 18,
-        h = new Float32Array(n),
-        tn = [],
-        jt = [],
-        ph = [],
-        b = new Float32Array(N + 1),
-        d = new Float32Array(N + 1);
-      for (let i = 0; i < N; i++) {
-        tn.push(R());
-        jt.push(rg(-0.22, 0.22));
-        ph.push([R() * 6.3, R() * 6.3, R() * 6.3, 1 + ((R() * 3) | 0), 1 + ((R() * 3) | 0)]);
-      }
-      for (let y = 0; y < n; y++) {
-        let a = (6.2832 * y) / n;
-        for (let i = 0; i < N; i++) {
-          let p = ph[i];
-          b[i] = ((i + jt[i] + 0.15 * Math.sin(p[3] * a + p[0]) + 0.06 * Math.sin(4 * a + p[1])) * n) / N;
-          d[i] = Math.min(1, Math.max(0, 0.7 + 0.65 * Math.sin(p[4] * a + p[2])));
-        }
-        b[N] = b[0] + n;
-        d[N] = d[0];
-        for (let x = 0; x < n; x++) {
-          let X = x < b[0] ? x + n : x,
-            i = 0;
-          while (i < N - 1 && b[i + 1] <= X) i++;
-          let l = 0.22 * (b[i + 1] - b[i]) + 0.5,
-            eL = Math.exp(-(X - b[i]) / l),
-            eR = Math.exp(-(b[i + 1] - X) / l),
-            t = tn[i];
-          h[x] = 1 - Math.max(d[i] * eL, d[i + 1] * eR);
-          t += (tn[(i + N - 1) % N] - t) * 0.5 * eL * (1 - d[i]) + (tn[(i + 1) % N] - t) * 0.5 * eR * (1 - d[i + 1]);
-          q[(y * n + x) * 4 + 1] = t * 255;
-        }
-        for (let x = 0; x < n; x++) {
-          let k = (y * n + x) * 4,
-            sl = (h[(x + 1) % n] - h[(x + n - 1) % n]) * 0.5;
-          q[k] = Math.max(0, Math.min(255, (0.5 - sl * 2.5) * 255));
-          q[k + 2] = h[x] * 255;
-          q[k + 3] = 255;
-        }
-      }
-      g.putImageData(o, 0, 0);
-      return g.canvas;
-    };
-  let T = { a: tx(true), n: tx(), ta: tx(true), tn: tx(), f: tx() },
-    drawn = (t, c) => {
-      t.image = c;
-      t.needsUpdate = true;
-    };
-  fibWork = (function* () {
-    let m = yield* mk(1024, "#b4483f", ["#a33b33", "#c0574d", "#b4483f"], "#7b2620", ["#dfa59b", "#ebd0c8", "#e6bcb2"], 340, 26, [0.25, 0.45]),
-      e = yield* mk(512, "#e3ddd4", ["#cbc3b7", "#efeae2", "#e3ddd4"], "#cbc3b7", ["#efeae2", "#d6cec3"], 230, 10, [0.4, 0.65]);
-    yield;
-    drawn(T.f, fas(512));
-    drawn(T.a, m[0]);
-    drawn(T.n, m[1]);
-    drawn(T.ta, e[0]);
-    drawn(T.tn, e[1]);
-    requestRender();
-  })();
-  return T;
+      requestRender();
+    })
+    .catch((e) => {
+      fibP = null;
+      console.error("Fibres", e);
+    }));
 }
 // Tendon weights (vApW in the shader). A tendon is a set of vertices flagged fibrous (c.fb: whole tendon meshes, or the tendon parts of a
 // muscle mesh), and its meeting with the flesh is a triangle-sized jagged intersection. Both sides get a weight that meets in the middle:
@@ -2467,6 +2314,7 @@ function loadLayer(i) {
   n(0.03);
   i.promise = Promise.all([
     shaderWarmLayer(i.key),
+    i.key === "muscular" && fibDraw(),
     readyLoad(i).then(() => (i.ready || !READY.test(i.key) ? null : coursesLoad())),
     ...i.files.map((s, r) =>
       loadModelFile(s, (o) => {
@@ -2476,7 +2324,6 @@ function loadLayer(i) {
     ),
   ])
     .then(() => {
-      if (i.key === "muscular") fibFinish();
       addedBuild(i);
       readyBuild(i);
       i.state = "on";
@@ -7475,7 +7322,7 @@ async function main() {
   toast("Chargement du squelette\u2026", 6e4);
   try {
     await setLayer(layers[0], true);
-    fibIdle();
+    fibDraw();
     toast("Touchez une structure pour voir son nom.", 3500);
   } catch {}
 }
