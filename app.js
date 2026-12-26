@@ -40,7 +40,7 @@ import {
 } from "./vendor/three.bundle.js";
 import * as leitner from "./leitner.js";
 import * as moteur from "./moteur.js";
-import { assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, readPatches } from "./calculs.js";
+import { FAR_CELL, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, readPatches } from "./calculs.js";
 import * as ouvriers from "./ouvriers.js";
 
 // ---- Shared helpers and global state: structures, layers, names, selection, undo stack (undoStack), exam state.
@@ -844,10 +844,11 @@ function frame(i) {
     chunksDirty && (updateChunks(), (needsRender = true)),
     !needsRender)
   ) {
-    if ((mot || noAo) && i - Zh > (one ? 220 : 1200)) {
+    if ((mot || noAo || (farPin === null && chunks.some((c) => c.far))) && i - Zh > (one ? 220 : 1200)) {
       if (!one) setResolutionScale(1);
       noAo = false;
       mot = false;
+      farViews(false);
       Eo = 0;
       needsRender = true;
     }
@@ -863,6 +864,7 @@ function frame(i) {
     if (one || Eo > 2) {
       setResolutionScale(RSL[rsl]);
       noAo = !one && rsl > 0;
+      farViews(isTouch);
     }
   } else {
     Eo = 0;
@@ -1194,25 +1196,59 @@ function rebuildChunkIndex(i) {
     else e += s.i + 1;
   }
   if (e === i.sig || ((i.sig = e), (i.empty = t === 0), i.empty)) return;
-  if (t === i.all.length) {
-    i.geo.setIndex(i.allAttr);
-    i.geo.setDrawRange(0, 1 / 0);
-    return;
-  }
-  if (!i.draw) {
-    i.draw = new Uint32Array(i.all.length);
-    i.drawAttr = new BufferAttribute(i.draw, 1);
-  }
-  let n = 0;
-  for (let s of i.structs) {
-    if (isShown(s)) {
-      i.draw.set(i.all.subarray(s.i0, s.i1), n);
-      n += s.i1 - s.i0;
+  showView(i);
+}
+// ---- Far view. Seen whole on a phone, the body has several triangles per pixel: they cost most of the frame and are not seen. While the
+// view moves, a chunk far enough is drawn with the triangles of farIndex (calculs.js, a sixth to a half of them), the still image with all.
+// A chunk has two views: 0 all its triangles, 1 those from afar. Each keeps the triangles of its shown structures: all (attr), or a
+// selection (draw), made when it is first drawn after a change (sig).
+// Far enough: a cube of farIndex is under FAR_PIXELS pixels (of the screen, not of the page) at the centre of the chunk. FX.far, for the bench: true, false, or null (by itself).
+var FAR_PIXELS = 5,
+  farPin = null,
+  chunkView = (all, attr) => ({ all, attr, draw: null, drawAttr: null, sig: 0, index: attr, count: 1 / 0 });
+function showView(c) {
+  let w = c.views[+c.far];
+  if (w.sig !== c.sig) {
+    w.sig = c.sig;
+    w.index = w.attr;
+    w.count = 1 / 0;
+    if (!c.structs.every(isShown)) {
+      if (!w.draw) {
+        w.draw = new Uint32Array(w.all.length);
+        w.drawAttr = new BufferAttribute(w.draw, 1);
+      }
+      let n = 0;
+      for (let s of c.structs) {
+        if (!isShown(s)) continue;
+        let part = c.far ? w.all.subarray(s.f0, s.f1) : w.all.subarray(s.i0, s.i1);
+        w.draw.set(part, n);
+        n += part.length;
+      }
+      w.drawAttr.needsUpdate = true;
+      w.index = w.drawAttr;
+      w.count = n;
     }
   }
-  i.drawAttr.needsUpdate = true;
-  i.geo.setIndex(i.drawAttr);
-  i.geo.setDrawRange(0, t);
+  c.geo.setIndex(w.index);
+  c.geo.setDrawRange(0, w.count);
+}
+Object.defineProperty(FX, "far", {
+  get: () => farPin,
+  set: (v) => {
+    farPin = v;
+    farViews(false);
+    requestRender();
+  },
+});
+function farViews(moving) {
+  let reach = (FAR_CELL * canvas.clientHeight * Lo) / (2 * Math.tan(MathUtils.degToRad(camera.fov) / 2) * FAR_PIXELS);
+  for (let c of chunks) {
+    let b = c.geo.boundingSphere,
+      far = farPin ?? (moving && camera.position.distanceTo(b.center) > reach);
+    if (far === c.far) continue;
+    c.far = far;
+    if (!c.empty) showView(c);
+  }
 }
 function updateChunks() {
   chunksDirty = false;
@@ -1872,7 +1908,7 @@ function p2Open(st, cut) {
   let c = st.chunk,
     I = c.all;
   for (let t of cut) I[st.i0 + t + 1] = I[st.i0 + t + 2] = I[st.i0 + t];
-  c.allAttr.needsUpdate = true;
+  c.views[0].attr.needsUpdate = true;
   c.sig = -1;
   c.dirty = true;
   st.meshes[0].geometry.index.needsUpdate = true;
@@ -2114,12 +2150,13 @@ function chunkSpec(i) {
     })),
   };
 }
-function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, index: l, ranges, boxes }) {
+function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, index: l, ranges, boxes, far, farRanges }) {
   let t = layers[i[0].st.sys],
     e = !!c,
     f = new Box3();
   i.forEach(({ st: v }, k) => {
     [v.v0, v.v1, v.i0, v.i1] = ranges[k];
+    [v.f0, v.f1] = farRanges[k];
     v.rev = (v.rev || 0) + 1;
     let b = boxes[k];
     if (b) v.box = new Box3(new Vector3(b[0], b[1], b[2]), new Vector3(b[3], b[4], b[5]));
@@ -2153,9 +2190,8 @@ function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, 
     sys: t.i,
     structs: i.map((v) => v.st),
     all: l,
-    allAttr: _,
-    draw: null,
-    drawAttr: null,
+    views: [chunkView(l, _), chunkView(far, new BufferAttribute(far, 1))],
+    far: false,
     geo: g,
     mesh: p,
     mat: m,
