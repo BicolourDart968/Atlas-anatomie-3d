@@ -1325,7 +1325,7 @@ function updateChunks() {
       t.dirty = false;
     }
     let e = !examState.on && (i || layers[t.sys].xray);
-    t.mesh.visible = !t.empty && !(i && !brainKeep && !isSelectedLayer(t.sys) && t.sys !== 0);
+    t.mesh.visible = !t.empty && (t.open || layers[t.sys].state !== "loading") && !(i && !brainKeep && !isSelectedLayer(t.sys) && t.sys !== 0);
     t.mesh.material = e ? (i && brainKeep ? nearMaterial : xrayMaterial) : masteryKeep ? masteryMat() : t.mat;
     t.mesh.renderOrder = e ? 1 : t.mat.p2ro || 0;
   }
@@ -2174,6 +2174,7 @@ function buildChunk(i) {
     job = assemble(chunkSpec(i));
   while (!(step = job.next()).done);
   chunkFinish(i, step.value);
+  chunks.at(-1).open = true; // see layerReveal
 }
 // Values of an attribute as plain floats, whatever its storage.
 var floats = (a) =>
@@ -2283,6 +2284,118 @@ function chunkFinish(i, { pos: r, place, vx, full, index: l, ranges, boxes, far,
   chunks.push(y);
   if (RECORD) for (let { st: v } of i) v.raw ||= { pos: r.slice(v.v0 * 3, v.v1 * 3), idx: l.slice(v.i0, v.i1).map((x) => x - v.v0), apw: ap && ap.slice(v.v0, v.v1) };
 }
+// The chunks of a file (lists of structures, as chunkSpec takes them) are put together in pieces of about PIECE vertices by all the workers:
+// a phone has two quick cores and six slow ones, and a whole layer used to wait for its one big chunk, given to a slow core. The two sides
+// of the body often share their meshes: they go in the same piece, which opens them once. Each structure is copied to its place in the
+// arrays of its chunk when it comes, so the result does not depend on the order.
+// order: a number per region, the lowest first. apart: the structures of the layers not shown (the veins, when the arteries open: they share
+// files) wait until those shown are complete, which do not need them.
+var PIECE = 10000;
+async function chunksMake(lists, order, apart = false) {
+  let pieces = [],
+    open = new Map(), // the piece being filled, by kind of chunk
+    twins = new Map(),
+    mesh = (x) => x.parts[0].packed || x.parts[0].geometry,
+    items = lists.flatMap((list) => {
+      let c = { list, n: 0, ni: 0, left: list.length, arrays: null, ranges: [], boxes: [], far: [] };
+      return list.map((x, k) => {
+        let it = { x, c, k, v0: c.n, i0: c.ni, n: 0, taken: false };
+        for (let T of x.parts) {
+          it.n += T.packed ? T.packed.n : T.geometry.attributes.position.count;
+          c.ni += T.packed ? T.packed.ni : T.geometry.index.count;
+        }
+        c.n += it.n;
+        if (!twins.has(mesh(x))) twins.set(mesh(x), []);
+        twins.get(mesh(x)).push(it);
+        return it;
+      });
+    });
+  for (let it of items) {
+    let { st } = it.x,
+      kind = st.sys + (st.id === "Linea alba" ? "f" : "");
+    for (let o of it.n > PIECE ? [it] : twins.get(mesh(it.x))) {
+      if (o.taken || o.x.st.sys !== st.sys) continue;
+      let p = open.get(kind);
+      if (!p || p.n >= PIECE) {
+        open.set(kind, (p = { list: [], n: 0, after: Math.min(0.9, order[it.c.list.zone] / 3) }));
+        pieces.push(p);
+      }
+      o.taken = true;
+      p.list.push(o);
+      p.n += o.n;
+    }
+  }
+  let uses = new Map(),
+    buffers = (msg) =>
+      new Set(msg.structs.flatMap((s) => s.parts.flatMap((p) => (p.packed ? [] : [p.position, p.normal, p.index, ...(p.relief ? [p.relief.array] : [])]))).map((a) => a.buffer));
+  for (let p of pieces) {
+    p.msg = chunkSpec(p.list.map((o) => o.x));
+    p.list.forEach((o, k) => (p.msg.structs[k].at = o.v0));
+    p.buffers = [...buffers(p.msg)];
+    for (let b of p.buffers) uses.set(b, (uses.get(b) || 0) + 1);
+  }
+  await Promise.all(
+    pieces.map(async ({ list, n, msg, buffers, after }) => {
+      let layer = layers[list[0].x.st.sys];
+      while (apart && !layer.on && layers.some((l) => l.on && l.state === "loading")) await new Promise((r) => setTimeout(r, 30));
+      // The arrays of the decoder are given to the worker, not copied, unless two pieces share them. The heaviest structures go
+      // first, then the regions by their distance to what the camera looks at.
+      if (n > PIECE * 3) after = Math.min(after, 0);
+      let { out } = await ouvriers.run("assemble", msg, { rank: () => (layer.on ? 0 : 1) + after, transfer: buffers.filter((b) => uses.get(b) === 1) });
+      list.forEach((o, k) => chunkPlace(o, out, k));
+    }),
+  );
+}
+// Structure k of a piece goes to its chunk (o.c), which is finished with its last one.
+function chunkPlace({ c, k: at, v0, i0 }, out, k) {
+  let [a, b, d, e] = out.ranges[k],
+    n = out.pos.length / 3,
+    // The arrays of the piece: metres and compact vertices, then those of chunk.full where it is kept (keep in chunkSpec, the same for all the pieces).
+    from = { pos: out.pos, place: out.place, vx: out.vx, ...out.full };
+  c.arrays ||= Object.fromEntries(Object.entries(from).map(([x, A]) => [x, new A.constructor((c.n * A.length) / n)]));
+  c.index ||= new Uint32Array(c.ni);
+  for (let x in from) {
+    let size = from[x].length / n;
+    c.arrays[x].set(from[x].subarray(a * size, b * size), v0 * size);
+  }
+  c.index.set(out.index.subarray(d, e), i0);
+  c.ranges[at] = [v0, v0 + b - a, i0, i0 + e - d];
+  c.boxes[at] = out.boxes[k];
+  c.far[at] = out.far.subarray(...out.farRanges[k]);
+  if (--c.left) return;
+  let far = new Uint32Array(c.far.reduce((s, x) => s + x.length, 0)),
+    f = 0,
+    farRanges = c.far.map((x) => (far.set(x, f), [f, (f += x.length)]));
+  let { pos, place, vx, ...full } = c.arrays;
+  chunkFinish(c.list, { pos, place, vx, full: out.full ? full : null, index: c.index, ranges: c.ranges, boxes: c.boxes, far, farRanges });
+  c.arrays = c.index = c.far = null;
+  let made = chunks.at(-1);
+  made.zone = c.list.zone;
+  made.mesh.visible = false; // until updateChunks, asked for by layerReveal or by the end of the layer
+  zoneCount(c.list, -1);
+  layerReveal(layers[c.list[0].st.sys]);
+}
+// ---- A layer opened by a tap appears region by region (bodyZone), each when all its chunks are there, those near what the camera looks at
+// first. Its state is still "loading": nothing can be picked or counted on before the end, as before. Only with the corrections already
+// made (layer.ready), once its shaders and its textures are there (layer.look), and never for the modes, which choose what they show.
+var ZONES = [[0, 1.6], [0.35, 1.05], [-0.35, 1.05], [0.12, 0.45], [-0.12, 0.45], [0, 1.27], [0, 0.98]], // about the middle of each
+  zoneLeft = new Map(), // chunks still to come, by layer and region
+  listed = new Map(), // files whose chunks are counted there; true: the layers of the file are complete each on its own (apart)
+  zoneCount = (list, by) => {
+    let { sys } = list[0].st;
+    for (let k of [sys + ":" + list.zone, sys]) zoneLeft.set(k, (zoneLeft.get(k) || 0) + by);
+  };
+// Every chunk of the layer is there, whatever the other layers of its files still lack: loadLayer goes on (layer.whole).
+function layerReveal(layer) {
+  if (layer.whole && !zoneLeft.get(layer.i) && layer.files.every((f) => listed.get(f))) layer.whole();
+  if (layer.state !== "loading" || !layer.on || !layer.gradual || !layer.look || examState.on) return;
+  if ((READY.test(layer.key) && !layer.ready) || !layer.files.every((f) => listed.has(f))) return;
+  for (let c of chunks)
+    if (c.sys === layer.i && !c.open && !zoneLeft.get(c.sys + ":" + c.zone)) {
+      c.open = layer.group.visible = chunksDirty = true;
+      requestRender();
+    }
+}
 var LS = new Box3(),
   SLICE = 10,
   yieldMain = () => (window.scheduler && scheduler.yield ? scheduler.yield() : new Promise((r) => setTimeout(r)));
@@ -2295,36 +2408,27 @@ async function ingestModel(i, file) {
   let t = new Map();
   for (let { id, parts: s } of i) {
     let n = structById.get(id);
-    if (!n || !s.length) continue;
+    if (!n || !s.length || n.chunk) continue; // chunk: made before a failure of the same file
     n.box = new Box3();
     for (let o of s) n.box.union(LS.copy(o.box).applyMatrix4(o.matrixWorld));
-    let r = n.sys + ":" + bodyZone(n.box.getCenter(bi)) + (n.id === "Linea alba" ? "f" : "");
-    if (!t.has(r)) t.set(r, []);
+    let zone = bodyZone(n.box.getCenter(bi)),
+      r = n.sys + ":" + zone + (n.id === "Linea alba" ? "f" : "");
+    if (!t.has(r)) t.set(r, Object.assign([], { zone }));
     t.get(r).push({
       st: n,
       parts: s,
     });
   }
-  // The arrays of the decoder are given to the worker, not copied, unless two meshes share them.
-  await Promise.all(layers.filter((l) => l.files.includes(file)).map(readyLoad));
-  let uses = new Map(),
-    list = [...t.values()].map((e) => ({ e, msg: chunkSpec(e) })),
-    arrays = (msg) => msg.structs.flatMap((s) => s.parts.flatMap((p) => p.packed ? [] : [p.position, p.normal, p.index, ...(p.relief ? [p.relief.array] : [])]));
-  for (let { msg } of list) for (let a of arrays(msg)) uses.set(a.buffer, (uses.get(a.buffer) || 0) + 1);
-  let rank = () => (shown() ? 0 : 1),
-    made = await Promise.all(
-      list.map(({ msg }) =>
-        ouvriers.run("assemble", msg, { rank, transfer: [...new Set(arrays(msg).map((a) => a.buffer))].filter((b) => uses.get(b) === 1) }),
-      ),
-    ),
-    t0 = performance.now();
-  for (let [k, { out }] of made.entries()) {
-    chunkFinish(list[k].e, out);
-    if (performance.now() - t0 > SLICE) {
-      await yieldMain();
-      t0 = performance.now();
-    }
-  }
+  let lists = [...t.values()],
+    order = ZONES.map(([x, y]) => Math.hypot(x - controls.target.x, y - controls.target.y));
+  lists.sort((a, b) => order[a.zone] - order[b.zone]);
+  for (let L of lists) zoneCount(L, 1);
+  let users = layers.filter((l) => l.files.includes(file));
+  await Promise.all(users.map(readyLoad));
+  let apart = !COMPUTE && users.every((l) => l.ready || !READY.test(l.key));
+  listed.set(file, apart);
+  users.forEach(layerReveal);
+  await chunksMake(lists, order, apart);
   loadFixMuscles();
   chunksDirty = true;
   requestRender();
@@ -2374,10 +2478,15 @@ function readyLoad(layer) {
     .catch((e) => console.warn("Corrections à calculer : " + layer.key, e)));
 }
 // The meshes given whole: sheets that no model has, and structures that a fix lengthens.
-function readyBuild(layer) {
+async function readyBuild(layer) {
+  let t = performance.now();
   for (let [i, p] of layer.ready || []) {
     let st = structures[i];
     if (!(p.what & 8) || st.full) continue;
+    if (performance.now() - t > SLICE) {
+      await yieldMain();
+      t = performance.now();
+    }
     let m = { pos: new Float32Array(p.n * 3), idx: new Uint32Array(p.ni) },
       nor = new Int16Array(p.n * 3);
     moteur.applyPatch(p, m.idx, 0, m.pos, null, 0, nor);
@@ -2396,7 +2505,7 @@ var Rc = {},
 // ---- Model files, as the structures ingestModel takes: a part has material (name, color), box, matrixWorld, and geometry or packed.
 // - packedParts: data/modeles, the light quality, still packed (the workers open it, see mesh in moteur.c). The same geometry as Draco gives, to
 //   the bit, for a tenth of its time. ?draco in the URL reads the glTF files instead, to compare.
-// - sceneParts: a glTF scene, for the detailed quality and the files of data/.
+// - sceneParts: a glTF scene, for the detailed quality.
 var PACKED = isLite && !/[?&]draco(&|$)/.test(location.search);
 function packedParts(buffer) {
   let { materials, nodes, meshes } = readModel(buffer),
@@ -2426,8 +2535,8 @@ function sceneParts(scene) {
   return list;
 }
 function loadModelFile(i, t) {
-  if (!Rc[i] && PACKED && !atlasIndex.files[i].includes("/"))
-    Rc[i] = fetch("data/modeles/" + atlasIndex.files[i].replace(".glb", ".bin"))
+  if (!Rc[i] && PACKED)
+    Rc[i] = fetch("data/modeles/" + atlasIndex.files[i].replace(/^.*\//, "").replace(".glb", ".bin"))
       .then((r) => {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.arrayBuffer();
@@ -2484,20 +2593,29 @@ function loadLayer(i) {
     };
   n(0.03);
   i.promise = Promise.all([
-    shaderWarmLayer(i.key).then(() => startMark("shaders")),
-    i.key === "muscular" && fibDraw(),
+    addedMake(i),
+    Promise.all([shaderWarmLayer(i.key).then(() => startMark("shaders")), i.key === "muscular" && fibDraw()]).then(() => {
+      i.look = true;
+      layerReveal(i);
+    }),
     readyLoad(i).then(() => (i.ready || !READY.test(i.key) ? null : coursesLoad())),
-    ...i.files.map((s, r) =>
-      loadModelFile(s, (o) => {
-        e[r] = o.loaded;
-        n((e.reduce((a, c) => a + c, 0) / t) * 0.9);
-      }),
-    ),
+    Promise.race([
+      new Promise((ok) => (i.whole = ok)),
+      Promise.all(
+        i.files.map((s, r) =>
+          loadModelFile(s, (o) => {
+            e[r] = o.loaded;
+            n((e.reduce((a, c) => a + c, 0) / t) * 0.9);
+          }),
+        ),
+      ),
+    ]),
   ])
+    .then(() => addedBuild(i))
+    .then(() => readyBuild(i))
     .then(() => {
-      addedBuild(i);
-      readyBuild(i);
       i.state = "on";
+      chunksDirty = true;
       for (let l of layers) l.failed = false; // the network is back
       // Once per layer, not per file: with only some of the tendons known, the weights (and their time) were for nothing. Asked for before
       // the fixes, which wait for the round to have read the muscles (fixPump).
@@ -2520,6 +2638,7 @@ function loadLayer(i) {
         (i.promise = null),
         (i.on = false),
         (i.input.checked = false),
+        (i.group.visible = false),
         n(0),
         (i.failed = true),
         p4All(), // the courses of the other layers were waiting for this one
@@ -2527,10 +2646,13 @@ function loadLayer(i) {
         s
       );
     });
+  layerReveal(i); // its files may be there already
   return i.promise;
 }
-async function setLayer(i, t) {
+// gradual: asked for by a tap, the layer may appear region by region (layerReveal).
+async function setLayer(i, t, gradual = false) {
   i.on = t;
+  i.gradual = gradual;
   i.input.checked = t;
   if (t) await loadLayer(i);
   if (t) bvWarm();
@@ -2566,38 +2688,54 @@ async function addedMerge() {
     console.error("Ajouts", e);
   }
 }
-function addedBuild(layer) {
-  if (!added) return;
-  let zones = new Map();
-  for (let st of layer.structs) {
-    let x = added.list.get(st.i);
-    if (!x || st.chunk) continue;
-    try {
-      let m = added.buildMesh(x.a, x.side, isLite),
-        g = new BufferGeometry();
-      g.setAttribute("position", new BufferAttribute(m.pos, 3));
-      g.setAttribute("normal", new BufferAttribute(m.nor, 3));
-      g.setIndex(new BufferAttribute(m.idx, 1));
-      g.computeBoundingBox();
-      st.box = g.boundingBox;
-      let zone = bodyZone(st.box.getCenter(new Vector3()));
-      if (!zones.has(zone)) zones.set(zone, []);
-      zones.get(zone).push({ st, m, parts: [new Mesh(g, { name: x.a.id, color: addedColor(x.a, layer) })] });
-    } catch (e) {
-      console.error("Ajout " + st.id, e);
+// Their meshes are made while the files of the layer are on their way and in the workers; the rest, which needs the colours of the other
+// structures of the layer, comes last (addedBuild), in the workers too.
+function addedMake(layer) {
+  return (layer.addedP ||= (async () => {
+    let list = [],
+      t = performance.now();
+    for (let st of added ? layer.structs : []) {
+      let x = added.list.get(st.i);
+      if (!x) continue;
+      if (performance.now() - t > SLICE) {
+        await yieldMain();
+        t = performance.now();
+      }
+      try {
+        list.push({ st, a: x.a, m: added.buildMesh(x.a, x.side, isLite) });
+      } catch (e) {
+        console.error("Ajout " + st.id, e);
+      }
     }
+    return list;
+  })());
+}
+async function addedBuild(layer) {
+  let zones = new Map(),
+    list = (await addedMake(layer)).filter(({ st }) => !st.chunk);
+  layer.addedP = null;
+  for (let { st, a, m } of list) {
+    let g = new BufferGeometry();
+    g.setAttribute("position", new BufferAttribute(m.pos, 3));
+    g.setAttribute("normal", new BufferAttribute(m.nor, 3));
+    g.setIndex(new BufferAttribute(m.idx, 1));
+    g.computeBoundingBox();
+    st.box = g.boundingBox;
+    let zone = bodyZone(st.box.getCenter(new Vector3()));
+    if (!zones.has(zone)) zones.set(zone, Object.assign([], { zone }));
+    zones.get(zone).push({ st, parts: [new Mesh(g, { name: a.id, color: addedColor(a, layer) })] });
   }
-  for (let L of zones.values()) {
-    buildChunk(L);
-    // The fibres and tendons of an added muscle are known: they replace what buildChunk guessed from the shape.
-    for (let { st, m } of L) {
-      if (st.chunk.mat !== materials.muscle) continue;
-      let own = patchOf(st, 2) ? { fib: m.fib } : { fib: m.fib, apw: m.apw },
-        { full } = st.chunk;
-      chunkWrite(st.chunk, st.v0, st.v1, own, 0);
-      if (full) for (let k of Object.keys(own)) full[k].set(own[k], st.v0 * (k === "fib" ? 4 : 1));
-      if (RECORD) st.raw.apw = Float32Array.from(m.apw);
-    }
+  if (!list.length) return;
+  for (let L of zones.values()) zoneCount(L, 1);
+  await chunksMake([...zones.values()], ZONES.map(() => -1));
+  // The fibres and tendons of an added muscle are known: they replace what the assembly guessed from the shape.
+  for (let { st, m } of list) {
+    if (st.chunk.mat !== materials.muscle) continue;
+    let own = patchOf(st, 2) ? { fib: m.fib } : { fib: m.fib, apw: m.apw },
+      { full } = st.chunk;
+    chunkWrite(st.chunk, st.v0, st.v1, own, 0);
+    if (full) for (let k of Object.keys(own)) full[k].set(own[k], st.v0 * (k === "fib" ? 4 : 1));
+    if (RECORD) st.raw.apw = Float32Array.from(m.apw);
   }
   chunksDirty = true;
 }
@@ -2683,7 +2821,7 @@ async function selectStructure(i, t = {}) {
   if (!e.on || e.state !== "on") {
     toast(`Chargement : ${e.fr}\u2026`, 6e4);
     try {
-      await setLayer(e, true);
+      await setLayer(e, true, true);
     } finally {
       toast("");
     }
@@ -3539,7 +3677,7 @@ function buildLayerList() {
     a.onchange = () => {
       let v = a.checked;
       if (v) leaveBrain();
-      setLayer(t, v).catch(() => {});
+      setLayer(t, v, true).catch(() => {});
     };
     t.input = a;
     t.bar = createEl("span", "bar");
@@ -3640,7 +3778,15 @@ function renderSearch() {
 
 // ---- Wiring of the buttons of index.html.
 function wireUi() {
-  $("#btnLayers").onclick = () => toggleOverlay("#layers", "#btnLayers");
+  $("#btnLayers").onclick = () => {
+    toggleOverlay("#layers", "#btnLayers");
+    // A layer is likely to be asked for next: the workers (stopped when they rest) and its shaders are made ready while the list is read.
+    if (!$("#layers").hidden && layers[0]?.state === "on")
+      setTimeout(() => {
+        ouvriers.warm(1 / 0);
+        for (let k of ["muscular", "arteries"]) shaderWarmLayer(k);
+      }, 100);
+  };
   $("#btnQuiz").onclick = () => toggleOverlay("#quizMenu", "#btnQuiz");
   let i = $("#q"),
     t = () => {
@@ -7450,7 +7596,7 @@ async function main() {
     S: structures,
     SYS: layers,
     select: selectStructure,
-    setSystem: setLayer,
+    setSystem: (l, on) => setLayer(l, on, true),
     startQuiz: startQuiz,
     quiz: quizState,
     review: review,
