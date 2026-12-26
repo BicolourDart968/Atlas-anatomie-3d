@@ -130,7 +130,7 @@ node outils/geometrie.mjs <nom> [--detaille]                   # géométrie fin
 node outils/geometrie.mjs --compare avant apres                # doit dire « identique » après une optimisation
 ```
 
-Règles tenues par le code : assemblage, corrections et tendons se font dans les workers (`ouvriers.js`), la page rend la main toutes les 10 ms (`ingestModel`) ; corrections et poids des tendons partent une fois la couche complète, donc le résultat ne dépend pas de l'ordre d'arrivée des fichiers d'une couche (celui des couches compte encore pour 14 structures, dont le nerf fibulaire superficiel) ; les arbres de toucher (`bvWarm`) ne sont faits que pour les couches affichées ; les shaders sont demandés avant leur première image (`shaderWarm`) : un nouveau `#define` ou plan de coupe doit y être ajouté.
+Règles tenues par le code : assemblage, corrections et tendons se font dans les workers (`ouvriers.js`), la page rend la main toutes les 10 ms (`ingestModel`) ; corrections et poids des tendons partent une fois la couche complète, donc le résultat ne dépend pas de l'ordre d'arrivée des fichiers d'une couche, ni de celui des couches (`p4All` : corrections, puis trajets, puis fascias) ; les arbres de toucher (`bvWarm`) ne sont faits que pour les couches affichées ; les shaders sont demandés avant leur première image (`shaderWarm`) : un nouveau `#define` ou plan de coupe doit y être ajouté.
 
 Mouvements :
 

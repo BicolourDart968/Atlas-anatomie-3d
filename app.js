@@ -1457,7 +1457,8 @@ function p4Move(st, N, sg) {
   p1Done(st);
 }
 function p4All() {
-  if (!P4 || p1Busy || p1Q.length) return;
+  // Always in this order, whatever the layer that came first: phase 1, these courses, then the fascias, which lean on both.
+  if (!P4 || p1Busy || p1Q.length || layers.some((s) => s.state === "loading")) return;
   let batch = [],
     size = 0,
     flush = () => {
@@ -1486,16 +1487,22 @@ function p4All() {
       st.p4 = st.chunk;
     }
   flush();
+  if (!p1Q.length)
+    for (let sd of ["l", "r"]) {
+      let S = (k) => structById.get(k + "." + sd) || structById.get(k);
+      applyPhase2FasciaFixes(sd, S, (k) => p1Part(S(k)));
+    }
   fixStart();
 }
-if (!/[?&]brut(&|$)/.test(location.search))
+if (/[?&]brut(&|$)/.test(location.search)) P4 = {};
+else
   Promise.all(["trajets", ...(/[?&]avant-os(&|$)/.test(location.search) ? [] : ["hors-os"])].map((f) => fetch("data/" + f + ".json").then((r) => (r.ok ? r.json() : {}))))
     .then((J) => {
       for (let j of J) for (let k in j) j[k] = Float32Array.from(j[k], (v) => v / 1e4);
       [P4, P5 = {}] = J;
-      applyPhase1AnatomicalFixes();
     })
-    .catch(() => {}); // 2. Abdominal wall: aponeurotic weight 0..1 per vertex (the muscle shader sharpens it with the fibre noise into pearly ivory), fleshy parts left as they are. Landmarks from the real geometry: the
+    .catch(() => (P4 = {}))
+    .then(() => applyPhase1AnatomicalFixes()); // 2. Abdominal wall: aponeurotic weight 0..1 per vertex (the muscle shader sharpens it with the fibre noise into pearly ivory), fleshy parts left as they are. Landmarks from the real geometry: the
 // linea semilunaris is the lateral border of rectus abdominis (per height), the anterior superior iliac spine is the bony landmark.
 // Transversus and internal oblique turn aponeurotic at the linea semilunaris. External oblique: its fleshy fibres end on a line from the
 // top of the linea semilunaris (9th costal cartilage) to the ASIS, and none run in front of / below the ASIS (inguinal ligament,
@@ -1642,7 +1649,8 @@ function fixPump() {
     ouvriers.forget();
     return p4All();
   }
-  if (layers.some((s) => s.state === "loading")) {
+  // Nor while a round of tendon weights is to come: it reads the muscles as they are before the fixes.
+  if (twAgain || layers.some((s) => s.state === "loading")) {
     fixWait ||= setTimeout(() => ((fixWait = 0), fixPump()), 60);
     return;
   }
@@ -1722,12 +1730,15 @@ function applyPhase1AnatomicalFixes() {
       let st = S(id);
       if (!st || !st.chunk || st.p1a === st.chunk) continue;
       let g = st.chunk.geo.attributes;
-      p1Apo(p1Part(st), p1Part(ra), hip.p, id === P1_APO[0], g.apw.array);
-      {
-        let w = g.apw.array.slice(st.v0, st.v1);
-        moteur.smoothWeights(w, st.v0, st.chunk.all, st.i0, st.i1, 10);
-        g.apw.array.set(w, st.v0);
-      }
+      // Written in the weights that come before any tendon (see tendonRounds), then in those shown.
+      let A = g.apw.array,
+        base = (st.chunk.apwBase ||= A.slice()),
+        fb = st.chunk.fb;
+      p1Apo(p1Part(st), p1Part(ra), hip.p, id === P1_APO[0], base);
+      let w = base.slice(st.v0, st.v1);
+      moteur.smoothWeights(w, st.v0, st.chunk.all, st.i0, st.i1, 10);
+      base.set(w, st.v0);
+      for (let k = st.v0; k < st.v1; k++) if (!fb || !fb[k]) A[k] = Math.max(A[k], base[k]);
       g.apw.needsUpdate = true;
       st.p1a = st.chunk;
       p1Log.push({
@@ -1735,10 +1746,6 @@ function applyPhase1AnatomicalFixes() {
         apo: 1,
       });
     }
-  }
-  for (let sd of ["l", "r"]) {
-    let S = (k) => structById.get(k + "." + sd) || structById.get(k);
-    applyPhase2FasciaFixes(sd, S, (k) => p1Part(S(k)));
   }
   if (p1Q.length) fixStart();
   else p4All();
@@ -2091,13 +2098,17 @@ function applyTendonWeights() {
 }
 async function tendonRounds() {
   let cs = chunks.filter((c) => c.fb),
+    known = twV,
     q = [];
   for (let c of cs) {
     if (twC.includes(c)) continue;
     twC.push(c);
     c.twD = new Float32Array(c.fb.length).fill(1);
+    c.apwBase ||= c.geo.attributes.apw.array.slice();
     if (c.fb.includes(1)) twV++;
   }
+  // New tendons: every distance is found again, since the flesh may have a nearer tendon than the one it told before.
+  if (twV !== known) for (let c of twC) c.twD.fill(1);
   for (let c of cs) for (let st of c.structs) if (st.twC !== c || st.twV !== twV) q.push({ st, c });
   if (!q.length) return;
   let v = twV,
@@ -2126,11 +2137,14 @@ async function tendonRounds() {
   let shared = [{ key: "grid" + ++twRound, kind: "grid", data: () => ({ P, C, V, D }) }],
     rank = () => 3;
   q.sort((a, b) => b.st.v1 - b.st.v0 - (a.st.v1 - a.st.v0));
+  // Everything is copied now, before the first wait: the fixes move the same structures meanwhile.
   await Promise.all(
     q.map(async (x, id) => {
       let { st, c } = x,
         pos = c.pos.slice(st.v0 * 3, st.v1 * 3),
         fb = c.fb.slice(st.v0, st.v1);
+      x.normal = c.geo.attributes.normal.array.slice(st.v0 * 3, st.v1 * 3);
+      x.index = c.all.slice(st.i0, st.i1);
       x.on = (await ouvriers.run("flesh", { id, chunk: twC.indexOf(c), v0: st.v0, pos, fb }, { shared, rank, transfer: [pos.buffer, fb.buffer] })).worker;
     }),
   );
@@ -2141,14 +2155,15 @@ async function tendonRounds() {
   // Welded by position (a mesh with both flesh and tendon; key = the three coordinates in tenths of a millimetre), the 0.4 mm lift of the
   // fibrous vertices taken back first; 6 passes: the ramp spans two rings of triangles on each side.
   await Promise.all(
-    q.map(async ({ st, c, on }, id) => {
-      let { apw, normal } = c.geo.attributes,
+    q.map(async ({ st, c, on, normal, index }, id) => {
+      let { apw } = c.geo.attributes,
         dist = c.twD.subarray(st.v0, st.v1).filter((_, j) => c.fb[st.v0 + j]),
-        msg = { id, dist, normal: normal.array.slice(st.v0 * 3, st.v1 * 3), index: c.all.slice(st.i0, st.i1), v0: st.v0, apw: new Float32Array(st.v1 - st.v0) },
+        msg = { id, dist, normal, index, v0: st.v0, apw: new Float32Array(st.v1 - st.v0) },
         { out } = await ouvriers.run("blend", msg, { on, rank, transfer: [msg.normal.buffer, msg.index.buffer, msg.apw.buffer] });
       if (st.chunk !== c) return;
-      // Merged with the weights as they stand now: those of the aponeuroses (p1Apo) may have come while the worker was busy.
-      for (let j = 0, k = st.v0, A = apw.array; j < out.length; j++, k++) if (c.fb[k] || out[j] > A[k]) A[k] = out[j];
+      // On top of what was there before any tendon (the aponeuroses of p1Apo, which may have come while the worker was busy): the result does
+      // not depend on the rounds already made.
+      for (let j = 0, k = st.v0, A = apw.array; j < out.length; j++, k++) A[k] = c.fb[k] ? out[j] : Math.max(c.apwBase[k], out[j]);
       st.twC = c;
       st.twV = v;
     }),
@@ -2398,16 +2413,17 @@ function loadLayer(i) {
     .then(() => {
       addedBuild(i);
       i.state = "on";
-      try {
-        applyPhase1AnatomicalFixes();
-      } catch (e) {
-        console.error("Phase 1", e);
-      }
-      // Once per layer, not per file: with only some of the tendons known, the weights (and their time) were for nothing.
+      // Once per layer, not per file: with only some of the tendons known, the weights (and their time) were for nothing. Asked for before
+      // the fixes, which wait for the round to have read the muscles (fixPump).
       try {
         applyTendonWeights();
       } catch (e) {
         console.error("Tendon weights", e);
+      }
+      try {
+        applyPhase1AnatomicalFixes();
+      } catch (e) {
+        console.error("Phase 1", e);
       }
       n(0);
       requestRender();
@@ -2419,6 +2435,7 @@ function loadLayer(i) {
         (i.on = false),
         (i.input.checked = false),
         n(0),
+        applyPhase1AnatomicalFixes(), // those of the other layers were waiting for this one
         toast(`Le chargement de \xAB ${i.fr} \xBB a \xE9chou\xE9. V\xE9rifiez la connexion puis r\xE9essayez.`),
         s
       );
