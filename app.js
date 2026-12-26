@@ -2499,6 +2499,7 @@ async function setLayer(i, t) {
   if (t) bvWarm();
   i.group.visible = i.on && !examState.on;
   if (!i.on && isSelectedLayer(i.i)) deselect();
+  lobeSync();
   requestRender();
 }
 
@@ -4571,7 +4572,7 @@ function askFiche(P, f) {
 var brainKeep = null,
   brainSaved = null;
 function frameBrain(dir) {
-  let b = unionBoxes([...brainKeep]);
+  let b = unionBoxes([...(brainKeep || groupMembers(atlasIndex.groups.findIndex((g) => names[g[0]][0] === "Brain")).filter((s) => s.chunk))]);
   if (b.isEmpty()) return;
   let s = b.getBoundingSphere(new Sphere());
   flyTo(s.center, s.radius * 0.9, (dir || new Vector3(1, 0.2, 0.5)).normalize());
@@ -4619,7 +4620,8 @@ async function toggleBrain() {
     frameBrain();
   }
 }
-// ---- Lobes (#tLobes, brain mode only): takes away or puts back at once a whole hemisphere, or one lobe of one side, never gyrus by
+// ---- Lobes (#tLobes, in brain mode, or whenever the nervous layer is shown among the others; there, « Ouvrir le crâne » takes away what
+// covers the brain: the bones of the vault with their muscles, insertions and regions, the base stays): takes away or puts back at once a whole hemisphere, or one lobe of one side, never gyrus by
 // gyrus. LOBES: [key, French name, group in the index]. A sulcus between two lobes goes with either; the telencephalic white matter (a
 // hemisphere-shaped shell that hides everything deep) goes with the first lobe of its side. The hippocampus, in the limbic lobe of the
 // model, is deep and stays. Undoable like any hiding; the buttons read what is hidden, so dissection and « tout réafficher » keep them right.
@@ -4675,9 +4677,30 @@ function lobeSet(ks, sides, on) {
   if (on) showStructures(out);
   else hideStructures(out);
 }
+function lobeReady() {
+  let nv = layers.find((r) => r.key === "nervous");
+  return !!brainKeep || (!!nv && nv.on && nv.state === "on" && !quizState.on && !examState.on && !motion.on && !masteryKeep);
+}
+var skullParts = null;
+function skullList() {
+  if (skullParts) return skullParts;
+  let group = (en) => groupMembers(atlasIndex.groups.findIndex((e) => names[e[0]][0] === en));
+  return (skullParts = [
+    ...structures.filter((s) => /^(Frontal|Parietal|Occipital|Temporal) bone(\.[lr])?$/.test(s.id) || /^(Temporalis muscle|Temporal fascia)\b/.test(names[s.n][0])),
+    ...group("Bones of cranium").filter((s) => layers[s.sys].key === "insertions"),
+    ...group("Epicranius muscle"),
+    ...group("Regions of epicranium"),
+  ]);
+}
 function lobeSync() {
-  $("#tLobes").hidden = $("#tStudy").hidden = !brainKeep;
-  if (!brainKeep) return void ($("#lobeMenu").hidden = $("#studyMenu").hidden = true);
+  let ready = lobeReady();
+  $("#tLobes").hidden = !ready;
+  $("#tStudy").hidden = !brainKeep;
+  if (!brainKeep) $("#studyMenu").hidden = true;
+  if (!ready) return void ($("#lobeMenu").hidden = true);
+  let bones = layers.find((r) => r.key === "skeletal");
+  $("#lobeSkull").hidden = !!brainKeep || !bones.on;
+  $("#lobeSkull").setAttribute("aria-pressed", skullList().every((s) => s.hidden || layers[s.sys] !== bones));
   let any = false;
   for (let b of document.querySelectorAll("#lobeGrid button")) {
     let on = [...b.dataset.l].some((k) => lobeIn(k, +b.dataset.side));
@@ -4701,6 +4724,11 @@ function lobeMenuBuild() {
       $("#lobeGrid").append(b);
     }
   }
+  $("#lobeSkull").onclick = () => {
+    if ($("#lobeSkull").getAttribute("aria-pressed") === "true") return showStructures(skullList());
+    hideStructures(skullList());
+    frameBrain();
+  };
   $("#lobeDeep").onclick = () => {
     let on = $("#lobeDeep").getAttribute("aria-pressed") === "true";
     lobeSet(LOBE_ALL, [1, 2], on);

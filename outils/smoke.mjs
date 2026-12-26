@@ -197,6 +197,17 @@ async function run(dir) {
     if (!(await page.$('#sheetBody .link:text-is("Thalamus")'))) errors.push(`${name}: la coupe CF3 ne traverse pas le thalamus`);
     await page.click("#tBrain");
     await shot("8-retour");
+    // Lobes avec le corps entier : crâne ouvert, un lobe retiré, puis tout remis.
+    await page.evaluate(() => window.atlas.setSystem(window.atlas.SYS.find((s) => s.key === "nervous"), true));
+    await page.click("#tLobes");
+    await page.click("#lobeSkull");
+    await page.click('#lobeGrid [data-l="F"][data-side="1"]');
+    await shot("8-lobes-corps-entier");
+    if (await page.evaluate(() => { const s = (i) => window.atlas.S.find((x) => x.id === i).hidden; return !s("Superior frontal gyrus.l") || s("Superior frontal gyrus.r") || !s("Frontal bone") || s("Sphenoid bone"); })) errors.push(`${name}: « Lobes » avec le corps entier n'a pas retiré la voûte et le lobe frontal gauche`);
+    await page.click('#lobeGrid [data-l="F"][data-side="1"]');
+    await page.click("#lobeSkull");
+    await page.click("#tLobes");
+    await page.evaluate(() => window.atlas.setSystem(window.atlas.SYS.find((s) => s.key === "nervous"), false));
 
     // Mode Mouvement, s'il existe : chaque mouvement à 0, 50 et 100 % de sa chronologie, la carte d'un muscle, le temps d'image en lecture.
     if (await page.$("#mMotion")) {

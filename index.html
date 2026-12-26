@@ -186,8 +186,8 @@ body[data-mode="exam"] #btnLayers { display: none; }
 .menu button:active { background: var(--raised); }
 /* Lobes : une ligne par lobe, un bouton par côté (plein = en place, barré = retiré). */
 #lobeMenu { top: auto; left: 8px; right: 8px; bottom: 8px; z-index: 6; }
-#lobeMenu #lobeDeep { justify-content: center; font-weight: 600; border: 1px solid var(--line-2); }
-#lobeDeep[aria-pressed="true"] { background: var(--accent); color: #fff; }
+#lobeMenu #lobeDeep, #lobeMenu #lobeSkull:not([hidden]) { justify-content: center; font-weight: 600; border: 1px solid var(--line-2); }
+#lobeDeep[aria-pressed="true"], #lobeSkull[aria-pressed="true"] { background: var(--accent); color: #fff; }
 #lobeGrid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); grid-auto-columns: 1fr; gap: 4px; align-items: center; }
 #lobeGrid span { font-size: 11px; text-align: center; }
 #lobeGrid span:first-child { font-weight: 700; }
@@ -682,6 +682,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
     </div>
   </div>
   <div id="lobeMenu" class="menu" hidden role="group" aria-label="Lobes du cerveau">
+    <button id="lobeSkull" hidden aria-pressed="false" title="Retirer les os de la voûte du crâne, avec leurs muscles, pour voir le cerveau en place. Touchez de nouveau pour le refermer">Ouvrir le crâne</button>
     <button id="lobeDeep" aria-pressed="false" title="Retirer d'un coup le cortex et la substance blanche des deux hémisphères : restent le limen cérébri, le tronc cérébral et le cervelet">Limen cérébri seul</button>
     <h3>Hémisphère entier ou lobe</h3>
     <div id="lobeGrid"></div>
