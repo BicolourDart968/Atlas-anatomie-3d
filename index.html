@@ -377,6 +377,17 @@ button.link { min-height: 30px; }
   text-decoration-color: var(--accent); text-underline-offset: 3px; cursor: pointer; }
 #sheetBody dl.rap { grid-template-columns: minmax(84px, auto) 1fr; line-height: 1.45; }
 #sheetBody .en { color: var(--text-3); font-size: 12px; margin-top: 8px; }
+/* Coupes frontales : ce qui se voit ou non, et le tableau des trois coupes. */
+.vislist { list-style: none; margin: 0; padding: 0; }
+.vislist li { display: flex; gap: 9px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.vislist li:last-child { border-bottom: 0; }
+.vislist p { margin: 2px 0 0; color: var(--text-2); font-size: 13.5px; }
+.vislist small { color: var(--text-3); font-size: 12px; }
+.vis { color: var(--ok); font-weight: 700; }
+.vis.no { color: var(--bad); }
+.viscmp { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.viscmp th, .viscmp td { padding: 5px 4px; border-bottom: 1px solid var(--line); text-align: center; }
+.viscmp th:first-child, .viscmp td:first-child { text-align: left; }
 /* Texte Wikipédia replié, avec l'allure d'un titre de rubrique. */
 .wiki { margin-top: 14px; border-top: 1px solid var(--line); }
 .wiki summary { padding: 12px 0; cursor: pointer; color: var(--text-2); font-size: 13.5px; }

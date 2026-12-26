@@ -4917,7 +4917,53 @@ async function studyCut(c) {
   updateChunks();
   let o = studyHead(`${c.fr} : ${c.titre}`, "Cours 7 · synthèse corrigée", "Coupes du cerveau");
   o.append(createEl("p", "", c.txt), createEl("p", "en", "Touchez la coupe pour nommer une structure ; faites glisser le curseur pour déplacer le plan."));
+  if (c.bilan != null) cutSummary(o, c.bilan);
   studyList(o, "Structures coupées", [...new Map(cut.list.map((s) => [s.n, s])).values()]);
+  $("#sheet").scrollTop = 0;
+}
+// What the three frontal sections of neuro.bilan show or miss: {title: [[French name, English name or "@group", [seen, where] per section]…]}. A row
+// is « visible » when the section crosses it; outils/coupes-qcm.mjs checks each row against the model.
+function studyLinkTo(en) {
+  if (en[0] !== "@") return structureLink(en, 1);
+  let g = atlasIndex.groups.findIndex((x) => names[x[0]][0] === en.slice(1)),
+    b = createEl("button", "", displayName(atlasIndex.groups[g][0]));
+  b.onclick = () => selectGroup(g, { focus: true });
+  return b;
+}
+var cutMark = (seen) => createEl("span", seen ? "vis" : "vis no", seen ? "✓" : "✗");
+function cutSummary(o, k) {
+  for (let [title, rows] of Object.entries(neuro.bilan)) {
+    let list = createEl("ul", "vislist");
+    for (let [fr, en, ...per] of rows) {
+      let [seen, where] = per[k],
+        li = createEl("li"),
+        name = studyLinkTo(en),
+        txt = createEl("div");
+      name.className = "inl";
+      txt.append(name, createEl("small", "", fold(name.textContent) === fold(fr) ? "" : ` ${fr}`), createEl("p", "", `${seen ? "Visible" : "Non visible"}. ${where}`));
+      li.append(cutMark(seen), txt);
+      list.append(li);
+    }
+    o.append(createEl("h3", "", title), list);
+  }
+  let d = createEl("details", "wiki"),
+    t = createEl("table", "viscmp"),
+    head = createEl("tr");
+  head.append(createEl("th", "", "Structure"), ...neuro.coupes.filter((c) => c.bilan != null).map((c) => createEl("th", "", c.fr)));
+  t.append(head);
+  for (let [fr, , ...per] of Object.values(neuro.bilan).flat()) {
+    let tr = createEl("tr");
+    tr.append(createEl("td", "", fr));
+    for (let [seen] of per) {
+      let td = createEl("td");
+      td.append(cutMark(seen));
+      td.setAttribute("aria-label", seen ? "visible" : "non visible");
+      tr.append(td);
+    }
+    t.append(tr);
+  }
+  d.append(createEl("summary", "", "Comparer les trois coupes"), t);
+  o.append(d);
 }
 function cutDraw() {
   let { a, v, canvas } = cut,
