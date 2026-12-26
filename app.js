@@ -3724,7 +3724,7 @@ function wireUi() {
   $("#btnLayers").onclick = () => {
     toggleOverlay("#layers", "#btnLayers");
     // A layer is likely to be asked for next: the workers (stopped when they rest) and its shaders are made ready while the list is read.
-    if (!$("#layers").hidden && layers[0]?.state === "on")
+    if (!$("#layers").hidden && layers[0]?.state === "on" && layers.some((l) => l.state === "off"))
       setTimeout(() => {
         ouvriers.warm(1 / 0);
         for (let k of ["muscular", "arteries"]) shaderWarmLayer(k);
