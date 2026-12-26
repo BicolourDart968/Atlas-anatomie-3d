@@ -3064,11 +3064,16 @@ function p1Run(F, S, P) {
 var p1Log = [],
   p1Q = [],
   p1Busy = false;
-function applyPhase1AnatomicalFixes() {
+function loadFixMuscles() {
   if (layers.some((s) => /^(nervous|arteries|veins)$/.test(s.key) && s.state !== "off")) {
     let m = layers.find((s) => s.key === "muscular");
     if (m && m.state === "off" && !m.promise) loadLayer(m).catch(() => {});
   }
+}
+// Run when a layer is complete, not file by file, and the queue waits for the layers on their way: a fix that uses what is loaded of its
+// group or anchors gave another result when a file came late.
+function applyPhase1AnatomicalFixes() {
+  loadFixMuscles();
   for (let sd of ["l", "r"]) {
     let S = (k) => structById.get(k + "." + sd) || structById.get(k),
       P = (k) => p1Part(S(k));
@@ -3134,14 +3139,16 @@ function applyPhase1AnatomicalFixes() {
   if (p1Q.length && !p1Busy) {
     p1Busy = true;
     let step = () => {
+      if (layers.some((s) => s.state === "loading")) return void setTimeout(step, 60);
       try {
         p1Q.shift()();
       } catch (e) {
         console.error("Phase 1", e);
       }
-      requestRender();
+      // One frame at the end: each one sends whole chunks to the graphics card again.
       if (p1Q.length) bvI(step);
       else {
+        requestRender();
         p1Busy = false;
         p1RC.clear();
         p4All();
@@ -4591,21 +4598,34 @@ function applyTendonWeights() {
             z = P[v * 3 + 2],
             k = twK(x, y, z);
           if (!twN.has(k)) continue;
+          // Its own cell first (rank 13 of 27), then the others that can still hold a nearer one; at equal distance the lowest rank wins.
           let dm = R * R,
-            bs = -1;
-          for (let a = -1; a < 2; a++)
-            for (let b = -1; b < 2; b++)
-              for (let d = -1; d < 2; d++) {
-                let l = twG.get(k + a * 1048576 + b * 1024 + d);
-                if (l)
-                  for (let id of l) {
-                    let d2 = (twP[id * 3] - x) ** 2 + (twP[id * 3 + 1] - y) ** 2 + (twP[id * 3 + 2] - z) ** 2;
-                    if (d2 < dm) {
-                      dm = d2;
-                      bs = id;
-                    }
-                  }
+            bs = -1,
+            br = 27,
+            fx = x - Math.floor(x / R) * R,
+            fy = y - Math.floor(y / R) * R,
+            fz = z - Math.floor(z / R) * R;
+          for (let u = -1; u < 27; u++) {
+            if (u === 13) continue;
+            let r = u < 0 ? 13 : u,
+              a = ((r / 9) | 0) - 1,
+              b = (((r / 3) | 0) % 3) - 1,
+              d = (r % 3) - 1,
+              ex = a < 0 ? fx : a > 0 ? R - fx : 0,
+              ey = b < 0 ? fy : b > 0 ? R - fy : 0,
+              ez = d < 0 ? fz : d > 0 ? R - fz : 0;
+            if (ex * ex + ey * ey + ez * ez > dm + 1e-9) continue;
+            let l = twG.get(k + a * 1048576 + b * 1024 + d);
+            if (l)
+              for (let id of l) {
+                let d2 = (twP[id * 3] - x) ** 2 + (twP[id * 3 + 1] - y) ** 2 + (twP[id * 3 + 2] - z) ** 2;
+                if (d2 < dm || (d2 === dm && bs >= 0 && r < br)) {
+                  dm = d2;
+                  bs = id;
+                  br = r;
+                }
               }
+          }
           if (bs < 0) continue;
           let d = Math.sqrt(dm);
           w[j] = 0.7 * (1 - twSm(d / R));
@@ -4671,9 +4691,11 @@ function applyTendonWeights() {
       } catch (e) {
         console.error("Tendon weights", e);
       }
-      requestRender();
       if (twQ.length) bvI(step);
-      else twBusy = false;
+      else {
+        twBusy = false;
+        requestRender();
+      }
     };
     bvI(step);
   }
@@ -4896,11 +4918,7 @@ async function ingestScene(i) {
       }
     bvAdd(e.map((x) => x.st.meshes[0]));
   }
-  try {
-    applyPhase1AnatomicalFixes();
-  } catch (e) {
-    console.error("Phase 1", e);
-  }
+  loadFixMuscles();
   chunksDirty = true;
   requestRender();
 }
@@ -4978,8 +4996,11 @@ function loadLayer(i) {
     .then(() => {
       addedBuild(i);
       i.state = "on";
-      // The fascias are only corrected once their layer is on: without this pass they waited for the next layer to load.
-      if (i.key === "fascia") applyPhase1AnatomicalFixes();
+      try {
+        applyPhase1AnatomicalFixes();
+      } catch (e) {
+        console.error("Phase 1", e);
+      }
       // Once per layer, not per file: with only some of the tendons known, the weights (and their time) were for nothing.
       try {
         applyTendonWeights();
