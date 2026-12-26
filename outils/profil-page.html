@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Flame graph de l'atlas</title>
+<meta name="claude:search" content="Flame graph interactif du profil de performance d'un atlas d'anatomie 3D : temps du fil principal par phase et par fonction, passes de la carte graphique, corrections géométriques les plus lentes. On choisit une mesure et une phase, on clique un bloc pour zoomer, on cherche une fonction. Fond blanc, blocs de couleur par type de travail. Aussi : profil processeur, icicle, performance.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#555,#aab);--line:light-dark(#ddd,#2b3038);--soft:light-dark(#f3f3f3,#1a1f27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:28px 16px 64px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:800;margin:0 0 10px;max-width:22ch}
+h2{font-size:24px;line-height:1.15;font-weight:800;margin:44px 0 6px}
+p{max-width:70ch;margin:0 0 14px;color:var(--mut)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+select,input,button{font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;max-width:100%}
+input{flex:1 1 200px}button{cursor:pointer}:focus-visible{outline:3px solid #0a5cff;outline-offset:1px}
+#flame{position:relative;width:100%;overflow:hidden;border-block:1px solid var(--line)}
+#flame div{position:absolute;height:21px;overflow:hidden;white-space:nowrap;font-size:13px;line-height:21px;padding-left:4px;border-radius:2px;cursor:pointer;color:#111}
+#flame div.no{opacity:.22}
+#info{min-height:48px;font-size:14px;padding-top:8px;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.row i{display:block;height:18px;border-radius:3px}.row b{text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px}
+</style></head><body><main>
+<h1>Où l'atlas perd son temps</h1>
+<p id="sub"></p>
+<div class="ctl"><select id="run" aria-label="Mesure"></select><select id="phase" aria-label="Phase"></select><input id="find" type="search" placeholder="Chercher une fonction" aria-label="Chercher une fonction"><button id="up">Dézoomer</button></div>
+<div id="flame"></div><div id="info">Largeur = temps passé sur le fil principal. Cliquez un bloc pour zoomer.</div>
+<div class="two"><section><h2>Par type de travail</h2><p>Temps de calcul du fil principal, pour la sélection ci-dessus.</p><div id="cats"></div></section>
+<section><h2>Par phase</h2><p>Temps de calcul du fil principal dans chaque phase.</p><div id="phs"></div></section>
+<section id="fixs"><h2>Corrections les plus lentes</h2><p id="fixp"></p><div id="fix"></div></section>
+<section id="gpus"><h2>Carte graphique, par image</h2><p>16,7 ms au plus pour tenir 60 images par seconde. <span id="card"></span></p><div id="gpu"></div></section></div>
+</main><script>
+{
+const {cats,data}=/*DONNEES*/,$=i=>document.getElementById(i);
+const col={fix:'#ff6b61',geo:'#ffb400',ten:'#ffd866',bvh:'#4fc38a',sha:'#b79bff',ren:'#69a5ff',mou:'#5fd0dd',cou:'#ff9ed2',gc:'#c9c9c9',nat:'#a9b4c0',aut:'#e2ddd2'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),ms=v=>v>=1e6?(v/1e6).toFixed(1).replace('.',',')+' s':v>=1e4?Math.round(v/1e3)+' ms':(v/1e3).toFixed(1).replace('.',',')+' ms';
+let run=data[0],root,stack=[];
+const bars=(el,rows)=>{const m=Math.max(...rows.map(r=>r[1]),1);el.innerHTML=rows.map(([l,v,c,t])=>`<div class="row"><span>${esc(l)}</span><i style="width:${Math.max(.5,100*v/m)}%;background:${c}"></i><b>${esc(t)}</b></div>`).join('')};
+const pick=()=>{const k=+$('phase').value,ps=k<0?run.phases:[run.phases[k]],sum={};
+  for(const p of ps)for(const c in p.cats)sum[c]=(sum[c]||0)+p.cats[c];
+  root=k<0?['Toute la session',ps.reduce((a,p)=>a+p.v,0),'aut',ps.map(p=>[p.l,p.v,'aut',p.tree])]:[ps[0].l,ps[0].v,'aut',ps[0].tree];
+  stack=[root];
+  bars($('cats'),cats.filter(([c])=>sum[c]>0).map(([c,l])=>[l,sum[c],col[c],ms(sum[c])]).sort((a,b)=>b[1]-a[1]));
+  draw()};
+const draw=()=>{const box=$('flame'),W=box.clientWidth,top=stack.at(-1),q=$('find').value.trim().toLowerCase(),out=[],nodes=[];let deep=0;
+  const put=(n,x,w,d)=>{if(w<1)return;deep=Math.max(deep,d);const hit=!q||n[0].toLowerCase().includes(q);
+    out.push(`<div data-k="${nodes.push(n)-1}" class="${hit?'':'no'}" style="left:${x}px;width:${Math.max(1,w-1)}px;top:${d*22}px;background:${col[n[2]]}">${w>34?esc(n[0]):''}</div>`);
+    let at=x;for(const c of n[3]||[]){const cw=w*c[1]/n[1];put(c,at,cw,d+1);at+=cw}};
+  stack.slice(0,-1).forEach((n,d)=>put([n[0],n[1],n[2]],0,W,d));
+  put(top,0,W,stack.length-1);box.innerHTML=out.join('');box.style.height=(deep+1)*22+4+'px';box.nodes=nodes;$('up').disabled=stack.length<2};
+const say=n=>$('info').textContent=`${n[0]} : ${ms(n[1])}, soit ${(100*n[1]/root[1]).toFixed(1).replace('.',',')} % de la sélection (${cats.find(c=>c[0]===n[2])[1].toLowerCase()})`;
+const load=()=>{run=data[+$('run').value];
+  $('sub').textContent=`Qualité ${run.quality}${run.cpu>1?`, processeur ralenti ${run.cpu} fois pour approcher un téléphone`:', vitesse réelle du PC'}. Profil échantillonné dans Chrome.`;
+  $('phase').innerHTML='<option value="-1">Toute la session</option>'+run.phases.map((p,k)=>`<option value="${k}">${esc(p.l)} (${ms(p.v)})</option>`).join('');
+  bars($('phs'),run.phases.map(p=>[p.l,p.v,'#0a5cff',ms(p.v)]).sort((a,b)=>b[1]-a[1]).slice(0,12));
+  $('fixs').hidden=!run.fixes.length;$('fixp').textContent=`${ms(run.fixTotal*1e3)} au total sur la page, recalculées à chaque ouverture.`;
+  bars($('fix'),run.fixes.map(([l,v])=>[l,v,col.fix,v+' ms']));
+  $('gpus').hidden=!run.gpus.length;$('card').textContent=run.card.replace(/^ANGLE \(\w+, |\(0x.*$/g,'');
+  bars($('gpu'),run.gpus.map(g=>[`${g.l}, ${(g.tris/1e6).toFixed(1).replace('.',',')} M triangles`,g.ms,g.ms>16.7?'#e6261f':'#0a5cff',String(g.ms).replace('.',',')+' ms']));
+  pick()};
+$('run').innerHTML=data.map((r,k)=>`<option value="${k}">${esc(r.phases.length>8?'Session complète':'Chaque couche seule')}, ${esc(r.quality)}${r.cpu>1?', processeur ×1/'+r.cpu:''}</option>`).join('');
+$('run').onchange=load;$('phase').onchange=pick;$('find').oninput=draw;$('up').onclick=()=>{stack.pop();draw()};
+$('flame').onpointerover=e=>{const n=$('flame').nodes[e.target.dataset?.k];if(n)say(n)};
+$('flame').onclick=e=>{const k=e.target.dataset?.k;if(k==null)return;const n=$('flame').nodes[k],i=stack.findIndex((s,j)=>j===+k&&j<stack.length-1);say(n);if(i>=0)stack=stack.slice(0,i+1);else if(n!==stack.at(-1))stack.push(n);draw()};
+const ro=new ResizeObserver(draw);load();ro.observe($('flame'));
+}
+</script></body></html>
