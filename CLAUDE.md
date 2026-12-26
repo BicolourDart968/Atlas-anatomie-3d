@@ -80,7 +80,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 - `ui.js` ne remplace pas les handlers d'`app.js`.
 - Ne pas ajouter d'appel à `Math.random` dans les quiz existants : leurs questions changeraient avec la graine de `smoke.mjs`.
 - Après tout changement dans `models/`, `lite/`, `vendor/` ou `draco/`, ou tout fichier ajouté ou retiré dans `data/` : `node outils/versions.mjs`, puis commiter `data/versions.json` (`smoke.mjs` échoue sinon).
-- Après tout changement de la géométrie (`calculs.js`, `outils/moteur.c`, `ajouts.js`, modèles, `data/index.json`, `ajouts.json`, `trajets.json`, `hors-os.json`, ou une des fonctions d'`app.js` listées dans `outils/precalcul.mjs`) : `node outils/precalcul.mjs`, puis commiter `data/calculs/` et `data/versions.json` (`smoke.mjs` échoue sinon).
+- Après tout changement de la géométrie (`calculs.js`, `moteur.js`, `outils/moteur.c`, `ajouts.js`, modèles, `data/index.json`, `ajouts.json`, `trajets.json`, `hors-os.json`, ou une des fonctions et constantes d'`app.js` listées dans `outils/precalcul.mjs`) : `node outils/precalcul.mjs`, puis commiter `data/calculs/` et `data/versions.json` (`smoke.mjs` échoue sinon).
 - Un nom anglais changé dans `index.json` : relancer `node outils/cas.mjs <dossier>`, qui vérifie chaque nom.
 - Un commit par changement, réversible seul.
 

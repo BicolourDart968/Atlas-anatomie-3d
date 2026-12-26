@@ -1500,13 +1500,17 @@ function coursesLoad() {
   if (/[?&]brut(&|$)/.test(location.search)) P4 = {};
   if (P4) return;
   return (coursesP ||= Promise.all(
-    ["trajets", ...(/[?&]avant-os(&|$)/.test(location.search) ? [] : ["hors-os"])].map((f) => fetch("data/" + f + ".json").then((r) => (r.ok ? r.json() : {}))),
+    ["trajets", ...(/[?&]avant-os(&|$)/.test(location.search) ? [] : ["hors-os"])].map((f) => fetch("data/" + f + ".json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(f + " " + r.status))))),
   )
     .then((J) => {
       for (let j of J) for (let k in j) j[k] = Float32Array.from(j[k], (v) => v / 1e4);
       [P4, P5 = {}] = J;
     })
-    .catch(() => void (P4 = {})));
+    .catch((e) => {
+      // Without them the nerves would stay out of place with no sign of it: the layer fails, and asks again at the next tap.
+      coursesP = null;
+      throw e;
+    }));
 }
 // 2. Abdominal wall: aponeurotic weight 0..1 per vertex (the muscle shader sharpens it with the fibre noise into pearly ivory), fleshy parts left as they are. Landmarks from the real geometry: the
 // linea semilunaris is the lateral border of rectus abdominis (per height), the anterior superior iliac spine is the bony landmark.
@@ -1825,8 +1829,8 @@ if (typeof canvas < "u")
 // queue and ray cache. A generated fascia is merged like a loaded one (IS): selection, highlight, hiding and search work the same.
 function applyPhase2FasciaFixes(sd, S, P) {
   let fa = layers.find((s) => s.key === "fascia");
-  if (!fa || fa.state !== "on" || fa.ready) return;
-  for (let k of ["muscular", "veins"]) {
+  if (!fa || fa.state !== "on" || layers.every((l) => l.ready || !READY.test(l.key))) return;
+  for (let k of fa.ready ? [] : ["muscular", "veins"]) {
     let s = layers.find((x) => x.key === k);
     if (s && s.state === "off" && !s.promise && !s.failed) loadLayer(s).catch(() => {});
   }
@@ -1838,11 +1842,11 @@ function applyPhase2FasciaFixes(sd, S, P) {
   p2Fix.forEach((F, fi) => {
     let st = S(F.id),
       key = "p2c" + fi;
-    if (!st || !st.chunk || st[key] === st.chunk || F.refs.some(miss)) return;
+    if (!st || !st.chunk || layers[st.sys].ready || st[key] === st.chunk || F.refs.some(miss)) return;
     st[key] = st.chunk;
     fixRun(2, fi, S, () => st[key] === st.chunk);
   });
-  buildProceduralFascias(sd, S, P);
+  if (!fa.ready) buildProceduralFascias(sd, S, P);
 }
 // Open triangles (offsets in the structure's own index) of a loaded structure: made degenerate, so they draw and pick nothing.
 function p2Open(st, cut) {

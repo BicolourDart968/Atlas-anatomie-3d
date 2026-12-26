@@ -3,8 +3,8 @@
 // pour chaque structure, l'écart entre le modèle assemblé et le résultat, arrondi à PAS mètre.
 //   node outils/precalcul.mjs            refait les fichiers des deux qualités, puis data/versions.json (environ une minute)
 //   node outils/precalcul.mjs --check    échoue si une source de la géométrie a changé depuis (smoke.mjs le vérifie aussi)
-// À relancer après tout changement de calculs.js, moteur.c, ajouts.js, des modèles, de data/index.json, ajouts.json, trajets.json, hors-os.json
-// ou des fonctions d'app.js listées dans FONCTIONS. Contrôle : geometrie.mjs, avec CALCUL=1 (calculé) et sans (fichiers), puis --compare.
+// À relancer après tout changement de calculs.js, moteur.c, moteur.js, ajouts.js, des modèles, de data/index.json, ajouts.json, trajets.json, hors-os.json
+// ou des fonctions d'app.js listées dans FONCTIONS et CONSTANTES. Contrôle : geometrie.mjs, avec CALCUL=1 (calculé) et sans (fichiers), puis --compare.
 //
 // Format : « ATC1 », longueur de l'en-tête (u32), en-tête JSON {step, used, list, source}, modèles de départ (un octet chacun, 105 par
 // ensemble de `used`), puis une suite d'octets par structure de `list` : [numéro, what, sommets, indices, octets]. what : 1 écarts de position,
@@ -23,9 +23,12 @@ const QUALITES = ["fluide", "detaille"], COUCHES = ["muscular", "nervous", "arte
 const PAS = 1e-5, SET = 105, SETS = 9 * 9;
 
 // ---- Ce dont dépend la géométrie.
-const FICHIERS = ["calculs.js", "outils/moteur.c", "ajouts.js", "data/index.json", "data/ajouts.json", "data/trajets.json", "data/hors-os.json"];
+const FICHIERS = ["calculs.js", "moteur.js", "outils/moteur.c", "ajouts.js", "data/index.json", "data/ajouts.json", "data/trajets.json", "data/hors-os.json"];
 const FONCTIONS = ["bodyZone", "chunkSpec", "chunkFinish", "addedBuild", "fasciaBuild", "buildProceduralFascias", "p3Join", "p2Open", "p1Done", "p1Apo", "p4All",
-  "applyPhase1AnatomicalFixes", "applyPhase2FasciaFixes", "fixPump", "fixRun", "partRefs", "tendonRounds"];
+  "applyPhase1AnatomicalFixes", "applyPhase2FasciaFixes", "fixPump", "fixRun", "partRefs", "tendonRounds",
+  "applyTendonWeights", "loadFixMuscles", "p1Part", "CS"];
+// Et le texte de ces constantes, jusqu'à la fin de leur ligne (FIV : de leur accolade).
+const CONSTANTES = [/^  FBR = .*/m, /^  FBX = .*/m, /^  FIV = \{[^}]*\}/m, /^var P1_APO = .*/m];
 function source() {
   const texte = (f) => fs.readFileSync(path.join(ROOT, f), "utf8").replace(/\r/g, ""), app = texte("app.js"), h = crypto.createHash("sha256");
   for (const f of FICHIERS) h.update(texte(f));
@@ -33,6 +36,11 @@ function source() {
     const i = app.search(new RegExp(`^(async )?function ${f}\\(`, "m"));
     if (i < 0) throw new Error(`app.js : fonction ${f} introuvable (FONCTIONS de precalcul.mjs)`);
     h.update(app.slice(i, app.indexOf("\n}\n", i)));
+  }
+  for (const c of CONSTANTES) {
+    const m = c.exec(app);
+    if (!m) throw new Error(`app.js : ${c} introuvable (CONSTANTES de precalcul.mjs)`);
+    h.update(m[0]);
   }
   for (const d of ["lite", "models"]) for (const f of fs.readdirSync(path.join(ROOT, d)).sort()) h.update(f).update(fs.readFileSync(path.join(ROOT, d, f)));
   return h.digest("hex").slice(0, 16);
@@ -55,7 +63,7 @@ class Codeur {
     this.low = 0;
     this.range = 0xffffffff;
     this.cache = 0;
-    this.held = 0; // octets retenus tant qu'une retenue peut encore les changer, le premier (toujours 0) compris
+    this.held = 1; // octets retenus tant qu'une retenue peut encore les changer, le premier (toujours 0) compris
     this.out = [];
   }
   byte() {
@@ -112,7 +120,7 @@ class Codeur {
   }
   end() {
     for (let i = 0; i < 5; i++) this.byte();
-    return Uint8Array.from(this.out);
+    return Uint8Array.from(this.out.slice(1)); // sans ce premier octet
   }
 }
 function voisins(idx, n) {

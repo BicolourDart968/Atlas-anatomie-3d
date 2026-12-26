@@ -1,5 +1,6 @@
 """Sort les nerfs, artères et veines des os et rebranche les bouts coupés des nerfs sur leur tronc : écrit data/hors-os.json, lu par
 app.js après data/trajets.json (même format : nœuds de la ligne centrale et leur déplacement, en dixièmes de millimètre, côté gauche).
+Lancer ensuite node outils/precalcul.mjs : l'atlas lit data/calculs, ou ce fichier avec ?calcul dans l'URL.
 
     node outils/hors-os/extraire.mjs DOSSIER "?avant-os"     # géométrie de la page, avant cette étape (1 à 2 min)
     python outils/hors-os/hors_os.py DOSSIER                 # numpy et scipy ; environ 4 min la première fois, 1 min ensuite
