@@ -599,6 +599,23 @@ return textureLod(tC,vUv+(hz?vec2(0.,f*st):vec2(f*st,0.)),0.);}`,
     sz: new Vector2(),
   };
 }
+// The fibre textures are read with the anisotropy of the graphics chip (16 on most: up to 16 reads in one on a surface seen at an angle), but
+// with 2 in a frame in motion: the fibres soften a little on the edge of the muscles. It is a setting of the texture, not a shader.
+var fibAni = 0; // the setting in force, 0 until the textures are sent
+function fibSharp(still) {
+  let x = renderer.extensions.get("EXT_texture_filter_anisotropic"),
+    most = renderer.capabilities.getMaxAnisotropy(),
+    n = still ? most : Math.min(2, most);
+  if (!x || n === fibAni) return;
+  let gl = renderer.getContext(),
+    sent = Object.values(fT).map((t) => t.image && renderer.properties.get(t).__webglTexture);
+  if (!sent.every(Boolean)) return;
+  for (let t of sent) {
+    renderer.state.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameterf(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, n);
+  }
+  fibAni = n;
+}
 function aoDraw() {
   FXU.w.value = +FX.wet;
   FXU.b.value = +FX.fas;
@@ -613,6 +630,7 @@ function aoDraw() {
     D = mo ? M : R,
     k = mo ? rsc : 1;
   FXU.m.value = +mo;
+  fibSharp(!mo);
   renderer.getDrawingBufferSize(sz);
   let dw = Math.max(1, one ? Math.round(sz.x * k) : sz.x >> 1),
     dh = Math.max(1, one ? Math.round(sz.y * k) : sz.y >> 1),
