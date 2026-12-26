@@ -1259,6 +1259,7 @@ function rebuildChunkIndex(i) {
 // are loaded (farMake), and only where they serve: on a touch screen.
 // Far enough: a cube of farIndex is under FAR_PIXELS pixels (of the screen, not of the page) at the centre of the chunk. FX.far, for the bench: true, false, or null (by itself).
 var FAR_PIXELS = 5,
+  FAR_JOBS = 4,
   farPin = null,
   chunkView = (geo, all, verts) => {
     let attr = new BufferAttribute(all, 1);
@@ -1281,9 +1282,12 @@ function farGeometry() {
 async function farMake() {
   if (farBusy || (!isTouch && farPin === null)) return;
   farBusy = true;
+  let running = new Set();
   while (farAsked.length) {
     // Not while a layer is awaited: its files come first, and the copies cost the page a few milliseconds.
     while (layers.some((l) => l.on && l.state === "loading")) await new Promise((r) => setTimeout(r, 50));
+    // A few at a time: each one carries a copy of its chunk, and all of them together would take as much memory as the layers.
+    while (running.size >= FAR_JOBS) await Promise.race(running);
     let c = farAsked.shift(),
       structs = c.structs.slice(),
       msg = {
@@ -1293,7 +1297,7 @@ async function farMake() {
         ranges: structs.map((s) => [s.v0, s.v1, s.i0, s.i1]),
         size: farSize(c),
       };
-    ouvriers
+    let job = ouvriers
       .run("far", msg, { rank: () => 1, transfer: [msg.pos.buffer, msg.normal.buffer, msg.index.buffer] })
       .then(({ out }) => {
         c.farRanges = new Map(structs.map((s, k) => [s, out.ranges[k]]));
@@ -1301,7 +1305,9 @@ async function farMake() {
         c.views[1].sig = -2; // to be made
         farCopy(c);
       })
-      .catch((e) => console.warn("Vue de loin", e)); // the chunk keeps all its triangles
+      .catch((e) => console.warn("Vue de loin", e)) // the chunk keeps all its triangles
+      .then(() => running.delete(job));
+    running.add(job);
     await yieldMain();
   }
   farBusy = false;
@@ -1310,6 +1316,12 @@ async function farMake() {
 function farSent() {
   this.array = null;
 }
+// A graphics context lost (a phone does it to a page in the background) and given back: three.js sends every attribute again, but these have
+// nothing left to send. They are copied again, all of them (frame), and the setting of the fibre textures too.
+canvas.addEventListener("webglcontextrestored", () => {
+  for (let c of chunks) if (c.views[1]) for (let a of Object.values(c.views[1].geo.attributes)) a.from = null;
+  fibAni = 0;
+});
 function farCopy(c) {
   let { geo, verts } = c.views[1],
     from = c.geo.attributes,
