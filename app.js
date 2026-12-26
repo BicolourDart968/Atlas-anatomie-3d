@@ -7181,6 +7181,25 @@ function caseSummary() {
   viewOffset = -1;
 }
 
+// ---- Latin names of the central nervous system. Its structures, groups and landmarks are shown under their Latin name; the French one takes
+// the second place (sheet, search, quiz) and still answers the search and the exam. Only the display changes: data/index.json keeps
+// [English, French, Latin]. The two segments of the globus pallidus keep their French name.
+var FRENCH_KEPT = new Set(["External segment of globus pallidus", "Internal segment of globus pallidus"]);
+function latinNames() {
+  let G = atlasIndex.groups,
+    cns = G.map((_, g) => {
+      while (g >= 0 && names[G[g][0]][0] !== "Central nervous system") g = G[g][1];
+      return g >= 0;
+    }),
+    own = new Set(G.flatMap(([n], g) => (cns[g] ? [n] : [])));
+  for (let [, n, , , g] of atlasIndex.structs) if (cns[g]) own.add(n);
+  for (let [n, t] of atlasIndex.landmarks) if (cns[atlasIndex.structs[t][4]]) own.add(n);
+  for (let n of own) {
+    let [en, fr, la] = names[n];
+    if (la && !FRENCH_KEPT.has(en)) names[n].splice(1, 2, la, fr === la ? "" : fr);
+  }
+}
+
 // ---- Startup: data files, structures, landmarks, search entries, window.atlas, skeleton.
 async function main() {
   wireUi();
@@ -7207,6 +7226,7 @@ async function main() {
   facts = t;
   await addedMerge();
   names = i.names;
+  latinNames();
   initCourse(kc);
   i.systems.forEach((n, s) => {
     let r = new Group();
