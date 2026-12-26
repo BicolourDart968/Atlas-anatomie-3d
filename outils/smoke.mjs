@@ -155,6 +155,7 @@ async function run(dir) {
     }
 
     // Examen de dissection : première région, puis correction et sortie.
+    await page.click("#btnQuiz");
     await page.click("#btnExam");
     await page.click("#exStart");
     await page.waitForFunction(() => !document.querySelector("#exam").hidden && document.querySelectorAll("#pins > *").length > 0, null, { timeout: 180000 });

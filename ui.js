@@ -1,4 +1,4 @@
-// ---- Interface behaviour that app.js does not have: the mode switch (Explorer / Quiz / Examen / Mouvement), the docked layers panel, the help,
+// ---- Interface behaviour that app.js does not have: the mode switch (Explorer / Réviser / Mouvement ; an exam is started from Réviser), the docked layers panel, the help,
 // settings and view menus, view presets, shortcuts and the grouping of the layer list. Loaded after app.js, which keeps owning its
 // elements: it finds them by id, toggles their hidden attribute and aria-expanded, and wires their onclick. Nothing here replaces
 // those handlers; this file only reads the state app.js leaves in the DOM (through one MutationObserver on a few panels, never on
@@ -25,10 +25,10 @@ function toggleLayers() { wide.matches ? setDock(body.classList.contains("dock-o
 function sync() {
   const mode = !exam.hidden ? "exam" : !motion.hidden ? "motion" : !quiz.hidden || !mastery.hidden ? "quiz" : "explore", tab = menu.hidden ? "" : menu.dataset.tab;
   body.dataset.mode = mode;
-  for (const [id, m] of [["#mExplore", "explore"], ["#btnQuiz", "quiz"], ["#btnExam", "exam"], ["#mMotion", "motion"]]) $(id).setAttribute("aria-pressed", mode === m);
-  $("#btnQuiz").setAttribute("aria-expanded", tab === "quiz"), $("#btnExam").setAttribute("aria-expanded", tab === "exam");
+  for (const [id, m] of [["#mExplore", "explore"], ["#btnQuiz", "quiz"], ["#mMotion", "motion"]]) $(id).setAttribute("aria-pressed", mode === m);
+  $("#btnQuiz").setAttribute("aria-expanded", !!tab);
   // Starting a quiz from inside an exam would leave both running in app.js: the two are locked until the exam is left.
-  $("#btnQuiz").disabled = $("#btnExam").disabled = $("#mMotion").disabled = mode === "exam";
+  $("#btnQuiz").disabled = $("#mMotion").disabled = mode === "exam";
   // app.js opened one of its overlays (search results, layers sheet, quiz menu): the menus of this file give way.
   (!results.hidden || !menu.hidden || !layers.hidden && !wide.matches) && closePops();
   for (const b of $$("[data-pop][aria-expanded]")) b.setAttribute("aria-expanded", !$("#" + b.dataset.pop).hidden);
@@ -38,16 +38,14 @@ function modes() {
   menu.dataset.tab = "quiz";
   const o = new MutationObserver(sync);
   for (const el of [quiz, exam, motion, mastery, menu, layers, results, ...pops]) o.observe(el, { attributes: !0, attributeFilter: ["hidden", "data-tab"] });
-  // #btnQuiz toggles #quizMenu in app.js. Before that handler runs (capture, from the document): show the quiz tab, and when the
-  // menu is open on the exam tab close it first, so that the toggle reopens it on the quiz instead of closing it.
+  // #btnQuiz toggles #quizMenu in app.js. Before that handler runs (capture, from the document): back to its first page, and when the
+  // menu is open on the exam settings close it first, so that the toggle reopens it on that page instead of closing it.
   document.addEventListener("click", e => {
     if (!(e.target instanceof Element) || !e.target.closest("#btnQuiz")) return;
     menu.dataset.tab === "exam" && (menu.hidden = !0), menu.dataset.tab = "quiz";
   }, !0);
-  $("#btnExam").addEventListener("click", () => {
-    const open = !menu.hidden && menu.dataset.tab === "exam";
-    closeOverlays(), closePops(), open || (menu.dataset.tab = "exam", menu.hidden = !1);
-  });
+  $("#btnExam").addEventListener("click", () => { menu.dataset.tab = "exam", menu.scrollTop = 0 });
+  $("#examBack").addEventListener("click", () => { menu.dataset.tab = "quiz" });
   // Explorer: back to the model. Leaves the quiz or the exam through app.js's own quit buttons.
   $("#mExplore").addEventListener("click", () => {
     // An exam not yet corrected loses its typed answers: ask first.
