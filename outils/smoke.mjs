@@ -134,7 +134,7 @@ async function run(dir) {
       await page.click(`#quizMenu .opt[data-mode="${mode}"]`);
       await page.waitForFunction(() => !document.querySelector("#quiz").hidden, null, { timeout: 120000 });
       await shot(`4-quiz-${mode}`);
-      await page.click("#qQuit");
+      await page.click("#modeQuit");
     }
 
     // Quiz Mouvements, s'il existe : une question « touchez » (montrer la réponse), puis une question « quel mouvement » (un choix).

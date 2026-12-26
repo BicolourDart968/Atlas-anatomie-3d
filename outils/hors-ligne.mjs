@@ -171,7 +171,7 @@ try {
   await page.click("#qCases");
   await page.click("#quizChoices button >> nth=0");
   check("garder : un cas clinique se joue hors ligne", await until(() => page.evaluate(() => atlas.cases.targets.length > 0 && !atlas.quiz.lock)), await page.textContent("#quizPrompt"));
-  await page.click("#qQuit");
+  await page.click("#modeQuit");
   site.mode = "ok";
   await reload(page);
   await settled(page);

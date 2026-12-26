@@ -25,6 +25,7 @@ function toggleLayers() { wide.matches ? setDock(body.classList.contains("dock-o
 function sync() {
   const mode = !exam.hidden ? "exam" : !motion.hidden ? "motion" : !quiz.hidden || !mastery.hidden ? "quiz" : "explore", tab = menu.hidden ? "" : menu.dataset.tab;
   body.dataset.mode = mode;
+  $("#modeName").textContent = mode === "exam" ? "Examen de TP" : !mastery.hidden ? "Ma maîtrise" : quiz.classList.contains("cas") ? "Cas cliniques" : "Quiz";
   for (const [id, m] of [["#mExplore", "explore"], ["#btnQuiz", "quiz"], ["#mMotion", "motion"]]) $(id).setAttribute("aria-pressed", mode === m);
   $("#btnQuiz").setAttribute("aria-expanded", !!tab);
   // Starting a quiz from inside an exam would leave both running in app.js: the two are locked until the exam is left.
@@ -52,6 +53,8 @@ function modes() {
     if (!exam.hidden && $("#examRes").hidden && !confirm("Quitter l'examen en cours ? Vos réponses seront perdues.")) return;
     closeOverlays(), closePops(), !exam.hidden ? $("#exQuit").click() : !motion.hidden ? $("#mvQuit").click() : !mastery.hidden ? $("#maQuit").click() : !quiz.hidden && $("#qQuit").click();
   });
+  // The way out of any activity, in the top bar: the panels' own quit buttons are hidden by the stylesheet, and still do the work.
+  $("#modeQuit").addEventListener("click", () => $("#mExplore").click());
   sync();
 }
 
@@ -116,7 +119,7 @@ function keys() {
     if (k === "/") $("#bar").hidden || (e.preventDefault(), $("#q").focus());
     else if (k === "?") $("#btnHelp").click();
     else if (v) setView(Object.keys(VIEWS)[v[1] - 1]);
-    else if (k === "c") mode !== "exam" && toggleLayers();
+    else if (k === "c") mode !== "exam" && mode !== "quiz" && toggleLayers();
     else if (k === "d") mode === "explore" && $("#tDissect").click();
     else if (k === "e") mode === "explore" && $("#tBrain").click();
   });

@@ -130,7 +130,13 @@ kbd { font: 500 11px/1 var(--body); padding: 3px 5px; border: 1px solid var(--li
   gap: 8px; padding: 0 4px 0 10px; background: var(--bg); }
 .brand { display: flex; align-items: center; gap: 10px; flex: none; }
 .brand-name { display: none; font: 600 16px/1 var(--body); white-space: nowrap; }
-body[data-mode="exam"] .brand-name { display: block; }
+/* Activité en cours (quiz, cas, examen, maîtrise) : la navigation et les couches s'effacent, une seule sortie, toujours au même endroit. */
+#modeBar { display: none; align-items: center; gap: 12px; }
+#modeBar .btn { min-height: 36px; padding: 0 14px 0 8px; font-size: 14px; }
+#modeName { font-weight: 600; font-size: 15px; }
+:is(body[data-mode="quiz"], body[data-mode="exam"]) #modeBar { display: flex; }
+:is(body[data-mode="quiz"], body[data-mode="exam"]) :is(.brand, #nav, #btnDock, #layers) { display: none !important; }
+#qQuit, #exQuit, #maQuit { display: none; }
 #btnDock { display: none; }
 .util { display: flex; flex: none; margin-left: auto; }
 
@@ -159,8 +165,7 @@ body[data-mode="exam"] .brand-name { display: block; }
    sur grand écran (display: contents). Le mode en cours porte aria-pressed, le panneau ouvert aria-expanded (ui.js). */
 #nav { position: fixed; left: 0; right: 0; bottom: 0; height: var(--nav); z-index: 20; display: flex;
   background: var(--bg); }
-body[data-mode="exam"] { --nav: 0px; }
-body[data-mode="exam"] #nav { display: none; }
+body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 .seg { display: contents; }
 .navb { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   background: none; border: 0; color: var(--text-2); font-size: 11px; font-weight: 500; }
@@ -170,7 +175,6 @@ body[data-mode="exam"] #nav { display: none; }
 .navb[aria-pressed="true"] { color: var(--text); }
 .navb:disabled { opacity: .45; }
 .navb[aria-pressed="true"]:disabled { opacity: 1; }
-body[data-mode="exam"] #btnLayers { display: none; }
 
 /* Scène */
 #stage { position: absolute; top: var(--top); left: var(--dock); right: 0; bottom: var(--nav); overflow: hidden; z-index: 0; }
@@ -260,7 +264,6 @@ body[data-mode="exam"] #btnLayers { display: none; }
 #layers { position: absolute; left: 0; right: 0; bottom: var(--nav); z-index: 10; max-height: min(52%, 600px); display: flex;
   flex-direction: column; background: var(--surface); border-top: 1px solid var(--line); border-radius: 16px 16px 0 0;
   box-shadow: var(--shadow); }
-body[data-mode="exam"] #layers { display: none !important; }  /* cocher une couche pendant l'examen la ferait disparaître de la région */
 .pscroll { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 #layerList { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 12px 12px; }
 #layerList:empty::before { content: "Chargement des couches…"; color: var(--text-2); padding: 0 4px; }
@@ -425,7 +428,6 @@ button.link { min-height: 30px; }
 #quizChoices .btn.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 25%, var(--surface)); }
 #quizBtns, #examBtns, .endBtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 #quizBtns .btn, #examBtns .btn, .endBtns .btn { font-size: 13.5px; }
-#qQuit, #exQuit { margin-left: auto; background: none; color: var(--text-2); }
 #examTop { margin-bottom: 10px; }
 #exAns { width: 100%; height: 44px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r2); padding: 0 12px;
   font-size: 16px; }
@@ -565,14 +567,13 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   :root { --nav: 0px; --ctl: 34px; }
   #top { padding: 0 8px 0 12px; }
   #nav { display: contents; }
-  body[data-mode="exam"] #nav { display: contents; }
   .brand { order: 0; }
   #btnDock, #btnLayers { order: 1; }
   #bar { order: 2; flex: 0 1 440px; margin: 0 auto; }
-  body[data-mode="exam"] .seg { margin-left: auto; }
   .seg { order: 3; display: flex; flex: none; padding: 2px; gap: 2px; background: var(--bg); border: 1px solid var(--line);
     border-radius: var(--r2); }
   .util { order: 4; margin-left: 0; }
+  #modeBar { margin-right: auto; }
   #q { height: 34px; font-size: 14px; padding-right: 34px; }
   .seg2 button { min-height: 28px; }
   #results { position: absolute; top: calc(100% + 6px); left: 50%; right: auto; width: max(100%, 440px); transform: translateX(-50%);
@@ -621,10 +622,9 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
    appui sur le canvas ; ici cet attribut est donc ignoré et c'est ui.js (classe dock-off sur body, bouton #btnDock) qui replie. */
 @media (min-width: 1200px) {
   :root { --dock: var(--dock-w); }
-  body.dock-off, body[data-mode="exam"] { --dock: 0px; }
+  body.dock-off, body[data-mode="quiz"], body[data-mode="exam"] { --dock: 0px; }
   #btnLayers { display: none; }
   #btnDock { display: flex; }
-  body[data-mode="exam"] #btnDock { display: none; }
   #layers, #layers[hidden] { display: flex !important; top: var(--top); left: 0; bottom: 0; width: var(--dock-w); border: 0;
     border-radius: 0; box-shadow: none; background: var(--bg); }
   body.dock-off #layers { display: none !important; }
@@ -688,6 +688,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
     <kbd>/</kbd>
     <div id="results" hidden></div>
   </div>
+  <div id="modeBar"><button class="btn sm" id="modeQuit"><svg class="ic"><use href="#i-back"/></svg>Quitter</button><span id="modeName"></span></div>
   <div class="util">
     <button class="iconb" id="btnHelp" data-pop="help" aria-expanded="false" aria-controls="help" aria-label="Aide" title="Aide : souris, tactile, clavier (?)"><svg class="ic"><use href="#i-help"/></svg></button>
     <button class="iconb" id="btnSettings" data-pop="settings" aria-expanded="false" aria-controls="settings" aria-label="Réglages" title="Réglages et crédits"><svg class="ic"><use href="#i-settings"/></svg></button>
