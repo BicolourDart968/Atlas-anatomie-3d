@@ -4947,14 +4947,33 @@ function* chunkSteps(i) {
   chunks.push(y);
 }
 var LS = new Box3(),
-  ingestLast = Promise.resolve(),
+  ingestQ = [],
+  ingestOn = false,
   SLICE = 10,
   yieldMain = () => (window.scheduler && scheduler.yield ? scheduler.yield() : new Promise((r) => setTimeout(r)));
-// One file at a time, in slices of SLICE ms: the page answers while a layer is put together.
-function ingestModel(i) {
-  let p = ingestLast.then(() => ingestScene(i));
-  ingestLast = p.catch(() => {});
-  return p;
+// One file at a time, in slices of SLICE ms: the page answers while a layer is put together. The files of the layers shown go first: those
+// loaded hidden, for the corrections, wait until no shown layer is loading.
+function ingestModel(scene, file) {
+  return new Promise((ok, ko) => {
+    ingestQ.push({ scene, file, ok, ko });
+    ingestNext();
+  });
+}
+function ingestNext() {
+  if (ingestOn || !ingestQ.length) return;
+  let k = ingestQ.findIndex((q) => layers.some((l) => l.on && l.files.includes(q.file)));
+  if (k < 0) {
+    if (layers.some((l) => l.on && l.state === "loading")) return void setTimeout(ingestNext, 50);
+    k = 0;
+  }
+  let [q] = ingestQ.splice(k, 1);
+  ingestOn = true;
+  ingestScene(q.scene)
+    .then(q.ok, q.ko)
+    .finally(() => {
+      ingestOn = false;
+      ingestNext();
+    });
 }
 async function ingestScene(i) {
   i.updateMatrixWorld(true);
@@ -5035,7 +5054,7 @@ function loadModelFile(i, t) {
           });
         return gltfLoader.parseAsync(r.buffer, "");
       })
-      .then((n) => ingestModel(n.scene))
+      .then((n) => ingestModel(n.scene, i))
       .catch((n) => {
         throw (delete Rc[i], n);
       });
