@@ -40,7 +40,7 @@ import {
 } from "./vendor/three.bundle.js";
 import * as leitner from "./leitner.js";
 import * as moteur from "./moteur.js";
-import { FAR_CELL, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, readModel, readPatches } from "./calculs.js";
+import { FAR_CELL, PLACE, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, packVertices, readModel, readPatches } from "./calculs.js";
 import * as ouvriers from "./ouvriers.js";
 
 // ---- Shared helpers and global state: structures, layers, names, selection, undo stack (undoStack), exam state.
@@ -445,6 +445,7 @@ function boneDepth() {
     }
   };
   addMotionShader(m);
+  withPlace(m);
   return m;
 }
 function aoInit() {
@@ -694,8 +695,9 @@ function shaderWarm(key, list, { motion = false, planes = [] } = {}) {
   if (!aoS) aoS = aoInit();
   if (!warmGeo) {
     warmGeo = new BufferGeometry();
-    for (let [k, n] of Object.entries({ position: 3, normal: 3, color: 3, fib: 4, apw: 1, bo: 3, ba: 4, mvw: 4 }))
-      warmGeo.setAttribute(k, new BufferAttribute(new Float32Array(3 * n), n));
+    warmGeo.setAttribute("place", new BufferAttribute(new Uint16Array(12), 4));
+    warmGeo.setAttribute("vx", new BufferAttribute(new Uint32Array(9), 3));
+    warmGeo.setAttribute("mvw", new BufferAttribute(new Uint8Array(12), 4, true));
   }
   let old = new Set(renderer.info.programs),
     clip = renderer.clippingPlanes,
@@ -921,8 +923,6 @@ var gltfLoader = new GLTFLoader().setDRACOLoader(dracoLoader),
         .replace(
           "#include <common>",
           `#include <common>
-attribute vec4 fib;
-attribute float apw;
 varying vec4 vFib;
 varying float vApW;
 varying vec3 vObj;`,
@@ -930,7 +930,9 @@ varying vec3 vObj;`,
         .replace(
           "#include <begin_vertex>",
           `#include <begin_vertex>
-vFib = fib; vApW = apw; vObj = position;`,
+int fibW = int(vx.x) >> 28;
+vFib = fibW < 0 ? vec4(1.0, 8.0 * unpackSnorm2x16(vx.z), 0.0) * (place.w / 131070.0) : vec4(float(int(vx.z << 16) >> 16) / 4096.0 + place.w / 268435456.0, 0.5 * unpackSnorm2x16(vx.z).y, 0.0, 0.0);
+vFib.w = float(fibW) * 0.2; vApW = vxBytes(vx.y).w; vObj = transformed;`,
         );
       t.uniforms.mAlb = {
         value: fT.a,
@@ -1088,7 +1090,7 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
 #include <opaque_fragment>`,
         );
     }),
-    (i.customProgramCacheKey = () => "fib5"),
+    (i.customProgramCacheKey = () => "fib6"),
     i
   ),
   jh = (i) =>
@@ -1155,6 +1157,38 @@ highlightMaterial.polygonOffsetUnits = -1;
 for (let m of [materials.bone, materials.muscle, materials.plain, highlightMaterial]) addMotionShader(m);
 // ...and that the exploded view pushes apart (inert until #define EXPLODE, see "Exploded view").
 for (let m of [materials.bone, materials.muscle, materials.plain, highlightMaterial]) addExplodeShader(m);
+// ...and all read the compact vertices.
+for (let m of [materials.bone, materials.muscle, materials.plain, highlightMaterial, xrayMaterial, nearMaterial]) withPlace(m);
+
+// ---- Compact vertices in the shaders: a chunk gives the card place and vx (packVertices in calculs.js) and no attribute position, normal nor
+// color. Every material that draws a chunk goes through withPlace, last; the vertices are in metres from begin_vertex on.
+function withPlace(m) {
+  let prev = m.onBeforeCompile,
+    key = m.customProgramCacheKey() + " place",
+    vec = (v) => `vec3(${v.map((x) => x.toPrecision(9)).join(", ")})`;
+  m.onBeforeCompile = (t, r) => {
+    if (prev) prev.call(m, t, r);
+    t.vertexShader = t.vertexShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+attribute vec4 place;
+attribute uvec4 vx;
+vec4 vxBytes(uint v) { return vec4(uvec4(v, v >> 8, v >> 16, v >> 24) & 255u) / 255.0; }
+vec4 vxSigned(uint v) { return vec4(ivec4(uvec4(v << 24, v << 16, v << 8, v)) >> 24) / 127.0; }
+vec3 vxNormal() {
+  vec2 e = vec2(ivec2(int(vx.x) << 18, int(vx.x) << 4) >> 18) / 8191.0;
+  vec3 n = vec3(e, 1.0 - abs(e.x) - abs(e.y));
+  float t = max(-n.z, 0.0);
+  return normalize(vec3(n.x + (n.x < 0.0 ? t : -t), n.y + (n.y < 0.0 ? t : -t), n.z));
+}`,
+      )
+      .replace("#include <beginnormal_vertex>", "vec3 objectNormal = vxNormal();")
+      .replace("#include <begin_vertex>", `vec3 transformed = place.xyz * ${vec(PLACE.size.map((x) => x / 65535))} + ${vec(PLACE.min)};`)
+      .replace("#include <color_vertex>", "#ifdef USE_COLOR\nvColor = vxBytes(vx.y).rgb;\n#endif");
+  };
+  m.customProgramCacheKey = () => key;
+}
 
 // ---- Visibility and chunks: what is drawn (isShown, isGhosted, isPickable), index rebuild per chunk, highlight, body zones.
 var highlightGroup = new Group();
@@ -1184,10 +1218,34 @@ function setHighlight(i, group = null) {
   selected = i;
   selectedGroup = group;
   highlightGroup.clear();
-  if (i && i.meshes.length) highlightGroup.add(i.meshes[0]);
-  if (group) for (let s of group.members) if (s.meshes.length && isShown(s)) highlightGroup.add(s.meshes[0]);
+  if (i && i.meshes.length) highlightGroup.add(glowOf(i));
+  if (group) for (let s of group.members) if (s.meshes.length && isShown(s)) highlightGroup.add(glowOf(s));
+  glowSync();
   chunksDirty = true;
   requestRender();
+}
+// A structure highlighted: meshes[0] is for the rays only (Float32 places); its twin, made at the first highlight, draws the same triangles with
+// the vertices of the chunk. glowSync gives the twins shown the attributes the chunk has now (movement, exploded view).
+function glowOf(st) {
+  let m = st.meshes[0];
+  if (!m.glow) {
+    let g = new BufferGeometry();
+    g.setIndex(m.geometry.index);
+    g.boundingSphere = m.geometry.boundingSphere;
+    m.glow = new Mesh(g, highlightMaterial);
+    m.glow.matrixAutoUpdate = false;
+    m.glow.renderOrder = 2;
+    m.glow.raycast = () => {};
+    m.glow.userData.chunk = st.chunk; // the one of its index: a structure joined to another mesh leaves for a new chunk
+  }
+  return m.glow;
+}
+function glowSync() {
+  for (let m of highlightGroup.children) {
+    let c = m.userData.chunk;
+    m.geometry.attributes = { ...c.geo.attributes };
+    m.frustumCulled = c.mesh.frustumCulled;
+  }
 }
 function rebuildChunkIndex(i) {
   let t = 0,
@@ -1306,19 +1364,19 @@ var wS = new Color("#b4483f"),
 // Une lumière rasante propre aux os (venue d'en haut à gauche de la vue) fait lire les reliefs ; les muscles n'en reçoivent pas.
 // À la souris, l'image passe par une cible hors écran : les os y marquent leur alpha (0,99) et l'ombre de contact (aoDraw) n'y
 // garde qu'un tiers de sa force, car elle tache de brun les petits reliefs ; l'occlusion des os vient alors de l'attribut bo.
-// Os longs : l'attribut ba (boneAxis) porte l'axe et la part de diaphyse. Le grain s'y étire en stries le long du corps de l'os ; les
+// Les deux sont rangés dans les sommets compacts (packVertices) : décodés dans BONE_V.
+// Os longs : ba (boneAxis) porte l'axe et la part de diaphyse. Le grain s'y étire en stries le long du corps de l'os ; les
 // extrémités, spongieuses, sont plus poreuses et plus jaunes. La lumière est plafonnée à un ton d'ivoire : pas d'arête brûlée en blanc.
 var BONE_V = [
     "#include <common>",
     `#include <common>
-attribute vec3 bo;
-attribute vec4 ba;
 varying vec3 vBo;
 varying vec4 vBa;
 varying vec3 vWp;`,
     "#include <begin_vertex>",
     `#include <begin_vertex>
-vBo = bo; vBa = ba; vWp = position;`,
+uint bow = uint(place.w);
+vBo = vec3(float(bow & 255u) / 255.0, float(bow >> 8) / 255.0, vxBytes(vx.y).w); vBa = vxSigned(vx.z); vWp = transformed;`,
   ],
   BONE_F = `varying vec3 vBo;
 varying vec4 vBa;
@@ -1391,7 +1449,7 @@ function boneMat() {
       .replace("#include <aomap_fragment>", "#include <aomap_fragment>" + BONE_AO)
       .replace("#include <opaque_fragment>", BONE_RAKE);
   };
-  m.customProgramCacheKey = () => "bone3";
+  m.customProgramCacheKey = () => "bone4";
   return m;
 }
 function CS(i, t) {
@@ -1464,7 +1522,6 @@ function p3Join(st, g) {
     ni = g.rep ? 0 : st.i1 - st.i0,
     pos = new Float32Array(n * 3 + g.pos.length),
     idx = new Uint32Array(ni + g.idx.length),
-    col = c.geo.attributes.color.array,
     sy = layers[st.sys];
   pos.set(c.pos.subarray(st.v0 * 3, st.v0 * 3 + n * 3));
   pos.set(g.pos, n * 3);
@@ -1476,7 +1533,7 @@ function p3Join(st, g) {
   G.computeVertexNormals();
   G.computeBoundingBox();
   let me = new Mesh(G, {
-    color: new Color().setRGB(col[st.v0 * 3] / 255, col[st.v0 * 3 + 1] / 255, col[st.v0 * 3 + 2] / 255),
+    color: new Color().setRGB(...tintOf(st).map((x) => x / 255)),
     name: "p3",
   });
   me.updateMatrixWorld();
@@ -1638,8 +1695,8 @@ function p1Done(st) {
     v = new Vector3();
   st.box.makeEmpty();
   for (let i = st.v0; i < st.v1; i++) st.box.expandByPoint(v.set(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]));
-  m.geometry.boundingSphere = st.box.getBoundingSphere(new Sphere());
-  c.geo.attributes.position.needsUpdate = true;
+  st.box.getBoundingSphere(m.geometry.boundingSphere); // the same one as its highlight
+  chunkWrite(c, st.v0, st.v1, { pos: P });
   c.geo.boundingBox.union(st.box);
   c.geo.boundingSphere = c.geo.boundingBox.getBoundingSphere(new Sphere());
   m.geometry.boundsTree = null;
@@ -1795,9 +1852,8 @@ function applyPhase1AnatomicalFixes() {
     for (let id of P1_APO) {
       let st = S(id);
       if (!st || !st.chunk || layers[st.sys].ready || st.p1a === st.chunk) continue;
-      let g = st.chunk.geo.attributes;
       // Written in the weights that come before any tendon (see tendonRounds), then in those shown.
-      let A = g.apw.array,
+      let A = st.chunk.full.apw,
         base = (st.chunk.apwBase ||= A.slice()),
         fb = st.chunk.fb;
       p1Apo(p1Part(st), p1Part(ra), hip.p, id === P1_APO[0], base);
@@ -1805,7 +1861,7 @@ function applyPhase1AnatomicalFixes() {
       moteur.smoothWeights(w, st.v0, st.chunk.all, st.i0, st.i1, 10);
       base.set(w, st.v0);
       for (let k = st.v0; k < st.v1; k++) if (!fb || !fb[k]) A[k] = Math.max(A[k], base[k]);
-      g.apw.needsUpdate = true;
+      chunkWrite(st.chunk, st.v0, st.v1, { apw: A });
       st.p1a = st.chunk;
       p1Log.push({
         id: st.id,
@@ -1852,7 +1908,9 @@ function createFasciaMaterial() {
   m.customProgramCacheKey = () => "p2f2";
   return m;
 }
-if (typeof jh < "u") addExplodeShader((materials.fascia = createFasciaMaterial())); // Opacity slider in the Fascias layer row (5 to 100 %). Below 75 % a click goes through the fascias to what lies behind; a fascia is still
+if (typeof jh < "u") addExplodeShader((materials.fascia = createFasciaMaterial()));
+if (materials.fascia) withPlace(materials.fascia);
+// Opacity slider in the Fascias layer row (5 to 100 %). Below 75 % a click goes through the fascias to what lies behind; a fascia is still
 // picked when nothing else is under the cursor, with Alt + click, from 75 % up, or from search.
 var p2Alt = false;
 function p2Slider(row) {
@@ -2033,7 +2091,7 @@ async function tendonRounds() {
     if (twC.includes(c)) continue;
     twC.push(c);
     c.twD = new Float32Array(c.fb.length).fill(1);
-    c.apwBase ||= c.geo.attributes.apw.array.slice();
+    c.apwBase ||= c.full.apw.slice();
     if (c.fb.includes(1)) twV++;
   }
   // New tendons: every distance is found again, since the flesh may have a nearer tendon than the one it told before.
@@ -2072,7 +2130,7 @@ async function tendonRounds() {
       let { st, c } = x,
         pos = c.pos.slice(st.v0 * 3, st.v1 * 3),
         fb = c.fb.slice(st.v0, st.v1);
-      x.normal = c.geo.attributes.normal.array.slice(st.v0 * 3, st.v1 * 3);
+      x.normal = c.full.normal.slice(st.v0 * 3, st.v1 * 3);
       x.index = c.all.slice(st.i0, st.i1);
       x.on = (await ouvriers.run("flesh", { id, chunk: twC.indexOf(c), v0: st.v0, pos, fb }, { shared, rank, transfer: [pos.buffer, fb.buffer] })).worker;
     }),
@@ -2085,19 +2143,19 @@ async function tendonRounds() {
   // fibrous vertices taken back first; 6 passes: the ramp spans two rings of triangles on each side.
   await Promise.all(
     q.map(async ({ st, c, on, normal, index }, id) => {
-      let { apw } = c.geo.attributes,
+      let { apw } = c.full,
         dist = c.twD.subarray(st.v0, st.v1).filter((_, j) => c.fb[st.v0 + j]),
         msg = { id, dist, normal, index, v0: st.v0, apw: new Float32Array(st.v1 - st.v0) },
         { out } = await ouvriers.run("blend", msg, { on, rank, transfer: [msg.normal.buffer, msg.index.buffer, msg.apw.buffer] });
       if (st.chunk !== c) return;
       // On top of what was there before any tendon (the aponeuroses of p1Apo, which may have come while the worker was busy): the result does
       // not depend on the rounds already made.
-      for (let j = 0, k = st.v0, A = apw.array; j < out.length; j++, k++) A[k] = c.fb[k] ? out[j] : Math.max(c.apwBase[k], out[j]);
+      for (let j = 0, k = st.v0, A = apw; j < out.length; j++, k++) A[k] = c.fb[k] ? out[j] : Math.max(c.apwBase[k], out[j]);
+      chunkWrite(c, st.v0, st.v1, { apw });
       st.twC = c;
       st.twV = v;
     }),
   );
-  for (let c of cs) c.geo.attributes.apw.needsUpdate = true;
 }
 
 
@@ -2129,6 +2187,7 @@ function chunkSpec(i) {
   return {
     muscle,
     bone,
+    keep: KEEP || (!t.ready && READY.test(t.key)),
     structs: i.map(({ st, parts }) => ({
       id: st.id,
       attach: muscle ? fibAt(st.id) : null,
@@ -2149,9 +2208,24 @@ function chunkSpec(i) {
     })),
   };
 }
-function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, index: l, ranges, boxes, far, farRanges }) {
+// What was computed for the vertices before they were packed (chunk.full: normal, color, fib, apw, bo, ba): thrown away, but for a layer still to be
+// corrected here, or for the tools (?tableaux).
+var KEEP = /[?&](calcul|tableaux)(=|&|$)/.test(location.search);
+// New values of the vertices v0..v1 of a chunk, for the card (packVertices).
+function chunkWrite(c, v0, v1, src, at) {
+  packVertices(c, v0, v1, src, at);
+  if (src.pos || src.fib) c.geo.attributes.place.needsUpdate = true;
+  if (!src.pos) c.geo.attributes.vx.needsUpdate = true;
+}
+// Colour of a structure, three numbers out of 255.
+function tintOf(st) {
+  let { vx, place } = st.chunk,
+    w = vx[(st.v0 * 4 * vx.length) / place.length + 1];
+  return [w & 255, (w >> 8) & 255, (w >> 16) & 255];
+}
+function chunkFinish(i, { pos: r, place, vx, full, index: l, ranges, boxes, far, farRanges }) {
   let t = layers[i[0].st.sys],
-    e = !!c,
+    ap = full && full.apw,
     f = new Box3();
   i.forEach(({ st: v }, k) => {
     [v.v0, v.v1, v.i0, v.i1] = ranges[k];
@@ -2161,26 +2235,14 @@ function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, 
     if (b) v.box = new Box3(new Vector3(b[0], b[1], b[2]), new Vector3(b[3], b[4], b[5]));
     f.union(v.box);
   });
-  let d = {
-      position: new BufferAttribute(r, 3),
-      normal: new BufferAttribute(o, 3, true),
-      color: new BufferAttribute(a, 3, true),
-    },
-    g = new BufferGeometry();
-  for (let v of Object.keys(d)) g.setAttribute(v, d[v]);
-  if (c) {
-    g.setAttribute("fib", new BufferAttribute(c, 4));
-    g.setAttribute("apw", new BufferAttribute(ap, 1));
-  }
-  if (bo) {
-    g.setAttribute("bo", new BufferAttribute(bo, 3, true));
-    g.setAttribute("ba", new BufferAttribute(ba, 4, true));
-  }
+  let g = new BufferGeometry();
+  g.setAttribute("place", new BufferAttribute(place, 4));
+  g.setAttribute("vx", new BufferAttribute(vx, (vx.length * 4) / place.length));
   let _ = new BufferAttribute(l, 1);
   g.setIndex(_);
   g.boundingBox = f;
   g.boundingSphere = f.getBoundingSphere(new Sphere());
-  let m = e ? materials.muscle : t.key === "skeletal" ? materials.bone : t.key === "fascia" ? materials.fascia : materials.plain,
+  let m = t.key === "muscular" || i[0].st.id === "Linea alba" ? materials.muscle : t.key === "skeletal" ? materials.bone : t.key === "fascia" ? materials.fascia : materials.plain,
     p = new Mesh(g, m);
   p.matrixAutoUpdate = false;
   p.raycast = () => {};
@@ -2195,19 +2257,22 @@ function chunkFinish(i, { pos: r, normal: o, color: a, fib: c, apw: ap, bo, ba, 
     mesh: p,
     mat: m,
     pos: r,
+    place,
+    vx,
+    full,
     dirty: true,
     empty: false,
     sig: 0,
   };
+  let rays = new BufferAttribute(r, 3); // never given to the card
   for (let { st: v } of i) {
     let x = new BufferGeometry();
-    for (let w of Object.keys(d)) x.setAttribute(w, d[w]);
+    x.setAttribute("position", rays);
     x.setIndex(new BufferAttribute(l.subarray(v.i0, v.i1), 1));
     x.boundingBox = v.box;
     x.boundingSphere = v.box.getBoundingSphere(new Sphere());
     let T = new Mesh(x, highlightMaterial);
     T.matrixAutoUpdate = false;
-    T.renderOrder = 2;
     T.raycast = pickRaycast;
     T.userData.st = v;
     v.chunk = y;
@@ -2319,7 +2384,8 @@ function readyBuild(layer) {
     st.full = true;
     if (st.chunk) p3Join(st, { ...m, rep: 1 });
     else fasciaBuild(st, m);
-    st.chunk.geo.attributes.normal.array.set(nor);
+    chunkWrite(st.chunk, 0, p.n, { normal: nor });
+    if (st.chunk.full) st.chunk.full.normal.set(nor);
   }
 }
 
@@ -2525,10 +2591,12 @@ function addedBuild(layer) {
     buildChunk(L);
     // The fibres and tendons of an added muscle are known: they replace what buildChunk guessed from the shape.
     for (let { st, m } of L) {
-      let { fib, apw } = st.chunk.geo.attributes;
-      if (fib) fib.array.set(m.fib, st.v0 * 4);
-      if (apw && !patchOf(st, 2)) apw.array.set(m.apw, st.v0);
-      if (RECORD && apw) st.raw.apw = Float32Array.from(m.apw);
+      if (st.chunk.mat !== materials.muscle) continue;
+      let own = patchOf(st, 2) ? { fib: m.fib } : { fib: m.fib, apw: m.apw },
+        { full } = st.chunk;
+      chunkWrite(st.chunk, st.v0, st.v1, own, 0);
+      if (full) for (let k of Object.keys(own)) full[k].set(own[k], st.v0 * (k === "fib" ? 4 : 1));
+      if (RECORD) st.raw.apw = Float32Array.from(m.apw);
     }
   }
   chunksDirty = true;
@@ -2551,9 +2619,7 @@ function addedColor(a, layer) {
     }
   }
   if (!best) return new Color(LAYER_COLORS[layer.key]);
-  let c = best.chunk.geo.attributes.color.array,
-    v = best.v0 * 3;
-  return new Color().setRGB(c[v] / 255, c[v + 1] / 255, c[v + 2] / 255);
+  return new Color().setRGB(...tintOf(best).map((x) => x / 255));
 }
 
 // ---- Hiding, undo and selection (hideStructures, showStructures, deselect, selectStructure).
@@ -4958,6 +5024,7 @@ function cutOpen(a, v) {
     geo = new BufferGeometry();
   map.colorSpace = "srgb";
   geo.setAttribute("position", new BufferAttribute(new Float32Array(12), 3));
+  geo.setAttribute("place", new BufferAttribute(new Uint16Array(16), 4)); // read by the depth pass
   geo.setAttribute("uv", new BufferAttribute(new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), 2));
   geo.setIndex([0, 1, 2, 0, 2, 3]);
   let mesh = new Mesh(geo, cutMaterial(map));
@@ -5072,9 +5139,7 @@ function cutDraw() {
     px = img.data,
     rgb = fills.map(({ s }) => {
       if (/ventricle|^Aqueduct/i.test(names[s.n][0])) return [22, 28, 38];
-      let c = s.chunk.geo.attributes.color.array,
-        o = s.v0 * 3;
-      return isSelectedPart(s) ? [255, 150, 60] : [0, 1, 2].map((k) => 255 * Math.pow(c[o + k] / 255, 1 / 2.2));
+      return isSelectedPart(s) ? [255, 150, 60] : tintOf(s).map((c) => 255 * Math.pow(c / 255, 1 / 2.2));
     });
   for (let r = 0; r < nw; r++)
     for (let c = 0; c < nu; c++) {
@@ -5093,7 +5158,7 @@ function cutDraw() {
   }
   canvas.getContext("2d").putImageData(img, 0, 0);
   cut.map.needsUpdate = true;
-  let g = cut.mesh.geometry.attributes.position;
+  let { position: g, place } = cut.mesh.geometry.attributes;
   [
     [0, 0],
     [1, 0],
@@ -5106,7 +5171,8 @@ function cutDraw() {
     c[W] = w0 + (n * nw) / res;
     g.setXYZ(k, ...c);
   });
-  g.needsUpdate = true;
+  packVertices({ place: place.array, vx: [] }, 0, 4, { pos: g.array });
+  g.needsUpdate = place.needsUpdate = true;
   Object.assign(cut, { id, nu, nw, u0, w0, U, W, res, list: fills.map((f) => f.s) });
 }
 // The structure under a tap on the section, or null (also when the section is seen from behind).
@@ -5181,18 +5247,18 @@ function explodeSet(k) {
     for (let ch of chunks) {
       let a = used.has(ch) ? ch.xpoAttr : explodeZero;
       if (a === ch.xpoAttr) a.needsUpdate = true;
-      for (let g of [ch.geo, ...ch.structs.filter((s) => s.meshes.length).map((s) => s.meshes[0].geometry)]) g.setAttribute("xpo", a);
+      ch.geo.setAttribute("xpo", a);
       ch.mesh.frustumCulled = false;
-      for (let s of ch.structs) if (s.meshes.length) s.meshes[0].frustumCulled = false;
     }
+    glowSync();
     explodeDefine(true);
     exploded = true;
   } else if (k === 0 && exploded) {
     for (let ch of chunks) {
-      for (let g of [ch.geo, ...ch.structs.filter((s) => s.meshes.length).map((s) => s.meshes[0].geometry)]) g.deleteAttribute("xpo");
+      ch.geo.deleteAttribute("xpo");
       ch.mesh.frustumCulled = true;
-      for (let s of ch.structs) if (s.meshes.length) s.meshes[0].frustumCulled = true;
     }
+    glowSync();
     explodeDefine(false);
     exploded = false;
   }
@@ -5545,13 +5611,11 @@ function motionAttributes(b) {
       c.mvwAttr.needsUpdate = true;
       a = c.mvwAttr;
     }
-    for (let g of [c.geo, ...c.structs.filter((s) => s.meshes.length).map((s) => s.meshes[0].geometry)]) {
-      if (b) g.setAttribute("mvw", a);
-      else g.deleteAttribute("mvw");
-    }
+    if (b) c.geo.setAttribute("mvw", a);
+    else c.geo.deleteAttribute("mvw");
     c.mesh.frustumCulled = !b;
-    for (let s of c.structs) if (s.meshes.length) s.meshes[0].frustumCulled = !b;
   }
+  glowSync();
 }
 // Picking while segments are turned: a rigid structure is hit in its rest frame (the ray goes through the inverse of its frame, the
 // hit comes back); one that bends is skinned on the CPU, once per position of the timeline, and hit triangle by triangle.
@@ -6848,6 +6912,7 @@ function masteryMat() {
       );
   };
   m.customProgramCacheKey = () => "maitrise1";
+  withPlace(m);
   return m;
 }
 // How many of these structures are at each level.
@@ -7396,6 +7461,7 @@ async function main() {
     camera: camera,
     controls: controls,
     pick: pickStructure,
+    tint: tintOf,
     p1: p1Log,
     ouvriers: ouvriers.state,
     get p1Busy() {

@@ -2328,7 +2328,7 @@ export function readModel(buffer) {
 
 // ---- Assembly of a chunk (chunkSpec in app.js says what comes in): the structures one after the other in the same arrays. A generator, which
 // stops after each structure: the page, when it has to do it itself, stays responsive.
-export function* assemble({ muscle, bone, structs }) {
+export function* assemble({ muscle, bone, structs, keep }) {
   let n = 0,
     s = 0;
   for (let v of structs)
@@ -2391,8 +2391,89 @@ export function* assemble({ muscle, bone, structs }) {
     boxes.push(patch ? patched(patch, id, pos, index, apw, v0, u, i0, h) : null);
     yield;
   }
-  let { far, farRanges } = yield* farIndex(pos, normal, index, ranges);
-  return { pos, normal, color, fib, apw, bo, ba, index, ranges, boxes, far, farRanges };
+  let { far, farRanges } = yield* farIndex(pos, normal, index, ranges),
+    place = new Uint16Array(n * 4),
+    vx = new Uint32Array(n * (muscle || bone ? 3 : 2)),
+    full = { normal, color, ...(muscle && { fib, apw }), ...(bone && { bo, ba }) };
+  packVertices({ place, vx }, 0, n, { pos, ...full });
+  return { pos, place, vx, full: keep ? full : null, index, ranges, boxes, far, farRanges };
+}
+
+// ---- Compact vertices: what the graphics card reads, apart from pos (Float32, metres), which every computation keeps using. 16 bytes per
+// vertex, 20 for the bones and the muscles, instead of 21, 28 and 41, all of it aligned on 4 bytes:
+// - place, Uint16 x 4: x, y, z in the box PLACE, the same for the whole atlas, so that two structures that touch still do (at most 7 µm off
+//   in x and z, 15 in y); w: for a bone, hollow and roughness (bo.x, bo.y), a byte each; for a muscle, the third number of its fibres;
+// - vx, Uint32 x 2 or 3. First word: the normal, octahedral, 2 x 14 bits (0.01 degree), and for a muscle fib.w x 5 in the 4 bits left (-2 to
+//   2). Second: the colour, and in its last byte the cartilage of a bone (bo.z) or the tendon weight of a muscle (apw). Third: the axis of a
+//   bone (ba), or the fibres of a muscle.
+// Fibres: on a sheet (fib.w >= 0) fib.z is 0, fib.x has 32 bits (word 3, low half, then place.w), fib.y 16. On a round muscle (fib.w < 0)
+// fib.x is a radius (place.w), and y and z are kept relative to it. The shaders open this in withPlace (app.js).
+export const PLACE = { min: [-0.45, -0.1, -0.45], size: [0.9, 1.9, 0.9] };
+// Writes the vertices v0..v1 of a chunk; src: the arrays given, among pos, normal, color, fib, apw, bo, ba, are read from vertex `at` on.
+export function packVertices({ place, vx }, v0, v1, { pos, normal, color, fib, apw, bo, ba }, at = v0) {
+  let words = (vx.length / place.length) * 4,
+    n = v1 - v0,
+    fit = (x, top) => (x > 0 ? (x < top ? Math.floor(x + 0.5) : top) : 0),
+    snorm = (x) => Math.floor(Math.max(-1, Math.min(1, x)) * 32767 + 0.5);
+  if (pos) {
+    let [x0, y0, z0] = PLACE.min,
+      [kx, ky, kz] = PLACE.size.map((s) => 65535 / s);
+    for (let i = 0, o = v0 * 4, k = at * 3; i < n; i++, o += 4, k += 3) {
+      place[o] = fit((pos[k] - x0) * kx, 65535);
+      place[o + 1] = fit((pos[k + 1] - y0) * ky, 65535);
+      place[o + 2] = fit((pos[k + 2] - z0) * kz, 65535);
+    }
+  }
+  if (normal)
+    for (let i = 0, o = v0 * words, k = at * 3; i < n; i++, o += words, k += 3) {
+      let x = normal[k],
+        y = normal[k + 1],
+        z = normal[k + 2],
+        l = 8191 / (Math.abs(x) + Math.abs(y) + Math.abs(z) || 1);
+      x *= l;
+      y *= l;
+      if (z < 0) {
+        let t = 8191 - Math.abs(x) - Math.abs(y);
+        x += x < 0 ? -t : t;
+        y += y < 0 ? -t : t;
+      }
+      vx[o] = (vx[o] & 0xf0000000) | ((Math.floor(y + 0.5) & 0x3fff) << 14) | (Math.floor(x + 0.5) & 0x3fff);
+    }
+  if (color)
+    for (let i = 0, o = v0 * words + 1, k = at * 3; i < n; i++, o += words, k += 3)
+      vx[o] = (vx[o] & 0xff000000) | color[k] | (color[k + 1] << 8) | (color[k + 2] << 16);
+  if (apw) for (let i = 0, o = v0 * words + 1; i < n; i++, o += words) vx[o] = (vx[o] & 0xffffff) | (fit(apw[at + i] * 255, 255) << 24);
+  if (bo)
+    for (let i = 0; i < n; i++) {
+      let k = (at + i) * 3,
+        o = (v0 + i) * words + 1;
+      place[(v0 + i) * 4 + 3] = bo[k] | (bo[k + 1] << 8);
+      vx[o] = (vx[o] & 0xffffff) | (bo[k + 2] << 24);
+    }
+  if (ba)
+    for (let i = 0, o = v0 * words + 2, k = at * 4; i < n; i++, o += words, k += 4)
+      vx[o] = (ba[k] & 255) | ((ba[k + 1] & 255) << 8) | ((ba[k + 2] & 255) << 16) | (ba[k + 3] << 24);
+  if (fib)
+    for (let i = 0; i < n; i++) {
+      let k = (at + i) * 4,
+        o = (v0 + i) * words,
+        w = Math.round(fib[k + 3] * 5),
+        a,
+        b;
+      if (w < 0) {
+        let r = fib[k];
+        place[(v0 + i) * 4 + 3] = fit(r * 131070, 65535);
+        a = r > 0 ? snorm(fib[k + 1] / (r * 8)) : 0;
+        b = r > 0 ? snorm(fib[k + 2] / (r * 8)) : 0;
+      } else {
+        let x = Math.floor(fib[k] * 268435456 + 0.5);
+        place[(v0 + i) * 4 + 3] = x & 65535;
+        a = x >> 16;
+        b = snorm(fib[k + 1] * 2);
+      }
+      vx[o] = (vx[o] & 0xfffffff) | (w << 28);
+      vx[o + 2] = (a & 65535) | (b << 16);
+    }
 }
 
 // ---- Triangles for the view from afar (Far view in app.js): the same vertices, fewer triangles. Space is cut in cubes; the vertices of a

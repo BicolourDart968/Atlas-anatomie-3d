@@ -104,9 +104,9 @@ async function relever(qualite, fichier) {
       const L = atlas.S.filter((s) => s.chunk), T = [];
       let nv = 0, ni = 0;
       for (const s of L) {
-        const c = s.chunk.geo.attributes.color.array, k = s.v0 * 3, P = s.chunk.pos, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+        const k = s.v0 * 3, P = s.chunk.pos, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
         for (let i = k; i < s.v1 * 3; i++) (lo[i % 3] = Math.min(lo[i % 3], P[i])), (hi[i % 3] = Math.max(hi[i % 3], P[i]));
-        T.push([s.i, nv, s.v1 - s.v0, ni, s.i1 - s.i0, c[k], c[k + 1], c[k + 2], ...lo, ...hi]);
+        T.push([s.i, nv, s.v1 - s.v0, ni, s.i1 - s.i0, ...atlas.tint(s), ...lo, ...hi]);
         nv += s.v1 - s.v0;
         ni += s.i1 - s.i0;
       }
