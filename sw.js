@@ -144,10 +144,11 @@ async function tidyUp() {
   await saveState();
 }
 
-// Every file of a quality kept offline, as [path, bytes]. A layer without a light version uses the detailed one, as in app.js.
+// Every file of a quality kept offline, as [path, bytes]. A layer without a light version uses the detailed one, as in app.js. The light
+// quality reads the rebuilt nerves and vessels (data/snc*.json) in data/modeles.
 function wanted(man, quality) {
   return [...Object.entries(man.files).map(([p, f]) => [p, f[0]]).filter(([p]) =>
-    p.startsWith("data/calculs/") ? p.startsWith("data/calculs/" + quality + "/") : quality === "fluide" ? !(p.startsWith("models/") && man.files["lite/" + p.slice(7)]) : !p.startsWith("lite/")), ...Object.entries(man.data)];
+    p.startsWith("data/calculs/") ? p.startsWith("data/calculs/" + quality + "/") : quality === "fluide" ? !/^(models|lite|draco)\//.test(p) : !/^(lite|data\/modeles)\//.test(p)), ...Object.entries(man.data).filter(([p]) => quality !== "fluide" || !p.startsWith("data/snc"))];
 }
 
 // ---- Heavy files

@@ -23,8 +23,9 @@ window.atlasQuality = (function () {
   return matchMedia("(pointer: coarse)").matches || Math.min(innerWidth, innerHeight) < 700 || (navigator.deviceMemory && navigator.deviceMemory <= 4) ? "fluide" : "detaille";
 })();
 ["app.js", "vendor/three.bundle.js", "leitner.js", "ajouts.js", "moteur.js", "calculs.js", "ouvriers.js"].forEach(function (f) { early("modulepreload", f); });
-["moteur.wasm", "data/index.json", "data/ajouts.json", "data/facts.json", "data/cours.json", "data/attach.json", "draco/draco_decoder.js"].forEach(function (f) { early("preload", f); });
-early("preload", (window.atlasQuality === "fluide" ? "lite" : "models") + "/skeletal.json", "low");
+["moteur.wasm", "data/index.json", "data/ajouts.json", "data/facts.json", "data/cours.json", "data/attach.json"].forEach(function (f) { early("preload", f); });
+if (window.atlasQuality === "detaille" || /[?&]draco(&|$)/.test(location.search)) early("preload", "draco/draco_decoder.js");
+early("preload", /[?&]draco(&|$)/.test(location.search) && window.atlasQuality === "fluide" ? "lite/skeletal.json" : window.atlasQuality === "fluide" ? "data/modeles/skeletal.bin" : "models/skeletal.json", "low");
 function early(rel, href, priority) {
   var l = document.createElement("link");
   l.rel = rel;

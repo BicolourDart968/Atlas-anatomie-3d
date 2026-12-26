@@ -95,6 +95,19 @@ export function smoothWeights(w, v0, idx, i0, i1, k) {
   w.set(work.view(Float32Array, p, w.length));
 }
 
+// Triangles of the view from afar (farIndex in calculs.js), for the vertices v0..v1 and triangles idx[i0..i1]. A view of the module's memory:
+// to copy before the next call.
+export function farTriangles(pos, nor, idx, v0, v1, i0, i1, cell, least) {
+  work.reset();
+  const n = v1 - v0,
+    P = work.put(pos.subarray(v0 * 3, v1 * 3)),
+    N = work.put(nor.subarray(v0 * 3, v1 * 3)),
+    l = work.put(idx.subarray(i0, i1)),
+    out = work.room((i1 - i0) * 4),
+    tmp = work.room(n * 72 + (4 << bitsOf(n * 2)));
+  return work.view(Uint32Array, out, work.fn.far(P, N, n, l, i1 - i0, v0, cell, least, out, tmp));
+}
+
 // ---- Tendon weights. tendonGrid: every tendon vertex known (place, chunk number, index in the chunk, distance to the flesh so far).
 let tendonD = 0,
   tendonN = 0;
@@ -182,4 +195,21 @@ export function applyPatch({ what, n, ni, bytes, sets, step }, idx, i0, pos, apw
   if (what & 2) apw.set(work.view(Float32Array, A, n), v0);
   if (what & 8) nor.set(work.view(Int16Array, N, n * 3));
   if (what & 12) idx.set(work.view(Uint32Array, l, ni), i0);
+}
+
+// ---- Mesh of a model file (data/modeles). packed: { what, n, ni, bytes, sets, floats }, one of readModel (calculs.js). Gives what glTF and Draco
+// gave: position and normal as plain floats, index; and relief, two bytes per vertex, or null.
+export function openMesh({ what, n, ni, bytes, sets, floats }) {
+  work.reset();
+  const b = work.put(bytes),
+    s = work.put(sets),
+    f = work.put(floats),
+    l = work.room(ni * 4),
+    P = work.room(n * 12),
+    N = work.room(n * 12),
+    R = work.room(what & 2 ? n * 2 : 0),
+    tmp = work.room(n * 36 + 8);
+  work.fn.mesh(b, bytes.length, s, what, n, ni, f, l, P, N, R, tmp);
+  const copy = (Type, p, size) => work.view(Type, p, size).slice();
+  return { position: copy(Float32Array, P, n * 3), normal: copy(Float32Array, N, n * 3), index: copy(Uint32Array, l, ni), relief: what & 2 ? copy(Uint8Array, R, n * 2) : null };
 }
