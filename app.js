@@ -1688,7 +1688,7 @@ var p1Log = [],
 function loadFixMuscles() {
   if (layers.some((s) => /^(nervous|arteries|veins)$/.test(s.key) && s.state !== "off")) {
     let m = layers.find((s) => s.key === "muscular");
-    if (m && m.state === "off" && !m.promise) loadLayer(m).catch(() => {});
+    if (m && m.state === "off" && !m.promise && !m.failed) loadLayer(m).catch(() => {});
   }
 }
 // Run when a layer is complete, not file by file, and the queue waits for the layers on their way: a fix that uses what is loaded of its
@@ -1822,7 +1822,7 @@ function applyPhase2FasciaFixes(sd, S, P) {
   if (!fa || fa.state !== "on") return;
   for (let k of ["muscular", "veins"]) {
     let s = layers.find((x) => x.key === k);
-    if (s && s.state === "off" && !s.promise) loadLayer(s).catch(() => {});
+    if (s && s.state === "off" && !s.promise && !s.failed) loadLayer(s).catch(() => {});
   }
   let P2 = (k) => (k.endsWith("*") ? ["l", "r"].map((s) => p1Part(structById.get(k.slice(0, -1) + "." + s))).filter(Boolean) : P(k)),
     miss = (k) => {
@@ -2413,6 +2413,7 @@ function loadLayer(i) {
     .then(() => {
       addedBuild(i);
       i.state = "on";
+      for (let l of layers) l.failed = false; // the network is back
       // Once per layer, not per file: with only some of the tendons known, the weights (and their time) were for nothing. Asked for before
       // the fixes, which wait for the round to have read the muscles (fixPump).
       try {
@@ -2435,7 +2436,8 @@ function loadLayer(i) {
         (i.on = false),
         (i.input.checked = false),
         n(0),
-        applyPhase1AnatomicalFixes(), // those of the other layers were waiting for this one
+        (i.failed = true),
+        p4All(), // the courses of the other layers were waiting for this one
         toast(`Le chargement de \xAB ${i.fr} \xBB a \xE9chou\xE9. V\xE9rifiez la connexion puis r\xE9essayez.`),
         s
       );
@@ -4060,7 +4062,7 @@ async function startExam() {
     return;
   }
   // The pins are set on the surface: wait for the anatomical fixes, which move nerves and vessels by up to 3 cm.
-  while (p1Busy || p1Q.length) await new Promise((p) => setTimeout(p, 50));
+  while (p1Busy || p1Q.length || layers.some((l) => l.state === "loading")) await new Promise((p) => setTimeout(p, 50));
   // A quiz or another mode opened during the loading would stay on under the exam.
   studyEnter();
   await new Promise((p) => setTimeout(p, 40));

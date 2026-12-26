@@ -40,9 +40,14 @@ function giveUp(e) {
   pump();
 }
 async function hire() {
-  const w = { jobs: new Map(), keys: new Set(), ready: false, dead: false, thread: null };
+  const w = { jobs: new Map(), keys: new Set(), ready: false, slow: false, dead: false, thread: null };
   workers.push(w);
-  const late = setTimeout(() => lost("ouvrier trop lent"), 10000);
+  // Slow to come (weak network): the page starts the work, the worker takes over if it arrives.
+  const late = setTimeout(() => {
+    w.slow = true;
+    giveUp("ouvrier trop lent");
+    pump();
+  }, 10000);
   const lost = (e) => {
     clearTimeout(late);
     if (w.dead) return;
@@ -132,9 +137,9 @@ function pump() {
   waiting = left;
   if (waiting.some((j) => j.on === "page" || (local && !j.on))) runHere();
   // One more worker for each job that found none free.
-  let room = local ? 0 : Math.min(limit - workers.length, waiting.filter((j) => !j.on).length - workers.filter((w) => !w.ready).length);
+  let room = local ? 0 : Math.min(limit - workers.length, waiting.filter((j) => !j.on).length - workers.filter((w) => !w.ready && !w.slow).length);
   while (room-- > 0) hire();
-  if (!rest && workers.length && !waiting.length && workers.every((w) => w.ready && !w.jobs.size)) rest = setTimeout(dismiss, REST);
+  if (!rest && workers.length && !waiting.length && workers.every((w) => (w.ready || w.slow) && !w.jobs.size)) rest = setTimeout(dismiss, REST);
 }
 function send(w, j) {
   try {
@@ -151,7 +156,7 @@ function dismiss() {
   rest = 0;
   for (const w of workers) {
     w.dead = true;
-    w.thread.terminate();
+    w.thread?.terminate();
   }
   workers = [];
 }
