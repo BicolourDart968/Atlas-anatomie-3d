@@ -140,7 +140,7 @@ var quality = window.atlasQuality,
   renderer,
   isTouch = matchMedia("(pointer: coarse)").matches,
   msaa = isTouch || (!isLite && Math.min(window.devicePixelRatio || 1, 2) < 1.5),
-  one = !isTouch;
+  one = !isTouch || /[?&]passe-unique(&|$)/.test(location.search); // in the URL: a touch screen takes the way of the mouse (Frame pipeline), to be measured
 try {
   renderer = new WebGLRenderer({
     canvas: canvas,
