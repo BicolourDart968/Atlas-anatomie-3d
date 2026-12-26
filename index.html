@@ -8,7 +8,35 @@
 <link rel="icon" href="icones/icone-192.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script>
+/* ---- Early requests. Everything the first image needs is asked for at once, before app.js has even arrived: found one after the other
+   (page, app.js, three.js, index, skeleton, decoder), these files cost a phone several round trips. The quality is chosen here because
+   the skeleton's address depends on it; app.js reads window.atlasQuality. A link must match its later fetch (as, crossorigin), or the
+   file is downloaded twice. The skeleton, much the largest, is asked for at low priority: the code goes first. */
+window.atlasQuality = (function () {
+  var h = location.hash.replace("#", "");
+  if (h === "fluide" || h === "detaille") return h;
+  try {
+    var kept = localStorage.getItem("atlas-qualite");
+    if (kept === "fluide" || kept === "detaille") return kept;
+  } catch (e) {}
+  return matchMedia("(pointer: coarse)").matches || Math.min(innerWidth, innerHeight) < 700 || (navigator.deviceMemory && navigator.deviceMemory <= 4) ? "fluide" : "detaille";
+})();
+["app.js", "vendor/three.bundle.js", "leitner.js", "ajouts.js", "moteur.js", "calculs.js", "ouvriers.js"].forEach(function (f) { early("modulepreload", f); });
+["moteur.wasm", "data/index.json", "data/ajouts.json", "data/facts.json", "data/cours.json", "data/attach.json", "draco/draco_decoder.js"].forEach(function (f) { early("preload", f); });
+early("preload", (window.atlasQuality === "fluide" ? "lite" : "models") + "/skeletal.json", "low");
+function early(rel, href, priority) {
+  var l = document.createElement("link");
+  l.rel = rel;
+  if (rel === "preload") l.as = "fetch";
+  if (rel === "preload") l.crossOrigin = "anonymous";
+  if (priority) l.setAttribute("fetchpriority", priority);
+  l.href = href;
+  document.head.appendChild(l);
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Mise en page : une coque d'application où chaque chose a sa place.
@@ -875,10 +903,6 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 
 <div id="fatal" hidden></div>
 
-<link rel="preload" href="moteur.wasm" as="fetch" type="application/wasm" crossorigin>
-<link rel="modulepreload" href="moteur.js">
-<link rel="modulepreload" href="calculs.js">
-<link rel="modulepreload" href="ouvriers.js">
 <script type="module" src="app.js"></script>
 <script type="module" src="ui.js"></script>
 <script type="module" src="horsligne.js"></script>

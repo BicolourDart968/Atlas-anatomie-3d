@@ -132,18 +132,8 @@ var $ = (i) => document.querySelector(i),
   THIN_LAYERS = new Set(["arteries", "veins", "nervous", "lymphoid"]);
 
 // ---- Quality (Fluide = lite/, Détaillée = models/), renderer, scene, camera, lights and orbit controls.
-function pickQuality() {
-  let i = location.hash.replace("#", "");
-  if (i === "fluide" || i === "detaille") return i;
-  try {
-    let n = localStorage.getItem("atlas-qualite");
-    if (n === "fluide" || n === "detaille") return n;
-  } catch {}
-  let t = matchMedia("(pointer: coarse)").matches || Math.min(innerWidth, innerHeight) < 700,
-    e = navigator.deviceMemory && navigator.deviceMemory <= 4;
-  return t || e ? "fluide" : "detaille";
-}
-var quality = pickQuality(),
+// index.html chooses the quality, before anything loads: it already asks for the skeleton of that quality.
+var quality = window.atlasQuality,
   isLite = quality === "fluide",
   gS = /^(skeletal|muscular|cardiovascular|nervous|joints|visceral)/,
   canvas = $("#view"),
