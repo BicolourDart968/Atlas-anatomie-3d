@@ -1,15 +1,19 @@
 // ---- Compiled geometry loops (moteur.wasm, made from outils/moteur.c by outils/moteur.mjs): what app.js runs on every vertex when a layer is
 // put together and corrected. Here, only the passing of arrays: each call copies the part of a structure it works on into the module's
 // memory, runs, and copies the result back. A call never keeps anything there, except the tendon grid, which has its own instance.
-// main() waits for `ready` before it loads any model (no top-level await: ui.js would then run before app.js). No JavaScript fallback: every
-// browser with WebGL 2 has WebAssembly.
-let work, tendon;
-export const ready = (async () => {
-  const r = await fetch(new URL("moteur.wasm", import.meta.url));
-  if (!r.ok) throw new Error("moteur.wasm " + r.status);
-  const compiled = await WebAssembly.compile(await r.arrayBuffer());
-  [work, tendon] = await Promise.all([instance(compiled), instance(compiled)]);
-})();
+// start() gives the compiled module: main() waits for it before it loads any model, and hands it to the workers, which start on it without
+// reading the file again. No JavaScript fallback: every browser with WebGL 2 has WebAssembly.
+let work, tendon, started;
+export const start = (module) =>
+  (started ||= (async () => {
+    if (!module) {
+      const r = await fetch(new URL("moteur.wasm", import.meta.url));
+      if (!r.ok) throw new Error("moteur.wasm " + r.status);
+      module = await WebAssembly.compile(await r.arrayBuffer());
+    }
+    [work, tendon] = await Promise.all([instance(module), instance(module)]);
+    return module;
+  })());
 
 // Memory of an instance: room(bytes) hands out space from `floor` on, put(array) copies an array in, view() reads one back. Views are made
 // after the last room(), which may move the memory.
@@ -106,26 +110,27 @@ export function tendonGrid(P, C, V, D) {
   tendon.keep();
 }
 export const tendonDistances = () => tendon.view(Float32Array, tendonD, tendonN).slice();
-// Weight of the flesh of a structure of chunk c near the tendons, and which of its vertices are next to the tendon of another structure.
-export function fleshWeights(pos, fibrous, c, v0, v1) {
+// Weight of the flesh of a structure near the tendons, and which of its vertices are next to the tendon of another structure. pos, fibrous:
+// its own vertices, which are those of chunk c from v0 on.
+export function fleshWeights(pos, fibrous, c, v0) {
   tendon.reset();
-  const n = v1 - v0,
-    P = tendon.put(pos.subarray(v0 * 3, v1 * 3)),
-    fb = tendon.put(fibrous.subarray(v0, v1)),
+  const n = fibrous.length,
+    P = tendon.put(pos),
+    fb = tendon.put(fibrous),
     w = tendon.room(n * 4),
     X = tendon.room(n);
   tendon.fn.flesh(n, P, fb, c, v0, w, X);
   return { w: tendon.view(Float32Array, w, n).slice(), other: tendon.view(Uint8Array, X, n).slice() };
 }
-// Final weights of the structure, written in apw. dist: distance to the flesh of its fibrous vertices, in order.
-export function blendWeights({ w, other }, fibrous, dist, pos, nor, idx, apw, v0, v1, i0, i1) {
+// Final weights of the structure, written in apw. dist: distance to the flesh of its fibrous vertices, in order; idx counts from v0.
+export function blendWeights({ w, other }, fibrous, dist, pos, nor, idx, apw, v0) {
   work.reset();
-  const n = v1 - v0,
-    a = [w, other, fibrous.subarray(v0, v1), dist, pos.subarray(v0 * 3, v1 * 3), nor.subarray(v0 * 3, v1 * 3), idx.subarray(i0, i1)].map(work.put),
-    A = work.put(apw.subarray(v0, v1)),
+  const n = fibrous.length,
+    a = [w, other, fibrous, dist, pos, nor, idx].map((x) => work.put(x)),
+    A = work.put(apw),
     tmp = work.room(n * 32 + (8 << bitsOf(n)));
-  work.fn.blend(n, ...a, i1 - i0, v0, A, tmp);
-  apw.set(work.view(Float32Array, A, n), v0);
+  work.fn.blend(n, ...a, idx.length, v0, A, tmp);
+  apw.set(work.view(Float32Array, A, n));
 }
 
 // ---- Anatomical fixes.

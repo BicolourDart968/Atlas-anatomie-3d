@@ -94,7 +94,7 @@ function digest(ev) {
         let at = root;
         at.v += n.self;
         for (const x of stack.reverse()) {
-          const f = x.url.replace(/^.*\/(?=[^/]+$)/, "").replace(/^[0-9a-f-]{36}$/, "worker Draco");
+          const f = x.url.replace(/^.*\/(?=[^/]+$)/, "").replace(/^[0-9a-f-]{36}$/, "worker");
           const key = (x.name || "(anonyme)") + (f ? ` ${f}:${x.line + 1}${/three\.bundle|worker/.test(f) ? ":" + (x.col + 1) : ""}` : "");
           if (!at.c.has(key)) at.c.set(key, { n: key, v: 0, s: 0, c: new Map() });
           at = at.c.get(key);

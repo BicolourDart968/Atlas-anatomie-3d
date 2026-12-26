@@ -11,7 +11,9 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 | `ui.js` | Coquille d'interface : bascule Explorer / Quiz / Examen / Mouvement (`body[data-mode]`, `motion` verrouillé pendant l'examen), menus, vues, raccourcis, regroupement des couches. Ne remplace jamais les handlers d'`app.js` : lit le DOM et clique sur ses boutons. |
 | `ajouts.js` | Structures ajoutées : `mergeIndex` (les ajoute à l'index), `buildMesh` (points de passage → maillage). Module partagé par le site et les outils. |
 | `leitner.js` | Répétition espacée, fonctions pures sans DOM ni stockage : carte `[boîte, jour dû]`, `answerCard`, `dueNames`, `requeue`, `parse`, `serialize`, `merge`. |
-| `moteur.js`, `moteur.wasm` | Boucles de géométrie en C compilé (WebAssembly) : mise en place des sommets, normales, fibres, poids des tendons, passes de `p1Push`, `p4Move`. `moteur.js` ne fait que passer les tableaux ; source : `outils/moteur.c`. `main` attend `moteur.ready`. |
+| `moteur.js`, `moteur.wasm` | Boucles de géométrie en C compilé (WebAssembly) : mise en place des sommets, normales, fibres, poids des tendons, passes de `p1Push`, `p4Move`. `moteur.js` ne fait que passer les tableaux ; source : `outils/moteur.c`. `main` attend `moteur.start()`. |
+| `calculs.js` | Géométrie sans page ni three.js : assemblage d'un chunk (`assemble`), fibres (`PS`), corrections anatomiques (`p1Fix`, `p2Fix`), fascias et nerfs générés (`p2Gen`, `p3Gen`), tendons. Le même fichier tourne dans les workers et, s'ils ne démarrent pas, dans la page. Une tâche (`jobs`) ne voit que les tableaux qu'on lui donne. |
+| `ouvriers.js` | Le groupe de workers : un par cœur moins un, créés à la demande, arrêtés après 15 s sans travail. `run(tâche, données, {transfer, shared, rank, on})`. `?fils=N` dans l'URL fixe leur nombre (0 : tout dans la page). |
 | `sw.js` | Service worker. Un cache par version mise en ligne pour le code et les données (liste `CORE`, à compléter pour tout nouveau module .js, .wasm ou fichier lu au démarrage) ; modèles en cache sous leur empreinte ; jamais de mélange de versions. |
 | `horsligne.js` | Enregistre `sw.js` (https ou localhost), bouton « Garder l'atlas hors ligne », bandeau de nouvelle version. `app.js` ne le connaît pas. |
 | `manifest.webmanifest`, `icones/` | Installation comme application ; icônes dessinées par `outils/icones.py`. |
@@ -41,7 +43,8 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 
 ## Fonctions clés (cherchez le nom, les sections `// ----` donnent le plan)
 
-- Chargement : `main`, `loadLayer`, `setLayer(layer, on)`, `loadModelFile`, `ingestModel`, `buildChunk`.
+- Chargement : `main`, `loadLayer`, `setLayer(layer, on)`, `loadModelFile`, `ingestModel` (assemblage dans les workers), `buildChunk` (dans la page), `chunkSpec`, `chunkFinish`.
+- Corrections : `applyPhase1AnatomicalFixes` les met en file (`fixAdd` : structures lues, structures écrites), `fixPump` lance ensemble celles qui ne se gênent pas et garde l'ordre des autres. Une correction nouvelle déclare tout ce qu'elle lit (`refs`, `anchors`, `opt`) et écrit (`id`, `cuts`), sinon le résultat dépend du hasard. Tendons : `tendonRounds`.
 - Rendu : `frame` (boucle, rend seulement si `needsRender` ; `requestRender()` le demande), `updateChunks`, `aoDraw` (AO + FXAA), `setResolutionScale`.
 - Matériaux : `materials` (`bone`, `muscle`, `plain`, `fascia`), `withFibreShader`, `boneMat`, `highlightMaterial`, `xrayMaterial`.
 - Caméra : `flyTo`, `frameStructures(st | [st])`, `frameWholeBody`, `camGo`.
@@ -123,11 +126,11 @@ Performance (carte graphique réelle, pas SwiftShader) :
 ```
 node outils/profil.mjs <nom> [--detaille] [--cpu 4]            # temps par phase (environ 1 minute) ; --couches : chaque couche seule
 node outils/profil-page.mjs <nom>…                             # flame graph : outils/captures/flamegraph.html
-node outils/geometrie.mjs <nom> [--detaille]                   # géométrie finale de chaque structure ; ORDRE=arteries,muscular… change l'ordre
+node outils/geometrie.mjs <nom> [--detaille]                   # géométrie finale de chaque structure ; ORDRE=arteries,muscular… change l'ordre, FILS=0 : sans worker
 node outils/geometrie.mjs --compare avant apres                # doit dire « identique » après une optimisation
 ```
 
-Règles tenues par le code : l'assemblage rend la main toutes les 10 ms (`chunkSteps`, `ingestScene`) ; corrections et poids des tendons partent une fois la couche complète, donc le résultat ne dépend pas de l'ordre d'arrivée ; les arbres de toucher (`bvWarm`) ne sont faits que pour les couches affichées ; les shaders sont demandés avant leur première image (`shaderWarm`) : un nouveau `#define` ou plan de coupe doit y être ajouté.
+Règles tenues par le code : assemblage, corrections et tendons se font dans les workers (`ouvriers.js`), la page rend la main toutes les 10 ms (`ingestModel`) ; corrections et poids des tendons partent une fois la couche complète, donc le résultat ne dépend pas de l'ordre d'arrivée des fichiers d'une couche (celui des couches compte encore pour 14 structures, dont le nerf fibulaire superficiel) ; les arbres de toucher (`bvWarm`) ne sont faits que pour les couches affichées ; les shaders sont demandés avant leur première image (`shaderWarm`) : un nouveau `#define` ou plan de coupe doit y être ajouté.
 
 Mouvements :
 

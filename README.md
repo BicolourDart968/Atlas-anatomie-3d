@@ -37,6 +37,7 @@ puis ouvrir http://localhost:8765/. Sous Windows, `Lancer (Windows).bat` fait la
 
 - `index.html`, `app.js`, `ui.js` : l'application (comportement de l'interface dans `ui.js`).
 - `moteur.js`, `moteur.wasm` : calculs de géométrie en C compilé (WebAssembly), source dans `outils/moteur.c`.
+- `calculs.js`, `ouvriers.js` : assemblage et corrections de la géométrie, répartis sur les cœurs disponibles (Web Workers).
 - `leitner.js`, `sw.js`, `horsligne.js`, `manifest.webmanifest`, `icones/` : révision espacée, installation et usage hors ligne.
 - `vendor/three.bundle.js` : three.js et ses modules, tels quels.
 - `models/`, `lite/` : modèles 3D complets et allégés (glb compressé Draco, encodé en base64 dans du JSON).

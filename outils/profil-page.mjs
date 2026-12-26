@@ -44,9 +44,9 @@ const catOf = (n, up) => {
   const m = /^(\S+) app\.js:(\d+)$/.exec(n);
   if (!m) return up;
   const f = m[1] === "(anonyme)" || m[1] === "step" ? owner(+m[2]) : m[1];
-  if (/^(applyPhase|p1|p2|p3|p4)/.test(f)) return "fix";
-  if (f === "applyTendonWeights") return "ten";
-  if (/^(ingest|chunkSteps|loadModelFile|addedBuild)/.test(f)) return "geo";
+  if (/^(applyPhase|fix|part|p1|p2|p3|p4)/.test(f)) return "fix";
+  if (/^(applyTendonWeights|tendonRounds)$/.test(f)) return "ten";
+  if (/^(ingest|chunkSpec|chunkFinish|buildChunk|loadModelFile|addedBuild)/.test(f)) return "geo";
   if (/^bv(Run|Warm)/.test(f)) return "bvh";
   if (/^shaderWarm/.test(f)) return "sha";
   if (f === "cutDraw") return "cou";
