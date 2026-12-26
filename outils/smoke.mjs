@@ -68,8 +68,8 @@ async function run(dir) {
   const errors = [checkVersions(), moteurCheck(), modelesCheck(), precalculCheck()].filter(Boolean), frames = {};
   const runs = [["tel", { width: 390, height: 844 }, "fluide", true], ["bureau", { width: 1440, height: 900 }, "fluide", false]];
   if (args.includes("--detaille")) runs.push(["bureau-detaille", { width: 1440, height: 900 }, "detaille", false]);
-  // --tel : seulement la passe téléphone (plus rapide, pour itérer).
-  for (const [name, viewport, quality, mobile] of args.includes("--tel") ? runs.slice(0, 1) : runs) {
+  // --tel : seulement la passe téléphone (plus rapide, pour itérer) ; --bureau : tout sauf elle (les deux peuvent tourner en même temps).
+  for (const [name, viewport, quality, mobile] of args.includes("--tel") ? runs.slice(0, 1) : args.includes("--bureau") ? runs.slice(1) : runs) {
     const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, reducedMotion: "reduce", serviceWorkers: "block" });
     // Toujours partir de la même vue : pas de qualité ni de panneau mémorisés d'une passe à l'autre.
     // Hasard rejouable (questions de quiz, épingles d'examen) : les captures de deux passes sont comparables.
