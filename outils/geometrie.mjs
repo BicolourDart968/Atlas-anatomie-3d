@@ -37,7 +37,7 @@ async function dump(name) {
   await page.waitForFunction(() => window.atlas && atlas.SYS[0].state === "on");
   const keys = await page.evaluate(() => atlas.SYS.map((s) => s.key));
   // Un ordre fixe, une couche à la fois : l'ordre des corrections dépend de celui des chargements.
-  const order = ["muscular", "arteries", "veins", "nervous", "fascia", "joints"];
+  const order = (process.env.ORDRE || "muscular,arteries,veins,nervous,fascia,joints").split(",");
   for (const k of [...order, ...keys.filter((k) => k !== "skeletal" && !order.includes(k))]) {
     const t = performance.now();
     await page.evaluate((k) => atlas.setSystem(atlas.SYS.find((s) => s.key === k), true), k);
