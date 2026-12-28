@@ -952,7 +952,7 @@
     {"t": "passe", "d": 3, "par": {"xyz": [134.7, 11.8, 82]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 5, bord médial"},
     {"t": "passe", "d": 3, "par": {"xyz": [146.6, 11.8, 82]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 5, bord latéral"}
   ],
-  "depart_l": [
+  "depart": [
     {"pres": [93, 17, 109], "par": [[98, 12, 130], [97.5, 15, 125], [97, 18, 117], [94, 17, 108], [92, 18, 100], [88, 18, 91], [85, 15, 83]]},
     {"pres": [89, 16, 105], "par": [[92, 13, 127], [94, 13.5, 120], [91, 15, 112], [87, 17, 105], [84, 17, 96], [85, 15, 83]]}
   ]
