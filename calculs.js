@@ -1552,33 +1552,6 @@ var p2Out = (T, ray, F) =>
     T.r,
     0.01,
   );
-// Tube T off sheet S (circumferential rays around the bones' axis), to the side where part G lies (its compartment), 1.5 radii clear.
-function p2OffSheet(T, S, bones, G, an) {
-  let A = p2Axis(bones, 1),
-    h = A.ray([S], 2),
-    c = [0, 0, 0],
-    n = 0;
-  for (let i = G.v0; i < G.v1; i++, n++) for (let k = 0; k < 3; k++) c[k] += G.pos[i * 3 + k];
-  c = c.map((v) => v / n);
-  let ag = A.depth(...c) / Math.max(1e-6, A.proj(...c, [0, 0, 0])[0]);
-  return p1Push(
-    T.pos,
-    T.v0,
-    T.v1,
-    (x, y, z, d) => {
-      let H = h(x, y, z);
-      if (!H.length) return null;
-      let q = A.proj(x, y, z, [0, 0, 0]),
-        s = ag * q[0] > d ? 1 : -1;
-      return s > 0 ? [H[H.length - 1] + 1.5 * T.r, 1 / 0] : [-1 / 0, H[0] - 1.5 * T.r];
-    },
-    A.dir,
-    A.depth,
-    T.r,
-    0.015,
-    an,
-  );
-}
 // Fixes: same form as phase 1 (r: fixed half-thickness for a sheet; refs ending in * take both sides, for a midline fascia).
 export var p2Fix = [
   // 1. Clavipectoral fascia: out of pectoralis major and minor, subclavius and the clavicle (front-to-back rays).
@@ -1631,33 +1604,6 @@ export var p2Fix = [
       );
     },
   },
-  ...["Lateral pectoral nerve", "Medial pectoral nerve"].map((id) => ({
-    id,
-    refs: [...P2_PM, "Pectoral fascia"],
-    run(T, R) {
-      let I = p1C(
-          "front",
-          P2_PM.map((k) => R[k]),
-          p1Front,
-          P1_ZF,
-        ),
-        h = p1C("front", [R["Pectoral fascia"]], p1Front, P1_ZF, 2);
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          if (I(x, y, z).length) return null;
-          let H = h(x, y, z);
-          return H.length ? [-1 / 0, H[0] - 1.5 * T.r] : null;
-        },
-        P1_ZF,
-        P1_Z,
-        T.r,
-        0.008,
-      );
-    },
-  })),
   // 4. Thoracolumbar fascia, three layers: out of the back muscles (erector spinae, quadratus lumborum, psoas, latissimus dorsi...).
   ...["Anterior", "Middle", "Posterior"].map((l) => ({
     id: l + " layer of thoracolumbar fascia",
@@ -1696,24 +1642,6 @@ export var p2Fix = [
     },
   },
   // 6. Intermuscular septa of the thigh: out of the muscles around the femur (circumferential rays); the medial one also off the femoral vessels.
-  // 7. Superficial fibular nerve off the anterior septum of the leg, to the side of fibularis longus (lateral compartment), before the
-  // septa move so they then clear it.
-  ...[["Superficial fibular nerve", "Anterior intermuscular septum of leg", ["Tibia", "Fibula"], "Fibularis longus muscle", []]].map(
-    ([id, sp, bo, g, an]) => ({
-      id,
-      refs: [sp, ...bo, g],
-      anchors: an,
-      run(T, R, A) {
-        return p2OffSheet(
-          T,
-          R[sp],
-          bo.map((k) => R[k]),
-          R[g],
-          an.map((k) => A[k]).filter(Boolean),
-        );
-      },
-    }),
-  ),
   // The femoral vessels run across the medial septum's surface in the model: the septum is opened where they pass (cut: its triangles
   // inside the vessels' lumen, about an eighth of it).
   ...[
@@ -1755,37 +1683,6 @@ export var p2Fix = [
       );
     },
   })),
-  // 7. Superficial fibular nerve: deep to the crural fascia, then through it in the lower third of the leg (course: it becomes
-  // subcutaneous in the lower part of the leg).
-  {
-    id: "Superficial fibular nerve",
-    refs: ["Tibia", "Fibula", "Crural fascia"],
-    run(T, R) {
-      let A = p2Axis([R.Tibia, R.Fibula]),
-        h = A.ray([R["Crural fascia"]], 2),
-        y0 = 1 / 0,
-        y1 = -1 / 0;
-      for (let i = R.Tibia.v0; i < R.Tibia.v1; i++) {
-        y0 = Math.min(y0, R.Tibia.pos[i * 3 + 1]);
-        y1 = Math.max(y1, R.Tibia.pos[i * 3 + 1]);
-      }
-      let yl = y0 + (y1 - y0) / 3;
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let H = h(x, y, z);
-          if (!H.length) return null;
-          return y > yl ? [-1 / 0, H[0] - 1.5 * T.r] : [H[H.length - 1] + 1.5 * T.r, 1 / 0];
-        },
-        A.dir,
-        A.depth,
-        T.r,
-        0.012,
-      );
-    },
-  },
   // 8. Popliteal fascia: on the muscles bordering the popliteal fossa (back-to-front rays), left spanning the fossa where they are farther than 8 mm.
   {
     id: "Popliteal fascia",
