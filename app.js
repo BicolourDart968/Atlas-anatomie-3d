@@ -1377,8 +1377,14 @@ var rfT = 0,
   moveT = -1e9; // FX.net: last frame in which the view moved
 // FX.net: is this frame one in motion? Known before it is drawn, so the first one of a gesture has the triangles of the far view already.
 // The view moves, or a finger is down, or it moved less than half a second ago (the still image is on its way), or frames follow each other.
+// Has the camera left the place of the last image? OrbitControls works its place out again at each frame: in some views the last digit
+// (1e-17 m) never settles, and an exact comparison would take a still view for one that moves, for ever.
+function viewMoved() {
+  let a = cmP.elements;
+  return camera.matrixWorld.elements.some((x, k) => Math.abs(x - a[k]) > 1e-9);
+}
 function frameMoves(i) {
-  if (cameraTween || wzP || glide || (motion.on && motion.playing) || !cmP.equals(camera.matrixWorld)) moveT = i;
+  if (cameraTween || wzP || glide || (motion.on && motion.playing) || viewMoved()) moveT = i;
   return moveT === i || fingers.size > 0 || (mot && i - moveT < 500) || Eo > 2;
 }
 function frame(i) {
@@ -1463,7 +1469,7 @@ function frame(i) {
   if (viewOffset < 0) updateViewOffset();
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
-  mot = net ? frameMoves(i) : one && (Eo > 2 || !cmP.equals(camera.matrixWorld));
+  mot = net ? frameMoves(i) : one && (Eo > 2 || viewMoved());
   if (net) farViews(mot);
   cmP.copy(camera.matrixWorld);
   markerPlace();
