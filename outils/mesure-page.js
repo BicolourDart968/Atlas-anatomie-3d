@@ -808,6 +808,7 @@
     envers: { play: "crossings", at: ["beaucoup", "masques"], pairs: 8 }, // bones and muscles have no back faces
     lect: { play: "crossings", at: ["muscles"], pairs: 8 },
     fine: { play: "crossings", at: ["muscles"], pairs: 8 },
+    demi: { play: "crossings", at: ["muscles", "beaucoup"], pairs: 8 },
     lisse: { play: "crossings", at: ["muscles", "beaucoup"], pairs: 8 },
     voile: { play: "crossings", at: ["estompe"], pairs: 8 }, // nothing is transparent elsewhere
     vus: { play: "drags", at: ["beaucoup", "masques"], pairs: 3, state: "vusEtat" },
