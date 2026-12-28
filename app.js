@@ -668,6 +668,7 @@ function aoDraw() {
     D = mo ? M : R,
     k = mo ? rsc : 1;
   FXU.m.value = mo ? (FX.fine ? 1 : 2) : 0;
+  if (vus) vus.frame(mo);
   fibSharp(!mo);
   FXU.l.value = mo && FX.lect ? 0.5 : 0;
   if (mo) motionSides(true);
@@ -1699,6 +1700,7 @@ async function farMake() {
         c.views[1] = chunkView(farGeometry(), out.index, out.verts);
         c.views[1].sig = -2; // to be made
         farCopy(c);
+        if (vus) vus.feed();
       })
       .catch((e) => console.warn("Vue de loin", e)) // the chunk keeps all its triangles
       .then(() => running.delete(job));
@@ -1793,6 +1795,7 @@ function farViews(moving) {
 }
 function updateChunks() {
   chunksDirty = false;
+  if (vus) vus.renew();
   let i = fadeActive(),
     s = renderer.clippingPlanes.length ? DoubleSide : FrontSide;
   for (let m of [materials.bone, materials.muscle]) {
@@ -1814,6 +1817,38 @@ function updateChunks() {
   veilWarm();
   if (cut) cutDraw();
 }
+// ---- Only what can be seen (visibles.js). atlas.fx.vus = true: in motion, from near, on a touch screen, the structures hidden behind others are not
+// drawn (off by default, and then the file is not even read). atlas.fx.vusEtat: ms of the worker for a view, ms until its answer, frames limited
+// and whole, triangles of the last frame and what they would have been.
+var vus = null,
+  vusOn = false;
+Object.defineProperty(FX, "vus", {
+  get: () => vusOn,
+  set: (v) => {
+    vusOn = !!v && isTouch && one;
+    if (vusOn && !vus)
+      Promise.all([import("./visibles.js"), moteur.start()])
+        .then(([{ visibles }, module]) => {
+          vus ||= visibles({
+            module,
+            chunks,
+            camera,
+            target: controls.target,
+            renderer,
+            shown: isShown,
+            kept: isSelectedPart,
+            thin: (c) => THIN_LAYERS.has(layers[c.sys].key),
+            busy: () => layers.some((l) => l.state === "loading"),
+            idle: () => motion.on || examState.on || explodeU.xpK.value > 0 || renderer.clippingPlanes.length > 0,
+          });
+          vus.on = vusOn;
+        })
+        .catch((e) => console.warn("Structures visibles", e)); // everything is drawn
+    if (vus) vus.on = vusOn;
+    requestRender();
+  },
+});
+Object.defineProperty(FX, "vusEtat", { get: () => vus && { ...vus.state } });
 function bodyZone(i) {
   return i.y > 1.42
     ? 0
