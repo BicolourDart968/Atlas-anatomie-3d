@@ -463,7 +463,7 @@
   // The figures of a recording.
   function analyse(log) {
     const G = log.gestures, D = log.draws, T = log.ticks, period = run.appareil?.periode || 16.7;
-    const first = [], sentAt = [], held = [], after = [], stillGap = [], open = [], rest = [], done = [], jump = [], gaps = [];
+    const first = [], sentAt = [], held = [], after = [], whole = [], stillGap = [], open = [], rest = [], done = [], jump = [], gaps = [];
     let worst = 0;
     const longest = (a, b) => Math.max(0, ...T.slice(1).map((t, k) => (t > a && T[k] < b ? t - T[k] : 0)));
     G.forEach((g, n) => {
@@ -473,6 +473,8 @@
       // the still frame: the first one after the last moving one (a tap draws the selection before the flight)
       const win = g.kind === "toucher" ? g.until : next, moved = D.filter((x) => x.mot && x.t > g.up && x.t < win).at(-1)?.t ?? g.up;
       const still = D.find((x) => !x.mot && x.t > moved && x.t < win);
+      const ready = log.shown.find((x) => !x.mot && x.t > moved && x.t < win); // with fx.coupe, only the last slice reaches the screen
+      if (ready) whole.push((ready.done ?? ready.t) - g.up);
       const end = (g.kind === "traine" ? g.up : moved) + 5;
       gaps.push(...moves(log, g.move + (g.kind === "traine" ? 300 : 0), end));
       worst = Math.max(worst, longest(g.down, end));
@@ -493,7 +495,7 @@
       premiere: quant(first, 0.5), premierePire: quant(first, 1), premiereEnvoyee: quant(sentAt, 0.5), // finished by the graphics chip; sent by the page
       parSeconde: gaps.length ? r1((1000 * gaps.length) / sum(gaps)) : null, ecartMax: r1(worst), p90: quant(gaps, 0.9), lentes: gaps.length ? Math.round((100 * gaps.filter((x) => x > period * 1.5).length) / gaps.length) : null,
       fixeSousLeDoigt: sum(held),
-      fixeApres: quant(after, 0.5), fixeTrou: quant(stillGap, 0.5),
+      fixeApres: quant(after, 0.5), fixeFinie: quant(whole, 0.5), fixeTrou: quant(stillGap, 0.5),
       trisPremiere: quant(open, 0.5), trisDernieres: quant(rest, 0.5),
       suivi: quant(done, 0.5), saut: quant(jump, 0.5), vols: jump.length,
       intervalles: gaps,
@@ -683,7 +685,7 @@
   function summaryGestures(put, num) {
     const P = { pausesCourtes: "gestes courts, pauses de 0,2 s", pausesLongues: "gestes courts, pauses de 2,2 s", reprises: "reprise à l'arrivée de l'image fixe", doigtPose: "doigt posé", pincement: "pincement", toucherVol: "toucher puis vol" };
     const ms = (x) => (x == null ? "?" : num(Math.round(x)) + " ms");
-    const line = (r) => r && `1re image ${ms(r.premiere)} (pire ${ms(r.premierePire)}) · plus long trou ${ms(r.ecartMax)} · p90 ${ms(r.p90)} · ${r.lentes} % lentes · images fixes sous le doigt ${r.fixeSousLeDoigt}` + (r.fixeApres == null ? "" : ` · image fixe ${ms(r.fixeApres)} après (trou ${ms(r.fixeTrou)})`) + (r.saut == null ? "" : ` · départ du vol : saut de ${Math.round(r.saut)} %`) + (r.tache ? ` · tâche longue ${ms(r.tache)}` : "");
+    const line = (r) => r && `1re image ${ms(r.premiere)} (pire ${ms(r.premierePire)}) · plus long trou ${ms(r.ecartMax)} · p90 ${ms(r.p90)} · ${r.lentes} % lentes · images fixes sous le doigt ${r.fixeSousLeDoigt}` + (r.fixeApres == null ? "" : ` · image fixe commencée ${ms(r.fixeApres)} après, finie ${ms(r.fixeFinie)} (trou ${ms(r.fixeTrou)})`) + (r.saut == null ? "" : ` · départ du vol : saut de ${Math.round(r.saut)} %`) + (r.tache ? ` · tâche longue ${ms(r.tache)}` : "");
     for (const [k, n] of [["muscles", "Os et muscles, entier"], ["beaucoup", "Sept couches, de près"]]) {
       const g = run.gestes?.[k];
       if (!g) continue;
