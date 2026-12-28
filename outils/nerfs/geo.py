@@ -34,7 +34,7 @@ def diametres(V, F, P, E, p, d=.004):
 def epure(P, R, nb, comp, noeud):
     """ligne d'un gros nerf sans éperons ni zigzags : deux nœuds plus proches que 1,3 fois le rayon n'en font qu'un. Autour d'un tube épais,
     `skel` pose des nœuds de côté, pris ensuite pour des fourches ou des virages (nerf sciatique étranglé à chacun d'eux)."""
-    n = len(P); P = P.copy(); R = R.copy(); w = np.maximum(np.bincount(noeud, minlength=n), 1).astype(float); nb = [set(int(b) for b in v) for v in nb]; pere = np.arange(n); vif = np.ones(n, bool)
+    n = len(P); P = P.copy(); R = R.copy(); w = np.maximum(np.bincount(noeud[noeud >= 0], minlength=n), 1).astype(float); nb = [set(int(b) for b in v) for v in nb]; pere = np.arange(n); vif = np.ones(n, bool)
     while True:
         E = [(np.linalg.norm(P[a] - P[b]) / max(R[a], R[b]), a, b) for a in range(n) if vif[a] for b in nb[a] if a < b and max(R[a], R[b]) > .002]
         E = [e for e in E if e[0] < 1.3]
@@ -50,7 +50,7 @@ def epure(P, R, nb, comp, noeud):
             if c != a: nb[c].add(a); nb[a].add(c)
         nb[a].discard(a); nb[b] = set()
     k = np.where(vif)[0]; r = np.full(n, -1); r[k] = np.arange(len(k))
-    return P[k], R[k], [[int(r[b]) for b in nb[a]] for a in k], np.asarray(comp)[k], r[pere[noeud]]
+    return P[k], R[k], [[int(r[b]) for b in nb[a]] for a in k], np.asarray(comp)[k], np.where(noeud < 0, -1, r[pere[noeud]])
 
 class Champ:
     """distance signée (négative dedans), lue par interpolation trilinéaire dans un fichier projeté en mémoire"""
