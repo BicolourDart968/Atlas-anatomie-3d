@@ -1988,17 +1988,20 @@ function rebuildChunkIndex(i) {
 // when the attribute it comes from changes (farCopy): corrections, tendons, exploded view, movements. Its triangles are asked of a worker once the layers shown
 // are loaded (farMake), and only where they serve: on a touch screen.
 // Far enough: a cube of farIndex is under FAR_PIXELS pixels (of the screen, not of the page) at the centre of the chunk. FX.far, for the bench: true, false, or null (by itself).
-// In Détaillée the cubes are of 2 mm and serve from where they are under 2.5 pixels: those of 6 mm left dents in the sheets of the abdomen and
-// moved the edges of the tendons, and all of it jumped back into place when the body stopped.
-var FAR_PIXELS = isLite ? 5 : 2.5,
+// In Détaillée the cubes are of 2 mm and serve from where they are under 4 pixels (0.9 m on a phone, the body well over the screen): those of 6 mm left
+// dents in the sheets of the abdomen and moved the edges of the tendons, and all of it jumped back into place when the body stopped. From 2.5 pixels only (1.4 m), the
+// body filling the screen was the slowest view: all triangles, 41 ms per image on a Mali-G68 against 25. 1 mm for the bones and muscles of the head: 2 mm
+// opened the seam between the two halves of the lips.
+var FAR_PIXELS = isLite ? 5 : 4,
   FAR_FINE = 0.002,
+  FAR_FACE = 0.001,
   FAR_JOBS = 4,
   farPin = null,
   chunkView = (geo, all, verts) => {
     let attr = new BufferAttribute(all, 1);
     return { geo, all, verts, attr, draw: null, drawAttr: null, sig: 0, index: attr, count: 1 / 0 };
   },
-  farSize = (c) => (isLite ? FAR_THIN[layers[c.sys].key] || FAR_CELL : FAR_FINE),
+  farSize = (c) => (isLite ? FAR_THIN[layers[c.sys].key] || FAR_CELL : /^(skeletal|muscular|joints)$/.test(layers[c.sys].key) && c.geo.boundingSphere?.center.y > 1.42 ? FAR_FACE : FAR_FINE),
   farAsked = [],
   farBusy = false;
 // A geometry draws its identifier with Math.random, at a moment that depends on the workers: smoke.mjs, which replays Math.random from a seed,
