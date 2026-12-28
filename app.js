@@ -4376,7 +4376,10 @@ function qThru(x, y) {
 }
 var tapStart = null,
   pointersDown = 0;
+// A finger whose end was never announced (page left during a gesture) must not count for ever: it would hold the still image and undo the taps.
+document.addEventListener("visibilitychange", () => (pointersDown = 0));
 canvas.addEventListener("pointerdown", (i) => {
+  if (i.isPrimary && i.pointerType === "touch") pointersDown = 0; // the first finger of a gesture
   pointersDown++;
   tapStart =
     pointersDown === 1
