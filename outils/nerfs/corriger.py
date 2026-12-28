@@ -1,10 +1,10 @@
 """Replace les nerfs pour que leurs règles tiennent (outils/nerfs/LISEZMOI.md) : écrit deplacements/<région>.json, réunis dans
-data/nerfs.json (sommets de chaque nerf et leur déplacement, en dixièmes de millimètre, côté gauche ; même format que trajets.json).
+data/nerfs.json (sommets de chaque nerf et leur déplacement, en dixièmes de millimètre, x > 0 des deux côtés ; même format que trajets.json).
 
-    python outils/nerfs/corriger.py DOSSIER ms-haut,ms-bas [--nerf "Median nerve;Ulnar nerve"] [--tours 80]
+    python outils/nerfs/corriger.py DOSSIER ms-haut,ms-bas [--nerf "Median nerve;Ulnar nerve"] [--tours 80] [--cote r]
 
 DOSSIER : extraction faite avec "?avant-nerfs". Les régions citées ensemble sont résolues ensemble ; les nerfs des autres régions restent
-où leur propre fichier les met. --nerf : ne bouge que ceux-là (et les branches qui en partent), les autres gardent leur dernier résultat.
+où leur propre fichier les met. Chaque côté se résout pour lui-même (le corps n'est pas symétrique) et a sa clé : « nerf.l », « nerf.r ». --nerf : ne bouge que ceux-là (et les branches qui en partent), les autres gardent leur dernier résultat.
 
 Un seul système linéaire, résolu à chaque tour : rester lisse, rester près de sa place, bout de branche sur l'axe de son tronc, aller où
 chaque règle le demande, sortir des os, des muscles non déclarés, des vaisseaux et des autres nerfs."""
@@ -14,6 +14,7 @@ import numpy as np
 from scipy.sparse import coo_matrix, diags
 from scipy.sparse.linalg import splu
 from scipy.spatial import cKDTree
+from concurrent.futures import ProcessPoolExecutor
 from geo import Geo, ICI, ROOT, diametres, ecrire
 from audit import Ligne, appliquer, attaches, calibre
 import regles as RG
@@ -25,7 +26,7 @@ def reprendre():
     f = os.path.join(ROOT, 'data/nerfs.json')
     if glob.glob(DEP + '/*.json') or not os.path.exists(f): return
     J = json.load(open(f, encoding='utf8')); reg = {k: v['region'] for k, v in RG.charger().items()}; S = {}
-    for k, v in J.items(): S.setdefault(reg.get(k, 'autres'), {})[k] = v
+    for k, v in J.items(): S.setdefault(reg.get(base(k), 'autres'), {})[k] = v
     for k, v in S.items(): json.dump(v, open(os.path.join(DEP, k + '.json'), 'w', encoding='utf8'), separators=(',', ':'))
 
 def assembler():
@@ -39,11 +40,14 @@ def resoudre(G, J, bouge, fixes, tenu, tours=80, bavard=True):
     X = RG.Contexte(G, 'l'); nom = lambda i: i[:-2] if i.endswith('.l') else i; ids = [X.id(n) for n in bouge]; LL = {i: Ligne(G, i) for i in ids}; tous = ids + fixes
     off = {}; N = 0
     for i in ids: off[i] = N; N += len(LL[i].P)
-    x0 = np.vstack([LL[i].P for i in ids]); R = np.concatenate([np.full(len(LL[i].P), np.median(LL[i].R)) for i in ids]); own = np.concatenate([np.full(len(LL[i].P), k) for k, i in enumerate(ids)])
+    # R : le rayon voulu, pas celui du modèle
+    x0 = np.vstack([LL[i].P for i in ids]); R = np.concatenate([rayons(G, i, J[nom(i)], LL[i].P) if J.get(nom(i), {}).get('calibre') else np.full(len(LL[i].P), np.median(LL[i].R)) for i in ids]); own = np.concatenate([np.full(len(LL[i].P), k) for k, i in enumerate(ids)])
     # attaches : nœud -> nœud d'un nerf qui bouge aussi (système couplé), ou point fixe
     lie = {}; ancre = {}; sup = []
     def axe(j, p):  # nœuds du tronc et parts, au plus près de p
-        L = LL[j]; a, b = L.P[L.E[:, 0]], L.P[L.E[:, 1]]; u = b - a; t = np.clip(((p - a) * u).sum(1) / np.maximum((u * u).sum(1), 1e-12), 0, 1); k = np.linalg.norm(a + t[:, None] * u - p, axis=1).argmin(); return (off[j] + L.E[k, 0], 1 - t[k]), (off[j] + L.E[k, 1], t[k])
+        L = LL[j]
+        if not len(L.E): k = np.linalg.norm(L.P - p, axis=1).argmin(); return (off[j] + k, 1.), (off[j] + k, 0.)  # ganglions : des points sans ligne
+        a, b = L.P[L.E[:, 0]], L.P[L.E[:, 1]]; u = b - a; t = np.clip(((p - a) * u).sum(1) / np.maximum((u * u).sum(1), 1e-12), 0, 1); k = np.linalg.norm(a + t[:, None] * u - p, axis=1).argmin(); return (off[j] + L.E[k, 0], 1 - t[k]), (off[j] + L.E[k, 1], t[k])
     for i in ids:
         L = LL[i]; r = J.get(nom(i), {}); mis = set()
         for o in r.get('origine', []):
@@ -83,17 +87,14 @@ def resoudre(G, J, bouge, fixes, tenu, tours=80, bavard=True):
     for b, q in ancre.items(): qa[b] = q
     ex = {i: set() for i in ids}; muscle = {i: True for i in ids}
     for i in ids:
-        for t in J.get(nom(i), {}).get('traverse', []):
+        for t in J.get(nom(i), {}).get('traverse', []) + J.get(nom(i), {}).get('libre', []):
             if t == '*': muscle[i] = False
             else: ex[i] |= set(X.ids(t))
     lo, hi = x0.min(0) - .03, x0.max(0) + .03; solides = [j for j in G.m if RG.est_plein(G, j) and not (G.boite[j][0] > hi).any() and not (G.boite[j][1] < lo).any()]
     vois = {j: np.array([not ((j in ex[i]) or (G.sys(j) == 'muscular' and not muscle[i])) for i in ids]) for j in solides}
-    # le déplacement sert aux deux côtés : les os, muscles et vaisseaux de droite comptent aussi, en miroir
-    MIR = np.array([-1., 1, 1]); droite = lambda j: j[:-2] + '.r' if j.endswith('.l') and j[:-2] + '.r' in G.boite else None
     vq, vr, vo = [], [], []; noms_v = [j for j, v in G.m.items() if (v[0]['sys'] in ('arteries', 'veins') or j in fixes) and j in G.boite and not (G.boite[j][0] > hi).any() and not (G.boite[j][1] < lo).any()]
     for k, j in enumerate(noms_v):
-        q, r = G.fin(j)[:2]; vq.append(q); vr.append(r); vo.append(np.full(len(q), k)); jd = droite(j) if j not in fixes else None
-        if jd: q, rr = G.fin(jd)[:2]; vq.append(q * MIR); vr.append(rr); vo.append(np.full(len(q), k))
+        q, r = G.fin(j)[:2]; vq.append(q); vr.append(r); vo.append(np.full(len(q), k))
     KV = cKDTree(np.vstack(vq)) if vq else None; vq, vr, vo = (np.vstack(vq), np.concatenate(vr), np.concatenate(vo)) if vq else (None, None, None); veine = np.array([G.sys(j) == 'veins' for j in noms_v]); exv = np.array([[j in ex[i] for j in noms_v] for i in ids]).reshape(len(ids), -1)
     # distance au plus proche point d'attache, le long du nerf : les règles y montent en puissance
     hop = np.full(N, 99.); hop[att] = 0; q = list(att)
@@ -101,7 +102,10 @@ def resoudre(G, J, bouge, fixes, tenu, tours=80, bavard=True):
         for b in nb[a]:
             if hop[b] > hop[a] + 1: hop[b] = hop[a] + 1; q.append(b)
     x = xs.copy(); vit = None; t0 = time.time()
+    modele = {i: G.sk[i] for i in ids}
     for it in range(tours):
+        if it and it % 10 == 0:  # une règle qui vise un nerf déplacé en même temps lit sa nouvelle place
+            for i in ids: q = x[off[i]:off[i] + len(LL[i].P)].copy(); G.sk[i] = (q,) + tuple(modele[i][1:]); G.kd.pop(i, None); G.boite[i] = (q.min(0) - .003, q.max(0) + .003)
         d = np.full(N, .012) + pa; b = x0 * .012 + qa * pa[:, None]; tan = np.zeros((N, 3))
         for a, c in E: v = x[c] - x[a]; tan[a] += v * np.sign(v @ tan[a] or 1); tan[c] += v * np.sign(v @ tan[c] or 1)
         tan = RG.unit(tan)
@@ -133,12 +137,9 @@ def resoudre(G, J, bouge, fixes, tenu, tours=80, bavard=True):
         for j in solides:
             a, c = G.boite[j]; m = np.where(((x > a - .002) & (x < c + .002)).all(1) & vois[j][own])[0]
             if not len(m): continue
-            C = G.champ(j); s = C(x[m]); g_ = None; jd = droite(j)
-            if jd:
-                Cd = G.champ(jd); sd = Cd(x[m] * MIR); pire = sd < s
-                if (sd < R[m] + .0004).any(): g_ = np.where(pire[:, None], Cd.grad(x[m] * MIR) * MIR, C.grad(x[m])); s = np.minimum(s, sd)
+            C = G.champ(j); s = C(x[m])
             os_ = G.sys(j) == 'skeletal'; mg = R[m] + (.0004 if os_ else .0002); k = s < mg
-            if k.any(): g_ = C.grad(x[m[k]]) if g_ is None else g_[k]; m = m[k]; tire(m, x[m] + g_ * (mg[k] - s[k])[:, None], (8. if os_ else 2.5) * (np.minimum(1, (hop[m] + 1) / 3) if not os_ else 1.), False)
+            if k.any(): g_ = C.grad(x[m[k]]); m = m[k]; tire(m, x[m] + g_ * (mg[k] - s[k])[:, None], (8. if os_ else 2.5) * (np.minimum(1, (hop[m] + 1) / 3) if not os_ else 1.), False)
         if KV:
             D, k = KV.query(x, k=6)
             for c in range(6):
@@ -150,6 +151,7 @@ def resoudre(G, J, bouge, fixes, tenu, tours=80, bavard=True):
             if len(m): v = RG.unit(x[m] - Z[q[m]]); tire(m, x[m] + v * (.0003 - g[m])[:, None] / 2, 2.)
         y = splu((Q + diags(d)).tocsc()).solve(Qb + b); dx = y - x; x = x + dx * (.8 if it < tours * .5 else .8 * (tours - it) / (tours * .5) + .1)
         if bavard and it % 20 == 19: print('  tour %d : %.3f mm (%.0f s)' % (it + 1, np.linalg.norm(dx, axis=1).max() * 1e3, time.time() - t0), flush=True)
+    for i in ids: G.sk[i] = modele[i]; G.kd.pop(i, None); G.boite[i] = (G.m[i][1].min(0), G.m[i][1].max(0))
     return {i: (LL[i].P, x[off[i]:off[i] + len(LL[i].P)], LL[i].E) for i in ids}
 
 def tourne(v, w):
@@ -183,7 +185,7 @@ def noeuds(V, P, x, E, F=None, ray=None):
     """[x, y, z, dx, dy, dz, ...] en dixièmes de millimètre : un nœud par sommet du maillage. Chaque section du tube suit sa ligne centrale ET
     tourne avec elle ; déplacée sans tourner, elle s'aplatissait dans les virages et avançait par paliers entre deux nœuds. ray : rayon voulu à chaque nœud (calibre)."""
     _, k, inv = np.unique(np.round(V * 2e4).astype(int), axis=0, return_index=True, return_inverse=True); V0 = V; V = V[np.sort(k)]; rang = np.empty(len(k), int); rang[np.argsort(k)] = np.arange(len(k)); g = rang[inv.ravel()]
-    if not len(E): D = np.repeat(x - P, len(V), 0)[:len(V)]
+    if not len(E): D = (x - P)[cKDTree(P).query(V)[1]]
     else:
         u, v = RG.unit(P[E[:, 1]] - P[E[:, 0]]), RG.unit(x[E[:, 1]] - x[E[:, 0]]); c = np.cross(u, v); n = np.linalg.norm(c, axis=1, keepdims=True); W = c / np.maximum(n, 1e-9) * np.arctan2(n, (u * v).sum(1, keepdims=True))
         S = np.zeros_like(P); m = np.zeros(len(P))  # rotation par nœud, lissée le long du nerf
@@ -228,30 +230,44 @@ def noeuds(V, P, x, E, F=None, ray=None):
             D = tendre(V, D, np.asarray(F).reshape(-1, 3).astype(int), g, W, u, ech, z, .02 + np.maximum(f, .6 * np.clip((loin(dg > 2) - .003) / .004, 0, 1)) + .6 * (loin(dg < 2) < .0015))
     return [float(z) if z % 1 else int(z) for z in np.round(np.hstack([V, D]) * 1e4, 1).ravel()]
 
-if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('dossier'); a.add_argument('regions'); a.add_argument('--nerf'); a.add_argument('--tours', type=int, default=80); o = a.parse_args(); sys.stdout.reconfigure(encoding='utf8'); os.makedirs(DEP, exist_ok=True); reprendre()
-    G = Geo(o.dossier); J = RG.charger(o.regions); regs = o.regions.split(','); garde = {}
-    seuls = o.nerf.split(';') if o.nerf else list(J)
-    bouge = []
+def base(k): return k[:-2] if k[-2:] in ('.l', '.r') else k
+
+def corriger(c, dossier, regs, nerf, tours):
+    """corrige un côté ; -> {(région, clé de data/nerfs.json): nœuds}. Le droit se résout dans le miroir du corps."""
+    G = Geo(dossier); G = G.miroir() if c == 'r' else G; J = RG.pour(RG.charger(','.join(regs)), c); seuls = nerf.split(';') if nerf else list(J); bouge = []; out = {}; cle = {}
     for n in seuls:
         if J[n].get('fige'): continue
-        try: G.id(n, 'l'); bouge.append(n)
-        except KeyError as e: print(e)
+        try: i = G.id(n, 'l')
+        except KeyError as e: print(e); continue
+        pair = i.endswith('.l')
+        if pair or c == 'l': bouge.append(n); cle[n] = n + '.' + c if pair else n  # un nerf médian n'a qu'une clé
+    if not bouge: return out
     # un tronc déplacé avant ses branches les perdrait, ou toucherait un nerf voisin : les attaches se lisent sur le modèle
     ids = {G.id(n, 'l') for n in bouge}; nerfs = [i for i, v in G.m.items() if v[0]['sys'] == 'nervous' and i in G.boite and RG.est_nerf(i) and v[0]['side'] != 2]; fixes = [i for i in nerfs if i not in ids]
     # une branche tient à son tronc, jamais l'inverse : ancrés l'un à l'autre dans deux régions, ils dérivaient à chaque passage
-    tronc = {(k if k + '.l' not in G.m else k + '.l'): {t for q in v.get('origine', []) for t in RG.liste(q.get('a', []))} for k, v in RG.charger().items()}
+    tronc = {(k if k + '.l' not in G.m else k + '.l'): {t for q in v.get('origine', []) for t in RG.liste(q.get('a', []))} for k, v in RG.pour(RG.charger(), c).items()}
     tenu = {i: [t for t in attaches(G, Ligne(G, i), nerfs) if (i[:-2] if i.endswith('.l') else i) not in tronc.get(t[1], ())] for i in ids}
     for f in glob.glob(DEP + '/*.json'):
         r = os.path.basename(f)[:-5]; v = json.load(open(f, encoding='utf8'))
         if r not in regs: appliquer(G, v)
-        elif o.nerf: garde[r] = v
-    for r, v in garde.items(): appliquer(G, {k: q for k, q in v.items() if k not in seuls})
-    S = resoudre(G, J, bouge, fixes, tenu, o.tours); sortie = {r: dict(garde.get(r, {})) for r in regs}
+        elif nerf: appliquer(G, {k: q for k, q in v.items() if base(k) not in seuls})
+    S = resoudre(G, J, bouge, fixes, tenu, tours, c == 'l')
     for n in bouge:
-        P, x, E = S[G.id(n, 'l')]; m = np.linalg.norm(x - P, axis=1).max() * 1e3; r = J[n]['region']; sortie[r].pop(n, None)
-        ray = rayons(G, G.id(n, 'l'), J[n], P) if J[n].get('calibre') else None
-        if m > .15 or ray is not None: sortie[r][n] = noeuds(G.m[G.id(n, 'l')][1], P, x, E, G.m[G.id(n, 'l')][2], ray)
-        if m > 12: print('  %s : déplacé de %.0f mm au plus' % (n, m))
-    for r in regs: ecrire(os.path.join(DEP, r + '.json'), lambda t: json.dump(sortie[r], open(t, 'w', encoding='utf8'), separators=(',', ':')))
-    print(assembler(), 'nerfs dans data/nerfs.json')
+        i = G.id(n, 'l'); P, x, E = S[i]; m = np.linalg.norm(x - P, axis=1).max() * 1e3; ray = rayons(G, i, J[n], P) if J[n].get('calibre') else None
+        if m > .15 or ray is not None: out[J[n]['region'], cle[n]] = noeuds(G.m[i][1], P, x, E, G.m[i][2], ray)
+        if m > 12: print('  %s (%s) : déplacé de %.0f mm au plus' % (n, c, m), flush=True)
+    return out
+
+if __name__ == '__main__':
+    a = argparse.ArgumentParser(); a.add_argument('dossier'); a.add_argument('regions'); a.add_argument('--nerf'); a.add_argument('--tours', type=int, default=80); a.add_argument('--cote', default='lr'); o = a.parse_args(); sys.stdout.reconfigure(encoding='utf8'); os.makedirs(DEP, exist_ok=True); reprendre()
+    regs = o.regions.split(','); J = RG.charger(o.regions); seuls = o.nerf.split(';') if o.nerf else list(J); refaits = {n + '.' + c for n in seuls for c in o.cote} | (set(seuls) if 'l' in o.cote else set())
+    with ProcessPoolExecutor(len(o.cote)) as X: R = list(X.map(corriger, o.cote, *([v] * len(o.cote) for v in (o.dossier, regs, o.nerf, o.tours))))
+    for r in regs:
+        f = os.path.join(DEP, r + '.json'); v = json.load(open(f, encoding='utf8')) if os.path.exists(f) else {}
+        # une clé commune laissée par un ancien passage vaut pour les deux côtés : elle devient celle du côté qui n'est pas refait
+        for n in seuls:
+            if n in v and o.cote == 'l': v[n + '.r'] = v[n]
+            if n in v and o.cote == 'r': v[n + '.l'] = v.pop(n)
+        v = {k: q for k, q in v.items() if k not in refaits and base(k) in J}; v.update({k[1]: q for d in R for k, q in d.items() if k[0] == r})
+        ecrire(f, lambda t: json.dump(v, open(t, 'w', encoding='utf8'), separators=(',', ':')))
+    print(assembler(), 'clés dans data/nerfs.json')

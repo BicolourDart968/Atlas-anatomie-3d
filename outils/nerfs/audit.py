@@ -92,6 +92,7 @@ def attaches(G, L, ids, marge=.0015):
     return A
 
 def auditer(G, cote, J, nerfs_ids, filtre=None):
+    J = RG.pour(J, cote)
     X = RG.Contexte(G, cote); res = []; solides = [i for i in G.m if RG.est_plein(G, i)]; vaiss = [i for i, v in G.m.items() if v[0]['sys'] in ('arteries', 'veins') and i in G.boite]
     for n, r in J.items():
         if filtre and filtre.lower() not in n.lower(): continue
@@ -166,9 +167,13 @@ def auditer(G, cote, J, nerfs_ids, filtre=None):
     return res
 
 def appliquer(G, D):
+    """déplacements de data/nerfs.json : « nerf.l » et « nerf.r » pour un côté, « nerf » pour les deux (ou pour le côté qui n'a pas le sien)"""
     for n, v in D.items():
         N = np.array(v, float).reshape(-1, 6) / 1e4
-        for i in {n, n + '.l', n + '.r'} & set(G.m): G.deplacer(i, N)
+        if n[-2:] in ('.l', '.r'):
+            b = n[:-2]; c = n[-1] if not G.source else 'lr'['rl'.index(n[-1])]; T = {b + '.' + c if b + '.' + c in G.m else b}
+        else: T = {n, n + '.l', n + '.r'}; T -= {n + '.' + (c if not G.source else 'lr'['rl'.index(c)]) for c in 'lr' if n + '.' + c in D}
+        for i in T & set(G.m): G.deplacer(i, N)
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('dossier'); a.add_argument('--region'); a.add_argument('--nerf'); a.add_argument('--cote', default='l'); a.add_argument('--tout', action='store_true'); a.add_argument('--json'); a.add_argument('--sans', action='store_true'); a.add_argument('--deja', action='store_true'); a.add_argument('--resume', action='store_true')

@@ -2451,7 +2451,7 @@ function p3Join(st, g) {
 // data/hors-os.json (outils/hors-os.py), same format, comes second: its nodes are measured on the result of the first. It takes nerves and
 // vessels out of the bones and puts the cut ends of the nerves back on their trunk. ?avant-os in the URL loads without it.
 // data/nerfs.json (outils/nerfs), same format, comes last: the nerves follow the strict rules of outils/nerfs/regles, measured on the result
-// of the first two. ?avant-nerfs in the URL loads without it.
+// of the first two; its keys end in .l or .r, one per side, because the body is not symmetrical. ?avant-nerfs in the URL loads without it.
 var P4 = null,
   P5 = {},
   P6 = {};
@@ -2480,13 +2480,13 @@ function p4All() {
       });
     };
   for (let sd of ["l", "r"])
-    for (let id of new Set([...Object.keys(P4), ...Object.keys(P5), ...Object.keys(P6)])) {
+    for (let id of new Set([P4, P5, P6].flatMap(Object.keys).map((k) => k.replace(/\.[lr]$/, "")))) {
       let st = structById.get(id + "." + sd) || structById.get(id);
       if (!st || !st.chunk || layers[st.sys].ready || st.p4 === st.chunk) continue;
       if (p1Fix.some((F, fi) => (F.ids || [F.id]).includes(id) && st["p1c" + fi] !== st.chunk) || p3Gen.some((G) => G.id === id && !st.p3))
         continue;
       let sg = st.id.endsWith(".r") || (st.id === id && structById.has(id + ".l")) ? -1 : 1; // some right copies have no suffix
-      batch.push({ st, moves: [P4[id], P5[id], P6[id]].filter(Boolean), sg });
+      batch.push({ st, moves: [P4, P5, P6].map((P) => P[id + "." + sd] || P[id]).filter(Boolean), sg });
       if ((size += st.v1 - st.v0) > 20000) flush();
       st.p4 = st.chunk;
     }

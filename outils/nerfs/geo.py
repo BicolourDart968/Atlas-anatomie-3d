@@ -31,6 +31,27 @@ def diametres(V, F, P, E, p, d=.004):
     e = np.repeat(np.arange(len(E)), k); s = (np.concatenate([np.arange(j) for j in k]) + .5) / k[e]; Q = P[E[e, 0]] + s[:, None] * (P[E[e, 1]] - P[E[e, 0]]); K = cKDTree(Q); A = np.bincount(K.query(t.mean(1))[1], n, len(Q)); l = L[e] / k[e]
     return np.array([A[q].sum() / max(l[q].sum(), 1e-9) / np.pi if q else 0 for q in K.query_ball_point(Q[K.query(p)[1]], d)])
 
+def epure(P, R, nb, comp, noeud):
+    """ligne d'un gros nerf sans éperons ni zigzags : deux nœuds plus proches que 1,3 fois le rayon n'en font qu'un. Autour d'un tube épais,
+    `skel` pose des nœuds de côté, pris ensuite pour des fourches ou des virages (nerf sciatique étranglé à chacun d'eux)."""
+    n = len(P); P = P.copy(); R = R.copy(); w = np.maximum(np.bincount(noeud, minlength=n), 1).astype(float); nb = [set(int(b) for b in v) for v in nb]; pere = np.arange(n); vif = np.ones(n, bool)
+    while True:
+        E = [(np.linalg.norm(P[a] - P[b]) / max(R[a], R[b]), a, b) for a in range(n) if vif[a] for b in nb[a] if a < b and max(R[a], R[b]) > .002]
+        E = [e for e in E if e[0] < 1.3]
+        if not E: break
+        _, a, b = min(E); a, b = (a, b) if w[a] >= w[b] else (b, a)
+        # un bout garde sa place : la ligne ne raccourcit pas ; un éperon (fourche -> bout tout proche) disparaît dans le tronc
+        if len(nb[b]) == 1 and len(nb[a]) == 2: P[a] = P[b]
+        elif not (len(nb[a]) == 1 or len(nb[b]) == 1): P[a] = (P[a] * w[a] + P[b] * w[b]) / (w[a] + w[b])
+        elif len(nb[a]) == 1 and len(nb[b]) > 2: P[a] = P[b]
+        R[a] = max(R[a], R[b]); w[a] += w[b]; vif[b] = False; pere[pere == b] = a
+        for c in nb[b]:
+            nb[c].discard(b)
+            if c != a: nb[c].add(a); nb[a].add(c)
+        nb[a].discard(a); nb[b] = set()
+    k = np.where(vif)[0]; r = np.full(n, -1); r[k] = np.arange(len(k))
+    return P[k], R[k], [[int(r[b]) for b in nb[a]] for a in k], np.asarray(comp)[k], r[pere[noeud]]
+
 class Champ:
     """distance signée (négative dedans), lue par interpolation trilinéaire dans un fichier projeté en mémoire"""
     def __init__(s, f, lo, h): s.f = f; s.lo = lo; s.h = h; s.hi = lo + (np.array(f.shape) - 1) * h
@@ -46,7 +67,13 @@ class Champ:
         P = np.atleast_2d(P); e = s.h; g = np.stack([s(P + np.eye(3)[k] * e) - s(P - np.eye(3)[k] * e) for k in range(3)], 1)
         return g / np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-9)
 
+class ChampMiroir:
+    def __init__(s, c): s.c = c; s.lo = s.hi = None
+    def __call__(s, P): return s.c(np.atleast_2d(P) * [-1, 1, 1])
+    def grad(s, P): return s.c.grad(np.atleast_2d(P) * [-1, 1, 1]) * [-1, 1, 1]
+
 class Geo:
+    source = None  # le modèle dont celui-ci est le miroir
     def __init__(s, d):
         s.d = d; s.meta = json.load(open(d + '/meta.json')); V = np.fromfile(d + '/v.bin', np.float32).reshape(-1, 3).astype(float); I = np.fromfile(d + '/i.bin', np.uint32).astype(np.int64)
         s.m = {}; a = c = 0
@@ -54,6 +81,14 @@ class Geo:
             s.m[m['id']] = [m, V[a:a + m['nv']], I[c:c + m['ni']].reshape(-1, 3)]; a += m['nv']; c += m['ni']
         s.sk = {}; s.ch = {}; s.kd = {}; s.cache = d + '/champs'; os.makedirs(s.cache, exist_ok=True)
         s.boite = {k: (v[1].min(0), v[1].max(0)) for k, v in s.m.items() if len(v[1])}
+    def miroir(s):
+        """le même corps vu dans un miroir : la droite prend le nom et la place de la gauche. Ainsi le côté droit se corrige comme le gauche,
+        avec ses vrais voisins (aorte, œsophage, veine azygos : le corps n'est pas symétrique)"""
+        h = object.__new__(Geo); h.d = s.d; h.source = s; h.cache = s.cache; h.m = {}; h.de = {}; h.sk = {}; h.ch = {}; h.kd = {}
+        for i, (q, V, F) in s.m.items():
+            j = i[:-2] + '.r' if i.endswith('.l') else i[:-2] + '.l' if i.endswith('.r') else i + '.l' if i + '.l' in s.m else i  # certaines copies droites n'ont pas de suffixe
+            h.m[j] = [{**q, 'id': j, 'side': {1: 2, 2: 1}.get(q['side'], q['side'])}, V * [-1, 1, 1], F]; h.de[j] = i
+        h.meta = [v[0] for v in h.m.values()]; h.boite = {k: (v[1].min(0), v[1].max(0)) for k, v in h.m.items() if len(v[1])}; return h
     def sys(s, i): return s.m[i][0]['sys']
     def id(s, nom, cote='l'):
         """nom anglais sans côté -> identifiant du côté demandé (les copies droites sans suffixe sont reconnues)"""
@@ -63,11 +98,12 @@ class Geo:
         raise KeyError('structure absente : ' + nom)
     def squelette(s, i):
         """(points, rayons, voisins, composante, noeud de chaque sommet)"""
-        if i not in s.sk: s.sk[i] = skel(s.m[i][1], s.m[i][2])
+        if i not in s.sk: s.sk[i] = skel(s.m[i][1], s.m[i][2]); s.sk[i] = epure(*s.sk[i]) if s.sys(i) == 'nervous' and len(s.sk[i][0]) > 1 else s.sk[i]
         return s.sk[i]
     def oublie(s, i): s.sk.pop(i, None); s.kd.pop(i, None)
     def champ(s, i):
         if i in s.ch: return s.ch[i]
+        if s.source: s.ch[i] = ChampMiroir(s.source.champ(s.de[i])); return s.ch[i]
         f = os.path.join(s.cache, re.sub(r'[^A-Za-z0-9.]+', '_', i) + '_%d.npy' % s.m[i][0]['i'])
         V, F = s.m[i][1], s.m[i][2]; pad = .012; lo = V.min(0) - pad; vol = np.prod(np.ptp(V, axis=0) + 2 * pad); h = .0008 if vol < 1.5e-3 else .0012 if vol < 6e-3 else .002
         if not os.path.exists(f):
@@ -97,7 +133,7 @@ class Geo:
         C = s.champ(i); d = C(P); g = C.grad(P); return d, g, P - g * d[:, None]
     def deplacer(s, i, N):
         """applique des noeuds [x,y,z,dx,dy,dz] (m, côté gauche) au maillage, comme p4Move (moteur.c, followNodes)"""
-        sg = -1 if s.m[i][0]['side'] == 2 else 1; V = s.m[i][1] * [sg, 1, 1]; N = np.asarray(N, float).reshape(-1, 6)
+        sg = -1 if s.m[i][0]['side'] == 2 or i + '.l' in s.m else 1; V = s.m[i][1] * [sg, 1, 1]; N = np.asarray(N, float).reshape(-1, 6)
         d, k = cKDTree(N[:, :3]).query(V, k=min(2, len(N)))
         if len(N) == 1: D = N[np.zeros(len(V), int), 3:]
         else: w = 1 / (d ** 2 + 1e-8); D = (N[k][:, :, 3:] * w[:, :, None]).sum(1) / w.sum(1, keepdims=True)

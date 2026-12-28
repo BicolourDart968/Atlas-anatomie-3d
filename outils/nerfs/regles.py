@@ -23,6 +23,14 @@ def charger(region=None):
         if k in J: J[k] = {**v, **J[k]}
     return J
 
+def pour(J, c):
+    """les fiches telles qu'elles valent pour un côté : règles « seul » de l'autre côté ôtées, champs suivis de _l ou _r mis à la place du champ commun"""
+    S = {}
+    for n, r in J.items():
+        q = {k: v for k, v in r.items() if k[-2:] not in ('_l', '_r')}; q.update({k[:-2]: v for k, v in r.items() if k[-2:] == '_' + c})
+        q['regles'] = [g for g in q.get('regles', []) if g.get('seul', c) == c]; S[n] = q
+    return S
+
 def unit(v): return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
 
 class Contexte:

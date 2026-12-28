@@ -49,6 +49,8 @@ node outils/precalcul.mjs && node outils/versions.mjs                           
 - `calibre` : diamètre voulu en mm, ou une liste du début à la fin du nerf (`[4.5, 4, 3.5]`) : le correcteur épaissit ou affine le tube. Valeurs communes dans `calibres.json` ; `null` dans la fiche garde l'épaisseur du modèle (structure ajoutée, déjà au bon rayon).
 - `rameaux` : épaisseur des rameaux par rapport au tronc (`0.5`) quand le nerf et ses fins rameaux sont un seul maillage.
 - `suite` : structures qui le prolongent (faisceau → nerf) : lignes à 1,5 mm au plus, diamètres dans un rapport de 1,35 au plus.
+- Un côté à part : `"seul": "l"` ou `"r"` sur une règle ; un champ suivi de `_l` ou `_r` (`calibre_r`) remplace le champ commun. Coordonnées toujours en x positif.
+- `libre` : structures que la correction ne repousse pas (le nerf du modèle doit les retraverser) ; l'audit, lui, les compte.
 - `fige` : raison de ne pas déplacer ce nerf (la correction le dégraderait) ; l'audit le mesure quand même.
 - `limites` : `{"muscle": "raison"}`, ou `limite` dans une règle : écart impossible à corriger **à cause du modèle**, avec la raison. Il
   reste compté à part, jamais comme juste.
