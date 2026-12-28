@@ -216,7 +216,8 @@ export function visibles(atlas) {
       else if (!last?.moving && !atlas.idle()) (rounds = 0), ask(false);
     }, 40);
   }
-  const opaque = (c) => !c.mesh.material.transparent && c.mesh.material.depthWrite;
+  // m: what is being drawn; the mesh may carry a list of materials for the time of a frame (motionSides, in app.js).
+  const opaque = (c, m = c.mesh.material) => !m.transparent && m.depthWrite;
   function roles() {
     const r = new Uint8Array(number);
     for (const [c, h] of held) {
@@ -348,7 +349,7 @@ export function visibles(atlas) {
     if (!used || cam !== camera) return;
     const c = this.userData.vus,
       all = geometry.drawRange;
-    if (geometry !== c.views[+c.far].geo || !held.has(c) || !opaque(c)) return;
+    if (geometry !== c.views[+c.far].geo || !held.has(c) || !opaque(c, material)) return;
     const list = parts(c, used, group);
     Object.assign(drawing, { range: all, start: all.start, count: all.count, list });
     all.start = list.starts[0] || 0;
