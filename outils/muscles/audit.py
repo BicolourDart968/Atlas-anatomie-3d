@@ -47,7 +47,10 @@ def intrus(G, i):
     return L
 
 def noms(G):
-    I = RG.index(); return {s[0]: I['names'][s[1]] for s in I['structs']}
+    I = RG.index(); N = {s[0]: I['names'][s[1]] for s in I['structs']}
+    for a in json.load(open(ROOT + '/data/ajouts.json', encoding='utf8'))['ajouts']:  # structures ajoutées : leur nom est dans leur propre fichier
+        for c in ('', '.l', '.r'): N[a['id'] + c] = [a['id'], a['fr'], a['la']]
+    return N
 
 def un(G, X, n, f, N):
     """toutes les règles d'un muscle : [(règle, tient, texte, énoncé, source, limite)]"""

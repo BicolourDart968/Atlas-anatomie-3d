@@ -9,7 +9,8 @@ import numpy as np
 from scipy.spatial import cKDTree
 from corps import MU, AUTRES, charger
 import regles as RG
-G = charger(sys.argv[1], True); X = RG.Contexte(G, 'l'); I = RG.index(); fr = {s[0]: I['names'][s[1]] for s in I['structs']}
+from audit import noms
+G = charger(sys.argv[1], True); X = RG.Contexte(G, 'l'); I = RG.index(); fr = noms(G)
 if sys.argv[2] == '--cherche':
     for q in sys.argv[3:]:
         for i in G.m:

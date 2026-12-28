@@ -1,7 +1,9 @@
 """Déforme les muscles d'une région pour que leurs règles tiennent (outils/muscles/LISEZMOI.md) : écrit deplacements/<région>.json, puis les
 réunit dans data/muscles.json.
 
+    python outils/muscles/corriger.py DOSSIER tout              # toutes les régions ensemble : les voisins se partagent le chemin
     python outils/muscles/corriger.py DOSSIER jambe-pied [--muscle "Soleus;Plantaris"] [--tours 25] [--sec]
+    python outils/muscles/corriger.py DOSSIER --suivre        # gaines et bourses, une fois les régions finies
     python outils/muscles/corriger.py --reunir
 
 Méthode. La surface d'un muscle suit des nœuds (un tous les 2 à 6 mm) : chaque sommet prend le déplacement lissé des nœuds voisins, de position
@@ -153,21 +155,41 @@ class Calcul:
             if t % 5 == 4 or t == tours - 1: s.dire('tour %d : entrée maximale %.1f mm ; %s' % (t + 1, pire * 1e3, ', '.join('%s %.1f' % x for x in sorted(profs.items(), key=lambda x: -x[1])[:4])))
     def resultat(s): return {n: p.fiche() for n, p in s.P.items()}
 
+def suivre(d):
+    """gaines, bourses et rétinaculums : ils suivent les muscles qu'ils touchent (deplacements/suites.json)"""
+    J = json.load(open(ROOT + '/data/muscles.json', encoding='utf8')); R = RG.charger(); f = DEP + '/suites.json'; vieux = [k for k in J if AUTRES.search(k) and k not in R]
+    for k in vieux: J.pop(k)
+    G = Corps(d, J); S = {}; L = [i for i in G.muscles('l') if G.brut[i] is not G.m[i][1]]
+    for i in [i for i in G.m if G.sys(i) == MU and AUTRES.search(i) and not i.endswith('.r') and G.base(i) not in J and not R.get(G.base(i), {}).get('fige')]:
+        V, F = G.brut[i], G.m[i][2]; lo, hi = V.min(0) - .004, V.max(0) + .004; Q, D = [], []
+        for m in G.muscles():
+            v = G.brut[m]; k = ((v >= lo) & (v <= hi)).all(1)
+            if k.any():
+                b = csr_matrix((np.ones(3 * len(G.m[m][2])) / 3, (np.repeat(np.arange(len(G.m[m][2])), 3), G.m[m][2].ravel())), (len(G.m[m][2]), len(v))); Q += [v[k], b @ v]; D += [(G.m[m][1] - v)[k], b @ (G.m[m][1] - v)]
+        if not Q or max(np.abs(x).max() if len(x) else 0 for x in D) < 5e-4: continue
+        Q, D = np.vstack(Q), np.vstack(D); p = Piece(G, i, {'corrige': {'lisse': 2}}); e, k = cKDTree(Q).query(p.S, k=6); w = 1 / (e + 5e-4) ** 2; T = (D[k] * w[:, :, None]).sum(1) / w.sum(1, keepdims=True); m = e[:, 0] < .004
+        if not m.any(): continue
+        p.D = p.resoudre(np.where(m, 1., 0), T); r = p.fiche()
+        if r and np.linalg.norm(p.W @ p.D, axis=1).max() > 5e-4: S[G.base(i)] = r; print('  %-60s max %.1f mm' % (i, np.linalg.norm(p.W @ p.D, axis=1).max() * 1e3))
+    ecrire(f, S); reunir()
+
 def ecrire(f, J):
     os.makedirs(os.path.dirname(f), exist_ok=True); t = f + '.%d.tmp' % os.getpid()
     open(t, 'w', encoding='utf8').write('{\n' + ',\n'.join(json.dumps(k, ensure_ascii=False) + ':' + json.dumps(v, separators=(',', ':')) for k, v in sorted(J.items())) + '\n}\n'); os.replace(t, f)
 def reunir():
     f = ROOT + '/data/muscles.json'; J = json.load(open(f, encoding='utf8')) if os.path.exists(f) else {}; R = RG.charger()
     for f in sorted(glob.glob(DEP + '/*.json')):
-        r = os.path.basename(f)[:-5]; J = {k: v for k, v in J.items() if R.get(k, {}).get('region') != r}; J.update(json.load(open(f, encoding='utf8')))
+        r = os.path.basename(f)[:-5]; J = {k: v for k, v in J.items() if R.get(k, {}).get('region') != r and not (r == 'suites' and k not in R)}; J.update(json.load(open(f, encoding='utf8')))
     ecrire(ROOT + '/data/muscles.json', J); return J
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('dossier', nargs='?'); p.add_argument('region', nargs='?'); p.add_argument('--muscle'); p.add_argument('--tours', type=int, default=16); p.add_argument('--sec', action='store_true', help='ne rien écrire'); p.add_argument('--reunir', action='store_true'); o = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument('dossier', nargs='?'); p.add_argument('region', nargs='?'); p.add_argument('--muscle'); p.add_argument('--tours', type=int, default=16); p.add_argument('--sec', action='store_true', help='ne rien écrire'); p.add_argument('--reunir', action='store_true'); p.add_argument('--suivre', action='store_true', help='gaines et bourses, après les régions'); o = p.parse_args()
     if o.reunir: print(len(reunir()), 'muscles déplacés dans data/muscles.json'); sys.exit()
-    corps.creneau(); t = time.time(); T = RG.charger(); J = {k: v for k, v in T.items() if v['region'] == o.region}; f = f'{DEP}/{o.region}.json'; g = ROOT + '/data/muscles.json'
+    if o.suivre: suivre(o.dossier); sys.exit()
+    corps.creneau(); t = time.time(); T = RG.charger(); RS = sorted({v['region'] for v in T.values()}) if o.region == 'tout' else o.region.split(','); J = {k: v for k, v in T.items() if v['region'] in RS}
+    g = ROOT + '/data/muscles.json'; deja = json.load(open(g, encoding='utf8')) if os.path.exists(g) else {}
     # sans le fichier de la région (nouvelle copie du dépôt), ses déplacements se lisent dans data/muscles.json
-    ancien = json.load(open(f, encoding='utf8')) if os.path.exists(f) else {k: v for k, v in json.load(open(g, encoding='utf8')).items() if k in J} if os.path.exists(g) else {}
+    ancien = {r: json.load(open(f'{DEP}/{r}.json', encoding='utf8')) if os.path.exists(f'{DEP}/{r}.json') else {k: v for k, v in deja.items() if k in J and J[k]['region'] == r} for r in RS}
     q = [x.strip().lower() for x in o.muscle.split(';')] if o.muscle else None; noms = [k for k in J if not J[k].get('fige') and (q is None or any(x in k.lower() for x in q))]
     essai = 0
     while True:
@@ -182,8 +204,9 @@ if __name__ == '__main__':
         if not mal or essai == 3: break
         essai += 1
     if not o.sec:
-        for n in noms: ancien.pop(n, None)
-        ancien.update({n: r for n, r in R.items() if r}); ancien = {k: v for k, v in ancien.items() if k in J and not J[k].get('fige')}; ecrire(f, ancien); reunir()
+        for r in RS:
+            A = {k: v for k, v in ancien[r].items() if k in J and k not in noms and not J[k].get('fige')}; A.update({n: R[n] for n in noms if R[n] and J[n]['region'] == r}); ecrire(f'{DEP}/{r}.json', A)
+        reunir()
     for n in noms:
         if R[n]: p_ = C.P[n]; print('  %-55s max %.1f mm' % (n, np.linalg.norm(C.G.m[p_.i][1] - C.G.brut[p_.i], axis=1).max() * 1e3))
     print('%.0f s' % (time.time() - t))
