@@ -356,7 +356,7 @@
    }
   ]
  },
- "Oculomotor nerve (III)": {
+ "Oculomotor nerve (III)": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [
    {
     "a": "Nucleus of oculomotor nerve",
