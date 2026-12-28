@@ -376,7 +376,7 @@ addEventListener("keydown", (e) => {
 try {
   if (matchMedia("(pointer:fine)").matches && !localStorage.atlasHint2)
     setTimeout(() => {
-      toast("Clic gauche : tourner · Clic droit ou Maj + glisser : déplacer · Molette, pincer ou + / − : zoomer · R : recentrer", 9000);
+      toast("Glissez pour tourner, molette pour zoomer, clic pour identifier.", 6000);
       localStorage.atlasHint2 = 1;
     }, 5000);
 } catch {}
@@ -2932,7 +2932,7 @@ function updateHiddenChip() {
   let i = structures.reduce((e, n) => e + (n.hidden && (!brainKeep || brainKeep.has(n)) ? 1 : 0), 0),
     t = $("#hiddenChip");
   t.hidden = !i || quizState.on;
-  t.textContent = `${i} masqu\xE9e${i > 1 ? "s" : ""} \xB7 tout r\xE9afficher`;
+  t.textContent = `Tout r\xE9afficher (${i})`;
   $("#tUndo").disabled = !undoStack.length;
   $("#aShowAround").hidden = !lastIsolation || !undoStack.includes(lastIsolation);
   $("#explode").hidden = t.hidden || examState.on || motion.on || !!cut;
@@ -3816,18 +3816,28 @@ function toggleOverlay(i, t) {
   $(i).hidden = !e;
   $(t).setAttribute("aria-expanded", e);
 }
+// Names short enough for a tile; the full name, the count and the size are in its title.
+const LAYER_SHORT = {
+  joints: "Articulations",
+  insertions: "Insertions",
+  fascia: "Fascias",
+  lymphoid: "Lymphatique",
+  nervous: "Nerfs et cerveau",
+  regions: "Régions",
+  reference: "Plans et axes",
+};
 function buildLayerList() {
   let i = $("#layerList");
   for (let t of layers) {
     let e = createEl("div", "layer"),
       n = createEl("span", "dot");
-    n.style.setProperty("--c", LAYER_COLORS[t.key]);
-    let s = createEl("label", "lname", t.fr),
+    e.style.setProperty("--c", LAYER_COLORS[t.key]);
+    let s = createEl("label", "lname", LAYER_SHORT[t.key] || t.fr),
       r = (t.bytes.reduce((c, l) => c + l, 0) / 1e6).toFixed(1).replace(".", ",");
-    s.append(
-      createEl("small", "", `${t.n} structures \xB7 ${r} Mo${t.shared ? " partag\xE9s entre art\xE8res, veines et c\u0153ur" : ""}`),
-    );
-    let o = createEl("button", "xr", "Transparent");
+    let o = createEl("button", "xr");
+    o.innerHTML = '<svg class="ic"><use href="#i-fade"/></svg>';
+    o.title = "Rendre transparent";
+    o.setAttribute("aria-label", `${t.fr} : rendre transparent`);
     o.setAttribute("aria-pressed", "false");
     o.onclick = () => {
       t.xray = !t.xray;
@@ -3837,6 +3847,7 @@ function buildLayerList() {
     let a = createEl("input");
     a.type = "checkbox";
     a.id = "layer-" + t.key;
+    a.title = `${t.fr} \xB7 ${t.n} structures \xB7 ${r} Mo${t.shared ? " partag\xE9s entre art\xE8res, veines et c\u0153ur" : ""}`;
     s.htmlFor = a.id;
     a.onchange = () => {
       let v = a.checked;
@@ -3853,6 +3864,48 @@ function buildLayerList() {
 
 // ---- Search (renderSearch).
 var searchSystem = -1;
+// Last results opened, on this device: "kind|English name" (indices move from one version of the data to the next).
+const RECENT_KEY = "atlas-recherches",
+  recentId = (a) => (a.g != null ? "g" : a.lm ? "l" : layers[a.sys].key) + "|" + names[a.n][0];
+function recentList() {
+  try {
+    let r = JSON.parse(localStorage.getItem(RECENT_KEY));
+    return Array.isArray(r) ? r : [];
+  } catch {
+    return [];
+  }
+}
+function recentAdd(a) {
+  let id = recentId(a);
+  try {
+    localStorage.setItem(RECENT_KEY, JSON.stringify([id, ...recentList().filter((x) => x !== id)].slice(0, 5)));
+  } catch {}
+}
+// One result: a group, a landmark or a structure.
+function searchRow(a) {
+  let [c, l, u] = names[a.n],
+    h = createEl("button", "res"),
+    f = createEl("span", "", l || c),
+    grp = a.g != null;
+  f.append(createEl("small", "", u || (l ? c : "")));
+  h.append(
+    f,
+    createEl("span", "tag", grp ? `groupe \xB7 ${a.count} structure${a.count > 1 ? "s" : ""}` : (a.lm ? "rep\xE8re \xB7 " : "") + layers[a.sys].fr),
+  );
+  h.onclick = async () => {
+    recentAdd(a);
+    closeOverlays();
+    searchSystem = -1;
+    $("#q").blur();
+    $("#q").value = "";
+    if (grp) selectGroup(a.g, { focus: true });
+    else if (a.lm) {
+      await selectStructure(structures[a.lm.t]);
+      showLandmark(a.lm);
+    } else await selectStructure(a.sts[0], { focus: true });
+  };
+  return h;
+}
 function renderSearch() {
   let i = $("#results"),
     t = fold($("#q").value.trim());
@@ -3874,18 +3927,19 @@ function renderSearch() {
     };
     e.append(u);
   };
-  n("Tout", -1);
+  let start = !t && searchSystem < 0;
+  if (!start) n("Tout", -1);
   for (let a of layers) n(a.fr, a.i, LAYER_COLORS[a.key]);
-  if ((i.append(e), !t && searchSystem < 0)) {
-    i.append(
-      createEl(
-        "p",
-        "hint",
-        `${structures.length} structures et ${landmarks.length} rep\xE8res, en fran\xE7ais, latin ou anglais. Tapez un nom, ou choisissez un syst\xE8me pour parcourir sa liste.`,
-      ),
-    );
+  // Nothing typed yet: what was opened last, then the systems to browse.
+  e.classList.toggle("browse", start);
+  if (start) {
+    let ids = recentList(),
+      last = ids.length ? ids.map((id) => searchEntries.find((a) => recentId(a) === id)).filter(Boolean) : [];
+    if (last.length) i.append(createEl("h3", "", "R\xE9cents"), ...last.map(searchRow));
+    i.append(createEl("h3", "", "Parcourir par syst\xE8me"), e);
     return;
   }
+  i.append(e);
   let s = t.split(/\s+/).filter(Boolean),
     r = [];
   let gr = [];
@@ -3901,42 +3955,10 @@ function renderSearch() {
   }
   r.sort((a, c) => a[0] - c[0]);
   gr.sort((a, c) => a[0] - c[0] || c[1].count - a[1].count);
-  for (let [, a] of gr.slice(0, 6)) {
-    let [c, l, u] = names[a.n],
-      h = createEl("button", "res"),
-      f = createEl("span", "", l || c);
-    f.append(createEl("small", "", u || (l ? c : "")));
-    h.append(f, createEl("span", "tag", `groupe \xB7 ${a.count} structure${a.count > 1 ? "s" : ""}`));
-    h.onclick = () => {
-      closeOverlays();
-      $("#q").blur();
-      $("#q").value = "";
-      selectGroup(a.g, { focus: true });
-    };
-    i.append(h);
-  }
+  for (let [, a] of gr.slice(0, 6)) i.append(searchRow(a));
   let o = t ? 80 : 1e3;
   if (!r.length && !gr.length) i.append(createEl("p", "hint", "Aucune structure ne correspond. Essayez le nom latin ou anglais."));
-  for (let [, a] of r.slice(0, o)) {
-    let [c, l, u] = names[a.n],
-      h = createEl("button", "res"),
-      f = createEl("span", "", l || c);
-    f.append(createEl("small", "", u || (l ? c : "")));
-    h.append(f, createEl("span", "tag", (a.lm ? "rep\xE8re \xB7 " : "") + layers[a.sys].fr));
-    h.onclick = async () => {
-      closeOverlays();
-      $("#q").blur();
-      $("#q").value = "";
-      if (a.lm) {
-        await selectStructure(structures[a.lm.t]);
-        showLandmark(a.lm);
-      } else
-        await selectStructure(a.sts[0], {
-          focus: true,
-        });
-    };
-    i.append(h);
-  }
+  for (let [, a] of r.slice(0, o)) i.append(searchRow(a));
   if (r.length > o) i.append(createEl("p", "hint", `${r.length - o} autres r\xE9sultats, pr\xE9cisez la recherche.`));
 }
 
@@ -3958,7 +3980,11 @@ function wireUi() {
       $("#results").hidden = false;
       renderSearch();
     };
-  i.addEventListener("focus", t);
+  i.addEventListener("focus", () => {
+    // A system chosen in an earlier search must not filter this one unseen.
+    if (!i.value) searchSystem = -1;
+    t();
+  });
   i.addEventListener("input", t);
   i.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
@@ -3995,7 +4021,7 @@ function wireUi() {
     let e = $("#sheet").classList.toggle("mini");
     requestRender();
     $("#sToggle").setAttribute("aria-expanded", !e);
-    $("#sToggle").textContent = e ? "Fiche" : "R\xE9duire";
+    $("#sToggle").setAttribute("aria-label", e ? "D\xE9plier la fiche" : "R\xE9duire la fiche");
   };
   $("#aHide").onclick = () => selected && hideStructures([selected]);
   $("#explode input").oninput = (e) => explodeSet(e.target.value / 100);

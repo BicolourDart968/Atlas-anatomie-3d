@@ -68,8 +68,8 @@ async function run(dir) {
   const errors = [checkVersions(), moteurCheck(), modelesCheck(), precalculCheck()].filter(Boolean), frames = {};
   const runs = [["tel", { width: 390, height: 844 }, "fluide", true], ["bureau", { width: 1440, height: 900 }, "fluide", false]];
   if (args.includes("--detaille")) runs.push(["bureau-detaille", { width: 1440, height: 900 }, "detaille", false]);
-  // --tel : seulement la passe téléphone (plus rapide, pour itérer).
-  for (const [name, viewport, quality, mobile] of args.includes("--tel") ? runs.slice(0, 1) : runs) {
+  // --tel : seulement la passe téléphone (plus rapide, pour itérer) ; --bureau : tout sauf elle (les deux peuvent tourner en même temps).
+  for (const [name, viewport, quality, mobile] of args.includes("--tel") ? runs.slice(0, 1) : args.includes("--bureau") ? runs.slice(1) : runs) {
     const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, reducedMotion: "reduce", serviceWorkers: "block" });
     // Toujours partir de la même vue : pas de qualité ni de panneau mémorisés d'une passe à l'autre.
     // Hasard rejouable (questions de quiz, épingles d'examen) : les captures de deux passes sont comparables.
@@ -134,7 +134,7 @@ async function run(dir) {
       await page.click(`#quizMenu .opt[data-mode="${mode}"]`);
       await page.waitForFunction(() => !document.querySelector("#quiz").hidden, null, { timeout: 120000 });
       await shot(`4-quiz-${mode}`);
-      await page.click("#qQuit");
+      await page.click("#modeQuit");
     }
 
     // Quiz Mouvements, s'il existe : une question « touchez » (montrer la réponse), puis une question « quel mouvement » (un choix).
@@ -149,12 +149,13 @@ async function run(dir) {
       await page.waitForFunction(() => document.querySelector("#mvMain .mvchoices button") && atlas.motion.ready, null, { timeout: 180000 });
       await page.click("#mvMain .mvchoices button >> nth=0");
       await shot("4-quiz-mouvements-choix");
-      await page.click("#mvQuit");
+      await page.click("#mExplore");
       await page.waitForFunction(() => document.body.dataset.mode !== "motion");
       await idle(page);
     }
 
     // Examen de dissection : première région, puis correction et sortie.
+    await page.click("#btnQuiz");
     await page.click("#btnExam");
     await page.click("#exStart");
     await page.waitForFunction(() => !document.querySelector("#exam").hidden && document.querySelectorAll("#pins > *").length > 0, null, { timeout: 180000 });

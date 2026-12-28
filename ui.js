@@ -1,4 +1,4 @@
-// ---- Interface behaviour that app.js does not have: the mode switch (Explorer / Quiz / Examen / Mouvement), the docked layers panel, the help,
+// ---- Interface behaviour that app.js does not have: the mode switch (Explorer / Réviser / Mouvement ; an exam is started from Réviser), the docked layers panel, the help,
 // settings and view menus, view presets, shortcuts and the grouping of the layer list. Loaded after app.js, which keeps owning its
 // elements: it finds them by id, toggles their hidden attribute and aria-expanded, and wires their onclick. Nothing here replaces
 // those handlers; this file only reads the state app.js leaves in the DOM (through one MutationObserver on a few panels, never on
@@ -25,10 +25,11 @@ function toggleLayers() { wide.matches ? setDock(body.classList.contains("dock-o
 function sync() {
   const mode = !exam.hidden ? "exam" : !motion.hidden ? "motion" : !quiz.hidden || !mastery.hidden ? "quiz" : "explore", tab = menu.hidden ? "" : menu.dataset.tab;
   body.dataset.mode = mode;
-  for (const [id, m] of [["#mExplore", "explore"], ["#btnQuiz", "quiz"], ["#btnExam", "exam"], ["#mMotion", "motion"]]) $(id).setAttribute("aria-pressed", mode === m);
-  $("#btnQuiz").setAttribute("aria-expanded", tab === "quiz"), $("#btnExam").setAttribute("aria-expanded", tab === "exam");
+  $("#modeName").textContent = mode === "exam" ? "Examen de TP" : mode === "motion" ? "Mouvement" : !mastery.hidden ? "Ma maîtrise" : /^QCM/.test($("#quizMode").textContent) ? "QCM d'annales" : quiz.classList.contains("cas") ? "Cas cliniques" : "Quiz";
+  for (const [id, m] of [["#mExplore", "explore"], ["#btnQuiz", "quiz"], ["#mMotion", "motion"]]) $(id).setAttribute("aria-pressed", mode === m);
+  $("#btnQuiz").setAttribute("aria-expanded", !!tab);
   // Starting a quiz from inside an exam would leave both running in app.js: the two are locked until the exam is left.
-  $("#btnQuiz").disabled = $("#btnExam").disabled = $("#mMotion").disabled = mode === "exam";
+  $("#btnQuiz").disabled = $("#mMotion").disabled = mode === "exam";
   // app.js opened one of its overlays (search results, layers sheet, quiz menu): the menus of this file give way.
   (!results.hidden || !menu.hidden || !layers.hidden && !wide.matches) && closePops();
   for (const b of $$("[data-pop][aria-expanded]")) b.setAttribute("aria-expanded", !$("#" + b.dataset.pop).hidden);
@@ -38,21 +39,25 @@ function modes() {
   menu.dataset.tab = "quiz";
   const o = new MutationObserver(sync);
   for (const el of [quiz, exam, motion, mastery, menu, layers, results, ...pops]) o.observe(el, { attributes: !0, attributeFilter: ["hidden", "data-tab"] });
-  // #btnQuiz toggles #quizMenu in app.js. Before that handler runs (capture, from the document): show the quiz tab, and when the
-  // menu is open on the exam tab close it first, so that the toggle reopens it on the quiz instead of closing it.
+  // #btnQuiz toggles #quizMenu in app.js. Before that handler runs (capture, from the document): back to its first page, and when the
+  // menu is open on the exam settings close it first, so that the toggle reopens it on that page instead of closing it.
   document.addEventListener("click", e => {
     if (!(e.target instanceof Element) || !e.target.closest("#btnQuiz")) return;
     menu.dataset.tab === "exam" && (menu.hidden = !0), menu.dataset.tab = "quiz";
   }, !0);
-  $("#btnExam").addEventListener("click", () => {
-    const open = !menu.hidden && menu.dataset.tab === "exam";
-    closeOverlays(), closePops(), open || (menu.dataset.tab = "exam", menu.hidden = !1);
-  });
+  $("#btnExam").addEventListener("click", () => { menu.dataset.tab = "exam", menu.scrollTop = 0 });
+  $("#examBack").addEventListener("click", () => { menu.dataset.tab = "quiz" });
   // Explorer: back to the model. Leaves the quiz or the exam through app.js's own quit buttons.
   $("#mExplore").addEventListener("click", () => {
     // An exam not yet corrected loses its typed answers: ask first.
     if (!exam.hidden && $("#examRes").hidden && !confirm("Quitter l'examen en cours ? Vos réponses seront perdues.")) return;
     closeOverlays(), closePops(), !exam.hidden ? $("#exQuit").click() : !motion.hidden ? $("#mvQuit").click() : !mastery.hidden ? $("#maQuit").click() : !quiz.hidden && $("#qQuit").click();
+  });
+  // The way out of any activity, in the top bar: the panels' own quit buttons are hidden by the stylesheet, and still do the work.
+  // A plain quiz leaves the camera on its last question: back to the whole model (review, cases and mastery restore the view themselves).
+  $("#modeQuit").addEventListener("click", () => {
+    const plain = !quiz.hidden && !quiz.classList.contains("cas") && !/^À revoir/.test($("#quizMode").textContent);
+    $("#mExplore").click(), plain && $("#tReset").click();
   });
   sync();
 }
@@ -70,10 +75,29 @@ function menus() {
   document.addEventListener("pointerdown", e => { pops.some(p => p.contains(e.target)) || e.target.closest?.("[data-pop]") || closePops() });
 }
 
+// ---- Structure sheet on a phone: the head is a handle. A drag up unfolds, a drag down folds then closes, a tap on the name toggles.
+// Nothing follows the finger: moving the sheet over the canvas at each event would cost frames.
+function sheetDrag() {
+  const head = $("#sheetHead"), toggle = $("#sToggle"), folded = () => $("#sheet").classList.contains("mini");
+  let from = null;
+  head.addEventListener("pointerdown", e => { from = toggle.offsetParent && !e.target.closest("button") ? e.clientY : null, from !== null && head.setPointerCapture(e.pointerId) });
+  head.addEventListener("pointercancel", () => { from = null });
+  head.addEventListener("pointerup", e => {
+    if (from === null) return;
+    const dy = e.clientY - from;
+    from = null;
+    if (Math.abs(dy) < 8 || (dy < -20) === folded() && Math.abs(dy) > 20) toggle.click();
+    else if (dy > 20 && folded()) $("#sClose").click();
+  });
+}
+
 function dock() {
   setDock(store.get("atlas-dock") !== "0");
   $("#btnDock").addEventListener("click", toggleLayers);
   $("#layersClose").addEventListener("click", toggleLayers);
+  $("#layerReset").addEventListener("click", () => {
+    for (const c of $$('#layerList input[type="checkbox"]')) c.checked !== (c.id === "layer-skeletal") && c.click();
+  });
 }
 
 // ---- View presets. The camera turns around the current orbit target at its current distance, so a preset also works zoomed in
@@ -115,7 +139,7 @@ function keys() {
     if (k === "/") $("#bar").hidden || (e.preventDefault(), $("#q").focus());
     else if (k === "?") $("#btnHelp").click();
     else if (v) setView(Object.keys(VIEWS)[v[1] - 1]);
-    else if (k === "c") mode !== "exam" && toggleLayers();
+    else if (k === "c") mode !== "exam" && mode !== "quiz" && toggleLayers();
     else if (k === "d") mode === "explore" && $("#tDissect").click();
     else if (k === "e") mode === "explore" && $("#tBrain").click();
   });
@@ -140,4 +164,4 @@ function layerList() {
   o.observe($("#layerList"), { childList: !0 });
 }
 
-for (const part of [modes, menus, dock, views, keys, layerList]) try { part() } catch (e) { console.error("ui.js", part.name, e) }
+for (const part of [modes, menus, sheetDrag, dock, views, keys, layerList]) try { part() } catch (e) { console.error("ui.js", part.name, e) }
