@@ -430,6 +430,7 @@ var FX = {
     elan: 90, // colle: how long the glide lasts, in ms (at a given speed it goes elan times that speed; the damping of the mouse is worth 131)
     net: true, // touch: every image of a movement is a light one, from the first, none is a still image under a finger, and one still image ends it
     vol: true, // touch: the clock of a camera flight waits for a late frame, so that the view does not jump (see flightHold)
+    appr: true, // touch: the adaptive resolution learns across short gestures and keeps what it learned for each scene (see rsScene)
   },
   FXU = {
     w: {
@@ -724,6 +725,8 @@ Object.defineProperty(FX, "pin", {
     rsF = [];
     rsP = rsG = rsX = 0;
     rsW = 4;
+    rsSeen.clear();
+    rsKey = null;
   },
 });
 // ---- Shaders compiled ahead. The first frame that uses a shader waits for its compilation (0.2 to 0.9 s of frozen page). shaderWarm asks
@@ -817,8 +820,26 @@ var RSL = one ? [1, 0.85, 0.72, 0.6] : [1, 1, 0.85, 0.75, 0.65],
   rsD = 1,
   rsPin = null,
   cmP = new Matrix4();
+// With FX.appr the windows go on from one gesture to the next (without the first two frames of each), for a swipe is over before 30 frames.
+// They then mix gestures, so each scene has its own: layers shown, transparent ones, Estomper, near or far. A scene seen for the first time starts from the
+// level in force, and one seen before gets back its level and its verdicts (rsX, rsW); a trial that the change interrupts is taken back.
+// Kept in memory only: a level learned on a hot phone must not last until the next day.
+var rsSeen = new Map(),
+  rsKey = null,
+  rsFar = false;
+function rsScene() {
+  rsFar = camera.position.distanceTo(controls.target) > (rsFar ? 1.2 : 1.4);
+  let k = +rsFar * 2 + +fadeActive();
+  for (let x of layers) k = k * 3 + (x.on && x.state === "on" ? (x.xray ? 2 : 1) : 0);
+  if (k === rsKey) return;
+  if (rsP) rsl -= rsD;
+  if (rsKey !== null) rsSeen.set(rsKey, [rsl, rsF, rsG, rsW, rsX]);
+  rsKey = k;
+  rsP = 0;
+  [rsl, rsF, rsG, rsW, rsX] = rsSeen.get(k) || [rsl, [], 0, 4, 0];
+}
 function rsStep(d) {
-  if (rsPin !== null || Eo < 5 || p1Busy || p1Q.length || layers.some((x) => x.state === "loading")) return;
+  if (rsPin !== null || Eo < (FX.appr && isTouch && one ? 3 : 5) || p1Busy || p1Q.length || layers.some((x) => x.state === "loading")) return;
   rsF.push(Math.min(d, 200));
   if (rsF.length < 30 && (rsF.length < 8 || rsF.reduce((x, y) => x + y) < 1000)) return;
   let n = Math.floor(rsF.length * 0.9),
@@ -1047,11 +1068,13 @@ function frame(i) {
   }
   needsRender = false;
   rfDrawn = true;
-  let t = i - Zh;
+  let t = i - Zh,
+    learn = FX.appr && isTouch && one && rsPin === null;
   Zh = i;
+  if (learn) rsScene(), setResolutionScale(RSL[rsl]);
   if (t < 120 || follows) {
     Eo++;
-    if (follows || !isTouch || !FX.colle) rsStep(rfD); // a finger that moves slowly leaves refreshes without a frame: rfD is then not the time of one
+    if (follows || !isTouch || !(FX.colle || learn)) rsStep(rfD); // a finger that moves slowly leaves refreshes without a frame: rfD is then not the time of one
     if (one || Eo > 2) {
       setResolutionScale(RSL[rsl]);
       noAo = !one && rsl > 0;
@@ -1059,7 +1082,7 @@ function frame(i) {
     }
   } else {
     Eo = 0;
-    rsF.length = 0;
+    if (!learn) rsF.length = 0;
   }
   let e = camera.position.distanceTo(controls.target);
   camera.near = Math.max(0.001, e * 0.01);
