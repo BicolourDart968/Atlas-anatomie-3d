@@ -26,8 +26,8 @@ def assembler():
     def w(t): open(t, 'w', encoding='utf8').write('{' + ',\n'.join(json.dumps(k) + ':' + json.dumps(J[k], separators=(',', ':')) for k in sorted(J)) + '}\n')
     ecrire(os.path.join(ROOT, 'data/nerfs.json'), w); return len(J)
 
-def resoudre(G, J, bouge, fixes, tours=80, bavard=True):
-    """bouge : nerfs à replacer ; fixes : les autres nerfs. -> {nerf: (x0, x, arêtes)}"""
+def resoudre(G, J, bouge, fixes, tenu, tours=80, bavard=True):
+    """bouge : nerfs à replacer ; fixes : les autres nerfs ; tenu : {nerf: attaches lues avant tout déplacement}. -> {nerf: (x0, x, arêtes)}"""
     X = RG.Contexte(G, 'l'); nom = lambda i: i[:-2] if i.endswith('.l') else i; ids = [X.id(n) for n in bouge]; LL = {i: Ligne(G, i) for i in ids}; tous = ids + fixes
     off = {}; N = 0
     for i in ids: off[i] = N; N += len(LL[i].P)
@@ -48,7 +48,8 @@ def resoudre(G, J, bouge, fixes, tours=80, bavard=True):
             if j in LL: lie[off[i] + b] = axe(j, q)
             elif G.sys(j) == 'nervous': ancre[off[i] + b] = G.proche(j, q)[2][0]
             else: ancre[off[i] + b] = q
-        for b, j, d in attaches(G, L, tous):  # attaches déjà bonnes : gardées
+        for b, j, d in tenu[i]:  # attaches du modèle : gardées, sauf un contact de hasard (« detache »)
+            if any(j == X.id(n) for n in r.get('detache', [])): continue
             if b in mis or (j in LL and any(k[0] in range(off[j], off[j] + len(LL[j].P)) for k in ())): continue
             if j in LL:
                 if off[i] + b in lie or any(own[k] == ids.index(j) and any(own[a[0]] == ids.index(i) for a in v) for k, v in lie.items()): continue
@@ -147,18 +148,20 @@ def noeuds(P, x, E):
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('dossier'); a.add_argument('regions'); a.add_argument('--nerf'); a.add_argument('--tours', type=int, default=80); o = a.parse_args(); sys.stdout.reconfigure(encoding='utf8'); os.makedirs(DEP, exist_ok=True)
     G = Geo(o.dossier); J = RG.charger(o.regions); regs = o.regions.split(','); garde = {}
-    for f in glob.glob(DEP + '/*.json'):
-        r = os.path.basename(f)[:-5]; v = json.load(open(f, encoding='utf8'))
-        if r not in regs: appliquer(G, v)
-        elif o.nerf: garde[r] = v
     seuls = o.nerf.split(';') if o.nerf else list(J)
-    for r, v in garde.items(): appliquer(G, {k: q for k, q in v.items() if k not in seuls})
     bouge = []
     for n in seuls:
         try: G.id(n, 'l'); bouge.append(n)
         except KeyError as e: print(e)
-    ids = {G.id(n, 'l') for n in bouge}; fixes = [i for i, v in G.m.items() if v[0]['sys'] == 'nervous' and i in G.boite and RG.est_nerf(i) and i not in ids and v[0]['side'] != 2]
-    S = resoudre(G, J, bouge, fixes, o.tours); sortie = {r: dict(garde.get(r, {})) for r in regs}
+    # un tronc déplacé avant ses branches les perdrait, ou toucherait un nerf voisin : les attaches se lisent sur le modèle
+    ids = {G.id(n, 'l') for n in bouge}; nerfs = [i for i, v in G.m.items() if v[0]['sys'] == 'nervous' and i in G.boite and RG.est_nerf(i) and v[0]['side'] != 2]; fixes = [i for i in nerfs if i not in ids]
+    tenu = {i: attaches(G, Ligne(G, i), nerfs) for i in ids}
+    for f in glob.glob(DEP + '/*.json'):
+        r = os.path.basename(f)[:-5]; v = json.load(open(f, encoding='utf8'))
+        if r not in regs: appliquer(G, v)
+        elif o.nerf: garde[r] = v
+    for r, v in garde.items(): appliquer(G, {k: q for k, q in v.items() if k not in seuls})
+    S = resoudre(G, J, bouge, fixes, tenu, o.tours); sortie = {r: dict(garde.get(r, {})) for r in regs}
     for n in bouge:
         P, x, E = S[G.id(n, 'l')]; m = np.linalg.norm(x - P, axis=1).max() * 1e3; r = J[n]['region']; sortie[r].pop(n, None)
         if m > .15: sortie[r][n] = noeuds(P, x, E)
