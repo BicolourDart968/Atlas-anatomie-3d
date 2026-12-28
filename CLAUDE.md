@@ -156,7 +156,7 @@ Sur un vrai téléphone (seule preuve de fluidité) :
 node outils/mesure.mjs                 # sert l'atlas au téléphone sur le même Wi-Fi ; ouvrir l'adresse affichée (…/?mesure#fluide), 2 minutes
 # …/?mesure=pres#fluide : vues de près seules, avec et sans les fibres fines (1 minute)
 # …/?mesure=gestes#fluide : gestes courts joués sur la page (première image, trous, image fixe), puis 40 s avec le doigt (2 minutes)
-# …/?mesure=essais#fluide : chaque interrupteur de atlas.fx présent, sans et avec (environ 10 minutes) ; …/?essai=vus,coupe les allume, avec ou sans mesure
+# …/?mesure=essais#fluide : chaque interrupteur de atlas.fx présent, sans et avec, dans la situation où il agit : GAIN ou PERTE si l'écart dépasse le bruit (environ 5 minutes ; &seulement=vus,envers : ceux-là seuls). Un nouvel interrupteur s'ajoute à `SWITCHES` de la page de mesure ; …/?essai=vus,coupe les allume, avec ou sans mesure
 node outils/mesure.mjs --lire [a] [b]  # résumé du dernier relevé, ou de deux côte à côte (outils/captures/telephone-*.json)
 ```
 

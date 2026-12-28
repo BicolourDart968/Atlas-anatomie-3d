@@ -1,7 +1,7 @@
 // Mesure sur un vrai téléphone : sert l'atlas sur le réseau local et reçoit les résultats de outils/mesure-page.js.
 //   node outils/mesure.mjs [port]            affiche l'adresse à ouvrir sur le téléphone (même Wi-Fi), 8770 par défaut
 //   …/?mesure=gestes#fluide                  gestes courts joués sur la page, puis 40 s d'usage libre (2 minutes)
-//   …/?mesure=essais#fluide                  chaque réglage FX sans et avec (environ 10 minutes) ; …/?essai=vus,coupe les active hors mesure
+//   …/?mesure=essais#fluide                  chaque réglage FX sans et avec, écart et bruit (environ 5 minutes ; &seulement=vus,envers : ceux-là seuls) ; …/?essai=vus,coupe les active hors mesure
 //   node outils/mesure.mjs --lire [a] [b]    résumé d'un relevé, ou de deux côte à côte (sans nom : le dernier reçu)
 // Les relevés arrivent dans outils/captures/telephone-<date>.json, complétés après chaque étape : si l'onglet plante, ce qui précède reste.
 // Rien n'est gardé en cache par le téléphone, chaque ouverture est une première visite. La page demande un réseau de 9 Mb/s
