@@ -87,7 +87,8 @@ beaucoup), `libre` (voisins que le calcul ignore), `pas` (mm entre nœuds), `ord
 - `{"t": "vers", "ou": fenêtre, "a": structure, "zone": […], "d": 1, "ensemble": true}` : amène ces points contre une structure ;
 - `{"t": "pousse", "ou": fenêtre, "mm": [x, y, z]}` : en dernier recours.
 
-`origine` et `fin` non tenues tirent toutes seules le bout du muscle vers la zone (`"tire": false` pour l'empêcher).
+`origine` et `fin` non tenues tirent toutes seules le bout du muscle vers la zone quand il en est à 8 mm au plus (`"tire": true` pour tirer de plus loin, `false`
+pour l'empêcher).
 
 ## Écrire une règle
 

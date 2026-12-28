@@ -130,6 +130,8 @@ class Calcul:
             except (KeyError, ValueError): continue
             if s.C.id(RG.liste(o['a'])[0]) in s.parid: continue
             D = o.get('d', RG.ATTACHE) / 1e3; d, k = cKDTree(Q).query(X); j = d.argmin()
+            # trop loin, c'est la forme du modèle qui manque : la tirer jusque-là ferait un fil (à demander par « tire »: true ou par un ordre)
+            if d[j] > .008 and not o.get('tire'): continue
             if d[j] > D * .6: m = np.linalg.norm(X - X[j], axis=1) < max(.004, p.pas); L.append((m, (Q[k[j]] - X[j]) * (1 - D * .3 / d[j])))
         return L
     def lancer(s, tours=16):
