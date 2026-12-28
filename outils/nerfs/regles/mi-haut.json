@@ -416,7 +416,7 @@
     {"t": "cote", "avec": "Gluteus maximus muscle", "k": "post", "d": 8, "ou": {"soi": [0.5, 1]}, "src": "R p.4", "txt": "perce l'origine du grand fessier et devient sous-cutané"}
   ]
 },
-"Inferior clunial nerves": {
+"Inferior clunial nerves": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [{"a": "Posterior femoral cutaneous nerve", "src": "R p.4"}],
   "pli": 90,
   "regles": [
