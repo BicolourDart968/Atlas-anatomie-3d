@@ -735,7 +735,10 @@ function aoDraw(part) {
     renderer.autoClear = ac;
   }
 }
-FX.draw = () => aoDraw();
+FX.draw = () => {
+  if (coupeJob) needsRender = true; // it drops the still image being built
+  aoDraw();
+};
 // ---- Back faces and Veils: what a frame in motion leaves out. motionSides(true) before the scene is drawn, motionSides(false) after it: a
 // still frame, a tap or a compilation never sees these settings. Not with a clipping plane (the inside shows), nor in the motion mode and the
 // exploded view (shaders of their own).
