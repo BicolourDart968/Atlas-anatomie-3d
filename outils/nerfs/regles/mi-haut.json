@@ -268,7 +268,7 @@
     {"t": "loin", "avec": "Superior gluteal artery", "d": 0.3, "toutes": true, "poids": 8, "src": "A Gray", "txt": "à côté de l'artère glutéale supérieure, sans y entrer"}
   ]
 },
-"Inferior gluteal nerve": {
+"Inferior gluteal nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [{"a": "Sciatic nerve", "src": "R p.5 (collatérale du plexus sacral)"}, {"par": {"xyz": [52.5, 862, -69]}, "d": 40, "src": "raccord entre deux morceaux du modèle"}],
   "fin": [{"a": "Gluteus maximus muscle", "d": 1, "src": "R p.5"}],
   "traverse": ["Gluteus maximus muscle"],
