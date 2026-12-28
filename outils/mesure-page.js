@@ -3,7 +3,7 @@
 // ?mesure=demarrage only starts the atlas, four times (20 seconds); ?mesure=pres only turns close views, with and without the fine fibres (1 minute). The results are sent after each step, so a tab that crashes leaves
 // what came before, and the step it died in.
 // ?mesure=gestes (about 2 minutes) plays short gestures with real pointer events on the canvas, then asks for 40 seconds with the finger.
-// ?mesure=essais (about 7 minutes) compares each FX switch off and on (see the two blocks « Gestures » and « Switches » below).
+// ?mesure=essais (about 5 minutes) compares each FX switch off and on (see the two blocks « Gestures » and « Switches » below).
 // Frames are timed in two ways:
 // - turn(): the camera turns as under a finger, the intervals between frames are kept. That is what is seen, but never faster than the
 //   screen refreshes, so two fast settings look equal;
@@ -18,7 +18,8 @@
   // &leger: one frame per setting in cost(), to try the page on a PC. Frames in a row hang the driver of an Intel Iris Xe (lost context, frozen PC).
   const LIGHT = /[?&]leger(&|$)/.test(location.search);
   const ESSAI = (/[?&](essai=[^&]*)/.exec(location.search) || [])[1]; // ?essai=a,b (see index.html): kept across the reloads
-  const KEPT = (LIGHT ? "&leger" : "") + (ESSAI ? "&" + ESSAI : "");
+  const ONLY = (/[?&](seulement=[^&]*)/.exec(location.search) || [])[1]; // ?mesure=essais&seulement=vus,envers: these switches only
+  const KEPT = [LIGHT && "leger", ESSAI, ONLY].filter(Boolean).map((x) => "&" + x).join("");
   const raf = () => new Promise(requestAnimationFrame), sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
   const r1 = (x) => Math.round(x * 10) / 10, r2 = (x) => Math.round(x * 100) / 100, sum = (a) => a.reduce((x, y) => x + y, 0);
   const quant = (a, q) => (a.length ? r1([...a].sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(a.length * q))]) : null);
@@ -60,7 +61,7 @@
   const panel = document.createElement("div");
   panel.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99;background:#151c24;color:#e8edf2;font:15px/1.4 system-ui,sans-serif;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #3a4754;pointer-events:auto;box-sizing:border-box";
   const say = (text) => {
-    if (!panel.firstChild) panel.innerHTML = '<b></b><div style="height:6px;background:#263240;border-radius:3px;margin:8px 0"><i style="display:block;height:6px;border-radius:3px;background:#5fb3a1"></i></div><small>Environ ' + (tried ? 10 : 2) + ' minutes. Touchez l\'écran de temps en temps pour qu\'il ne s\'éteigne pas, et restez sur cette page.</small>';
+    if (!panel.firstChild) panel.innerHTML = '<b></b><div style="height:6px;background:#263240;border-radius:3px;margin:8px 0"><i style="display:block;height:6px;border-radius:3px;background:#5fb3a1"></i></div><small>Environ ' + (tried ? 5 : 2) + ' minutes. Touchez l\'écran de temps en temps pour qu\'il ne s\'éteigne pas, et restez sur cette page.</small>';
     panel.querySelector("b").textContent = text;
     panel.querySelector("i").style.width = Math.min(100, (run.numero / STEPS) * 100) + "%";
   };
@@ -793,20 +794,23 @@
     return out.filter((s) => s.hidden).length;
   }
   async function triedRun() {
-    const R = run.essais, names = Object.keys(SWITCHES).filter(isSwitch);
+    const only = ONLY && decodeURIComponent(ONLY.slice(10)).split(",");
+    const R = run.essais, names = Object.keys(SWITCHES).filter((n) => isSwitch(n) && (!only || only.includes(n)));
     R.presents = names;
     R.absents = Object.keys(SWITCHES).filter((n) => !isSwitch(n));
     const here = (key) => names.filter((n) => SWITCHES[n].at.includes(key));
-    STEPS = 5 + sum(names.map((n) => SWITCHES[n].at.length));
+    const more = here("beaucoup").length + here("masques").length + here("estompe").length > 0;
+    STEPS = (more ? 5 : 3) + sum(names.map((n) => SWITCHES[n].at.length));
     const all = async (key, label) => {
       for (const n of here(key)) await step(`essai ${n} : ${label}`, async () => ((R[key] ??= {})[n] = await trial(n)));
     };
     await step("ouverture des muscles", () => open("muscular"), true);
     await all("muscles", "os et muscles");
+    if (!more) return;
     whole();
     await step("ouverture des autres couches", async () => { for (const k of OTHERS) await open(k); }, true);
     await all("beaucoup", "sept couches");
-    try {
+    if (here("masques").length) try {
       await step("muscles superficiels masqués", async () => (R.nbMasques = await peel()), true);
       await all("masques", "sept couches, muscles superficiels masqués");
     } finally {
@@ -868,7 +872,7 @@
   function summaryTrials(put, num) {
     const E = run.essais;
     if (!E?.presents) return;
-    put("Réglages essayés", E.presents.join(", ") || "aucun");
+    put("Réglages essayés", (E.presents.join(", ") || "aucun") + (ONLY ? " (choisis par &seulement)" : ""));
     put("Réglages absents", E.absents.join(", ") || "aucun");
     put("Muscles superficiels masqués", E.nbMasques);
     put("Lecture", "moyenne (du plus petit au plus grand) ; GAIN ou PERTE seulement si l'écart dépasse le bruit, à 95 % : sur vingt lignes, une peut encore être un hasard");
