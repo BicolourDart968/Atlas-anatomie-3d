@@ -437,6 +437,8 @@ var FX = {
     lect: isTouch,
     // In motion, the transparent veils (fascias, faded layers) in one pass instead of two (see Veils).
     voile: isTouch,
+    // A pinch does not wait for raycast trees: the zoom focus tests the triangles itself, after the next frame (see "Zoom focus without trees").
+    pince: isTouch,
   },
   FXU = {
     l: {
@@ -3979,20 +3981,95 @@ function zFocus(x, y, f) {
   let r = canvas.getBoundingClientRect();
   pointerNdc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
   raycaster.setFromCamera(pointerNdc, camera);
+  let point = FX.pince ? focusPoint(ms) : firstHit(ms)?.point;
+  if (!point) return;
+  let w = camera.getWorldDirection(new Vector3()),
+    d = point.clone().sub(camera.position).dot(w);
+  if (d > controls.minDistance * 1.5) controls.target.copy(camera.position).addScaledVector(w, d);
+}
+// The first point of the meshes along the ray of raycaster, on the kept side of the clipping planes.
+function firstHit(meshes) {
   let cp = renderer.clippingPlanes;
   raycaster.firstHitOnly = !cp.length;
-  let h = raycaster.intersectObjects(ms, false).find((q) => cp.every((p) => p.distanceToPoint(q.point) >= 0));
+  let h = raycaster.intersectObjects(meshes, false).find((q) => cp.every((p) => p.distanceToPoint(q.point) >= 0));
   raycaster.firstHitOnly = false;
-  if (!h) return;
-  let w = camera.getWorldDirection(new Vector3()),
-    d = h.point.clone().sub(camera.position).dot(w);
-  if (d > controls.minDistance * 1.5) controls.target.copy(camera.position).addScaledVector(w, d);
+  return h;
+}
+// ---- Zoom focus without trees (FX.pince). firstHit builds the raycast tree of every mesh whose box the ray enters that has none yet: half a
+// second of frozen page under the second finger of a pinch, just after layers were opened. Here the meshes are taken in the order the ray
+// enters their box and the search stops at the first box that begins behind the nearest hit; without a tree, their triangles are tested one by
+// one (a few structures, not the whole body). The same point as firstHit, and no tree is made.
+function focusPoint(meshes) {
+  let ray = raycaster.ray,
+    cp = renderer.clippingPlanes,
+    p = new Vector3(),
+    list = [];
+  for (let m of meshes) {
+    let box = m.geometry.boundingBox;
+    if (box.containsPoint(ray.origin)) list.push([0, m]);
+    else if (ray.intersectBox(box, p)) list.push([ray.origin.distanceTo(p), m]);
+  }
+  list.sort((a, b) => a[0] - b[0]);
+  let { x: ox, y: oy, z: oz } = ray.origin,
+    { x: dx, y: dy, z: dz } = ray.direction,
+    best = Infinity;
+  for (let [near, m] of list) {
+    if (near >= best) break;
+    let g = m.geometry;
+    if (g.boundsTree) {
+      let h = firstHit([m]);
+      if (h && h.distance < best) best = h.distance;
+      continue;
+    }
+    // Möller–Trumbore.
+    let v = g.attributes.position.array,
+      I = g.index.array,
+      one = m.material.side === FrontSide;
+    for (let k = 0; k < I.length; k += 3) {
+      let a = I[k] * 3,
+        b = I[k + 1] * 3,
+        c = I[k + 2] * 3,
+        ux = v[b] - v[a],
+        uy = v[b + 1] - v[a + 1],
+        uz = v[b + 2] - v[a + 2],
+        wx = v[c] - v[a],
+        wy = v[c + 1] - v[a + 1],
+        wz = v[c + 2] - v[a + 2],
+        px = dy * wz - dz * wy,
+        py = dz * wx - dx * wz,
+        pz = dx * wy - dy * wx,
+        det = ux * px + uy * py + uz * pz;
+      if (one ? det <= 0 : det === 0) continue;
+      let sx = ox - v[a],
+        sy = oy - v[a + 1],
+        sz = oz - v[a + 2],
+        s = (sx * px + sy * py + sz * pz) / det;
+      if (s < 0 || s > 1) continue;
+      let qx = sy * uz - sz * uy,
+        qy = sz * ux - sx * uz,
+        qz = sx * uy - sy * ux,
+        t = (dx * qx + dy * qy + dz * qz) / det;
+      if (t < 0 || s + t > 1) continue;
+      let far = (wx * qx + wy * qy + wz * qz) / det;
+      if (far < 0 || far >= best) continue;
+      if (cp.length) {
+        ray.at(far, p);
+        if (!cp.every((plane) => plane.distanceToPoint(p) >= 0)) continue;
+      }
+      best = far;
+    }
+  }
+  return best < Infinity ? ray.at(best, p) : null;
 }
 var zPtr = new Map();
 canvas.addEventListener("pointerdown", (e) => {
   if (e.pointerType !== "mouse" && (zPtr.set(e.pointerId, [e.clientX, e.clientY]), zPtr.size === 2)) {
-    let [a, b] = [...zPtr.values()];
-    zFocus((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, true);
+    let [a, b] = [...zPtr.values()],
+      x = (a[0] + b[0]) / 2, // the fingers as they were put down
+      y = (a[1] + b[1]) / 2;
+    // With FX.pince, after the frame that follows, not under the finger.
+    if (FX.pince) requestAnimationFrame(() => setTimeout(() => zFocus(x, y, true)));
+    else zFocus(x, y, true);
   }
 });
 canvas.addEventListener("pointermove", (e) => {
