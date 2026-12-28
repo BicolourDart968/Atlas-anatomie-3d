@@ -163,7 +163,7 @@ def auditer(G, cote, J, nerfs_ids, filtre=None):
                 else: vu[K] |= X.fenetre(g.get('ou'), P[K], f[K])
             except KeyError as e: ok, mes = False, str(e)
             note(g['t'], ok, mes, g.get('src', ''), g['txt'], True, g.get('limite', ''))
-        if not r.get('libre'): note('couvert', vu[L.tronc].mean() >= .8, '%d %% du tronc' % (100 * vu[L.tronc].mean()))
+        note('couvert', vu[L.tronc].mean() >= .8, '%d %% du tronc' % (100 * vu[L.tronc].mean()))
     return res
 
 def appliquer(G, D):
