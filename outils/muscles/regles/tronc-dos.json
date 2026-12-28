@@ -1,0 +1,7946 @@
+{
+ "_note": "Règles du tronc et du dos. Identifiants croisés : « Rotatores » = multifides, « Multifidus … » = rotateurs, « Spinalis capitis muscle » = semi-épineux de la tête.",
+ "External abdominal oblique muscle": {
+  "nom": "Muscle oblique externe de l'abdomen",
+  "origine": [
+   {
+    "a": "Fifth rib",
+    "zone": [
+     [
+      "face",
+      "lat",
+      75
+     ]
+    ],
+    "src": "fiche",
+    "txt": "face externe, côte 5"
+   },
+   {
+    "a": "Sixth rib",
+    "zone": [
+     [
+      "face",
+      "lat",
+      75
+     ]
+    ],
+    "src": "fiche",
+    "txt": "face externe, côte 6"
+   },
+   {
+    "a": "Seventh rib",
+    "zone": [
+     [
+      "face",
+      "lat",
+      75
+     ]
+    ],
+    "src": "fiche",
+    "txt": "face externe, côte 7"
+   },
+   {
+    "a": "Eighth rib",
+    "zone": [
+     [
+      "face",
+      "lat",
+      75
+     ]
+    ],
+    "src": "fiche",
+    "txt": "face externe, côte 8"
+   },
+   {
+    "a": "Ninth rib",
+    "zone": [
+     [
+      "face",
+      "lat",
+      75
+     ]
+    ],
+    "src": "fiche",
+    "txt": "face externe, côte 9"
+   },
+   {
+    "a": "Tenth rib",
+    "zone": [
+     [
+      "face",
+      "lat",
+      75
+     ]
+    ],
+    "src": "fiche",
+    "txt": "face externe, côte 10"
+   },
+   {
+    "a": "Eleventh rib",
+    "zone": [
+     [
+      "face",
+      "lat",
+      75
+     ]
+    ],
+    "src": "fiche",
+    "txt": "face externe, côte 11"
+   },
+   {
+    "a": "Twelfth rib",
+    "zone": [
+     [
+      "face",
+      "lat",
+      75
+     ]
+    ],
+    "src": "fiche",
+    "txt": "face externe, côte 12"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Hip bone",
+    "src": "fiche",
+    "txt": "moitié antérieure de la lèvre externe de la crête iliaque",
+    "zone": [
+     [
+      "sup",
+      0,
+      0.32
+     ],
+     [
+      "ant",
+      0,
+      0.5
+     ],
+     [
+      "face",
+      "sup+lat",
+      65
+     ]
+    ]
+   },
+   {
+    "a": "Linea alba",
+    "src": "fiche",
+    "txt": "ligne blanche"
+   },
+   {
+    "a": "Hip bone",
+    "src": "fiche",
+    "txt": "tubercule pubien",
+    "zone": [
+     [
+      "pres",
+      "Pubic tubercle",
+      12
+     ]
+    ]
+   }
+  ],
+  "fusion": [
+   "Serratus anterior muscle",
+   "Internal abdominal oblique muscle"
+  ],
+  "fusion_src": "digitations engrenées avec celles du dentelé antérieur (fiche) ; aponévroses de l'oblique externe et du feuillet antérieur de l'oblique interne soudées devant le droit (Gray, de mémoire). L'ordre des deux obliques est contrôlé par la règle « sur ».",
+  "volume": [
+   100,
+   320
+  ],
+  "volume_src": "de mémoire : 5 à 10 mm d'épaisseur charnue chez l'adulte, aponévrose comprise ; bornes larges",
+  "regles": [
+   {
+    "t": "sur",
+    "avec": "Internal abdominal oblique muscle",
+    "k": "ant+lat",
+    "src": "fiche",
+    "txt": "le plus superficiel des muscles larges : en dehors et en avant de l'oblique interne"
+   },
+   {
+    "t": "sur",
+    "avec": "Transversus abdominis muscle",
+    "k": "ant+lat",
+    "ou": {
+     "niv": "Vertebra L3"
+    },
+    "src": "fiche",
+    "txt": "superficiel au transverse"
+   },
+   {
+    "t": "sur",
+    "avec": "Rectus abdominis muscle",
+    "k": "ant",
+    "src": "fiche",
+    "txt": "son aponévrose passe toujours devant le droit de l'abdomen"
+   },
+   {
+    "t": "sur",
+    "avec": "External intercostal muscles",
+    "k": "lat",
+    "src": "Gray, de mémoire",
+    "txt": "recouvre en dehors les dernières côtes et leurs intercostaux externes"
+   },
+   {
+    "t": "longe",
+    "avec": "Inguinal ligament",
+    "d": 5,
+    "axe": "lat",
+    "ou": [
+     {
+      "dela": {
+       "repere": "Pubic tubercle",
+       "dans": "Hip bone"
+      },
+      "vers": "lat"
+     },
+     {
+      "dela": {
+       "repere": "Anterior superior iliac spine",
+       "dans": "Hip bone"
+      },
+      "vers": "med"
+     },
+     {
+      "dela": {
+       "repere": "Anterior superior iliac spine",
+       "dans": "Hip bone"
+      },
+      "vers": "inf"
+     },
+     {
+      "pres": "Inguinal ligament",
+      "d": 40
+     }
+    ],
+    "src": "fiche",
+    "txt": "son bord inférieur forme le ligament inguinal, de l'épine iliaque antéro-supérieure au tubercule pubien"
+   }
+  ]
+ },
+ "Internal abdominal oblique muscle": {
+  "nom": "Muscle oblique interne de l'abdomen",
+  "origine": [
+   {
+    "a": "Hip bone",
+    "src": "fiche",
+    "txt": "deux tiers antérieurs de la ligne intermédiaire de la crête iliaque",
+    "zone": [
+     [
+      "sup",
+      0,
+      0.32
+     ],
+     [
+      "ant",
+      0,
+      0.66
+     ],
+     [
+      "face",
+      "sup",
+      65
+     ]
+    ]
+   },
+   {
+    "a": "Inguinal ligament",
+    "src": "fiche",
+    "txt": "partie latérale du ligament inguinal"
+   },
+   {
+    "a": "Posterior layer of thoracolumbar fascia",
+    "src": "fiche",
+    "txt": "fascia thoraco-lombaire",
+    "d": 5
+   }
+  ],
+  "fin": [
+   {
+    "a": "Tenth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord inférieur, côte 10"
+   },
+   {
+    "a": "Eleventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord inférieur, côte 11"
+   },
+   {
+    "a": "Twelfth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord inférieur, côte 12"
+   },
+   {
+    "a": "Linea alba",
+    "src": "fiche",
+    "txt": "ligne blanche"
+   },
+   {
+    "a": "Hip bone",
+    "src": "fiche",
+    "txt": "crête pubienne, par le tendon conjoint",
+    "zone": [
+     [
+      "pres",
+      "Pubic crest",
+      18
+     ]
+    ]
+   }
+  ],
+  "fusion": [
+   "External abdominal oblique muscle",
+   "Transversus abdominis muscle"
+  ],
+  "fusion_src": "aponévroses soudées : avec l'oblique externe devant le droit, avec le transverse dans le tendon conjoint et le feuillet postérieur de la gaine (fiche, Gray de mémoire)",
+  "volume": [
+   70,
+   260
+  ],
+  "volume_src": "de mémoire, bornes larges",
+  "regles": [
+   {
+    "t": "sous",
+    "avec": "External abdominal oblique muscle",
+    "k": "ant+lat",
+    "src": "fiche",
+    "txt": "sous l'oblique externe"
+   },
+   {
+    "t": "sur",
+    "avec": "Transversus abdominis muscle",
+    "k": "ant+lat",
+    "ou": {
+     "niv": "Vertebra L3"
+    },
+    "src": "fiche",
+    "txt": "superficiel au transverse"
+   },
+   {
+    "t": "sur",
+    "avec": "Rectus abdominis muscle",
+    "k": "ant",
+    "ou": [
+     "Hip bone",
+     0.35,
+     0.75
+    ],
+    "src": "fiche",
+    "txt": "sous la ligne arquée, toute son aponévrose passe devant le droit"
+   },
+   {
+    "t": "insere",
+    "a": "Hip bone",
+    "zone": [
+     [
+      "sup",
+      0,
+      0.32
+     ],
+     [
+      "ant",
+      0,
+      0.66
+     ],
+     [
+      "face",
+      "sup",
+      65
+     ]
+    ],
+    "d": 6,
+    "min": 0.5,
+    "src": "fiche",
+    "txt": "origine étalée sur les deux tiers antérieurs de la crête iliaque"
+   }
+  ]
+ },
+ "Transversus abdominis muscle": {
+  "nom": "Muscle transverse de l'abdomen",
+  "origine": [
+   {
+    "a": "Costal cartilage of seventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, cartilage costal 7"
+   },
+   {
+    "a": "Costal cartilage of eighth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, cartilage costal 8"
+   },
+   {
+    "a": "Costal cartilage of ninth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, cartilage costal 9"
+   },
+   {
+    "a": "Costal cartilage of tenth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, cartilage costal 10"
+   },
+   {
+    "a": "Eleventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "extrémité, côte 11"
+   },
+   {
+    "a": "Twelfth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "extrémité, côte 12"
+   },
+   {
+    "a": "Middle layer of thoracolumbar fascia",
+    "src": "fiche",
+    "txt": "fascia thoraco-lombaire",
+    "d": 5
+   },
+   {
+    "a": "Hip bone",
+    "src": "fiche",
+    "txt": "deux tiers antérieurs de la lèvre interne de la crête iliaque",
+    "zone": [
+     [
+      "sup",
+      0,
+      0.32
+     ],
+     [
+      "ant",
+      0,
+      0.66
+     ],
+     [
+      "face",
+      "sup+med",
+      65
+     ]
+    ]
+   },
+   {
+    "a": "Inguinal ligament",
+    "src": "fiche",
+    "txt": "tiers latéral du ligament inguinal"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Linea alba",
+    "src": "fiche",
+    "txt": "ligne blanche"
+   },
+   {
+    "a": "Hip bone",
+    "src": "fiche",
+    "txt": "crête pubienne, par le tendon conjoint",
+    "zone": [
+     [
+      "pres",
+      "Pubic crest",
+      18
+     ]
+    ]
+   }
+  ],
+  "fusion": [
+   "Internal abdominal oblique muscle",
+   "Diaphragm",
+   "Transversus thoracis muscle"
+  ],
+  "fusion_src": "tendon conjoint avec l'oblique interne ; digitations engrenées avec celles du diaphragme sur les six derniers cartilages ; continu en haut avec le transverse du thorax (fiche, Gray de mémoire)",
+  "volume": [
+   50,
+   220
+  ],
+  "volume_src": "de mémoire : le plus mince des trois muscles larges (3 à 5 mm), moins volumineux que l'oblique externe",
+  "regles": [
+   {
+    "t": "sous",
+    "avec": "Internal abdominal oblique muscle",
+    "k": "ant+lat",
+    "ou": {
+     "niv": "Vertebra L3"
+    },
+    "src": "fiche",
+    "txt": "sous l'oblique interne"
+   },
+   {
+    "t": "sous",
+    "avec": "External abdominal oblique muscle",
+    "k": "ant+lat",
+    "ou": {
+     "niv": "Vertebra L3"
+    },
+    "src": "fiche",
+    "txt": "le plus profond des muscles larges"
+   },
+   {
+    "t": "sous",
+    "avec": "Rectus abdominis muscle",
+    "k": "ant",
+    "ou": {
+     "niv": "Vertebra L3"
+    },
+    "src": "fiche",
+    "txt": "au-dessus de la ligne arquée, son aponévrose passe derrière le droit"
+   },
+   {
+    "t": "sur",
+    "avec": "Rectus abdominis muscle",
+    "k": "ant",
+    "ou": [
+     "Hip bone",
+     0.35,
+     0.75
+    ],
+    "src": "fiche",
+    "txt": "sous la ligne arquée, son aponévrose passe devant le droit"
+   },
+   {
+    "t": "bout",
+    "vers": "sup",
+    "a": "Costal cartilage of tenth rib",
+    "d": 30,
+    "ou": {
+     "dela": {
+      "centre": "Costal cartilage of tenth rib"
+     },
+     "vers": "post"
+    },
+    "src": "Gray, de mémoire",
+    "txt": "en arrière du 10e cartilage il s'attache aux cartilages costaux et aux deux dernières côtes : il ne remonte pas à la face interne du thorax, tapissée là par le diaphragme"
+   }
+  ]
+ },
+ "Rectus abdominis muscle": {
+  "nom": "Muscle droit de l'abdomen",
+  "origine": [
+   {
+    "a": "Hip bone",
+    "src": "fiche",
+    "txt": "crête pubienne",
+    "zone": [
+     [
+      "pres",
+      "Pubic crest",
+      20
+     ]
+    ]
+   },
+   {
+    "a": "Hip bone",
+    "src": "fiche",
+    "txt": "devant de la symphyse pubienne",
+    "zone": [
+     [
+      "med",
+      0,
+      0.12
+     ],
+     [
+      "f",
+      0.6,
+      0.95
+     ]
+    ]
+   }
+  ],
+  "fin": [
+   {
+    "a": "Costal cartilage of fifth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face antérieure, cartilage costal 5"
+   },
+   {
+    "a": "Costal cartilage of sixth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face antérieure, cartilage costal 6"
+   },
+   {
+    "a": "Costal cartilage of seventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face antérieure, cartilage costal 7"
+   },
+   {
+    "a": "Xiphoid process",
+    "src": "fiche",
+    "txt": "processus xiphoïde",
+    "d": 4
+   }
+  ],
+  "volume": [
+   100,
+   300
+  ],
+  "volume_src": "de mémoire, bornes larges",
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Linea alba",
+    "k": "lat",
+    "src": "fiche",
+    "txt": "latéral à la ligne blanche"
+   },
+   {
+    "t": "sous",
+    "avec": "External abdominal oblique muscle",
+    "k": "ant",
+    "src": "fiche",
+    "txt": "derrière l'aponévrose de l'oblique externe"
+   },
+   {
+    "t": "sur",
+    "avec": "Transversus abdominis muscle",
+    "k": "ant",
+    "ou": {
+     "niv": "Vertebra L3"
+    },
+    "src": "fiche",
+    "txt": "au-dessus de la ligne arquée, devant l'aponévrose du transverse"
+   },
+   {
+    "t": "sous",
+    "avec": "Pyramidalis muscle",
+    "k": "ant",
+    "src": "fiche",
+    "txt": "derrière le pyramidal"
+   },
+   {
+    "t": "longe",
+    "avec": "Linea alba",
+    "d": 5,
+    "ou": [
+     "Hip bone",
+     -0.5,
+     0.6
+    ],
+    "src": "fiche",
+    "txt": "les deux droits ne sont séparés que par la ligne blanche"
+   }
+  ]
+ },
+ "Pyramidalis muscle": {
+  "nom": "Muscle pyramidal de l'abdomen",
+  "origine": [
+   {
+    "a": "Hip bone",
+    "src": "fiche",
+    "txt": "face antérieure du pubis",
+    "zone": [
+     [
+      "pres",
+      "Pubic crest",
+      25
+     ],
+     [
+      "face",
+      "ant",
+      80
+     ]
+    ]
+   }
+  ],
+  "fin": [
+   {
+    "a": "Linea alba",
+    "src": "fiche",
+    "txt": "partie basse de la ligne blanche"
+   }
+  ],
+  "volume": [
+   0.5,
+   6
+  ],
+  "volume_src": "de mémoire : petit muscle inconstant",
+  "regles": [
+   {
+    "t": "sur",
+    "avec": "Rectus abdominis muscle",
+    "k": "ant",
+    "src": "fiche",
+    "txt": "devant la partie basse du droit"
+   },
+   {
+    "t": "sous",
+    "avec": "External abdominal oblique muscle",
+    "k": "ant",
+    "src": "fiche",
+    "txt": "sous l'aponévrose de l'oblique externe, dans la gaine du droit"
+   },
+   {
+    "t": "cote",
+    "avec": "Linea alba",
+    "k": "lat",
+    "src": "fiche",
+    "txt": "latéral à la ligne blanche"
+   },
+   {
+    "t": "etendue",
+    "sur": "Linea alba",
+    "debut": [
+     0.6,
+     0.95
+    ],
+    "fin": [
+     0.93,
+     1.03
+    ],
+    "src": "Gray, de mémoire",
+    "txt": "du pubis à mi-chemin de l'ombilic au plus"
+   }
+  ]
+ },
+ "Quadratus lumborum muscle": {
+  "nom": "Muscle carré des lombes",
+  "origine": [
+   {
+    "a": "Hip bone",
+    "src": "fiche",
+    "txt": "crête iliaque, lèvre interne, partie postérieure",
+    "zone": [
+     [
+      "sup",
+      0,
+      0.32
+     ],
+     [
+      "ant",
+      0.45,
+      1
+     ],
+     [
+      "face",
+      "sup+med",
+      75
+     ]
+    ]
+   }
+  ],
+  "fin": [
+   {
+    "a": "Twelfth rib",
+    "src": "fiche",
+    "txt": "bord inférieur de la 12e côte"
+   },
+   {
+    "a": "Vertebra L1",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de L1"
+   },
+   {
+    "a": "Vertebra L2",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de L2"
+   },
+   {
+    "a": "Vertebra L3",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de L3"
+   },
+   {
+    "a": "Vertebra L4",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de L4"
+   }
+  ],
+  "volume": [
+   35,
+   110
+  ],
+  "volume_src": "de mémoire",
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Psoas major",
+    "k": "lat+post",
+    "ou": [
+     "Vertebra L3",
+     -1,
+     2,
+     "sup"
+    ],
+    "src": "fiche",
+    "txt": "latéral au grand psoas, et en arrière de lui (derrière le rein)"
+   },
+   {
+    "t": "sous",
+    "avec": "Longissimus thoracis muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en avant du longissimus"
+   },
+   {
+    "t": "sous",
+    "avec": "Iliocostalis lumborum muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en avant de l'iliocostal des lombes, dont le sépare le feuillet moyen du fascia thoraco-lombaire"
+   },
+   {
+    "t": "cote",
+    "avec": "Multifidus lumborum muscle",
+    "k": "lat",
+    "src": "Gray, de mémoire",
+    "txt": "latéral aux muscles transversaires-épineux"
+   }
+  ]
+ },
+ "External intercostal muscles": {
+  "nom": "Muscles intercostaux externes",
+  "origine": [
+   {
+    "a": "First rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord inférieur, côte 1"
+   },
+   {
+    "a": "Second rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord inférieur, côte 2"
+   },
+   {
+    "a": "Third rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord inférieur, côte 3"
+   },
+   {
+    "a": "Fourth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord inférieur, côte 4"
+   },
+   {
+    "a": "Fifth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord inférieur, côte 5"
+   },
+   {
+    "a": "Sixth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord inférieur, côte 6"
+   },
+   {
+    "a": "Seventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord inférieur, côte 7"
+   },
+   {
+    "a": "Eighth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord inférieur, côte 8"
+   },
+   {
+    "a": "Ninth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord inférieur, côte 9"
+   },
+   {
+    "a": "Tenth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord inférieur, côte 10"
+   },
+   {
+    "a": "Eleventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord inférieur, côte 11"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Second rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 2"
+   },
+   {
+    "a": "Third rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 3"
+   },
+   {
+    "a": "Fourth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 4"
+   },
+   {
+    "a": "Fifth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 5"
+   },
+   {
+    "a": "Sixth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 6"
+   },
+   {
+    "a": "Seventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 7"
+   },
+   {
+    "a": "Eighth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 8"
+   },
+   {
+    "a": "Ninth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 9"
+   },
+   {
+    "a": "Tenth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 10"
+   },
+   {
+    "a": "Eleventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 11"
+   },
+   {
+    "a": "Twelfth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 12"
+   }
+  ],
+  "pieces": 11,
+  "fusion": [
+   "Levatores breves costarum",
+   "Levatores longi costarum"
+  ],
+  "fusion_src": "les élévateurs des côtes se continuent en dehors avec les intercostaux externes (Gray, de mémoire)",
+  "regles": [
+   {
+    "t": "sur",
+    "avec": "Internal intercostal muscles",
+    "k": "lat",
+    "src": "fiche",
+    "txt": "couche superficielle : en dehors des intercostaux internes"
+   },
+   {
+    "t": "sous",
+    "avec": "Serratus anterior muscle",
+    "k": "lat",
+    "src": "Gray, de mémoire",
+    "txt": "sous le dentelé antérieur"
+   },
+   {
+    "t": "loin",
+    "avec": "Body of sternum",
+    "d": 20,
+    "src": "fiche",
+    "txt": "remplacés près du sternum par la membrane intercostale externe : fibres arrêtées à la jonction chondro-costale"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "os": "Sixth rib",
+     "zone": [
+      [
+       "pres",
+       "Tubercle of rib",
+       15
+      ]
+     ]
+    },
+    "d": 5,
+    "src": "Gray, de mémoire",
+    "txt": "commencent en arrière aux tubercules costaux"
+   }
+  ]
+ },
+ "Internal intercostal muscles": {
+  "nom": "Muscles intercostaux internes",
+  "origine": [
+   {
+    "a": "First rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "sillon costal, côte 1"
+   },
+   {
+    "a": "Second rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "sillon costal, côte 2"
+   },
+   {
+    "a": "Third rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "sillon costal, côte 3"
+   },
+   {
+    "a": "Fourth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "sillon costal, côte 4"
+   },
+   {
+    "a": "Fifth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "sillon costal, côte 5"
+   },
+   {
+    "a": "Sixth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "sillon costal, côte 6"
+   },
+   {
+    "a": "Seventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "sillon costal, côte 7"
+   },
+   {
+    "a": "Eighth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "sillon costal, côte 8"
+   },
+   {
+    "a": "Ninth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "sillon costal, côte 9"
+   },
+   {
+    "a": "Tenth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "sillon costal, côte 10"
+   },
+   {
+    "a": "Eleventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "sillon costal, côte 11"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Second rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 2"
+   },
+   {
+    "a": "Third rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 3"
+   },
+   {
+    "a": "Fourth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 4"
+   },
+   {
+    "a": "Fifth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 5"
+   },
+   {
+    "a": "Sixth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 6"
+   },
+   {
+    "a": "Seventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 7"
+   },
+   {
+    "a": "Eighth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 8"
+   },
+   {
+    "a": "Ninth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 9"
+   },
+   {
+    "a": "Tenth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 10"
+   },
+   {
+    "a": "Eleventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 11"
+   },
+   {
+    "a": "Twelfth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "bord supérieur, côte 12"
+   }
+  ],
+  "pieces": 11,
+  "regles": [
+   {
+    "t": "sous",
+    "avec": "External intercostal muscles",
+    "k": "lat",
+    "src": "fiche",
+    "txt": "sous les intercostaux externes"
+   },
+   {
+    "t": "sur",
+    "avec": "Innermost intercostal muscles",
+    "k": "lat",
+    "src": "fiche",
+    "txt": "en dehors des intimes, dont les sépare le pédicule intercostal"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "os": "Body of sternum"
+    },
+    "d": 4,
+    "src": "fiche",
+    "txt": "occupent l'espace jusqu'au sternum"
+   },
+   {
+    "t": "loin",
+    "avec": [
+     "Vertebra T4",
+     "Vertebra T5",
+     "Vertebra T6",
+     "Vertebra T7",
+     "Vertebra T8",
+     "Vertebra T9"
+    ],
+    "d": 15,
+    "src": "Gray, de mémoire",
+    "txt": "s'arrêtent en arrière à l'angle des côtes, prolongés par la membrane intercostale interne"
+   }
+  ]
+ },
+ "Innermost intercostal muscles": {
+  "nom": "Muscles intercostaux intimes",
+  "origine": [
+   {
+    "a": "Third rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 3"
+   },
+   {
+    "a": "Fourth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 4"
+   },
+   {
+    "a": "Fifth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 5"
+   },
+   {
+    "a": "Sixth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 6"
+   },
+   {
+    "a": "Seventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 7"
+   },
+   {
+    "a": "Eighth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 8"
+   },
+   {
+    "a": "Ninth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 9"
+   },
+   {
+    "a": "Tenth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 10"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Fourth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 4"
+   },
+   {
+    "a": "Fifth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 5"
+   },
+   {
+    "a": "Sixth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 6"
+   },
+   {
+    "a": "Seventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 7"
+   },
+   {
+    "a": "Eighth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 8"
+   },
+   {
+    "a": "Ninth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 9"
+   },
+   {
+    "a": "Tenth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 10"
+   },
+   {
+    "a": "Eleventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 11"
+   }
+  ],
+  "pieces": 9,
+  "pieces_src": "absents ou à peine formés dans les espaces les plus hauts (Gray, de mémoire) : neuf espaces suffisent",
+  "regles": [
+   {
+    "t": "sous",
+    "avec": "Internal intercostal muscles",
+    "k": "lat",
+    "src": "fiche",
+    "txt": "couche la plus profonde"
+   },
+   {
+    "t": "sous",
+    "avec": "External intercostal muscles",
+    "k": "lat",
+    "src": "fiche",
+    "txt": "sous les intercostaux externes"
+   },
+   {
+    "t": "loin",
+    "avec": "Body of sternum",
+    "d": 20,
+    "src": "fiche",
+    "txt": "partie moyenne des espaces : ils ne vont pas jusqu'au sternum"
+   }
+  ]
+ },
+ "Transversus thoracis muscle": {
+  "nom": "Muscle transverse du thorax",
+  "origine": [
+   {
+    "a": "Xiphoid process",
+    "src": "fiche",
+    "txt": "face postérieure du processus xiphoïde",
+    "zone": [
+     [
+      "face",
+      "post",
+      75
+     ]
+    ],
+    "d": 4
+   },
+   {
+    "a": "Body of sternum",
+    "src": "fiche",
+    "txt": "face postérieure du bas du sternum",
+    "zone": [
+     [
+      "f",
+      0.55,
+      1
+     ],
+     [
+      "face",
+      "post",
+      75
+     ]
+    ]
+   }
+  ],
+  "fin": [
+   {
+    "a": "Costal cartilage of second rib",
+    "zone": [
+     [
+      "face",
+      "post",
+      85
+     ]
+    ],
+    "src": "fiche",
+    "txt": "face postérieure, cartilage costal 2"
+   },
+   {
+    "a": "Costal cartilage of third rib",
+    "zone": [
+     [
+      "face",
+      "post",
+      85
+     ]
+    ],
+    "src": "fiche",
+    "txt": "face postérieure, cartilage costal 3"
+   },
+   {
+    "a": "Costal cartilage of fourth rib",
+    "zone": [
+     [
+      "face",
+      "post",
+      85
+     ]
+    ],
+    "src": "fiche",
+    "txt": "face postérieure, cartilage costal 4"
+   },
+   {
+    "a": "Costal cartilage of fifth rib",
+    "zone": [
+     [
+      "face",
+      "post",
+      85
+     ]
+    ],
+    "src": "fiche",
+    "txt": "face postérieure, cartilage costal 5"
+   },
+   {
+    "a": "Costal cartilage of sixth rib",
+    "zone": [
+     [
+      "face",
+      "post",
+      85
+     ]
+    ],
+    "src": "fiche",
+    "txt": "face postérieure, cartilage costal 6"
+   }
+  ],
+  "fusion": [
+   "Transversus abdominis muscle"
+  ],
+  "fusion_src": "ses fibres basses se continuent avec le transverse de l'abdomen (Gray, de mémoire)",
+  "volume": [
+   2,
+   20
+  ],
+  "volume_src": "de mémoire : lame mince",
+  "regles": [
+   {
+    "t": "sous",
+    "avec": "Internal intercostal muscles",
+    "k": "ant",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière des intercostaux internes et des cartilages"
+   },
+   {
+    "t": "sous",
+    "avec": "Body of sternum",
+    "k": "ant",
+    "src": "fiche",
+    "txt": "en arrière du sternum"
+   },
+   {
+    "t": "sous",
+    "avec": "Internal thoracic artery",
+    "k": "ant",
+    "src": "fiche",
+    "txt": "les vaisseaux thoraciques internes passent devant lui"
+   }
+  ]
+ },
+ "Diaphragm": {
+  "nom": "Diaphragme",
+  "origine": [
+   {
+    "a": "Xiphoid process",
+    "src": "fiche",
+    "txt": "processus xiphoïde (fibres sternales)",
+    "zone": [
+     [
+      "face",
+      "post",
+      80
+     ]
+    ],
+    "d": 4
+   },
+   {
+    "a": "Costal cartilage of seventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, cartilage costal 7"
+   },
+   {
+    "a": "Costal cartilage of eighth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, cartilage costal 8"
+   },
+   {
+    "a": "Costal cartilage of ninth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, cartilage costal 9"
+   },
+   {
+    "a": "Costal cartilage of tenth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, cartilage costal 10"
+   },
+   {
+    "a": "Eleventh rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 11"
+   },
+   {
+    "a": "Twelfth rib",
+    "zone": null,
+    "src": "fiche",
+    "txt": "face interne, côte 12"
+   },
+   {
+    "a": "Vertebra L1",
+    "zone": [
+     [
+      "ant",
+      0,
+      0.45
+     ],
+     [
+      "lat",
+      0,
+      0.5
+     ]
+    ],
+    "src": "fiche",
+    "txt": "pilier : face antéro-latérale du corps de L1"
+   },
+   {
+    "a": "Vertebra L2",
+    "zone": [
+     [
+      "ant",
+      0,
+      0.45
+     ],
+     [
+      "lat",
+      0,
+      0.5
+     ]
+    ],
+    "src": "fiche",
+    "txt": "pilier : face antéro-latérale du corps de L2"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Vertebra T12",
+    "src": "Gray, de mémoire",
+    "txt": "ligaments arqués et centre tendineux : la terminaison est au centre du muscle lui-même ; contrôlée ici par le bord antérieur du hiatus aortique, devant T12",
+    "d": 15
+   }
+  ],
+  "fusion": [
+   "Transversus abdominis muscle"
+  ],
+  "fusion_src": "digitations engrenées avec celles du transverse sur les six derniers cartilages costaux (Gray, de mémoire)",
+  "volume": [
+   150,
+   450
+  ],
+  "volume_src": "de mémoire : 2 à 4 mm d'épaisseur, environ 250 à 300 g",
+  "regles": [
+   {
+    "t": "passe",
+    "par": {
+     "os": "Inferior vena cava (thoracic part)",
+     "zone": [
+      {
+       "niv": "Vertebra T8",
+       "m": -8
+      }
+     ]
+    },
+    "d": 8,
+    "src": "fiche",
+    "txt": "foramen de la veine cave au niveau de T8 (disque T8-T9)"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "os": "Oesophagus",
+     "zone": [
+      {
+       "niv": "Vertebra T10"
+      }
+     ]
+    },
+    "d": 6,
+    "src": "fiche",
+    "txt": "hiatus œsophagien au niveau de T10"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "os": "Abdominal aorta",
+     "zone": [
+      {
+       "niv": "Vertebra T12"
+      }
+     ]
+    },
+    "d": 8,
+    "src": "fiche",
+    "txt": "hiatus aortique au niveau de T12"
+   },
+   {
+    "t": "loin",
+    "avec": "Oesophagus",
+    "d": 0.5,
+    "src": "fiche",
+    "txt": "l'œsophage passe dans un orifice : la surface du muscle ne le coupe pas"
+   },
+   {
+    "t": "loin",
+    "avec": [
+     "Thoracic aorta",
+     "Abdominal aorta"
+    ],
+    "d": 0.5,
+    "src": "fiche",
+    "txt": "l'aorte passe derrière le muscle, entre les piliers : elle n'est pas coupée"
+   },
+   {
+    "t": "loin",
+    "avec": [
+     "Inferior vena cava (thoracic part)",
+     "Inferior vena cava (abdominal part)"
+    ],
+    "d": 0.5,
+    "src": "fiche",
+    "txt": "la veine cave passe dans un orifice du centre tendineux : elle n'est pas coupée"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "os": "Vertebra L3",
+     "zone": [
+      [
+       "ant",
+       0,
+       0.45
+      ],
+      [
+       "lat",
+       0,
+       0.5
+      ]
+     ]
+    },
+    "d": 4,
+    "seul": "r",
+    "src": "Gray, de mémoire",
+    "txt": "le pilier droit descend sur le corps de L3"
+   },
+   {
+    "t": "sous",
+    "avec": "Innermost intercostal muscles",
+    "k": "lat",
+    "src": "Gray, de mémoire",
+    "txt": "en dedans de la paroi thoracique, dans la zone d'apposition"
+   },
+   {
+    "t": "sous",
+    "avec": "Transversus abdominis muscle",
+    "k": "lat",
+    "src": "Gray, de mémoire",
+    "txt": "en dedans du transverse sur la paroi"
+   }
+  ]
+ },
+ "Levatores breves costarum": {
+  "nom": "Courts élévateurs des côtes",
+  "origine": [
+   {
+    "a": "Vertebra C7",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.22
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de C7"
+   },
+   {
+    "a": "Vertebra T1",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T1"
+   },
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T2"
+   },
+   {
+    "a": "Vertebra T3",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T3"
+   },
+   {
+    "a": "Vertebra T4",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T4"
+   },
+   {
+    "a": "Vertebra T5",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T5"
+   },
+   {
+    "a": "Vertebra T6",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T6"
+   },
+   {
+    "a": "Vertebra T7",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T7"
+   },
+   {
+    "a": "Vertebra T8",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T8"
+   },
+   {
+    "a": "Vertebra T9",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T9"
+   },
+   {
+    "a": "Vertebra T10",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T10"
+   },
+   {
+    "a": "Vertebra T11",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T11"
+   }
+  ],
+  "fin": [
+   {
+    "a": "First rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 1"
+   },
+   {
+    "a": "Second rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 2"
+   },
+   {
+    "a": "Third rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 3"
+   },
+   {
+    "a": "Fourth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 4"
+   },
+   {
+    "a": "Fifth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 5"
+   },
+   {
+    "a": "Sixth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 6"
+   },
+   {
+    "a": "Seventh rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 7"
+   },
+   {
+    "a": "Eighth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 8"
+   },
+   {
+    "a": "Ninth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 9"
+   },
+   {
+    "a": "Tenth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 10"
+   },
+   {
+    "a": "Eleventh rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 11"
+   },
+   {
+    "a": "Twelfth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 12"
+   }
+  ],
+  "pieces": 12,
+  "fusion": [
+   "Levatores longi costarum",
+   "External intercostal muscles"
+  ],
+  "fusion_src": "courts et longs naissent du même processus transverse ; fibres continues avec les intercostaux externes (Gray, de mémoire)",
+  "regles": [
+   {
+    "t": "sous",
+    "avec": "Longissimus thoracis muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "sous le longissimus"
+   },
+   {
+    "t": "sur",
+    "avec": "External intercostal muscles",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière des intercostaux externes, qu'ils prolongent"
+   }
+  ]
+ },
+ "Levatores longi costarum": {
+  "nom": "Longs élévateurs des côtes",
+  "origine": [
+   {
+    "a": "Vertebra T7",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T7"
+   },
+   {
+    "a": "Vertebra T8",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T8"
+   },
+   {
+    "a": "Vertebra T9",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T9"
+   },
+   {
+    "a": "Vertebra T10",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T10"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Ninth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "près de l'angle, côte 9"
+   },
+   {
+    "a": "Tenth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "près de l'angle, côte 10"
+   },
+   {
+    "a": "Eleventh rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "près de l'angle, côte 11"
+   },
+   {
+    "a": "Twelfth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "près de l'angle, côte 12"
+   }
+  ],
+  "pieces": 4,
+  "fusion": [
+   "Levatores breves costarum",
+   "External intercostal muscles"
+  ],
+  "fusion_src": "courts et longs naissent du même processus transverse ; fibres continues avec les intercostaux externes (Gray, de mémoire)",
+  "limites": {
+   "continu": "longs élévateurs dessinés à tous les étages dans le modèle, au lieu des quatre derniers"
+  },
+  "regles": [
+   {
+    "t": "sous",
+    "avec": "Longissimus thoracis muscle",
+    "k": "post",
+    "src": "fiche",
+    "txt": "sous le longissimus"
+   },
+   {
+    "t": "sous",
+    "avec": "Iliocostalis lumborum muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "sous l'iliocostal"
+   },
+   {
+    "t": "sur",
+    "avec": "External intercostal muscles",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière des intercostaux externes"
+   },
+   {
+    "t": "bout",
+    "vers": "sup",
+    "a": "Vertebra T7",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "d": 12,
+    "src": "fiche",
+    "txt": "seulement au bas du thorax : quatre faisceaux nés de T7 à T10",
+    "limite": "le modèle dessine des longs élévateurs à tous les étages depuis C7 ; un déplacement ne supprime pas des faisceaux"
+   }
+  ]
+ },
+ "Serratus posterior inferior muscle": {
+  "nom": "Muscle dentelé postéro-inférieur",
+  "origine": [
+   {
+    "a": "Vertebra T11",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T11"
+   },
+   {
+    "a": "Vertebra T12",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T12"
+   },
+   {
+    "a": "Vertebra L1",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L1"
+   },
+   {
+    "a": "Vertebra L2",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L2"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Ninth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.6
+     ]
+    ],
+    "src": "fiche",
+    "txt": "bord inférieur, en dehors de l'angle, côte 9"
+   },
+   {
+    "a": "Tenth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.6
+     ]
+    ],
+    "src": "fiche",
+    "txt": "bord inférieur, en dehors de l'angle, côte 10"
+   },
+   {
+    "a": "Eleventh rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.6
+     ]
+    ],
+    "src": "fiche",
+    "txt": "bord inférieur, en dehors de l'angle, côte 11"
+   },
+   {
+    "a": "Twelfth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.6
+     ]
+    ],
+    "src": "fiche",
+    "txt": "bord inférieur, en dehors de l'angle, côte 12"
+   }
+  ],
+  "volume": [
+   5,
+   35
+  ],
+  "volume_src": "de mémoire : lame de 2 à 3 mm, en grande partie aponévrotique",
+  "regles": [
+   {
+    "t": "sous",
+    "avec": "Latissimus dorsi muscle",
+    "k": "post",
+    "src": "fiche",
+    "txt": "sous le grand dorsal"
+   },
+   {
+    "t": "sur",
+    "avec": "Longissimus thoracis muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière du longissimus"
+   },
+   {
+    "t": "sur",
+    "avec": "Iliocostalis lumborum muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière de l'iliocostal"
+   }
+  ]
+ },
+ "Serratus posterior superior muscle": {
+  "nom": "Muscle dentelé postéro-supérieur",
+  "origine": [
+   {
+    "a": "Vertebra C7",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C7"
+   },
+   {
+    "a": "Vertebra T1",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T1"
+   },
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T2"
+   },
+   {
+    "a": "Vertebra T3",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T3"
+   },
+   {
+    "a": "Nuchal ligament",
+    "src": "fiche",
+    "txt": "ligament nuchal"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Second rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.5
+     ]
+    ],
+    "src": "fiche",
+    "txt": "bord supérieur, en dehors de l'angle, côte 2"
+   },
+   {
+    "a": "Third rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.5
+     ]
+    ],
+    "src": "fiche",
+    "txt": "bord supérieur, en dehors de l'angle, côte 3"
+   },
+   {
+    "a": "Fourth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.5
+     ]
+    ],
+    "src": "fiche",
+    "txt": "bord supérieur, en dehors de l'angle, côte 4"
+   },
+   {
+    "a": "Fifth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.5
+     ]
+    ],
+    "src": "fiche",
+    "txt": "bord supérieur, en dehors de l'angle, côte 5"
+   }
+  ],
+  "volume": [
+   3,
+   25
+  ],
+  "volume_src": "de mémoire : lame mince",
+  "regles": [
+   {
+    "t": "sous",
+    "avec": [
+     "Rhomboid major muscle",
+     "Rhomboid minor muscle"
+    ],
+    "k": "post",
+    "src": "fiche",
+    "txt": "sous les rhomboïdes"
+   },
+   {
+    "t": "sur",
+    "avec": "Longissimus thoracis muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière du longissimus"
+   },
+   {
+    "t": "sur",
+    "avec": "Iliocostalis thoracis muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière de l'iliocostal"
+   },
+   {
+    "t": "sur",
+    "avec": "Splenius colli muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière du splénius du cou"
+   }
+  ]
+ },
+ "Iliocostalis lumborum muscle": {
+  "nom": "Muscle iliocostal des lombes",
+  "origine": [
+   {
+    "a": "Sacrum",
+    "src": "fiche",
+    "txt": "face dorsale du sacrum",
+    "zone": [
+     [
+      "face",
+      "post",
+      80
+     ]
+    ]
+   },
+   {
+    "a": "Hip bone",
+    "src": "fiche",
+    "txt": "partie postérieure de la crête iliaque",
+    "zone": [
+     [
+      "ant",
+      0.6,
+      1
+     ],
+     [
+      "f",
+      0,
+      0.45
+     ]
+    ]
+   }
+  ],
+  "fin": [
+   {
+    "a": "Sixth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.5
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 6"
+   },
+   {
+    "a": "Seventh rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.5
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 7"
+   },
+   {
+    "a": "Eighth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.5
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 8"
+   },
+   {
+    "a": "Ninth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.5
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 9"
+   },
+   {
+    "a": "Tenth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.5
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 10"
+   },
+   {
+    "a": "Eleventh rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.5
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 11"
+   },
+   {
+    "a": "Twelfth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.5
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 12"
+   }
+  ],
+  "fusion": [
+   "Longissimus thoracis muscle",
+   "Iliocostalis thoracis muscle"
+  ],
+  "fusion_src": "tendon commun d'origine de la masse des érecteurs (fiche) ; colonne continue avec l'iliocostal du thorax",
+  "volume": [
+   40,
+   250
+  ],
+  "volume_src": "de mémoire, bornes larges",
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Longissimus thoracis muscle",
+    "k": "lat",
+    "src": "fiche",
+    "txt": "en dehors du longissimus"
+   },
+   {
+    "t": "sur",
+    "avec": "Quadratus lumborum muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière du carré des lombes"
+   },
+   {
+    "t": "sous",
+    "avec": "Serratus posterior inferior muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "sous le dentelé postéro-inférieur"
+   },
+   {
+    "t": "sous",
+    "avec": "Latissimus dorsi muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "sous le grand dorsal"
+   }
+  ]
+ },
+ "Iliocostalis thoracis muscle": {
+  "nom": "Muscle iliocostal du thorax",
+  "origine": [
+   {
+    "a": "Seventh rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, en dedans des terminaisons de l'iliocostal des lombes, côte 7"
+   },
+   {
+    "a": "Eighth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, en dedans des terminaisons de l'iliocostal des lombes, côte 8"
+   },
+   {
+    "a": "Ninth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, en dedans des terminaisons de l'iliocostal des lombes, côte 9"
+   },
+   {
+    "a": "Tenth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, en dedans des terminaisons de l'iliocostal des lombes, côte 10"
+   },
+   {
+    "a": "Eleventh rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, en dedans des terminaisons de l'iliocostal des lombes, côte 11"
+   },
+   {
+    "a": "Twelfth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, en dedans des terminaisons de l'iliocostal des lombes, côte 12"
+   }
+  ],
+  "fin": [
+   {
+    "a": "First rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.3
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 1"
+   },
+   {
+    "a": "Second rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.3
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 2"
+   },
+   {
+    "a": "Third rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.3
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 3"
+   },
+   {
+    "a": "Fourth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.3
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 4"
+   },
+   {
+    "a": "Fifth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.3
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 5"
+   },
+   {
+    "a": "Sixth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.3
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 6"
+   },
+   {
+    "a": "Vertebra C7",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.22
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de C7"
+   }
+  ],
+  "fusion": [
+   "Iliocostalis lumborum muscle",
+   "Iliocostalis colli muscle"
+  ],
+  "fusion_src": "colonne continue de l'iliocostal",
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Longissimus thoracis muscle",
+    "k": "lat",
+    "src": "fiche",
+    "txt": "colonne latérale : en dehors du longissimus"
+   },
+   {
+    "t": "cote",
+    "avec": "Iliocostalis lumborum muscle",
+    "k": "med",
+    "ou": [
+     "Ninth rib",
+     0,
+     1,
+     "sup"
+    ],
+    "src": "Gray, de mémoire",
+    "txt": "en dedans de l'iliocostal des lombes"
+   },
+   {
+    "t": "sous",
+    "avec": "Serratus posterior superior muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "sous le dentelé postéro-supérieur"
+   },
+   {
+    "t": "sur",
+    "avec": "External intercostal muscles",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière des intercostaux externes"
+   }
+  ]
+ },
+ "Iliocostalis colli muscle": {
+  "nom": "Muscle iliocostal du cou",
+  "origine": [
+   {
+    "a": "Third rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.3
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 3"
+   },
+   {
+    "a": "Fourth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.3
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 4"
+   },
+   {
+    "a": "Fifth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.3
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 5"
+   },
+   {
+    "a": "Sixth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.3
+     ]
+    ],
+    "src": "fiche",
+    "txt": "angle, côte 6"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Vertebra C4",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.22
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de C4"
+   },
+   {
+    "a": "Vertebra C5",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.22
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de C5"
+   },
+   {
+    "a": "Vertebra C6",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.22
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de C6"
+   }
+  ],
+  "fusion": [
+   "Iliocostalis thoracis muscle"
+  ],
+  "fusion_src": "colonne continue de l'iliocostal",
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Longissimus colli muscle",
+    "k": "lat",
+    "ou": {
+     "dela": {
+      "bord": [
+       "Vertebra C7",
+       "sup"
+      ]
+     },
+     "vers": "inf"
+    },
+    "src": "fiche",
+    "txt": "en dehors du longissimus du cou, au-dessous de leurs insertions communes sur C4 à C6"
+   },
+   {
+    "t": "cote",
+    "avec": "Longissimus thoracis muscle",
+    "k": "lat",
+    "ou": [
+     "Fourth rib",
+     0,
+     1,
+     "sup"
+    ],
+    "src": "Gray, de mémoire",
+    "txt": "en dehors du longissimus"
+   },
+   {
+    "t": "cote",
+    "avec": "Iliocostalis thoracis muscle",
+    "k": "med",
+    "ou": [
+     "Fourth rib",
+     0,
+     1,
+     "sup"
+    ],
+    "src": "Gray, de mémoire",
+    "txt": "en dedans de l'iliocostal du thorax"
+   }
+  ]
+ },
+ "Longissimus thoracis muscle": {
+  "nom": "Muscle longissimus du thorax",
+  "origine": [
+   {
+    "a": "Sacrum",
+    "src": "fiche",
+    "txt": "face dorsale du sacrum",
+    "zone": [
+     [
+      "face",
+      "post",
+      80
+     ]
+    ]
+   },
+   {
+    "a": "Vertebra L1",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de L1"
+   },
+   {
+    "a": "Vertebra L2",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de L2"
+   },
+   {
+    "a": "Vertebra L3",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de L3"
+   },
+   {
+    "a": "Vertebra L4",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de L4"
+   },
+   {
+    "a": "Vertebra L5",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de L5"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Vertebra T1",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T1"
+   },
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T2"
+   },
+   {
+    "a": "Vertebra T3",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T3"
+   },
+   {
+    "a": "Vertebra T4",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T4"
+   },
+   {
+    "a": "Vertebra T5",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T5"
+   },
+   {
+    "a": "Vertebra T6",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T6"
+   },
+   {
+    "a": "Vertebra T7",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T7"
+   },
+   {
+    "a": "Vertebra T8",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T8"
+   },
+   {
+    "a": "Vertebra T9",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T9"
+   },
+   {
+    "a": "Vertebra T10",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T10"
+   },
+   {
+    "a": "Vertebra T11",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T11"
+   },
+   {
+    "a": "Vertebra T12",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T12"
+   },
+   {
+    "a": "Third rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.35
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 3"
+   },
+   {
+    "a": "Fourth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.35
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 4"
+   },
+   {
+    "a": "Fifth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.35
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 5"
+   },
+   {
+    "a": "Sixth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.35
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 6"
+   },
+   {
+    "a": "Seventh rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.35
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 7"
+   },
+   {
+    "a": "Eighth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.35
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 8"
+   },
+   {
+    "a": "Ninth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.35
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 9"
+   },
+   {
+    "a": "Tenth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.35
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 10"
+   },
+   {
+    "a": "Eleventh rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.35
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 11"
+   },
+   {
+    "a": "Twelfth rib",
+    "zone": [
+     [
+      "post",
+      0,
+      0.35
+     ]
+    ],
+    "src": "fiche",
+    "txt": "entre tubercule et angle, côte 12"
+   }
+  ],
+  "fusion": [
+   "Iliocostalis lumborum muscle",
+   "Spinalis thoracis muscle",
+   "Longissimus colli muscle"
+  ],
+  "fusion_src": "tendon commun d'origine de la masse des érecteurs (fiche) ; continu en haut avec le longissimus du cou",
+  "volume": [
+   80,
+   350
+  ],
+  "volume_src": "de mémoire, bornes larges",
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Iliocostalis thoracis muscle",
+    "k": "med",
+    "src": "fiche",
+    "txt": "en dedans de l'iliocostal"
+   },
+   {
+    "t": "cote",
+    "avec": "Spinalis thoracis muscle",
+    "k": "lat",
+    "src": "fiche",
+    "txt": "en dehors de l'épineux"
+   },
+   {
+    "t": "sur",
+    "avec": "Levatores breves costarum",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière des élévateurs des côtes"
+   },
+   {
+    "t": "sur",
+    "avec": "Rotatores",
+    "k": "post",
+    "ou": [
+     "Vertebra L3",
+     -0.5,
+     1.5,
+     "sup"
+    ],
+    "src": "Gray, de mémoire",
+    "txt": "en arrière des multifides"
+   },
+   {
+    "t": "sous",
+    "avec": "Serratus posterior inferior muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "sous le dentelé postéro-inférieur"
+   }
+  ]
+ },
+ "Longissimus colli muscle": {
+  "nom": "Muscle longissimus du cou",
+  "origine": [
+   {
+    "a": "Vertebra T1",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T1"
+   },
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T2"
+   },
+   {
+    "a": "Vertebra T3",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T3"
+   },
+   {
+    "a": "Vertebra T4",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T4"
+   },
+   {
+    "a": "Vertebra T5",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T5"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Axis (C2)",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.22
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de C2"
+   },
+   {
+    "a": "Vertebra C3",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.22
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de C3"
+   },
+   {
+    "a": "Vertebra C4",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.22
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de C4"
+   },
+   {
+    "a": "Vertebra C5",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.22
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de C5"
+   },
+   {
+    "a": "Vertebra C6",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.22
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de C6"
+   }
+  ],
+  "fusion": [
+   "Longissimus thoracis muscle",
+   "Longissimus capitis muscle"
+  ],
+  "fusion_src": "colonne continue du longissimus",
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Iliocostalis colli muscle",
+    "k": "med",
+    "ou": {
+     "dela": {
+      "bord": [
+       "Vertebra C7",
+       "sup"
+      ]
+     },
+     "vers": "inf"
+    },
+    "src": "fiche",
+    "txt": "en dedans de l'iliocostal du cou, au-dessous de leurs insertions communes sur C4 à C6"
+   },
+   {
+    "t": "cote",
+    "avec": "Semispinalis colli muscle",
+    "k": "lat",
+    "src": "Gray, de mémoire",
+    "txt": "en dehors du semi-épineux du cou"
+   },
+   {
+    "t": "sous",
+    "avec": "Splenius colli muscle",
+    "k": "post+lat",
+    "src": "Gray, de mémoire",
+    "txt": "sous le splénius du cou"
+   }
+  ]
+ },
+ "Longissimus capitis muscle": {
+  "nom": "Muscle longissimus de la tête",
+  "origine": [
+   {
+    "a": "Vertebra T1",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T1"
+   },
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T2"
+   },
+   {
+    "a": "Vertebra T3",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T3"
+   },
+   {
+    "a": "Vertebra T4",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T4"
+   },
+   {
+    "a": "Vertebra T5",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T5"
+   },
+   {
+    "a": "Vertebra C4",
+    "zone": [
+     [
+      "lat",
+      0.08,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.7
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus articulaires de C4"
+   },
+   {
+    "a": "Vertebra C5",
+    "zone": [
+     [
+      "lat",
+      0.08,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.7
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus articulaires de C5"
+   },
+   {
+    "a": "Vertebra C6",
+    "zone": [
+     [
+      "lat",
+      0.08,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.7
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus articulaires de C6"
+   },
+   {
+    "a": "Vertebra C7",
+    "zone": [
+     [
+      "lat",
+      0.08,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.7
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus articulaires de C7"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Temporal bone",
+    "src": "fiche",
+    "txt": "processus mastoïde",
+    "zone": [
+     [
+      "pres",
+      "Mastoid process",
+      18
+     ]
+    ]
+   }
+  ],
+  "fusion": [
+   "Longissimus colli muscle"
+  ],
+  "fusion_src": "colonne continue du longissimus",
+  "volume": [
+   3,
+   18
+  ],
+  "volume_src": "de mémoire",
+  "regles": [
+   {
+    "t": "sous",
+    "avec": "Splenius capitis muscle",
+    "k": "post+lat",
+    "src": "fiche",
+    "txt": "sous le splénius de la tête"
+   },
+   {
+    "t": "cote",
+    "avec": "Spinalis capitis muscle",
+    "k": "lat",
+    "src": "fiche",
+    "txt": "latéral au semi-épineux de la tête"
+   },
+   {
+    "t": "cote",
+    "avec": "Longissimus colli muscle",
+    "k": "med",
+    "ou": {
+     "niv": "Vertebra T2"
+    },
+    "src": "Gray, de mémoire",
+    "txt": "en dedans du longissimus du cou"
+   }
+  ]
+ },
+ "Spinalis thoracis muscle": {
+  "nom": "Muscle épineux du thorax",
+  "origine": [
+   {
+    "a": "Vertebra T11",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T11"
+   },
+   {
+    "a": "Vertebra T12",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T12"
+   },
+   {
+    "a": "Vertebra L1",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L1"
+   },
+   {
+    "a": "Vertebra L2",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L2"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T2"
+   },
+   {
+    "a": "Vertebra T3",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T3"
+   },
+   {
+    "a": "Vertebra T4",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T4"
+   },
+   {
+    "a": "Vertebra T5",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T5"
+   },
+   {
+    "a": "Vertebra T6",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T6"
+   },
+   {
+    "a": "Vertebra T7",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T7"
+   },
+   {
+    "a": "Vertebra T8",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T8"
+   }
+  ],
+  "fusion": [
+   "Longissimus thoracis muscle",
+   "Semispinalis thoracis muscle"
+  ],
+  "fusion_src": "uni au longissimus à son origine et mêlé au semi-épineux du thorax (Gray, de mémoire)",
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Longissimus thoracis muscle",
+    "k": "med",
+    "src": "fiche",
+    "txt": "en dedans du longissimus"
+   },
+   {
+    "t": "sur",
+    "avec": "Semispinalis thoracis muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière du semi-épineux du thorax"
+   },
+   {
+    "t": "sur",
+    "avec": "Rotatores",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière des multifides"
+   }
+  ]
+ },
+ "Spinalis colli muscle": {
+  "nom": "Muscle épineux du cou",
+  "origine": [
+   {
+    "a": "Vertebra C7",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C7"
+   },
+   {
+    "a": "Vertebra T1",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T1"
+   },
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T2"
+   },
+   {
+    "a": "Nuchal ligament",
+    "src": "fiche",
+    "txt": "ligament nuchal"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Axis (C2)",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C2"
+   }
+  ],
+  "fusion": [
+   "Semispinalis colli muscle"
+  ],
+  "fusion_src": "faisceaux mêlés à ceux du semi-épineux (Gray, de mémoire)",
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Spinalis capitis muscle",
+    "k": "med",
+    "src": "Gray, de mémoire",
+    "txt": "en dedans du semi-épineux de la tête"
+   },
+   {
+    "t": "cote",
+    "avec": "Semispinalis colli muscle",
+    "k": "med",
+    "src": "fiche",
+    "txt": "en dedans du semi-épineux du cou"
+   },
+   {
+    "t": "longe",
+    "avec": [
+     "Axis (C2)",
+     "Vertebra C3",
+     "Vertebra C4",
+     "Vertebra C5",
+     "Vertebra C6",
+     "Vertebra C7",
+     "Vertebra T1",
+     "Vertebra T2"
+    ],
+    "d": 3,
+    "src": "fiche",
+    "txt": "contre les processus épineux"
+   }
+  ]
+ },
+ "Splenius capitis muscle": {
+  "nom": "Muscle splénius de la tête",
+  "origine": [
+   {
+    "a": "Vertebra C7",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C7"
+   },
+   {
+    "a": "Vertebra T1",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T1"
+   },
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T2"
+   },
+   {
+    "a": "Vertebra T3",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T3"
+   },
+   {
+    "a": "Nuchal ligament",
+    "src": "fiche",
+    "txt": "ligament nuchal, moitié inférieure"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Temporal bone",
+    "src": "fiche",
+    "txt": "processus mastoïde",
+    "zone": [
+     [
+      "pres",
+      "Mastoid process",
+      20
+     ]
+    ]
+   },
+   {
+    "a": "Occipital bone",
+    "src": "fiche",
+    "txt": "partie latérale de la ligne nuchale supérieure",
+    "zone": [
+     [
+      "pres",
+      {
+       "entre": [
+        {
+         "xyz": [
+          22.7,
+          1568,
+          -82
+         ]
+        },
+        {
+         "repere": "Mastoid process",
+         "dans": "Temporal bone"
+        },
+        0.55
+       ]
+      },
+      20
+     ]
+    ]
+   }
+  ],
+  "fusion": [
+   "Splenius colli muscle"
+  ],
+  "fusion_src": "les deux splénius sont contigus à leur origine (Gray, de mémoire)",
+  "volume": [
+   15,
+   60
+  ],
+  "volume_src": "de mémoire",
+  "regles": [
+   {
+    "t": "sous",
+    "avec": "Ascending part of trapezius muscle",
+    "k": "post+lat",
+    "src": "fiche",
+    "txt": "sous le trapèze (partie descendante, identifiant croisé)"
+   },
+   {
+    "t": "sur",
+    "avec": "Spinalis capitis muscle",
+    "k": "post+lat",
+    "src": "fiche",
+    "txt": "en arrière du semi-épineux de la tête"
+   },
+   {
+    "t": "sur",
+    "avec": "Longissimus capitis muscle",
+    "k": "post+lat",
+    "src": "Gray, de mémoire",
+    "txt": "recouvre le longissimus de la tête"
+   },
+   {
+    "t": "sous",
+    "avec": "Sternocleidomastoid muscle",
+    "k": "lat",
+    "src": "fiche",
+    "txt": "sous le sterno-cléido-mastoïdien à son insertion"
+   }
+  ]
+ },
+ "Splenius colli muscle": {
+  "nom": "Muscle splénius du cou",
+  "origine": [
+   {
+    "a": "Vertebra T3",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T3"
+   },
+   {
+    "a": "Vertebra T4",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T4"
+   },
+   {
+    "a": "Vertebra T5",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T5"
+   },
+   {
+    "a": "Vertebra T6",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T6"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Atlas (C1)",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.22
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de C1"
+   },
+   {
+    "a": "Axis (C2)",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.22
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de C2"
+   },
+   {
+    "a": "Vertebra C3",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.22
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de C3"
+   }
+  ],
+  "fusion": [
+   "Splenius capitis muscle"
+  ],
+  "fusion_src": "les deux splénius sont contigus à leur origine (Gray, de mémoire)",
+  "volume": [
+   6,
+   30
+  ],
+  "volume_src": "de mémoire",
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Splenius capitis muscle",
+    "k": "ant+lat",
+    "ou": {
+     "dela": {
+      "bord": [
+       "Vertebra T1",
+       "sup"
+      ]
+     },
+     "vers": "sup"
+    },
+    "src": "fiche",
+    "txt": "longe le bord inféro-latéral du splénius de la tête : en avant et en dehors de lui au cou"
+   },
+   {
+    "t": "sous",
+    "avec": [
+     "Transverse part of trapezius muscle",
+     "Descending part of trapezius muscle",
+     "Ascending part of trapezius muscle"
+    ],
+    "k": "post",
+    "src": "fiche",
+    "txt": "sous le trapèze"
+   },
+   {
+    "t": "sur",
+    "avec": "Semispinalis thoracis muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "recouvre le semi-épineux du thorax"
+   },
+   {
+    "t": "sur",
+    "avec": "Longissimus colli muscle",
+    "k": "post+lat",
+    "src": "Gray, de mémoire",
+    "txt": "recouvre le longissimus du cou"
+   }
+  ]
+ },
+ "Semispinalis thoracis muscle": {
+  "nom": "Muscle semi-épineux du thorax",
+  "origine": [
+   {
+    "a": "Vertebra T6",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T6"
+   },
+   {
+    "a": "Vertebra T7",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T7"
+   },
+   {
+    "a": "Vertebra T8",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T8"
+   },
+   {
+    "a": "Vertebra T9",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T9"
+   },
+   {
+    "a": "Vertebra T10",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T10"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Vertebra C6",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C6"
+   },
+   {
+    "a": "Vertebra C7",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C7"
+   },
+   {
+    "a": "Vertebra T1",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T1"
+   },
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T2"
+   },
+   {
+    "a": "Vertebra T3",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T3"
+   },
+   {
+    "a": "Vertebra T4",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T4"
+   }
+  ],
+  "fusion": [
+   "Spinalis thoracis muscle",
+   "Semispinalis colli muscle"
+  ],
+  "fusion_src": "mêlé à l'épineux du thorax, continu en haut avec le semi-épineux du cou (Gray, de mémoire)",
+  "regles": [
+   {
+    "t": "sur",
+    "avec": "Rotatores",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière des multifides"
+   },
+   {
+    "t": "sous",
+    "avec": "Longissimus thoracis muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "sous le longissimus"
+   },
+   {
+    "t": "cote",
+    "avec": "Longissimus thoracis muscle",
+    "k": "med",
+    "src": "Gray, de mémoire",
+    "txt": "en dedans du longissimus"
+   }
+  ]
+ },
+ "Semispinalis colli muscle": {
+  "nom": "Muscle semi-épineux du cou",
+  "origine": [
+   {
+    "a": "Vertebra T1",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T1"
+   },
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T2"
+   },
+   {
+    "a": "Vertebra T3",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T3"
+   },
+   {
+    "a": "Vertebra T4",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T4"
+   },
+   {
+    "a": "Vertebra T5",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T5"
+   },
+   {
+    "a": "Vertebra T6",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T6"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Axis (C2)",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C2"
+   },
+   {
+    "a": "Vertebra C3",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C3"
+   },
+   {
+    "a": "Vertebra C4",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C4"
+   },
+   {
+    "a": "Vertebra C5",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C5"
+   }
+  ],
+  "fusion": [
+   "Semispinalis thoracis muscle",
+   "Spinalis colli muscle"
+  ],
+  "fusion_src": "colonne continue du semi-épineux ; faisceaux de l'épineux du cou mêlés aux siens (Gray, de mémoire)",
+  "regles": [
+   {
+    "t": "sous",
+    "avec": "Spinalis capitis muscle",
+    "k": "post",
+    "src": "fiche",
+    "txt": "recouvert par le semi-épineux de la tête"
+   },
+   {
+    "t": "sur",
+    "avec": "Rotatores",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière des multifides"
+   },
+   {
+    "t": "cote",
+    "avec": "Longissimus colli muscle",
+    "k": "med",
+    "src": "Gray, de mémoire",
+    "txt": "en dedans du longissimus du cou"
+   }
+  ]
+ },
+ "Spinalis capitis muscle": {
+  "nom": {
+   "fr": "Muscle semi-épineux de la tête",
+   "en": "Semispinalis capitis muscle",
+   "la": "Musculus semispinalis capitis"
+  },
+  "origine": [
+   {
+    "a": "Vertebra C7",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.22
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de C7"
+   },
+   {
+    "a": "Vertebra T1",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T1"
+   },
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T2"
+   },
+   {
+    "a": "Vertebra T3",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T3"
+   },
+   {
+    "a": "Vertebra T4",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T4"
+   },
+   {
+    "a": "Vertebra T5",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T5"
+   },
+   {
+    "a": "Vertebra T6",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T6"
+   },
+   {
+    "a": "Vertebra C4",
+    "zone": [
+     [
+      "lat",
+      0.08,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.7
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus articulaires de C4"
+   },
+   {
+    "a": "Vertebra C5",
+    "zone": [
+     [
+      "lat",
+      0.08,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.7
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus articulaires de C5"
+   },
+   {
+    "a": "Vertebra C6",
+    "zone": [
+     [
+      "lat",
+      0.08,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.7
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus articulaires de C6"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Occipital bone",
+    "src": "fiche",
+    "txt": "entre les lignes nuchales supérieure et inférieure",
+    "zone": [
+     [
+      "pres",
+      {
+       "xyz": [
+        22.7,
+        1568,
+        -82
+       ]
+      },
+      18
+     ],
+     [
+      "pres",
+      {
+       "xyz": [
+        21,
+        1558,
+        -68
+       ]
+      },
+      18
+     ]
+    ]
+   }
+  ],
+  "nom_src": "né des processus transverses et articulaires, terminé entre les deux lignes nuchales, muscle le plus large de la nuque sous le splénius : c'est le semi-épineux, pas l'épineux",
+  "volume": [
+   20,
+   60
+  ],
+  "volume_src": "de mémoire : le plus gros muscle de la nuque",
+  "regles": [
+   {
+    "t": "sous",
+    "avec": "Splenius capitis muscle",
+    "k": "post+lat",
+    "src": "fiche",
+    "txt": "sous le splénius de la tête"
+   },
+   {
+    "t": "sous",
+    "avec": "Ascending part of trapezius muscle",
+    "k": "post",
+    "src": "fiche",
+    "txt": "sous le trapèze (partie descendante, identifiant croisé)"
+   },
+   {
+    "t": "sur",
+    "avec": "Semispinalis colli muscle",
+    "k": "post",
+    "src": "fiche",
+    "txt": "en arrière du semi-épineux du cou"
+   },
+   {
+    "t": "cote",
+    "avec": "Longissimus capitis muscle",
+    "k": "med",
+    "src": "fiche",
+    "txt": "en dedans du longissimus de la tête"
+   },
+   {
+    "t": "sur",
+    "avec": [
+     "Rectus posterior major capitis muscle",
+     "Obliquus inferior capitis muscle"
+    ],
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "recouvre les muscles sous-occipitaux"
+   }
+  ]
+ },
+ "Rotatores": {
+  "nom": {
+   "fr": "Muscles multifides"
+  },
+  "origine": [
+   {
+    "a": "Sacrum",
+    "src": "fiche",
+    "txt": "face dorsale du sacrum",
+    "zone": [
+     [
+      "face",
+      "post",
+      80
+     ]
+    ]
+   },
+   {
+    "a": "Hip bone",
+    "src": "fiche",
+    "txt": "épine iliaque postéro-supérieure",
+    "zone": [
+     [
+      "pres",
+      "Posterior superior iliac spine",
+      25
+     ]
+    ],
+    "d": 4
+   },
+   {
+    "a": "Vertebra L1",
+    "zone": [
+     [
+      "lat",
+      0.12,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.6
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus mamillaire et accessoire de L1"
+   },
+   {
+    "a": "Vertebra L2",
+    "zone": [
+     [
+      "lat",
+      0.12,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.6
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus mamillaire et accessoire de L2"
+   },
+   {
+    "a": "Vertebra L3",
+    "zone": [
+     [
+      "lat",
+      0.12,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.6
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus mamillaire et accessoire de L3"
+   },
+   {
+    "a": "Vertebra L4",
+    "zone": [
+     [
+      "lat",
+      0.12,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.6
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus mamillaire et accessoire de L4"
+   },
+   {
+    "a": "Vertebra L5",
+    "zone": [
+     [
+      "lat",
+      0.12,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.6
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus mamillaire et accessoire de L5"
+   },
+   {
+    "a": "Vertebra T1",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T1"
+   },
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T2"
+   },
+   {
+    "a": "Vertebra T3",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T3"
+   },
+   {
+    "a": "Vertebra T4",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T4"
+   },
+   {
+    "a": "Vertebra T5",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T5"
+   },
+   {
+    "a": "Vertebra T6",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T6"
+   },
+   {
+    "a": "Vertebra T7",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T7"
+   },
+   {
+    "a": "Vertebra T8",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T8"
+   },
+   {
+    "a": "Vertebra T9",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T9"
+   },
+   {
+    "a": "Vertebra T10",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T10"
+   },
+   {
+    "a": "Vertebra T11",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T11"
+   },
+   {
+    "a": "Vertebra T12",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T12"
+   },
+   {
+    "a": "Vertebra C4",
+    "zone": [
+     [
+      "lat",
+      0.08,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.7
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus articulaires de C4"
+   },
+   {
+    "a": "Vertebra C5",
+    "zone": [
+     [
+      "lat",
+      0.08,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.7
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus articulaires de C5"
+   },
+   {
+    "a": "Vertebra C6",
+    "zone": [
+     [
+      "lat",
+      0.08,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.7
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus articulaires de C6"
+   },
+   {
+    "a": "Vertebra C7",
+    "zone": [
+     [
+      "lat",
+      0.08,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.7
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus articulaires de C7"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Axis (C2)",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C2"
+   },
+   {
+    "a": "Vertebra C3",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C3"
+   },
+   {
+    "a": "Vertebra C4",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C4"
+   },
+   {
+    "a": "Vertebra C5",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C5"
+   },
+   {
+    "a": "Vertebra C6",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C6"
+   },
+   {
+    "a": "Vertebra C7",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C7"
+   },
+   {
+    "a": "Vertebra T1",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T1"
+   },
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T2"
+   },
+   {
+    "a": "Vertebra T3",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T3"
+   },
+   {
+    "a": "Vertebra T4",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T4"
+   },
+   {
+    "a": "Vertebra T5",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T5"
+   },
+   {
+    "a": "Vertebra T6",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T6"
+   },
+   {
+    "a": "Vertebra T7",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T7"
+   },
+   {
+    "a": "Vertebra T8",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T8"
+   },
+   {
+    "a": "Vertebra T9",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T9"
+   },
+   {
+    "a": "Vertebra T10",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T10"
+   },
+   {
+    "a": "Vertebra T11",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T11"
+   },
+   {
+    "a": "Vertebra T12",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T12"
+   },
+   {
+    "a": "Vertebra L1",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L1"
+   },
+   {
+    "a": "Vertebra L2",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L2"
+   },
+   {
+    "a": "Vertebra L3",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L3"
+   },
+   {
+    "a": "Vertebra L4",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L4"
+   },
+   {
+    "a": "Vertebra L5",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L5"
+   }
+  ],
+  "nom_src": "« Rotatores » du modèle : faisceaux nés du sacrum et des processus transverses, qui montent de deux à quatre étages jusqu'à l'axis, en arrière des pièces « Multifidus » : ce sont les multifides. Les pièces « Multifidus » sont faites de deux faisceaux par étage, l'un pour la lame voisine, l'autre pour celle du dessus, plaqués sur les lames : ce sont les rotateurs. Noms croisés dans le modèle.",
+  "volume": [
+   35,
+   140
+  ],
+  "volume_src": "de mémoire, colonne entière",
+  "regles": [
+   {
+    "t": "sous",
+    "avec": "Longissimus thoracis muscle",
+    "k": "post",
+    "ou": {
+     "dela": {
+      "bord": [
+       "Vertebra L5",
+       "sup"
+      ]
+     },
+     "vers": "sup"
+    },
+    "src": "fiche",
+    "txt": "sous le longissimus et les érecteurs du rachis"
+   },
+   {
+    "t": "sous",
+    "avec": "Semispinalis thoracis muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "sous le semi-épineux du thorax"
+   },
+   {
+    "t": "sous",
+    "avec": "Semispinalis colli muscle",
+    "k": "post",
+    "src": "fiche",
+    "txt": "sous le semi-épineux du cou"
+   },
+   {
+    "t": "sur",
+    "avec": "Multifidus thoracis muscle",
+    "k": "post",
+    "src": "fiche",
+    "txt": "en arrière des rotateurs"
+   },
+   {
+    "t": "sur",
+    "avec": "Multifidus lumborum muscle",
+    "k": "post",
+    "src": "fiche",
+    "txt": "en arrière des rotateurs des lombes"
+   },
+   {
+    "t": "cote",
+    "avec": "Quadratus lumborum muscle",
+    "k": "med",
+    "src": "Gray, de mémoire",
+    "txt": "en dedans du carré des lombes"
+   }
+  ]
+ },
+ "Multifidus lumborum muscle": {
+  "nom": {
+   "fr": "Muscles rotateurs des lombes"
+  },
+  "origine": [
+   {
+    "a": "Vertebra L1",
+    "zone": [
+     [
+      "lat",
+      0.12,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.6
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus mamillaire et accessoire de L1"
+   },
+   {
+    "a": "Vertebra L2",
+    "zone": [
+     [
+      "lat",
+      0.12,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.6
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus mamillaire et accessoire de L2"
+   },
+   {
+    "a": "Vertebra L3",
+    "zone": [
+     [
+      "lat",
+      0.12,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.6
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus mamillaire et accessoire de L3"
+   },
+   {
+    "a": "Vertebra L4",
+    "zone": [
+     [
+      "lat",
+      0.12,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.6
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus mamillaire et accessoire de L4"
+   },
+   {
+    "a": "Vertebra L5",
+    "zone": [
+     [
+      "lat",
+      0.12,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.6
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus mamillaire et accessoire de L5"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Vertebra T12",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de T12"
+   },
+   {
+    "a": "Vertebra L1",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de L1"
+   },
+   {
+    "a": "Vertebra L2",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de L2"
+   },
+   {
+    "a": "Vertebra L3",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de L3"
+   },
+   {
+    "a": "Vertebra L4",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de L4"
+   }
+  ],
+  "nom_src": "« Rotatores » du modèle : faisceaux nés du sacrum et des processus transverses, qui montent de deux à quatre étages jusqu'à l'axis, en arrière des pièces « Multifidus » : ce sont les multifides. Les pièces « Multifidus » sont faites de deux faisceaux par étage, l'un pour la lame voisine, l'autre pour celle du dessus, plaqués sur les lames : ce sont les rotateurs. Noms croisés dans le modèle.",
+  "regles": [
+   {
+    "t": "sous",
+    "avec": "Rotatores",
+    "k": "post",
+    "src": "fiche",
+    "txt": "les plus profonds, sous les multifides (identifiant « Rotatores »)"
+   },
+   {
+    "t": "sous",
+    "avec": "Longissimus thoracis muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "sous le longissimus"
+   }
+  ]
+ },
+ "Multifidus thoracis muscle": {
+  "nom": {
+   "fr": "Muscles rotateurs du thorax"
+  },
+  "origine": [
+   {
+    "a": "Vertebra T1",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T1"
+   },
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T2"
+   },
+   {
+    "a": "Vertebra T3",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T3"
+   },
+   {
+    "a": "Vertebra T4",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T4"
+   },
+   {
+    "a": "Vertebra T5",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T5"
+   },
+   {
+    "a": "Vertebra T6",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T6"
+   },
+   {
+    "a": "Vertebra T7",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T7"
+   },
+   {
+    "a": "Vertebra T8",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T8"
+   },
+   {
+    "a": "Vertebra T9",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T9"
+   },
+   {
+    "a": "Vertebra T10",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T10"
+   },
+   {
+    "a": "Vertebra T11",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T11"
+   },
+   {
+    "a": "Vertebra T12",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus transverse de T12"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Vertebra T1",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de T1"
+   },
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de T2"
+   },
+   {
+    "a": "Vertebra T3",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de T3"
+   },
+   {
+    "a": "Vertebra T4",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de T4"
+   },
+   {
+    "a": "Vertebra T5",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de T5"
+   },
+   {
+    "a": "Vertebra T6",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de T6"
+   },
+   {
+    "a": "Vertebra T7",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de T7"
+   },
+   {
+    "a": "Vertebra T8",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de T8"
+   },
+   {
+    "a": "Vertebra T9",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de T9"
+   },
+   {
+    "a": "Vertebra T10",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de T10"
+   },
+   {
+    "a": "Vertebra T11",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de T11"
+   }
+  ],
+  "nom_src": "« Rotatores » du modèle : faisceaux nés du sacrum et des processus transverses, qui montent de deux à quatre étages jusqu'à l'axis, en arrière des pièces « Multifidus » : ce sont les multifides. Les pièces « Multifidus » sont faites de deux faisceaux par étage, l'un pour la lame voisine, l'autre pour celle du dessus, plaqués sur les lames : ce sont les rotateurs. Noms croisés dans le modèle.",
+  "regles": [
+   {
+    "t": "sous",
+    "avec": "Rotatores",
+    "k": "post",
+    "src": "fiche",
+    "txt": "les plus profonds, sous les multifides (identifiant « Rotatores »)"
+   },
+   {
+    "t": "sous",
+    "avec": "Semispinalis thoracis muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "sous le semi-épineux du thorax"
+   }
+  ]
+ },
+ "Multifidus colli muscle": {
+  "nom": {
+   "fr": "Muscles rotateurs du cou"
+  },
+  "origine": [
+   {
+    "a": "Vertebra C3",
+    "zone": [
+     [
+      "lat",
+      0.08,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.7
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus articulaires de C3"
+   },
+   {
+    "a": "Vertebra C4",
+    "zone": [
+     [
+      "lat",
+      0.08,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.7
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus articulaires de C4"
+   },
+   {
+    "a": "Vertebra C5",
+    "zone": [
+     [
+      "lat",
+      0.08,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.7
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus articulaires de C5"
+   },
+   {
+    "a": "Vertebra C6",
+    "zone": [
+     [
+      "lat",
+      0.08,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.7
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus articulaires de C6"
+   },
+   {
+    "a": "Vertebra C7",
+    "zone": [
+     [
+      "lat",
+      0.08,
+      0.36
+     ],
+     [
+      "post",
+      0.1,
+      0.7
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus articulaires de C7"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Axis (C2)",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de C2"
+   },
+   {
+    "a": "Vertebra C3",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de C3"
+   },
+   {
+    "a": "Vertebra C4",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de C4"
+   },
+   {
+    "a": "Vertebra C5",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de C5"
+   },
+   {
+    "a": "Vertebra C6",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "lame et base du processus épineux de C6"
+   }
+  ],
+  "nom_src": "« Rotatores » du modèle : faisceaux nés du sacrum et des processus transverses, qui montent de deux à quatre étages jusqu'à l'axis, en arrière des pièces « Multifidus » : ce sont les multifides. Les pièces « Multifidus » sont faites de deux faisceaux par étage, l'un pour la lame voisine, l'autre pour celle du dessus, plaqués sur les lames : ce sont les rotateurs. Noms croisés dans le modèle.",
+  "regles": [
+   {
+    "t": "sous",
+    "avec": "Rotatores",
+    "k": "post",
+    "src": "fiche",
+    "txt": "les plus profonds, sous les multifides (identifiant « Rotatores »)"
+   },
+   {
+    "t": "sous",
+    "avec": "Semispinalis colli muscle",
+    "k": "post",
+    "src": "fiche",
+    "txt": "sous le semi-épineux du cou"
+   },
+   {
+    "t": "bout",
+    "vers": "sup",
+    "a": "Axis (C2)",
+    "zone": [
+     [
+      "lat",
+      0.3,
+      0.62
+     ],
+     [
+      "post",
+      0.1,
+      0.65
+     ]
+    ],
+    "d": 5,
+    "src": "Gray, de mémoire",
+    "txt": "le plus haut s'arrête à la lame de l'axis : il n'y a pas de rotateur sur l'atlas"
+   }
+  ]
+ },
+ "Interspinales colli muscles": {
+  "nom": "Muscles interépineux du cou",
+  "origine": [
+   {
+    "a": "Vertebra C3",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C3"
+   },
+   {
+    "a": "Vertebra C4",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C4"
+   },
+   {
+    "a": "Vertebra C5",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C5"
+   },
+   {
+    "a": "Vertebra C6",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C6"
+   },
+   {
+    "a": "Vertebra C7",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C7"
+   },
+   {
+    "a": "Vertebra T1",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T1"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Axis (C2)",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C2"
+   },
+   {
+    "a": "Vertebra C3",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C3"
+   },
+   {
+    "a": "Vertebra C4",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C4"
+   },
+   {
+    "a": "Vertebra C5",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C5"
+   },
+   {
+    "a": "Vertebra C6",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C6"
+   },
+   {
+    "a": "Vertebra C7",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de C7"
+   }
+  ],
+  "pieces": 6,
+  "regles": [
+   {
+    "t": "longe",
+    "avec": [
+     "Axis (C2)",
+     "Vertebra C3",
+     "Vertebra C4",
+     "Vertebra C5",
+     "Vertebra C6",
+     "Vertebra C7",
+     "Vertebra T1"
+    ],
+    "d": 3,
+    "src": "fiche",
+    "txt": "entre les processus épineux voisins"
+   },
+   {
+    "t": "cote",
+    "avec": "Semispinalis colli muscle",
+    "k": "med",
+    "cos": 0,
+    "src": "Gray, de mémoire",
+    "txt": "en dedans du semi-épineux du cou"
+   },
+   {
+    "t": "sous",
+    "avec": "Ascending part of trapezius muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "sous le trapèze"
+   }
+  ]
+ },
+ "Interspinales thoracis muscles": {
+  "nom": "Muscles interépineux du thorax",
+  "origine": [
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T2"
+   },
+   {
+    "a": "Vertebra T3",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T3"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Vertebra T1",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T1"
+   },
+   {
+    "a": "Vertebra T2",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T2"
+   }
+  ],
+  "pieces": 2,
+  "pieces_src": "inconstants, présents aux deux bouts du thorax (Gray, de mémoire) ; T11-T12 est dessiné avec ceux des lombes",
+  "regles": [
+   {
+    "t": "longe",
+    "avec": [
+     "Vertebra T1",
+     "Vertebra T2",
+     "Vertebra T3"
+    ],
+    "d": 3,
+    "src": "fiche",
+    "txt": "entre les processus épineux voisins"
+   },
+   {
+    "t": "cote",
+    "avec": "Semispinalis thoracis muscle",
+    "k": "med",
+    "cos": 0,
+    "src": "Gray, de mémoire",
+    "txt": "en dedans du semi-épineux du thorax"
+   }
+  ]
+ },
+ "Interspinales lumborum muscles": {
+  "nom": "Muscles interépineux des lombes",
+  "origine": [
+   {
+    "a": "Vertebra L1",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L1"
+   },
+   {
+    "a": "Vertebra L2",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L2"
+   },
+   {
+    "a": "Vertebra L3",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L3"
+   },
+   {
+    "a": "Vertebra L4",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L4"
+   },
+   {
+    "a": "Vertebra L5",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L5"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Vertebra T12",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de T12"
+   },
+   {
+    "a": "Vertebra L1",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L1"
+   },
+   {
+    "a": "Vertebra L2",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L2"
+   },
+   {
+    "a": "Vertebra L3",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L3"
+   },
+   {
+    "a": "Vertebra L4",
+    "zone": [
+     [
+      "post",
+      0,
+      0.4
+     ],
+     [
+      "lat",
+      0.38,
+      0.62
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus épineux de L4"
+   }
+  ],
+  "pieces": 6,
+  "pieces_src": "quatre paires lombaires, plus T12-L1 (Gray, de mémoire), plus T11-T12 dessiné ici par le modèle",
+  "regles": [
+   {
+    "t": "longe",
+    "avec": [
+     "Vertebra T11",
+     "Vertebra T12",
+     "Vertebra L1",
+     "Vertebra L2",
+     "Vertebra L3",
+     "Vertebra L4",
+     "Vertebra L5"
+    ],
+    "d": 3,
+    "src": "fiche",
+    "txt": "entre les processus épineux voisins"
+   },
+   {
+    "t": "cote",
+    "avec": "Longissimus thoracis muscle",
+    "k": "med",
+    "cos": 0,
+    "src": "Gray, de mémoire",
+    "txt": "en dedans du longissimus"
+   },
+   {
+    "t": "cote",
+    "avec": "Multifidus lumborum muscle",
+    "k": "med",
+    "cos": 0,
+    "src": "Gray, de mémoire",
+    "txt": "en dedans des transversaires-épineux"
+   }
+  ]
+ },
+ "Dorsal parts of lateral intertransversarii lumborum muscles": {
+  "nom": "Parties dorsales des muscles intertransversaires latéraux des lombes",
+  "origine": [
+   {
+    "a": "Vertebra L1",
+    "zone": [
+     [
+      "lat",
+      0.15,
+      0.32
+     ],
+     [
+      "post",
+      0.3,
+      0.52
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus accessoire, à la racine du processus costiforme, de L1"
+   },
+   {
+    "a": "Vertebra L2",
+    "zone": [
+     [
+      "lat",
+      0.15,
+      0.32
+     ],
+     [
+      "post",
+      0.3,
+      0.52
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus accessoire, à la racine du processus costiforme, de L2"
+   },
+   {
+    "a": "Vertebra L3",
+    "zone": [
+     [
+      "lat",
+      0.15,
+      0.32
+     ],
+     [
+      "post",
+      0.3,
+      0.52
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus accessoire, à la racine du processus costiforme, de L3"
+   },
+   {
+    "a": "Vertebra L4",
+    "zone": [
+     [
+      "lat",
+      0.15,
+      0.32
+     ],
+     [
+      "post",
+      0.3,
+      0.52
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus accessoire, à la racine du processus costiforme, de L4"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Vertebra L2",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus costiforme de L2"
+   },
+   {
+    "a": "Vertebra L3",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus costiforme de L3"
+   },
+   {
+    "a": "Vertebra L4",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus costiforme de L4"
+   },
+   {
+    "a": "Vertebra L5",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus costiforme de L5"
+   }
+  ],
+  "pieces": 5,
+  "pieces_src": "quatre étages lombaires, plus T12-L1 (Gray, de mémoire)",
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Psoas major",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière du grand psoas"
+   },
+   {
+    "t": "cote",
+    "avec": "Multifidus lumborum muscle",
+    "k": "lat",
+    "src": "Gray, de mémoire",
+    "txt": "en dehors des transversaires-épineux"
+   },
+   {
+    "t": "sous",
+    "avec": "Longissimus thoracis muscle",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "sous le longissimus"
+   }
+  ]
+ },
+ "Ventral parts of lateral intertransversarii lumborum muscles": {
+  "nom": "Parties ventrales des muscles intertransversaires latéraux des lombes",
+  "origine": [
+   {
+    "a": "Vertebra L2",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus costiforme de L2"
+   },
+   {
+    "a": "Vertebra L3",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus costiforme de L3"
+   },
+   {
+    "a": "Vertebra L4",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus costiforme de L4"
+   },
+   {
+    "a": "Vertebra L5",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus costiforme de L5"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Vertebra L1",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus costiforme de L1"
+   },
+   {
+    "a": "Vertebra L2",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus costiforme de L2"
+   },
+   {
+    "a": "Vertebra L3",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus costiforme de L3"
+   },
+   {
+    "a": "Vertebra L4",
+    "zone": [
+     [
+      "lat",
+      0,
+      0.25
+     ],
+     [
+      "post",
+      0,
+      0.65
+     ]
+    ],
+    "src": "fiche",
+    "txt": "processus costiforme de L4"
+   }
+  ],
+  "pieces": 4,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Dorsal parts of lateral intertransversarii lumborum muscles",
+    "k": "ant",
+    "axe": "sup",
+    "cos": 0,
+    "src": "fiche",
+    "txt": "en avant des parties dorsales"
+   },
+   {
+    "t": "cote",
+    "avec": "Psoas major",
+    "k": "post",
+    "src": "Gray, de mémoire",
+    "txt": "en arrière du grand psoas"
+   },
+   {
+    "t": "cote",
+    "avec": "Multifidus lumborum muscle",
+    "k": "ant+lat",
+    "src": "Gray, de mémoire",
+    "txt": "en avant et en dehors des transversaires-épineux"
+   }
+  ]
+ },
+ "Linea alba": {
+  "autre": true,
+  "cote": 0,
+  "nom": "Ligne blanche",
+  "origine": [
+   {
+    "a": "Xiphoid process",
+    "src": "fiche",
+    "txt": "processus xiphoïde"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Hip bone",
+    "src": "fiche",
+    "txt": "symphyse pubienne",
+    "zone": [
+     [
+      "med",
+      0,
+      0.12
+     ],
+     [
+      "f",
+      0.6,
+      0.95
+     ]
+    ],
+    "d": 6
+   }
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Rectus abdominis muscle",
+    "k": "med",
+    "src": "fiche",
+    "txt": "entre les deux muscles droits"
+   },
+   {
+    "t": "etendue",
+    "sur": "Body of sternum",
+    "k": "lat",
+    "debut": [
+     0.1,
+     0.5
+    ],
+    "fin": [
+     0.5,
+     0.9
+    ],
+    "src": "Gray, de mémoire",
+    "txt": "médiane : 2 cm de large au plus de chaque côté"
+   }
+  ],
+  "volume": [
+   5,
+   40
+  ],
+  "volume_src": "de mémoire : 40 cm de long, 1 à 2 cm de large, 2 à 4 mm d'épaisseur"
+ },
+ "Inguinal ligament": {
+  "autre": true,
+  "nom": "Ligament inguinal",
+  "origine": [
+   {
+    "a": "Hip bone",
+    "src": "fiche",
+    "txt": "épine iliaque antéro-supérieure",
+    "zone": [
+     [
+      "pres",
+      "Anterior superior iliac spine",
+      12
+     ]
+    ]
+   }
+  ],
+  "fin": [
+   {
+    "a": "Hip bone",
+    "src": "fiche",
+    "txt": "tubercule pubien",
+    "zone": [
+     [
+      "pres",
+      "Pubic tubercle",
+      12
+     ]
+    ]
+   }
+  ],
+  "regles": [
+   {
+    "t": "sur",
+    "avec": "Psoas major",
+    "k": "ant",
+    "src": "fiche",
+    "txt": "le psoas passe derrière lui"
+   },
+   {
+    "t": "sur",
+    "avec": "Iliacus muscle",
+    "k": "ant",
+    "src": "fiche",
+    "txt": "l'iliaque passe derrière lui"
+   },
+   {
+    "t": "sur",
+    "avec": [
+     "Femoral artery",
+     "Femoral vein"
+    ],
+    "k": "ant",
+    "src": "fiche",
+    "txt": "les vaisseaux fémoraux passent derrière lui"
+   }
+  ]
+ }
+}
