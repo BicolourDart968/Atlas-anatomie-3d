@@ -8,17 +8,29 @@ import argparse, json, os, sys, time
 import geo  # avant numpy : un seul fil par processus
 import numpy as np
 from scipy.sparse import coo_matrix
-from scipy.sparse.csgraph import dijkstra, minimum_spanning_tree
+from scipy.sparse.csgraph import connected_components, dijkstra, minimum_spanning_tree
 from geo import Geo, ROOT, TUBES
 import regles as RG
 
 UNIV = {'continu': "d'un seul tenant, chaque morceau attaché", 'origine': 'naît de son tronc', 'fin': 'atteint sa cible', 'os': "n'entre dans aucun os",
         'muscle': "ne traverse aucun muscle non déclaré", 'vaisseau': "n'entre dans aucun vaisseau", 'nerf': "ne se confond avec aucun autre nerf", 'pli': 'sans coude ni zigzag', 'couvert': 'trajet décrit par ses règles'}
 
+def souder(P, R, e):
+    """beaucoup de nerfs sont faits de plusieurs maillages qui se touchent : relie chaque bout au morceau qu'il touche. -> arêtes, composantes"""
+    n = len(P); e = [tuple(x) for x in e]
+    while True:
+        E = np.array(e, int).reshape(-1, 2); c = connected_components(coo_matrix((np.ones(len(E)), (E[:, 0], E[:, 1])), (n, n)), False)[1]; d = np.bincount(E.ravel(), minlength=n); best = None
+        if c.max() == 0: return E, c
+        for b in np.where(d <= 1)[0]:
+            o = np.where(c != c[b])[0]; g = np.linalg.norm(P[o] - P[b], axis=1) - np.maximum(R[o], R[b]); i = g.argmin()
+            if g[i] < .0015 and (best is None or g[i] < best[0]): best = (g[i], b, o[i])
+        if best is None: return E, c
+        e.append((best[1], best[2]))
+
 class Ligne:
     """ligne centrale d'un nerf : arbre, tronc (du bout d'origine au bout le plus lointain), position f le long du trajet"""
     def __init__(s, G, i, pres=None):
-        s.i = i; s.P, s.R, nb, s.comp, _ = G.squelette(i); n = len(s.P); e = np.array([(a, b) for a in range(n) for b in nb[a] if a < b], int).reshape(-1, 2)
+        s.i = i; s.P, s.R, nb, s.comp, _ = G.squelette(i); n = len(s.P); e = np.array([(a, b) for a in range(n) for b in nb[a] if a < b], int).reshape(-1, 2); e, s.comp = souder(s.P, s.R, e)
         w = np.linalg.norm(s.P[e[:, 0]] - s.P[e[:, 1]], axis=1) + 1e-6; T = minimum_spanning_tree(coo_matrix((w, (e[:, 0], e[:, 1])), (n, n))); s.M = T + T.T; T = T.tocoo(); s.E = np.c_[T.row, T.col]
         s.nb = [[] for _ in range(n)]
         for a, b in s.E: s.nb[a].append(b); s.nb[b].append(a)
