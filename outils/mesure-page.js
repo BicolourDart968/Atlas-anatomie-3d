@@ -463,12 +463,12 @@
   // The figures of a recording.
   function analyse(log) {
     const G = log.gestures, D = log.draws, T = log.ticks, period = run.appareil?.periode || 16.7;
-    const first = [], sentAt = [], held = [], after = [], whole = [], stillGap = [], open = [], rest = [], done = [], jump = [], gaps = [];
+    const first = [], taps = [], sentAt = [], held = [], after = [], whole = [], stillGap = [], open = [], rest = [], done = [], jump = [], gaps = [];
     let worst = 0;
     const longest = (a, b) => Math.max(0, ...T.slice(1).map((t, k) => (t > a && T[k] < b ? t - T[k] : 0)));
     G.forEach((g, n) => {
       const next = G[n + 1]?.down ?? Infinity;
-      if (g.seen) first.push((g.seen.done ?? g.seen.t) - g.move), sentAt.push(g.seen.t - g.move);
+      if (g.seen) (g.kind === "toucher" ? taps : first).push((g.seen.done ?? g.seen.t) - g.move), sentAt.push(g.seen.t - g.move);
       held.push(D.filter((x) => !x.mot && x.t > g.down + 5 && x.t < g.up).length);
       // the still frame: the first one after the last moving one (a tap draws the selection before the flight)
       const win = g.kind === "toucher" ? g.until : next, moved = D.filter((x) => x.mot && x.t > g.up && x.t < win).at(-1)?.t ?? g.up;
@@ -492,7 +492,8 @@
     });
     const inMotion = D.filter((x) => x.mot), ends = (f) => (inMotion.length ? [inMotion[0][f], inMotion.at(-1)[f]] : null);
     return {
-      gestes: G.length,
+      gestes: G.length, touchers: G.filter((g) => g.kind === "toucher").length, pinces: G.filter((g) => g.kind === "pince").length,
+      reponse: quant(taps, 0.5), reponsePire: quant(taps, 1), // of a tap: from the finger lifted to the first image, the structure lit
       niveau: ends("niveau"), echelle: ends("echelle"), // adaptive resolution, first and last image in motion
       premiere: quant(first, 0.5), premierePire: quant(first, 1), premiereEnvoyee: quant(sentAt, 0.5), // finished by the graphics chip; sent by the page
       parSeconde: gaps.length ? r1((1000 * gaps.length) / sum(gaps)) : null, ecartMax: r1(worst), p90: quant(gaps, 0.9), lentes: gaps.length ? Math.round((100 * gaps.filter((x) => x > period * 1.5).length) / gaps.length) : null,
@@ -563,18 +564,28 @@
     const log = record();
     delete canvas().setPointerCapture; // real fingers are captured as usual
     delete canvas().releasePointerCapture;
+    // A gesture goes from the first finger down to the last one up; two fingers at any moment make it a pinch. A tap is what app.js takes for one.
     const live = new Map();
+    let g = null;
     const watched = (e) => {
       if (!e.isTrusted || e.target !== canvas()) return;
-      const t = performance.now(), az = atlas.controls.getAzimuthalAngle();
-      if (e.type === "pointerdown") live.set(e.pointerId, { kind: live.size ? "pince" : "glisse", down: t, x: e.clientX, y: e.clientY, az, pos: atlas.camera.position.clone() });
-      const g = live.get(e.pointerId);
-      if (!g) return;
-      if (e.type === "pointermove" && g.move == null && Math.hypot(e.clientX - g.x, e.clientY - g.y) > 3) (g.move = t), (log.wait = g);
+      const t = performance.now(), az = atlas.controls.getAzimuthalAngle(), id = e.pointerId;
+      if (e.type === "pointerdown") {
+        if (e.isPrimary) live.clear(); // a finger whose end was never announced
+        if (!live.size) g = { kind: "glisse", down: t, az, pos: atlas.camera.position.clone(), far: 0 };
+        else g.kind = "pince";
+        live.set(id, [e.clientX, e.clientY]);
+      }
+      if (!live.has(id)) return;
+      const [x, y] = live.get(id);
+      g.far = Math.max(g.far, Math.hypot(e.clientX - x, e.clientY - y));
+      if (e.type === "pointermove" && g.move == null && g.far > 6) (g.move = t), (log.wait = g);
       if (e.type === "pointerup" || e.type === "pointercancel") {
-        live.delete(e.pointerId);
-        if (g.move == null) log.wait = g;
-        log.gestures.push(Object.assign(g, { up: t, azUp: az, move: g.move ?? t }));
+        live.delete(id);
+        if (live.size) return;
+        if (g.kind === "glisse" && g.far <= 6 && t - g.down < 500) g.kind = "toucher";
+        if (g.move == null) (g.move = t), (log.wait = g);
+        log.gestures.push(Object.assign(g, { up: t, azUp: az }));
       }
     };
     const kinds = ["pointerdown", "pointermove", "pointerup", "pointercancel"];
@@ -595,7 +606,13 @@
       panel.style.cssText = style;
       panel.innerHTML = html;
     }
-    log.gestures.sort((a, b) => a.down - b.down);
+    // The flight of a tap, if nothing cut it short: up to the still image that follows.
+    log.gestures.forEach((g, n) => {
+      if (g.kind !== "toucher") return;
+      g.until = Math.min(log.gestures[n + 1]?.down ?? Infinity, g.up + 3000);
+      const D = log.draws.filter((d) => d.t > g.up && d.t < g.until), from = D.findIndex((d) => d.mot);
+      if (from >= 0 && D.slice(from).some((d) => !d.mot)) g.end = D.at(-1).p;
+    });
     return Object.assign(analyse(log), frozen());
   }
 
@@ -687,7 +704,7 @@
   function summaryGestures(put, num) {
     const P = { pausesCourtes: "gestes courts, pauses de 0,2 s", pausesLongues: "gestes courts, pauses de 2,2 s", reprises: "reprise à l'arrivée de l'image fixe", doigtPose: "doigt posé", pincement: "pincement", toucherVol: "toucher puis vol" };
     const ms = (x) => (x == null ? "?" : num(Math.round(x)) + " ms");
-    const line = (r) => r && `1re image ${ms(r.premiere)} (pire ${ms(r.premierePire)}) · ${r.parSeconde == null ? "?" : num(r.parSeconde)} images/s · netteté ${r.echelle ? r.echelle.map((x) => Math.round(x * 100)).join(" à ") : "?"} % · plus long trou ${ms(r.ecartMax)} · p90 ${ms(r.p90)} · ${r.lentes} % lentes · images fixes sous le doigt ${r.fixeSousLeDoigt}` + (r.fixeApres == null ? "" : ` · image fixe commencée ${ms(r.fixeApres)} après, finie ${ms(r.fixeFinie)} (trou ${ms(r.fixeTrou)})`) + (r.saut == null ? "" : ` · départ du vol : saut de ${Math.round(r.saut)} %`) + (r.tache ? ` · tâche longue ${ms(r.tache)}` : "");
+    const line = (r) => r && [r.premiere != null && `1re image ${ms(r.premiere)} (pire ${ms(r.premierePire)})`, r.reponse != null && `réponse à un toucher ${ms(r.reponse)} (pire ${ms(r.reponsePire)})`].filter(Boolean).join(" · ") + ` · ${r.parSeconde == null ? "?" : num(r.parSeconde)} images/s · netteté ${r.echelle ? r.echelle.map((x) => Math.round(x * 100)).join(" à ") : "?"} % · plus long trou ${ms(r.ecartMax)} · p90 ${ms(r.p90)} · ${r.lentes} % lentes · images fixes sous le doigt ${r.fixeSousLeDoigt}` + (r.fixeApres == null ? "" : ` · image fixe commencée ${ms(r.fixeApres)} après, finie ${ms(r.fixeFinie)} (trou ${ms(r.fixeTrou)})`) + (r.saut == null ? "" : ` · départ du vol : saut de ${Math.round(r.saut)} %`) + (r.tache ? ` · tâche longue ${ms(r.tache)}` : "");
     for (const [k, n] of [["muscles", "Os et muscles, entier"], ["beaucoup", "Sept couches, de près"]]) {
       const g = run.gestes?.[k];
       if (!g) continue;
@@ -697,7 +714,7 @@
       put(`${n} : image fixe, dessinée et attendue`, g.imageFixe != null && ms(g.imageFixe));
     }
     const f = run.gestes?.libre;
-    put("Usage libre", f && `${f.gestes} gestes · ${line(f)} · blocage ${ms(f.blocage)}`);
+    put("Usage libre", f && `${f.gestes} gestes dont ${f.touchers} touchers et ${f.pinces} pincements · ${line(f)} · blocage ${ms(f.blocage)}`);
   }
   function summaryTrials(put, num) {
     const E = run.essais;
