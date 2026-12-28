@@ -366,7 +366,7 @@
   "pli": 70,
   "detache": ["Pudendal nerve"]
 },
-"Pudendal nerve": {
+"Pudendal nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [{"par": {"xyz": [13, 907, -79]}, "d": 3, "src": "A Gray (S2-S4)"}, {"par": {"xyz": [5, 828, 27]}, "d": 6, "src": "S p.323 (bout terminal : nerf dorsal du pénis, sous la symphyse)"}],
   "fin": [{"a": "Hip bone", "d": 5, "src": "S p.323 (sous la symphyse)"}],
   "regles": [
