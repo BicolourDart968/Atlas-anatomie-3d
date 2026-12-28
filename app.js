@@ -1679,18 +1679,18 @@ async function farMake() {
   let running = new Set();
   while (farAsked.length) {
     // Not while a layer is awaited: its files come first, and the copies cost the page a few milliseconds.
-    while (layers.some((l) => l.on && l.state === "loading")) await new Promise((r) => setTimeout(r, 50));
+    // FX.etale: nor under a finger.
+    while (layers.some((l) => l.on && l.state === "loading") || (FX.etale && pointersDown)) await new Promise((r) => setTimeout(r, 50));
     // A few at a time: each one carries a copy of its chunk, and all of them together would take as much memory as the layers.
     while (running.size >= FAR_JOBS) await Promise.race(running);
     let c = farAsked.shift(),
       structs = c.structs.slice().sort((a, b) => openSheet(b) - openSheet(a)), // two draws at most, see Back faces
-      msg = {
-        pos: c.pos.slice(),
-        vx: c.vx.slice(),
-        index: c.all.slice(),
-        ranges: structs.map((s) => [s.v0, s.v1, s.i0, s.i1]),
-        size: farSize(c),
-      };
+      msg = { ranges: structs.map((s) => [s.v0, s.v1, s.i0, s.i1]), size: farSize(c) };
+    // Up to 15 MB to copy for a chunk of the head: one array per task with FX.etale.
+    for (let [k, a] of [["pos", c.pos], ["vx", c.vx], ["index", c.all]]) {
+      msg[k] = a.slice();
+      if (FX.etale) await yieldMain();
+    }
     let job = ouvriers
       .run("far", msg, { rank: () => 1, transfer: [msg.pos.buffer, msg.vx.buffer, msg.index.buffer] })
       .then(({ out }) => {
