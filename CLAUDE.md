@@ -155,7 +155,7 @@ node outils/mesure.mjs                 # sert l'atlas au téléphone sur le mêm
 node outils/mesure.mjs --lire [a] [b]  # résumé du dernier relevé, ou de deux côte à côte (outils/captures/telephone-*.json)
 ```
 
-La page de mesure est `outils/mesure-page.js`, chargée par `index.html` seulement avec `?mesure`. `atlas.fx.pin` fixe le niveau de la résolution adaptative (`null` : automatique).
+La page de mesure est `outils/mesure-page.js`, chargée par `index.html` seulement avec `?mesure`. `atlas.fx.pin` fixe le niveau de la résolution adaptative (`null` : automatique). `atlas.fx.pince` (tactile) : le pincement cherche son point sans arbre de toucher (`focusPoint`), après l'image suivante. `atlas.fx.etale` (tactile) : textures de fibres envoyées une à une, copies de `farMake` une par tâche et jamais sous un doigt, `showView` ne renvoie que la fin changée d'une liste de triangles.
 
 Règles tenues par le code : assemblage, corrections et tendons se font dans les workers (`ouvriers.js`), la page rend la main toutes les 10 ms (`ingestModel`) ; corrections et poids des tendons partent une fois la couche complète, donc le résultat ne dépend pas de l'ordre d'arrivée des fichiers d'une couche, ni de celui des couches (`p4All` : corrections, puis trajets, puis fascias) ; les arbres de toucher (`bvWarm`) ne sont faits que pour les couches affichées ; les shaders sont demandés avant leur première image (`shaderWarm`) : un nouveau `#define` ou plan de coupe doit y être ajouté.
 
