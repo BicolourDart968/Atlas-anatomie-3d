@@ -3,6 +3,7 @@
 // ?mesure=demarrage only starts the atlas, four times (20 seconds); ?mesure=pres only turns close views, with and without the fine fibres (1 minute). The results are sent after each step, so a tab that crashes leaves
 // what came before, and the step it died in.
 // ?mesure=gestes (about 2 minutes) plays short gestures with real pointer events on the canvas, then asks for 40 seconds with the finger.
+// ?mesure=essais (about 7 minutes) compares each FX switch off and on (see the two blocks « Gestures » and « Switches » below).
 // Frames are timed in two ways:
 // - turn(): the camera turns as under a finger, the intervals between frames are kept. That is what is seen, but never faster than the
 //   screen refreshes, so two fast settings look equal;
@@ -10,10 +11,10 @@
 //   longer overlap: for comparing settings with each other, not for a frame rate.
 (function () {
   "use strict";
-  const KEY = "atlas-mesure", mode = new URLSearchParams(location.search).get("mesure"), second = mode === "suite", boots = mode === "demarrage", near = mode === "pres", played = mode === "gestes";
-  const PART = boots ? "tours" : near ? "pres" : played ? "gestes" : null; // the key of the run that each short mode fills
-  const kindOf = (r) => ["tours", "pres", "gestes"].find((k) => r?.[k]) || null;
-  let STEPS = boots ? 4 : near ? 6 : played ? 7 : 25;
+  const KEY = "atlas-mesure", mode = new URLSearchParams(location.search).get("mesure"), second = mode === "suite", boots = mode === "demarrage", near = mode === "pres", played = mode === "gestes", tried = mode === "essais";
+  const PART = boots ? "tours" : near ? "pres" : played ? "gestes" : tried ? "essais" : null; // the key of the run that each short mode fills
+  const kindOf = (r) => ["tours", "pres", "gestes", "essais"].find((k) => r?.[k]) || null;
+  let STEPS = boots ? 4 : near ? 6 : played ? 7 : tried ? 40 : 25; // essais: counted again once the switches are known
   // &leger: one frame per setting in cost(), to try the page on a PC. Frames in a row hang the driver of an Intel Iris Xe (lost context, frozen PC).
   const LIGHT = /[?&]leger(&|$)/.test(location.search);
   const ESSAI = (/[?&](essai=[^&]*)/.exec(location.search) || [])[1]; // ?essai=a,b (see index.html): kept across the reloads
@@ -57,7 +58,7 @@
   const panel = document.createElement("div");
   panel.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99;background:#151c24;color:#e8edf2;font:15px/1.4 system-ui,sans-serif;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #3a4754;pointer-events:auto;box-sizing:border-box";
   const say = (text) => {
-    if (!panel.firstChild) panel.innerHTML = '<b></b><div style="height:6px;background:#263240;border-radius:3px;margin:8px 0"><i style="display:block;height:6px;border-radius:3px;background:#5fb3a1"></i></div><small>Environ 2 minutes. Touchez l\'écran de temps en temps pour qu\'il ne s\'éteigne pas, et restez sur cette page.</small>';
+    if (!panel.firstChild) panel.innerHTML = '<b></b><div style="height:6px;background:#263240;border-radius:3px;margin:8px 0"><i style="display:block;height:6px;border-radius:3px;background:#5fb3a1"></i></div><small>Environ ' + (tried ? 10 : 2) + ' minutes. Touchez l\'écran de temps en temps pour qu\'il ne s\'éteigne pas, et restez sur cette page.</small>';
     panel.querySelector("b").textContent = text;
     panel.querySelector("i").style.width = Math.min(100, (run.numero / STEPS) * 100) + "%";
   };
@@ -568,7 +569,80 @@
     await step("à vous : usage libre", async () => (whole(), (R.libre = await free(LIGHT ? 4 : 40))), true);
   }
 
-  // ---- Summary of the gestures.
+  // ---- Switches: each FX switch off and on, in the order off on on off, so that a phone that warms up slows both alike. Those that change
+  // the picture in motion are measured under a long drag at full resolution, those that change the gestures under the gestures they are for,
+  // at the resolution the atlas chooses. A switch absent from atlas.fx is left out. Every switch is put back.
+  const SWITCHES = {
+    envers: { pin: 0 }, lect: { pin: 0 }, voile: { pin: 0 }, vus: { pin: 0 }, entre: {},
+    colle: { play: "swipes" }, net: { play: "swipes" }, appr: { play: "swipes", n: 6 }, coupe: { play: "swipes" }, vol: { play: "taps" },
+  };
+  async function trial(name, place) {
+    const s = SWITCHES[name], got = { sans: [], avec: [] }, had = atlas.fx[name];
+    try {
+      for (const v of LIGHT ? ["sans", "avec"] : ["sans", "avec", "avec", "sans"]) {
+        atlas.fx[name] = v === "avec";
+        await fresh(place);
+        if (s.pin === 0) atlas.fx.pin = 0;
+        got[v].push(
+          await session(async () => {
+            if (s.play === "swipes") for (let k = 0; k < (s.n || 3); k++) await swipe(k % 2 ? -1 : 1), await sleep([200, 700, 600][k % 3]);
+            else if (s.play === "taps") for (let k = 0; k < 2; k++) await tap(place);
+            else await drag(LIGHT ? 800 : 2000);
+          })
+        );
+      }
+    } finally {
+      atlas.fx[name] = had;
+      atlas.fx.pin = null;
+    }
+    return got;
+  }
+  // The muscles of the outer layer of the trunk and neck, hidden one by one through the « Masquer » button, as in a dissection.
+  async function peel() {
+    const out = atlas.S.filter((s) => atlas.SYS[s.sys].key === "muscular" && /pectoralis major|deltoid muscle|latissimus dorsi|trapezius muscle|external abdominal oblique|rectus abdominis|serratus anterior|sternocleidomastoid|platysma/i.test(s.id) && !/bursa|sheath|fascia/i.test(s.id));
+    for (const s of out) {
+      await atlas.select(s, {});
+      document.querySelector("#aHide").click();
+      await raf();
+    }
+    await sleep(600);
+    return out.filter((s) => s.hidden).length;
+  }
+  async function triedRun() {
+    const R = run.essais, names = Object.keys(SWITCHES).filter((n) => n in atlas.fx);
+    R.presents = names;
+    R.absents = Object.keys(SWITCHES).filter((n) => !(n in atlas.fx));
+    STEPS = 5 + names.length * 3 + (names.includes("voile") ? 1 : 0);
+    const scene = async (key, label) => {
+      for (const n of names) await step(`essai ${n} : ${label}`, async () => ((R[key] ??= {})[n] = await trial(n, close)));
+    };
+    await step("ouverture des muscles", () => open("muscular"), true);
+    await scene("muscles", "os et muscles, de près");
+    whole();
+    await step("ouverture des autres couches", async () => { for (const k of OTHERS) await open(k); }, true);
+    await scene("beaucoup", "sept couches, de près");
+    try {
+      await step("muscles superficiels masqués", async () => (R.nbMasques = await peel()), true);
+      await scene("masques", "sept couches, muscles superficiels masqués");
+    } finally {
+      document.querySelector("#hiddenChip").click();
+    }
+    // The transparent veil only shows with something faded: « Estomper », around one structure.
+    if (names.includes("voile"))
+      await step("essai voile : sept couches estompées", async () => {
+        const s = atlas.S.find((x) => atlas.SYS[x.sys].key === "skeletal" && /^sternum|body of sternum/i.test(x.id)) || atlas.S[0];
+        await atlas.select(s, {});
+        document.querySelector("#aFade").click();
+        try {
+          (R.estompe ??= {}).voile = await trial("voile", close);
+        } finally {
+          document.querySelector("#aFade").click();
+          document.querySelector("#sClose").click();
+        }
+      });
+  }
+
+  // ---- Summary of these two runs.
   function summaryGestures(put, num) {
     const P = { pausesCourtes: "gestes courts, pauses de 0,2 s", pausesLongues: "gestes courts, pauses de 2,2 s", reprises: "reprise à l'arrivée de l'image fixe", doigtPose: "doigt posé", pincement: "pincement", toucherVol: "toucher puis vol" };
     const ms = (x) => (x == null ? "?" : num(Math.round(x)) + " ms");
@@ -584,6 +658,30 @@
     const f = run.gestes?.libre;
     put("Usage libre", f && `${f.gestes} gestes · ${line(f)} · blocage ${ms(f.blocage)}`);
   }
+  function summaryTrials(put, num) {
+    const E = run.essais;
+    if (!E?.presents) return;
+    put("Réglages essayés", E.presents.join(", ") || "aucun");
+    put("Réglages absents", E.absents.join(", ") || "aucun");
+    put("Muscles superficiels masqués", E.nbMasques);
+    const mean = (runs, f) => {
+      const a = runs.map((r) => r[f]).filter((x) => x != null);
+      return a.length ? num(r1(sum(a) / a.length)) : "?";
+    };
+    const rate = (runs) => {
+      const a = runs.flatMap((r) => r.intervalles);
+      return a.length ? num(r1((1000 * a.length) / sum(a))) : "?";
+    };
+    for (const [k, n] of [["muscles", "Os et muscles"], ["beaucoup", "Sept couches"], ["masques", "Sept couches masquées"], ["estompe", "Estompées"]])
+      for (const [name, got] of Object.entries(E[k] || {}))
+        for (const v of ["sans", "avec"]) {
+          const a = got[v], play = SWITCHES[name].play;
+          put(`${n}, ${name}, ${v}`, !play ? `${rate(a)} images/s · p90 ${mean(a, "p90")} ms · ${mean(a, "lentes")} % lentes`
+            : play === "taps" ? `saut au départ ${mean(a, "saut")} % · plus long trou ${mean(a, "ecartMax")} ms · p90 ${mean(a, "p90")} ms`
+            : `1re image ${mean(a, "premiere")} ms · plus long trou ${mean(a, "ecartMax")} ms · p90 ${mean(a, "p90")} ms · au lâcher ${mean(a, "suivi")} % · images fixes sous le doigt ${mean(a, "fixeSousLeDoigt")}`);
+        }
+  }
+
   // ---- Summary: [label, value] lines, shown here and by « node outils/mesure.mjs --lire ».
   function summary() {
     const a = run.appareil || {}, M = run.mesures, L = [], put = (n, v) => v != null && L.push([n, v]);
@@ -624,6 +722,7 @@
       put(n, (left > 0.7 ? "les triangles" : left < 0.4 ? "les pixels" : "triangles et pixels") + ` (${Math.round(left * 100)} % du temps reste avec très peu de pixels)`);
     }
     summaryGestures(put, num);
+    summaryTrials(put, num);
     const w = Object.values(run.couches).at(-1);
     put("Géométrie en mémoire", w?.octets && Math.round(w.octets / 1e6) + " Mo");
     put("Contextes WebGL perdus", run.contextesPerdus.length ? run.contextesPerdus.join(", ") : "aucun");
@@ -636,7 +735,7 @@
     run.etape = "fini";
     run.resume = summary();
     await send();
-    history.replaceState(null, "", location.pathname + "?mesure" + (boots ? "=demarrage" : near ? "=pres" : played ? "=gestes" : "") + KEPT + location.hash);
+    history.replaceState(null, "", location.pathname + "?mesure" + (boots ? "=demarrage" : near ? "=pres" : played || tried ? "=" + mode : "") + KEPT + location.hash);
     panel.style.top = "0";
     panel.style.overflow = "auto";
     panel.innerHTML = '<h2 style="font-size:20px;margin:8px 0"></h2><p></p><p><button data-a="copy">Copier les résultats</button> <button data-a="again">Recommencer</button></p><table style="border-collapse:collapse;width:100%;font-size:14px"></table>';
@@ -678,7 +777,7 @@
       run.interruption = run.etape;
       flow(0);
     } else {
-      try { await (boots ? starts() : near || played ? (await step("démarrage", startup, true), await step("appareil", device), await (near ? closeUp() : playedRun())) : second ? then() : first()); } catch (e) { run.erreurs.push(`${run.etape} : ${e.message}`); }
+      try { await (boots ? starts() : near || played || tried ? (await step("démarrage", startup, true), await step("appareil", device), await (near ? closeUp() : played ? playedRun() : triedRun())) : second ? then() : first()); } catch (e) { run.erreurs.push(`${run.etape} : ${e.message}`); }
     }
     await finish();
   });
