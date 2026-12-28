@@ -673,7 +673,10 @@ function aoDraw(part) {
   if (vus) vus.frame(mo);
   fibSharp(!mo);
   FXU.l.value = mo && FX.lect ? 0.5 : 0;
-  if (mo) motionSides(true);
+  if (mo) {
+    motionSides(true);
+    if (entre && entre.draw(k, ao, !motion.on)) return void motionSides(false); // see Images in between
+  }
   renderer.getDrawingBufferSize(sz);
   let dw = Math.max(1, one ? Math.round(sz.x * k) : sz.x >> 1),
     dh = Math.max(1, one ? Math.round(sz.y * k) : sz.y >> 1),
@@ -845,6 +848,59 @@ function veilWarm() {
       m.forceSinglePass = false;
     }
   }
+}
+// ---- Images in between (FX.entre, off by default; touch screens): during a movement the geometry is drawn over several frames, and each one shows
+// the last whole image seen from where the camera is now. The whole of it is in entre.js, loaded when it is turned on: true, slices as
+// needed; 2, 3 or 4, that many; false. FX.entreS: {n: slices in force, pictures: geometry images, shown: frames that show one, usual: frames drawn as without it}.
+var entre = null,
+  entreOn = false;
+Object.defineProperty(FX, "entre", {
+  get: () => entreOn,
+  set: async (on) => {
+    entreOn = on;
+    if (on && one && isTouch && !entre) {
+      let { create } = await import("./entre.js").catch(() => ({}));
+      if (!create) return void console.warn("entre.js n'a pas pu être lu");
+      if (!aoS) aoS = aoInit();
+      if (entreOn && !entre)
+        entre = create({ renderer, scene, camera, controls, chunks, live: landmarkMarker, passes: () => aoS, usual: aoShade, key: () => [explodeU.xpK.value, FXU.w.value, FXU.b.value, FXU.m.value, +FX.ao], again: requestRender, heavy: (m) => m === materials.muscle });
+    }
+    if (entre && !entreOn) {
+      entre.dispose();
+      entre = null;
+    }
+    entre?.set(+entreOn);
+  },
+});
+Object.defineProperty(FX, "entreS", { get: () => entre?.state });
+// The passes that follow the scene in aoDraw, for a target D in motion: its shadows, then its colour times them, smoothed, into the target to.
+function aoShade(D, to, ao) {
+  let { A, mA, mC, q, cam } = aoS,
+    w = Math.max(1, D.width >> 1),
+    h = Math.max(1, D.height >> 1),
+    u = mA.uniforms,
+    v = mC.uniforms;
+  if (A.width !== w || A.height !== h) A.setSize(w, h);
+  if (ao) {
+    u.tD.value = D.depthTexture;
+    u.pI.value.copy(camera.projectionMatrixInverse);
+    u.px.value.set(1 / w, 1 / h);
+    u.asp.value = w / h;
+    u.prj.value = camera.projectionMatrix.elements[5] * 0.5;
+    u.rad.value = 0.014 * Math.min(3, Math.max(1, camera.position.distanceTo(controls.target) / 0.5));
+    q.material = mA;
+    renderer.setRenderTarget(A);
+    renderer.render(q, cam);
+  }
+  v.tD.value = D.depthTexture;
+  v.tC.value = D.texture;
+  v.px.value.set(1 / w, 1 / h);
+  v.cp.value.set(1 / D.width, 1 / D.height);
+  v.on.value = +ao;
+  v.aa.value = +(msaa && FX.aa);
+  q.material = mC;
+  renderer.setRenderTarget(to);
+  renderer.render(q, cam);
 }
 Object.defineProperty(FX, "st", {
   get: () => [rsl, mot, noAo, rsc],
