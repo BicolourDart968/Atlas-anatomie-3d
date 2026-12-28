@@ -156,10 +156,24 @@ def tourne(v, w):
     """fait tourner chaque v du vecteur rotation w (Rodrigues)"""
     a = np.linalg.norm(w, axis=1, keepdims=True); k = w / np.maximum(a, 1e-12); return v * np.cos(a) + np.cross(k, v) * np.sin(a) + k * (k * v).sum(1, keepdims=True) * (1 - np.cos(a))
 
-def noeuds(V, P, x, E):
+def defroisser(V, D, F, g, seuil=1e-3, tours=24):
+    """Au bout fourchu d'un tronc, deux sommets voisins suivent deux segments différents et la surface part en pique. On lisse le déplacement,
+    seulement autour des arêtes qui changent de longueur de plus de `seuil` : le reste du nerf garde sa place exacte."""
+    e = np.vstack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); e = np.unique(np.sort(g[e], axis=1), axis=0); e = e[e[:, 0] != e[:, 1]]; a, b = e.T
+    if not len(e): return D
+    M = coo_matrix((np.ones(2 * len(e)), (np.r_[a, b], np.r_[b, a])), (len(V),) * 2).tocsr(); m = np.maximum(np.asarray(M.sum(1)).ravel(), 1)[:, None]; l = np.linalg.norm(V[a] - V[b], axis=1); D = D.copy()
+    for _ in range(tours):
+        W = V + D; k = np.abs(np.linalg.norm(W[a] - W[b], axis=1) - l) > seuil
+        if not k.any(): break
+        z = np.zeros(len(V)); z[a[k]] = z[b[k]] = 1
+        for _ in range(2): z = np.maximum(z, (M @ z > 0) * 1.)
+        D = np.where(z[:, None] > 0, .5 * D + .5 * (M @ D) / m, D)
+    return D
+
+def noeuds(V, P, x, E, F=None):
     """[x, y, z, dx, dy, dz, ...] en dixièmes de millimètre : un nœud par sommet du maillage. Chaque section du tube suit sa ligne centrale ET
     tourne avec elle ; déplacée sans tourner, elle s'aplatissait dans les virages et avançait par paliers entre deux nœuds."""
-    _, k = np.unique(np.round(V * 2e4).astype(int), axis=0, return_index=True); V = V[np.sort(k)]
+    _, k, inv = np.unique(np.round(V * 2e4).astype(int), axis=0, return_index=True, return_inverse=True); V = V[np.sort(k)]; rang = np.empty(len(k), int); rang[np.argsort(k)] = np.arange(len(k)); g = rang[inv.ravel()]
     if not len(E): D = np.repeat(x - P, len(V), 0)[:len(V)]
     else:
         u, v = RG.unit(P[E[:, 1]] - P[E[:, 0]]), RG.unit(x[E[:, 1]] - x[E[:, 0]]); c = np.cross(u, v); n = np.linalg.norm(c, axis=1, keepdims=True); W = c / np.maximum(n, 1e-9) * np.arctan2(n, (u * v).sum(1, keepdims=True))
@@ -179,8 +193,9 @@ def noeuds(V, P, x, E):
         best = np.full(len(V), 1e9); D = np.zeros_like(V); A = P[E[:, 0]]; B = P[E[:, 1]]; l2 = np.maximum(((B - A) ** 2).sum(1), 1e-12)
         cand = cKDTree((A + B) / 2).query(V, k=min(12, len(E)))[1].reshape(len(V), -1)
         for q in cand.T:
-            e = E[q]; t = np.clip(((V - A[q]) * (B[q] - A[q])).sum(1) / l2[q], 0, 1)[:, None]; o = V - (A[q] + t * (B[q] - A[q])); d = np.linalg.norm(o, axis=1); g = d < best - 1e-7
-            N = (2 * t**3 - 3 * t**2 + 1) * x[e[:, 0]] + (t**3 - 2 * t**2 + t) * ta[q] + (3 * t**2 - 2 * t**3) * x[e[:, 1]] + (t**3 - t**2) * tb[q] + tourne(o, S[e[:, 0]] + t * (S[e[:, 1]] - S[e[:, 0]])); D[g] = (N - V)[g]; best[g] = d[g]
+            e = E[q]; t = np.clip(((V - A[q]) * (B[q] - A[q])).sum(1) / l2[q], 0, 1)[:, None]; o = V - (A[q] + t * (B[q] - A[q])); d = np.linalg.norm(o, axis=1); h = d < best - 1e-7
+            N = (2 * t**3 - 3 * t**2 + 1) * x[e[:, 0]] + (t**3 - 2 * t**2 + t) * ta[q] + (3 * t**2 - 2 * t**3) * x[e[:, 1]] + (t**3 - t**2) * tb[q] + tourne(o, S[e[:, 0]] + t * (S[e[:, 1]] - S[e[:, 0]])); D[h] = (N - V)[h]; best[h] = d[h]
+        if F is not None: D = defroisser(V, D, np.asarray(F).reshape(-1, 3).astype(int), g)
     return [float(z) if z % 1 else int(z) for z in np.round(np.hstack([V, D]) * 1e4, 1).ravel()]
 
 if __name__ == '__main__':
@@ -204,7 +219,7 @@ if __name__ == '__main__':
     S = resoudre(G, J, bouge, fixes, tenu, o.tours); sortie = {r: dict(garde.get(r, {})) for r in regs}
     for n in bouge:
         P, x, E = S[G.id(n, 'l')]; m = np.linalg.norm(x - P, axis=1).max() * 1e3; r = J[n]['region']; sortie[r].pop(n, None)
-        if m > .15: sortie[r][n] = noeuds(G.m[G.id(n, 'l')][1], P, x, E)
+        if m > .15: sortie[r][n] = noeuds(G.m[G.id(n, 'l')][1], P, x, E, G.m[G.id(n, 'l')][2])
         if m > 12: print('  %s : déplacé de %.0f mm au plus' % (n, m))
     for r in regs: ecrire(os.path.join(DEP, r + '.json'), lambda t: json.dump(sortie[r], open(t, 'w', encoding='utf8'), separators=(',', ':')))
     print(assembler(), 'nerfs dans data/nerfs.json')
