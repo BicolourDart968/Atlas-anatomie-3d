@@ -2510,13 +2510,13 @@ function unpackNormals(vx, n) {
 // and are drawn so from twice as near. Below 1.5 mm (a pixel, from as far as the cubes serve) a cube saves nothing that shows.
 export const FAR_CELL = 0.006,
   FAR_THIN = { arteries: 0.003, veins: 0.003, nervous: 0.003, lymphoid: 0.003 };
-export function* farIndex({ pos, normal, vx, index, ranges, size: large = FAR_CELL }) {
+export function* farIndex({ pos, normal, vx, index, ranges, size: large = FAR_CELL, least = large === FAR_CELL ? 0.001 : 0.0015 }) {
   let nor = normal || unpackNormals(vx, pos.length / 3),
     far = new Uint32Array(index.length),
     farRanges = [],
     f = 0;
   for (let [v0, v1, i0, i1] of ranges) {
-    let part = moteur.farTriangles(pos, nor, index, v0, v1, i0, i1, large, large === FAR_CELL ? 0.001 : 0.0015);
+    let part = moteur.farTriangles(pos, nor, index, v0, v1, i0, i1, large, least);
     far.set(part, f);
     farRanges.push([f, (f += part.length)]);
     yield;

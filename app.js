@@ -1914,14 +1914,17 @@ function rebuildChunkIndex(i) {
 // when the attribute it comes from changes (farCopy): corrections, tendons, exploded view, movements. Its triangles are asked of a worker once the layers shown
 // are loaded (farMake), and only where they serve: on a touch screen.
 // Far enough: a cube of farIndex is under FAR_PIXELS pixels (of the screen, not of the page) at the centre of the chunk. FX.far, for the bench: true, false, or null (by itself).
-var FAR_PIXELS = 5,
+// In Détaillée the cubes are of 2 mm and serve from where they are under 2.5 pixels: those of 6 mm left dents in the sheets of the abdomen and
+// moved the edges of the tendons, and all of it jumped back into place when the body stopped.
+var FAR_PIXELS = isLite ? 5 : 2.5,
+  FAR_FINE = 0.002,
   FAR_JOBS = 4,
   farPin = null,
   chunkView = (geo, all, verts) => {
     let attr = new BufferAttribute(all, 1);
     return { geo, all, verts, attr, draw: null, drawAttr: null, sig: 0, index: attr, count: 1 / 0 };
   },
-  farSize = (c) => FAR_THIN[layers[c.sys].key] || FAR_CELL,
+  farSize = (c) => (isLite ? FAR_THIN[layers[c.sys].key] || FAR_CELL : FAR_FINE),
   farAsked = [],
   farBusy = false;
 // A geometry draws its identifier with Math.random, at a moment that depends on the workers: smoke.mjs, which replays Math.random from a seed,
@@ -1948,7 +1951,7 @@ async function farMake() {
     while (running.size >= FAR_JOBS) await Promise.race(running);
     let c = farAsked.shift(),
       structs = c.structs.slice().sort((a, b) => openSheet(b) - openSheet(a)), // two draws at most, see Back faces
-      msg = { ranges: structs.map((s) => [s.v0, s.v1, s.i0, s.i1]), size: farSize(c) };
+      msg = { ranges: structs.map((s) => [s.v0, s.v1, s.i0, s.i1]), size: farSize(c), least: FAR_THIN[layers[c.sys].key] ? 0.0015 : 0.001 };
     // Up to 15 MB to copy for a chunk of the head: one array per task with FX.etale.
     for (let [k, a] of [["pos", c.pos], ["vx", c.vx], ["index", c.all]]) {
       msg[k] = a.slice();
