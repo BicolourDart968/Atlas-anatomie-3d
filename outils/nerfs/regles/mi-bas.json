@@ -1,0 +1,321 @@
+{
+"Tibial nerve": {
+  "origine": [{"a": "Sciatic nerve", "src": "R p.7"}],
+  "fin": [{"a": "Medial plantar nerve", "src": "R p.7"}, {"a": "Lateral plantar nerve", "src": "R p.7"}, {"a": "Flexor retinaculum of ankle", "d": 8, "src": "A Gray"}],
+  "traverse": ["Soleus muscle"],
+  "regles": [
+    {"t": "cote", "avec": "Popliteal artery", "k": "lat+post", "d": 25, "ou": ["Femur", 0.75, 0.9], "src": "A Gray", "txt": "dans le haut de la fosse poplitée, latéral et superficiel à l'artère poplitée"},
+    {"t": "cote", "avec": "Popliteal vein", "k": "post", "d": 16, "ou": ["Femur", 0.76, 0.99], "src": "S2 p.649", "txt": "dans toute la fosse poplitée, en arrière (superficiel) de la veine poplitée"},
+    {"t": "cote", "avec": "Popliteal artery", "k": "post", "d": 22, "ou": ["Femur", 0.93, 1.01], "src": "A Gray", "txt": "croise les vaisseaux poplités en arrière, à la hauteur du genou"},
+    {"t": "cote", "avec": "Popliteal artery", "k": "med+post", "d": 12, "cos": 0.7, "ou": ["Tibia", 0.08, 0.15], "src": "A Gray", "txt": "au bas de la fosse, passé au côté médial de l'artère poplitée, en arrière d'elle"},
+    {"t": "entre", "avec": [["Lateral head of gastrocnemius"], ["Medial head of gastrocnemius"]], "d": 14, "ou": ["Femur", 0.93, 1.01], "poids": 0.6, "src": "S p.327", "txt": "passe entre les deux chefs du gastrocnémien"},
+    {"t": "sous", "avec": ["Lateral head of gastrocnemius", "Medial head of gastrocnemius"], "k": "post", "ou": ["Tibia", 0.08, 0.5], "src": "S2 p.646", "txt": "recouvert par le gastrocnémien"},
+    {"t": "sur", "avec": "Popliteus muscle", "k": "post", "ou": ["Tibia", 0.06, 0.145], "src": "R p.8", "txt": "en arrière du muscle poplité"},
+    {"t": "cote", "avec": "Common fibular nerve", "k": "med", "d": 60, "ou": ["Femur", 0.79, 0.92], "poids": 5, "src": "R p.7", "txt": "médial au fibulaire commun dès la division du sciatique"},
+    {"t": "sous", "avec": "Soleus muscle", "k": "post", "ou": ["Tibia", 0.27, 0.78], "poids": 4, "src": "R p.7", "txt": "passe sous l'arcade du soléaire, puis sous le soléaire"},
+    {"t": "sur", "avec": ["Tibialis posterior muscle", "Flexor digitorum longus", "Flexor hallucis longus", "Tibia"], "k": "post", "ou": ["Tibia", 0.25, 0.88], "src": "S p.327", "txt": "sur le plan profond de la jambe (tibial postérieur, longs fléchisseurs)"},
+    {"t": "cote", "avec": ["Popliteal artery", "Tibiofibular trunk"], "k": "med+post", "d": 14, "ou": ["Tibia", 0.09, 0.15], "src": "A Gray", "txt": "au-dessus de l'arcade du soléaire, encore médial aux vaisseaux"},
+    {"t": "longe", "avec": ["Tibiofibular trunk", "Posterior tibial artery"], "d": 5, "ou": ["Tibia", 0.17, 0.26], "poids": 8, "src": "R p.9", "txt": "franchit l'arcade du soléaire avec les vaisseaux, contre eux"},
+    {"t": "cote", "avec": "Posterior tibial artery", "k": "post", "d": 10, "ou": ["Tibia", 0.28, 0.36], "src": "A Gray", "txt": "croise l'artère tibiale postérieure en arrière"},
+    {"t": "cote", "avec": "Posterior tibial artery", "k": "med+post", "d": 10, "ou": ["Tibia", 0.2, 0.27], "poids": 8, "src": "A Gray", "txt": "sous l'arcade, d'abord médial (et postérieur) aux vaisseaux tibiaux postérieurs"},
+    {"t": "hors", "avec": "Soleus muscle", "ou": ["Tibia", 0.215, 1], "poids": 3, "src": "R p.7", "txt": "ne traverse le soléaire qu'à son arcade tendineuse (le maillage n'y laisse que la place des vaisseaux)"},
+    {"t": "hors", "avec": "Soleus muscle", "ou": ["Tibia", 0.0, 0.15], "src": "R p.7", "txt": "au-dessus de l'arcade, en dehors du soléaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [82.5, 384, -67]}, "poids": 20, "src": "A Gray", "txt": "arrive à l'arcade du soléaire en arrière du tronc tibio-fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [89.5, 362, -58]}, "poids": 20, "src": "R p.7", "txt": "débouche sous le soléaire, en arrière de l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [90.5, 350, -57]}, "poids": 20, "src": "R p.7", "txt": "en avant du soléaire, en arrière de l'artère tibiale postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [86.5, 376, -64.5]}, "poids": 20, "src": "R p.7", "txt": "passe sous l'arcade du soléaire, entre elle et les vaisseaux"},
+    {"t": "cote", "avec": "Posterior tibial artery", "k": "lat", "d": 8, "ou": ["Tibia", 0.4, 0.84], "src": "A Gray", "txt": "puis latéral à l'artère tibiale postérieure jusqu'à la cheville"},
+    {"t": "cote", "avec": "Posterior tibial artery", "k": "lat+post", "d": 8, "ou": ["Tibia", 0.86, 1], "poids": 6, "src": "A Gray", "txt": "derrière la malléole médiale, en arrière et latéral à l'artère (ordre : tibial postérieur, long fléchisseur des orteils, artère, nerf, long fléchisseur de l'hallux)"},
+    {"t": "entre", "avec": [["Flexor digitorum longus"], ["Flexor hallucis longus"]], "d": 12, "ou": ["Tibia", 0.85, 1.04], "poids": 0.3, "src": "R p.7", "txt": "entre les tendons du long fléchisseur des orteils et du long fléchisseur de l'hallux"},
+    {"t": "cote", "avec": "Tibia", "k": "post", "d": 18, "ou": ["Tibia", 0.86, 0.97], "src": "S p.327", "txt": "contourne la malléole médiale par l'arrière"},
+    {"t": "sous", "avec": "Flexor retinaculum of ankle", "k": "med", "ou": ["Tibia", 0.985, 1.04], "src": "S p.327", "txt": "sous le rétinaculum des fléchisseurs"}
+  ]
+},
+"Common fibular nerve": {
+  "origine": [{"a": "Sciatic nerve", "src": "R p.7"}],
+  "fin": [{"a": "Deep fibular nerve", "src": "R p.7"}, {"a": "Superficial fibular nerve", "src": "R p.7"}],
+  "regles": [
+    {"t": "cote", "avec": "Tibial nerve", "k": "lat", "d": 45, "ou": ["Femur", 0.79, 1], "poids": 4, "src": "S p.324", "txt": "terminale latérale du sciatique : s'écarte du nerf tibial en dehors"},
+    {"t": "cote", "avec": ["Long head of biceps femoris", "Short head of biceps femoris"], "k": "med+post", "d": 8, "ou": ["Femur", 0.79, 1.0], "poids": 8, "src": "R p.7", "txt": "longe le bord médial du biceps fémoral et de son tendon"},
+    {"t": "entre", "avec": [["Long head of biceps femoris", "Short head of biceps femoris"], ["Lateral head of gastrocnemius"]], "d": 10, "ou": ["Femur", 0.93, 1.01], "poids": 1.5, "src": "A Gray", "txt": "entre le tendon du biceps fémoral et le chef latéral du gastrocnémien"},
+    {"t": "cote", "avec": "Lateral head of gastrocnemius", "k": "lat+post", "d": 8, "ou": ["Femur", 0.93, 1.03], "poids": 2, "src": "S2 p.646", "txt": "croise le chef latéral du gastrocnémien en surface, au bord latéral"},
+    {"t": "sur", "avec": "Lateral head of gastrocnemius", "k": "lat", "ou": ["Femur", 0.92, 1.03], "poids": 10, "src": "A Gray", "txt": "le chef latéral du gastrocnémien est en dedans du nerf"},
+    {"t": "passe", "d": 3, "par": {"xyz": [97, 486, -60]}, "poids": 20, "src": "A Gray", "txt": "dans le sillon entre le tendon du biceps et le chef latéral du gastrocnémien, sous le fascia"},
+    {"t": "passe", "d": 3, "par": {"xyz": [103, 479.5, -61.5]}, "poids": 20, "src": "A Gray", "txt": "dans le sillon entre le tendon du biceps et le chef latéral du gastrocnémien, sous le fascia"},
+    {"t": "passe", "d": 3, "par": {"xyz": [107.7, 472, -62.6]}, "poids": 20, "src": "A Gray", "txt": "dans le sillon entre le tendon du biceps et le chef latéral du gastrocnémien, sous le fascia"},
+    {"t": "passe", "d": 3, "par": {"xyz": [111.3, 464, -62.8]}, "poids": 20, "src": "A Gray", "txt": "dans le sillon entre le tendon du biceps et le chef latéral du gastrocnémien, sous le fascia"},
+    {"t": "passe", "d": 3, "par": {"xyz": [114.5, 455, -62.5]}, "poids": 20, "src": "A Gray", "txt": "dans le sillon entre le tendon du biceps et le chef latéral du gastrocnémien, sous le fascia"},
+    {"t": "passe", "d": 3, "par": {"xyz": [120, 440, -60.5]}, "poids": 20, "src": "A Gray", "txt": "dans le sillon entre le tendon du biceps et le chef latéral du gastrocnémien, sous le fascia"},
+    {"t": "passe", "d": 3, "par": {"xyz": [122.5, 425, -59.5]}, "poids": 20, "src": "A Gray", "txt": "dans le sillon entre le tendon du biceps et le chef latéral du gastrocnémien, sous le fascia"},
+    {"t": "passe", "d": 3, "par": {"xyz": [121.5, 410, -57]}, "poids": 20, "src": "A Gray", "txt": "dans le sillon entre le tendon du biceps et le chef latéral du gastrocnémien, sous le fascia"},
+    {"t": "loin", "avec": "Femur", "d": 5, "src": "A Gray", "txt": "reste superficiel, à distance du condyle fémoral"},
+    {"t": "cote", "avec": "Fibula", "k": "post", "d": 10, "ou": ["Fibula", 0.01, 0.055], "src": "R p.7", "txt": "croise le dos de la tête de la fibula"},
+    {"t": "cote", "avec": "Fibula", "k": "lat+post", "d": 7, "ou": ["Fibula", 0.07, 0.12], "src": "S p.325", "txt": "contourne le col de la fibula par l'arrière et le dehors, contre l'os"},
+    {"t": "longe", "avec": "Fibularis longus muscle", "d": 8, "ou": {"soi": [0.96, 1]}, "src": "A Gray", "txt": "se divise à l'entrée du long fibulaire"}
+  ]
+},
+"Deep fibular nerve": {
+  "origine": [{"a": "Common fibular nerve", "src": "R p.19"}],
+  "fin": [{"a": "Dorsal digital branches of deep fibular nerve", "src": "S p.326"}, {"a": "Muscular branches of deep fibular nerve", "src": "S p.326"}],
+  "traverse": ["Fibularis longus muscle", "Extensor digitorum longus"],
+  "regles": [
+    {"t": "hors", "avec": "Fibula", "ou": {"soi": [0.015, 0.1]}, "poids": 12, "src": "A Gray", "txt": "contre le col de la fibula, jamais dedans"},
+    {"t": "cote", "avec": "Fibula", "k": "lat", "d": 8, "ou": {"soi": [0, 0.03]}, "src": "A Gray", "txt": "naît contre la face latérale du col de la fibula et le contourne vers l'avant"},
+    {"t": "cote", "avec": "Fibula", "k": "ant+lat", "d": 10, "ou": {"soi": [0.03, 0.06]}, "src": "A Gray", "txt": "puis en avant du col, vers la loge antérieure"},
+    {"t": "sous", "avec": "Fibularis longus muscle", "k": "lat+ant", "ou": {"soi": [0, 0.03]}, "min": 0.6, "poids": 5, "src": "R p.19", "txt": "passe d'abord sous le long fibulaire"},
+    {"t": "dans", "avec": ["Extensor digitorum longus"], "ou": {"soi": [0, 0.12]}, "min": 0.1, "src": "S2 p.643", "txt": "traverse l'origine du long extenseur des orteils (et la cloison antérieure)"},
+    {"t": "hors", "avec": ["Extensor digitorum longus", "Fibularis longus muscle"], "ou": ["Tibia", 0.21, 1.1], "src": "A Gray", "txt": "passé la cloison, ne traverse plus ni le long extenseur des orteils ni le long fibulaire"},
+    {"t": "cote", "avec": "Interosseous membrane of leg", "k": "ant", "d": 13, "ou": ["Tibia", 0.21, 0.75], "src": "A Gray", "txt": "descend en avant de la membrane interosseuse"},
+    {"t": "cote", "avec": "Anterior tibial artery", "k": "lat", "d": 8, "ou": ["Tibia", 0.22, 0.47], "poids": 3, "src": "A Gray", "txt": "rejoint l'artère tibiale antérieure à son côté latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [111.7, 284, -27.8]}, "poids": 20, "src": "A Gray", "txt": "entre l'artère et le long extenseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [112, 272, -27.3]}, "poids": 20, "src": "A Gray", "txt": "entre l'artère et le long extenseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [112, 261, -27.7]}, "poids": 20, "src": "A Gray", "txt": "entre l'artère et le long extenseur des orteils"},
+    {"t": "cote", "avec": "Anterior tibial artery", "k": "ant+lat", "d": 8, "ou": ["Tibia", 0.44, 0.53], "poids": 9, "src": "A Gray", "txt": "la croise en avant, entre elle et le long extenseur des orteils"},
+    {"t": "cote", "avec": "Anterior tibial artery", "k": "ant", "d": 8, "ou": ["Tibia", 0.49, 0.65], "poids": 2, "src": "A Gray", "txt": "passe en avant de l'artère au tiers moyen de la jambe"},
+    {"t": "passe", "d": 4, "par": {"xyz": [111, 250, -27.5]}, "poids": 40, "src": "A Gray", "txt": "en avant de l'artère, dans l'interstice du tibial antérieur"},
+    {"t": "passe", "d": 4, "par": {"xyz": [110, 238, -26.7]}, "poids": 40, "src": "A Gray", "txt": "en avant de l'artère, dans l'interstice du tibial antérieur"},
+    {"t": "passe", "d": 4, "par": {"xyz": [108.5, 225, -26.8]}, "poids": 40, "src": "A Gray", "txt": "en avant de l'artère, dans l'interstice du tibial antérieur"},
+    {"t": "passe", "d": 4, "par": {"xyz": [106.5, 210, -27]}, "poids": 40, "src": "A Gray", "txt": "en avant de l'artère, dans l'interstice du tibial antérieur"},
+    {"t": "passe", "d": 4, "par": {"xyz": [104.5, 198, -27.5]}, "poids": 40, "src": "A Gray", "txt": "en avant de l'artère, dans l'interstice du tibial antérieur"},
+    {"t": "passe", "d": 4, "par": {"xyz": [103, 186, -27]}, "poids": 40, "src": "A Gray", "txt": "en avant de l'artère, dans l'interstice du tibial antérieur"},
+    {"t": "cote", "avec": "Anterior tibial artery", "k": "lat", "d": 8, "ou": ["Tibia", 0.74, 0.97], "poids": 5, "src": "A Gray", "txt": "de nouveau latéral à l'artère au tiers inférieur et à la cheville"},
+    {"t": "entre", "avec": [["Tibialis anterior muscle"], ["Extensor digitorum longus"]], "d": 12, "ou": ["Tibia", 0.21, 0.4], "src": "R p.19", "txt": "en haut, entre le tibial antérieur et le long extenseur des orteils"},
+    {"t": "entre", "avec": [["Tibialis anterior muscle"], ["Extensor hallucis longus", "Extensor digitorum longus"]], "d": 9, "ou": ["Tibia", 0.45, 0.72], "poids": 0.1, "src": "R p.8", "txt": "puis entre le tibial antérieur en dedans, le long extenseur de l'hallux et celui des orteils en dehors"},
+    {"t": "entre", "avec": [["Extensor hallucis longus"], ["Extensor digitorum longus", "Tendon of extensor digitorum longus"]], "d": 12, "ou": ["Tibia", 0.86, 1], "src": "R p.8", "txt": "à la cheville, entre les tendons du long extenseur de l'hallux et du long extenseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [93, 128, -26.6]}, "poids": 20, "src": "A Gray", "txt": "à la cheville, en arrière du rétinaculum"},
+    {"t": "sous", "avec": "Superior extensor retinaculum of ankle", "k": "ant", "ou": [{"niv": "Superior extensor retinaculum of ankle", "m": 9}, {"pres": "Superior extensor retinaculum of ankle", "d": 6}], "poids": 8, "src": "R p.18", "txt": "sous le rétinaculum supérieur des extenseurs"},
+    {"t": "sous", "avec": "Superior fibular retinaculum", "k": "ant+sup", "ou": [{"pres": "Superior fibular retinaculum", "d": 14}, {"dela": {"xyz": [80, 75, -8]}, "vers": "ant"}, {"dela": {"xyz": [80, 70, 12]}, "vers": "post"}], "src": "R p.18", "txt": "sous le rétinaculum inférieur des extenseurs (maillage nommé Superior fibular retinaculum)"},
+    {"t": "cote", "avec": "Dorsalis pedis artery", "k": "lat", "d": 8, "ou": [{"dela": {"xyz": [80, 75, -6]}, "vers": "ant"}, {"dela": {"xyz": [80, 70, 36]}, "vers": "post"}], "poids": 6, "src": "A Gray", "txt": "au dos du pied, latéral à l'artère dorsale du pied"},
+    {"t": "cote", "avec": "Extensor hallucis longus", "k": "lat", "d": 18, "ou": {"soi": [0.86, 1]}, "src": "A Gray", "txt": "latéral au tendon du long extenseur de l'hallux"},
+    {"t": "passe", "d": 2, "par": {"xyz": [78.2, 48.3, 50]}, "poids": 20, "src": "A Gray", "txt": "sur le premier métatarsien, en surface du premier interosseux dorsal"},
+    {"t": "hors", "avec": "Dorsal metatarsal veins", "ou": {"dela": {"xyz": [80, 40, 30]}, "vers": "ant"}, "poids": 4, "src": "A Gray", "txt": "à côté des veines"},
+    {"t": "hors", "avec": "Dorsal interossei muscles of foot", "ou": {"dela": {"xyz": [80, 40, 30]}, "vers": "ant"}, "poids": 14, "src": "A Gray", "txt": "en surface du premier interosseux dorsal"},
+    {"t": "entre", "avec": [["First metatarsal bone"], ["Second metatarsal bone"]], "d": 12, "ou": {"soi": [0.97, 1]}, "min": 0.6, "src": "S p.326", "txt": "finit dans le premier espace intermétatarsien"}
+  ]
+},
+"Muscular branches of deep fibular nerve": {
+  "origine": [{"a": "Deep fibular nerve", "src": "S p.326"}],
+  "fin": [{"a": "Extensor digitorum brevis", "src": "S p.326"}],
+  "detache": ["Intermediate dorsal cutaneous nerve of foot"],
+  "regles": [
+    {"t": "hors", "avec": "Navicular bone", "poids": 10, "src": "A Gray", "txt": "contre l'os, jamais dedans"},
+    {"t": "sous", "avec": ["Extensor digitorum brevis", "Extensor hallucis brevis"], "k": "ant+sup", "ou": {"soi": [0.4, 1]}, "src": "A Gray", "txt": "se porte en dehors sous le court extenseur des orteils"},
+    {"t": "hors", "avec": ["Extensor digitorum brevis", "Extensor hallucis brevis"], "poids": 8, "src": "A Gray", "txt": "entre les os du tarse et les courts extenseurs, sans les traverser"},
+    {"t": "passe", "d": 3, "par": {"xyz": [88.5, 69, -13.5]}, "poids": 20, "src": "A Gray", "txt": "entre les os du tarse et les courts extenseurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [92, 64, -7.5]}, "poids": 20, "src": "A Gray", "txt": "entre les os du tarse et les courts extenseurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [96, 62, -7]}, "poids": 20, "src": "A Gray", "txt": "entre les os du tarse et les courts extenseurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [100, 60.5, -8]}, "poids": 20, "src": "A Gray", "txt": "entre les os du tarse et les courts extenseurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [106, 54, -8.5]}, "poids": 20, "src": "A Gray", "txt": "entre les os du tarse et les courts extenseurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [104, 55, -9]}, "poids": 20, "src": "A Gray", "txt": "entre le cuboïde et le court extenseur des orteils"},
+    {"t": "longe", "avec": ["Talus", "Navicular bone", "Cuboid bone", "Lateral cuneiform bone", "Calcaneus"], "d": 8, "src": "A Gray", "txt": "contre le tarse"}
+  ]
+},
+"Dorsal digital branches of deep fibular nerve": {
+  "origine": [{"a": "Deep fibular nerve", "src": "S p.326"}],
+  "regles": [
+    {"t": "hors", "avec": ["Proper plantar digital arteries", "Dorsal digital arteries of foot"], "toutes": true, "poids": 8, "src": "A Gray", "txt": "à côté des vaisseaux digitaux, sans les traverser"},
+    {"t": "entre", "avec": [["First metatarsal bone"], ["Second metatarsal bone"]], "d": 12, "ou": {"dela": {"xyz": [80, 20, 76]}, "vers": "post"}, "src": "S p.326", "txt": "dans le premier espace, entre les deux premiers métatarsiens"},
+    {"t": "longe", "avec": ["First metatarsal bone", "Second metatarsal bone", "Proximal phalanx of first finger of foot", "Proximal phalanx of second finger of foot"], "d": 11, "ou": [{"dela": {"xyz": [80, 20, 72]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 104]}, "vers": "post"}], "src": "A Gray", "txt": "rameau du deuxième orteil : franchit la commissure entre les deux premiers rayons"},
+    {"t": "cote", "avec": "Proximal phalanx of first finger of foot", "k": "lat", "d": 7, "toutes": true, "ou": [{"pres": "Proximal phalanx of first finger of foot", "d": 5}, {"dela": {"xyz": [80, 20, 90]}, "vers": "ant"}], "src": "S p.326", "txt": "rameau du bord latéral de l'hallux"},
+    {"t": "cote", "avec": "Distal phalanx of first finger of foot", "k": "lat", "d": 7, "toutes": true, "ou": [{"pres": "Distal phalanx of first finger of foot", "d": 8}, {"dela": {"xyz": [80, 20, 106]}, "vers": "ant"}], "poids": 12, "src": "S p.326", "txt": "jusqu'au bord latéral de la phalange distale de l'hallux"},
+    {"t": "cote", "avec": "Proximal phalanx of second finger of foot", "k": "med", "d": 9, "toutes": true, "ou": [{"pres": "Proximal phalanx of second finger of foot", "d": 9}, {"dela": {"xyz": [80, 20, 112]}, "vers": "post"}, {"dela": {"xyz": [86, 20, 90]}, "vers": "ant"}, {"dela": {"xyz": [88, 20, 108]}, "vers": "lat"}], "src": "S p.326", "txt": "rameau du bord médial du deuxième orteil"}
+  ]
+},
+"Superficial fibular nerve": {
+  "origine": [{"a": "Common fibular nerve", "src": "R p.18"}],
+  "fin": [{"a": "Medial dorsal cutaneous nerve of foot", "src": "A Gray"}, {"a": "Intermediate dorsal cutaneous nerve of foot", "src": "A Gray"}],
+  "traverse": ["Fibularis longus muscle"],
+  "regles": [
+    {"t": "hors", "avec": "Fibula", "ou": ["Fibula", 0.03, 0.7], "poids": 15, "src": "A Gray", "txt": "contre la fibula, jamais dedans"},
+    {"t": "cote", "avec": "Fibula", "k": "lat", "d": 10, "ou": {"soi": [0, 0.05]}, "src": "A Gray", "txt": "naît contre la face latérale du col de la fibula"},
+    {"t": "sous", "avec": "Fibularis longus muscle", "k": "lat", "ou": ["Fibula", 0.09, 0.4], "poids": 4, "src": "A Gray", "txt": "d'abord sous le long fibulaire"},
+    {"t": "entre", "avec": [["Fibularis longus muscle", "Fibularis brevis muscle"], ["Extensor digitorum longus"]], "d": 9, "ou": ["Fibula", 0.18, 0.6], "src": "R p.18", "txt": "descend entre les fibulaires et le long extenseur des orteils"},
+    {"t": "dans", "avec": "Crural fascia", "min": 0.95, "ou": ["Fibula", 0.1, 0.6], "src": "S p.327", "txt": "jusque-là, sous le fascia crural"},
+    {"t": "hors", "avec": "Crural fascia", "ou": ["Fibula", 0.7, 0.92], "poids": 5, "src": "S p.327", "txt": "perce le fascia au tiers inférieur de la jambe et devient sous-cutané"},
+    {"t": "longe", "avec": "Crural fascia", "d": 2.5, "ou": ["Fibula", 0.7, 0.86], "poids": 7, "src": "S p.327", "txt": "sous la peau, sur le fascia"},
+    {"t": "cote", "avec": "Fibula", "k": "ant", "d": 25, "ou": ["Fibula", 0.8, 0.92], "src": "A Gray", "txt": "en avant de la malléole latérale, vers le cou-de-pied"},
+    {"t": "sur", "avec": "Superior extensor retinaculum of ankle", "k": "ant+lat", "ou": [{"dela": {"xyz": [100, 130, -30]}, "vers": "inf"}, {"pres": "Superior extensor retinaculum of ankle", "d": 4}], "poids": 10, "src": "R p.18", "txt": "en surface du rétinaculum des extenseurs"}
+  ]
+},
+"Medial dorsal cutaneous nerve of foot": {
+  "origine": [{"a": "Superficial fibular nerve", "src": "A Gray"}],
+  "fin": [{"a": "Dorsal digital branches of superficial fibular nerve", "src": "A Gray"}],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [105.5, 91, -11]}, "poids": 20, "src": "A Gray", "txt": "en surface du rétinaculum des extenseurs"},
+    {"t": "hors", "avec": "Crural fascia", "toutes": true, "poids": 5, "ou": {"dela": {"xyz": [80, 60, 24]}, "vers": "ant"}, "src": "A Gray", "txt": "sous-cutané sur le dos du pied"},
+    {"t": "longe", "avec": "Crural fascia", "d": 2.5, "toutes": true, "poids": 3, "ou": {"dela": {"xyz": [80, 60, 24]}, "vers": "ant"}, "src": "A Gray", "txt": "sous la peau, sur le fascia dorsal du pied"},
+    {"t": "sur", "avec": ["Inferior extensor retinaculum of ankle", "Superior fibular retinaculum"], "k": "ant+lat+sup", "ou": [{"pres": ["Inferior extensor retinaculum of ankle", "Superior fibular retinaculum"], "d": 4}, {"dela": {"xyz": [80, 60, 8]}, "vers": "post"}], "poids": 10, "src": "R p.18", "txt": "en surface du rétinaculum des extenseurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [103.5, 88, -2]}, "poids": 20, "src": "A Gray", "txt": "en surface du rétinaculum inférieur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [99, 80, 10]}, "poids": 20, "src": "A Gray", "txt": "oblique vers le premier espace, en surface des tendons"},
+    {"t": "passe", "d": 3, "par": {"xyz": [92, 74, 21]}, "poids": 20, "src": "A Gray", "txt": "sur le dos du pied, sous la peau"},
+    {"t": "passe", "d": 3, "par": {"xyz": [85, 64.5, 35]}, "poids": 20, "src": "A Gray", "txt": "sur le dos du premier métatarsien"},
+    {"t": "sur", "avec": ["Extensor hallucis longus", "Extensor hallucis brevis"], "k": "sup", "toutes": true, "ou": [{"pres": ["Extensor hallucis longus"], "d": 4}, {"dela": {"xyz": [80, 60, 15]}, "vers": "ant"}, {"dela": {"xyz": [80, 40, 62]}, "vers": "post"}], "min": 0.8, "src": "A Gray", "txt": "croise en surface les tendons extenseurs de l'hallux"},
+    {"t": "cote", "avec": "First metatarsal bone", "k": "sup+med", "d": 14, "toutes": true, "ou": [{"dela": {"xyz": [68, 40, 55]}, "vers": "med"}, {"dela": {"xyz": [68, 40, 55]}, "vers": "ant"}], "src": "A Gray", "txt": "rameau médial : vers le bord médial de l'hallux"}
+  ]
+},
+"Intermediate dorsal cutaneous nerve of foot": {
+  "origine": [{"a": "Superficial fibular nerve", "src": "A Gray"}],
+  "fin": [{"a": "Dorsal digital branches of superficial fibular nerve", "src": "A Gray"}],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [112, 74.5, -13]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "en surface du rétinaculum inférieur des extenseurs"},
+    {"t": "hors", "avec": "Crural fascia", "toutes": true, "poids": 14, "ou": {"dela": {"xyz": [80, 60, 24]}, "vers": "ant"}, "src": "A Gray", "txt": "sous-cutané sur le dos du pied"},
+    {"t": "longe", "avec": "Crural fascia", "d": 2.5, "toutes": true, "poids": 3, "ou": {"dela": {"xyz": [80, 60, 24]}, "vers": "ant"}, "src": "A Gray", "txt": "sous la peau, sur le fascia dorsal du pied"},
+    {"t": "sur", "avec": ["Inferior extensor retinaculum of ankle", "Superior fibular retinaculum"], "k": "ant+lat+sup", "ou": [{"pres": ["Inferior extensor retinaculum of ankle", "Superior fibular retinaculum"], "d": 8}, {"dela": {"xyz": [80, 60, -4]}, "vers": "post"}], "poids": 8, "src": "R p.18", "txt": "en surface du rétinaculum des extenseurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [109.5, 80, -16]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "en avant de la malléole latérale, en surface du rétinaculum"},
+    {"t": "passe", "d": 3, "par": {"xyz": [111.7, 68.5, -11]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "en surface du court extenseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [114, 60, -5]}, "poids": 80, "toutes": true, "src": "A Gray", "txt": "division en deux rameaux, en surface du court extenseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [113, 58, 5]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "rameau médial : sur le dos latéral du pied, vers le troisième espace"},
+    {"t": "passe", "d": 3, "par": {"xyz": [112.5, 56.5, 15]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "rameau médial : sur le dos latéral du pied, vers le troisième espace"},
+    {"t": "passe", "d": 3, "par": {"xyz": [111, 52, 27]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "rameau médial : sur le dos latéral du pied, vers le troisième espace"},
+    {"t": "passe", "d": 3, "par": {"xyz": [109, 47, 40]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "rameau médial : sur le dos latéral du pied, vers le troisième espace"},
+    {"t": "passe", "d": 3, "par": {"xyz": [115.5, 53, 3]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "rameau latéral : vers le quatrième espace"},
+    {"t": "passe", "d": 3, "par": {"xyz": [118, 46.5, 12]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "rameau latéral : vers le quatrième espace"},
+    {"t": "passe", "d": 3, "par": {"xyz": [119.5, 41, 22]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "rameau latéral : vers le quatrième espace"},
+    {"t": "passe", "d": 3, "par": {"xyz": [121, 35.5, 32]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "rameau latéral : vers le quatrième espace"},
+    {"t": "hors", "avec": ["Extensor digitorum brevis", "Tendon of extensor digitorum longus", "Fibularis tertius muscle"], "toutes": true, "poids": 6, "src": "A Gray", "txt": "ne traverse ni le court extenseur des orteils ni les tendons"},
+    {"t": "sur", "avec": "Extensor digitorum brevis", "k": "sup+lat", "toutes": true, "ou": [{"pres": "Extensor digitorum brevis", "d": 2.5}, {"dela": {"xyz": [80, 60, 42]}, "vers": "post"}], "poids": 8, "src": "A Gray", "txt": "en surface du court extenseur des orteils, sur le dos latéral du pied"}
+  ]
+},
+"Dorsal digital branches of superficial fibular nerve": {
+  "origine": [{"a": "Intermediate dorsal cutaneous nerve of foot", "src": "A Gray"}, {"a": "Intermediate dorsal cutaneous nerve of foot", "src": "A Gray"}, {"a": "Medial dorsal cutaneous nerve of foot", "src": "A Gray"}, {"a": "Medial dorsal cutaneous nerve of foot", "src": "A Gray"}, {"a": "Medial dorsal cutaneous nerve of foot", "src": "A Gray"}],
+  "regles": [
+    {"t": "hors", "avec": "Crural fascia", "toutes": true, "ou": {"dela": {"xyz": [80, 20, 76]}, "vers": "post"}, "poids": 16, "src": "A Gray", "txt": "sous-cutané sur le dos du pied"},
+    {"t": "hors", "avec": ["Dorsal digital veins of foot", "Intercapitular veins of foot"], "toutes": true, "poids": 8, "src": "A Gray", "txt": "à côté des vaisseaux digitaux, sans les traverser"},
+    {"t": "longe", "avec": ["First metatarsal bone", "Second metatarsal bone", "Third metatarsal bone", "Fourth metatarsal bone", "Fifth metatarsal bone", "Proximal phalanx of first finger of foot", "Proximal phalanx of second finger of foot", "Proximal phalanx of third finger of foot", "Proximal phalanx of fourth finger of foot", "Proximal phalanx of fifth finger of foot", "Middle phalanx of second finger of foot", "Middle phalanx of third finger of foot", "Middle phalanx of fourth finger of foot", "Middle phalanx of fifth finger of foot", "Distal phalanx of first finger of foot", "Distal phalanx of second finger of foot", "Distal phalanx of third finger of foot", "Distal phalanx of fourth finger of foot", "Distal phalanx of fifth finger of foot"], "d": 6, "toutes": true, "src": "A Gray", "txt": "au dos du pied, puis contre les côtés des orteils"},
+    {"t": "cote", "avec": "Proximal phalanx of first finger of foot", "k": "med+sup", "d": 7, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of first finger of foot", "d": 7}, {"dela": {"centre": "Proximal phalanx of first finger of foot"}, "vers": "med+med+med+med+med+ant+ant"}, {"dela": {"xyz": [80, 20, 84]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 114]}, "vers": "post"}], "src": "A Gray", "txt": "bord médial de l'hallux"},
+    {"t": "cote", "avec": "Proximal phalanx of second finger of foot", "k": "lat+sup", "d": 7, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of second finger of foot", "d": 7}, {"dela": {"centre": "Proximal phalanx of second finger of foot"}, "vers": "lat+lat+lat+post"}, {"dela": {"xyz": [80, 20, 86]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 112]}, "vers": "post"}], "src": "A Gray", "txt": "bord latéral du deuxième orteil"},
+    {"t": "cote", "avec": "Proximal phalanx of third finger of foot", "k": "med+sup", "d": 7, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of third finger of foot", "d": 7}, {"dela": {"centre": "Proximal phalanx of third finger of foot"}, "vers": "med+med+med+med+ant"}, {"dela": {"xyz": [80, 20, 80]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 106]}, "vers": "post"}], "src": "A Gray", "txt": "bord médial du troisième orteil"},
+    {"t": "cote", "avec": "Proximal phalanx of third finger of foot", "k": "lat+sup", "d": 7, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of third finger of foot", "d": 7}, {"dela": {"centre": "Proximal phalanx of third finger of foot"}, "vers": "lat+lat+lat+lat+post"}, {"dela": {"xyz": [80, 20, 80]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 106]}, "vers": "post"}], "src": "A Gray", "txt": "bord latéral du troisième orteil"},
+    {"t": "cote", "avec": "Proximal phalanx of fourth finger of foot", "k": "med+sup", "d": 7, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of fourth finger of foot", "d": 8}, {"dela": {"centre": "Proximal phalanx of fourth finger of foot"}, "vers": "med+med+med+med+med+ant+ant"}, {"dela": {"xyz": [80, 20, 72]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 94]}, "vers": "post"}], "src": "A Gray", "txt": "bord médial du quatrième orteil"},
+    {"t": "cote", "avec": "Proximal phalanx of fourth finger of foot", "k": "lat+sup", "d": 7, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of fourth finger of foot", "d": 8}, {"dela": {"centre": "Proximal phalanx of fourth finger of foot"}, "vers": "lat+lat+lat+lat+lat+post+post"}, {"dela": {"xyz": [80, 20, 72]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 94]}, "vers": "post"}], "src": "A Gray", "txt": "bord latéral du quatrième orteil"},
+    {"t": "cote", "avec": "Proximal phalanx of fifth finger of foot", "k": "med+sup", "d": 7, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of fifth finger of foot", "d": 7}, {"dela": {"centre": "Proximal phalanx of fifth finger of foot"}, "vers": "med+med+med+ant"}, {"dela": {"xyz": [80, 20, 59]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 82]}, "vers": "post"}], "src": "A Gray", "txt": "bord médial du cinquième orteil"}
+  ]
+},
+"Medial sural cutaneous nerve": {
+  "origine": [{"a": "Tibial nerve", "src": "R p.7"}],
+  "fin": [{"a": "Sural nerve", "src": "R p.8"}],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [78.5, 420, -90.3]}, "poids": 20, "src": "A Gray", "txt": "dans le sillon des deux chefs, au bord de la petite veine saphène"},
+    {"t": "cote", "avec": "Tibial nerve", "k": "post", "d": 16, "ou": {"soi": [0.15, 0.75]}, "src": "A Gray", "txt": "naît du nerf tibial dans la fosse poplitée et le recouvre en arrière"},
+    {"t": "sur", "avec": ["Lateral head of gastrocnemius", "Medial head of gastrocnemius"], "k": "post", "ou": {"soi": [0.6, 1]}, "src": "A Gray", "txt": "superficiel aux deux chefs du gastrocnémien"},
+    {"t": "longe", "avec": ["Lateral head of gastrocnemius"], "d": 13, "ou": {"soi": [0.7, 1]}, "poids": 10, "src": "A Gray", "txt": "dans le sillon entre les deux chefs"},
+    {"t": "longe", "avec": "Small saphenous vein", "d": 7, "ou": {"soi": [0.62, 1]}, "poids": 4, "src": "S p.418", "txt": "rejoint la petite veine saphène"}
+  ]
+},
+"Lateral sural cutaneous nerve": {
+  "origine": [{"a": "Common fibular nerve", "src": "R p.7"}],
+  "regles": [
+    {"t": "sur", "avec": "Lateral head of gastrocnemius", "k": "post+lat", "toutes": true, "ou": {"soi": [0.12, 0.8]}, "src": "A Gray", "txt": "descend en surface du chef latéral du gastrocnémien"},
+    {"t": "longe", "avec": "Lateral head of gastrocnemius", "d": 8, "toutes": true, "ou": {"soi": [0.1, 0.85]}, "src": "A Gray", "txt": "contre le chef latéral, sous la peau"},
+    {"t": "cote", "avec": "Small saphenous vein", "k": "lat", "d": 60, "ou": {"soi": [0.15, 1]}, "src": "R p.7", "txt": "en dehors de la petite veine saphène : face postéro-latérale de la jambe"}
+  ]
+},
+"Sural communicating branch of common fibular nerve": {
+  "origine": [{"a": "Common fibular nerve", "src": "R p.8"}, {"a": "Sural nerve", "src": "R p.8"}],
+  "fin": [{"a": "Sural nerve", "src": "R p.8"}],
+  "regles": [
+    {"t": "sur", "avec": "Lateral head of gastrocnemius", "k": "post+lat", "ou": {"soi": [0.15, 1]}, "poids": 12, "src": "A Gray", "txt": "croise en surface le chef latéral du gastrocnémien"},
+    {"t": "longe", "avec": "Lateral head of gastrocnemius", "d": 5, "ou": {"soi": [0.1, 1]}, "src": "A Gray", "txt": "contre le chef latéral, sous le fascia"}
+  ]
+},
+"Sural nerve": {
+  "origine": [{"a": "Medial sural cutaneous nerve", "src": "R p.8"}],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [80.5, 409, -92.5]}, "poids": 20, "src": "A Gray", "txt": "dans le sillon des deux chefs, au bord de la petite veine saphène"},
+    {"t": "longe", "avec": "Small saphenous vein", "d": 7, "ou": ["Fibula", 0.0, 0.95], "src": "S p.418", "txt": "accompagne la petite veine saphène jusqu'à la cheville"},
+    {"t": "sur", "avec": ["Lateral head of gastrocnemius", "Medial head of gastrocnemius"], "k": "post", "ou": ["Tibia", 0.05, 0.5], "src": "S2 p.646", "txt": "dans le sillon des deux chefs du gastrocnémien, en surface"},
+    {"t": "longe", "avec": "Lateral head of gastrocnemius", "d": 13, "ou": ["Tibia", 0.03, 0.15], "poids": 10, "src": "A Gray", "txt": "naît dans le sillon entre les deux chefs"},
+    {"t": "sur", "avec": "Soleus muscle", "k": "post", "ou": ["Tibia", 0.3, 0.7], "src": "A Gray", "txt": "en arrière du soléaire"},
+    {"t": "cote", "avec": "Calcaneal tendon", "k": "lat", "d": 16, "ou": ["Tibia", 0.68, 0.95], "poids": 5, "src": "A Gray", "txt": "longe le bord latéral du tendon calcanéen"},
+    {"t": "hors", "avec": "Crural fascia", "ou": ["Tibia", 0.5, 0.97], "poids": 7, "src": "A Gray", "txt": "sous-cutané à partir du milieu du mollet"},
+    {"t": "cote", "avec": "Fibula", "k": "post", "d": 18, "ou": ["Fibula", 0.88, 0.965], "src": "S p.327", "txt": "passe derrière la malléole latérale"},
+    {"t": "sur", "avec": ["Fibularis longus muscle", "Fibularis brevis muscle"], "k": "lat", "ou": [{"pres": ["Fibularis longus muscle", "Fibularis brevis muscle"], "d": 12}, {"dela": {"xyz": [95, 50, -52]}, "vers": "ant"}, {"dela": {"xyz": [95, 50, -30]}, "vers": "post"}], "min": 0.85, "src": "A Gray", "txt": "sous la malléole, en surface des tendons fibulaires"},
+    {"t": "cote", "avec": ["Calcaneus", "Cuboid bone", "Fifth metatarsal bone"], "k": "lat", "d": 14, "ou": [{"dela": {"xyz": [95, 50, -50]}, "vers": "ant"}, {"dela": {"xyz": [95, 50, 50]}, "vers": "post"}], "src": "S p.327", "txt": "longe le bord latéral du pied"},
+    {"t": "cote", "avec": "Proximal phalanx of fifth finger of foot", "k": "lat", "d": 7, "ou": {"dela": {"centre": "Proximal phalanx of fifth finger of foot"}, "vers": "ant"}, "min": 0.8, "src": "S p.327", "txt": "finit au bord latéral du petit orteil"}
+  ]
+},
+"Medial plantar nerve": {
+  "origine": [{"a": "Tibial nerve", "src": "R p.7"}],
+  "fin": [{"a": "Common plantar digital branches of medial plantar nerve", "src": "A Gray"}],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [69.5, 39, -5]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "se divise entre l'abducteur de l'hallux et le court fléchisseur des orteils"},
+    {"t": "sous", "avec": "Flexor retinaculum of ankle", "k": "med", "ou": {"soi": [0, 0.1]}, "min": 0.6, "src": "A Gray", "txt": "naît sous le rétinaculum des fléchisseurs"},
+    {"t": "cote", "avec": "Calcaneus", "k": "med+inf", "d": 10, "poids": 5, "ou": {"soi": [0.1, 0.35]}, "src": "A Gray", "txt": "contourne le calcanéus par son côté médial, sous le sustentaculum tali"},
+    {"t": "sous", "avec": "Abductor hallucis", "k": "inf+med", "ou": {"soi": [0.35, 0.82]}, "src": "A Gray", "txt": "passe sous l'abducteur de l'hallux"},
+    {"t": "hors", "avec": ["Lateral head of flexor hallucis brevis", "Medial head of flexor hallucis brevis", "Flexor hallucis longus"], "poids": 10, "src": "A Gray", "txt": "ne traverse pas les fléchisseurs de l'hallux"},
+    {"t": "cote", "avec": "Medial plantar artery", "k": "lat", "d": 8, "ou": [{"dela": {"xyz": [60, 40, -23]}, "vers": "ant"}, {"dela": {"xyz": [60, 40, 3]}, "vers": "post"}], "poids": 8, "src": "A Gray", "txt": "latéral à l'artère plantaire médiale"},
+    {"t": "entre", "avec": [["Abductor hallucis"], ["Flexor digitorum brevis", "Flexor hallucis longus"]], "d": 12, "ou": {"soi": [0.6, 0.85]}, "poids": 2, "src": "A Gray", "txt": "entre l'abducteur de l'hallux et le court fléchisseur des orteils"}
+  ]
+},
+"Lateral plantar nerve": {
+  "origine": [{"a": "Tibial nerve", "src": "R p.7"}],
+  "fin": [{"a": "Common plantar digital branches of lateral plantar nerve", "src": "A Gray"}],
+  "pli": 50,
+  "regles": [
+    {"t": "hors", "avec": ["Quadratus plantae muscle", "Flexor hallucis longus"], "poids": 8, "src": "A Gray", "txt": "en surface du carré plantaire et du long fléchisseur de l'hallux"},
+    {"t": "sous", "avec": "Flexor retinaculum of ankle", "k": "med", "ou": {"soi": [0, 0.1]}, "min": 0.6, "src": "A Gray", "txt": "naît sous le rétinaculum des fléchisseurs"},
+    {"t": "sous", "avec": "Abductor hallucis", "k": "inf+med", "ou": {"soi": [0.35, 0.55]}, "src": "A Gray", "txt": "passe sous l'abducteur de l'hallux"},
+    {"t": "cote", "avec": "Calcaneus", "k": "med", "d": 14, "ou": {"soi": [0.05, 0.4]}, "src": "A Gray", "txt": "contourne le calcanéus par son côté médial"},
+    {"t": "entre", "avec": [["Flexor digitorum brevis"], ["Quadratus plantae muscle"]], "d": 8, "ou": {"soi": [0.55, 1]}, "poids": 0.8, "src": "A Gray", "txt": "entre le court fléchisseur des orteils et le carré plantaire"},
+    {"t": "hors", "avec": "Flexor digitorum longus", "poids": 8, "src": "A Gray", "txt": "en surface du tendon du long fléchisseur des orteils"},
+    {"t": "sous", "avec": ["Flexor digitorum brevis", "Plantar aponeurosis"], "k": "inf", "ou": {"soi": [0.6, 1]}, "src": "A Gray", "txt": "recouvert par le court fléchisseur des orteils et l'aponévrose plantaire"},
+    {"t": "cote", "avec": "Lateral plantar artery", "k": "med+ant", "d": 12, "ou": [{"pres": "Lateral plantar artery", "d": 12}, {"soi": [0.5, 0.85]}], "poids": 4, "src": "A Gray", "txt": "médial à l'artère plantaire latérale"}
+  ]
+},
+"Common plantar digital branches of medial plantar nerve": {
+  "origine": [{"a": "Medial plantar nerve", "src": "A Gray"}, {"a": "Medial plantar nerve", "src": "A Gray"}],
+  "fin": [{"a": "Proper plantar digital branches of medial plantar nerve", "src": "A Gray"}],
+  "regles": [
+    {"t": "hors", "avec": ["Lumbrical muscles of foot", "Medial head of flexor hallucis brevis", "Lateral head of flexor hallucis brevis"], "toutes": true, "poids": 6, "src": "A Gray", "txt": "en surface des muscles profonds, sans les traverser"},
+    {"t": "hors", "avec": ["Medial plantar veins", "Superficial branch of medial plantar artery"], "toutes": true, "poids": 4, "src": "A Gray", "txt": "à côté des vaisseaux"},
+    {"t": "sous", "avec": ["Plantar aponeurosis", "Abductor hallucis"], "k": "inf", "toutes": true, "ou": [{"dela": {"xyz": [70, 20, 58]}, "vers": "post"}, {"dela": {"xyz": [65, 20, 40]}, "vers": "lat"}], "min": 0.85, "src": "A Gray", "txt": "sous l'aponévrose plantaire"},
+    {"t": "sur", "avec": ["First metatarsal bone", "Second metatarsal bone", "Third metatarsal bone", "Medial cuneiform bone", "Intermediate cuneiform bone", "Lateral cuneiform bone", "Medial head of flexor hallucis brevis", "Lateral head of flexor hallucis brevis", "Oblique head of adductor hallucis", "Dorsal interossei muscles of foot", "Deep transverse metatarsal ligament"], "k": "inf", "toutes": true, "ou": {"dela": {"xyz": [74, 20, 0]}, "vers": "lat"}, "src": "A Gray", "txt": "du côté plantaire des métatarsiens et des muscles profonds"},
+    {"t": "longe", "avec": "Medial head of flexor hallucis brevis", "d": 5, "toutes": true, "ou": [{"dela": {"xyz": [69, 20, 0]}, "vers": "med"}, {"dela": {"xyz": [72, 20, 28]}, "vers": "ant"}], "src": "A Gray", "txt": "rameau médial de l'hallux : le long du court fléchisseur de l'hallux"},
+    {"t": "cote", "avec": "Deep transverse metatarsal ligament", "k": "inf", "d": 6, "toutes": true, "ou": {"pres": "Deep transverse metatarsal ligament", "d": 3}, "poids": 12, "src": "A Gray", "txt": "sur la face plantaire du ligament métatarsien transverse profond"}
+  ]
+},
+"Common plantar digital branches of lateral plantar nerve": {
+  "origine": [{"a": "Lateral plantar nerve", "src": "A Gray"}],
+  "fin": [{"a": "Proper plantar digital branches of lateral plantar nerve", "src": "A Gray"}],
+  "regles": [
+    {"t": "hors", "avec": ["Plantar metatarsal veins", "Intercapitular veins of foot", "Perforating branches of plantar metatarsal arteries", "Proper plantar digital arteries"], "toutes": true, "poids": 8, "src": "A Gray", "txt": "à côté des vaisseaux digitaux, sans les traverser"},
+    {"t": "sous", "avec": "Plantar aponeurosis", "k": "inf", "toutes": true, "ou": [{"dela": {"xyz": [70, 20, 56]}, "vers": "post"}, {"dela": {"xyz": [113, 20, 28]}, "vers": "med+med+ant"}], "src": "A Gray", "txt": "rameau commun du quatrième espace sous l'aponévrose plantaire"},
+    {"t": "sur", "avec": ["Third metatarsal bone", "Fourth metatarsal bone", "Fifth metatarsal bone", "Plantar interossei muscles", "Flexor digiti minimi of foot", "Lateral cuneiform bone", "Cuboid bone", "Transverse head of adductor hallucis", "Oblique head of adductor hallucis", "(Opponens digiti minimi muscle of foot)", "Dorsal interossei muscles of foot", "Deep transverse metatarsal ligament"], "k": "inf", "toutes": true, "src": "A Gray", "txt": "du côté plantaire des métatarsiens et des interosseux"},
+    {"t": "longe", "avec": ["Flexor digiti minimi of foot"], "d": 6, "toutes": true, "ou": [{"dela": {"xyz": [112, 20, 22]}, "vers": "lat"}, {"dela": {"xyz": [116, 20, 32]}, "vers": "lat+post"}], "src": "A Gray", "txt": "rameau du petit orteil : longe le court fléchisseur du petit orteil"},
+    {"t": "passe", "d": 3, "par": {"xyz": [98, 25, 8]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "division du nerf plantaire latéral, sous l'aponévrose plantaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [101, 26, 22]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "rameau du troisième espace : vers l'avant"},
+    {"t": "passe", "d": 3, "par": {"xyz": [106, 25.5, 22]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "rameau du quatrième espace : vers l'avant"},
+    {"t": "passe", "d": 3, "par": {"xyz": [107, 25, 15]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "rameau du petit orteil : vers l'avant et le dehors"}
+  ]
+},
+"Proper plantar digital branches of medial plantar nerve": {
+  "origine": [{"a": "Common plantar digital branches of medial plantar nerve", "src": "A Gray"}, {"a": "Common plantar digital branches of medial plantar nerve", "src": "A Gray"}, {"a": "Common plantar digital branches of medial plantar nerve", "src": "A Gray"}],
+  "limites": {"pli": "rameaux en V d'un seul tenant, et les deux rameaux de l'hallux se rejoignent en arcade sous la pulpe dans le modèle : la mesure passe par la pointe du V et par l'arcade et y lit un coude qui n'est pas un pli du nerf"},
+  "regles": [
+    {"t": "hors", "avec": "Proximal phalanx of first finger of foot", "toutes": true, "poids": 12, "src": "A Gray", "txt": "contre l'os, jamais dedans"},
+    {"t": "cote", "avec": "Deep transverse metatarsal ligament", "k": "inf", "d": 6, "toutes": true, "ou": {"pres": "Deep transverse metatarsal ligament", "d": 3}, "poids": 10, "src": "A Gray", "txt": "passe sur la face plantaire du ligament métatarsien transverse profond"},
+    {"t": "hors", "avec": ["Plantar digital veins", "Superficial branch of medial plantar artery", "Medial plantar veins", "Proper plantar digital arteries"], "toutes": true, "poids": 8, "src": "A Gray", "txt": "à côté des vaisseaux digitaux, sans les traverser"},
+    {"t": "longe", "avec": ["First metatarsal bone", "Second metatarsal bone", "Third metatarsal bone", "Proximal phalanx of first finger of foot", "Proximal phalanx of second finger of foot", "Proximal phalanx of third finger of foot", "Middle phalanx of second finger of foot", "Middle phalanx of third finger of foot", "Distal phalanx of first finger of foot", "Distal phalanx of second finger of foot", "Distal phalanx of third finger of foot"], "d": 8, "toutes": true, "src": "A Gray", "txt": "contre les orteils"},
+    {"t": "cote", "avec": "Proximal phalanx of first finger of foot", "k": "med+inf", "d": 8, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of first finger of foot", "d": 7}, {"dela": {"centre": "Proximal phalanx of first finger of foot"}, "vers": "med+med+med+med+med+ant+ant"}, {"dela": {"xyz": [80, 20, 84]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 114]}, "vers": "post"}], "src": "A Gray", "txt": "côté plantaire médial de l'hallux"},
+    {"t": "cote", "avec": "Proximal phalanx of first finger of foot", "k": "lat+inf", "d": 8, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of first finger of foot", "d": 7}, {"dela": {"centre": "Proximal phalanx of first finger of foot"}, "vers": "lat+lat+lat+lat+lat+post+post"}, {"dela": {"xyz": [80, 20, 84]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 114]}, "vers": "post"}], "src": "A Gray", "txt": "côté plantaire latéral de l'hallux"},
+    {"t": "cote", "avec": "Proximal phalanx of second finger of foot", "k": "med+inf", "d": 8, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of second finger of foot", "d": 7}, {"dela": {"centre": "Proximal phalanx of second finger of foot"}, "vers": "med+med+med+ant"}, {"dela": {"xyz": [80, 20, 86]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 112]}, "vers": "post"}], "src": "A Gray", "txt": "côté plantaire médial du deuxième orteil"},
+    {"t": "cote", "avec": "Proximal phalanx of second finger of foot", "k": "lat+inf", "d": 8, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of second finger of foot", "d": 7}, {"dela": {"centre": "Proximal phalanx of second finger of foot"}, "vers": "lat+lat+lat+post"}, {"dela": {"xyz": [80, 20, 86]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 112]}, "vers": "post"}], "src": "A Gray", "txt": "côté plantaire latéral du deuxième orteil"},
+    {"t": "cote", "avec": "Proximal phalanx of third finger of foot", "k": "med+inf", "d": 8, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of third finger of foot", "d": 7}, {"dela": {"centre": "Proximal phalanx of third finger of foot"}, "vers": "med+med+med+med+ant"}, {"dela": {"xyz": [80, 20, 80]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 106]}, "vers": "post"}], "src": "A Gray", "txt": "côté plantaire médial du troisième orteil"}
+  ]
+},
+"Proper plantar digital branches of lateral plantar nerve": {
+  "origine": [{"a": "Common plantar digital branches of lateral plantar nerve", "src": "A Gray"}, {"a": "Common plantar digital branches of lateral plantar nerve", "src": "A Gray"}, {"a": "Common plantar digital branches of lateral plantar nerve", "src": "A Gray"}],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [128, 12.5, 67]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "bord médial du petit orteil, du côté plantaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [131.5, 11.5, 74]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "bord médial du petit orteil, du côté plantaire"},
+    {"t": "hors", "avec": ["Proper plantar digital arteries"], "toutes": true, "poids": 8, "src": "A Gray", "txt": "à côté des vaisseaux digitaux, sans les traverser"},
+    {"t": "hors", "avec": ["Proximal phalanx of third finger of foot", "Proximal phalanx of fifth finger of foot"], "toutes": true, "poids": 12, "src": "A Gray", "txt": "contre l'os, jamais dedans"},
+    {"t": "longe", "avec": ["Third metatarsal bone", "Fourth metatarsal bone", "Fifth metatarsal bone", "Proximal phalanx of third finger of foot", "Proximal phalanx of fourth finger of foot", "Proximal phalanx of fifth finger of foot", "Middle phalanx of third finger of foot", "Middle phalanx of fourth finger of foot", "Middle phalanx of fifth finger of foot", "Distal phalanx of third finger of foot", "Distal phalanx of fourth finger of foot", "Distal phalanx of fifth finger of foot"], "d": 8, "toutes": true, "src": "A Gray", "txt": "contre les orteils"},
+    {"t": "cote", "avec": "Proximal phalanx of third finger of foot", "k": "lat+inf", "d": 8, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of third finger of foot", "d": 7}, {"dela": {"centre": "Proximal phalanx of third finger of foot"}, "vers": "lat+lat+lat+lat+post"}, {"dela": {"xyz": [80, 20, 80]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 106]}, "vers": "post"}], "src": "A Gray", "txt": "côté plantaire latéral du troisième orteil"},
+    {"t": "cote", "avec": "Proximal phalanx of fourth finger of foot", "k": "med+inf", "d": 8, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of fourth finger of foot", "d": 8}, {"dela": {"centre": "Proximal phalanx of fourth finger of foot"}, "vers": "med+med+med+med+med+ant+ant"}, {"dela": {"xyz": [80, 20, 72]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 94]}, "vers": "post"}], "src": "A Gray", "txt": "côté plantaire médial du quatrième orteil"},
+    {"t": "cote", "avec": "Proximal phalanx of fourth finger of foot", "k": "lat+inf", "d": 8, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of fourth finger of foot", "d": 8}, {"dela": {"centre": "Proximal phalanx of fourth finger of foot"}, "vers": "lat+lat+lat+lat+lat+post+post"}, {"dela": {"xyz": [80, 20, 72]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 94]}, "vers": "post"}], "src": "A Gray", "txt": "côté plantaire latéral du quatrième orteil"},
+    {"t": "cote", "avec": "Proximal phalanx of fifth finger of foot", "k": "med+inf", "d": 8, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of fifth finger of foot", "d": 7}, {"dela": {"centre": "Proximal phalanx of fifth finger of foot"}, "vers": "med+med+med+ant"}, {"dela": {"xyz": [80, 20, 59]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 82]}, "vers": "post"}], "src": "A Gray", "txt": "côté plantaire médial du cinquième orteil"},
+    {"t": "cote", "avec": "Proximal phalanx of fifth finger of foot", "k": "lat+inf", "d": 8, "toutes": true, "poids": 6, "ou": [{"pres": "Proximal phalanx of fifth finger of foot", "d": 7}, {"dela": {"centre": "Proximal phalanx of fifth finger of foot"}, "vers": "lat+lat+lat+post"}, {"dela": {"xyz": [80, 20, 59]}, "vers": "ant"}, {"dela": {"xyz": [80, 20, 82]}, "vers": "post"}], "src": "A Gray", "txt": "côté plantaire latéral du cinquième orteil"}
+  ]
+}
+}
