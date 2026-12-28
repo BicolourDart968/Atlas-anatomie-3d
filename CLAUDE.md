@@ -62,6 +62,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 - Matériaux : `materials` (`bone`, `muscle`, `plain`, `fascia`), `withFibreShader`, `boneMat`, `highlightMaterial`, `xrayMaterial`.
 - Caméra : `flyTo`, `frameStructures(st | [st])`, `frameWholeBody`, `camGo`.
 - Sélection : `selectStructure(st, {focus, hit})`, `deselect`, `setHighlight`, `fillSheet`, `pickStructure` (tap), `isShown` / `isGhosted` / `isPickable`.
+- Qualité Fluide ou Détaillée : boutons en tête du panneau « Couches » (`#quality`). La changer recharge la page ; `resumeKeep` garde avant, `resumeView` puis `resumeLayers` rendent après (couches, transparence, structures masquées, caméra ; `sessionStorage`, lu une seule fois). Test : `node outils/qualite.mjs`.
 - Masquage : `hideStructures([...])` (pousse dans `undoStack`, annulable), `showStructures`, `showAllStructures`, `updateHiddenChip`, `fadeOthers` (Estomper).
 - Groupes : `selectGroup(g)` (fiche de groupe via le fil d'Ariane), `groupMembers(g)`, `fillGroupSheet`, `frameGroup` (d'un seul côté : cadre le côté face à la caméra).
 - Recherche : `renderSearch` (champ `#q`, entrées `searchEntries` ; groupes d'abord, un groupe répond aussi aux noms de ses ancêtres, œ/æ = oe/ae).
