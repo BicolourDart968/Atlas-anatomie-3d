@@ -1043,6 +1043,8 @@ function coupeSlice(job) {
   camera.position.copy(job.p);
   camera.quaternion.copy(job.q);
   camera.updateMatrixWorld();
+  if (first) markerPlace();
+  if (end) labelsPlace();
   try {
     aoDraw((D) => {
       let samples = D.samples;
@@ -1379,13 +1381,23 @@ function frame(i) {
   mot = net ? frameMoves(i) : one && (Eo > 2 || !cmP.equals(camera.matrixWorld));
   if (net) farViews(mot);
   cmP.copy(camera.matrixWorld);
+  markerPlace();
+  labelsPlace();
+  for (let c of chunks) if (c.far) farCopy(c);
+  aoDraw();
+}
+// The ball of the marked landmark, part of the scene, then the labels over the image (landmark, exam pins), where the camera is now.
+function markerPlace() {
+  if (!markedLandmark) return;
+  landmarkMarker.position.fromArray(markedLandmark.p);
+  landmarkMarker.scale.setScalar(camera.position.distanceTo(landmarkMarker.position) * 0.008);
+  landmarkMarker.updateMatrixWorld();
+}
+function labelsPlace() {
   let n = $("#mark"),
     cw = canvas.clientWidth,
     ch = canvas.clientHeight;
   if (markedLandmark) {
-    landmarkMarker.position.fromArray(markedLandmark.p);
-    landmarkMarker.scale.setScalar(camera.position.distanceTo(landmarkMarker.position) * 0.008);
-    landmarkMarker.updateMatrixWorld();
     Ji.copy(landmarkMarker.position).project(camera);
     n.hidden = Ji.z > 1;
     n.style.transform = `translate3d(${(((Ji.x + 1) / 2) * cw).toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(10px,-50%)`;
@@ -1395,8 +1407,6 @@ function frame(i) {
     s.el.hidden = Ji.z > 1;
     s.el.style.transform = `translate3d(${(((Ji.x + 1) / 2) * cw).toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(-50%,-50%)`;
   }
-  for (let c of chunks) if (c.far) farCopy(c);
-  aoDraw();
 }
 
 // ---- Loaders and materials: glTF/Draco, the muscle fibre shader (withFibreShader), plain, bone, highlight and x-ray materials.
