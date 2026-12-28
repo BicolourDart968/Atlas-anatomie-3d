@@ -1,0 +1,1004 @@
+{
+"Posterior intercostal arteries": {
+  "origine": [{"a": ["Thoracic aorta", "Aortic arch", "Abdominal aorta"], "src": "S p.340"}, {"a": ["Thoracic aorta", "Aortic arch", "Abdominal aorta"], "src": "S p.340"}, {"a": ["Thoracic aorta", "Aortic arch", "Abdominal aorta"], "src": "S p.340"}, {"a": ["Thoracic aorta", "Aortic arch", "Abdominal aorta"], "src": "S p.340"}, {"a": ["Thoracic aorta", "Aortic arch", "Abdominal aorta"], "src": "S p.340"}, {"a": ["Thoracic aorta", "Aortic arch", "Abdominal aorta"], "src": "S p.340"}, {"a": ["Thoracic aorta", "Aortic arch", "Abdominal aorta"], "src": "S p.340"}, {"a": ["Thoracic aorta", "Aortic arch", "Abdominal aorta"], "src": "S p.340"}, {"a": ["Thoracic aorta", "Aortic arch", "Abdominal aorta"], "src": "S p.340"}, {"a": ["Internal thoracic artery", "Musculophrenic artery"], "d": 3, "src": "S p.340"}, {"a": ["Internal thoracic artery", "Musculophrenic artery"], "d": 3, "src": "S p.340"}, {"a": ["Internal thoracic artery", "Musculophrenic artery"], "d": 3, "src": "S p.340"}, {"a": ["Internal thoracic artery", "Musculophrenic artery"], "d": 3, "src": "S p.340"}],
+  "libres": 5,
+  "traverse": ["Internal intercostal muscles", "Innermost intercostal muscles", "External intercostal muscles", "Diaphragm", "Transversus abdominis muscle", "Internal abdominal oblique muscle", "External abdominal oblique muscle", "Transversus thoracis muscle", "Rectus abdominis muscle"],
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12"], "d": 2, "toutes": true, "ou": [{"dela": {"xyz": [12, 1280, 0]}, "vers": "lat"}, {"dela": {"xyz": [19, 1280, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 1280, 0]}, "vers": "lat"}, {"pres": ["Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12"], "d": 25}], "seul": "l", "poids": 4, "src": "S p.360", "txt": "plaquée contre les corps vertébraux avant de gagner l’espace"},
+    {"t": "longe", "avec": ["Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12"], "d": 2, "toutes": true, "ou": [{"dela": {"xyz": [-2, 1280, 0]}, "vers": "lat"}, {"dela": {"xyz": [19, 1280, 0]}, "vers": "med"}, {"pres": ["Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12"], "d": 25}], "seul": "r", "poids": 4, "src": "S p.360", "txt": "croise la face antérieure des corps vertébraux, plaquée contre eux"},
+    {"t": "cote", "avec": ["First rib", "Second rib", "Third rib", "Fourth rib", "Fifth rib", "Sixth rib", "Seventh rib", "Eighth rib", "Ninth rib", "Tenth rib", "Eleventh rib", "Twelfth rib", "Costal cartilage of first rib", "Costal cartilage of second rib", "Costal cartilage of third rib", "Costal cartilage of fourth rib", "Costal cartilage of fifth rib", "Costal cartilage of sixth rib", "Costal cartilage of seventh rib", "Costal cartilage of eighth rib", "Costal cartilage of ninth rib", "Costal cartilage of tenth rib"], "k": "inf", "d": 9, "toutes": true, "ou": {"dela": {"xyz": [45, 1280, 0]}, "vers": "lat"}, "src": "S p.341", "txt": "sous le bord inférieur de la côte et de son cartilage (sillon costal)"},
+    {"t": "cote", "avec": "Left superior intercostal vein", "k": "inf", "d": 9, "toutes": true, "ou": {"dela": {"xyz": [45, 1280, 0]}, "vers": "lat"}, "seul": "l", "src": "S p.341", "txt": "sous la veine (veine, artère, nerf de haut en bas)"},
+    {"t": "cote", "avec": "Right superior intercostal vein", "k": "inf", "d": 9, "toutes": true, "ou": {"dela": {"xyz": [45, 1280, 0]}, "vers": "lat"}, "seul": "r", "src": "S p.341", "txt": "sous la veine (veine, artère, nerf de haut en bas)"},
+    {"t": "cote", "avec": "Intercostal nerves", "k": "sup", "d": 12, "toutes": true, "ou": {"dela": {"xyz": [45, 1280, 0]}, "vers": "lat"}, "src": "S p.341", "txt": "au-dessus du nerf intercostal"}
+  ]
+},
+"Right superior intercostal vein": {
+  "origine": [{"a": "Azygos vein", "src": "S p.361"}, {"a": "Azygos vein", "src": "S p.361"}, {"a": "Azygos vein", "src": "S p.361"}, {"a": "Azygos vein", "src": "S p.361"}, {"a": "Azygos vein", "src": "S p.361"}, {"a": "Azygos vein", "src": "S p.361"}, {"a": "Azygos vein", "src": "S p.361"}, {"a": "Azygos vein", "src": "S p.361"}, {"a": "Azygos vein", "src": "S p.361"}, {"par": {"xyz": [-27, 1366, 51]}, "d": 3, "src": "S p.340"}, {"par": {"xyz": [-27, 1370, 45]}, "d": 3, "src": "S p.340"}, {"par": {"xyz": [-25, 1352, 61.5]}, "d": 3, "src": "S p.340"}, {"par": {"xyz": [-25, 1351, 62.5]}, "d": 3, "src": "S p.340"}, {"par": {"xyz": [-26, 1311, 76]}, "d": 3, "src": "S p.340"}, {"par": {"xyz": [-29, 1285, 87]}, "d": 3, "src": "S p.340"}, {"par": {"xyz": [-24, 1271, 92]}, "d": 3, "src": "S p.340"}],
+  "libres": 5,
+  "traverse": ["Internal intercostal muscles.r", "Innermost intercostal muscles.r", "External intercostal muscles.r", "Diaphragm", "Transversus abdominis muscle.r", "Internal abdominal oblique muscle.r", "External abdominal oblique muscle.r", "Transversus thoracis muscle.r", "Rectus abdominis muscle.r"],
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12"], "d": 2, "toutes": true, "ou": [{"dela": {"xyz": [-20, 1280, 0]}, "vers": "lat"}, {"pres": ["Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12"], "d": 25}], "poids": 4, "src": "S p.360", "txt": "plaquée contre les corps vertébraux avant de gagner l’espace"},
+    {"t": "cote", "avec": ["First rib.r", "Second rib.r", "Third rib.r", "Fourth rib.r", "Fifth rib.r", "Sixth rib.r", "Seventh rib.r", "Eighth rib.r", "Ninth rib.r", "Tenth rib.r", "Eleventh rib.r", "Twelfth rib.r", "Costal cartilage of first rib.r", "Costal cartilage of second rib.r", "Costal cartilage of third rib.r", "Costal cartilage of fourth rib.r", "Costal cartilage of fifth rib.r", "Costal cartilage of sixth rib.r", "Costal cartilage of seventh rib.r", "Costal cartilage of eighth rib.r", "Costal cartilage of ninth rib.r", "Costal cartilage of tenth rib.r"], "k": "inf", "d": 9, "toutes": true, "ou": {"dela": {"xyz": [-45, 1280, 0]}, "vers": "med"}, "src": "S p.341", "txt": "sous le bord inférieur de la côte et de son cartilage (sillon costal)"},
+    {"t": "cote", "avec": ["Posterior intercostal arteries.r", "Second posterior intercostal artery.r", "First posterior intercostal artery.r"], "k": "sup", "d": 9, "toutes": true, "ou": {"dela": {"xyz": [-45, 1280, 0]}, "vers": "med"}, "src": "S p.341", "txt": "au-dessus de l’artère (veine, artère, nerf de haut en bas)"}
+  ],
+  "detache": ["Internal thoracic veins.r"]
+},
+"Left superior intercostal vein": {
+  "origine": [{"a": ["Hemi-azygos vein", "Accessory hemi-azygos vein"], "src": "S p.361"}, {"par": {"xyz": [26, 1358, 58]}, "d": 3, "src": "S p.340"}, {"par": {"xyz": [28, 1376, 41]}, "d": 3, "src": "S p.340"}, {"a": ["Hemi-azygos vein", "Accessory hemi-azygos vein"], "src": "S p.361"}, {"a": ["Hemi-azygos vein", "Accessory hemi-azygos vein"], "src": "S p.361"}, {"a": ["Hemi-azygos vein", "Accessory hemi-azygos vein"], "src": "S p.361"}, {"a": ["Hemi-azygos vein", "Accessory hemi-azygos vein"], "src": "S p.361"}, {"a": ["Hemi-azygos vein", "Accessory hemi-azygos vein"], "src": "S p.361"}, {"a": ["Hemi-azygos vein", "Accessory hemi-azygos vein"], "src": "S p.361"}, {"a": ["Hemi-azygos vein", "Accessory hemi-azygos vein"], "src": "S p.361"}, {"a": ["Hemi-azygos vein", "Accessory hemi-azygos vein"], "src": "S p.361"}],
+  "libres": 5,
+  "traverse": ["Internal intercostal muscles.l", "Innermost intercostal muscles.l", "External intercostal muscles.l", "Diaphragm", "Transversus abdominis muscle.l", "Internal abdominal oblique muscle.l", "External abdominal oblique muscle.l", "Transversus thoracis muscle.l", "Rectus abdominis muscle.l"],
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12"], "d": 2, "toutes": true, "ou": [{"dela": {"xyz": [20, 1280, 0]}, "vers": "med"}, {"pres": ["Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12"], "d": 25}], "poids": 4, "src": "S p.360", "txt": "plaquée contre les corps vertébraux avant de gagner l’espace"},
+    {"t": "cote", "avec": ["First rib.l", "Second rib.l", "Third rib.l", "Fourth rib.l", "Fifth rib.l", "Sixth rib.l", "Seventh rib.l", "Eighth rib.l", "Ninth rib.l", "Tenth rib.l", "Eleventh rib.l", "Twelfth rib.l", "Costal cartilage of first rib.l", "Costal cartilage of second rib.l", "Costal cartilage of third rib.l", "Costal cartilage of fourth rib.l", "Costal cartilage of fifth rib.l", "Costal cartilage of sixth rib.l", "Costal cartilage of seventh rib.l", "Costal cartilage of eighth rib.l", "Costal cartilage of ninth rib.l", "Costal cartilage of tenth rib.l"], "k": "inf", "d": 9, "toutes": true, "ou": {"dela": {"xyz": [45, 1280, 0]}, "vers": "lat"}, "src": "S p.341", "txt": "sous le bord inférieur de la côte et de son cartilage (sillon costal)"},
+    {"t": "cote", "avec": ["Posterior intercostal arteries.l", "Second posterior intercostal artery.l", "First posterior intercostal artery.l"], "k": "sup", "d": 9, "toutes": true, "ou": {"dela": {"xyz": [45, 1280, 0]}, "vers": "lat"}, "src": "S p.341", "txt": "au-dessus de l’artère (veine, artère, nerf de haut en bas)"}
+  ]
+},
+"First posterior intercostal artery": {
+  "origine": [{"a": "Supreme intercostal artery", "src": "S p.357"}, {"a": "Internal thoracic artery", "src": "S p.340"}],
+  "fin": [{"a": ["Internal thoracic artery", "Internal thoracic veins"], "d": 3, "src": "S p.340"}],
+  "libres": 1,
+  "traverse": ["Internal intercostal muscles", "Innermost intercostal muscles", "External intercostal muscles", "Diaphragm", "Transversus abdominis muscle", "Internal abdominal oblique muscle", "External abdominal oblique muscle", "Transversus thoracis muscle", "Rectus abdominis muscle"],
+  "pli": 80,
+  "regles": [
+    {"t": "cote", "avec": ["First rib", "Costal cartilage of first rib"], "k": "inf", "d": 9, "ou": {"dela": {"xyz": [45, 1280, 0]}, "vers": "lat"}, "src": "S p.341", "txt": "sous le bord inférieur de la côte, dans le premier espace", "poids": 0.3},
+    {"t": "cote", "avec": "Right superior intercostal vein", "k": "inf", "d": 9, "ou": {"dela": {"xyz": [45, 1280, 0]}, "vers": "lat"}, "seul": "r", "src": "S p.341", "txt": "sous la veine", "poids": 0.3},
+    {"t": "cote", "avec": "Left superior intercostal vein", "k": "inf", "d": 9, "ou": {"dela": {"xyz": [45, 1280, 0]}, "vers": "lat"}, "seul": "l", "src": "S p.341", "txt": "sous la veine", "poids": 0.3},
+    {"t": "cote", "avec": ["Second rib", "Costal cartilage of second rib"], "k": "sup", "d": 40, "src": "S p.341", "txt": "au-dessus de la côte suivante", "poids": 0.3}
+  ]
+},
+"Second posterior intercostal artery": {
+  "origine": [{"a": "Supreme intercostal artery", "src": "S p.357"}, {"a": "Internal thoracic artery", "src": "S p.340"}],
+  "fin": [{"a": ["Internal thoracic artery", "Internal thoracic veins"], "d": 3, "src": "S p.340"}],
+  "libres": 1,
+  "traverse": ["Internal intercostal muscles", "Innermost intercostal muscles", "External intercostal muscles", "Diaphragm", "Transversus abdominis muscle", "Internal abdominal oblique muscle", "External abdominal oblique muscle", "Transversus thoracis muscle", "Rectus abdominis muscle"],
+  "pli": 80,
+  "regles": [
+    {"t": "cote", "avec": ["Second rib", "Costal cartilage of second rib"], "k": "inf", "d": 9, "ou": {"dela": {"xyz": [45, 1280, 0]}, "vers": "lat"}, "src": "S p.341", "txt": "sous le bord inférieur de la côte, dans le deuxième espace", "poids": 0.3},
+    {"t": "cote", "avec": "Right superior intercostal vein", "k": "inf", "d": 9, "ou": {"dela": {"xyz": [45, 1280, 0]}, "vers": "lat"}, "seul": "r", "src": "S p.341", "txt": "sous la veine", "poids": 0.3},
+    {"t": "cote", "avec": "Left superior intercostal vein", "k": "inf", "d": 9, "ou": {"dela": {"xyz": [45, 1280, 0]}, "vers": "lat"}, "seul": "l", "src": "S p.341", "txt": "sous la veine", "poids": 0.3},
+    {"t": "cote", "avec": ["Third rib", "Costal cartilage of third rib"], "k": "sup", "d": 40, "src": "S p.341", "txt": "au-dessus de la côte suivante", "poids": 0.3}
+  ]
+},
+"Supreme intercostal artery": {
+  "origine": [{"a": "Costocervical trunk", "src": "S p.302"}],
+  "fin": [{"a": "Second posterior intercostal artery", "src": "A Gray"}, {"a": "First posterior intercostal artery", "src": "A Gray"}],
+  "mineur": true,
+  "regles": [
+    {"t": "longe", "avec": "First rib", "d": 15, "src": "A Gray", "txt": "au contact du col de la première côte"}
+  ],
+  "fige": true
+},
+"Anterior intercostal arteries": {
+  "origine": [{"a": "Internal thoracic artery", "src": "S p.329"}],
+  "mineur": true,
+  "libres": 5,
+  "traverse": ["Internal intercostal muscles", "Innermost intercostal muscles", "External intercostal muscles", "Diaphragm", "Transversus abdominis muscle", "Internal abdominal oblique muscle", "External abdominal oblique muscle", "Transversus thoracis muscle", "Rectus abdominis muscle"],
+  "pli": 80,
+  "regles": [
+    {"t": "hors", "avec": ["First rib", "Second rib", "Third rib", "Fourth rib", "Fifth rib", "Sixth rib", "Seventh rib", "Eighth rib", "Ninth rib", "Tenth rib", "Eleventh rib", "Twelfth rib", "Costal cartilage of first rib", "Costal cartilage of second rib", "Costal cartilage of third rib", "Costal cartilage of fourth rib", "Costal cartilage of fifth rib", "Costal cartilage of sixth rib", "Costal cartilage of seventh rib", "Costal cartilage of eighth rib", "Costal cartilage of ninth rib", "Costal cartilage of tenth rib"], "toutes": true, "src": "S p.342", "txt": "dans l’espace, sans traverser côte ni cartilage"}
+  ]
+},
+"Azygos vein": {
+  "origine": [{"a": "Superior vena cava", "pres": {"xyz": [-17, 1366, 17]}, "src": "S p.360"}],
+  "fin": [{"a": "Right ascending lumbar vein", "src": "A Gray"}],
+  "traverse": ["Diaphragm"],
+  "pli": 80,
+  "regles": [
+    {"t": "cote", "avec": ["Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12"], "k": "ant+med", "d": 10, "cos": 0.4, "ou": {"soi": [0.25, 0.98]}, "src": "S p.361", "txt": "devant la colonne, à droite"},
+    {"t": "longe", "avec": ["Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12"], "d": 5, "ou": {"soi": [0.25, 0.98]}, "src": "S p.360", "txt": "plaquée sur les corps vertébraux"},
+    {"t": "cote", "avec": "Thoracic aorta", "k": "med", "d": 30, "ou": {"niv": "Thoracic aorta", "m": 25}, "src": "S p.361", "txt": "à droite de l’aorte"},
+    {"t": "cote", "avec": "Oesophagus", "k": "post+med", "d": 30, "cos": 0.3, "ou": [{"niv": "Thoracic aorta", "m": 40}], "src": "S p.361", "txt": "en arrière de l’œsophage"},
+    {"t": "cote", "avec": ["Right main bronchus", "Right superior lobar bronchus"], "k": "sup", "d": 25, "ou": [{"pres": ["Right main bronchus", "Right superior lobar bronchus"], "d": 12}, {"soi": [0, 0.14]}], "cos": 0.3, "src": "S p.358", "txt": "sa crosse passe au-dessus de la bronche droite"},
+    {"t": "passe", "par": {"xyz": [-15, 1354, -32]}, "d": 4, "poids": 10, "src": "S p.360", "txt": "crosse en dehors de la trachée, au-dessus du pédicule droit"},
+    {"t": "passe", "par": {"xyz": [-21, 1365, -22]}, "d": 4, "poids": 10, "src": "S p.360", "txt": "crosse en dehors de la trachée, au-dessus du pédicule droit"},
+    {"t": "passe", "par": {"xyz": [-23, 1369, -10]}, "d": 4, "poids": 10, "src": "S p.360", "txt": "crosse en dehors de la trachée, au-dessus du pédicule droit"},
+    {"t": "passe", "par": {"xyz": [-21, 1369, 4]}, "d": 4, "poids": 10, "src": "S p.360", "txt": "crosse en dehors de la trachée, au-dessus du pédicule droit"},
+    {"t": "hors", "avec": "Trachea", "ou": {"soi": [0, 0.3]}, "src": "S p.360", "txt": "n’entre pas dans la trachée"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"]
+},
+"Hemi-azygos vein": {
+  "origine": [{"a": "Azygos vein", "src": "S p.361"}],
+  "fin": [{"a": "Left ascending lumbar vein", "src": "A Gray"}],
+  "traverse": ["Diaphragm", "Psoas major.l"],
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12", "Vertebra L1"], "d": 5, "src": "S p.361", "txt": "plaquée sur les corps vertébraux"},
+    {"t": "cote", "avec": ["Thoracic aorta", "Abdominal aorta"], "k": "lat+post", "d": 30, "cos": 0.3, "ou": {"dela": {"xyz": [14, 1280, 0]}, "vers": "lat"}, "src": "S p.361", "txt": "à gauche et en arrière de l’aorte"},
+    {"t": "cote", "avec": ["Thoracic aorta", "Abdominal aorta"], "k": "post", "d": 30, "cos": 0.3, "ou": {"soi": [0, 0.2]}, "src": "S p.361", "txt": "croise la ligne médiane derrière l’aorte"}
+  ]
+},
+"Accessory hemi-azygos vein": {
+  "origine": [{"a": "Azygos vein", "src": "S p.361"}],
+  "fin": [{"a": "Left brachiocephalic vein", "src": "A Gray"}],
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12"], "d": 5, "ou": {"soi": [0.02, 0.72]}, "src": "S p.361", "txt": "plaquée sur les corps vertébraux"},
+    {"t": "cote", "avec": ["Thoracic aorta", "Aortic arch"], "k": "lat+post", "d": 20, "cos": 0.3, "ou": {"soi": [0.2, 0.65]}, "src": "S p.361", "txt": "à gauche et en arrière de l’aorte"},
+    {"t": "longe", "avec": ["Aortic arch", "Left brachiocephalic vein", "Left subclavian artery", "Left common carotid artery"], "d": 14, "ou": {"soi": [0.85, 1]}, "src": "A Gray", "txt": "son bout supérieur (vraie veine intercostale supérieure gauche) croise la crosse aortique"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"]
+},
+"Internal thoracic artery": {
+  "origine": [{"a": ["Right subclavian artery", "Left subclavian artery", "Vertebral artery"], "src": "S p.329"}],
+  "fin": [{"a": "Superior epigastric artery", "src": "S p.329"}, {"a": "Musculophrenic artery", "src": "S p.329"}],
+  "traverse": ["Transversus thoracis muscle", "Internal intercostal muscles", "Innermost intercostal muscles", "External intercostal muscles"],
+  "regles": [
+    {"t": "cote", "avec": ["Body of sternum", "Manubrium of sternum"], "k": "lat", "d": 20, "cos": 0.3, "ou": {"niv": "Body of sternum", "m": 12}, "src": "S p.329", "txt": "à 1 cm environ du bord latéral du sternum"},
+    {"t": "loin", "avec": ["Body of sternum", "Manubrium of sternum"], "d": 4, "ou": {"niv": "Body of sternum", "m": 12}, "min": 0.9, "src": "S p.329", "txt": "à distance du bord du sternum"},
+    {"t": "sous", "avec": ["Costal cartilage of first rib", "Costal cartilage of second rib", "Costal cartilage of third rib", "Costal cartilage of fourth rib", "Costal cartilage of fifth rib", "Costal cartilage of sixth rib", "Costal cartilage of seventh rib", "Costal cartilage of eighth rib", "Costal cartilage of ninth rib", "Costal cartilage of tenth rib"], "k": "ant", "d": 40, "ou": {"niv": "Body of sternum", "m": 12}, "min": 0.3, "src": "S p.329", "txt": "derrière les cartilages costaux"},
+    {"t": "hors", "avec": ["Costal cartilage of first rib", "Costal cartilage of second rib", "Costal cartilage of third rib", "Costal cartilage of fourth rib", "Costal cartilage of fifth rib", "Costal cartilage of sixth rib", "Costal cartilage of seventh rib", "Costal cartilage of eighth rib", "Costal cartilage of ninth rib", "Costal cartilage of tenth rib"], "src": "S p.329", "txt": "ne traverse aucun cartilage"},
+    {"t": "cote", "avec": "Internal thoracic veins", "k": "lat", "d": 14, "ou": {"niv": "Body of sternum", "m": 25}, "src": "S p.329", "txt": "latérale à sa veine"},
+    {"t": "passe", "par": {"xyz": [30, 1376, 38]}, "d": 4, "poids": 5, "src": "S p.329", "txt": "à 1 cm du bord latéral du sternum, en arrière des cartilages"},
+    {"t": "passe", "par": {"xyz": [31, 1358, 57]}, "d": 4, "poids": 5, "src": "S p.329", "txt": "à 1 cm du bord latéral du sternum, en arrière des cartilages"},
+    {"t": "passe", "par": {"xyz": [31, 1340, 65]}, "d": 4, "poids": 5, "src": "S p.329", "txt": "à 1 cm du bord latéral du sternum, en arrière des cartilages"},
+    {"t": "passe", "par": {"xyz": [31, 1322, 72]}, "d": 4, "poids": 5, "src": "S p.329", "txt": "à 1 cm du bord latéral du sternum, en arrière des cartilages"},
+    {"t": "passe", "par": {"xyz": [32, 1302, 79]}, "d": 4, "poids": 5, "src": "S p.329", "txt": "à 1 cm du bord latéral du sternum, en arrière des cartilages"},
+    {"t": "passe", "par": {"xyz": [32, 1282, 86]}, "d": 4, "poids": 5, "src": "S p.329", "txt": "à 1 cm du bord latéral du sternum, en arrière des cartilages"},
+    {"t": "passe", "par": {"xyz": [29, 1265, 92]}, "d": 4, "poids": 5, "src": "S p.329", "txt": "à 1 cm du bord latéral du sternum, en arrière des cartilages"}
+  ]
+},
+"Internal thoracic veins": {
+  "origine": [{"a": ["Left brachiocephalic vein", "Right brachiocephalic vein"], "src": "A Gray"}],
+  "fin": [{"a": "Superior epigastric veins", "src": "A Gray"}],
+  "traverse": ["Transversus thoracis muscle", "Internal intercostal muscles", "Innermost intercostal muscles", "External intercostal muscles"],
+  "regles": [
+    {"t": "cote", "avec": "Internal thoracic artery", "k": "med", "d": 14, "ou": {"niv": "Body of sternum", "m": 25}, "src": "S p.329", "txt": "médiale à l’artère"},
+    {"t": "cote", "avec": ["Body of sternum", "Manubrium of sternum"], "k": "lat+post", "d": 20, "cos": 0.3, "ou": {"niv": "Body of sternum", "m": 12}, "src": "S p.329", "txt": "contre le bord latéral du sternum, en arrière"},
+    {"t": "hors", "avec": ["Costal cartilage of first rib", "Costal cartilage of second rib", "Costal cartilage of third rib", "Costal cartilage of fourth rib", "Costal cartilage of fifth rib", "Costal cartilage of sixth rib", "Costal cartilage of seventh rib", "Costal cartilage of eighth rib", "Costal cartilage of ninth rib", "Costal cartilage of tenth rib"], "src": "S p.329", "txt": "ne traverse aucun cartilage"},
+    {"t": "passe", "par": {"xyz": [26, 1376, 41]}, "d": 4, "poids": 5, "src": "S p.329", "txt": "médiale à l’artère, entre elle et le bord du sternum"},
+    {"t": "passe", "par": {"xyz": [26, 1358, 58]}, "d": 4, "poids": 5, "src": "S p.329", "txt": "médiale à l’artère, entre elle et le bord du sternum"},
+    {"t": "passe", "par": {"xyz": [26, 1340, 66]}, "d": 4, "poids": 5, "src": "S p.329", "txt": "médiale à l’artère, entre elle et le bord du sternum"},
+    {"t": "passe", "par": {"xyz": [26, 1322, 74]}, "d": 4, "poids": 5, "src": "S p.329", "txt": "médiale à l’artère, entre elle et le bord du sternum"},
+    {"t": "passe", "par": {"xyz": [27, 1302, 80]}, "d": 4, "poids": 5, "src": "S p.329", "txt": "médiale à l’artère, entre elle et le bord du sternum"},
+    {"t": "passe", "par": {"xyz": [27, 1282, 87]}, "d": 4, "poids": 5, "src": "S p.329", "txt": "médiale à l’artère, entre elle et le bord du sternum"},
+    {"t": "passe", "par": {"xyz": [24, 1265, 92]}, "d": 4, "poids": 5, "src": "S p.329", "txt": "médiale à l’artère, entre elle et le bord du sternum"}
+  ]
+},
+"Superior epigastric artery": {
+  "origine": [{"a": "Internal thoracic artery", "src": "S p.329"}],
+  "fin": [{"a": "Inferior epigastric artery", "src": "R p.15"}],
+  "mineur": true,
+  "libres": 1,
+  "traverse": ["Diaphragm", "Rectus abdominis muscle", "Transversus thoracis muscle", "Internal intercostal muscles", "Transversus abdominis muscle"],
+  "regles": [
+    {"t": "sous", "avec": "Rectus abdominis muscle", "k": "ant", "d": 30, "ou": {"soi": [0.25, 1]}, "min": 0.8, "src": "A Gray", "txt": "derrière le muscle droit, dans sa gaine"}
+  ]
+},
+"Superior epigastric veins": {
+  "origine": [{"a": "Internal thoracic veins", "src": "A Gray"}],
+  "fin": [{"a": "Inferior epigastric vein", "src": "A Gray"}],
+  "mineur": true,
+  "traverse": ["Diaphragm", "Rectus abdominis muscle", "Transversus thoracis muscle", "Internal intercostal muscles", "Transversus abdominis muscle"],
+  "regles": [
+    {"t": "longe", "avec": "Superior epigastric artery", "d": 8, "src": "A Gray", "txt": "satellite de l’artère"}
+  ]
+},
+"Musculophrenic artery": {
+  "origine": [{"a": ["Internal thoracic artery", "Superior epigastric artery"], "src": "S p.329"}],
+  "libres": 1,
+  "traverse": ["Internal intercostal muscles", "Innermost intercostal muscles", "External intercostal muscles", "Diaphragm", "Transversus abdominis muscle", "Internal abdominal oblique muscle", "External abdominal oblique muscle", "Transversus thoracis muscle", "Rectus abdominis muscle"],
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Seventh rib", "Eighth rib", "Ninth rib", "Tenth rib", "Eleventh rib", "Twelfth rib", "Costal cartilage of seventh rib", "Costal cartilage of eighth rib", "Costal cartilage of ninth rib", "Costal cartilage of tenth rib"], "d": 12, "src": "S p.329", "txt": "longe la face profonde du rebord costal"},
+    {"t": "longe", "avec": "Diaphragm", "d": 8, "src": "S p.381", "txt": "contre les insertions costales du diaphragme"}
+  ]
+},
+"Musculophrenic veins": {
+  "origine": [{"a": ["Internal thoracic veins", "Superior epigastric veins"], "src": "A Gray"}],
+  "mineur": true,
+  "libres": 1,
+  "traverse": ["Internal intercostal muscles", "Innermost intercostal muscles", "External intercostal muscles", "Diaphragm", "Transversus abdominis muscle", "Internal abdominal oblique muscle", "External abdominal oblique muscle", "Transversus thoracis muscle", "Rectus abdominis muscle"],
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": "Musculophrenic artery", "d": 10, "src": "A Gray", "txt": "satellite de l’artère"}
+  ]
+},
+"Lateral thoracic artery": {
+  "origine": [{"a": "Axillary artery", "src": "R p.24"}],
+  "mineur": true,
+  "libres": 2,
+  "traverse": ["Pectoralis minor muscle", "Serratus anterior muscle"],
+  "regles": [
+    {"t": "longe", "avec": "Serratus anterior muscle", "d": 12, "ou": {"soi": [0.35, 1]}, "src": "A Gray", "txt": "sur le dentelé antérieur"},
+    {"t": "cote", "avec": ["First rib", "Second rib", "Third rib", "Fourth rib", "Fifth rib", "Sixth rib", "Seventh rib", "Eighth rib", "Ninth rib", "Tenth rib", "Eleventh rib", "Twelfth rib"], "k": "lat", "d": 60, "cos": 0.2, "src": "A Gray", "txt": "en dehors de la cage"}
+  ]
+},
+"Ascending aorta": {
+  "origine": [{"par": {"xyz": [20, 1316, 19]}, "d": 3, "src": "S p.386"}],
+  "fin": [{"a": "Aortic arch", "src": "S p.357"}, {"a": "Left coronary leaflet", "d": 6, "src": "A Gray"}],
+  "regles": [
+    {"t": "cote", "avec": "Superior vena cava", "k": "lat", "d": 30, "ou": {"niv": "Superior vena cava"}, "src": "S p.386", "txt": "à gauche de la veine cave supérieure"},
+    {"t": "cote", "avec": "Right pulmonary artery", "k": "ant", "d": 30, "cos": 0.3, "ou": {"niv": "Right pulmonary artery"}, "src": "S p.386", "txt": "en avant de l’artère pulmonaire droite"},
+    {"t": "cote", "avec": "Pulmonary trunk", "k": "med+post", "d": 30, "cos": 0.3, "ou": {"niv": "Pulmonary trunk"}, "src": "A Gray", "txt": "à droite du tronc pulmonaire"}
+  ],
+  "fige": true
+},
+"Aortic arch": {
+  "origine": [{"a": "Ascending aorta", "src": "S p.357"}],
+  "fin": [{"a": "Thoracic aorta", "src": "S p.357"}, {"a": "Brachiocephalic trunk", "src": "S p.386"}, {"a": "Left common carotid artery", "src": "S p.386"}, {"a": "Left subclavian artery", "src": "S p.386"}],
+  "pli": 80,
+  "regles": [
+    {"t": "cote", "avec": "Bifurcation of pulmonary trunk", "k": "sup", "d": 40, "cos": 0.2, "ou": {"soi": [0.2, 0.75]}, "src": "S p.386", "txt": "enjambe la bifurcation pulmonaire par le haut"},
+    {"t": "cote", "avec": "Left main bronchus", "k": "sup", "d": 60, "cos": 0.2, "ou": {"soi": [0.35, 0.9]}, "src": "S p.371", "txt": "au-dessus de la bronche gauche"},
+    {"t": "cote", "avec": "Trachea", "k": "lat", "d": 30, "cos": 0.2, "ou": {"soi": [0.45, 0.9]}, "src": "A Gray", "txt": "à gauche de la trachée en arrière"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Thoracic aorta": {
+  "origine": [{"a": "Aortic arch", "src": "S p.357"}],
+  "fin": [{"a": "Abdominal aorta", "src": "S p.346"}],
+  "regles": [
+    {"t": "cote", "avec": ["Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12"], "k": "ant+lat", "d": 25, "cos": 0.4, "src": "S p.361", "txt": "à gauche puis en avant des corps vertébraux"},
+    {"t": "longe", "avec": ["Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12"], "d": 6, "src": "S p.361", "txt": "appuyée sur la colonne"},
+    {"t": "cote", "avec": "Oesophagus", "k": "post+lat", "d": 30, "cos": 0.2, "ou": {"soi": [0.2, 0.95]}, "src": "S p.361", "txt": "en arrière et à gauche de l’œsophage"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Brachiocephalic trunk": {
+  "origine": [{"a": "Aortic arch", "src": "S p.386"}],
+  "fin": [{"a": "Right common carotid artery", "src": "S p.386"}, {"a": "Right subclavian artery", "src": "S p.307"}],
+  "regles": [
+    {"t": "cote", "avec": "Trachea", "k": "ant+med", "d": 20, "cos": 0.2, "src": "A Gray", "txt": "en avant puis à droite de la trachée"},
+    {"t": "cote", "avec": ["Left brachiocephalic vein", "Right brachiocephalic vein"], "k": "post", "d": 20, "cos": 0.2, "src": "A Gray", "txt": "en arrière des veines brachio-céphaliques"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Right subclavian artery": {
+  "origine": [{"a": "Brachiocephalic trunk", "src": "S p.307"}],
+  "fin": [{"a": "Axillary artery.r", "src": "S p.300"}, {"a": "Scalenus medius muscle.r", "d": 15, "src": "S p.302"}],
+  "pli": 60,
+  "calibre": [8.5, 8, 6.5, 5.2],
+  "regles": [
+    {"t": "sur", "avec": "First rib.r", "k": "sup", "d": 40, "ou": {"pres": "First rib.r", "d": 14}, "min": 0.6, "src": "S p.344", "txt": "passe au-dessus de la première côte"},
+    {"t": "cote", "avec": "Right subclavian vein", "k": "post+sup", "d": 30, "cos": 0.3, "ou": {"pres": "First rib.r", "d": 14}, "src": "S p.302", "txt": "en arrière et au-dessus de la veine"},
+    {"t": "cote", "avec": "Scalenus anterior muscle.r", "k": "post", "d": 20, "cos": 0.3, "ou": {"pres": "Scalenus anterior muscle.r", "d": 5}, "src": "S p.302", "txt": "en arrière du scalène antérieur (défilé interscalénique)"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Right subclavian vein": {
+  "origine": [{"a": "Right brachiocephalic vein", "src": "S p.303"}],
+  "fin": [{"a": "Axillary vein.r", "src": "S p.300"}],
+  "regles": [
+    {"t": "cote", "avec": "Scalenus anterior muscle.r", "k": "ant", "d": 25, "cos": 0.3, "ou": {"pres": "Scalenus anterior muscle.r", "d": 10}, "src": "S p.302", "txt": "en avant du scalène antérieur"},
+    {"t": "cote", "avec": "Right subclavian artery", "k": "ant+inf", "d": 30, "cos": 0.3, "src": "S p.302", "txt": "en avant et au-dessous de l’artère"},
+    {"t": "sur", "avec": "First rib.r", "k": "sup", "d": 40, "ou": {"pres": "First rib.r", "d": 8}, "min": 0.6, "src": "S p.329", "txt": "croise la face supérieure de la première côte"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Left subclavian artery": {
+  "origine": [{"a": "Aortic arch", "src": "S p.386"}],
+  "fin": [{"a": "Axillary artery.l", "src": "S p.300"}, {"a": "Scalenus medius muscle.l", "d": 15, "src": "S p.302"}],
+  "pli": 60,
+  "calibre": [8, 8, 6.5, 5.2],
+  "regles": [
+    {"t": "sur", "avec": "First rib.l", "k": "sup", "d": 40, "ou": {"pres": "First rib.l", "d": 14}, "min": 0.6, "src": "S p.344", "txt": "passe au-dessus de la première côte"},
+    {"t": "cote", "avec": "Left subclavian vein", "k": "post+sup", "d": 30, "cos": 0.3, "ou": {"pres": "First rib.l", "d": 14}, "src": "S p.302", "txt": "en arrière et au-dessus de la veine"},
+    {"t": "cote", "avec": "Scalenus anterior muscle.l", "k": "post", "d": 20, "cos": 0.3, "ou": {"pres": "Scalenus anterior muscle.l", "d": 5}, "src": "S p.302", "txt": "en arrière du scalène antérieur (défilé interscalénique)"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Left subclavian vein": {
+  "origine": [{"a": "Left brachiocephalic vein", "src": "S p.303"}],
+  "fin": [{"a": "Axillary vein.l", "src": "S p.300"}],
+  "regles": [
+    {"t": "cote", "avec": "Scalenus anterior muscle.l", "k": "ant", "d": 25, "cos": 0.3, "ou": {"pres": "Scalenus anterior muscle.l", "d": 10}, "src": "S p.302", "txt": "en avant du scalène antérieur"},
+    {"t": "cote", "avec": "Left subclavian artery", "k": "ant+inf", "d": 30, "cos": 0.3, "src": "S p.302", "txt": "en avant et au-dessous de l’artère"},
+    {"t": "sur", "avec": "First rib.l", "k": "sup", "d": 40, "ou": {"pres": "First rib.l", "d": 8}, "min": 0.6, "src": "S p.329", "txt": "croise la face supérieure de la première côte"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Superior vena cava": {
+  "origine": [{"par": {"xyz": [-17, 1341, 18]}, "d": 3, "src": "S p.386"}],
+  "fin": [{"a": "Right brachiocephalic vein", "src": "S p.386"}, {"a": "Left brachiocephalic vein", "src": "S p.386"}, {"a": "Azygos vein", "src": "S p.360"}, {"a": "Right atrium", "d": 3, "src": "S p.386"}, {"par": {"xyz": [-17, 1341, 18]}, "d": 3, "src": "S p.386"}],
+  "regles": [
+    {"t": "cote", "avec": "Ascending aorta", "k": "med", "d": 30, "cos": 0.4, "src": "S p.386", "txt": "à droite de l’aorte ascendante"},
+    {"t": "cote", "avec": "Right pulmonary artery", "k": "ant", "d": 30, "cos": 0.3, "ou": {"niv": "Right pulmonary artery"}, "src": "S p.386", "txt": "en avant de l’artère pulmonaire droite"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Right brachiocephalic vein": {
+  "origine": [{"a": "Superior vena cava", "src": "S p.386"}],
+  "fin": [{"a": "Right subclavian vein", "src": "S p.303"}, {"a": "Internal jugular vein.r", "src": "S p.303"}],
+  "regles": [
+    {"t": "cote", "avec": "Brachiocephalic trunk", "k": "med+ant", "d": 30, "cos": 0.4, "src": "A Gray", "txt": "à droite et en avant du tronc artériel"},
+    {"t": "sous", "avec": ["Manubrium of sternum", "Clavicle.r", "Costal cartilage of first rib.r"], "k": "ant", "d": 60, "min": 0.7, "src": "S p.358", "txt": "derrière le manubrium et l’articulation sterno-claviculaire"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Left brachiocephalic vein": {
+  "origine": [{"a": "Superior vena cava", "src": "S p.386"}],
+  "fin": [{"a": "Left subclavian vein", "src": "S p.303"}, {"a": "Internal jugular vein.l", "src": "S p.303"}],
+  "regles": [
+    {"t": "cote", "avec": ["Brachiocephalic trunk", "Left common carotid artery", "Left subclavian artery"], "k": "ant", "d": 30, "cos": 0.3, "src": "A Gray", "txt": "croise en avant les troncs supra-aortiques"},
+    {"t": "cote", "avec": "Aortic arch", "k": "sup+ant", "d": 40, "cos": 0.3, "src": "A Gray", "txt": "au-dessus de la crosse"},
+    {"t": "sous", "avec": ["Manubrium of sternum", "Clavicle.l", "Costal cartilage of first rib.l"], "k": "ant", "d": 60, "min": 0.7, "src": "S p.358", "txt": "derrière le manubrium"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Inferior vena cava (thoracic part)": {
+  "origine": [{"par": {"xyz": [-15, 1263, 22]}, "d": 3, "src": "S p.386"}],
+  "fin": [{"a": "Inferior vena cava (abdominal part)", "src": "S p.346"}, {"a": "Diaphragm", "src": "S p.346"}, {"a": "Right atrium", "d": 3, "src": "S p.386"}, {"par": {"xyz": [-15, 1263, 22]}, "d": 3, "src": "S p.386"}],
+  "traverse": ["Diaphragm"],
+  "regles": [
+    {"t": "cote", "avec": ["Vertebra T1", "Vertebra T2", "Vertebra T3", "Vertebra T4", "Vertebra T5", "Vertebra T6", "Vertebra T7", "Vertebra T8", "Vertebra T9", "Vertebra T10", "Vertebra T11", "Vertebra T12"], "k": "ant+med", "d": 60, "cos": 0.3, "src": "A Gray", "txt": "en avant et à droite de la colonne"},
+    {"t": "cote", "avec": "Oesophagus", "k": "med+ant", "d": 60, "cos": 0.3, "src": "A Gray", "txt": "à droite de l’œsophage"}
+  ],
+  "fige": true
+},
+"Pulmonary trunk": {
+  "origine": [{"par": {"xyz": [29, 1328, 48]}, "d": 3, "src": "S p.386"}],
+  "fin": [{"a": "Bifurcation of pulmonary trunk", "src": "A Gray"}, {"a": "Right ventricle", "d": 25, "src": "S p.386"}, {"par": {"xyz": [29, 1328, 48]}, "d": 3, "src": "S p.386"}],
+  "regles": [
+    {"t": "cote", "avec": "Ascending aorta", "k": "lat+ant", "d": 30, "cos": 0.3, "src": "A Gray", "txt": "à gauche et en avant de l’aorte ascendante"}
+  ],
+  "fige": true
+},
+"Bifurcation of pulmonary trunk": {
+  "origine": [{"a": "Pulmonary trunk", "src": "A Gray"}],
+  "fin": [{"a": "Right pulmonary artery", "src": "A Gray"}, {"a": "Left pulmonary artery", "src": "A Gray"}],
+  "mineur": true,
+  "pli": 110,
+  "regles": [
+    {"t": "cote", "avec": "Aortic arch", "k": "inf", "d": 60, "cos": 0.2, "toutes": true, "src": "S p.386", "txt": "sous la crosse aortique"},
+    {"t": "cote", "avec": ["Trachea", "Left main bronchus", "Right main bronchus"], "k": "ant", "d": 60, "cos": 0.3, "toutes": true, "min": 0.7, "src": "A Gray", "txt": "en avant de la bifurcation trachéale"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Right pulmonary artery": {
+  "origine": [{"a": "Bifurcation of pulmonary trunk", "src": "S p.386"}],
+  "fin": [{"a": "Middle lobar artery of right lung", "src": "S p.365"}],
+  "regles": [
+    {"t": "cote", "avec": ["Ascending aorta", "Superior vena cava"], "k": "post", "d": 30, "cos": 0.3, "src": "S p.386", "txt": "passe derrière l’aorte ascendante puis la veine cave supérieure"},
+    {"t": "cote", "avec": "Right main bronchus", "k": "ant", "d": 30, "cos": 0.3, "src": "S p.365", "txt": "en avant de la bronche principale droite"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Left pulmonary artery": {
+  "origine": [{"a": "Bifurcation of pulmonary trunk", "src": "S p.386"}],
+  "fin": [{"a": "Anterior basal segmental artery of left lung", "src": "A Gray"}],
+  "pli": 80,
+  "regles": [
+    {"t": "cote", "avec": ["Left main bronchus", "Left superior lobar bronchus"], "k": "sup+post", "d": 40, "cos": 0.1, "ou": {"soi": [0, 0.5]}, "src": "S p.372", "txt": "passe au-dessus de la bronche gauche puis en arrière"},
+    {"t": "longe", "avec": ["Left inferior lobar bronchus", "Left superior lobar bronchus", "Left main bronchus"], "d": 14, "src": "S p.372", "txt": "s’enroule autour des bronches"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Superior lobar artery of right lung": {
+  "origine": [{"a": "Bifurcation of pulmonary trunk", "src": "A Gray"}],
+  "mineur": true,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Right main bronchus", "Right superior lobar bronchus"], "d": 14, "toutes": true, "min": 0.7, "src": "S p.365", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Middle lobar artery of right lung": {
+  "origine": [{"a": "Right pulmonary artery", "src": "A Gray"}],
+  "mineur": true,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Right main bronchus", "Right superior lobar bronchus", "Right inferior lobar bronchus", "Lateral segmental bronchus of right lung (BIV)"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.365", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"}
+  ],
+  "fige": true
+},
+"Inferior lobar artery of right lung": {
+  "origine": [{"a": "Middle lobar artery of right lung", "src": "A Gray"}],
+  "mineur": true,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Right inferior lobar bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.365", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"}
+  ],
+  "fige": true
+},
+"Apical segmental artery of right lung": {
+  "origine": [{"a": ["Superior lobar artery of right lung", "Right pulmonary artery"], "src": "S p.365"}],
+  "mineur": true,
+  "libres": 11,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Apical segmental bronchus of right lung (BI)", "Right superior lobar bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.365", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Superior lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "detache": ["Internal thoracic artery.r", "Right subclavian artery"],
+  "fige": true
+},
+"Posterior segmental artery of right lung": {
+  "origine": [{"a": "Right pulmonary artery", "src": "S p.365"}],
+  "mineur": true,
+  "libres": 3,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Posterior segmental bronchus of right lung (BII)", "Right superior lobar bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.365", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Superior lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Anterior segmental artery of right lung": {
+  "origine": [{"a": "Superior lobar artery of right lung", "src": "S p.365"}],
+  "mineur": true,
+  "libres": 8,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Anterior segmental bronchus of right lung (BIII)", "Right superior lobar bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.365", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Superior lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "detache": ["Second posterior intercostal artery.r"],
+  "fige": true
+},
+"Lateral segmental artery of right lung": {
+  "origine": [{"a": "Middle lobar artery of right lung", "src": "S p.365"}],
+  "mineur": true,
+  "libres": 4,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Lateral segmental bronchus of right lung (BIV)", "Right inferior lobar bronchus", "Right main bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.365", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Middle lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Medial segmental artery of right lung": {
+  "origine": [{"a": "Right pulmonary artery", "src": "S p.365"}],
+  "mineur": true,
+  "libres": 3,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Medial segmental bronchus of right lung (BV)", "Right inferior lobar bronchus", "Right main bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.365", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Middle lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Superior segmental artery of right lung": {
+  "origine": [{"a": "Middle lobar artery of right lung", "src": "S p.365"}],
+  "mineur": true,
+  "libres": 9,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Superior segmental bronchus of right lung (BVI)", "Right inferior lobar bronchus", "Right main bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.365", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Inferior lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Medial basal segmental artery of right lung": {
+  "origine": [{"a": "Posterior basal segmental artery of right lung", "src": "S p.365"}],
+  "mineur": true,
+  "libres": 2,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Posterior basal segmental bronchus of right lung (BX)"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.365", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Inferior lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Anterior basal segmental artery of right lung": {
+  "origine": [{"a": "Inferior lobar artery of right lung", "src": "S p.365"}],
+  "mineur": true,
+  "libres": 2,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Lateral basal segmental bronchus of right lung (BIX)", "Right inferior lobar bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.365", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Inferior lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Lateral basal segmental artery of right lung": {
+  "origine": [{"a": "Inferior lobar artery of right lung", "src": "S p.365"}],
+  "mineur": true,
+  "libres": 3,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Anterior basal segmental bronchus of right lung (BVIII)", "Right inferior lobar bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.365", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Inferior lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Posterior basal segmental artery of right lung": {
+  "origine": [{"a": "Inferior lobar artery of right lung", "src": "S p.365"}],
+  "mineur": true,
+  "libres": 2,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Posterior basal segmental bronchus of right lung (BX)", "Right inferior lobar bronchus", "Right main bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.365", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Inferior lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Apical segmental artery of left lung": {
+  "origine": [{"a": "Left pulmonary artery", "src": "S p.372"}],
+  "mineur": true,
+  "libres": 4,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Apicoposterior segmental bronchus of left lung (BI+BII)", "Left superior lobar bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.372", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Superior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "detache": ["Left subclavian artery"],
+  "fige": true
+},
+"Posterior segmental artery of left lung": {
+  "origine": [{"a": "Left pulmonary artery", "src": "S p.372"}],
+  "mineur": true,
+  "libres": 5,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Apicoposterior segmental bronchus of left lung (BI+BII)", "Left superior lobar bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.372", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Superior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Anterior segmental artery of left lung": {
+  "origine": [{"a": "Left pulmonary artery", "src": "S p.372"}],
+  "mineur": true,
+  "libres": 5,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Anterior segmental bronchus of left lung (BIII)", "Left superior lobar bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.372", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Superior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Superior lingular artery of left lung": {
+  "origine": [{"a": "Left pulmonary artery", "src": "S p.372"}],
+  "mineur": true,
+  "libres": 3,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Superior lingular segmental bronchus of left lung (BIV)", "Left superior lobar bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.372", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Superior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Inferior lingular artery of left lung": {
+  "origine": [{"a": "Left pulmonary artery", "src": "S p.372"}],
+  "mineur": true,
+  "libres": 2,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Inferior lingular segmental bronchus of left lung (BV)", "Left superior lobar bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.372", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Superior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Superior segmental artery of left lung": {
+  "origine": [{"a": "Left pulmonary artery", "src": "S p.372"}],
+  "mineur": true,
+  "libres": 5,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Superior segmental bronchus of left lung (BVI)", "Left inferior lobar bronchus", "Left superior lobar bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.372", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Inferior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Medial basal segmental artery of left lung": {
+  "origine": [{"a": "Superior segmental artery of left lung", "src": "S p.372"}],
+  "mineur": true,
+  "libres": 2,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Medial basal segmental bronchus of left lung (BVII)", "Superior segmental bronchus of left lung (BVI)"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.372", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Inferior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Anterior basal segmental artery of left lung": {
+  "origine": [{"a": "Left pulmonary artery", "src": "S p.372"}],
+  "mineur": true,
+  "libres": 4,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Lateral basal segmental bronchus of left lung (BIX)", "Posterior basal segmental bronchus of left lung (BX)"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.372", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Inferior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Lateral basal segmental artery of left lung": {
+  "origine": [{"a": "Left pulmonary artery", "src": "S p.372"}],
+  "mineur": true,
+  "libres": 5,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["(Anteromedial basal segmental bronchus of left lung)", "Anterior basal segmental bronchus of left lung (BVIII)", "Left inferior lobar bronchus"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.372", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Inferior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Posterior basal segmental artery of left lung": {
+  "origine": [{"a": "Left pulmonary artery", "src": "S p.372"}],
+  "mineur": true,
+  "libres": 5,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Medial basal segmental bronchus of left lung (BVII)", "Posterior basal segmental bronchus of left lung (BX)", "Superior segmental bronchus of left lung (BVI)"], "d": 12, "toutes": true, "min": 0.7, "src": "S p.372", "txt": "accompagne la bronche de son segment (artère et bronche côte à côte)"},
+    {"t": "dans", "avec": "Inferior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.365", "txt": "dans son lobe"}
+  ],
+  "fige": true
+},
+"Right superior pulmonary vein": {
+  "origine": [{"par": {"xyz": [-15, 1310, -11]}, "d": 3, "src": "S p.366"}],
+  "mineur": true,
+  "pli": 80,
+  "regles": [
+    {"t": "cote", "avec": ["Right main bronchus", "Right superior lobar bronchus", "Right inferior lobar bronchus"], "k": "ant+inf", "d": 40, "cos": 0.2, "toutes": true, "src": "S p.366", "txt": "en avant et au-dessous de la bronche au hile"}
+  ],
+  "fin": [{"a": "Left atrium", "d": 3, "src": "S p.386"}, {"par": {"xyz": [-15, 1310, -11]}, "d": 3, "src": "S p.366"}],
+  "fige": true
+},
+"Right inferior pulmonary vein": {
+  "origine": [{"par": {"xyz": [-3, 1296, -21]}, "d": 3, "src": "S p.366"}],
+  "mineur": true,
+  "pli": 80,
+  "regles": [
+    {"t": "cote", "avec": ["Right main bronchus", "Right superior lobar bronchus", "Right inferior lobar bronchus"], "k": "ant+inf", "d": 40, "cos": 0.2, "toutes": true, "src": "S p.366", "txt": "en avant et au-dessous de la bronche au hile"}
+  ],
+  "fin": [{"a": "Left atrium", "d": 3, "src": "S p.386"}, {"par": {"xyz": [-3, 1296, -21]}, "d": 3, "src": "S p.366"}],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Left superior pulmonary vein": {
+  "origine": [{"par": {"xyz": [40, 1317, -11]}, "d": 3, "src": "S p.371"}],
+  "mineur": true,
+  "pli": 110,
+  "regles": [
+    {"t": "cote", "avec": ["Left main bronchus", "Left superior lobar bronchus", "Left inferior lobar bronchus"], "k": "ant+inf", "d": 40, "cos": 0.2, "toutes": true, "src": "S p.371", "txt": "en avant et au-dessous de la bronche au hile"}
+  ],
+  "fin": [{"a": "Left atrium", "d": 3, "src": "S p.386"}, {"par": {"xyz": [40, 1317, -11]}, "d": 3, "src": "S p.371"}],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Left inferior pulmonary vein": {
+  "origine": [{"par": {"xyz": [38, 1295, -23]}, "d": 3, "src": "S p.371"}],
+  "mineur": true,
+  "pli": 110,
+  "regles": [
+    {"t": "cote", "avec": ["Left main bronchus", "Left superior lobar bronchus", "Left inferior lobar bronchus"], "k": "ant+inf", "d": 40, "cos": 0.2, "toutes": true, "src": "S p.371", "txt": "en avant et au-dessous de la bronche au hile"}
+  ],
+  "fin": [{"a": "Left atrium", "d": 3, "src": "S p.386"}, {"par": {"xyz": [38, 1295, -23]}, "d": 3, "src": "S p.371"}],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Apical vein of right lung": {
+  "origine": [{"a": "Right superior pulmonary vein", "src": "S p.366"}],
+  "mineur": true,
+  "libres": 5,
+  "pli": 80,
+  "regles": [
+    {"t": "dans", "avec": "Superior lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.366", "txt": "draine son lobe"}
+  ],
+  "fige": true
+},
+"Anterior vein of right lung": {
+  "origine": [{"a": "Right superior pulmonary vein", "src": "S p.366"}],
+  "mineur": true,
+  "libres": 2,
+  "pli": 80,
+  "regles": [
+    {"t": "dans", "avec": "Superior lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.366", "txt": "draine son lobe"}
+  ],
+  "fige": true
+},
+"Posterior vein of right lung": {
+  "origine": [{"a": "Right superior pulmonary vein", "src": "S p.366"}],
+  "mineur": true,
+  "libres": 8,
+  "pli": 80,
+  "regles": [
+    {"t": "dans", "avec": "Superior lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.366", "txt": "draine son lobe"}
+  ],
+  "fige": true
+},
+"Lateral vein of right lung": {
+  "origine": [{"a": "Right superior pulmonary vein", "src": "S p.366"}],
+  "mineur": true,
+  "libres": 5,
+  "pli": 80,
+  "regles": [
+    {"t": "dans", "avec": "Middle lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.366", "txt": "draine son lobe"}
+  ],
+  "fige": true
+},
+"Medial vein of right lung": {
+  "origine": [{"a": "Right superior pulmonary vein", "src": "S p.366"}],
+  "mineur": true,
+  "libres": 3,
+  "pli": 80,
+  "regles": [
+    {"t": "dans", "avec": "Middle lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.366", "txt": "draine son lobe"}
+  ],
+  "fige": true
+},
+"Superior vein of right lung": {
+  "origine": [{"a": "Right inferior pulmonary vein", "src": "S p.366"}],
+  "mineur": true,
+  "libres": 7,
+  "pli": 80,
+  "regles": [
+    {"t": "dans", "avec": "Inferior lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.366", "txt": "draine son lobe"}
+  ],
+  "fige": true
+},
+"Superior basal vein of right lung": {
+  "origine": [{"a": "Right inferior pulmonary vein", "src": "S p.366"}],
+  "mineur": true,
+  "libres": 6,
+  "pli": 80,
+  "regles": [
+    {"t": "dans", "avec": "Inferior lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.366", "txt": "draine son lobe"}
+  ],
+  "fige": true
+},
+"Inferior basal vein of right lung": {
+  "origine": [{"a": "Right inferior pulmonary vein", "src": "S p.366"}],
+  "mineur": true,
+  "libres": 9,
+  "pli": 80,
+  "regles": [
+    {"t": "dans", "avec": "Inferior lobe of right lung", "min": 0.5, "toutes": true, "src": "S p.366", "txt": "draine son lobe"}
+  ],
+  "fige": true
+},
+"Apicoposterior vein of left lung": {
+  "origine": [{"a": "Left superior pulmonary vein", "src": "S p.371"}],
+  "mineur": true,
+  "libres": 12,
+  "pli": 80,
+  "regles": [
+    {"t": "dans", "avec": "Superior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.371", "txt": "draine son lobe"}
+  ],
+  "fige": true
+},
+"Anterior vein of left lung": {
+  "origine": [{"a": "Left superior pulmonary vein", "src": "S p.371"}],
+  "mineur": true,
+  "libres": 3,
+  "pli": 80,
+  "regles": [
+    {"t": "dans", "avec": "Superior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.371", "txt": "draine son lobe"}
+  ],
+  "fige": true
+},
+"Lingular vein of left lung": {
+  "origine": [{"a": "Left superior pulmonary vein", "src": "S p.371"}],
+  "mineur": true,
+  "pli": 80,
+  "regles": [
+    {"t": "cote", "avec": ["Left main bronchus", "Left superior lobar bronchus", "Left inferior lobar bronchus"], "k": "ant+inf", "d": 40, "cos": 0.2, "toutes": true, "src": "S p.371", "txt": "en avant et au-dessous de la bronche au hile"}
+  ],
+  "fige": true
+},
+"Superior lingular vein of left lung": {
+  "origine": [{"a": "Lingular vein of left lung", "src": "S p.371"}],
+  "mineur": true,
+  "libres": 2,
+  "pli": 80,
+  "regles": [
+    {"t": "dans", "avec": "Superior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.371", "txt": "draine son lobe"}
+  ],
+  "fige": true
+},
+"Inferior lingular vein of left lung": {
+  "origine": [{"a": "Lingular vein of left lung", "src": "S p.371"}],
+  "mineur": true,
+  "libres": 2,
+  "pli": 80,
+  "regles": [
+    {"t": "dans", "avec": "Superior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.371", "txt": "draine son lobe"}
+  ],
+  "fige": true
+},
+"Superior vein of left lung": {
+  "origine": [{"a": "Left inferior pulmonary vein", "src": "S p.371"}],
+  "mineur": true,
+  "libres": 9,
+  "pli": 80,
+  "regles": [
+    {"t": "dans", "avec": "Inferior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.371", "txt": "draine son lobe"}
+  ],
+  "fige": true
+},
+"Superior basal vein of left lung": {
+  "origine": [{"a": "Left inferior pulmonary vein", "src": "S p.371"}],
+  "mineur": true,
+  "libres": 4,
+  "pli": 80,
+  "regles": [
+    {"t": "dans", "avec": "Inferior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.371", "txt": "draine son lobe"}
+  ],
+  "fige": true
+},
+"Inferior basal vein of left lung": {
+  "origine": [{"a": "Left inferior pulmonary vein", "src": "S p.371"}],
+  "mineur": true,
+  "libres": 4,
+  "pli": 80,
+  "regles": [
+    {"t": "dans", "avec": "Inferior lobe of left lung", "min": 0.5, "toutes": true, "src": "S p.371", "txt": "draine son lobe"}
+  ],
+  "fige": true
+},
+"Bronchial arteries": {
+  "origine": [{"a": "Thoracic aorta", "src": "S p.371"}],
+  "mineur": true,
+  "libres_l": 2,
+  "libres_r": 2,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Left main bronchus", "Right main bronchus", "Trachea", "Left superior lobar bronchus", "Right superior lobar bronchus", "Left inferior lobar bronchus"], "d": 6, "toutes": true, "min": 0.4, "src": "S p.371", "txt": "gagne la face postérieure de la bronche"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "origine_r": [{"a": "Posterior intercostal arteries", "src": "A Gray"}],
+  "fige": true
+},
+"Ligamentum arteriosum": {
+  "origine": [{"a": "Aortic arch", "src": "S p.357"}],
+  "fin": [{"a": ["Left pulmonary artery", "Bifurcation of pulmonary trunk"], "src": "S p.357"}],
+  "mineur": true,
+  "regles": [
+    {"t": "cote", "avec": "Aortic arch", "k": "inf", "d": 20, "cos": 0.3, "src": "S p.357", "txt": "sous la crosse aortique"}
+  ],
+  "libre": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+  "fige": true
+},
+"Superior phrenic arteries": {
+  "origine": [{"a": "Thoracic aorta", "src": "S p.346"}],
+  "mineur": true,
+  "libres": 7,
+  "traverse": ["Diaphragm"],
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": "Diaphragm", "d": 4, "toutes": true, "src": "S p.346", "txt": "court sur la face supérieure du diaphragme"},
+    {"t": "cote", "avec": "Inferior vena cava (thoracic part)", "k": "post", "d": 30, "cos": 0.3, "toutes": true, "ou": {"pres": "Inferior vena cava (thoracic part)", "d": 8}, "src": "A Gray", "txt": "passe derrière la veine cave inférieure"}
+  ]
+},
+"Right superior phrenic vein": {
+  "origine": [{"a": ["Azygos vein", "Inferior vena cava (thoracic part)", "Inferior vena cava (abdominal part)"], "src": "A Gray"}],
+  "mineur": true,
+  "libres": 5,
+  "traverse": ["Diaphragm"],
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": "Diaphragm", "d": 4, "toutes": true, "src": "A Gray", "txt": "court sur la face supérieure du diaphragme"}
+  ]
+},
+"Right coronary artery": {
+  "origine": [{"a": "Ascending aorta", "src": "S p.397"}],
+  "libres": 13,
+  "pli": 90,
+  "regles": [
+    {"t": "longe", "avec": ["Right ventricle", "Left ventricle", "Right atrium", "Left atrium"], "d": 2, "toutes": true, "src": "S p.386", "txt": "à la surface du cœur, dans l’épicarde"},
+    {"t": "entre", "avec": [["Right atrium"], ["Right ventricle"]], "d": 8, "ou": {"soi": [0.08, 0.55]}, "min": 0.7, "src": "S p.397", "txt": "dans le sillon coronaire droit"}
+  ],
+  "detache": ["Anterior interventricular artery"],
+  "fige": true
+},
+"Left coronary artery": {
+  "origine": [{"a": "Ascending aorta", "src": "S p.397"}],
+  "fin": [{"a": "Anterior interventricular artery", "src": "A Gray"}, {"a": "Circumflex artery of heart", "src": "A Gray"}],
+  "mineur": true,
+  "regles": [
+    {"t": "cote", "avec": "Pulmonary trunk", "k": "post", "d": 25, "cos": 0.2, "src": "S p.398", "txt": "passe derrière le tronc pulmonaire"}
+  ],
+  "fige": true
+},
+"Anterior interventricular artery": {
+  "origine": [{"a": "Left coronary artery", "src": "S p.397"}],
+  "libres": 6,
+  "pli": 90,
+  "regles": [
+    {"t": "longe", "avec": ["Right ventricle", "Left ventricle", "Right atrium", "Left atrium"], "d": 2, "toutes": true, "src": "S p.386", "txt": "à la surface du cœur, dans l’épicarde"},
+    {"t": "entre", "avec": [["Right ventricle"], ["Left ventricle"]], "d": 8, "ou": {"soi": [0.2, 0.85]}, "min": 0.7, "src": "S p.397", "txt": "dans le sillon interventriculaire antérieur"}
+  ],
+  "detache": ["Right coronary artery"],
+  "fige": true
+},
+"Circumflex artery of heart": {
+  "origine": [{"a": "Left coronary artery", "src": "S p.397"}],
+  "libres": 6,
+  "pli": 90,
+  "regles": [
+    {"t": "longe", "avec": ["Right ventricle", "Left ventricle", "Right atrium", "Left atrium"], "d": 2, "toutes": true, "src": "S p.386", "txt": "à la surface du cœur, dans l’épicarde"},
+    {"t": "entre", "avec": [["Left atrium"], ["Left ventricle"]], "d": 8, "ou": {"soi": [0.1, 0.45]}, "min": 0.7, "src": "S p.397", "txt": "dans le sillon coronaire gauche"}
+  ],
+  "fige": true
+},
+"Septal branches of anterior interventricular artery": {
+  "origine": [{"a": "Anterior interventricular artery", "src": "S p.397"}],
+  "mineur": true,
+  "libres": 6,
+  "pli": 90,
+  "regles": [
+    {"t": "longe", "avec": ["Right ventricle", "Left ventricle"], "d": 6, "toutes": true, "src": "S p.397", "txt": "plonge dans le septum interventriculaire"}
+  ],
+  "fige": true
+},
+"Right inferolateral branch of right coronary artery": {
+  "origine": [{"a": "Right coronary artery", "src": "S p.398"}],
+  "mineur": true,
+  "libres": 8,
+  "pli": 90,
+  "regles": [
+    {"t": "longe", "avec": ["Right ventricle", "Left ventricle", "Right atrium", "Left atrium"], "d": 2, "toutes": true, "src": "S p.386", "txt": "à la surface du cœur, dans l’épicarde"}
+  ],
+  "fige": true
+},
+"Coronary sinus": {
+  "origine": [{"par": {"xyz": [-2, 1279, 16]}, "d": 3, "src": "S p.399"}],
+  "fin": [{"a": "Great cardiac vein", "src": "S p.399"}, {"a": "Right atrium", "d": 3, "src": "S p.399"}, {"par": {"xyz": [-2, 1279, 16]}, "d": 3, "src": "S p.399"}],
+  "mineur": true,
+  "pli": 90,
+  "regles": [
+    {"t": "longe", "avec": ["Right ventricle", "Left ventricle", "Right atrium", "Left atrium"], "d": 2, "toutes": true, "src": "S p.386", "txt": "à la surface du cœur, dans l’épicarde"},
+    {"t": "entre", "avec": [["Left atrium"], ["Left ventricle"]], "d": 8, "ou": {"soi": [0.3, 1]}, "min": 0.7, "src": "S p.399", "txt": "dans le sillon coronaire gauche"}
+  ],
+  "fige": true
+},
+"Great cardiac vein": {
+  "origine": [{"a": "Coronary sinus", "src": "S p.399"}],
+  "libres": 7,
+  "pli": 90,
+  "regles": [
+    {"t": "longe", "avec": ["Right ventricle", "Left ventricle", "Right atrium", "Left atrium"], "d": 2, "toutes": true, "src": "S p.386", "txt": "à la surface du cœur, dans l’épicarde"},
+    {"t": "entre", "avec": [["Left atrium"], ["Left ventricle"]], "d": 8, "ou": {"soi": [0, 0.35]}, "min": 0.7, "src": "S p.399", "txt": "dans le sillon coronaire gauche"},
+    {"t": "entre", "avec": [["Right ventricle"], ["Left ventricle"]], "d": 8, "ou": {"soi": [0.6, 0.9]}, "min": 0.7, "src": "S p.399", "txt": "dans le sillon interventriculaire antérieur"},
+    {"t": "longe", "avec": "Anterior interventricular artery", "d": 5, "ou": {"soi": [0.6, 0.9]}, "src": "S p.399", "txt": "satellite de l’interventriculaire antérieure"}
+  ],
+  "fige": true
+},
+"Middle cardiac vein": {
+  "origine": [{"a": "Coronary sinus", "src": "A Gray"}],
+  "mineur": true,
+  "libres": 13,
+  "pli": 90,
+  "regles": [
+    {"t": "longe", "avec": ["Right ventricle", "Left ventricle", "Right atrium", "Left atrium"], "d": 2, "toutes": true, "src": "S p.386", "txt": "à la surface du cœur, dans l’épicarde"}
+  ],
+  "fige": true
+},
+"Inferior vein of left ventricle": {
+  "origine": [{"a": "Coronary sinus", "src": "A Gray"}],
+  "mineur": true,
+  "libres": 5,
+  "pli": 90,
+  "regles": [
+    {"t": "longe", "avec": ["Right ventricle", "Left ventricle", "Right atrium", "Left atrium"], "d": 2, "toutes": true, "src": "S p.386", "txt": "à la surface du cœur, dans l’épicarde"}
+  ],
+  "fige": true
+},
+"Inferior vein of left ventricle (posterior vein of left ventricle)": {
+  "origine": [{"a": "Coronary sinus", "src": "A Gray"}],
+  "mineur": true,
+  "libres": 8,
+  "pli": 90,
+  "regles": [
+    {"t": "longe", "avec": ["Right ventricle", "Left ventricle", "Right atrium", "Left atrium"], "d": 2, "toutes": true, "src": "S p.386", "txt": "à la surface du cœur, dans l’épicarde"}
+  ],
+  "fige": true
+},
+"Unidentified cardiac veins": {
+  "origine": [{"a": ["Middle cardiac vein", "Coronary sinus"], "src": "S p.399"}],
+  "libres": 6,
+  "pli": 90,
+  "regles": [
+    {"t": "longe", "avec": ["Right ventricle", "Left ventricle", "Right atrium", "Left atrium"], "d": 2, "toutes": true, "src": "S p.386", "txt": "à la surface du cœur, dans l’épicarde"},
+    {"t": "entre", "avec": [["Right atrium"], ["Right ventricle"]], "d": 8, "ou": {"soi": [0.05, 0.4]}, "min": 0.6, "src": "S p.397", "txt": "dans le sillon coronaire droit"}
+  ],
+  "fige": true
+}
+}
