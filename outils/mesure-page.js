@@ -677,6 +677,23 @@
     return { msImage: gaps.length ? r2(ms / gaps.length) : null, dessins: r1((1000 * D.length) / ms), p90: quant(gaps, 0.9), ecartMax: quant(gaps, 1), tris: quant(D.map((d) => d.tri), 0.5), echelle: D.length ? [D[0].echelle, D.at(-1).echelle] : null, intervalles: gaps };
   }
   const SETTLE = 250; // ms left out after a change of value
+  // What is paid once (a program, a file, a worker, targets of another size, the raycast tree and the light of a structure) is paid here, with
+  // each value, before anything is counted.
+  async function warm({ s, put, place }) {
+    const log = record();
+    try {
+      for (const v of ["avec", "sans"]) {
+        put(v);
+        await fresh(place);
+        if (s.play === "drags" && v === "avec") await sleep(1500);
+        if (s.play === "taps") await tap(place, 1300, 0, v === "avec" ? 0 : 0.12);
+        else if (s.play === "drags" || s.play === "crossings") atlas.fx.pin = s.pin ?? 0, await swing([v], () => {});
+        else await swipe(1), await stillDone();
+      }
+    } finally {
+      log.stop();
+    }
+  }
   // put(v) sets the switch; got.sans and got.avec receive one entry per run, the two of a pair at the same place.
   const PLAYS = {
     // One drag, the value changes at each crossing.
@@ -732,7 +749,9 @@
   async function trial(name) {
     const s = SWITCHES[name], got = { sans: [], avec: [] }, had = atlas.fx[name];
     try {
-      await PLAYS[s.play]({ s, got, place: s.place || close, put: (v) => { atlas.fx[name] = v === "avec"; } });
+      const what = { s, got, place: s.place || close, put: (v) => { atlas.fx[name] = v === "avec"; } };
+      await warm(what);
+      await PLAYS[s.play](what);
     } finally {
       atlas.fx[name] = had;
       atlas.fx.pin = null;
