@@ -2767,6 +2767,70 @@ export function forget() {
 }
 var partsOf = (names) =>
   Object.fromEntries(Object.entries(names).map(([k, v]) => [k, Array.isArray(v) ? v.map((x) => shared.get(x)) : shared.get(v)]));
+// ---- Muscles moved by data/muscles.json (outils/muscles). The field is a set of nodes on the surface, each a place, a normal and a displacement
+// (field.n, nine numbers a node, in metres, left side). A vertex takes the mean of the nodes nearer than field.h, by a weight that falls smoothly to
+// zero there; the distance counts the normals too (4 mm for a unit), so that the two faces of a thin muscle do not drag each other. Vertices at
+// the same place share their normal, or a sharp edge would tear. The same sums as `appliquer` in outils/muscles/corps.py.
+function muscleMove({ pos, idx, base, field: { h, n: K }, sg }) {
+  const FLAT = 0.004;
+  let n = pos.length / 3,
+    at = new Map(),
+    who = new Uint32Array(n),
+    N = [],
+    out = pos.slice();
+  for (let i = 0; i < n; i++) {
+    let k = Math.round(pos[i * 3] * 2e4) + "," + Math.round(pos[i * 3 + 1] * 2e4) + "," + Math.round(pos[i * 3 + 2] * 2e4),
+      w = at.get(k);
+    if (w === undefined) (at.set(k, (w = N.length / 3)), N.push(0, 0, 0));
+    who[i] = w;
+  }
+  for (let t = 0; t < idx.length; t += 3) {
+    let [a, b, c] = [idx[t] - base, idx[t + 1] - base, idx[t + 2] - base],
+      e = (p, q, k) => pos[p * 3 + k] - pos[q * 3 + k],
+      f = [e(b, a, 0), e(b, a, 1), e(b, a, 2)],
+      g = [e(c, a, 0), e(c, a, 1), e(c, a, 2)],
+      m = [f[1] * g[2] - f[2] * g[1], f[2] * g[0] - f[0] * g[2], f[0] * g[1] - f[1] * g[0]];
+    for (let v of [a, b, c]) for (let k = 0; k < 3; k++) N[who[v] * 3 + k] += m[k];
+  }
+  // Nodes by cells of side h.
+  let cells = new Map(),
+    cell = (x) => Math.floor(x / h),
+    key = (x, y, z) => (x + 2048) * 16777216 + (y + 2048) * 4096 + (z + 2048);
+  for (let j = 0; j < K.length; j += 9) {
+    let k = key(cell(K[j]), cell(K[j + 1]), cell(K[j + 2])),
+      L = cells.get(k);
+    L ? L.push(j) : cells.set(k, [j]);
+  }
+  for (let i = 0; i < n; i++) {
+    let x = pos[i * 3] * sg,
+      y = pos[i * 3 + 1],
+      z = pos[i * 3 + 2],
+      w = who[i] * 3,
+      l = Math.hypot(N[w], N[w + 1], N[w + 2]) || 1,
+      nx = (N[w] / l) * sg,
+      ny = N[w + 1] / l,
+      nz = N[w + 2] / l,
+      s = 0,
+      d = [0, 0, 0],
+      [cx, cy, cz] = [cell(x), cell(y), cell(z)];
+    for (let a = -1; a < 2; a++)
+      for (let b = -1; b < 2; b++)
+        for (let c = -1; c < 2; c++)
+          for (let j of cells.get(key(cx + a, cy + b, cz + c)) || []) {
+            let q =
+              Math.hypot(x - K[j], y - K[j + 1], z - K[j + 2], (nx - K[j + 3]) * FLAT, (ny - K[j + 4]) * FLAT, (nz - K[j + 5]) * FLAT) / h;
+            if (q >= 1) continue;
+            let u = (1 - q) ** 4 * (4 * q + 1);
+            s += u;
+            for (let k = 0; k < 3; k++) d[k] += u * K[j + 6 + k];
+          }
+    if (s < 1e-12) continue;
+    out[i * 3] += (d[0] / s) * sg;
+    out[i * 3 + 1] += d[1] / s;
+    out[i * 3 + 2] += d[2] / s;
+  }
+  return out;
+}
 export var jobs = {
   fibres,
   assemble,
@@ -2806,6 +2870,8 @@ export var jobs = {
       return pos;
     });
   },
+  // Displacements of data/muscles.json, on several structures.
+  muscles: ({ list }) => list.map(muscleMove),
   // Tendon weights, first round. The result stays here for the second (blend), which must run in the same place.
   flesh({ id, chunk, v0, pos, fb }) {
     flesh.set(id, { ...moteur.fleshWeights(pos, fb, chunk, v0), pos, fb });
