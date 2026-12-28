@@ -1,0 +1,429 @@
+{
+"_": "Plexus lombaire et sacré, fesse, périnée, cuisse, saphène. A = anatomie classique (Gray, 42e éd. ; Rouvière). Les repères xyz sont les foramens intervertébraux (le modèle n'a pas de nerfs spinaux lombaires).",
+"Iliohypogastric nerve": {
+  "origine": [{"par": {"xyz": [16, 1131, -38]}, "d": 3, "src": "A Gray (rameau de T12 à la racine L1)"}, {"par": {"xyz": [14, 1099, -28]}, "d": 3, "src": "S p.318 (L1)"}],
+  "fin": [{"a": "Internal abdominal oblique muscle", "d": 2}],
+  "traverse": ["Psoas major", "Transversus abdominis muscle"],
+  "regles": [
+    {"t": "cote", "avec": "Psoas major", "k": "lat+post", "d": 12, "ou": {"soi": [0.16, 0.27]}, "src": "A Gray", "txt": "émerge au bord latéral du grand psoas, en haut"},
+    {"t": "sous", "avec": "Kidney", "k": "ant", "d": 60, "ou": {"soi": [0.22, 0.42]}, "src": "A Gray", "txt": "descend derrière le rein"},
+    {"t": "sur", "avec": "Quadratus lumborum muscle", "k": "ant", "d": 25, "ou": {"soi": [0.12, 0.32]}, "src": "A Gray", "txt": "croise la face antérieure du carré des lombes"},
+    {"t": "longe", "avec": "Transversus abdominis muscle", "d": 12, "ou": {"soi": [0.42, 0.62]}, "src": "A Gray", "txt": "gagne la face profonde du transverse et le perfore au-dessus de la crête iliaque"},
+    {"t": "entre", "avec": ["Transversus abdominis muscle", "Internal abdominal oblique muscle"], "d": 5, "ou": {"soi": [0.66, 1]}, "src": "R p.12", "txt": "chemine entre le transverse et l'oblique interne"},
+    {"t": "cote", "avec": "Hip bone", "k": "sup", "d": 20, "ou": {"soi": [0.85, 1]}, "src": "S p.318", "txt": "au-dessus de la crête iliaque"}
+  ],
+  "detache": ["Lateral femoral cutaneous nerve"]
+},
+"Ilio-inguinal nerve": {
+  "origine": [{"a": "Iliohypogastric nerve", "src": "S p.318 (racine L1 commune)"}],
+  "fin": [{"a": "Cremaster muscle", "d": 8, "src": "S p.318 (sort du canal inguinal avec le cordon)"}],
+  "traverse": ["Psoas major", "Transversus abdominis muscle", "Internal abdominal oblique muscle"],
+  "regles": [
+    {"t": "cote", "avec": "Iliohypogastric nerve", "k": "inf+med", "d": 15, "ou": {"soi": [0.05, 0.3]}, "src": "S p.318", "txt": "parallèle au nerf ilio-hypogastrique, au-dessous de lui", "poids": 3},
+    {"t": "sur", "avec": "Quadratus lumborum muscle", "k": "ant", "d": 25, "ou": {"soi": [0.03, 0.13]}, "src": "A Gray", "txt": "croise la face antérieure du carré des lombes"},
+    {"t": "sous", "avec": "Kidney", "k": "ant", "d": 60, "ou": {"soi": [0.04, 0.16]}, "src": "A Gray", "txt": "descend derrière le rein"},
+    {"t": "entre", "avec": ["Transversus abdominis muscle", "Internal abdominal oblique muscle"], "d": 5, "ou": {"soi": [0.26, 0.6]}, "src": "R p.12", "txt": "chemine entre le transverse et l'oblique interne, le long de la crête iliaque"},
+    {"t": "cote", "avec": "Hip bone", "k": "sup+ant", "d": 12, "ou": {"soi": [0.36, 0.58]}, "src": "A Gray", "txt": "au bord supérieur de la crête iliaque"},
+    {"t": "passe", "par": {"bord": ["Inguinal ligament", "lat"]}, "d": 25, "k": "med", "src": "A Gray", "txt": "passe en dedans de l'épine iliaque antéro-supérieure"},
+    {"t": "cote", "avec": "Inguinal ligament", "k": "sup", "d": 8, "ou": {"soi": [0.72, 0.97]}, "src": "S p.318", "txt": "dans le canal inguinal, au-dessus du ligament inguinal", "poids": 3},
+    {"t": "sous", "avec": "External abdominal oblique muscle", "k": "ant", "d": 30, "ou": [{"soi": [0.68, 0.86]}, {"pres": "External abdominal oblique muscle", "d": 12}], "src": "A Gray", "txt": "sous l'aponévrose de l'oblique externe", "poids": 3},
+    {"t": "passe", "par": {"bord": ["Inguinal ligament", "med"]}, "d": 25, "k": "lat+sup", "src": "S p.318", "txt": "sort par l'anneau inguinal superficiel, au-dessus et en dehors du tubercule pubien"},
+    {"t": "passe", "par": {"xyz": [76, 898, 52]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "dans le canal inguinal, entre le ligament et l'aponévrose de l'oblique externe"},
+    {"t": "passe", "par": {"xyz": [68, 891, 52]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "dans le canal inguinal, entre le ligament et l'aponévrose de l'oblique externe"},
+    {"t": "passe", "par": {"xyz": [60, 884, 53]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "dans le canal inguinal, entre le ligament et l'aponévrose de l'oblique externe"},
+    {"t": "passe", "par": {"xyz": [54, 878, 53]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "dans le canal inguinal, entre le ligament et l'aponévrose de l'oblique externe"},
+    {"t": "passe", "par": {"xyz": [46, 872, 54]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "dans le canal inguinal, entre le ligament et l'aponévrose de l'oblique externe"},
+    {"t": "passe", "par": {"xyz": [38, 866, 54]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "dans le canal inguinal, entre le ligament et l'aponévrose de l'oblique externe"},
+    {"t": "passe", "par": {"xyz": [31, 860, 56]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "dans le canal inguinal, entre le ligament et l'aponévrose de l'oblique externe"},
+    {"t": "cote", "avec": ["Femoral artery", "Femoral vein"], "k": "ant", "d": 14, "poids": 8, "ou": {"pres": ["Femoral artery", "Femoral vein"], "d": 14}, "src": "A Gray", "txt": "croise les vaisseaux fémoraux en avant, séparé d'eux par le ligament"}
+  ],
+  "detache": ["Genital branch of genitofemoral nerve", "Femoral branch of genitofemoral nerve", "Lateral femoral cutaneous nerve"]
+},
+"Genitofemoral nerve": {
+  "origine": [{"a": "Iliohypogastric nerve", "src": "A Gray (racine L1)"}, {"a": "Spinal ganglion", "src": "R p.16 (L2)"}],
+  "traverse": ["Psoas major"],
+  "regles": [
+    {"t": "dans", "avec": "Psoas major", "min": 0.25, "ou": {"soi": [0.1, 0.6]}, "src": "S p.318", "txt": "traverse le grand psoas", "poids": 4},
+    {"t": "longe", "avec": "Psoas major", "d": 4, "ou": {"soi": [0.3, 1]}, "src": "S p.318", "txt": "reste contre le grand psoas"},
+    {"t": "cote", "avec": "Psoas major", "k": "ant", "d": 5, "ou": {"soi": [0.72, 1]}, "src": "A Gray", "txt": "descend sur la face antérieure du psoas", "poids": 4},
+    {"t": "cote", "avec": "Ureter", "k": "post+lat", "d": 20, "ou": {"soi": [0.75, 1]}, "src": "A Gray", "txt": "passe derrière l'uretère et en dehors"}
+  ]
+},
+"Genital branch of genitofemoral nerve": {
+  "origine": [{"a": "Genitofemoral nerve", "src": "S p.318"}],
+  "fin": [{"a": "Cremaster muscle", "d": 3, "src": "R p.16"}],
+  "regles": [
+    {"t": "cote", "avec": "Psoas major", "k": "ant", "d": 8, "ou": {"soi": [0, 0.25]}, "src": "A Gray", "txt": "descend sur la face antérieure du psoas"},
+    {"t": "cote", "avec": "External iliac artery", "k": "ant", "d": 20, "ou": [{"soi": [0.25, 0.45]}, {"niv": "External iliac artery", "m": 0}], "src": "A Gray", "txt": "longe la face antérieure de l'artère iliaque externe, qu'il croise en bas"},
+    {"t": "cote", "avec": "Inferior epigastric artery", "k": "lat", "d": 15, "ou": [{"pres": "Inferior epigastric artery", "d": 12}], "src": "A Gray", "txt": "entre dans l'anneau inguinal profond, en dehors de l'artère épigastrique inférieure"},
+    {"t": "cote", "avec": "Inguinal ligament", "k": "sup", "d": 12, "ou": [{"pres": "Inguinal ligament", "d": 14}, {"dela": {"xyz": [0, 856, 0]}, "vers": "sup"}], "src": "S p.318", "txt": "dans le canal inguinal, au-dessus du ligament inguinal"},
+    {"t": "longe", "avec": "Cremaster muscle", "d": 5, "ou": {"soi": [0.66, 1]}, "src": "S p.318", "txt": "suit le cordon spermatique et le crémaster"},
+    {"t": "passe", "par": {"xyz": [50, 925, 33]}, "d": 4, "src": "A Gray", "txt": "croise la face antérieure de l'artère iliaque externe"},
+    {"t": "passe", "par": {"xyz": [57, 900, 42]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "entre par l'anneau inguinal profond puis suit le canal inguinal"},
+    {"t": "passe", "par": {"xyz": [52, 886, 47]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "entre par l'anneau inguinal profond puis suit le canal inguinal"},
+    {"t": "passe", "par": {"xyz": [45, 876, 51]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "entre par l'anneau inguinal profond puis suit le canal inguinal"},
+    {"t": "passe", "par": {"xyz": [37, 867, 53]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "entre par l'anneau inguinal profond puis suit le canal inguinal"},
+    {"t": "passe", "par": {"xyz": [31, 857, 57]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "entre par l'anneau inguinal profond puis suit le canal inguinal"},
+    {"t": "passe", "par": {"xyz": [26, 846, 59]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "entre par l'anneau inguinal profond puis suit le canal inguinal"}
+  ],
+  "detache": ["Ilio-inguinal nerve", "Femoral branch of genitofemoral nerve", "Medial crural cutaneous branches of saphenous nerve"]
+},
+"Femoral branch of genitofemoral nerve": {
+  "origine": [{"a": "Genitofemoral nerve", "src": "S p.318"}],
+  "regles": [
+    {"t": "cote", "avec": "Psoas major", "k": "ant", "d": 8, "ou": {"soi": [0, 0.3]}, "src": "A Gray", "txt": "descend sur la face antérieure du psoas"},
+    {"t": "cote", "avec": "External iliac artery", "k": "lat+ant", "d": 15, "ou": [{"soi": [0.3, 0.52]}, {"niv": "External iliac artery", "m": 5}], "src": "A Gray", "txt": "en dehors de l'artère iliaque externe"},
+    {"t": "cote", "avec": "Femoral artery", "k": "lat+ant", "d": 10, "ou": [{"soi": [0.5, 0.72]}, {"niv": "Femoral artery", "m": 0}], "src": "A Gray", "txt": "dans la gaine fémorale, en dehors et en avant de l'artère fémorale", "poids": 8},
+    {"t": "cote", "avec": "Femoral artery", "k": "ant", "d": 25, "ou": {"soi": [0.76, 1]}, "src": "S p.318", "txt": "devient superficiel en avant de l'artère, dans le triangle fémoral"},
+    {"t": "passe", "par": {"xyz": [68, 800, 57]}, "d": 4, "src": "S p.318", "txt": "innerve la peau du triangle fémoral", "poids": 8},
+    {"t": "passe", "par": {"xyz": [67, 850, 59]}, "d": 4, "poids": 10, "src": "A Gray", "txt": "perce la gaine fémorale et devient superficiel devant l'artère"},
+    {"t": "passe", "par": {"xyz": [69, 828, 61]}, "d": 4, "poids": 10, "src": "A Gray", "txt": "perce la gaine fémorale et devient superficiel devant l'artère"},
+    {"t": "passe", "par": {"xyz": [64, 878, 52]}, "d": 14, "k": "post", "src": "S p.318", "txt": "passe sous (derrière) le ligament inguinal"},
+    {"t": "passe", "par": {"xyz": [64, 876, 45]}, "d": 5, "poids": 6, "src": "A Gray", "txt": "passe en dehors de l'artère fémorale"}
+  ],
+  "detache": ["Medial crural cutaneous branches of saphenous nerve", "Saphenous nerve", "Ilio-inguinal nerve", "Genital branch of genitofemoral nerve"],
+  "pli": 70
+},
+"Lateral femoral cutaneous nerve": {
+  "origine": [{"a": "Femoral nerve", "src": "R p.16 (L2)"}],
+  "traverse": ["Psoas major"],
+  "regles": [
+    {"t": "cote", "avec": "Psoas major", "k": "lat", "d": 15, "ou": {"soi": [0.01, 0.06]}, "src": "A Gray", "txt": "émerge au bord latéral du grand psoas"},
+    {"t": "cote", "avec": "Iliacus muscle", "k": "ant+med", "d": 6, "ou": [{"niv": "Iliacus muscle", "m": 8}, {"soi": [0.05, 0.3]}], "src": "S p.318", "txt": "descend sur la face antérieure du muscle iliaque vers l'épine iliaque antéro-supérieure", "poids": 4},
+    {"t": "passe", "par": {"bord": ["Inguinal ligament", "lat"]}, "d": 22, "k": "med", "src": "S p.318", "txt": "passe juste en dedans de l'épine iliaque antéro-supérieure"},
+    {"t": "cote", "avec": "Sartorius muscle", "k": "ant+lat", "d": 10, "ou": [{"pres": "Sartorius muscle", "d": 14}, {"soi": [0.35, 0.55]}], "src": "A Gray", "txt": "croise la face antérieure du sartorius"},
+    {"t": "cote", "avec": "Femur", "k": "lat+ant", "d": 70, "ou": {"soi": [0.42, 1]}, "src": "R p.16", "txt": "descend à la face antéro-latérale de la cuisse"},
+    {"t": "longe", "avec": ["Tensor fasciae latae", "Rectus femoris muscle", "Vastus lateralis muscle"], "d": 11, "ou": {"soi": [0.4, 1]}, "src": "S p.318", "txt": "sous-cutané, appliqué contre la loge antérieure"},
+    {"t": "passe", "par": {"xyz": [108, 930, 53]}, "d": 14, "k": "post", "src": "S p.318", "txt": "passe sous (derrière) le ligament inguinal"},
+    {"t": "passe", "par": {"xyz": [108, 932, 47]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "passe sous le ligament inguinal, contre le muscle iliaque, puis devant le sartorius"},
+    {"t": "passe", "par": {"xyz": [109, 921, 50]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "passe sous le ligament inguinal, contre le muscle iliaque, puis devant le sartorius"},
+    {"t": "passe", "par": {"xyz": [111, 914, 55]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "passe sous le ligament inguinal, contre le muscle iliaque, puis devant le sartorius"},
+    {"t": "passe", "par": {"xyz": [113, 905, 55]}, "d": 4, "poids": 8, "src": "S p.318", "txt": "passe sous le ligament inguinal, contre le muscle iliaque, puis devant le sartorius"}
+  ]
+},
+"Femoral nerve": {"fige": "redessiné en tube dans calculs.js (P3_NERFS), déjà sur son trajet", 
+  "origine": [{"par": {"xyz": [25, 1011, -17]}, "d": 4, "src": "S p.320 (racine L4)"}, {"par": {"xyz": [15, 1041, -19]}, "d": 4, "src": "S p.320 (racine L3)"}, {"a": "Spinal ganglion", "pres": {"xyz": [15, 1068, -24]}, "src": "S p.320 (racine L2)"}],
+  "fin": [{"a": "Vastus medialis muscle", "src": "R p.17"}],
+  "traverse": ["Psoas major", "Vastus medialis muscle"],
+  "regles": [
+    {"t": "dans", "avec": "Psoas major", "min": 0.5, "toutes": true, "ou": [{"dela": {"xyz": [0, 998, 0]}, "vers": "sup"}], "src": "S p.320", "txt": "ses racines L2, L3 et L4 se réunissent dans l'épaisseur du grand psoas"},
+    {"t": "longe", "avec": "Psoas major", "d": 8, "toutes": true, "ou": [{"dela": {"xyz": [0, 880, 0]}, "vers": "sup"}], "src": "S p.320", "txt": "reste contre le grand psoas"},
+    {"t": "cote", "avec": "Psoas major", "k": "lat", "d": 8, "ou": [{"dela": {"xyz": [0, 985, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 900, 0]}, "vers": "sup"}], "src": "R p.17", "txt": "sort au bord latéral du grand psoas et le longe"},
+    {"t": "entre", "avec": ["Psoas major", "Iliacus muscle"], "d": 8, "ou": [{"dela": {"xyz": [0, 985, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 885, 0]}, "vers": "sup"}], "src": "S p.320", "txt": "dans la gouttière entre le grand psoas et l'iliaque"},
+    {"t": "cote", "avec": "Femoral artery", "k": "lat", "d": 20, "ou": [{"dela": {"xyz": [0, 893, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 810, 0]}, "vers": "sup"}], "src": "R p.17", "txt": "en dehors de l'artère fémorale"},
+    {"t": "cote", "avec": "Femoral artery", "k": "lat", "d": 10, "ou": [{"dela": {"xyz": [0, 805, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 695, 0]}, "vers": "sup"}], "src": "A Gray", "txt": "son rameau pour le vaste médial descend en dehors de l'artère fémorale"},
+    {"t": "sous", "avec": "Sartorius muscle", "k": "ant", "d": 20, "ou": [{"dela": {"xyz": [0, 790, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 700, 0]}, "vers": "sup"}], "src": "A Gray", "txt": "sous le sartorius"},
+    {"t": "loin", "avec": "Vertebra L1", "d": 2, "toutes": true, "poids": 0.01, "src": "S p.320", "txt": "aucune de ses racines ne vient de L1"},
+    {"t": "passe", "par": {"xyz": [73, 887, 52]}, "d": 22, "k": "post", "src": "R p.17", "txt": "passe sous (derrière) le ligament inguinal"},
+    {"t": "passe", "par": {"xyz": [73, 888, 36]}, "d": 5, "poids": 8, "src": "R p.17", "txt": "en dehors de l'artère, contre le psoas, au niveau du ligament"},
+    {"t": "passe", "par": {"xyz": [78, 845, 42]}, "d": 5, "poids": 5, "src": "A Gray", "txt": "dans le triangle fémoral puis avec le rameau du vaste médial, en dehors du saphène"},
+    {"t": "passe", "par": {"xyz": [80, 815, 41]}, "d": 5, "poids": 5, "src": "A Gray", "txt": "dans le triangle fémoral puis avec le rameau du vaste médial, en dehors du saphène"},
+    {"t": "passe", "par": {"xyz": [82, 780, 38]}, "d": 5, "poids": 5, "src": "A Gray", "txt": "dans le triangle fémoral puis avec le rameau du vaste médial, en dehors du saphène"},
+    {"t": "passe", "par": {"xyz": [83, 740, 37]}, "d": 5, "poids": 5, "src": "A Gray", "txt": "dans le triangle fémoral puis avec le rameau du vaste médial, en dehors du saphène"},
+    {"t": "passe", "par": {"xyz": [82, 700, 38]}, "d": 5, "poids": 5, "src": "A Gray", "txt": "dans le triangle fémoral puis avec le rameau du vaste médial, en dehors du saphène"},
+    {"t": "passe", "par": {"xyz": [46, 1069, -13]}, "d": 5, "toutes": true, "poids": 14, "src": "S p.320", "txt": "sa racine L2 descend dans le psoas"}
+  ],
+  "calibre": [3.5, 5, 5, 5, 5],
+  "calibre_raison": "début du tronc = racine L4, plus fine que le nerf formé",
+  "rameaux": 0.8
+},
+"Anterior cutaneous branches of femoral nerve": {
+  "origine": [{"a": "Femoral nerve", "src": "R p.17"}],
+  "regles": [
+    {"t": "cote", "avec": "Femoral artery", "k": "lat", "d": 12, "ou": {"soi": [0.02, 0.12]}, "src": "S p.320", "txt": "naît en dehors de l'artère fémorale"},
+    {"t": "cote", "avec": "Femoral artery", "k": "ant", "d": 20, "ou": {"soi": [0.18, 0.45]}, "src": "A Gray", "txt": "croise l'artère fémorale en passant devant elle"},
+    {"t": "cote", "avec": "Sartorius muscle", "k": "ant", "d": 8, "ou": [{"soi": [0.34, 0.6]}, {"pres": "Sartorius muscle", "d": 10}], "src": "R p.16", "txt": "devient superficiel en avant du sartorius", "poids": 4},
+    {"t": "cote", "avec": "Vastus medialis muscle", "k": "ant+med", "d": 8, "ou": {"soi": [0.62, 1]}, "src": "R p.16", "txt": "descend jusqu'au genou sur la face antéro-médiale de la cuisse"},
+    {"t": "passe", "par": {"xyz": [66, 785, 51]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "en dehors de l'artère, puis devant elle et le sartorius"},
+    {"t": "passe", "par": {"xyz": [60, 740, 45]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "en dehors de l'artère, puis devant elle et le sartorius"},
+    {"t": "passe", "par": {"xyz": [56, 705, 43]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "en dehors de l'artère, puis devant elle et le sartorius"},
+    {"t": "passe", "par": {"xyz": [55, 675, 42]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "en dehors de l'artère, puis devant elle et le sartorius"},
+    {"t": "passe", "par": {"xyz": [53, 652, 37]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "en dehors de l'artère, puis devant elle et le sartorius"}
+  ]
+},
+"Saphenous nerve": {
+  "origine": [{"a": "Femoral nerve", "src": "R p.17"}],
+  "fin": [{"a": "First metatarsal bone", "d": 12, "src": "R p.17 (bord médial du pied)"}],
+  "regles": [
+    {"t": "cote", "avec": "Femoral artery", "k": "lat", "d": 8, "ou": ["Femur", 0.08, 0.45], "src": "A Gray", "txt": "dans le triangle fémoral, en dehors de l'artère fémorale", "poids": 10},
+    {"t": "cote", "avec": "Femoral artery", "k": "ant", "d": 8, "ou": ["Femur", 0.55, 0.6], "src": "A Gray", "txt": "dans le canal des adducteurs, croise l'artère en passant devant elle", "poids": 6},
+    {"t": "cote", "avec": "Femoral artery", "k": "med", "d": 10, "ou": ["Femur", 0.61, 0.68], "src": "A Gray", "txt": "au bas du canal, en dedans de l'artère", "poids": 5},
+    {"t": "sous", "avec": "Sartorius muscle", "k": "ant+med", "d": 30, "ou": ["Femur", 0.32, 0.8], "src": "S p.320", "txt": "sous le sartorius, toit du canal des adducteurs"},
+    {"t": "entre", "avec": ["Vastus medialis muscle", ["Adductor longus", "Adductor magnus"]], "d": 12, "ou": ["Femur", 0.42, 0.75], "src": "S p.320", "txt": "entre le vaste médial et les adducteurs"},
+    {"t": "entre", "avec": ["Sartorius muscle", "Gracilis muscle"], "d": 10, "ou": ["Femur", 0.86, 0.97], "src": "R p.17", "txt": "se dégage entre les tendons du sartorius et du gracile"},
+    {"t": "cote", "avec": ["Femur", "Tibia"], "k": "med", "d": 10, "ou": [["Femur", 0.86, 1.03], {"soi": [0.3, 0.6]}], "src": "S p.320", "txt": "à la face médiale du genou, en arrière"},
+    {"t": "longe", "avec": "Great saphenous vein", "d": 9, "ou": [["Tibia", 0.1, 1.02], {"soi": [0.4, 1]}], "src": "A Gray", "txt": "à la jambe, satellite de la veine grande saphène"},
+    {"t": "cote", "avec": "Tibia", "k": "med", "d": 12, "ou": [["Tibia", 0.25, 0.9], {"soi": [0.4, 1]}], "src": "R p.17", "txt": "à la face médiale de la jambe"},
+    {"t": "cote", "avec": "Tibia", "k": "ant+med", "d": 15, "ou": [["Tibia", 0.88, 0.97], {"soi": [0.5, 1]}], "src": "A Gray", "txt": "passe devant la malléole médiale"},
+    {"t": "longe", "avec": "Great saphenous vein", "d": 9, "ou": {"soi": [0.96, 1]}, "src": "R p.17", "txt": "au bord médial du pied"},
+    {"t": "passe", "par": {"xyz": [73, 838, 47]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "dans le triangle fémoral puis le canal des adducteurs, au bord latéral de l'artère"},
+    {"t": "passe", "par": {"xyz": [76, 820, 46]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "dans le triangle fémoral puis le canal des adducteurs, au bord latéral de l'artère"},
+    {"t": "passe", "par": {"xyz": [76, 808, 44]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "dans le triangle fémoral puis le canal des adducteurs, au bord latéral de l'artère"},
+    {"t": "passe", "par": {"xyz": [76, 796, 43]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "dans le triangle fémoral puis le canal des adducteurs, au bord latéral de l'artère"},
+    {"t": "passe", "par": {"xyz": [75, 785, 42]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "dans le triangle fémoral puis le canal des adducteurs, au bord latéral de l'artère"},
+    {"t": "passe", "par": {"xyz": [74, 770, 38]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "dans le triangle fémoral puis le canal des adducteurs, au bord latéral de l'artère"},
+    {"t": "passe", "par": {"xyz": [78, 750, 34]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "dans le triangle fémoral puis le canal des adducteurs, au bord latéral de l'artère"},
+    {"t": "passe", "par": {"xyz": [79, 737, 33]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "dans le triangle fémoral puis le canal des adducteurs, au bord latéral de l'artère"},
+    {"t": "passe", "par": {"xyz": [79, 724, 33]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "dans le triangle fémoral puis le canal des adducteurs, au bord latéral de l'artère"},
+    {"t": "passe", "par": {"xyz": [75, 710, 33]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "dans le triangle fémoral puis le canal des adducteurs, au bord latéral de l'artère"},
+    {"t": "passe", "par": {"xyz": [73, 697, 33.5]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "dans le triangle fémoral puis le canal des adducteurs, au bord latéral de l'artère"},
+    {"t": "passe", "par": {"xyz": [69, 680, 32.5]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "dans le triangle fémoral puis le canal des adducteurs, au bord latéral de l'artère"},
+    {"t": "passe", "par": {"xyz": [64, 660, 30]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "dans le triangle fémoral puis le canal des adducteurs, au bord latéral de l'artère"},
+    {"t": "passe", "par": {"xyz": [61, 641, 25]}, "d": 3, "poids": 8, "src": "A Gray", "txt": "croise l'artère en avant au bas du canal"},
+    {"t": "passe", "par": {"xyz": [57, 628, 23]}, "d": 3, "poids": 8, "src": "A Gray", "txt": "croise l'artère en avant au bas du canal"},
+    {"t": "passe", "par": {"xyz": [51, 616, 19]}, "d": 3, "poids": 8, "src": "A Gray", "txt": "croise l'artère en avant au bas du canal"},
+    {"t": "passe", "par": {"xyz": [44, 602, 9]}, "d": 4, "poids": 6, "src": "A Gray", "txt": "en dedans de l'artère au hiatus"},
+    {"t": "passe", "par": {"xyz": [66.5, 304, -19.6]}, "d": 1.5, "poids": 25, "src": "A Gray", "txt": "sa branche postérieure s'en détache au tiers supérieur de la jambe"},
+    {"t": "passe", "par": {"xyz": [46.1, 387.9, -39.1]}, "d": 0.6, "toutes": true, "poids": 160, "src": "A Gray", "txt": "son rameau du mollet part du tronc sous le condyle médial du tibia"}
+  ],
+  "detache": ["Femoral branch of genitofemoral nerve", "Cutaneous branch of obturator nerve"]
+},
+"Infrapatellar branch of saphenous nerve": {
+  "origine": [{"a": "Saphenous nerve", "pres": {"xyz": [33, 446, -31]}, "src": "A Gray"}],
+  "fin": [{"a": "Rectus femoris muscle", "d": 3, "src": "A Gray (ligament patellaire, compris dans ce maillage)"}],
+  "traverse": ["Sartorius muscle"],
+  "regles": [
+    {"t": "passe", "par": {"xyz": [33, 446, -31]}, "d": 8, "src": "A Gray", "txt": "naît à la face médiale du genou, à hauteur du condyle"},
+    {"t": "cote", "avec": ["Femur", "Tibia"], "k": "med+ant", "d": 12, "ou": {"soi": [0.08, 0.62]}, "src": "A Gray", "txt": "contourne la face médiale du genou d'arrière en avant"},
+    {"t": "passe", "par": {"bord": ["Patella", "inf"]}, "d": 28, "k": "inf", "src": "A Gray", "txt": "arrive au-dessous de la patella"},
+    {"t": "longe", "avec": ["Tibia", "Rectus femoris muscle"], "d": 14, "ou": {"soi": [0.7, 1]}, "src": "A Gray", "txt": "s'épuise sous la peau, devant le ligament patellaire"},
+    {"t": "passe", "par": {"xyz": [82, 398, 13]}, "d": 5, "poids": 6, "src": "A Gray", "txt": "finit devant le ligament patellaire"}
+  ]
+},
+"Medial crural cutaneous branches of saphenous nerve": {
+  "origine": [{"a": "Femoral nerve", "src": "R p.17"}],
+  "fin": [{"a": "Tibia", "d": 40, "src": "R p.17 (face médiale de la jambe)"}],
+  "limites": {"fin": "nom faux dans le modèle : ce maillage est à la cuisse, c'est le rameau cutané antérieur médial du nerf fémoral ; les rameaux cruraux médiaux sont dans le maillage du nerf saphène. À renommer"},
+  "regles": [
+    {"t": "cote", "avec": "Femoral artery", "k": "ant+med", "d": 16, "ou": [{"dela": {"xyz": [63, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [46, 0, 0]}, "vers": "lat"}], "src": "A Gray", "txt": "croise l'artère fémorale en passant devant elle"},
+    {"t": "cote", "avec": "Pectineus muscle", "k": "ant", "d": 9, "ou": [{"dela": {"xyz": [0, 840, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 800, 0]}, "vers": "sup"}], "src": "A Gray", "txt": "devant le pectiné"},
+    {"t": "cote", "avec": "Adductor longus", "k": "ant+med", "d": 9, "ou": {"soi": [0.62, 1]}, "src": "A Gray", "txt": "puis devant le long adducteur, sous la peau"},
+    {"t": "longe", "avec": "Great saphenous vein", "d": 14, "ou": {"soi": [0.4, 1]}, "src": "A Gray", "txt": "près de la veine grande saphène"},
+    {"t": "passe", "par": {"xyz": [57, 849, 59]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "croise l'artère puis la veine fémorale en avant"},
+    {"t": "passe", "par": {"xyz": [48, 836, 61]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "croise l'artère puis la veine fémorale en avant"},
+    {"t": "passe", "par": {"xyz": [36, 815, 53]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "croise l'artère puis la veine fémorale en avant"},
+    {"t": "passe", "par": {"xyz": [29, 790, 49]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "croise l'artère puis la veine fémorale en avant"},
+    {"t": "passe", "par": {"xyz": [25, 765, 43]}, "d": 4, "poids": 8, "src": "A Gray", "txt": "croise l'artère puis la veine fémorale en avant"}
+  ]
+},
+"Obturator nerve": {
+  "origine": [{"a": "Lateral femoral cutaneous nerve", "src": "S p.321 (racine L2 commune avec le nerf fémoral)"}, {"par": {"xyz": [17, 1036, -18]}, "d": 4, "src": "S p.321 (racine L3)"}],
+  "traverse": ["Psoas major"],
+  "regles": [
+    {"t": "longe", "avec": "Psoas major", "d": 8, "ou": {"soi": [0.03, 0.5]}, "src": "R p.18", "txt": "se forme dans le grand psoas et le quitte par son bord médial"},
+    {"t": "cote", "avec": "Psoas major", "k": "med+post", "d": 14, "ou": {"soi": [0.25, 0.82]}, "src": "S p.321", "txt": "en dedans du grand psoas"},
+    {"t": "cote", "avec": "External iliac artery", "k": "post+inf", "d": 20, "ou": [{"soi": [0.6, 0.85]}, {"pres": "External iliac artery", "d": 20}], "src": "A Gray", "txt": "croise en arrière les vaisseaux iliaques"},
+    {"t": "cote", "avec": "Internal iliac artery", "k": "lat+post", "d": 15, "ou": [{"soi": [0.5, 0.68]}, {"pres": "Internal iliac artery", "d": 15}], "src": "A Gray", "txt": "en dehors des vaisseaux iliaques internes"},
+    {"t": "cote", "avec": "Hip bone", "k": "med", "d": 12, "ou": {"soi": [0.78, 0.98]}, "src": "A Gray", "txt": "appliqué à la paroi latérale du petit bassin"},
+    {"t": "cote", "avec": "Obturator internus", "k": "med+sup", "d": 6, "ou": {"soi": [0.92, 1]}, "src": "A Gray", "txt": "contre l'obturateur interne", "poids": 3},
+    {"t": "cote", "avec": "Obturator artery", "k": "sup+ant", "d": 15, "ou": [{"soi": [0.85, 1]}, {"pres": "Obturator artery", "d": 15}], "src": "A Gray", "txt": "au-dessus de l'artère obturatrice", "poids": 3},
+    {"t": "passe", "par": {"xyz": [25, 1011, -17]}, "d": 9, "toutes": true, "src": "S p.321", "txt": "reçoit la racine L4"},
+    {"t": "passe", "par": {"xyz": [40.5, 873, 1]}, "d": 3, "poids": 5, "src": "A Gray", "txt": "contre l'obturateur interne, à l'entrée du canal obturateur"},
+    {"t": "passe", "par": {"xyz": [39, 866, 4]}, "d": 3, "poids": 5, "src": "A Gray", "txt": "contre l'obturateur interne, à l'entrée du canal obturateur"}
+  ]
+},
+"Anterior branch of obturator nerve": {
+  "origine": [{"a": "Obturator nerve", "src": "S p.321"}],
+  "fin": [{"a": "Gracilis muscle", "d": 6, "src": "R p.18"}],
+  "regles": [
+    {"t": "passe", "par": {"bord": ["Obturator membrane", "sup"]}, "d": 20, "src": "S p.321", "txt": "traverse le canal obturateur, en haut de la membrane obturatrice"},
+    {"t": "longe", "avec": "Obturator externus", "d": 8, "ou": {"soi": [0.03, 0.08]}, "src": "A Gray", "txt": "passe au-dessus de l'obturateur externe"},
+    {"t": "entre", "avec": [["Pectineus muscle", "Adductor longus"], "Adductor brevis"], "d": 8, "ou": [{"soi": [0.12, 0.4]}, {"niv": "Adductor brevis", "m": 0}], "src": "S p.321", "txt": "devant le court adducteur, derrière le pectiné et le long adducteur"},
+    {"t": "sous", "avec": ["Pectineus muscle", "Adductor longus"], "k": "ant", "d": 30, "ou": {"soi": [0.12, 0.62]}, "src": "A Gray", "txt": "recouvert par le pectiné puis le long adducteur"},
+    {"t": "entre", "avec": ["Adductor longus", "Adductor magnus"], "d": 8, "ou": {"soi": [0.46, 0.68]}, "src": "A Gray", "txt": "plus bas, entre le long et le grand adducteur"},
+    {"t": "longe", "avec": ["Gracilis muscle", "Sartorius muscle", "Adductor magnus"], "d": 8, "ou": {"soi": [0.68, 1]}, "src": "A Gray", "txt": "sort au bord médial du long adducteur et finit contre le gracile"}
+  ]
+},
+"Posterior branch of obturator nerve": {
+  "origine": [{"a": "Obturator nerve", "src": "S p.321"}],
+  "fin": [{"a": "Adductor magnus", "d": 2, "src": "R p.18"}],
+  "traverse": ["Obturator externus"],
+  "regles": [
+    {"t": "dans", "avec": "Obturator externus", "min": 0.15, "ou": {"soi": [0.04, 0.3]}, "src": "A Gray", "txt": "perfore l'obturateur externe", "poids": 6},
+    {"t": "longe", "avec": "Obturator externus", "d": 7, "ou": {"soi": [0.04, 0.22]}, "src": "A Gray", "txt": "contre l'obturateur externe", "poids": 6},
+    {"t": "entre", "avec": ["Adductor brevis", ["Adductor magnus", "(Adductor minimus)"]], "d": 8, "ou": {"soi": [0.34, 0.85]}, "src": "S p.321", "txt": "derrière le court adducteur, devant le grand adducteur", "poids": 5},
+    {"t": "cote", "avec": ["Adductor magnus", "(Adductor minimus)"], "k": "ant", "d": 6, "ou": {"soi": [0.4, 1]}, "src": "A Gray", "txt": "sur la face antérieure du grand adducteur", "poids": 5}
+  ],
+  "detache": ["Cutaneous branch of obturator nerve"]
+},
+"Cutaneous branch of obturator nerve": {
+  "origine": [{"par": {"xyz": [50, 723, 12]}, "d": 6, "src": "S p.321 (départ du nerf obturateur, au bord inférieur du long adducteur)"}],
+  "regles": [
+    {"t": "entre", "avec": ["Adductor longus", "Gracilis muscle"], "d": 12, "ou": {"soi": [0.08, 0.26]}, "src": "R p.16", "txt": "apparaît entre le long adducteur et le gracile"},
+    {"t": "cote", "avec": "Femur", "k": "med", "d": 90, "ou": {"soi": [0.1, 1]}, "src": "R p.16", "txt": "descend à la face médiale de la cuisse"},
+    {"t": "longe", "avec": ["Gracilis muscle", "Sartorius muscle"], "d": 9, "ou": {"soi": [0.2, 1]}, "src": "R p.16", "txt": "sous la peau, contre le gracile et le sartorius"}
+  ],
+  "detache": ["Saphenous nerve"]
+},
+"Superior gluteal nerve": {
+  "origine": [{"par": {"xyz": [31, 964, -26]}, "d": 4, "src": "R p.5 (L4-L5, collatérale du plexus sacral)"}, {"a": "Sciatic nerve", "src": "A Gray (S1)"}],
+  "fin": [{"a": "Gluteus medius muscle", "d": 4, "src": "R p.5"}, {"a": "Gluteus minimus muscle", "d": 2, "src": "R p.5"}],
+  "regles": [
+    {"t": "longe", "avec": "Sacrum", "d": 9, "ou": {"soi": [0, 0.35]}, "src": "A Gray", "txt": "naît du plexus, devant l'aile du sacrum"},
+    {"t": "cote", "avec": "Piriformis muscle", "k": "sup+ant", "d": 10, "ou": {"pres": "Piriformis muscle", "d": 9}, "src": "R p.5", "txt": "sort par le foramen supra-piriforme, au-dessus du piriforme"},
+    {"t": "passe", "par": {"xyz": [57, 912, -32]}, "d": 8, "src": "A Gray", "txt": "passe sous le bord supérieur de la grande échancrure ischiatique"},
+    {"t": "longe", "avec": "Superior gluteal artery", "d": 12, "ou": {"soi": [0.35, 0.6]}, "src": "R p.5", "txt": "avec l'artère glutéale supérieure"},
+    {"t": "entre", "avec": ["Gluteus medius muscle", "Gluteus minimus muscle"], "d": 8, "ou": {"soi": [0.58, 1]}, "src": "S p.322", "txt": "entre le moyen et le petit fessier"},
+    {"t": "cote", "avec": "Hip bone", "k": "post+lat", "d": 22, "ou": {"soi": [0.55, 1]}, "src": "A Gray", "txt": "sur la face glutéale de l'os iliaque"},
+    {"t": "loin", "avec": "Superior gluteal artery", "d": 0.3, "toutes": true, "poids": 8, "src": "A Gray", "txt": "à côté de l'artère glutéale supérieure, sans y entrer"}
+  ]
+},
+"Inferior gluteal nerve": {
+  "origine": [{"a": "Sciatic nerve", "src": "R p.5 (collatérale du plexus sacral)"}, {"par": {"xyz": [52.5, 862, -69]}, "d": 40, "src": "raccord entre deux morceaux du modèle"}],
+  "fin": [{"a": "Gluteus maximus muscle", "d": 1, "src": "R p.5"}],
+  "traverse": ["Gluteus maximus muscle"],
+  "regles": [
+    {"t": "cote", "avec": "Piriformis muscle", "k": "ant+inf", "d": 8, "ou": [{"soi": [0, 0.25]}, {"pres": "Piriformis muscle", "d": 8}], "src": "A Gray", "txt": "arrive en avant du piriforme"},
+    {"t": "sous", "avec": "Piriformis muscle", "k": "sup", "d": 30, "ou": [{"pres": "Piriformis muscle", "d": 12}, {"soi": [0.25, 0.55]}], "src": "R p.5", "txt": "sort par le foramen infra-piriforme, sous le piriforme"},
+    {"t": "cote", "avec": "Sciatic nerve", "k": "post+med", "d": 20, "ou": {"soi": [0.25, 0.6]}, "src": "A Gray", "txt": "en dedans et en arrière du nerf sciatique"},
+    {"t": "sous", "avec": "Gluteus maximus muscle", "k": "post", "d": 60, "ou": {"soi": [0.35, 0.75]}, "src": "R p.5", "txt": "sous le grand fessier"},
+    {"t": "dans", "avec": "Gluteus maximus muscle", "min": 0.3, "ou": {"soi": [0.6, 1]}, "src": "S p.323", "txt": "se perd dans le grand fessier", "poids": 5},
+    {"t": "passe", "par": {"xyz": [52.5, 862, -69]}, "d": 2, "poids": 25, "ou": {"soi": [0.2, 0.8]}, "src": "R p.5", "txt": "se divise sous le grand fessier"},
+    {"t": "passe", "par": {"xyz": [55, 848, -84]}, "d": 4, "poids": 8, "ou": {"soi": [0.7, 1]}, "src": "S p.323", "txt": "entre dans le grand fessier"}
+  ],
+  "pli": 110
+},
+"Nerve to piriformis muscle": {
+  "origine": [{"a": "Sciatic nerve", "src": "S p.322"}],
+  "fin": [{"a": "Piriformis muscle", "src": "R p.4"}],
+  "traverse": ["Piriformis muscle"],
+  "regles": [
+    {"t": "sur", "avec": "Sacrum", "k": "ant", "d": 60, "ou": {"soi": [0.05, 0.45]}, "src": "A Gray", "txt": "devant le sacrum"},
+    {"t": "cote", "avec": "Piriformis muscle", "k": "ant", "d": 5, "ou": {"soi": [0.4, 1]}, "src": "A Gray", "txt": "aborde le piriforme par sa face antérieure (pelvienne)"}
+  ]
+},
+"Nerve to quadratus femoris muscle": {
+  "origine": [{"a": "Obturator nerve", "src": "A Gray (L4)"}, {"par": {"xyz": [29, 976, -32]}, "d": 4, "src": "A Gray (L4-S1)"}, {"par": {"xyz": [46, 914, -33]}, "d": 40, "src": "raccord entre deux morceaux du modèle"}],
+  "fin": [{"a": "Quadratus femoris muscle", "d": 2, "src": "R p.5"}],
+  "traverse": ["Quadratus femoris muscle"],
+  "regles": [
+    {"t": "longe", "avec": "Sacrum", "d": 10, "ou": [{"dela": {"xyz": [0, 972, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 928, 0]}, "vers": "sup"}], "src": "A Gray", "txt": "devant l'aile du sacrum"},
+    {"t": "cote", "avec": "Piriformis muscle", "k": "ant+inf", "d": 10, "ou": [{"dela": {"xyz": [0, 922, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 890, 0]}, "vers": "sup"}], "src": "A Gray", "txt": "dans le bassin, devant le piriforme"},
+    {"t": "cote", "avec": "Hip bone", "k": "post", "d": 8, "ou": [{"dela": {"xyz": [0, 882, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 850, 0]}, "vers": "sup"}], "src": "A Gray", "txt": "descend contre l'ischium"},
+    {"t": "cote", "avec": "Sciatic nerve", "k": "ant", "d": 25, "ou": [{"dela": {"xyz": [0, 884, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 852, 0]}, "vers": "sup"}], "src": "A Gray", "txt": "en avant du nerf sciatique"},
+    {"t": "sous", "avec": ["Superior gemellus muscle", "Obturator internus", "Inferior gemellus muscle"], "k": "post", "d": 25, "ou": [{"dela": {"xyz": [0, 862, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 840, 0]}, "vers": "sup"}], "src": "A Gray", "txt": "sous (en avant de) l'obturateur interne et les jumeaux"},
+    {"t": "sous", "avec": "Quadratus femoris muscle", "k": "post", "d": 25, "min": 0.5, "ou": {"soi": [0.93, 1]}, "src": "A Gray", "txt": "aborde le carré fémoral par sa face antérieure", "poids": 4},
+    {"t": "passe", "par": {"xyz": [55, 882, -43]}, "d": 4, "poids": 6, "src": "A Gray", "txt": "entre l'ischion et le sciatique, puis en avant du jumeau supérieur"},
+    {"t": "passe", "par": {"xyz": [60, 870, -44]}, "d": 4, "poids": 6, "src": "A Gray", "txt": "entre l'ischion et le sciatique, puis en avant du jumeau supérieur"},
+    {"t": "passe", "par": {"xyz": [66, 860, -44]}, "d": 4, "poids": 6, "src": "A Gray", "txt": "entre l'ischion et le sciatique, puis en avant du jumeau supérieur"},
+    {"t": "passe", "par": {"xyz": [71, 850, -43]}, "d": 4, "poids": 6, "src": "A Gray", "txt": "entre l'ischion et le sciatique, puis en avant du jumeau supérieur"},
+    {"t": "passe", "par": {"xyz": [81, 828, -25]}, "d": 3, "poids": 8, "toutes": true, "src": "A Gray", "txt": "aborde le carré fémoral par sa face antérieure"},
+    {"t": "cote", "avec": "Vertebra L5", "k": "lat+ant", "d": 30, "ou": [{"dela": {"xyz": [0, 1006, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 974, 0]}, "vers": "sup"}], "src": "A Gray", "txt": "descend en dehors du corps de L5"}
+  ]
+},
+"Sciatic nerve": {"fige": "redessiné en tube dans calculs.js (P3_NERFS), déjà sur son trajet", 
+  "origine": [{"par": {"xyz": [29, 976, -32]}, "d": 4, "src": "R p.5 (L4-S3)"}],
+  "fin": [{"a": "Tibial nerve", "d": 2, "src": "S p.324"}, {"a": "Common fibular nerve", "d": 2, "src": "S p.324"}],
+  "regles": [
+    {"t": "longe", "avec": "Sacrum", "d": 12, "ou": {"soi": [0, 0.12]}, "src": "S p.321", "txt": "se forme devant l'aile du sacrum"},
+    {"t": "cote", "avec": "Piriformis muscle", "k": "ant", "d": 8, "ou": [{"pres": "Piriformis muscle", "d": 10}, {"soi": [0.1, 0.24]}, {"dela": {"xyz": [0, 0, -42]}, "vers": "ant"}], "src": "S p.321", "txt": "dans le bassin, devant le piriforme", "poids": 0.5},
+    {"t": "sous", "avec": "Piriformis muscle", "k": "sup", "d": 30, "ou": [{"pres": "Piriformis muscle", "d": 12}, {"dela": {"xyz": [0, 0, -50]}, "vers": "post"}, {"soi": [0.15, 0.34]}], "src": "R p.5", "txt": "sort par le foramen infra-piriforme, sous le piriforme", "poids": 0.5},
+    {"t": "frac", "de": {"bord": ["Hip bone", "inf"]}, "a": {"bord": ["Femur", "lat"]}, "k": "lat", "f": [0.2, 0.55], "ou": [{"soi": [0.3, 0.5]}, ["Femur", 0.06, 0.2]], "src": "S p.324", "txt": "entre la tubérosité ischiatique et le grand trochanter, un peu plus près de la tubérosité"},
+    {"t": "sous", "avec": "Gluteus maximus muscle", "k": "post", "d": 60, "ou": [{"soi": [0.26, 0.5]}, {"dela": {"xyz": [0, 790, 0]}, "vers": "sup"}, {"niv": "Gluteus maximus muscle", "m": 0}], "src": "R p.5", "txt": "sous le grand fessier"},
+    {"t": "cote", "avec": ["Superior gemellus muscle", "Obturator internus", "Inferior gemellus muscle", "Quadratus femoris muscle"], "k": "post", "d": 14, "ou": [{"soi": [0.3, 0.47]}, {"niv": ["Superior gemellus muscle", "Obturator internus", "Inferior gemellus muscle", "Quadratus femoris muscle"], "m": 0}], "src": "A Gray", "txt": "en arrière des jumeaux, de l'obturateur interne et du carré fémoral", "poids": 0.8},
+    {"t": "sous", "avec": "Long head of biceps femoris", "k": "post", "d": 30, "ou": ["Femur", 0.26, 0.65], "src": "R p.5", "txt": "sous le long chef du biceps fémoral"},
+    {"t": "cote", "avec": "Adductor magnus", "k": "post", "d": 12, "ou": ["Femur", 0.24, 0.7], "src": "A Gray", "txt": "sur la face postérieure du grand adducteur"},
+    {"t": "cote", "avec": "Femur", "k": "post+med", "d": 50, "ou": ["Femur", 0.3, 0.7], "src": "S p.324", "txt": "au milieu de la loge postérieure de la cuisse"},
+    {"t": "passe", "par": {"xyz": [76.9, 541, -39]}, "d": 1.5, "poids": 25, "ou": {"soi": [0.85, 1]}, "src": "S p.324", "txt": "se termine au sommet de la fosse poplitée, dans l'axe du nerf tibial"}
+  ],
+  "calibre": [5, 5, 6.5, 8, 9.5, 9.5, 9.5, 9, 9, 9, 9],
+  "calibre_raison": "les racines L5, S1 et S2 (environ 5 à 7 mm) sont dans le maillage et se mesurent à la même distance que le début du tronc : le nerf n'a son calibre plein que sous le piriforme"
+},
+"Posterior femoral cutaneous nerve": {
+  "origine": [{"par": {"xyz": [32, 947, -20]}, "d": 4, "src": "A Gray (S1-S3)"}, {"a": "Posterior root of posterior femoral cutaneous nerve", "src": "A Gray (S1-S3)"}],
+  "regles": [
+    {"t": "sur", "avec": "Sacrum", "k": "ant", "d": 60, "ou": {"soi": [0, 0.12]}, "src": "A Gray", "txt": "devant le sacrum"},
+    {"t": "sous", "avec": "Piriformis muscle", "k": "sup", "d": 30, "ou": [{"pres": "Piriformis muscle", "d": 14}, {"dela": {"xyz": [0, 0, -46]}, "vers": "post"}, {"soi": [0.1, 0.4]}], "src": "R p.4", "txt": "sort par le foramen infra-piriforme, sous le piriforme"},
+    {"t": "cote", "avec": "Sciatic nerve", "k": "med+post", "d": 22, "ou": [{"soi": [0.24, 0.5]}], "src": "A Gray", "txt": "en dedans et en arrière du nerf sciatique"},
+    {"t": "sous", "avec": "Gluteus maximus muscle", "k": "post", "d": 60, "ou": [{"soi": [0.25, 0.6]}, {"dela": {"xyz": [0, 792, 0]}, "vers": "sup"}, {"niv": "Gluteus maximus muscle", "m": 0}], "src": "R p.4", "txt": "sous le grand fessier"},
+    {"t": "cote", "avec": "Long head of biceps femoris", "k": "post", "d": 7, "ou": {"soi": [0.52, 1]}, "src": "R p.4", "txt": "descend en arrière du long chef du biceps, sous le fascia lata"}
+  ]
+},
+"Anterior root of posterior femoral cutaneous nerve": {
+  "origine": [{"a": "Sciatic nerve", "src": "A Gray (S1-S3)"}],
+  "fin": [{"a": "Posterior femoral cutaneous nerve", "d": 1}],
+  "regles": [
+    {"t": "sur", "avec": "Sacrum", "k": "ant", "d": 60, "toutes": true, "src": "A Gray", "txt": "devant le sacrum"},
+    {"t": "cote", "avec": "Piriformis muscle", "k": "ant+med", "d": 8, "toutes": true, "ou": {"pres": "Piriformis muscle", "d": 8}, "src": "A Gray", "txt": "devant le piriforme"}
+  ]
+},
+"Posterior root of posterior femoral cutaneous nerve": {
+  "origine": [{"a": "Posterior femoral cutaneous nerve", "src": "A Gray", "pres": {"xyz": [43, 871, -60]}}, {"par": {"xyz": [28, 977, -34]}, "d": 4, "src": "A Gray (S1-S3)"}, {"par": {"xyz": [23, 932, -37]}, "d": 4, "src": "A Gray (foramen sacral antérieur S1)"}, {"par": {"xyz": [17, 923, -59]}, "d": 4, "src": "A Gray (foramen sacral antérieur S2)"}],
+  "fin": [{"a": "Posterior femoral cutaneous nerve", "d": 1}],
+  "regles": [
+    {"t": "sur", "avec": "Sacrum", "k": "ant", "d": 60, "toutes": true, "poids": 0.5, "src": "A Gray", "txt": "devant le sacrum"},
+    {"t": "cote", "avec": "Piriformis muscle", "k": "ant", "d": 8, "toutes": true, "ou": [{"pres": "Piriformis muscle", "d": 8}], "src": "A Gray", "txt": "devant le piriforme", "poids": 8},
+    {"t": "hors", "avec": "Sacrum", "toutes": true, "poids": 0.2, "src": "A Gray", "txt": "hors du sacrum"},
+    {"t": "passe", "par": {"xyz": [33, 951, -20]}, "d": 5, "poids": 12, "src": "A Gray", "txt": "descend devant l'aile du sacrum, puis devant le piriforme et sous son bord inférieur"},
+    {"t": "passe", "par": {"xyz": [36, 937, -21]}, "d": 5, "poids": 12, "src": "A Gray", "txt": "descend devant l'aile du sacrum, puis devant le piriforme et sous son bord inférieur"},
+    {"t": "passe", "par": {"xyz": [37, 924, -25]}, "d": 5, "poids": 12, "src": "A Gray", "txt": "descend devant l'aile du sacrum, puis devant le piriforme et sous son bord inférieur"},
+    {"t": "passe", "par": {"xyz": [40, 912, -32]}, "d": 5, "poids": 12, "src": "A Gray", "txt": "descend devant l'aile du sacrum, puis devant le piriforme et sous son bord inférieur"},
+    {"t": "passe", "par": {"xyz": [42, 902, -40]}, "d": 5, "poids": 12, "src": "A Gray", "txt": "descend devant l'aile du sacrum, puis devant le piriforme et sous son bord inférieur"},
+    {"t": "passe", "par": {"xyz": [42, 891, -46]}, "d": 5, "poids": 12, "src": "A Gray", "txt": "descend devant l'aile du sacrum, puis devant le piriforme et sous son bord inférieur"},
+    {"t": "passe", "par": {"xyz": [42, 881, -54]}, "d": 5, "poids": 12, "src": "A Gray", "txt": "descend devant l'aile du sacrum, puis devant le piriforme et sous son bord inférieur"}
+  ],
+  "traverse": ["Sacrum"],
+  "pli": 70,
+  "detache": ["Pudendal nerve"]
+},
+"Pudendal nerve": {
+  "origine": [{"par": {"xyz": [13, 907, -79]}, "d": 3, "src": "A Gray (S2-S4)"}, {"par": {"xyz": [5, 828, 27]}, "d": 6, "src": "S p.323 (bout terminal : nerf dorsal du pénis, sous la symphyse)"}],
+  "fin": [{"a": "Hip bone", "d": 5, "src": "S p.323 (sous la symphyse)"}],
+  "regles": [
+    {"t": "sur", "avec": "Sacrum", "k": "ant", "d": 60, "ou": {"soi": [0.02, 0.14]}, "src": "A Gray", "txt": "sort des foramens"},
+    {"t": "passe", "par": {"bord": ["Sacrospinous ligament", "lat"]}, "d": 26, "k": "post", "src": "S p.323", "txt": "sort sous le piriforme, contourne l'épine ischiatique en passant derrière elle"},
+    {"t": "cote", "avec": "Internal pudendal artery", "k": "med", "d": 14, "ou": [{"soi": [0.2, 0.45]}, {"pres": "Internal pudendal artery", "d": 14}], "src": "A Gray", "txt": "en dedans de l'artère pudendale interne"},
+    {"t": "cote", "avec": "Obturator internus", "k": "med+inf", "d": 6, "ou": {"soi": [0.44, 0.82]}, "src": "S p.323", "txt": "dans le canal pudendal, contre la face médiale de l'obturateur interne"},
+    {"t": "sous", "avec": "Hip bone", "k": "lat", "d": 30, "ou": {"soi": [0.55, 0.9]}, "src": "A Gray", "txt": "en dedans de la branche ischio-pubienne"},
+    {"t": "cote", "avec": ["Coccygeus muscle", "Sacrospinous ligament"], "k": "post", "d": 10, "ou": [{"soi": [0.2, 0.36]}, {"niv": "Coccygeus muscle", "m": 12}], "src": "A Gray", "txt": "derrière le ligament sacro-épineux et le coccygien"},
+    {"t": "longe", "avec": "Dorsal artery of penis", "d": 9, "ou": {"soi": [0.65, 1]}, "src": "A Gray", "txt": "avec l'artère dorsale du pénis"},
+    {"t": "passe", "par": {"xyz": [37, 873, -65]}, "d": 4, "poids": 10, "src": "S p.323", "txt": "croise la face postérieure du ligament sacro-épineux, contre l'épine ischiatique, en avant du ligament sacro-tubéral"},
+    {"t": "passe", "par": {"xyz": [38, 863, -64]}, "d": 4, "poids": 10, "src": "S p.323", "txt": "croise la face postérieure du ligament sacro-épineux, contre l'épine ischiatique, en avant du ligament sacro-tubéral"},
+    {"t": "passe", "par": {"xyz": [27, 823, -20]}, "d": 4, "poids": 10, "src": "S p.323", "txt": "longe la branche ischio-pubienne par sa face médiale jusque sous la symphyse (nerf dorsal du pénis)"},
+    {"t": "passe", "par": {"xyz": [22, 822, -10]}, "d": 4, "poids": 10, "src": "S p.323", "txt": "longe la branche ischio-pubienne par sa face médiale jusque sous la symphyse (nerf dorsal du pénis)"},
+    {"t": "passe", "par": {"xyz": [16, 822, -1]}, "d": 4, "poids": 10, "src": "S p.323", "txt": "longe la branche ischio-pubienne par sa face médiale jusque sous la symphyse (nerf dorsal du pénis)"},
+    {"t": "passe", "par": {"xyz": [12, 822, 4]}, "d": 4, "poids": 10, "src": "S p.323", "txt": "longe la branche ischio-pubienne par sa face médiale jusque sous la symphyse (nerf dorsal du pénis)"},
+    {"t": "passe", "par": {"xyz": [9, 823, 9]}, "d": 4, "poids": 10, "src": "S p.323", "txt": "longe la branche ischio-pubienne par sa face médiale jusque sous la symphyse (nerf dorsal du pénis)"},
+    {"t": "passe", "par": {"xyz": [7, 825, 16]}, "d": 4, "poids": 10, "src": "S p.323", "txt": "longe la branche ischio-pubienne par sa face médiale jusque sous la symphyse (nerf dorsal du pénis)"}
+  ]
+},
+"Perineal nerve": {
+  "origine": [{"a": "Pudendal nerve", "src": "S p.323"}],
+  "regles": [
+    {"t": "cote", "avec": "Hip bone", "k": "med", "d": 25, "ou": {"soi": [0, 0.4]}, "src": "A Gray", "txt": "en dedans de la branche ischio-pubienne"},
+    {"t": "longe", "avec": ["Ischiocavernosus muscle", "Bulbospongiosus muscle", "Superficial transverse perineal muscle"], "d": 8, "ou": {"soi": [0.25, 0.75]}, "src": "S p.323", "txt": "dans l'espace superficiel du périnée, contre ses muscles"},
+    {"t": "cote", "avec": "Pudendal nerve", "k": "inf+med", "d": 40, "ou": {"soi": [0.05, 0.5]}, "src": "A Gray", "txt": "au-dessous du nerf dorsal, en dedans"},
+    {"t": "cote", "avec": "Gracilis muscle", "k": "med", "d": 25, "ou": {"soi": [0.72, 1]}, "src": "S p.323", "txt": "gagne la face postérieure du scrotum, en dedans de la cuisse"}
+  ]
+},
+"Superior clunial nerves": {
+  "origine": [{"par": {"xyz": [14, 1099, -28]}, "d": 3, "src": "R p.4 (L1)"}, {"par": {"xyz": [15, 1068, -24]}, "d": 3, "src": "R p.4 (L2)"}, {"par": {"xyz": [15.5, 1040.5, -19]}, "d": 4, "src": "R p.4 (L3)"}],
+  "traverse": ["Longissimus thoracis muscle", "Iliocostalis lumborum muscle", "Latissimus dorsi muscle", "Quadratus lumborum muscle"],
+  "regles": [
+    {"t": "cote", "avec": ["Vertebra L1", "Vertebra L2"], "k": "lat", "d": 8, "ou": {"soi": [0.03, 0.12]}, "src": "A Gray", "txt": "contourne les processus articulaires en arrière"},
+    {"t": "dans", "avec": ["Longissimus thoracis muscle", "Iliocostalis lumborum muscle"], "min": 0.15, "ou": {"soi": [0.1, 0.4]}, "src": "A Gray", "txt": "traverse les érecteurs du rachis"},
+    {"t": "longe", "avec": ["Longissimus thoracis muscle", "Iliocostalis lumborum muscle", "Latissimus dorsi muscle"], "d": 7, "ou": {"soi": [0.1, 0.55]}, "src": "A Gray", "txt": "reste au contact des érecteurs et du fascia thoraco-lombaire"},
+    {"t": "sur", "avec": "Hip bone", "k": "post", "d": 40, "min": 0.6, "ou": {"soi": [0.56, 0.66]}, "src": "A Gray", "txt": "croise la crête iliaque en arrière"},
+    {"t": "longe", "avec": ["Gluteus medius muscle", "Gluteus maximus muscle"], "d": 8, "ou": {"soi": [0.62, 1]}, "src": "R p.4", "txt": "descend sous la peau de la fesse"},
+    {"t": "sur", "avec": "Gluteus maximus muscle", "k": "post+lat", "d": 15, "ou": {"soi": [0.85, 1]}, "src": "A Gray", "txt": "sur la face superficielle du grand fessier"}
+  ]
+},
+"Middle clunial nerves": {
+  "origine": [{"par": {"xyz": [13, 930, -69]}, "d": 3, "src": "R p.4 (S1-S3)"}, {"par": {"xyz": [22, 932, -38]}, "d": 3, "src": "R p.4 (S1)"}],
+  "traverse": ["Iliocostalis lumborum muscle", "Gluteus maximus muscle", "Sacrum", "Rotatores"],
+  "regles": [
+    {"t": "cote", "avec": "Sacrum", "k": "post", "d": 15, "ou": {"soi": [0.08, 0.5]}, "src": "A Gray", "txt": "sort par les foramens sacraux postérieurs"},
+    {"t": "cote", "avec": "Gluteus maximus muscle", "k": "post", "d": 8, "ou": {"soi": [0.5, 1]}, "src": "R p.4", "txt": "perce l'origine du grand fessier et devient sous-cutané"}
+  ]
+},
+"Inferior clunial nerves": {
+  "origine": [{"a": "Posterior femoral cutaneous nerve", "src": "R p.4"}],
+  "pli": 90,
+  "regles": [
+    {"t": "cote", "avec": "Gluteus maximus muscle", "k": "inf+post", "d": 10, "ou": {"soi": [0.1, 0.4]}, "src": "R p.4", "txt": "contourne le bord inférieur du grand fessier"},
+    {"t": "cote", "avec": "Gluteus maximus muscle", "k": "post", "d": 6, "ou": {"soi": [0.3, 1]}, "src": "R p.4", "txt": "remonte sur la face superficielle du grand fessier"},
+    {"t": "cote", "avec": "Gluteus maximus muscle", "k": "post", "d": 6, "toutes": true, "ou": [{"soi": [0, 1]}, {"dela": {"xyz": [0, 785, 0]}, "vers": "sup"}], "src": "R p.4", "txt": "tous ses rameaux remontent sous la peau de la fesse"},
+    {"t": "passe", "par": {"xyz": [68.8, 764.4, -64.8]}, "d": 1, "toutes": true, "poids": 160, "src": "R p.4", "txt": "ses rameaux partent du même point"}
+  ]
+}
+}

@@ -1663,7 +1663,7 @@
    "pli": "coude réel : le nerf supra-orbitaire contourne le bord de l'orbite et remonte sur le front"
   }
  },
- "Maxillary nerve": {
+ "Maxillary nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [
    {
     "a": "Trigeminal nerve (V)",
@@ -3028,7 +3028,7 @@
   },
   "calibre_raison": "tronc et rameaux dentaires sont dans le même maillage : le calibre du tronc (1,9 mm) gonflait aussi les rameaux dentaires"
  },
- "Mental nerve": {
+ "Mental nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [
    {
     "a": "Inferior alveolar nerve",

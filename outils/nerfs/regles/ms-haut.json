@@ -1,0 +1,494 @@
+{
+"_source": "R p. = page imprimée du dossier de Renard ; S p. = synthèse ; S2 p. = page imprimée de la synthèse corrigée (page du fichier moins 41, moins 42 à partir de la page 584 du fichier) ; A = anatomie classique",
+"_ordre": "les nerfs avant leurs troncs : corriger.py n'attache un bout de faisceau à un nerf que si ce nerf n'est pas déjà attaché à lui",
+"Median nerve": {
+  "origine": [{"a": "Lateral cord of brachial plexus", "pres": {"xyz": [124.5, 1389.8, -10.4]}, "src": "S p.308 / S2 p.532 (racine latérale)"}],
+  "fin": [{"a": "Common palmar digital branches of median nerve", "src": "S p.308"}],
+  "detache": ["Palmar branch of ulnar nerve"],
+  "libre": ["Medial cord of brachial plexus"],
+  "regles": [
+    {"t": "passe", "d": 2, "par": {"xyz": [133, 1379.5, -8.2]}, "poids": 30, "src": "S p.307-308 / S2 p.532", "txt": "racine latérale : du faisceau latéral à la pointe du M, devant l'artère"},
+    {"t": "passe", "d": 2, "par": {"xyz": [137.2, 1370, -7.6]}, "poids": 30, "src": "S p.307-308 / S2 p.532", "txt": "racine latérale : du faisceau latéral à la pointe du M, devant l'artère"},
+    {"t": "passe", "d": 2, "par": {"xyz": [140.3, 1360, -7.7]}, "poids": 30, "src": "S p.307-308 / S2 p.532", "txt": "racine latérale : du faisceau latéral à la pointe du M, devant l'artère"},
+    {"t": "passe", "d": 2, "par": {"xyz": [142, 1351.5, -8]}, "poids": 30, "src": "S p.307-308 / S2 p.532", "txt": "racine latérale : du faisceau latéral à la pointe du M, devant l'artère"},
+    {"t": "longe", "avec": "Medial cord of brachial plexus", "d": 1.5, "ou": ["Humerus", 0.15, 0.185], "src": "S p.307-308 / S2 p.532", "txt": "reçoit la racine médiale, venue du faisceau médial, à la pointe du M"},
+    {"t": "cote", "avec": ["Axillary artery", "Brachial artery"], "k": "ant+lat", "d": 7, "ou": ["Humerus", 0.15, 0.22], "poids": 10, "src": "S p.307 / S2 p.532", "txt": "part de la pointe du M, devant puis en dehors de l'artère"},
+    {"t": "cote", "avec": "Brachial artery", "k": "lat+ant", "d": 4, "ou": ["Humerus", 0.2, 0.42], "poids": 2, "src": "S2 p.532", "txt": "latéral à l'artère brachiale au tiers supérieur du bras"},
+    {"t": "cote", "avec": "Brachial artery", "k": "ant", "d": 4, "ou": ["Humerus", 0.46, 0.56], "src": "S2 p.532 / S2 p.542 (face antérieure)", "txt": "croise l'artère brachiale par devant au milieu du bras"},
+    {"t": "cote", "avec": "Brachial artery", "k": "med", "d": 7, "ou": ["Humerus", 0.64, 0.97], "poids": 5, "src": "S2 p.532 / S2 p.537", "txt": "médial à l'artère brachiale, de la moitié inférieure du bras au pli du coude"},
+    {"t": "cote", "avec": "Humerus", "k": "med+ant", "d": 32, "ou": ["Humerus", 0.3, 0.85], "src": "S p.308", "txt": "du côté médial de la loge antérieure du bras"},
+    {"t": "cote", "avec": "Medial intermuscular septum of arm", "k": "ant", "d": 25, "ou": ["Humerus", 0.46, 0.86], "src": "S p.308 / R p.24", "txt": "devant le septum intermusculaire médial"},
+    {"t": "cote", "avec": "Brachialis", "k": "ant+med", "d": 10, "ou": ["Humerus", 0.75, 0.97], "src": "A Gray", "txt": "repose sur le muscle brachial"},
+    {"t": "cote", "avec": "Long head of biceps brachii", "k": "med", "d": 24, "ou": ["Humerus", 0.7, 0.96], "src": "A Gray (sillon bicipital médial)", "txt": "au bord médial du biceps brachial et de son tendon"},
+    {"t": "frac", "k": "lat", "ou": ["Humerus", 0.91, 0.96], "de": {"xyz": [182.4, 1106.7, -37.1]}, "a": {"xyz": [249.6, 1112.8, -43.3]}, "f": [0.33, 0.58], "src": "R p.24 / S p.308", "txt": "au milieu du pli du coude"},
+    {"t": "entre", "avec": ["Superficial head of pronator teres", "Deep head of pronator teres"], "d": 10, "ou": {"pres": "Deep head of pronator teres", "d": 6}, "src": "R p.24 / R p.28", "txt": "passe entre les deux chefs du muscle rond pronateur"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [188, 1148, -15.5]}, "poids": 6, "src": "S2 p.537", "txt": "descend sans ressaut devant le brachial, au-dessus du pli du coude (haut)"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [194.5, 1140, -14.5]}, "poids": 6, "src": "S2 p.537", "txt": "descend sans ressaut devant le brachial, au-dessus du pli du coude (bas)"},
+    {"t": "sous", "avec": "Superficial head of pronator teres", "k": "ant", "d": 30, "ou": ["Ulna", 0.17, 0.26], "src": "S p.308 / S2 p.538", "txt": "sous l'arcade du rond pronateur : recouvert par le chef superficiel"},
+    {"t": "cote", "avec": "Ulnar artery", "k": "ant", "d": 16, "ou": ["Ulna", 0.16, 0.25], "poids": 4, "src": "S2 p.532 (« enjambe »)", "txt": "enjambe l'artère ulnaire : la croise par devant"},
+    {"t": "cote", "avec": "Ulnar artery", "k": "lat", "d": 26, "ou": ["Ulna", 0.42, 0.85], "src": "A Gray", "txt": "latéral à l'artère ulnaire à l'avant-bras"},
+    {"t": "sous", "avec": ["Humero-ulnar head of flexor digitorum superficialis", "Radial head of flexor digitorum superficialis"], "k": "ant", "d": 25, "ou": ["Radius", 0.32, 0.68], "src": "R p.28 / S p.308", "txt": "passe sous l'arcade puis à la face profonde du fléchisseur superficiel des doigts"},
+    {"t": "entre", "avec": ["Flexor digitorum profundus", "Radial head of flexor digitorum superficialis"], "d": 5, "ou": ["Radius", 0.36, 0.54], "poids": 4, "src": "S p.308 / R p.28", "txt": "entre le fléchisseur profond et le fléchisseur superficiel des doigts (tiers moyen)"},
+    {"t": "entre", "avec": ["Flexor digitorum profundus", "Humero-ulnar head of flexor digitorum superficialis"], "d": 5, "ou": ["Radius", 0.58, 0.82], "poids": 5, "src": "S p.308 / R p.28", "txt": "entre le fléchisseur profond et le fléchisseur superficiel des doigts (tiers inférieur)"},
+    {"t": "longe", "avec": ["Humero-ulnar head of flexor digitorum superficialis", "Radial head of flexor digitorum superficialis"], "d": 4, "ou": ["Radius", 0.4, 0.68], "src": "A Gray", "txt": "collé à la face profonde du fléchisseur superficiel"},
+    {"t": "sur", "avec": ["Flexor digitorum profundus", "Flexor pollicis longus"], "k": "ant", "d": 20, "ou": ["Radius", 0.32, 0.85], "poids": 8, "src": "R p.24 / S2 p.547", "txt": "devant le fléchisseur profond des doigts et le long fléchisseur du pouce"},
+    {"t": "frac", "k": "lat", "ou": ["Radius", 0.36, 0.5], "de": {"xyz": [233, 990, -15]}, "a": {"xyz": [254, 990, -15]}, "f": [0.25, 0.75], "src": "S p.308 (« parfaitement médian ») / S2 p.537", "txt": "au milieu de l'avant-bras, entre l'ulna et le radius (tiers moyen, haut)"},
+    {"t": "frac", "k": "lat", "ou": ["Radius", 0.5, 0.68], "de": {"xyz": [235, 950, -10]}, "a": {"xyz": [259, 950, -10]}, "f": [0.25, 0.75], "src": "S p.308 (« parfaitement médian ») / S2 p.537", "txt": "au milieu de l'avant-bras, entre l'ulna et le radius (tiers moyen, bas)"},
+    {"t": "cote", "avec": "Flexor carpi radialis", "k": "med+post", "d": 10, "ou": ["Radius", 0.8, 0.95], "src": "S2 p.547 / S2 p.558", "txt": "au poignet, médial au tendon du fléchisseur radial du carpe"},
+    {"t": "cote", "avec": "Palmaris longus", "k": "post+lat", "d": 12, "ou": ["Radius", 0.8, 0.93], "src": "S2 p.547 / S2 p.558", "txt": "au poignet, derrière et du côté radial du tendon du long palmaire"},
+    {"t": "sous", "avec": "Flexor retinaculum of wrist", "k": "ant", "d": 15, "ou": [{"dela": {"xyz": [0, 869, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 849, 0]}, "vers": "sup"}], "src": "S p.308 / R p.30", "txt": "passe dans le canal carpien, sous le rétinaculum des fléchisseurs"},
+    {"t": "passe", "d": 3.5, "par": {"xyz": [263, 853, 36.5]}, "poids": 8, "src": "S p.308 / R p.30", "txt": "dans le canal carpien, entre le rétinaculum et les tendons du fléchisseur superficiel"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [268, 841, 36]}, "poids": 20, "src": "A Gray", "txt": "sort du canal carpien derrière l'aponévrose palmaire, entre la base de l'éminence thénar et l'axe du 3e métacarpien"},
+    {"t": "cote", "avec": "Palmaris longus", "k": "post", "d": 4, "ou": {"dela": {"xyz": [0, 848, 0]}, "vers": "inf"}, "poids": 6, "src": "A Gray", "txt": "derrière le tendon du long palmaire et l'aponévrose palmaire"},
+    {"t": "cote", "avec": "Flexor retinaculum of wrist", "k": "post", "d": 6, "ou": {"niv": "Flexor retinaculum of wrist", "m": 8}, "src": "A Gray", "txt": "juste derrière le rétinaculum, élément le plus superficiel du canal carpien"}
+  ],
+  "calibre": [3, 3, 3, 4.1, 4.4, 4.4, 4.4, 4.4, 4.4, 4.4, 4.4, 4.4, 4.2, 4.2, 4.2, 4.2, 4.2, 4.2, 4.2, 4.2, 4, 4, 4, 4, 4, 4, 4, 4, 3.8, 3.8, 3.8, 3.8, 3.8, 3.8, 3.6, 3.6, 3.6, 3.6, 3.6]
+},
+"Ulnar nerve": {
+  "origine": [{"a": "Medial cord of brachial plexus", "pres": {"xyz": [117.5, 1382.2, -7.6]}, "src": "S p.309 / R p.24"}],
+  "fin": [{"a": "Superficial branch of ulnar nerve", "src": "S p.310"}, {"a": "Dorsal branch of ulnar nerve", "src": "S p.310"}],
+  "detache": ["Dorsal branch of ulnar nerve"],
+  "regles": [
+    {"t": "passe", "d": 2.5, "par": {"xyz": [125.5, 1367, -7.6]}, "poids": 15, "src": "S p.307", "txt": "jambe médiale du M : s'écarte de la racine médiale du médian"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [131, 1357, -10.5]}, "poids": 15, "src": "S p.307", "txt": "médial à l'artère, en dedans de la pointe du M"},
+    {"t": "cote", "avec": "Brachial artery", "k": "med", "d": 6, "ou": ["Humerus", 0.17, 0.42], "poids": 5, "src": "S2 p.532", "txt": "médial à l'artère brachiale, dans la moitié supérieure du bras"},
+    {"t": "cote", "avec": "Humerus", "k": "med", "d": 30, "ou": ["Humerus", 0.15, 0.5], "src": "S p.309", "txt": "du côté médial du bras"},
+    {"t": "cote", "avec": "Medial intermuscular septum of arm", "k": "ant+med", "d": 12, "ou": ["Humerus", 0.44, 0.5], "poids": 10, "src": "R p.24", "txt": "encore en avant du septum intermusculaire médial au tiers supérieur du bras"},
+    {"t": "cote", "avec": "Medial intermuscular septum of arm", "k": "post", "d": 12, "ou": ["Humerus", 0.6, 0.86], "src": "S p.309 / S2 p.532", "txt": "derrière le septum intermusculaire médial dans la moitié inférieure du bras (il le traverse à mi-hauteur)"},
+    {"t": "cote", "avec": "Medial head of triceps brachii", "k": "med+ant", "d": 7, "ou": ["Humerus", 0.6, 0.92], "src": "S2 p.541 (« devant le chef médial du triceps »)", "txt": "sur la face antéro-médiale du chef médial du triceps"},
+    {"t": "longe", "avec": "Superior ulnar collateral artery", "d": 4, "ou": ["Humerus", 0.73, 0.95], "src": "R p.26", "txt": "accompagné par l'artère collatérale ulnaire supérieure"},
+    {"t": "cote", "avec": "Humerus", "k": "post+med", "d": 4, "ou": ["Humerus", 0.915, 0.965], "src": "S p.309", "txt": "dans le sillon du nerf ulnaire, contre la face postérieure de l'épicondyle médial"},
+    {"t": "passe", "k": "post", "d": 14, "par": {"xyz": [182.4, 1106.7, -37.1]}, "src": "S p.309", "txt": "derrière l'épicondyle médial"},
+    {"t": "frac", "k": "lat", "ou": ["Humerus", 0.93, 0.98], "de": {"xyz": [182.4, 1106.7, -37.1]}, "a": {"xyz": [214.6, 1100, -57]}, "f": [0.08, 0.75], "src": "S2 p.541", "txt": "entre l'épicondyle médial et l'olécrâne"},
+    {"t": "passe", "d": 4, "par": {"xyz": [160.5, 1267, -19]}, "poids": 10, "src": "A Gray", "txt": "devant le bord antérieur du grand dorsal, médial à l'artère brachiale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [165, 1259, -18.5]}, "poids": 10, "src": "R p.24", "txt": "encore en avant du septum intermusculaire médial, qu'il va traverser"},
+    {"t": "cote", "avec": "Latissimus dorsi", "k": "ant", "d": 22, "ou": ["Humerus", 0.36, 0.45], "poids": 10, "src": "A Gray", "txt": "en avant du tendon du grand dorsal"},
+    {"t": "entre", "avec": ["Humeral head of flexor carpi ulnaris", "Ulnar head of flexor carpi ulnaris"], "d": 9, "ou": ["Ulna", 0.06, 0.17], "poids": 3, "src": "S p.310", "txt": "passe entre les deux chefs du fléchisseur ulnaire du carpe (arcade)"},
+    {"t": "sous", "avec": ["Humeral head of flexor carpi ulnaris", "Ulnar head of flexor carpi ulnaris"], "k": "med", "d": 25, "ou": ["Ulna", 0.22, 0.8], "poids": 4, "src": "S p.310", "txt": "recouvert par le fléchisseur ulnaire du carpe"},
+    {"t": "cote", "avec": "Flexor digitorum profundus", "k": "med", "d": 7, "ou": ["Ulna", 0.25, 0.55], "src": "S p.310 / R p.24", "txt": "entre le fléchisseur profond des doigts et le fléchisseur ulnaire du carpe : au bord médial du premier"},
+    {"t": "cote", "avec": "Flexor digitorum profundus", "k": "med+ant", "d": 8, "ou": ["Ulna", 0.55, 0.85], "poids": 4, "src": "S p.310 / R p.24", "txt": "sur la face antéro-médiale du fléchisseur profond des doigts"},
+    {"t": "cote", "avec": "Ulnar artery", "k": "med+post", "d": 6, "ou": ["Ulna", 0.56, 0.72], "poids": 3, "src": "S2 p.538 / R p.28", "txt": "médial à l'artère ulnaire et un peu plus profond, à la jonction des tiers moyen et inférieur de l'avant-bras"},
+    {"t": "passe", "d": 3.5, "par": {"xyz": [233, 938, -2]}, "poids": 15, "src": "S p.310 / R p.24", "txt": "entre le fléchisseur ulnaire du carpe et le fléchisseur profond (tiers inférieur, haut)"},
+    {"t": "passe", "d": 3.5, "par": {"xyz": [234, 926, 3]}, "poids": 15, "src": "S p.310 / R p.24", "txt": "entre le fléchisseur ulnaire du carpe et le fléchisseur profond (tiers inférieur, bas)"},
+    {"t": "cote", "avec": "Ulnar artery", "k": "med", "d": 5, "ou": ["Ulna", 0.72, 0.93], "poids": 4, "src": "S2 p.538 / R p.28", "txt": "médial à l'artère ulnaire dans le tiers inférieur de l'avant-bras"}
+  ]
+},
+"Radial nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
+  "origine": [{"a": "Posterior cord of brachial plexus", "pres": {"bord": ["Posterior cord of brachial plexus", "inf"]}, "src": "S p.313 / R p.24"}],
+  "fin": [{"a": "Deep branch of radial nerve", "src": "S p.313"}, {"a": "Superficial branch of radial nerve", "src": "S p.313"}],
+  "limites": {"muscle": "le chef médial du triceps du modèle monte jusqu'à y = 1313 mm, collé au coraco-brachial et à l'humérus, alors que le bord inférieur du grand dorsal est à y = 1288 : sous ce tendon, aucun passage libre vers le sillon radial"},
+  "regles": [
+    {"t": "cote", "avec": "Axillary artery", "k": "post", "d": 9, "ou": ["Humerus", 0.085, 0.12], "src": "S p.307", "txt": "derrière l'artère axillaire"},
+    {"t": "cote", "avec": "Brachial artery", "k": "post", "d": 14, "ou": ["Humerus", 0.125, 0.2], "src": "A Gray / S2 p.532", "txt": "derrière la partie haute de l'artère brachiale"},
+    {"t": "cote", "avec": "Subscapularis", "k": "ant", "d": 9, "ou": ["Humerus", 0.085, 0.135], "src": "A Gray", "txt": "devant le subscapulaire"},
+    {"t": "cote", "avec": ["Latissimus dorsi", "Teres major"], "k": "ant+med", "d": 9, "ou": ["Humerus", 0.2, 0.31], "poids": 5, "src": "A Gray / S2 p.526", "txt": "croise par devant les tendons du grand dorsal et du grand rond (il ne passe pas au-dessus d'eux : c'est la voie du nerf axillaire)"},
+    {"t": "passe", "d": 6, "par": {"xyz": [166, 1323, -15]}, "src": "A Gray", "txt": "devant le tendon du grand dorsal, derrière le coraco-brachial (haut)", "poids": 12},
+    {"t": "passe", "d": 6, "par": {"xyz": [173, 1304, -16]}, "src": "A Gray", "txt": "devant le tendon du grand dorsal, derrière le coraco-brachial (bas)", "poids": 12},
+    {"t": "passe", "d": 6, "par": {"xyz": [181, 1287, -29]}, "src": "S2 p.526 (triangle huméro-tricipital)", "txt": "entre dans le triangle huméro-tricipital, sous le grand rond, entre l'humérus et le chef long du triceps"},
+    {"t": "passe", "d": 5, "par": {"xyz": [184, 1283, -41]}, "src": "S p.313", "txt": "s'engage dans le sillon au-dessus de l'insertion du chef médial du triceps"},
+    {"t": "cote", "avec": "Teres major", "k": "inf", "d": 30, "ou": ["Humerus", 0.355, 0.39], "poids": 3, "src": "S2 p.526 (triangle huméro-tricipital)", "txt": "passe sous le bord inférieur du grand rond"},
+    {"t": "cote", "avec": "Long head of triceps brachii", "k": "ant+lat", "d": 30, "ou": ["Humerus", 0.26, 0.4], "src": "A Gray", "txt": "en avant puis latéral au chef long du triceps, entre lui et l'humérus (hiatus du triceps)"},
+    {"t": "longe", "avec": "Humerus", "d": 4, "ou": ["Humerus", 0.42, 0.58], "src": "S p.313 / R p.24", "txt": "dans le sillon du nerf radial, contre l'os"},
+    {"t": "cote", "avec": "Humerus", "k": "post", "d": 6, "ou": ["Humerus", 0.42, 0.5], "poids": 3, "src": "S p.313", "txt": "à la face postérieure de l'humérus"},
+    {"t": "entre", "avec": ["Lateral head of triceps brachii", "Medial head of triceps brachii"], "d": 9, "ou": ["Humerus", 0.4, 0.48], "src": "S p.313", "txt": "entre les insertions des chefs latéral et médial du triceps"},
+    {"t": "sous", "avec": "Lateral head of triceps brachii", "k": "post+lat", "d": 30, "ou": ["Humerus", 0.36, 0.55], "src": "S p.313", "txt": "recouvert par le chef latéral du triceps"},
+    {"t": "longe", "avec": "Deep brachial artery", "d": 4, "ou": ["Humerus", 0.52, 0.62], "src": "R p.26", "txt": "accompagné par l'artère profonde du bras"},
+    {"t": "cote", "avec": "Lateral intermuscular septum of arm", "k": "post", "d": 8, "ou": ["Humerus", 0.5, 0.55], "poids": 4, "src": "S p.313", "txt": "derrière le septum intermusculaire latéral, au-dessus du tiers inférieur du bras"},
+    {"t": "passe", "d": 4, "par": {"xyz": [239, 1183, -29]}, "poids": 8, "src": "S p.313 / S2 p.537", "txt": "a traversé le septum intermusculaire latéral : devant lui, au bord latéral du brachial"},
+    {"t": "cote", "avec": "Lateral intermuscular septum of arm", "k": "ant", "d": 14, "ou": ["Humerus", 0.69, 0.79], "poids": 9, "src": "S p.313 / S2 p.537", "txt": "devant le septum intermusculaire latéral au tiers inférieur (il l'a traversé)"},
+    {"t": "entre", "avec": ["Brachialis", "Brachioradialis"], "d": 8, "ou": ["Humerus", 0.72, 0.95], "src": "R p.24 / S2 p.538", "txt": "entre le muscle brachial et le muscle brachio-radial"},
+    {"t": "cote", "avec": "Humerus", "k": "ant", "d": 22, "ou": ["Humerus", 0.86, 0.98], "src": "S p.313", "txt": "devant l'épicondyle latéral"},
+    {"t": "frac", "k": "lat", "ou": ["Humerus", 0.9, 0.97], "de": {"xyz": [182.4, 1106.7, -37.1]}, "a": {"xyz": [249.6, 1112.8, -43.3]}, "f": [0.68, 1.02], "src": "S p.313", "txt": "devant la moitié latérale du coude"}
+  ]
+},
+"Musculocutaneous nerve": {
+  "origine": [{"a": "Lateral cord of brachial plexus", "pres": {"xyz": [127.5, 1387.3, -9.8]}, "src": "S p.307 / R p.24"}],
+  "fin": [{"a": "Lateral antebrachial cutaneous nerve", "src": "S p.307"}],
+  "traverse": ["Coracobrachialis"],
+  "regles": [
+    {"t": "passe", "d": 2.5, "par": {"xyz": [132.5, 1381, -11.1]}, "poids": 30, "src": "S p.307", "txt": "prolonge le faisceau latéral (jambe latérale du M)"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [139, 1374.5, -12]}, "poids": 30, "src": "S p.307", "txt": "s'écarte de la racine latérale du médian"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [146.5, 1365, -12.5]}, "poids": 30, "src": "S p.307", "txt": "gagne le coraco-brachial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [152, 1353.5, -13.3]}, "poids": 10, "src": "S p.307", "txt": "dans le coraco-brachial"},
+    {"t": "passe", "d": 3.5, "par": {"xyz": [163, 1320, -15.5]}, "poids": 12, "src": "S p.307 / R p.24", "txt": "dans le coraco-brachial, en dedans du nerf radial"},
+    {"t": "passe", "d": 3.5, "par": {"xyz": [166, 1307, -17]}, "poids": 12, "src": "S p.307 / R p.24", "txt": "dans le coraco-brachial, en dedans du nerf radial (bas)"},
+    {"t": "passe", "d": 3.5, "par": {"xyz": [172, 1297, -18.5]}, "poids": 12, "src": "S p.307 / R p.24", "txt": "sort du coraco-brachial en croisant le nerf radial par devant"},
+    {"t": "passe", "d": 3.5, "par": {"xyz": [181, 1288, -20]}, "poids": 12, "src": "S p.307 / R p.24", "txt": "gagne l'espace entre le biceps et le brachial"},
+    {"t": "cote", "avec": "Axillary artery", "k": "lat", "d": 6, "ou": {"niv": "Axillary artery"}, "src": "S p.307", "txt": "latéral à l'artère axillaire"},
+    {"t": "cote", "avec": "Brachial artery", "k": "lat", "d": 30, "ou": ["Humerus", 0.13, 0.3], "src": "S p.307", "txt": "s'éloigne de l'artère vers le côté latéral"},
+    {"t": "dans", "avec": "Coracobrachialis", "ou": ["Humerus", 0.12, 0.4], "min": 0.25, "src": "S p.307 / R p.24", "txt": "traverse le muscle coraco-brachial"},
+    {"t": "sous", "avec": ["Long head of biceps brachii", "Short head of biceps brachii"], "k": "ant", "d": 40, "ou": ["Humerus", 0.36, 0.88], "src": "S p.307", "txt": "recouvert par le biceps brachial"},
+    {"t": "cote", "avec": "Brachialis", "k": "ant", "d": 8, "ou": ["Humerus", 0.42, 0.88], "src": "R p.24 / S2 p.537", "txt": "sur la face antérieure du muscle brachial"},
+    {"t": "entre", "avec": [["Long head of biceps brachii", "Short head of biceps brachii"], "Brachialis"], "d": 10, "ou": ["Humerus", 0.45, 0.88], "src": "R p.24", "txt": "entre le biceps brachial et le brachial"},
+    {"t": "passe", "d": 3.5, "par": {"xyz": [225, 1097, -18.5]}, "src": "S p.307 / S2 p.537", "txt": "entre le tendon du biceps et le brachial, au pli du coude"},
+    {"t": "cote", "avec": "Long head of biceps brachii", "k": "lat+post", "d": 10, "ou": ["Humerus", 0.88, 0.98], "src": "S p.307 / S2 p.537", "txt": "au coude, du côté latéral du biceps"}
+  ],
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS) : le déplacer le froisserait",
+  "calibre": null
+},
+"Axillary nerve": {
+  "origine": [{"a": "Posterior cord of brachial plexus", "pres": {"xyz": [114, 1388.5, -20.3]}, "src": "S p.312 / R p.25"}],
+  "fin": [{"a": "Muscular branches of axillary nerve", "src": "S p.312"}],
+  "regles": [
+    {"t": "cote", "avec": "Axillary artery", "k": "post", "d": 12, "ou": {"niv": "Axillary artery"}, "src": "S p.307", "txt": "derrière l'artère axillaire"},
+    {"t": "cote", "avec": "Subscapularis", "k": "ant+inf", "d": 8, "ou": {"soi": [0, 0.5]}, "src": "A Gray", "txt": "devant puis sous le bord inférieur du subscapulaire"},
+    {"t": "longe", "avec": "Posterior circumflex humeral artery", "d": 5, "ou": {"soi": [0.5, 1]}, "src": "R p.25", "txt": "avec l'artère circonflexe postérieure de l'humérus"},
+    {"t": "cote", "avec": "Teres major", "k": "sup", "d": 50, "ou": {"soi": [0.45, 1]}, "poids": 0.5, "src": "R p.25 / S2 p.526", "txt": "espace axillaire latéral : au-dessus du grand rond"},
+    {"t": "cote", "avec": "Long head of triceps brachii", "k": "lat+ant", "d": 30, "ou": {"soi": [0.66, 1]}, "src": "R p.25 / S2 p.526", "txt": "espace axillaire latéral : latéral au chef long du triceps"},
+    {"t": "cote", "avec": "Humerus", "k": "med+inf", "d": 9, "ou": {"soi": [0.7, 1]}, "src": "S p.312 / R p.25", "txt": "contre le côté médial du col chirurgical de l'humérus"}
+  ]
+},
+"Muscular branches of axillary nerve": {
+  "origine": [{"a": "Axillary nerve", "src": "S p.312"}],
+  "fin": [{"a": ["Clavicular part of deltoid", "Acromial part of deltoid", "Scapular spinal part of deltoid"], "src": "S p.312"}],
+  "traverse": ["*"],
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": "Humerus", "d": 6, "src": "S p.312 / R p.25", "txt": "contourne le col chirurgical de l'humérus, contre l'os"},
+    {"t": "cote", "avec": "Humerus", "k": "post", "d": 6, "ou": {"soi": [0.15, 0.5]}, "src": "S p.312", "txt": "par l'arrière"},
+    {"t": "sous", "avec": ["Clavicular part of deltoid", "Acromial part of deltoid", "Scapular spinal part of deltoid"], "k": "post+lat", "d": 60, "ou": {"soi": [0.3, 1]}, "poids": 4, "src": "R p.25", "txt": "à la face profonde du deltoïde"},
+    {"t": "longe", "avec": "Posterior circumflex humeral artery", "d": 6, "ou": {"soi": [0, 0.5]}, "src": "R p.25", "txt": "avec l'artère circonflexe postérieure"}
+  ],
+  "calibre": [2.5, 2.2, 1.9, 1.6, 1.4, 1.2, 1.1, 1, 1, 1]
+},
+"Superior lateral brachial cutaneous nerve": {
+  "origine": [{"a": ["Axillary nerve", "Muscular branches of axillary nerve"], "src": "S2 p.535 / R p.25"}],
+  "fin": [{"a": ["Deltoid fascia"], "src": "S p.312"}],
+  "pli": 80,
+  "regles": [
+    {"t": "cote", "avec": "Humerus", "k": "post", "d": 60, "ou": {"soi": [0.05, 0.4]}, "poids": 0.3, "src": "S p.312", "txt": "part en arrière de l'humérus"},
+    {"t": "cote", "avec": "Scapular spinal part of deltoid", "k": "med+ant", "d": 36, "ou": {"soi": [0.1, 0.34]}, "poids": 0.3, "src": "S p.312", "txt": "à la face profonde du bord postérieur du deltoïde, avant de le contourner"},
+    {"t": "sur", "avec": ["Clavicular part of deltoid", "Acromial part of deltoid", "Scapular spinal part of deltoid"], "k": "post+lat", "d": 60, "ou": {"soi": [0.5, 1]}, "poids": 0.3, "src": "S p.312", "txt": "se ramifie à la surface du deltoïde, sous la peau du moignon de l'épaule"},
+    {"t": "longe", "avec": ["Clavicular part of deltoid", "Acromial part of deltoid", "Scapular spinal part of deltoid"], "d": 7, "ou": {"soi": [0.35, 1]}, "poids": 0.3, "src": "S p.312", "txt": "appliqué sur le deltoïde"}
+  ]
+},
+"Medial brachial cutaneous nerve": {
+  "origine": [{"a": "Medial cord of brachial plexus", "pres": {"xyz": [114, 1384.5, -8]}, "src": "S p.306"}],
+  "fin": [{"a": ["Brachial fascia"], "src": "S p.306"}],
+  "regles": [
+    {"t": "cote", "avec": "Axillary artery", "k": "med+ant", "d": 12, "ou": {"niv": "Axillary artery"}, "poids": 3, "src": "S p.306 / A Gray", "txt": "médial à l'artère axillaire, entre elle et la veine (placée en avant dans le modèle)"},
+    {"t": "entre", "avec": ["Axillary artery", "Axillary vein"], "d": 12, "ou": {"soi": [0.08, 0.22]}, "src": "A Gray", "txt": "entre l'artère et la veine axillaires"},
+    {"t": "cote", "avec": "Brachial artery", "k": "med+ant", "d": 14, "ou": ["Humerus", 0.16, 0.36], "src": "S p.306", "txt": "du côté médial de l'artère brachiale"},
+    {"t": "cote", "avec": "Humerus", "k": "med", "d": 34, "ou": ["Humerus", 0.2, 0.65], "src": "S p.306", "txt": "à la face médiale du bras"},
+    {"t": "longe", "avec": "Brachial fascia", "d": 4, "ou": ["Humerus", 0.33, 0.65], "src": "S p.306", "txt": "devient sous-cutané : au contact du fascia du bras"}
+  ]
+},
+"Inferior lateral brachial cutaneous nerve": {
+  "origine": [{"a": "Radial nerve", "src": "S2 p.541 / S2 p.537"}],
+  "fin": [{"a": ["Brachial fascia"], "src": "S2 p.535"}],
+  "regles": [
+    {"t": "cote", "avec": "Humerus", "k": "lat", "d": 30, "src": "S2 p.541", "txt": "naît à la sortie du sillon, du côté latéral de l'humérus"},
+    {"t": "longe", "avec": "Lateral intermuscular septum of arm", "d": 8, "src": "A Gray", "txt": "le long du septum intermusculaire latéral"},
+    {"t": "longe", "avec": "Brachial fascia", "d": 4, "ou": {"soi": [0.6, 1]}, "src": "S2 p.535", "txt": "devient sous-cutané à la face latérale du bras"}
+  ]
+},
+"Posterior antebrachial cutaneous nerve": {
+  "origine": [{"a": "Radial nerve", "pres": {"xyz": [214, 1231, -43]}, "src": "S2 p.541 / R p.25"}],
+  "fin": [{"a": ["Antebrachial fascia"], "src": "R p.41"}],
+  "traverse": ["Lateral head of triceps brachii"],
+  "regles": [
+    {"t": "cote", "avec": "Lateral intermuscular septum of arm", "k": "post", "d": 10, "ou": ["Humerus", 0.58, 0.77], "poids": 10, "src": "S2 p.541", "txt": "derrière le septum intermusculaire latéral"},
+    {"t": "longe", "avec": "Lateral head of triceps brachii", "d": 8, "ou": ["Humerus", 0.55, 0.8], "src": "A Gray", "txt": "le long du chef latéral du triceps, qu'il perfore"},
+    {"t": "passe", "d": 20, "par": {"xyz": [251, 1112, -50]}, "src": "A Gray", "txt": "passe derrière l'épicondyle latéral"},
+    {"t": "cote", "avec": "Humerus", "k": "lat+post", "d": 14, "ou": ["Humerus", 0.86, 0.98], "poids": 8, "src": "A Gray", "txt": "à la face postéro-latérale du coude"},
+    {"t": "cote", "avec": ["Extensor digitorum", "Extensor carpi radialis brevis", "Extensor digiti minimi"], "k": "post", "d": 8, "ou": ["Ulna", 0.15, 0.9], "src": "R p.41", "txt": "à la face postérieure de l'avant-bras, sur les extenseurs"},
+    {"t": "longe", "avec": "Antebrachial fascia", "d": 4, "ou": ["Ulna", 0.12, 0.9], "src": "R p.41", "txt": "sous-cutané : au contact du fascia de l'avant-bras"}
+  ]
+},
+"Muscular branches of radial nerve": {
+  "origine": [{"a": "Radial nerve", "src": "S p.313"}],
+  "fin": [{"a": ["Lateral head of triceps brachii", "Medial head of triceps brachii"], "src": "S p.313"}, {"a": ["Brachioradialis", "Extensor carpi radialis longus"], "src": "R p.25"}, {"a": ["Anconeus"], "src": "S p.313"}],
+  "traverse": ["*"],
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": ["Lateral head of triceps brachii", "Medial head of triceps brachii", "Brachioradialis", "Extensor carpi radialis longus", "Anconeus", "Long head of triceps brachii", "Brachialis"], "d": 3, "toutes": true, "src": "S p.313 / R p.25", "txt": "rameaux au contact des muscles innervés : triceps, anconé, brachio-radial, long extenseur radial du carpe"}
+  ]
+},
+"Lateral cord of brachial plexus": {
+  "origine": [{"a": ["Anterior division of superior trunk of brachial plexus"], "src": "S2 p.531"}],
+  "fin": [{"a": "Median nerve", "src": "S p.308"}, {"a": "Musculocutaneous nerve", "src": "S p.307"}],
+  "suite": ["Musculocutaneous nerve"],
+  "regles": [
+    {"t": "cote", "avec": "Axillary artery", "k": "post", "d": 11, "ou": {"soi": [0, 0.4]}, "poids": 0.6, "src": "A Gray", "txt": "d'abord derrière et au-dessus de l'artère axillaire"},
+    {"t": "cote", "avec": "Axillary artery", "k": "lat+sup", "d": 8, "ou": {"soi": [0.48, 1]}, "poids": 3, "src": "S p.307 / A Gray", "txt": "puis latéral à l'artère axillaire"},
+    {"t": "cote", "avec": ["Axillary artery", "Brachial artery"], "k": "lat+ant", "d": 7, "ou": {"soi": [0.6, 1]}, "poids": 0.3, "src": "S p.307 (« au devant de l'artère axillaire et l'entoure en M »)", "txt": "se divise sur le côté latéral de l'artère"}
+  ],
+  "calibre": null,
+  "fige": "tube dessiné sur son trajet dans outils/ajouts/membres.json"
+},
+"Medial cord of brachial plexus": {
+  "origine": [{"a": "Anterior division of inferior trunk of brachial plexus", "src": "S2 p.531"}],
+  "fin": [{"a": "Ulnar nerve", "src": "S p.307"}, {"a": "Median nerve", "src": "S p.308"}],
+  "detache": ["Ulnar nerve"],
+  "suite": ["Ulnar nerve"],
+  "regles": [
+    {"t": "cote", "avec": "Axillary artery", "k": "post+inf", "d": 11, "ou": {"soi": [0, 0.12]}, "src": "A Gray", "txt": "passe d'abord derrière et sous l'artère axillaire"},
+    {"t": "cote", "avec": "Axillary artery", "k": "med+inf", "d": 6, "ou": {"soi": [0.22, 0.58]}, "src": "S p.307 / A Gray", "txt": "puis médial à l'artère axillaire"},
+    {"t": "entre", "avec": ["Axillary artery", "Axillary vein"], "d": 10, "ou": {"soi": [0.25, 0.75]}, "src": "A Gray", "txt": "entre l'artère et la veine axillaires"},
+    {"t": "cote", "avec": ["Axillary artery", "Brachial artery"], "k": "ant+lat", "d": 7, "ou": {"dela": {"xyz": [0, 1364, 0]}, "vers": "inf"}, "poids": 5, "toutes": true, "src": "S p.307 / S p.308", "txt": "sa racine du nerf médian croise l'artère par devant (branche médiale du M)"}
+  ],
+  "calibre": null,
+  "fige": "tube dessiné sur son trajet dans outils/ajouts/membres.json"
+},
+"Posterior cord of brachial plexus": {
+  "origine": [{"a": ["Posterior division of superior trunk of brachial plexus", "Posterior division of middle trunk of brachial plexus"], "src": "S2 p.531"}],
+  "fin": [{"a": "Radial nerve", "src": "S p.313"}, {"a": "Axillary nerve", "src": "S p.312"}],
+  "regles": [
+    {"t": "cote", "avec": "Axillary artery", "k": "post", "d": 10, "ou": {"soi": [0.5, 1]}, "poids": 4, "src": "S p.307", "txt": "longe l'artère axillaire par l'arrière"},
+    {"t": "cote", "avec": "Subscapularis", "k": "ant+med", "d": 30, "ou": {"soi": [0.05, 1]}, "poids": 0.5, "src": "A Gray", "txt": "devant le subscapulaire"}
+  ],
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS) : le déplacer le froisserait",
+  "calibre": null
+},
+"Anterior division of superior trunk of brachial plexus": {
+  "origine": [{"a": "Superior trunk of brachial plexus", "src": "S2 p.531"}],
+  "fin": [{"a": "Lateral cord of brachial plexus", "src": "S2 p.531"}],
+  "regles": [
+    {"t": "cote", "avec": "Clavicle", "k": "med+post", "d": 14, "ou": {"soi": [0, 0.4]}, "poids": 0.15, "src": "S2 p.531 / A Gray", "txt": "arrive derrière la clavicule"},
+    {"t": "cote", "avec": "Clavicle", "k": "inf", "d": 18, "ou": {"soi": [0.7, 1]}, "poids": 0.15, "src": "S2 p.531 / A Gray", "txt": "en ressort par-dessous, dans le creux axillaire"},
+    {"t": "cote", "avec": "First rib", "k": "lat", "d": 55, "poids": 0.1, "src": "S2 p.531", "txt": "latéral à la première côte, dans le défilé costo-claviculaire"},
+    {"t": "cote", "avec": ["Axillary artery", "Left subclavian artery", "Right subclavian artery"], "k": "post+sup", "d": 24, "ou": {"soi": [0, 0.5]}, "poids": 0.15, "src": "A Gray", "txt": "derrière et au-dessus de l'artère"}
+  ],
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS) : le déplacer le froisserait",
+  "calibre": null
+},
+"Posterior division of superior trunk of brachial plexus": {
+  "origine": [{"a": "Superior trunk of brachial plexus", "src": "S2 p.531"}],
+  "fin": [{"a": "Posterior cord of brachial plexus", "src": "S2 p.531"}],
+  "regles": [
+    {"t": "cote", "avec": "Clavicle", "k": "med+post", "d": 14, "ou": {"soi": [0, 0.4]}, "poids": 0.15, "src": "S2 p.531 / A Gray", "txt": "arrive derrière la clavicule"},
+    {"t": "cote", "avec": "Clavicle", "k": "inf", "d": 18, "ou": {"soi": [0.7, 1]}, "poids": 0.15, "src": "S2 p.531 / A Gray", "txt": "en ressort par-dessous, dans le creux axillaire"},
+    {"t": "cote", "avec": "First rib", "k": "lat", "d": 55, "poids": 0.1, "src": "S2 p.531", "txt": "latéral à la première côte, dans le défilé costo-claviculaire"},
+    {"t": "cote", "avec": ["Axillary artery", "Left subclavian artery", "Right subclavian artery"], "k": "post+sup", "d": 24, "ou": {"soi": [0, 0.5]}, "poids": 0.15, "src": "A Gray", "txt": "derrière et au-dessus de l'artère"}
+  ],
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS) : le déplacer le froisserait",
+  "calibre": null
+},
+"Anterior division of middle trunk of brachial plexus": {
+  "origine": [{"a": "Middle trunk of brachial plexus", "src": "S2 p.531"}],
+  "fin": [{"a": "Lateral cord of brachial plexus", "src": "S2 p.531"}],
+  "regles": [
+    {"t": "cote", "avec": "Clavicle", "k": "med+post", "d": 14, "ou": {"soi": [0, 0.4]}, "poids": 0.15, "src": "S2 p.531 / A Gray", "txt": "arrive derrière la clavicule"},
+    {"t": "cote", "avec": "Clavicle", "k": "inf", "d": 18, "ou": {"soi": [0.7, 1]}, "poids": 0.15, "src": "S2 p.531 / A Gray", "txt": "en ressort par-dessous, dans le creux axillaire"},
+    {"t": "cote", "avec": "First rib", "k": "lat", "d": 55, "poids": 0.1, "src": "S2 p.531", "txt": "latéral à la première côte, dans le défilé costo-claviculaire"},
+    {"t": "cote", "avec": ["Axillary artery", "Left subclavian artery", "Right subclavian artery"], "k": "post+sup", "d": 24, "ou": {"soi": [0, 0.5]}, "poids": 0.15, "src": "A Gray", "txt": "derrière et au-dessus de l'artère"}
+  ],
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS) : le déplacer le froisserait",
+  "calibre": null
+},
+"Posterior division of middle trunk of brachial plexus": {
+  "origine": [{"a": "Middle trunk of brachial plexus", "src": "S2 p.531"}],
+  "fin": [{"a": "Posterior cord of brachial plexus", "src": "S2 p.531"}],
+  "regles": [
+    {"t": "cote", "avec": "Clavicle", "k": "med+post", "d": 14, "ou": {"soi": [0, 0.4]}, "poids": 0.15, "src": "S2 p.531 / A Gray", "txt": "arrive derrière la clavicule"},
+    {"t": "cote", "avec": "Clavicle", "k": "inf", "d": 18, "ou": {"soi": [0.7, 1]}, "poids": 0.15, "src": "S2 p.531 / A Gray", "txt": "en ressort par-dessous, dans le creux axillaire"},
+    {"t": "cote", "avec": "First rib", "k": "lat", "d": 55, "poids": 0.1, "src": "S2 p.531", "txt": "latéral à la première côte, dans le défilé costo-claviculaire"},
+    {"t": "cote", "avec": ["Axillary artery", "Left subclavian artery", "Right subclavian artery"], "k": "post+sup", "d": 24, "ou": {"soi": [0, 0.5]}, "poids": 0.15, "src": "A Gray", "txt": "derrière et au-dessus de l'artère"}
+  ],
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS) : le déplacer le froisserait",
+  "calibre": null
+},
+"Anterior division of inferior trunk of brachial plexus": {
+  "origine": [{"a": "Inferior trunk of brachial plexus", "src": "S2 p.531"}, {"a": "Medial cord of brachial plexus", "pres": {"xyz": [102, 1398.9, -9]}, "src": "S2 p.531 (bout distal : se prolonge par le faisceau médial)"}],
+  "fin": [{"a": "Medial cord of brachial plexus", "src": "S2 p.531"}],
+  "detache": ["Ulnar nerve", "Medial brachial cutaneous nerve", "Medial pectoral nerve", "Medial antebrachial cutaneous nerve"],
+  "regles": [
+    {"t": "cote", "avec": "Clavicle", "k": "med+post", "d": 14, "ou": {"soi": [0, 0.4]}, "poids": 0.15, "src": "S2 p.531 / A Gray", "txt": "arrive derrière la clavicule"},
+    {"t": "cote", "avec": "Clavicle", "k": "inf", "d": 18, "ou": {"soi": [0.7, 1]}, "poids": 0.15, "src": "S2 p.531 / A Gray", "txt": "en ressort par-dessous, dans le creux axillaire"},
+    {"t": "cote", "avec": "First rib", "k": "lat", "d": 55, "poids": 0.1, "src": "S2 p.531", "txt": "latéral à la première côte, dans le défilé costo-claviculaire"},
+    {"t": "cote", "avec": ["Axillary artery", "Left subclavian artery", "Right subclavian artery"], "k": "post+sup", "d": 24, "ou": {"soi": [0, 0.5]}, "poids": 0.15, "src": "A Gray", "txt": "derrière et au-dessus de l'artère"}
+  ],
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS) : le déplacer le froisserait",
+  "calibre": null
+},
+"Posterior division of inferior trunk of brachial plexus": {
+  "origine": [{"a": "Inferior trunk of brachial plexus", "src": "S2 p.531"}, {"a": "Posterior cord of brachial plexus", "src": "S2 p.531 (bout distal : s'unit au faisceau postérieur, pas au latéral)"}],
+  "fin": [{"a": "Posterior cord of brachial plexus", "src": "S2 p.531"}],
+  "detache": ["Lateral cord of brachial plexus"],
+  "regles": [
+    {"t": "cote", "avec": "Clavicle", "k": "med+post", "d": 14, "ou": {"soi": [0, 0.4]}, "poids": 0.15, "src": "S2 p.531 / A Gray", "txt": "arrive derrière la clavicule"},
+    {"t": "cote", "avec": "Clavicle", "k": "inf", "d": 18, "ou": {"soi": [0.7, 1]}, "poids": 0.15, "src": "S2 p.531 / A Gray", "txt": "en ressort par-dessous, dans le creux axillaire"},
+    {"t": "cote", "avec": "First rib", "k": "lat", "d": 55, "poids": 0.1, "src": "S2 p.531", "txt": "latéral à la première côte, dans le défilé costo-claviculaire"},
+    {"t": "cote", "avec": ["Axillary artery", "Left subclavian artery", "Right subclavian artery"], "k": "post+sup", "d": 24, "ou": {"soi": [0, 0.5]}, "poids": 0.15, "src": "A Gray", "txt": "derrière et au-dessus de l'artère"}
+  ],
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS) : le déplacer le froisserait",
+  "calibre": null
+},
+"Superior trunk of brachial plexus": {
+  "origine": [{"a": "Roots of brachial plexus", "src": "S2 p.531 (C5 et C6)"}],
+  "fin": [{"a": "Anterior division of superior trunk of brachial plexus", "src": "S2 p.531"}, {"a": "Posterior division of superior trunk of brachial plexus", "src": "S2 p.531"}],
+  "detache": ["Posterior division of middle trunk of brachial plexus"],
+  "regles": [
+    {"t": "cote", "avec": "Scalenus medius", "k": "lat", "d": 45, "src": "S p.305 / S2 p.531", "txt": "sort du défilé des scalènes, latéral au scalène moyen"},
+    {"t": "cote", "avec": ["Left subclavian artery", "Right subclavian artery"], "k": "sup+post", "d": 32, "src": "A Gray", "txt": "au-dessus et en arrière de l'artère subclavière"},
+    {"t": "cote", "avec": "Middle trunk of brachial plexus", "k": "sup+ant", "d": 16, "ou": {"soi": [0, 0.75]}, "src": "S2 p.531", "txt": "au-dessus du tronc moyen"}
+  ],
+  "calibre": null,
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS) : le déplacer le froisserait"
+},
+"Middle trunk of brachial plexus": {
+  "origine": [{"a": "Roots of brachial plexus", "src": "S2 p.531 (C7)"}],
+  "fin": [{"a": "Anterior division of middle trunk of brachial plexus", "src": "S2 p.531"}, {"a": "Posterior division of middle trunk of brachial plexus", "src": "S2 p.531"}],
+  "detache": ["Superior trunk of brachial plexus", "Anterior division of middle trunk of brachial plexus"],
+  "regles": [
+    {"t": "cote", "avec": "Scalenus medius", "k": "lat", "d": 45, "ou": {"soi": [0.12, 1]}, "src": "S p.305 / S2 p.531", "txt": "sort du défilé des scalènes, latéral au scalène moyen"},
+    {"t": "cote", "avec": ["Left subclavian artery", "Right subclavian artery"], "k": "sup+post", "d": 30, "src": "A Gray", "txt": "au-dessus et en arrière de l'artère subclavière"},
+    {"t": "cote", "avec": "Inferior trunk of brachial plexus", "k": "sup+post", "d": 16, "ou": {"soi": [0, 0.7]}, "src": "S2 p.531", "txt": "au-dessus du tronc inférieur"}
+  ],
+  "calibre": null,
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS) : le déplacer le froisserait"
+},
+"Inferior trunk of brachial plexus": {
+  "origine": [{"a": "Roots of brachial plexus", "src": "S2 p.531 (C8 et T1)"}],
+  "fin": [{"a": "Anterior division of inferior trunk of brachial plexus", "src": "S2 p.531"}, {"a": "Posterior division of inferior trunk of brachial plexus", "src": "S2 p.531"}],
+  "detache": ["Anterior division of middle trunk of brachial plexus"],
+  "regles": [
+    {"t": "cote", "avec": ["Left subclavian artery", "Right subclavian artery"], "k": "post+sup", "d": 16, "src": "A Gray", "txt": "derrière l'artère subclavière"},
+    {"t": "cote", "avec": "First rib", "k": "sup+lat", "d": 11, "ou": {"soi": [0, 0.6]}, "src": "A Gray", "txt": "sur la première côte"},
+    {"t": "cote", "avec": "Scalenus medius", "k": "lat", "d": 40, "src": "S p.305 / S2 p.531", "txt": "sort du défilé des scalènes, latéral au scalène moyen"}
+  ],
+  "calibre": null,
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS) : le déplacer le froisserait"
+},
+"Roots of brachial plexus": {
+  "origine": [{"par": {"xyz": [14, 1434, -35]}, "d": 4, "src": "S2 p.531 (T1, sous T1)"}, {"par": {"xyz": [26.3, 1471, -19]}, "d": 3, "src": "S2 p.531 (C6)"}],
+  "fin": [{"a": "Superior trunk of brachial plexus", "src": "S2 p.531"}, {"a": "Middle trunk of brachial plexus", "src": "S2 p.531"}, {"a": "Inferior trunk of brachial plexus", "src": "S2 p.531"}],
+  "limites": {"pli": "éventail de cinq racines : le plus long chemin mesuré remonte d'une racine à l'autre, le coude n'existe sur aucune"},
+  "regles": [
+    {"t": "passe", "d": 5, "par": {"xyz": [17.3, 1498, -13]}, "toutes": true, "src": "S2 p.531", "txt": "C5 sort entre C4 et C5"},
+    {"t": "passe", "d": 5, "par": {"xyz": [19.4, 1452, -24]}, "toutes": true, "src": "S2 p.531", "txt": "C7 sort entre C6 et C7"},
+    {"t": "passe", "d": 5, "par": {"xyz": [18, 1446, -27]}, "toutes": true, "src": "S2 p.531", "txt": "C8 sort entre C7 et T1"},
+    {"t": "cote", "avec": "Scalenus anterior", "k": "post+lat", "d": 32, "ou": {"dela": {"xyz": [33, 1450, -15]}, "vers": "lat"}, "toutes": true, "src": "S p.305", "txt": "derrière le scalène antérieur"},
+    {"t": "passe", "d": 4, "par": {"xyz": [36, 1466, -1]}, "toutes": true, "poids": 8, "src": "S p.305 / A Gray", "txt": "C5-C6 passent entre le scalène antérieur et le scalène moyen"},
+    {"t": "passe", "d": 4, "par": {"xyz": [37, 1457, -2]}, "toutes": true, "poids": 8, "src": "S p.305 / A Gray", "txt": "C5-C6 (et la branche de C6) entre les scalènes"},
+    {"t": "passe", "d": 4, "ou": {"dela": {"xyz": [0, 1452.5, 0]}, "vers": "sup"}, "par": {"xyz": [44, 1456, -3]}, "toutes": true, "poids": 20, "src": "S p.305 / A Gray", "txt": "C5-C6 sortent du défilé au-dessus de C7"},
+    {"t": "passe", "d": 4, "ou": [{"dela": {"xyz": [0, 1452, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 1443.5, 0]}, "vers": "sup"}], "par": {"xyz": [35, 1448.5, -10]}, "toutes": true, "poids": 20, "src": "S p.305 / A Gray", "txt": "C7 aborde le défilé des scalènes"},
+    {"t": "passe", "d": 4, "ou": [{"dela": {"xyz": [0, 1452, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 1443.5, 0]}, "vers": "sup"}], "par": {"xyz": [40.5, 1447, -1.5]}, "toutes": true, "poids": 30, "src": "S p.305 / A Gray", "txt": "C7 passe entre le scalène antérieur et le scalène moyen"},
+    {"t": "passe", "d": 4, "ou": [{"dela": {"xyz": [0, 1452, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 1441.5, 0]}, "vers": "sup"}], "par": {"xyz": [48, 1444, -6]}, "toutes": true, "poids": 20, "src": "S p.305 / A Gray", "txt": "C7 sort du défilé en dehors du scalène moyen"},
+    {"t": "passe", "d": 4, "ou": {"dela": {"xyz": [0, 1441.5, 0]}, "vers": "inf"}, "par": {"xyz": [37, 1440, -11]}, "toutes": true, "poids": 15, "src": "S p.305 / A Gray", "txt": "C8 et T1 abordent le défilé des scalènes"},
+    {"t": "passe", "d": 4, "ou": {"dela": {"xyz": [0, 1441, 0]}, "vers": "inf"}, "par": {"xyz": [42.5, 1438, -1.5]}, "toutes": true, "poids": 20, "src": "S p.305 / A Gray", "txt": "C8 et T1 passent entre le scalène antérieur et le scalène moyen"},
+    {"t": "passe", "d": 4, "ou": {"dela": {"xyz": [0, 1437, 0]}, "vers": "inf"}, "par": {"xyz": [49, 1435, -7]}, "toutes": true, "poids": 15, "src": "S p.305 / A Gray", "txt": "C8 et T1 s'unissent en avant et en dehors du scalène moyen"},
+    {"t": "sur", "avec": "First rib", "k": "sup", "d": 25, "ou": [{"dela": {"xyz": [26, 1450, -15]}, "vers": "lat"}, {"dela": {"xyz": [0, 1440, 0]}, "vers": "inf"}], "toutes": true, "src": "A Gray", "txt": "C8 et T1 passent au-dessus de la première côte"},
+    {"t": "longe", "avec": ["Vertebra C5", "Vertebra C6", "Vertebra C7", "Vertebra T1", "Vertebra T2", "First rib"], "d": 14, "ou": {"dela": {"xyz": [26, 1450, -15]}, "vers": "med"}, "toutes": true, "src": "S2 p.531", "txt": "sortent des foramens intervertébraux, contre la colonne"}
+  ],
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS) : le déplacer le froisserait",
+  "calibre": null
+},
+"Dorsal scapular nerve": {
+  "origine": [{"a": "Roots of brachial plexus", "src": "S p.306 / R p.23"}],
+  "fin": [{"a": ["Rhomboid major"], "src": "S p.306"}],
+  "traverse": ["Scalenus medius"],
+  "regles": [
+    {"t": "dans", "avec": "Scalenus medius", "ou": {"soi": [0, 0.22]}, "min": 0.15, "src": "R p.23", "txt": "traverse le scalène moyen"},
+    {"t": "cote", "avec": "Levator scapulae", "k": "ant+med", "d": 14, "ou": {"soi": [0.12, 0.5]}, "src": "R p.23", "txt": "à la face profonde de l'élévateur de la scapula"},
+    {"t": "sous", "avec": ["Rhomboid minor", "Rhomboid major"], "k": "post", "d": 25, "ou": {"soi": [0.62, 1]}, "src": "R p.23", "txt": "à la face profonde des rhomboïdes"},
+    {"t": "cote", "avec": "Scapula", "k": "med", "d": 14, "ou": {"soi": [0.6, 1]}, "src": "S p.306", "txt": "le long du bord médial de la scapula"}
+  ]
+},
+"Long thoracic nerve": {
+  "origine": [{"a": "Roots of brachial plexus", "src": "S p.306 / R p.23"}, {"a": "Roots of brachial plexus", "src": "A Gray (racine C7)"}],
+  "fin": [{"a": ["Serratus anterior"], "src": "S p.306"}],
+  "traverse": ["Scalenus medius"],
+  "regles": [
+    {"t": "passe", "d": 4, "par": {"xyz": [35.5, 1465, -14]}, "toutes": true, "poids": 12, "src": "A Gray", "txt": "ses racines supérieures traversent le scalène moyen"},
+    {"t": "cote", "avec": ["Superior trunk of brachial plexus", "Middle trunk of brachial plexus"], "k": "post+med", "d": 40, "ou": [{"dela": {"xyz": [0, 1461, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 1424, 0]}, "vers": "sup"}], "toutes": true, "src": "A Gray", "txt": "descend derrière les troncs du plexus"},
+    {"t": "cote", "avec": ["Axillary artery", "Left subclavian artery", "Right subclavian artery"], "k": "post+med", "d": 45, "ou": {"niv": "Axillary artery"}, "toutes": true, "poids": 5, "src": "A Gray", "txt": "passe derrière l'artère axillaire"},
+    {"t": "longe", "avec": "Serratus anterior", "d": 4, "ou": {"niv": "Serratus anterior", "m": 0}, "toutes": true, "min": 0.8, "src": "S p.306 / R p.23", "txt": "court sur le muscle dentelé antérieur"},
+    {"t": "cote", "avec": "Serratus anterior", "k": "lat", "d": 6, "ou": ["Humerus", 0.15, 0.7], "poids": 4, "toutes": true, "src": "S p.306", "txt": "à sa face superficielle, sur la paroi latérale du thorax"}
+  ]
+},
+"Suprascapular nerve": {
+  "origine": [{"a": "Superior trunk of brachial plexus", "src": "S2 p.531 / A Gray"}],
+  "fin": [{"a": ["Supraspinatus"], "src": "S p.306"}, {"a": ["Infraspinatus"], "src": "S p.306"}],
+  "traverse": ["Supraspinatus", "Infraspinatus"],
+  "pli": 80,
+  "limites": {"pli": "virage réel : le nerf contourne le bord latéral de l'épine de la scapula (incisure spino-glénoïdienne) et revient vers le bord médial dans la fosse infra-épineuse"},
+  "regles": [
+    {"t": "cote", "avec": "Middle trunk of brachial plexus", "k": "lat+sup", "d": 12, "ou": {"soi": [0.05, 0.16]}, "poids": 3, "src": "S2 p.531 / A Gray", "txt": "au-dessus et latéral au tronc moyen"},
+    {"t": "cote", "avec": "Omohyoid", "k": "inf", "d": 10, "ou": {"soi": [0.32, 0.43]}, "poids": 3, "src": "A Gray", "txt": "gagne l'incisure scapulaire sous le ventre inférieur de l'omo-hyoïdien"},
+    {"t": "cote", "avec": "Ascending part of trapezius", "k": "inf", "d": 32, "ou": {"soi": [0.17, 0.45]}, "poids": 3, "src": "A Gray", "txt": "à la face profonde du faisceau supérieur du trapèze (le modèle le nomme « Ascending part » : noms des faisceaux supérieur et inférieur intervertis)"},
+    {"t": "passe", "d": 7, "par": {"centre": "Superior transverse scapular ligament"}, "src": "S p.306 / R p.23", "txt": "passe dans l'incisure scapulaire"},
+    {"t": "cote", "avec": "Superior transverse scapular ligament", "k": "inf", "d": 7, "ou": {"pres": "Superior transverse scapular ligament", "d": 5}, "src": "R p.23 / S2 p.533", "txt": "en dessous du ligament transverse supérieur de la scapula"},
+    {"t": "longe", "avec": "Scapula", "d": 6, "ou": {"soi": [0.48, 1]}, "src": "S p.306", "txt": "contre l'os dans les fosses supra- et infra-épineuse"},
+    {"t": "cote", "avec": "Supraspinatus", "k": "ant+inf", "d": 16, "ou": {"soi": [0.46, 0.6]}, "src": "S p.306", "txt": "dans la fosse supra-épineuse, à la face profonde du supra-épineux"},
+    {"t": "passe", "d": 14, "par": {"centre": "Inferior transverse scapular ligament"}, "src": "A Gray", "txt": "contourne l'épine de la scapula par l'incisure spino-glénoïdienne"},
+    {"t": "sous", "avec": "Infraspinatus", "k": "post", "d": 40, "ou": {"soi": [0.72, 1]}, "src": "S p.306", "txt": "dans la fosse infra-épineuse, à la face profonde de l'infra-épineux"}
+  ]
+},
+"Subclavian nerve": {
+  "origine": [{"a": "Superior trunk of brachial plexus", "src": "S2 p.531 (C5-C6)"}],
+  "fin": [{"a": ["Subclavius"], "src": "S p.306"}],
+  "regles": [
+    {"t": "cote", "avec": "Scalenus anterior", "k": "lat+post", "d": 22, "ou": {"soi": [0, 0.32]}, "src": "A Gray", "txt": "descend devant le plexus, latéral au scalène antérieur"},
+    {"t": "cote", "avec": ["Middle trunk of brachial plexus", "Inferior trunk of brachial plexus"], "k": "ant", "d": 30, "ou": {"soi": [0.15, 0.5]}, "src": "A Gray", "txt": "en avant des troncs du plexus"},
+    {"t": "passe", "d": 3.5, "par": {"xyz": [51.5, 1439, 1.5]}, "poids": 40, "src": "A Gray", "txt": "descend devant le tronc supérieur, en dehors du scalène antérieur"},
+    {"t": "passe", "d": 3.5, "par": {"xyz": [53, 1434, 6.5]}, "poids": 40, "src": "A Gray", "txt": "passe devant l'artère suprascapulaire"},
+    {"t": "passe", "d": 3.5, "par": {"xyz": [56, 1420, 7.4]}, "poids": 40, "src": "A Gray", "txt": "entre l'artère et la veine subclavières"},
+    {"t": "passe", "d": 3.5, "par": {"xyz": [58, 1412, 7.5]}, "poids": 40, "src": "A Gray", "txt": "derrière la veine subclavière, vers le muscle subclavier"},
+    {"t": "cote", "avec": ["Left subclavian artery", "Right subclavian artery"], "k": "ant", "d": 12, "ou": {"soi": [0.42, 0.62]}, "poids": 10, "src": "A Gray", "txt": "croise l'artère subclavière par devant"},
+    {"t": "passe", "d": 5, "par": {"xyz": [54.5, 1427, 7.3]}, "poids": 40, "src": "A Gray", "txt": "devant l'artère subclavière, latéral au scalène antérieur"},
+    {"t": "cote", "avec": "Clavicle", "k": "post+med", "d": 25, "ou": {"soi": [0.6, 0.9]}, "src": "S p.306", "txt": "derrière la clavicule, jusqu'au muscle subclavier"}
+  ]
+},
+"Lateral pectoral nerve": {
+  "origine": [{"a": "Lateral cord of brachial plexus", "src": "S p.306 / R p.23"}],
+  "fin": [{"a": ["Clavicular head of pectoralis major"], "src": "S p.306"}, {"a": ["Sternocostal head of pectoralis major"], "src": "S p.306"}],
+  "pli": 70,
+  "regles": [
+    {"t": "cote", "avec": ["Axillary artery"], "k": "ant", "d": 10, "ou": {"soi": [0.05, 0.11]}, "poids": 5, "src": "A Gray", "txt": "croise l'artère axillaire par devant"},
+    {"t": "cote", "avec": "Pectoralis minor", "k": "med+sup", "d": 12, "ou": {"soi": [0.05, 0.2]}, "src": "A Gray", "txt": "au bord supéro-médial du petit pectoral"},
+    {"t": "sous", "avec": ["Clavicular head of pectoralis major", "Sternocostal head of pectoralis major"], "k": "ant", "d": 30, "ou": {"soi": [0.2, 1]}, "src": "S p.306", "txt": "à la face profonde du grand pectoral"},
+    {"t": "longe", "avec": ["Clavicular head of pectoralis major", "Sternocostal head of pectoralis major"], "d": 5, "ou": {"soi": [0.25, 1]}, "src": "S p.306", "txt": "contre le grand pectoral"}
+  ]
+},
+"Medial pectoral nerve": {
+  "origine": [{"a": "Medial cord of brachial plexus", "pres": {"xyz": [116, 1385, -7]}, "src": "S p.306 / R p.23"}],
+  "fin": [{"a": ["Sternocostal head of pectoralis major"], "src": "S p.306"}, {"a": ["Pectoralis minor"], "src": "S2 p.533"}],
+  "traverse": ["Pectoralis minor"],
+  "pli": 70,
+  "regles": [
+    {"t": "entre", "avec": ["Axillary artery", "Axillary vein"], "d": 14, "ou": {"soi": [0, 0.08]}, "src": "A Gray", "txt": "passe entre l'artère et la veine axillaires"},
+    {"t": "passe", "d": 4, "ou": {"soi": [0.0, 0.1]}, "par": {"xyz": [120, 1386.3, -6.2]}, "poids": 40, "src": "A Gray", "txt": "entre l'artère et la veine axillaires"},
+    {"t": "passe", "d": 4, "ou": {"soi": [0.05, 0.15]}, "par": {"xyz": [122, 1386, -2]}, "poids": 40, "src": "A Gray", "txt": "contourne le bord latéral de la veine"},
+    {"t": "passe", "d": 4, "ou": {"soi": [0.11, 0.21]}, "par": {"xyz": [121.5, 1384, 3]}, "poids": 40, "src": "A Gray", "txt": "en avant de la veine"},
+    {"t": "passe", "d": 4, "ou": {"soi": [0.17, 0.27]}, "par": {"xyz": [121, 1380.5, 7]}, "poids": 40, "src": "A Gray", "txt": "arrive derrière le petit pectoral"},
+    {"t": "passe", "d": 4, "ou": {"soi": [0.25, 0.35]}, "par": {"xyz": [119.5, 1376, 12]}, "poids": 40, "src": "S2 p.533", "txt": "traverse le petit pectoral"},
+    {"t": "passe", "d": 5, "par": {"xyz": [105, 1354, 31]}, "poids": 30, "toutes": true, "src": "S2 p.533", "txt": "donne ses rameaux à la face profonde du grand pectoral"},
+    {"t": "passe", "d": 5, "par": {"xyz": [103.5, 1345, 41]}, "poids": 30, "toutes": true, "src": "S2 p.533", "txt": "finit à la face profonde du grand pectoral"},
+    {"t": "sous", "avec": ["Sternocostal head of pectoralis major", "Clavicular head of pectoralis major"], "k": "ant", "d": 40, "ou": {"soi": [0.45, 1]}, "src": "S p.306", "txt": "à la face profonde du grand pectoral"},
+    {"t": "dans", "avec": "Pectoralis minor", "toutes": true, "src": "S2 p.533", "txt": "traverse le petit pectoral"}
+  ]
+},
+"Superior subscapular nerve": {
+  "origine": [{"a": "Posterior cord of brachial plexus", "src": "S p.306 / R p.23"}],
+  "fin": [{"a": "Subscapularis", "src": "S p.306"}],
+  "traverse": ["Subscapularis"],
+  "regles": [
+    {"t": "cote", "avec": "Scapula", "k": "ant+med", "d": 14, "ou": {"soi": [0.3, 1]}, "src": "S p.306", "txt": "à la face antérieure de la scapula"},
+    {"t": "longe", "avec": "Subscapularis", "d": 4, "src": "S p.306", "txt": "court sur le subscapulaire, qu'il innerve"}
+  ]
+},
+"Inferior subscapular nerve": {
+  "origine": [{"a": "Posterior cord of brachial plexus", "pres": {"xyz": [117.5, 1382.7, -26.2]}, "src": "S p.306 / R p.23"}],
+  "fin": [{"a": "Subscapularis", "src": "S p.306"}, {"a": "Teres major", "src": "S p.306"}],
+  "traverse": ["Subscapularis", "Teres major"],
+  "regles": [
+    {"t": "cote", "avec": "Scapula", "k": "ant+med", "d": 18, "ou": {"soi": [0.3, 1]}, "src": "S p.306", "txt": "à la face antérieure de la scapula"},
+    {"t": "passe", "d": 5, "par": {"xyz": [115.8, 1290.2, -85.8]}, "toutes": true, "src": "S p.306", "txt": "donne un rameau au grand rond"},
+    {"t": "longe", "avec": "Subscapularis", "d": 4, "src": "S p.306", "txt": "court sur le subscapulaire"}
+  ]
+},
+"Thoracodorsal nerve": {
+  "origine": [{"a": "Posterior cord of brachial plexus", "pres": {"xyz": [115.8, 1385, -26.2]}, "src": "S2 p.531 / R p.23"}],
+  "fin": [{"a": "Latissimus dorsi", "src": "S p.306"}],
+  "traverse": ["Latissimus dorsi"],
+  "regles": [
+    {"t": "cote", "avec": "Subscapularis", "k": "ant", "d": 12, "ou": {"soi": [0, 0.17]}, "src": "A Gray", "txt": "descend devant le subscapulaire"},
+    {"t": "cote", "avec": "Latissimus dorsi", "k": "med", "d": 60, "ou": {"soi": [0.15, 0.6]}, "src": "A Gray", "txt": "en dedans du grand dorsal, sur la paroi postérieure du creux axillaire"},
+    {"t": "cote", "avec": "Serratus anterior", "k": "lat", "d": 14, "ou": {"soi": [0.12, 0.6]}, "src": "A Gray", "txt": "latéral au dentelé antérieur"},
+    {"t": "longe", "avec": ["Subscapularis", "Teres major", "Latissimus dorsi"], "d": 6, "ou": {"soi": [0.3, 1]}, "poids": 6, "src": "S p.306", "txt": "contre les muscles subscapulaire, grand rond et grand dorsal"},
+    {"t": "cote", "avec": "Scapula", "k": "lat+ant", "d": 30, "ou": {"soi": [0.36, 0.72]}, "src": "R p.23", "txt": "au bord latéral de la scapula"},
+    {"t": "longe", "avec": "Thoracodorsal artery", "d": 12, "ou": {"pres": "Thoracodorsal artery", "d": 25}, "toutes": true, "min": 0.5, "src": "R p.38", "txt": "avec l'artère thoraco-dorsale"}
+  ]
+}
+}

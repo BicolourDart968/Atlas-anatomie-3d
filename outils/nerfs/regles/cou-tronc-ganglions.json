@@ -1,0 +1,9 @@
+{
+ "_": "Ganglions de la chaîne sympathique : à corriger seuls, APRÈS cou-tronc (corriger.py DOSSIER cou-tronc-ganglions), pour suivre la chaîne déplacée.",
+ "Ganglia of sympathetic trunk": {
+  "origine": [{"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}, {"a": "Sympathetic trunk", "src": "S p.345"}],
+  "regles": [
+   {"t": "longe", "avec": "Sympathetic trunk", "d": -1, "toutes": true, "src": "S p.345", "txt": "chaque ganglion est enfilé sur la chaîne"}
+  ]
+ }
+}
