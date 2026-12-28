@@ -906,7 +906,9 @@ function glideFrom(now, pan) {
   // The oldest place of the last 60 ms; the one before the last if the frames are longer than that.
   let a = fingerPath[Math.min(n - 2, fingerPath.findIndex((s) => b[0] - s[0] <= 60))],
     d = b[0] - a[0],
-    k = Math.min(1, (60 - (now - b[0])) / 35) / d; // stopped for 60 ms before it left: no speed
+    // Stopped for 60 ms before it left: no speed. Up to 80 where the screen reports the finger only every 30 ms: that is not yet a stop.
+    held = Math.min(45, Math.max(25, 1.5 * (b[0] - fingerPath[n - 2][0]))),
+    k = Math.min(1, (held + 35 - (now - b[0])) / 35) / d;
   if (d < 4 || k <= 0) return null;
   return { t: b[0] + fingerLag, pan, x: (b[1] - a[1]) * k, y: (b[2] - a[2]) * k, z: (b[3] - a[3]) * k, cx: b[1], cy: b[2] };
 }
