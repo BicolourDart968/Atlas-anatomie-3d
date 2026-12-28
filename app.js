@@ -431,6 +431,8 @@ var FX = {
     net: true, // touch: every image of a movement is a light one, from the first, none is a still image under a finger, and one still image ends it
     vol: true, // touch: the clock of a camera flight waits for a late frame, so that the view does not jump (see flightHold)
     appr: true, // touch: the adaptive resolution learns across short gestures and keeps what it learned for each scene (see rsScene)
+    // In motion, no back faces of vessels, nerves, viscera and ligaments (see Back faces).
+    envers: isTouch,
     // In motion, cheaper reads of the muscle fibres (fibRead).
     lect: isTouch,
   },
@@ -661,6 +663,7 @@ function aoDraw() {
   FXU.m.value = mo ? (FX.fine ? 1 : 2) : 0;
   fibSharp(!mo);
   FXU.l.value = mo && FX.lect ? 0.5 : 0;
+  if (mo) motionSides(true);
   renderer.getDrawingBufferSize(sz);
   let dw = Math.max(1, one ? Math.round(sz.x * k) : sz.x >> 1),
     dh = Math.max(1, one ? Math.round(sz.y * k) : sz.y >> 1),
@@ -671,8 +674,10 @@ function aoDraw() {
   if (D.width !== dw || D.height !== dh) D.setSize(dw, dh);
   if (A.width !== w || A.height !== h) A.setSize(w, h);
   renderer.setRenderTarget(D);
-  if (one) renderer.render(scene, camera);
-  else {
+  if (one) {
+    renderer.render(scene, camera);
+    if (mo) motionSides(false);
+  } else {
     let hid = [];
     for (let c of chunks) {
       if (c.mesh.visible && c.mesh.material.transparent) {
@@ -719,6 +724,84 @@ function aoDraw() {
   }
 }
 FX.draw = aoDraw;
+// ---- Back faces: what a frame in motion leaves out. motionSides(true) before the scene is drawn, motionSides(false) after it: a
+// still frame, a tap or a compilation never sees these settings. Not with a clipping plane (the inside shows), nor in the motion mode and the
+// exploded view (shaders of their own).
+// Back faces (FX.envers): bones and muscles never draw theirs, the plain material does, for the sheets and the open vessels, half of its
+// triangles for nothing. In motion they go, except those of the structures of data/envers.json (outils/envers.mjs), which would show a hole:
+// in a chunk that has both kinds, the runs of triangles of one kind are the groups of the geometry, and material.onBeforeRender sets the side
+// of each. A group is one more draw for the processor, so a run without back faces shorter than RUN_LEAST triangles keeps them, with its
+// neighbours; the far view has its sheets first (farMake), two runs at most. three.js reads the side at every draw; without needsUpdate the
+// program stays the same one. Not on highlightMaterial, which the taps use.
+var RUN_LEAST = 8000,
+  openSheets = null, // ids, once read
+  openSheet = (s) => +!!openSheets?.has(s.id),
+  backFront = new Set(), // meshes drawn without back faces, during a frame in motion
+  backMixed = [], // among them, those with groups
+  sheetsRead =
+    one &&
+    isTouch &&
+    new Promise((go) => addEventListener("load", () => setTimeout(go, 1500)))
+      .then(() => fetch("data/envers.json"))
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+      .then((ids) => void (openSheets = new Set(ids)))
+      .catch((e) => console.warn("Faces arrière", e)); // everything keeps its back faces
+// The runs of a view of a chunk: groups (materialIndex 1: with back faces), or a boolean if it is all of one kind (true: no back faces).
+function backRuns(c) {
+  let w = c.views[+c.far];
+  if (w.runs !== undefined && w.runSig === w.sig && w.runIndex === w.index) return w.runs;
+  let groups = [],
+    at = 0,
+    add = (list, start, count, materialIndex) => {
+      let last = list[list.length - 1];
+      if (last && last.materialIndex === materialIndex && last.start + last.count === start) last.count += count;
+      else list.push({ start, count, materialIndex });
+      return list;
+    };
+  for (let s of c.far ? c.farOrder : c.structs) {
+    let [a, b] = c.far ? c.farRanges.get(s) : [s.i0, s.i1];
+    if (w.index !== w.attr) {
+      if (!isShown(s)) continue;
+      b = at + b - a;
+      a = at;
+      at = b;
+    }
+    if (b > a) add(groups, a, b - a, openSheet(s));
+  }
+  if (groups.length > 2) {
+    let kept = [];
+    for (let g of groups) add(kept, g.start, g.count, g.count < RUN_LEAST * 3 ? 1 : g.materialIndex);
+    groups = kept;
+  }
+  w.runSig = w.sig;
+  w.runIndex = w.index;
+  return (w.runs = groups.length > 1 ? groups : !groups[0]?.materialIndex);
+}
+function motionSides(on) {
+  let plain = materials.plain;
+  if (!on) {
+    for (let m of backMixed) {
+      m.material = plain;
+      m.geometry.groups = [];
+    }
+    backMixed.length = 0;
+    backFront.clear();
+    plain.side = DoubleSide;
+    return;
+  }
+  if (renderer.clippingPlanes.length || motion.on || exploded) return;
+  if (FX.envers && openSheets)
+    for (let c of chunks) {
+      if (c.empty || !c.mesh.visible || c.mesh.material !== plain) continue;
+      let runs = backRuns(c);
+      if (!runs) continue;
+      backFront.add(c.mesh);
+      if (runs === true) continue;
+      c.mesh.geometry.groups = runs;
+      c.mesh.material = [plain, plain];
+      backMixed.push(c.mesh);
+    }
+}
 Object.defineProperty(FX, "st", {
   get: () => [rsl, mot, noAo, rsc],
 });
@@ -1379,6 +1462,10 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
       );
     }),
     (i.customProgramCacheKey = () => "gz2"),
+    // The side of each draw, see Back faces. Double if the program has to be made: it is made for both sides.
+    (i.onBeforeRender = (r, s, c, g, o, group) => {
+      i.side = backFront.has(o) && !(group && group.materialIndex) && r.properties.get(i).__version === i.version ? FrontSide : DoubleSide;
+    }),
     i
   ),
   materials = {
@@ -1552,6 +1639,7 @@ function farGeometry() {
 async function farMake() {
   if (farBusy || (!isTouch && farPin === null)) return;
   farBusy = true;
+  await sheetsRead;
   let running = new Set();
   while (farAsked.length) {
     // Not while a layer is awaited: its files come first, and the copies cost the page a few milliseconds.
@@ -1559,7 +1647,7 @@ async function farMake() {
     // A few at a time: each one carries a copy of its chunk, and all of them together would take as much memory as the layers.
     while (running.size >= FAR_JOBS) await Promise.race(running);
     let c = farAsked.shift(),
-      structs = c.structs.slice(),
+      structs = c.structs.slice().sort((a, b) => openSheet(b) - openSheet(a)), // two draws at most, see Back faces
       msg = {
         pos: c.pos.slice(),
         vx: c.vx.slice(),
@@ -1570,6 +1658,7 @@ async function farMake() {
     let job = ouvriers
       .run("far", msg, { rank: () => 1, transfer: [msg.pos.buffer, msg.vx.buffer, msg.index.buffer] })
       .then(({ out }) => {
+        c.farOrder = structs;
         c.farRanges = new Map(structs.map((s, k) => [s, out.ranges[k]]));
         c.views[1] = chunkView(farGeometry(), out.index, out.verts);
         c.views[1].sig = -2; // to be made
@@ -1627,7 +1716,7 @@ function showView(c) {
         w.drawAttr = new BufferAttribute(w.draw, 1);
       }
       let n = 0;
-      for (let s of c.structs) {
+      for (let s of c.far ? c.farOrder : c.structs) {
         if (!isShown(s)) continue;
         let part = c.far ? w.all.subarray(...c.farRanges.get(s)) : w.all.subarray(s.i0, s.i1);
         w.draw.set(part, n);
