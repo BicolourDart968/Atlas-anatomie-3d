@@ -688,6 +688,8 @@
     vol: { play: "taps", at: ["beaucoup"], place: () => view([0, 1.15, 0], 1.1), pairs: 4 }, // the trunk and the arms: enough muscles to choose from
     envers: { play: "crossings", at: ["beaucoup", "masques"], pairs: 8 }, // bones and muscles have no back faces
     lect: { play: "crossings", at: ["muscles"], pairs: 8 },
+    fine: { play: "crossings", at: ["muscles"], pairs: 8 },
+    lisse: { play: "crossings", at: ["muscles", "beaucoup"], pairs: 8 },
     voile: { play: "crossings", at: ["estompe"], pairs: 8 }, // nothing is transparent elsewhere
     vus: { play: "drags", at: ["beaucoup", "masques"], pairs: 3, state: "vusEtat" },
     entre: { play: "drags", at: ["beaucoup"], pairs: 3, pin: 1, state: "entreS", free: true }, // free: its images cannot be priced one by one

@@ -424,6 +424,7 @@ var FX = {
     // faster on a phone: a touch screen goes without in Fluide (Maxime's choice). In Détaillée the body must look the same turning as at rest
     // (his choice too). A still frame always has it.
     fine: !isTouch || !isLite,
+    lisse: false, // touch: the edges of a frame in motion are multisampled, as in a still frame, instead of smoothed by the quad (FXAA)
     wet: true,
     fas: true,
     aa: true,
@@ -671,7 +672,12 @@ function aoDraw(part) {
   let { R, M, A, mA, mC, q, cam, dm, sz } = aoS,
     mo = one && (FX.mot == null ? mot : FX.mot),
     D = mo ? M : R,
-    k = mo ? rsc : 1;
+    k = mo ? rsc : 1,
+    lisse = mo && msaa && FX.lisse;
+  if (mo && D.samples !== (lisse ? 4 : 0)) {
+    D.samples = lisse ? 4 : 0;
+    D.dispose();
+  }
   FXU.m.value = mo ? (FX.fine ? 1 : 2) : 0;
   if (vus) vus.frame(mo);
   fibSharp(!mo);
@@ -730,7 +736,7 @@ function aoDraw(part) {
   v.px.value.set(1 / w, 1 / h);
   v.cp.value.set(1 / dw, 1 / dh);
   v.on.value = +ao;
-  v.aa.value = +(mo && msaa && FX.aa);
+  v.aa.value = +(mo && msaa && FX.aa && !lisse);
   q.material = mC;
   if (one) renderer.render(q, cam);
   else {
