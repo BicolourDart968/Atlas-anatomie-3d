@@ -2767,7 +2767,7 @@
    }
   ]
  },
- "Inferior alveolar nerve": {
+ "Inferior alveolar nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [
    {
     "a": "Posterior division of mandibular nerve",
