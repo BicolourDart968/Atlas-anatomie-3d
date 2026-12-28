@@ -454,11 +454,17 @@
     back();
   }
 
-  // The figures of a recording. gesture: what its own events give; frames: the intervals between refreshes from start to end.
+  // The intervals between refreshes, from a to b, in which an image in motion was shown: the images of the movement itself. The refreshes that
+  // wait for the still image come at 60 Hz whatever the setting.
+  function moves(log, a, b) {
+    const T = log.ticks, has = new Set(log.shown.filter((s) => s.mot).map((s) => s.tick));
+    return T.flatMap((t, k) => (k && T[k - 1] >= a && t <= b && has.has(k) ? [r1(t - T[k - 1])] : []));
+  }
+  // The figures of a recording.
   function analyse(log) {
     const G = log.gestures, D = log.draws, T = log.ticks, period = run.appareil?.periode || 16.7;
     const first = [], sentAt = [], held = [], after = [], stillGap = [], open = [], rest = [], done = [], jump = [], gaps = [];
-    for (let k = 1; k < T.length; k++) gaps.push(r1(T[k] - T[k - 1]));
+    let worst = 0;
     const longest = (a, b) => Math.max(0, ...T.slice(1).map((t, k) => (t > a && T[k] < b ? t - T[k] : 0)));
     G.forEach((g, n) => {
       const next = G[n + 1]?.down ?? Infinity;
@@ -467,6 +473,9 @@
       // the still frame: the first one after the last moving one (a tap draws the selection before the flight)
       const win = g.kind === "toucher" ? g.until : next, moved = D.filter((x) => x.mot && x.t > g.up && x.t < win).at(-1)?.t ?? g.up;
       const still = D.find((x) => !x.mot && x.t > moved && x.t < win);
+      const end = (g.kind === "traine" ? g.up : moved) + 5;
+      gaps.push(...moves(log, g.move + (g.kind === "traine" ? 300 : 0), end));
+      worst = Math.max(worst, longest(g.down, end));
       if (still) after.push(still.t - g.up), stillGap.push(longest(still.t - 1, Math.min(still.t + 300, next)));
       const moving = D.filter((x) => x.mot && x.t >= g.move && x.t < (g.kind === "toucher" ? g.until : g.up));
       if (moving.length > 1) open.push(moving[0].tri), rest.push(moving.at(-1).tri);
@@ -482,7 +491,7 @@
     return {
       gestes: G.length,
       premiere: quant(first, 0.5), premierePire: quant(first, 1), premiereEnvoyee: quant(sentAt, 0.5), // finished by the graphics chip; sent by the page
-      ecartMax: quant(gaps, 1), p90: quant(gaps, 0.9), lentes: gaps.length ? Math.round((100 * gaps.filter((x) => x > period * 1.5).length) / gaps.length) : null,
+      parSeconde: gaps.length ? r1((1000 * gaps.length) / sum(gaps)) : null, ecartMax: r1(worst), p90: quant(gaps, 0.9), lentes: gaps.length ? Math.round((100 * gaps.filter((x) => x > period * 1.5).length) / gaps.length) : null,
       fixeSousLeDoigt: sum(held),
       fixeApres: quant(after, 0.5), fixeTrou: quant(stillGap, 0.5),
       trisPremiere: quant(open, 0.5), trisDernieres: quant(rest, 0.5),
@@ -696,10 +705,7 @@
       const a = runs.map((r) => r[f]).filter((x) => x != null);
       return a.length ? num(r1(sum(a) / a.length)) : "?";
     };
-    const rate = (runs) => {
-      const a = runs.flatMap((r) => r.intervalles);
-      return a.length ? num(r1((1000 * a.length) / sum(a))) : "?";
-    };
+    const rate = (runs) => mean(runs, "parSeconde");
     for (const [k, n] of [["muscles", "Os et muscles"], ["beaucoup", "Sept couches"], ["masques", "Sept couches masquées"], ["estompe", "Estompées"]])
       for (const [name, got] of Object.entries(E[k] || {}))
         for (const v of ["sans", "avec"]) {
