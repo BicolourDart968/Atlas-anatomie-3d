@@ -1751,14 +1751,19 @@ function showView(c) {
         w.draw = new w.all.constructor(w.all.length);
         w.drawAttr = new BufferAttribute(w.draw, 1);
       }
-      let n = 0;
+      let n = 0,
+        from = -1; // the first element of draw that changes: what comes before is on the card already
       for (let s of c.far ? c.farOrder : c.structs) {
         if (!isShown(s)) continue;
         let part = c.far ? w.all.subarray(...c.farRanges.get(s)) : w.all.subarray(s.i0, s.i1);
-        w.draw.set(part, n);
+        for (let k = 0; from < 0 && k < part.length; k++) if (w.draw[n + k] !== part[k]) from = n + k;
+        if (from >= 0) w.draw.set(part, n);
         n += part.length;
       }
-      w.drawAttr.needsUpdate = true;
+      // FX.etale: only the changed end of the list is sent (all of it the first time, and after a lost context).
+      if (!FX.etale) w.drawAttr.clearUpdateRanges();
+      else if (from >= 0) w.drawAttr.addUpdateRange(from, n - from);
+      if (from >= 0 || !FX.etale) w.drawAttr.needsUpdate = true;
       w.index = w.drawAttr;
       w.count = n;
     }
