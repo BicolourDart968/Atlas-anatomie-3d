@@ -108,14 +108,16 @@ function serve() {
     out.set(got);
     postMessage({ id, out: got.slice(), ms: performance.now() - begin });
   }
-  onmessage = async ({ data }) => {
+  // An error is said to the page: a chunk only half added (no memory left) would shift the numbers of all the structures that follow.
+  onmessage = ({ data }) => answer(data).catch((e) => postMessage({ error: String(e) }));
+  async function answer(data) {
     if (data.module) {
       fn = (await WebAssembly.instantiate(data.module)).exports;
       at = (fn.__heap_base.value + 15) & ~15;
       postMessage({ ready: true });
     } else if (data.pos) add(data);
     else look(data);
-  };
+  }
 }
 
 // atlas: { module, chunks, camera, target, renderer, shown(st), kept(st) always drawn, busy() a layer is loading, idle() a mode that does not suit, thin(chunk) }
@@ -143,16 +145,15 @@ export function visibles(atlas) {
     feeding = 0;
   const lost = (e) => {
     console.warn("Structures visibles", e);
-    worker?.terminate();
-    worker = null;
     on = false;
-    used = null;
+    stop(); // a later start sends everything again
   };
   function start() {
     worker = new Worker((start.url ||= URL.createObjectURL(new Blob([`(${serve})()`], { type: "text/javascript" }))));
     worker.onerror = (e) => lost(e.message);
     worker.onmessage = ({ data }) => {
       if (data.ready) return void (ready = true);
+      if (data.error) return lost(data.error);
       const a = asked;
       asked = null;
       if (!a || a.id !== data.id) return;
