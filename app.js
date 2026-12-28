@@ -2087,7 +2087,7 @@ function updateChunks() {
   if (cut) cutDraw();
 }
 // ---- Only what can be seen (visibles.js). atlas.fx.vus = true: in motion, from near, on a touch screen, the structures hidden behind others are not
-// drawn (off by default, and then the file is not even read). atlas.fx.vusEtat: ms of the worker for a view, ms until its answer, frames limited
+// drawn (on in Détaillée; off in Fluide, and then the file is not even read). atlas.fx.vusEtat: ms of the worker for a view, ms until its answer, frames limited
 // and whole, triangles of the last frame and what they would have been.
 var vus = null,
   vusOn = false;
@@ -2118,6 +2118,7 @@ Object.defineProperty(FX, "vus", {
   },
 });
 Object.defineProperty(FX, "vusEtat", { get: () => vus && { ...vus.state } });
+if (!isLite && isTouch && one) addEventListener("load", () => setTimeout(() => (FX.vus = true), 1500)); // after the first image
 function bodyZone(i) {
   return i.y > 1.42
     ? 0
