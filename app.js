@@ -1935,7 +1935,7 @@ function farGeometry() {
 async function farMake() {
   if (farBusy || (!isTouch && farPin === null)) return;
   farBusy = true;
-  await sheetsRead;
+  await Promise.race([sheetsRead, new Promise((r) => setTimeout(r, 5000))]); // a network that hangs must not cost the far views
   let running = new Set();
   while (farAsked.length) {
     // Not while a layer is awaited: its files come first, and the copies cost the page a few milliseconds.
