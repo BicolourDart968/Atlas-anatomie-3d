@@ -439,6 +439,8 @@ var FX = {
     lect: isTouch && isLite,
     // In motion, the transparent veils (fascias, faded layers) in one pass instead of two (see Veils).
     voile: isTouch,
+    // In motion, bones, muscles and vessels are coloured in half precision (see Half precision).
+    demi: isTouch,
     // A pinch does not wait for raycast trees: the zoom focus tests the triangles itself, after the next frame (see "Zoom focus without trees").
     pince: isTouch,
     // Opening and hiding send less at once: fibre textures one by one (fibDraw), the copies for farMake in pieces and never under a finger,
@@ -818,6 +820,9 @@ function motionSides(on) {
     backMixed.length = 0;
     backFront.clear();
     plain.side = DoubleSide;
+    for (let [m, usual] of halfDrawn) m.material = usual;
+    halfDrawn.clear();
+    if (halves) halves.plain.side = DoubleSide;
     for (let m of [materials.fascia, xrayMaterial]) {
       if (m.forceSinglePass) m.userData.once = m.version;
       m.forceSinglePass = false;
@@ -842,6 +847,65 @@ function motionSides(on) {
       m.forceSinglePass = true;
       if (m.version !== m.userData.once) m.needsUpdate = true; // drawn in two passes since: back to the program of both sides
     }
+  if (FX.demi && halves)
+    for (let c of chunks) {
+      if (c.empty || !c.mesh.visible) continue;
+      let usual = c.mesh.material,
+        list = Array.isArray(usual),
+        kind = halfKind(list ? usual[0] : usual);
+      if (!kind || !halfReady.has(kind)) continue;
+      c.mesh.material = list ? [halves[kind], halves[kind]] : halves[kind];
+      halfDrawn.set(c.mesh, list ? plain : usual);
+    }
+}
+// ---- Half precision (FX.demi): on the graphics chip of a phone, numbers of 16 bits are worked out twice as fast as those of 32, and the
+// colour of the muscles is most of a frame. In motion, the opaque chunks are drawn with twins of their materials (halves), the same shaders
+// with mediump by default; what needs more (positions, texture coordinates and their derivatives, the noise of the bones) says highp in the
+// shader itself, which changes nothing for the still image. On a Mali-G68: 49 to 27 ms per image, bones and muscles; colours within 1/255.
+// A computer ignores mediump: any change of these shaders has to be looked at on a phone.
+// EPSILON: three.js divides 0.5 by it on the edge of a muscle, more than 16 bits can hold, and the pixel came out black.
+var halves = null,
+  halfReady = new Set(), // kinds whose program is there
+  halfAsked = new Set(),
+  halfDrawn = new Map(), // mesh: its usual material, during a frame in motion
+  halfKind = (m) => (m === materials.muscle ? "muscle" : m === materials.bone ? "bone" : m === materials.plain ? "plain" : null);
+function withHalf(m) {
+  let prev = m.onBeforeCompile,
+    key = m.customProgramCacheKey() + " half";
+  m.onBeforeCompile = (t, r) => {
+    prev.call(m, t, r);
+    t.fragmentShader =
+      "precision mediump float;\nprecision mediump sampler2D;\n" +
+      t.fragmentShader
+        .replace("varying vec3 vViewPosition;", "varying highp vec3 vViewPosition;")
+        .replace("#include <common>", "#include <common>\n#undef EPSILON\n#define EPSILON 1e-4\n");
+  };
+  m.customProgramCacheKey = () => key;
+}
+function halfWarm() {
+  if (!one || !isTouch || !FX.demi) return;
+  for (let kind of ["bone", "muscle", "plain"]) {
+    if (halfAsked.has(kind) || !chunks.some((c) => c.mesh.visible && c.mesh.material === materials[kind])) continue;
+    halfAsked.add(kind);
+    let random = Math.random; // see farGeometry
+    Math.random = () => 0;
+    try {
+      if (!halves) {
+        halves = chunkMaterials();
+        for (let m of Object.values(halves)) {
+          withPlace(m);
+          withHalf(m);
+        }
+        halves.bone.side = halves.muscle.side = FrontSide; // as updateChunks sets the usual ones without a clipping plane
+      }
+      shaderWarm("half " + kind, [halves[kind]]).then(() => {
+        halfReady.add(kind);
+        requestRender();
+      });
+    } finally {
+      Math.random = random;
+    }
+  }
 }
 function veilWarm() {
   if (!one || !isTouch) return;
@@ -1581,18 +1645,18 @@ vec3 fibWet(vec3 L, vec3 C, vec3 V, vec3 N, float cr) {
   float nh = clamp(dot(N, normalize(L + V)), 0.0, 1.0) * step(0.0, dot(N, L));
   return C * (pow(nh, 70.0) * 0.2 * cr * fxW);
 }
-varying vec4 vFib;
+varying highp vec4 vFib; // highp: see Half precision
 varying float vApW;
-varying vec3 vObj;
+varying highp vec3 vObj;
 // Procedural fibre textures (canvas, built once; see fibTex): muscle 1024 px (about 340 fibres across 16 cm), tendon 512 px.
 // Palette (linear): flesh base, silky pink-silver glaze of the myotendinous zone.
 const vec3 FL_B = ${fG("#b4483f")}, GLZ_A = ${fG("#d9b4ad")}, GLZ_B = ${fG("#e3cbc4")};
 // Tangent frame from screen derivatives (as three.js does without tangents), applied to a tangent-space normal m.
-vec3 fibPert(vec3 N, vec3 q0, vec3 q1, vec2 uv, vec3 m) {
-  vec2 s0 = dFdx(uv), s1 = dFdy(uv);
-  vec3 q1p = cross(q1, N), q0p = cross(N, q0);
-  vec3 T = q1p * s0.x + q0p * s1.x, B = q1p * s0.y + q0p * s1.y;
-  float d = max(dot(T, T), dot(B, B)), sc = d == 0.0 ? 0.0 : inversesqrt(d);
+vec3 fibPert(vec3 N, highp vec3 q0, highp vec3 q1, highp vec2 uv, vec3 m) {
+  highp vec2 s0 = dFdx(uv), s1 = dFdy(uv);
+  highp vec3 q1p = cross(q1, N), q0p = cross(N, q0);
+  highp vec3 T = q1p * s0.x + q0p * s1.x, B = q1p * s0.y + q0p * s1.y;
+  highp float d = max(dot(T, T), dot(B, B)), sc = d == 0.0 ? 0.0 : inversesqrt(d);
   return normalize(mat3(T * sc, B * sc, N) * m);
 }
 // The five reads of one plane, with the derivatives of uv: fine normal (mn) and colour (ma), the same 4x coarser (mc, mb), fascicles (fa).
@@ -1601,9 +1665,9 @@ vec3 fibPert(vec3 N, vec3 q0, vec3 q1, vec2 uv, vec3 m) {
 // textureGrad with its anisotropic filter on the graphics chip of a phone. The level is between the one of an isotropic filter (fxL = 1, too soft on
 // a muscle seen at an angle) and that of the anisotropic one (0.25, grainy with a single read). The filter between two levels stays: without it a line
 // would slide over the large muscles. The still image keeps its own reads.
-void fibRead(vec2 uv, vec2 dx, vec2 dy, vec2 shift, vec2 S, bool far, out vec4 mn, out vec4 mc, out vec3 ma, out vec3 mb, out vec4 fa) {
+void fibRead(highp vec2 uv, highp vec2 dx, highp vec2 dy, vec2 shift, vec2 S, bool far, out vec4 mn, out vec4 mc, out vec3 ma, out vec3 mb, out vec4 fa) {
   if (fxL > 0.0) {
-    float gx = dot(dx, dx), gy = dot(dy, dy), lod = 10.0 + 0.5 * log2(max(max(gx, gy) * fxL, min(gx, gy)) + 1e-12);
+    highp float gx = dot(dx, dx), gy = dot(dy, dy), lod = 10.0 + 0.5 * log2(max(max(gx, gy) * fxL, min(gx, gy)) + 1e-12);
     mc = textureLod(mNorM, uv * 0.25 + shift, lod - 2.0);
     mb = textureLod(mAlbM, uv * 0.25 + shift, lod - 2.0).rgb;
     fa = textureLod(fNorM, uv * S, lod - 1.0 + log2(S.x));
@@ -1636,18 +1700,18 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
   // (fq.x, fq.y) are the two planes of a biplanar projection, blended by the angle around the axis (the normal of a round section is
   // radial), so there is no seam and no stretching. The fan convergence is already in these coordinates (moteur.fibreSlices).
   bool fibR = vFib.w < 0.0;
-  vec2 fq = fibR ? vFib.x * normalize(vFib.yz + 1e-9) : vFib.yz;
-  float fqL = max(length(fq), 1e-6);
+  highp vec2 fq = fibR ? vFib.x * normalize(vFib.yz + 1e-9) : vFib.yz;
+  highp float fqL = max(length(fq), 1e-6);
   float fwA = fibR ? pow(abs(fq.y) / fqL, 4.0) : 1.0, fwB = fibR ? pow(abs(fq.x) / fqL, 4.0) : 0.0;
   fwB = fwB / (fwA + fwB + 1e-6);
   // In motion the two planes are blended over a narrow band only: elsewhere one of them is enough (5 reads instead of 10).
   if (fxM > 0.5) fwB = smoothstep(0.35, 0.65, fwB);
-  float fal = fibR ? dot(vObj, vec3(0.3, 0.9, 0.3)) : vFib.x;
-  vec2 uvA = vec2(fq.x, fal) / 0.16, uvB = vec2(fq.y, fal) / 0.16 + vec2(0.37, 0.61);
+  highp float fal = fibR ? dot(vObj, vec3(0.3, 0.9, 0.3)) : vFib.x;
+  highp vec2 uvA = vec2(fq.x, fal) / 0.16, uvB = vec2(fq.y, fal) / 0.16 + vec2(0.37, 0.61);
   // 18 texture reads in all, and on a close-up they are most of the frame. Those whose weight is exactly zero are skipped: the second
   // plane on a sheet (fwB = 0), the junction noise away from the junction, the tendon textures on flesh; 5 are left on most pixels and
   // the image is the same. Inside a branch the mip level must come from derivatives taken outside it (textureGrad).
-  vec2 dxA = dFdx(uvA), dyA = dFdy(uvA), dxB = dFdx(uvB), dyB = dFdy(uvB);
+  highp vec2 dxA = dFdx(uvA), dyA = dFdy(uvA), dxB = dFdx(uvB), dyB = dFdy(uvB);
   // Flesh: fine scale (about 19 fibres/cm) plus the same texture 4x coarser, which carries the fibres at normal viewing distance.
   vec4 mnA, mcA, faA, mnB, mcB, faB;
   vec3 maA, mbA, maB, mbB;
@@ -1713,7 +1777,7 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
         .replace(
           "#include <normal_fragment_maps>",
           `#include <normal_fragment_maps>
-  vec3 fdx = dFdx(-vViewPosition), fdy = dFdy(-vViewPosition);
+  highp vec3 fdx = dFdx(-vViewPosition), fdy = dFdy(-vViewPosition);
   // No relief on grazing faces (muscle edges, silhouettes). Modest normal scale, 0.45 on flesh and 0.4 on tendon.
   float fbf = smoothstep(0.12, 0.45, abs(dot(normal, normalize(vViewPosition)))) * fibM;
   vec2 xyA = mix(mix(mnA.xy, mcA.xy, 0.35), tnA.xy, aponMask), xyB = mix(mix(mnB.xy, mcB.xy, 0.35), tnB.xy, aponMask);
@@ -1775,7 +1839,8 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
     }),
     i
   ),
-  materials = {
+  // The three materials of the opaque chunks; made a second time for the frames in motion (see Half precision).
+  chunkMaterials = () => ({
     plain: GZ(
       jh({
         shine: 28,
@@ -1798,7 +1863,8 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
         polygonOffsetUnits: 1,
       },
     ),
-  },
+  }),
+  materials = chunkMaterials(),
   highlightMaterial = jh({
     shine: 40,
     spec: 3355443,
@@ -2090,6 +2156,7 @@ function updateChunks() {
     t.mesh.renderOrder = e ? 1 : t.mat.p2ro || 0;
   }
   veilWarm();
+  halfWarm();
   if (cut) cutDraw();
 }
 // ---- Only what can be seen (visibles.js). atlas.fx.vus = true: in motion, from near, on a touch screen, the structures hidden behind others are not
@@ -2174,17 +2241,17 @@ vBo = vec3(float(bow & 255u) / 255.0, float(bow >> 8) / 255.0, vxBytes(vx.y).w);
   ],
   BONE_F = `varying vec3 vBo;
 varying vec4 vBa;
-varying vec3 vWp;
-float bHash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-vec4 bNoise(vec3 x){vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f),du=6.*f*(1.-f);
-  float a=bHash(i),b=bHash(i+vec3(1,0,0)),c=bHash(i+vec3(0,1,0)),d=bHash(i+vec3(1,1,0)),e=bHash(i+vec3(0,0,1)),f1=bHash(i+vec3(1,0,1)),g=bHash(i+vec3(0,1,1)),h=bHash(i+vec3(1,1,1));
-  float k1=b-a,k2=c-a,k3=e-a,k4=a-b-c+d,k5=a-c-e+g,k6=a-b-e+f1,k7=-a+b+c-d+e-f1-g+h;
+varying highp vec3 vWp;
+highp float bHash(highp vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+highp vec4 bNoise(highp vec3 x){highp vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f),du=6.*f*(1.-f);
+  highp float a=bHash(i),b=bHash(i+vec3(1,0,0)),c=bHash(i+vec3(0,1,0)),d=bHash(i+vec3(1,1,0)),e=bHash(i+vec3(0,0,1)),f1=bHash(i+vec3(1,0,1)),g=bHash(i+vec3(0,1,1)),h=bHash(i+vec3(1,1,1));
+  highp float k1=b-a,k2=c-a,k3=e-a,k4=a-b-c+d,k5=a-c-e+g,k6=a-b-e+f1,k7=-a+b+c-d+e-f1-g+h;
   return vec4(a+k1*u.x+k2*u.y+k3*u.z+k4*u.x*u.y+k5*u.y*u.z+k6*u.z*u.x+k7*u.x*u.y*u.z,
     du*vec3(k1+k4*u.y+k6*u.z+k7*u.y*u.z,k2+k5*u.z+k4*u.x+k7*u.z*u.x,k3+k6*u.x+k5*u.y+k7*u.x*u.y));}`,
   BONE_N = `
   float bCav=vBo.x*.8,bRug=vBo.y,bCart=vBo.z;
   float bFade=(1.-bCart)*(1.-smoothstep(5e-4,1.5e-3,length(fwidth(vWp))));
-  vec3 bD=vBa.xyz,bQ=vWp-bD*dot(vWp,bD)*.88;
+  highp vec3 bD=vBa.xyz,bQ=vWp-bD*dot(vWp,bD)*.88;
   float bLong=dot(bD,bD),bSh=vBa.w*bLong,bEp=bLong-bSh;
   // From afar bFade is zero: the fine grain and the pores have no weight, and are not computed.
   vec4 bG=vec4(0.);
@@ -2203,7 +2270,7 @@ vec4 bNoise(vec3 x){vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f),du=6.*f*(1.-f);
   bTint*=mix(vec3(1.),vec3(.95,.9,.8),.6*bEp)*(1.-.07*bSh*bFade*smoothstep(.6,1.2,bG.x));
   bTint=mix(bTint,bTint*vec3(.9,.82,.66),bCav*.7);
   float bPo=0.;
-  vec3 bPc=vWp*700.,bPi=floor(bPc);
+  highp vec3 bPc=vWp*700.,bPi=floor(bPc);
   if(bFade>0.&&bHash(bPi+11.)>=.975-.05*bEp){
     vec3 bPj=vec3(bHash(bPi+3.),bHash(bPi+5.),bHash(bPi+9.))-.5;
     float bPr=.08+.14*bHash(bPi+13.);
