@@ -178,7 +178,10 @@ def rayons(G, i, r, P):
     L = Ligne(G, i); assert len(L.P) == len(P), i
     for o in r.get('origine', [])[:1]:
         d = np.linalg.norm(L.P - RG.Contexte(G, 'l').point(o['par']), axis=1) if 'par' in o else RG.Contexte(G, 'l').plus_proche(o['a'], L.P)[0]; L.arbre(L.P[L.bouts[int(np.argmin(d[L.bouts]))]])
-    return calibre(r, L.f) / 2e3
+    R = calibre(r, L.f) / 2e3
+    if 'rameaux' in r:  # les rameaux s'affinent sur 6 mm en quittant le tronc
+        d = cKDTree(L.P[L.tronc]).query(L.P)[0]; R *= 1 - (1 - r['rameaux']) * np.clip(d / .006, 0, 1)
+    return R
 
 def noeuds(V, P, x, E, F=None, ray=None, plexus=False):
     """[x, y, z, dx, dy, dz, ...] en dixièmes de millimètre : un nœud par sommet du maillage. Chaque section du tube suit sa ligne centrale ET
@@ -206,7 +209,7 @@ def noeuds(V, P, x, E, F=None, ray=None, plexus=False):
             k = cKDTree(P).query(V)[1]; ech = (2 * ray / np.maximum(diametres(V0, F, P, E, P), 4e-4)).clip(.3, 7)
             for _ in range(2): ech = .5 * ech + .5 * np.bincount(E.ravel(), ech[E[:, ::-1]].ravel(), len(P)) / np.maximum(np.bincount(E.ravel(), minlength=len(P)), 1)
             # un sommet loin de sa ligne (éperon, embranchement non suivi) ne doit pas être projeté encore plus loin
-            ech = ech[k]
+            ech = ech[k]; k0 = k
         cand = cKDTree((A + B) / 2).query(V, k=min(12, len(E)))[1].reshape(len(V), -1)
         for q in cand.T:
             e = E[q]; t = np.clip(((V - A[q]) * (B[q] - A[q])).sum(1) / l2[q], 0, 1)[:, None]; o = V - (A[q] + t * (B[q] - A[q])); d = np.linalg.norm(o, axis=1); h = d < best - 1e-7
@@ -216,8 +219,12 @@ def noeuds(V, P, x, E, F=None, ray=None, plexus=False):
             # loin des fourches et des bouts, chaque section est recentrée et mise au rayon voulu : agrandir l'écart à la ligne agrandissait
             # aussi les zigzags du modèle, et le nerf épaissi avait l'air d'un collier de perles
             Q = V - O; dg = np.bincount(E.ravel(), minlength=len(P)); loin = lambda k: cKDTree(P[k]).query(Q)[0] if k.any() else np.full(len(V), 1.)
-            f = np.minimum(np.clip((loin(dg > 2) - .003) / .004, 0, 1), np.clip((loin(dg < 2) - .001) / .002, 0, 1)); vois = cKDTree(Q).query_ball_point(Q, .003); u = RG.unit(P[e[:, 1]] - P[e[:, 0]])
-            M = np.array([O[k].mean(0) for k in vois]); R = O - f[:, None] * M; R -= f[:, None] * u * (R * u).sum(1, keepdims=True); l = np.maximum(np.linalg.norm(R, axis=1), 1e-6); rv = ray[e[:, 0]] + T * (ray[e[:, 1]] - ray[e[:, 0]]); lim = 1.3 * rv
+            f = np.minimum(np.clip((loin(dg > 2) - .003) / .004, 0, 1), np.clip((loin(dg < 2) - .001) / .002, 0, 1)); u = RG.unit(P[e[:, 1]] - P[e[:, 0]])
+            u = RG.unit(np.array([(u[k] * np.sign(u[k] @ u[a])[:, None]).mean(0) for a, k in enumerate(cKDTree(Q).query_ball_point(Q, .004))]))
+            # l'anneau d'un sommet : ses voisins à la même hauteur le long du nerf (0,5 mm). La ligne du modèle zigzague d'un anneau à l'autre
+            M = np.zeros_like(V); Cm = np.zeros_like(V); la = np.clip(2.4 * ray[k0] / ech, .0025, .012)
+            for a, k in enumerate(cKDTree(V).query_ball_point(V, la)): p = np.exp(-(((V[k] - V[a]) @ u[a]) / .0005) ** 2 / 2); M[a] = p @ V[k] / p.sum(); Cm[a] = p @ C[k] / p.sum()
+            R = V - M; R -= u * (R * u).sum(1, keepdims=True); R = f[:, None] * R + (1 - f[:, None]) * O; C = f[:, None] * Cm + (1 - f[:, None]) * C; l = np.maximum(np.linalg.norm(R, axis=1), 1e-6); rv = ray[e[:, 0]] + T * (ray[e[:, 1]] - ray[e[:, 0]]); lim = 1.3 * rv
             K = np.where(l * ech > lim, np.maximum(lim / l, np.minimum(ech, 1)), ech); K = f * np.minimum(1.04 * rv / l, 8) + (1 - f) * K; O = R
         D = C + tourne(O, W) * K[:, None] - V
         if F is not None:

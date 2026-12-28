@@ -49,7 +49,7 @@
 "Lateral femoral cutaneous nerve":{"calibre": 2},
 "Superior gluteal nerve":{"calibre": 2.4},
 "Inferior gluteal nerve":{"calibre": 2.4},
-"Vagus nerve (X)":{"calibre": [2.8, 2.4, 2]},
+"Vagus nerve (X)":{"calibre": [2.8, 2.4, 2], "rameaux": 0.5},
 "Accessory nerve (XI)":{"calibre": 1.6},
 "Sympathetic trunk":{"calibre": 1.8},
 "Greater splanchnic nerve":{"calibre": 1.6},
@@ -58,11 +58,11 @@
 "Oculomotor nerve (III)":{"calibre": 2},
 "Trigeminal nerve (V)":{"calibre": 4},
 "Abducens nerve (VI)":{"calibre": 1.3},
-"Facial nerve (VII)":{"calibre": 1.5},
-"Glossopharyngeal nerve (IX)":{"calibre": 1.4},
+"Facial nerve (VII)":{"calibre": 1.5, "rameaux": 0.6},
+"Glossopharyngeal nerve (IX)":{"calibre": 1.4, "rameaux": 0.6},
 "Hypoglossal nerve (XII)":{"calibre": [2, 1.6]},
 "Ophthalmic nerve":{"calibre": 2.2},
 "Maxillary nerve":{"calibre": 2.6},
 "Lingual nerve":{"calibre": 1.9},
-"Inferior alveolar nerve":{"calibre": 1.9}
+"Inferior alveolar nerve":{"calibre": 1.9, "rameaux": 0.4}
 }
