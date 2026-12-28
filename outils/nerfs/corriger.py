@@ -180,7 +180,7 @@ def rayons(G, i, r, P):
         d = np.linalg.norm(L.P - RG.Contexte(G, 'l').point(o['par']), axis=1) if 'par' in o else RG.Contexte(G, 'l').plus_proche(o['a'], L.P)[0]; L.arbre(L.P[L.bouts[int(np.argmin(d[L.bouts]))]])
     return calibre(r, L.f) / 2e3
 
-def noeuds(V, P, x, E, F=None, ray=None):
+def noeuds(V, P, x, E, F=None, ray=None, plexus=False):
     """[x, y, z, dx, dy, dz, ...] en dixièmes de millimètre : un nœud par sommet du maillage. Chaque section du tube suit sa ligne centrale ET
     tourne avec elle ; déplacée sans tourner, elle s'aplatissait dans les virages et avançait par paliers entre deux nœuds. ray : rayon voulu à chaque nœud (calibre)."""
     _, k, inv = np.unique(np.round(V * 2e4).astype(int), axis=0, return_index=True, return_inverse=True); V0 = V; V = V[np.sort(k)]; rang = np.empty(len(k), int); rang[np.argsort(k)] = np.arange(len(k)); g = rang[inv.ravel()]
@@ -221,7 +221,10 @@ def noeuds(V, P, x, E, F=None, ray=None):
             K = np.where(l * ech > lim, np.maximum(lim / l, np.minimum(ech, 1)), ech); K = f * np.minimum(1.04 * rv / l, 8) + (1 - f) * K; O = R
         D = C + tourne(O, W) * K[:, None] - V
         if F is not None:
-            z = (np.linalg.norm(x[E[:, 1]] - x[E[:, 0]], axis=1) / np.sqrt(l2))[seg]; z = np.stack([np.ones(len(V)), z, ech]); D = defroisser(V, D, np.asarray(F).reshape(-1, 3).astype(int), g, (z.min(0), z.max(0).clip(1, 6)), cKDTree(P[np.bincount(E.ravel(), minlength=len(P)) < 2]).query(V - O)[0] < .004 if (np.bincount(E.ravel(), minlength=len(P)) < 2).any() else np.zeros(len(V), bool))
+            z = (np.linalg.norm(x[E[:, 1]] - x[E[:, 0]], axis=1) / np.sqrt(l2))[seg]; dg = np.bincount(E.ravel(), minlength=len(P)) < 2; bout = cKDTree(P[dg]).query(V - O)[0] < .004 if dg.any() else np.zeros(len(V), bool)
+            # racine, tronc, division ou faisceau d'un plexus : presque tout y est bout ou fourche, il ne s'allonge pas, seul le calibre compte
+            if plexus: z = np.ones(len(V)); bout[:] = False
+            z = np.stack([np.ones(len(V)), z, ech]); D = defroisser(V, D, np.asarray(F).reshape(-1, 3).astype(int), g, (z.min(0), z.max(0).clip(1, 6)), bout)
     return [float(z) if z % 1 else int(z) for z in np.round(np.hstack([V, D]) * 1e4, 1).ravel()]
 
 if __name__ == '__main__':
@@ -246,7 +249,7 @@ if __name__ == '__main__':
     for n in bouge:
         P, x, E = S[G.id(n, 'l')]; m = np.linalg.norm(x - P, axis=1).max() * 1e3; r = J[n]['region']; sortie[r].pop(n, None)
         ray = rayons(G, G.id(n, 'l'), J[n], P) if J[n].get('calibre') else None
-        if m > .15 or ray is not None: sortie[r][n] = noeuds(G.m[G.id(n, 'l')][1], P, x, E, G.m[G.id(n, 'l')][2], ray)
+        if m > .15 or ray is not None: sortie[r][n] = noeuds(G.m[G.id(n, 'l')][1], P, x, E, G.m[G.id(n, 'l')][2], ray, 'plexus' in n)
         if m > 12: print('  %s : déplacé de %.0f mm au plus' % (n, m))
     for r in regs: ecrire(os.path.join(DEP, r + '.json'), lambda t: json.dump(sortie[r], open(t, 'w', encoding='utf8'), separators=(',', ':')))
     print(assembler(), 'nerfs dans data/nerfs.json')
