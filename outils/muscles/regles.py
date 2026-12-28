@@ -102,6 +102,8 @@ def texte_part(ok, m): return '%d %% (il faut %d)' % (round(100 * ok), round(100
 def tranches(P, a, axe, pas, Q=None):
     h = P @ axe; k = np.floor(h / pas).astype(int); return k if Q is None else (k, np.floor(Q @ axe / pas).astype(int))
 
+def M_lat(P): return P[:, 0].min() > -.004
+
 def mesure(X, M, r):
     """(tient, texte) d'une règle pour le muscle M (nom sans côté)"""
     t = r['t']; P, a, N = X.pts(M)
@@ -126,6 +128,8 @@ def mesure(X, M, r):
     A = r['avec']
     if t in ('sur', 'sous'):
         u = X.axe(r['k']); e = np.linalg.svd(u[None])[2][1:]; pas = .003; Q = X.pts(A)[0]
+        # structure médiane (mandibule, larynx…) : seule sa moitié du côté mesuré compte, sinon son milieu tombe dans le plan sagittal
+        if all(i[-2:] not in ('.l', '.r') and i + '.l' not in X.G.m for i in X.ids(A)) and M_lat(P): Q = Q[Q[:, 0] > -.001]
         def prof(P):
             g = np.floor(P @ e.T / pas).astype(int); h = P @ u; k, i = np.unique(g, axis=0, return_inverse=True); i = i.ravel(); hi = np.full(len(k), -9.); lo = np.full(len(k), 9.); np.maximum.at(hi, i, h); np.minimum.at(lo, i, h)
             return {tuple(c): (x + y) / 2 for c, x, y in zip(k, lo, hi)}
