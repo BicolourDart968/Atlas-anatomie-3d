@@ -1,0 +1,813 @@
+{
+"Popliteal artery": {
+  "origine": [{"a": "Femoral artery", "src": "S p.646"}],
+  "fin": [{"a": "Tibiofibular trunk", "src": "R p.8"}],
+  "calibre": [8, 7, 6.4, 6, 5.6],
+  "traverse": ["Adductor magnus"],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [70.5, 540.0, -23.0]}, "poids": 20, "src": "S p.646", "txt": "la plus profonde, contre le fémur puis la capsule : en avant et en dedans de la veine"},
+    {"t": "passe", "d": 3, "par": {"xyz": [74.0, 520.0, -27.0]}, "poids": 20, "src": "S p.646", "txt": "la plus profonde, contre le fémur puis la capsule : en avant et en dedans de la veine"},
+    {"t": "passe", "d": 3, "par": {"xyz": [75.3, 500.0, -33.0]}, "poids": 20, "src": "S p.646", "txt": "la plus profonde, contre le fémur puis la capsule : en avant et en dedans de la veine"},
+    {"t": "passe", "d": 3, "par": {"xyz": [77.0, 485.0, -39.0]}, "poids": 20, "src": "S p.646", "txt": "la plus profonde, contre le fémur puis la capsule : en avant et en dedans de la veine"},
+    {"t": "passe", "d": 3, "par": {"xyz": [76.0, 470.0, -42.0]}, "poids": 20, "src": "S p.646", "txt": "la plus profonde, contre le fémur puis la capsule : en avant et en dedans de la veine"},
+    {"t": "passe", "d": 3, "par": {"xyz": [76.0, 455.0, -48.5]}, "poids": 20, "src": "S p.646", "txt": "la plus profonde, contre le fémur puis la capsule : en avant et en dedans de la veine"},
+    {"t": "passe", "d": 3, "par": {"xyz": [76.5, 440.0, -55.8]}, "poids": 20, "src": "R p.8", "txt": "sur le poplité, jusqu'à l'arcade du soléaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [77.0, 430.0, -59.5]}, "poids": 20, "src": "R p.8", "txt": "sur le poplité, jusqu'à l'arcade du soléaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [77.5, 420.0, -60.5]}, "poids": 20, "src": "R p.8", "txt": "sur le poplité, jusqu'à l'arcade du soléaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [77.5, 405.0, -63.5]}, "poids": 20, "src": "R p.8", "txt": "sur le poplité, jusqu'à l'arcade du soléaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [78.5, 395.0, -62.8]}, "poids": 20, "src": "R p.8", "txt": "sur le poplité, jusqu'à l'arcade du soléaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [80.5, 386.0, -60.7]}, "poids": 20, "src": "R p.8", "txt": "sur le poplité, jusqu'à l'arcade du soléaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [83.0, 378.0, -59.0]}, "poids": 20, "src": "R p.8", "txt": "sur le poplité, jusqu'à l'arcade du soléaire"},
+    {"t": "sur", "avec": "Popliteus muscle", "k": "post", "d": 12, "ou": ["Tibia", 0.06, 0.1], "src": "S p.646", "txt": "en arrière du poplité"}
+  ]
+},
+"Tibiofibular trunk": {
+  "origine": [{"a": "Popliteal artery", "src": "R p.10"}],
+  "fin": [{"a": "Posterior tibial artery", "src": "R p.10"}],
+  "calibre": [5.5, 5],
+  "mineur": true,
+  "traverse": ["Soleus muscle"],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [83.3, 377.5, -58.8]}, "poids": 20, "src": "R p.10", "txt": "sous l'arcade du soléaire, sur le tibial postérieur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [87.5, 370.0, -55.5]}, "poids": 20, "src": "R p.10", "txt": "sous l'arcade du soléaire, sur le tibial postérieur"}
+  ]
+},
+"Popliteal vein": {
+  "origine": [{"a": "Femoral vein", "src": "S p.646"}],
+  "fin": [{"a": ["Anterior tibial veins", "Posterior tibial veins"], "src": "S p.646"}],
+  "calibre": [8.5, 7.5, 6.8, 6.2, 5.6],
+  "traverse": ["Adductor magnus"],
+  "regles": [
+    {"t": "cote", "avec": "Popliteal artery", "k": "post+lat", "d": 6, "cos": 0.4, "ou": {"soi": [0.2, 1]}, "src": "S p.646", "txt": "en arrière et en dehors de l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [79.3, 540.0, -27.3]}, "poids": 20, "src": "S p.646", "txt": "entre l'artère et le nerf tibial, accolée à l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [80.8, 520.0, -29.3]}, "poids": 20, "src": "S p.646", "txt": "entre l'artère et le nerf tibial, accolée à l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [80.5, 500.0, -38.0]}, "poids": 20, "src": "S p.646", "txt": "entre l'artère et le nerf tibial, accolée à l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [79.5, 485.0, -46.0]}, "poids": 20, "src": "S p.646", "txt": "entre l'artère et le nerf tibial, accolée à l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [78.0, 470.0, -54.0]}, "poids": 20, "src": "S p.646", "txt": "entre l'artère et le nerf tibial, accolée à l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [78.6, 455.0, -60.7]}, "poids": 20, "src": "S p.646", "txt": "entre l'artère et le nerf tibial, accolée à l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [80.3, 440.0, -65.5]}, "poids": 20, "src": "S p.646", "txt": "entre l'artère et le nerf tibial, accolée à l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [81.0, 430.0, -66.0]}, "poids": 20, "src": "S p.646", "txt": "entre l'artère et le nerf tibial, accolée à l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [82.0, 420.0, -65.2]}, "poids": 20, "src": "S p.646", "txt": "entre l'artère et le nerf tibial, accolée à l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [83.5, 405.0, -65.3]}, "poids": 20, "src": "S p.646", "txt": "entre l'artère et le nerf tibial, accolée à l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [84.6, 395.0, -62.8]}, "poids": 20, "src": "S p.646", "txt": "entre l'artère et le nerf tibial, accolée à l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [86.3, 387.0, -60.6]}, "poids": 20, "src": "S p.646", "txt": "entre l'artère et le nerf tibial, accolée à l'artère"}
+  ]
+},
+"Anterior tibial artery": {
+  "origine": [{"a": "Tibiofibular trunk", "pres": {"xyz": [82, 383, -59.5]}, "src": "R p.8"}],
+  "fin": [{"a": "Dorsalis pedis artery", "src": "R p.9"}],
+  "calibre": [3.8, 3.6, 3.3, 3, 2.9],
+  "traverse": ["Soleus muscle", "Tibialis posterior muscle"],
+  "pli": 80,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [89.5, 382.0, -55.0]}, "poids": 20, "src": "R p.9", "txt": "passe par-dessus la membrane interosseuse, entre tibia et fibula"},
+    {"t": "passe", "d": 3, "par": {"xyz": [97.0, 377.0, -49.0]}, "poids": 20, "src": "R p.9", "txt": "passe par-dessus la membrane interosseuse, entre tibia et fibula"},
+    {"t": "passe", "d": 3, "par": {"xyz": [100.5, 374.0, -42.0]}, "poids": 20, "src": "R p.9", "txt": "passe par-dessus la membrane interosseuse, entre tibia et fibula"},
+    {"t": "passe", "d": 3, "par": {"xyz": [100.8, 370.0, -37.0]}, "poids": 20, "src": "R p.9", "txt": "passe par-dessus la membrane interosseuse, entre tibia et fibula"},
+    {"t": "passe", "d": 3, "par": {"xyz": [101.8, 366.0, -33.3]}, "poids": 20, "src": "R p.9", "txt": "passe par-dessus la membrane interosseuse, entre tibia et fibula"},
+    {"t": "passe", "d": 3, "par": {"xyz": [103.2, 362.0, -31.0]}, "poids": 20, "src": "R p.9", "txt": "passe par-dessus la membrane interosseuse, entre tibia et fibula"},
+    {"t": "cote", "avec": "Interosseous membrane of leg", "k": "ant", "d": 6, "cos": 0.4, "ou": ["Tibia", 0.24, 0.72], "src": "R p.9", "txt": "devant la membrane interosseuse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [103.4, 350.0, -27.8]}, "poids": 20, "src": "R p.9", "txt": "entre le tibial antérieur et le long extenseur des orteils, puis de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [103.3, 320.0, -29.1]}, "poids": 20, "src": "R p.9", "txt": "entre le tibial antérieur et le long extenseur des orteils, puis de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [104.3, 300.0, -29.7]}, "poids": 20, "src": "R p.9", "txt": "entre le tibial antérieur et le long extenseur des orteils, puis de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [108.0, 275.0, -29.7]}, "poids": 20, "src": "R p.9", "txt": "entre le tibial antérieur et le long extenseur des orteils, puis de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [108.3, 250.0, -30.5]}, "poids": 20, "src": "R p.9", "txt": "entre le tibial antérieur et le long extenseur des orteils, puis de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [106.6, 225.0, -31.5]}, "poids": 20, "src": "R p.9", "txt": "entre le tibial antérieur et le long extenseur des orteils, puis de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [103.0, 200.0, -32.1]}, "poids": 20, "src": "R p.9", "txt": "entre le tibial antérieur et le long extenseur des orteils, puis de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [101.1, 175.0, -30.2]}, "poids": 20, "src": "R p.9", "txt": "entre le tibial antérieur et le long extenseur des orteils, puis de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [93.8, 150.0, -30.2]}, "poids": 20, "src": "R p.19", "txt": "contre le tibia, sous le rétinaculum des extenseurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [89.5, 130.0, -24.5]}, "poids": 20, "src": "R p.19", "txt": "contre le tibia, sous le rétinaculum des extenseurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [83.8, 115.0, -19.5]}, "poids": 20, "src": "R p.19", "txt": "contre le tibia, sous le rétinaculum des extenseurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [84.0, 100.0, -18.3]}, "poids": 20, "src": "R p.19", "txt": "contre le tibia, sous le rétinaculum des extenseurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [82.0, 92.0, -16.0]}, "poids": 20, "src": "R p.19", "txt": "contre le tibia, sous le rétinaculum des extenseurs"}
+  ]
+},
+"Anterior tibial veins": {
+  "origine": [{"a": "Popliteal vein", "pres": {"xyz": [86.5, 386, -60.5]}, "src": "S p.646"}],
+  "calibre": [4.4, 3.8, 3.2, 2.6, 2],
+  "libres": 1,
+  "traverse": ["Soleus muscle", "Tibialis posterior muscle"],
+  "pli": 80,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [92.0, 380.0, -57.5]}, "poids": 20, "src": "R p.9", "txt": "traverse au-dessus de la membrane interosseuse avec l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [97.5, 375.0, -53.0]}, "poids": 20, "src": "R p.9", "txt": "traverse au-dessus de la membrane interosseuse avec l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [98.7, 370.0, -42.0]}, "poids": 20, "src": "R p.9", "txt": "traverse au-dessus de la membrane interosseuse avec l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [99.3, 366.0, -35.5]}, "poids": 20, "src": "R p.9", "txt": "traverse au-dessus de la membrane interosseuse avec l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [99.8, 361.0, -30.5]}, "poids": 20, "src": "R p.9", "txt": "traverse au-dessus de la membrane interosseuse avec l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [99.3, 350.0, -27.0]}, "poids": 20, "src": "R p.9", "txt": "satellite de l'artère, devant la membrane interosseuse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [98.5, 335.0, -27.2]}, "poids": 20, "src": "R p.9", "txt": "satellite de l'artère, devant la membrane interosseuse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [99.5, 320.0, -28.0]}, "poids": 20, "src": "R p.9", "txt": "satellite de l'artère, devant la membrane interosseuse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [100.0, 300.0, -28.8]}, "poids": 20, "src": "R p.9", "txt": "satellite de l'artère, devant la membrane interosseuse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [103.5, 275.0, -30.0]}, "poids": 20, "src": "R p.9", "txt": "satellite de l'artère, devant la membrane interosseuse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [104.0, 250.0, -31.0]}, "poids": 20, "src": "R p.9", "txt": "satellite de l'artère, devant la membrane interosseuse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [103.0, 225.0, -32.0]}, "poids": 20, "src": "R p.9", "txt": "satellite de l'artère, devant la membrane interosseuse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [100.0, 200.0, -34.0]}, "poids": 20, "src": "R p.9", "txt": "satellite de l'artère, devant la membrane interosseuse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [104.3, 175.0, -31.8]}, "poids": 20, "src": "R p.9", "txt": "satellite de l'artère, devant la membrane interosseuse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [96.6, 150.0, -28.8]}, "poids": 20, "src": "R p.9", "txt": "satellite de l'artère, devant la membrane interosseuse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [93.0, 130.0, -25.5]}, "poids": 20, "src": "R p.9", "txt": "satellite de l'artère, devant la membrane interosseuse"},
+    {"t": "longe", "avec": "Anterior tibial artery", "d": 5, "ou": ["Tibia", 0.1, 0.85], "src": "R p.9", "txt": "accolée à l'artère"}
+  ]
+},
+"Posterior tibial artery": {
+  "origine": [{"a": "Tibiofibular trunk", "src": "R p.10"}],
+  "fin": [{"a": ["Medial plantar artery", "Lateral plantar artery"], "src": "R p.10"}],
+  "calibre": [4.6, 4.2, 3.8, 3.4, 2.6],
+  "traverse": ["Soleus muscle"],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [90.0, 362.0, -50.5]}, "poids": 20, "src": "R p.10", "txt": "loge postérieure profonde : sous le soléaire, sur le tibial postérieur et le long fléchisseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [92.0, 350.0, -51.0]}, "poids": 20, "src": "R p.10", "txt": "loge postérieure profonde : sous le soléaire, sur le tibial postérieur et le long fléchisseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [92.5, 335.0, -51.5]}, "poids": 20, "src": "R p.10", "txt": "loge postérieure profonde : sous le soléaire, sur le tibial postérieur et le long fléchisseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [83.0, 300.0, -43.5]}, "poids": 20, "src": "R p.10", "txt": "loge postérieure profonde : sous le soléaire, sur le tibial postérieur et le long fléchisseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [82.0, 275.0, -44.5]}, "poids": 20, "src": "R p.10", "txt": "loge postérieure profonde : sous le soléaire, sur le tibial postérieur et le long fléchisseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [81.0, 250.0, -48.5]}, "poids": 20, "src": "R p.10", "txt": "loge postérieure profonde : sous le soléaire, sur le tibial postérieur et le long fléchisseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [80.5, 225.0, -52.5]}, "poids": 20, "src": "R p.10", "txt": "loge postérieure profonde : sous le soléaire, sur le tibial postérieur et le long fléchisseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [80.5, 200.0, -54.7]}, "poids": 20, "src": "R p.10", "txt": "loge postérieure profonde : sous le soléaire, sur le tibial postérieur et le long fléchisseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [77.6, 175.0, -57.0]}, "poids": 20, "src": "R p.10", "txt": "loge postérieure profonde : sous le soléaire, sur le tibial postérieur et le long fléchisseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [69.8, 150.0, -62.3]}, "poids": 20, "src": "R p.10", "txt": "derrière la malléole médiale, entre les tendons des longs fléchisseurs, avec le nerf tibial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [67.7, 130.0, -63.9]}, "poids": 20, "src": "R p.10", "txt": "derrière la malléole médiale, entre les tendons des longs fléchisseurs, avec le nerf tibial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [68.0, 115.0, -62.5]}, "poids": 20, "src": "R p.10", "txt": "derrière la malléole médiale, entre les tendons des longs fléchisseurs, avec le nerf tibial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [68.3, 100.0, -60.2]}, "poids": 20, "src": "R p.10", "txt": "derrière la malléole médiale, entre les tendons des longs fléchisseurs, avec le nerf tibial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [67.5, 92.0, -59.3]}, "poids": 20, "src": "R p.10", "txt": "derrière la malléole médiale, entre les tendons des longs fléchisseurs, avec le nerf tibial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [67.0, 84.0, -56.5]}, "poids": 20, "src": "R p.10", "txt": "derrière la malléole médiale, entre les tendons des longs fléchisseurs, avec le nerf tibial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [64.4, 76.0, -56.4]}, "poids": 20, "src": "R p.10", "txt": "derrière la malléole médiale, entre les tendons des longs fléchisseurs, avec le nerf tibial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [59.6, 68.0, -59.2]}, "poids": 20, "src": "R p.10", "txt": "derrière la malléole médiale, entre les tendons des longs fléchisseurs, avec le nerf tibial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [55.6, 60.0, -58.9]}, "poids": 20, "src": "R p.10", "txt": "derrière la malléole médiale, entre les tendons des longs fléchisseurs, avec le nerf tibial"},
+    {"t": "sous", "avec": "Soleus muscle", "k": "post", "d": 40, "ou": ["Tibia", 0.25, 0.72], "src": "R p.10", "txt": "sous le triceps sural"},
+    {"t": "longe", "avec": "Tibial nerve", "d": 12, "ou": ["Tibia", 0.3, 1], "src": "R p.10", "txt": "avec le nerf tibial"}
+  ]
+},
+"Posterior tibial veins": {
+  "origine": [{"a": "Popliteal vein", "pres": {"xyz": [86.5, 387, -60.8]}, "src": "S p.646"}],
+  "fin": [{"a": ["Medial plantar veins", "Lateral plantar veins"], "src": "R p.10"}],
+  "calibre": [4.6, 4.2, 3.8, 3.2, 2.2],
+  "traverse": ["Soleus muscle"],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [89.7, 378.0, -58.5]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère dans la loge profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [93.5, 370.0, -54.0]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère dans la loge profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [95.5, 362.0, -47.0]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère dans la loge profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [93.0, 350.0, -46.2]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère dans la loge profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [87.0, 337.0, -46.5]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère dans la loge profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [84.0, 325.0, -46.0]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère dans la loge profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [77.5, 300.0, -43.0]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère dans la loge profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [76.0, 275.0, -44.5]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère dans la loge profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [75.0, 250.0, -48.0]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère dans la loge profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [74.5, 225.0, -51.5]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère dans la loge profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [74.5, 200.0, -54.5]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère dans la loge profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [71.0, 175.0, -56.0]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère dans la loge profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [65.9, 150.0, -59.5]}, "poids": 20, "src": "R p.10", "txt": "avec l'artère derrière la malléole médiale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [63.1, 130.0, -61.1]}, "poids": 20, "src": "R p.10", "txt": "avec l'artère derrière la malléole médiale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [62.5, 115.0, -62.8]}, "poids": 20, "src": "R p.10", "txt": "avec l'artère derrière la malléole médiale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [64.0, 100.0, -60.3]}, "poids": 20, "src": "R p.10", "txt": "avec l'artère derrière la malléole médiale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [63.0, 92.0, -60.5]}, "poids": 20, "src": "R p.10", "txt": "avec l'artère derrière la malléole médiale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [61.0, 84.0, -59.0]}, "poids": 20, "src": "R p.10", "txt": "avec l'artère derrière la malléole médiale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [59.0, 76.0, -56.4]}, "poids": 20, "src": "R p.10", "txt": "avec l'artère derrière la malléole médiale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [55.7, 68.0, -57.5]}, "poids": 20, "src": "R p.10", "txt": "avec l'artère derrière la malléole médiale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [53.0, 53.0, -50.0]}, "poids": 20, "src": "R p.10", "txt": "avec l'artère derrière la malléole médiale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [55.0, 46.0, -46.5]}, "poids": 20, "src": "R p.10", "txt": "avec l'artère derrière la malléole médiale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [58.0, 40.0, -42.7]}, "poids": 20, "src": "R p.10", "txt": "avec l'artère derrière la malléole médiale"},
+    {"t": "longe", "avec": "Posterior tibial artery", "d": 6, "ou": ["Tibia", 0.2, 1], "src": "R p.10", "txt": "accolée à l'artère"},
+    {"t": "sous", "avec": "Soleus muscle", "k": "post", "d": 40, "ou": ["Tibia", 0.3, 0.7], "src": "R p.10", "txt": "sous le triceps sural"}
+  ]
+},
+"Fibular artery": {
+  "origine": [{"a": ["Tibiofibular trunk", "Posterior tibial artery"], "src": "R p.10"}],
+  "fin": [{"a": "Calcaneal branches of fibular artery", "src": "R p.10"}],
+  "calibre": [4, 3.5, 3, 2.4, 1.4],
+  "rameaux": 0.5,
+  "libres": 5,
+  "traverse": ["Soleus muscle", "Flexor hallucis longus", "Tibialis posterior muscle"],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [94.0, 362.0, -55.5]}, "poids": 20, "src": "R p.10", "txt": "latérale, le long de la fibula, en partie couverte par le long fléchisseur de l’hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [100.5, 350.0, -55.0]}, "poids": 20, "src": "R p.10", "txt": "latérale, le long de la fibula, en partie couverte par le long fléchisseur de l’hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [107.6, 335.0, -55.4]}, "poids": 20, "src": "R p.10", "txt": "latérale, le long de la fibula, en partie couverte par le long fléchisseur de l’hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [109.7, 300.0, -57.0]}, "poids": 20, "src": "R p.10", "txt": "latérale, le long de la fibula, en partie couverte par le long fléchisseur de l’hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [108.8, 275.0, -60.3]}, "poids": 20, "src": "R p.10", "txt": "latérale, le long de la fibula, en partie couverte par le long fléchisseur de l’hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [106.5, 250.0, -59.7]}, "poids": 20, "src": "R p.10", "txt": "latérale, le long de la fibula, en partie couverte par le long fléchisseur de l’hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [101.0, 225.0, -54.5]}, "poids": 20, "src": "R p.10", "txt": "latérale, le long de la fibula, en partie couverte par le long fléchisseur de l’hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [96.5, 210.0, -50.0]}, "poids": 20, "src": "R p.10", "txt": "latérale, le long de la fibula, en partie couverte par le long fléchisseur de l’hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [94.0, 200.0, -47.5]}, "poids": 20, "src": "R p.10", "txt": "latérale, le long de la fibula, en partie couverte par le long fléchisseur de l’hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [94.0, 175.0, -43.5]}, "poids": 20, "src": "R p.10", "txt": "latérale, le long de la fibula, en partie couverte par le long fléchisseur de l’hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [93.0, 150.0, -42.5]}, "poids": 20, "src": "R p.10", "txt": "latérale, le long de la fibula, en partie couverte par le long fléchisseur de l’hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [93.3, 130.0, -47.0]}, "poids": 20, "src": "R p.10", "txt": "latérale, le long de la fibula, en partie couverte par le long fléchisseur de l’hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [92.0, 115.0, -50.4]}, "poids": 20, "src": "R p.10", "txt": "latérale, le long de la fibula, en partie couverte par le long fléchisseur de l’hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [89.5, 100.0, -60.0]}, "poids": 20, "src": "R p.10", "txt": "latérale, le long de la fibula, en partie couverte par le long fléchisseur de l’hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [90.5, 84.0, -60.5]}, "poids": 20, "src": "R p.10", "txt": "latérale, le long de la fibula, en partie couverte par le long fléchisseur de l’hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [92.0, 68.0, -61.5]}, "poids": 20, "src": "R p.10", "txt": "latérale, le long de la fibula, en partie couverte par le long fléchisseur de l’hallux"},
+    {"t": "longe", "avec": "Fibula", "d": 12, "ou": ["Tibia", 0.25, 1], "src": "S p.647", "txt": "le long de la fibula"}
+  ]
+},
+"Fibular veins": {
+  "origine": [{"a": "Posterior tibial veins", "pres": {"xyz": [94, 357, -46.8]}, "src": "S p.646"}],
+  "calibre": [4.2, 3.6, 3, 2.4, 1.4],
+  "libres": 1,
+  "traverse": ["Soleus muscle", "Flexor hallucis longus", "Tibialis posterior muscle"],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [100.5, 350.0, -49.5]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [103.0, 343.0, -51.0]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [101.5, 335.0, -51.5]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [104.5, 300.0, -58.5]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [104.0, 275.0, -60.0]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [101.5, 250.0, -60.5]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [97.0, 225.0, -55.0]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [92.5, 200.0, -50.5]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [91.0, 175.0, -46.0]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [91.5, 150.0, -46.5]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [92.2, 115.0, -56.3]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [90.5, 100.0, -60.8]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [91.0, 84.0, -62.0]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [92.5, 76.0, -63.5]}, "poids": 20, "src": "R p.10", "txt": "satellite de l'artère fibulaire"},
+    {"t": "longe", "avec": "Fibular artery", "d": 7, "ou": ["Tibia", 0.25, 0.95], "src": "R p.10", "txt": "accolée à l'artère"}
+  ]
+},
+"Small saphenous vein": {
+  "origine": [{"a": "Popliteal vein", "pres": {"xyz": [79.5, 487, -46.5]}, "src": "S p.649"}, {"a": "Dorsal venous arch of foot", "pres": {"xyz": [107, 45, -29]}, "src": "R p.21"}],
+  "fin": [{"a": "Dorsal venous arch of foot", "src": "R p.21"}],
+  "calibre": [4.4, 4, 3.6, 3.2, 2.6],
+  "pli": 80,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [78.7, 486.0, -54.0]}, "poids": 20, "src": "S p.645", "txt": "crosse : perce le fascia poplité et se jette à la face postérieure de la veine poplitée"},
+    {"t": "passe", "d": 3, "par": {"xyz": [78.0, 482.0, -62.0]}, "poids": 20, "src": "S p.645", "txt": "crosse : perce le fascia poplité et se jette à la face postérieure de la veine poplitée"},
+    {"t": "passe", "d": 3, "par": {"xyz": [77.0, 470.0, -69.0]}, "poids": 20, "src": "S p.645", "txt": "crosse : perce le fascia poplité et se jette à la face postérieure de la veine poplitée"},
+    {"t": "passe", "d": 3, "par": {"xyz": [78.0, 455.0, -76.0]}, "poids": 20, "src": "S p.645", "txt": "crosse : perce le fascia poplité et se jette à la face postérieure de la veine poplitée"},
+    {"t": "hors", "avec": "Crural fascia", "ou": ["Tibia", 0.2, 0.95], "poids": 6, "src": "S p.645", "txt": "sous la peau du mollet, sur le fascia"},
+    {"t": "longe", "avec": "Crural fascia", "ou": ["Tibia", 0.1, 0.95], "d": 5, "poids": 3, "src": "S p.645", "txt": "sous la peau, contre le fascia"},
+    {"t": "cote", "avec": ["Medial head of gastrocnemius", "Lateral head of gastrocnemius"], "k": "post", "d": 12, "cos": 0.4, "ou": ["Tibia", 0.05, 0.45], "src": "S p.645", "txt": "sur la ligne médiane du mollet, entre les chefs du gastrocnémien"},
+    {"t": "longe", "avec": "Crural fascia", "d": 6, "ou": {"soi": [0.75, 1]}, "poids": 2, "src": "R p.21", "txt": "sous la peau, contre le fascia"},
+    {"t": "loin", "avec": "Sural nerve", "d": 0.4, "ou": {"soi": [0.2, 1]}, "poids": 3, "src": "R p.21", "txt": "à côté du nerf sural"},
+    {"t": "passe", "d": 3, "par": {"xyz": [93.0, 100.0, -73.0]}, "poids": 20, "src": "R p.8", "txt": "derrière la malléole latérale"}
+  ]
+},
+"Great saphenous vein": {
+  "origine": [{"a": "Femoral vein", "src": "R p.19"}, {"a": "Dorsal venous arch of foot", "src": "R p.21"}],
+  "fin": [{"a": "Dorsal venous arch of foot", "src": "R p.21"}],
+  "calibre": [5, 4.6, 4.2, 3.6, 3, 2.4],
+  "rameaux": 0.6,
+  "libres": 1,
+  "regles": [
+    {"t": "hors", "avec": "Fascia lata", "ou": {"soi": [0.08, 0.45]}, "poids": 5, "src": "R p.19", "txt": "sous la peau de la cuisse, hors du fascia lata"},
+    {"t": "longe", "avec": "Fascia lata", "d": 6, "ou": {"soi": [0.02, 0.45]}, "poids": 2, "src": "R p.19", "txt": "sous la peau, contre le fascia"},
+    {"t": "cote", "avec": "Femur", "k": "med", "d": 40, "ou": ["Femur", 0.9, 1], "src": "R p.19", "txt": "derrière le condyle médial au genou"},
+    {"t": "hors", "avec": "Crural fascia", "ou": ["Tibia", 0.05, 1], "poids": 5, "src": "R p.19", "txt": "sous la peau de la jambe, hors du fascia crural"},
+    {"t": "longe", "avec": "Crural fascia", "d": 6, "ou": ["Tibia", 0, 1], "poids": 2, "src": "R p.19", "txt": "sous la peau, contre le fascia"},
+    {"t": "passe", "d": 5, "par": {"xyz": [62.0, 85.0, -8.0]}, "poids": 20, "src": "R p.19", "txt": "en avant de la malléole médiale"}
+  ]
+},
+"Superior lateral genicular artery": {
+  "origine": [{"a": "Popliteal artery", "pres": {"xyz": [75.5, 503, -32]}, "src": "R p.8"}, {"a": "Patellar anastomosis", "pres": {"xyz": [112, 463, 6]}, "src": "S p.649"}],
+  "calibre": [2.6, 2.2, 1.8, 1.4],
+  "pli": 80,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [84.0, 504.0, -30.4]}, "poids": 20, "src": "S p.647", "txt": "contourne le fémur au-dessus du condyle latéral, sous le court biceps, vers la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [90.0, 503.5, -30.5]}, "poids": 20, "src": "S p.647", "txt": "contourne le fémur au-dessus du condyle latéral, sous le court biceps, vers la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [97.0, 504.0, -27.7]}, "poids": 20, "src": "S p.647", "txt": "contourne le fémur au-dessus du condyle latéral, sous le court biceps, vers la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [104.0, 503.0, -23.5]}, "poids": 20, "src": "S p.647", "txt": "contourne le fémur au-dessus du condyle latéral, sous le court biceps, vers la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [108.2, 497.0, -17.0]}, "poids": 20, "src": "S p.647", "txt": "contourne le fémur au-dessus du condyle latéral, sous le court biceps, vers la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [108.8, 490.0, -15.0]}, "poids": 20, "src": "S p.647", "txt": "contourne le fémur au-dessus du condyle latéral, sous le court biceps, vers la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [111.0, 482.0, -14.5]}, "poids": 20, "src": "S p.647", "txt": "contourne le fémur au-dessus du condyle latéral, sous le court biceps, vers la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [114.5, 477.0, -13.7]}, "poids": 20, "src": "S p.647", "txt": "contourne le fémur au-dessus du condyle latéral, sous le court biceps, vers la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [114.3, 470.0, -9.5]}, "poids": 20, "src": "S p.647", "txt": "contourne le fémur au-dessus du condyle latéral, sous le court biceps, vers la patella"}
+  ]
+},
+"Superior medial genicular artery": {
+  "origine": [{"a": "Femoral artery", "src": "A Gray"}, {"a": "Popliteal artery", "pres": {"xyz": [75.3, 503, -32]}, "src": "R p.8"}],
+  "fin": [{"a": "Patellar anastomosis", "src": "S p.649"}],
+  "calibre": [2.6, 2.2, 2, 1.6],
+  "traverse": ["Vastus medialis muscle", "Adductor magnus"],
+  "pli": 80,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [62.0, 502.0, -29.5]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "contourne le fémur au-dessus du condyle médial, sous le tendon du grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [51.5, 500.0, -26.8]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "contourne le fémur au-dessus du condyle médial, sous le tendon du grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [46.0, 490.0, -18.5]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "contourne le fémur au-dessus du condyle médial, sous le tendon du grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [43.0, 480.0, -16.5]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "contourne le fémur au-dessus du condyle médial, sous le tendon du grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [43.5, 470.0, -9.5]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "contourne le fémur au-dessus du condyle médial, sous le tendon du grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [50.5, 460.0, -3.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "contourne le fémur au-dessus du condyle médial, sous le tendon du grand adducteur"},
+    {"t": "longe", "avec": "Femur", "d": 12, "ou": {"soi": [0, 1]}, "src": "S p.647", "txt": "contre le fémur"},
+    {"t": "dans", "avec": ["Crural fascia", "Fascia lata"], "toutes": true, "min": 0.85, "poids": 3, "src": "S p.649", "txt": "sous le fascia, contre le genou"}
+  ]
+},
+"Inferior lateral genicular artery": {
+  "origine": [{"a": "Popliteal artery", "src": "R p.8"}],
+  "fin": [{"a": "Patellar anastomosis", "src": "S p.649"}],
+  "calibre": [2.4, 2.1, 1.8, 1.4],
+  "pli": 80,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [87.0, 437.0, -56.0]}, "poids": 20, "src": "S p.647", "txt": "sur le ménisque latéral, sous le chef latéral du gastrocnémien et le ligament collatéral fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [97.0, 437.5, -53.0]}, "poids": 20, "src": "S p.647", "txt": "sur le ménisque latéral, sous le chef latéral du gastrocnémien et le ligament collatéral fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105.0, 439.0, -49.5]}, "poids": 20, "src": "S p.647", "txt": "sur le ménisque latéral, sous le chef latéral du gastrocnémien et le ligament collatéral fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [112.5, 442.0, -43.5]}, "poids": 20, "src": "S p.647", "txt": "sur le ménisque latéral, sous le chef latéral du gastrocnémien et le ligament collatéral fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [114.5, 447.0, -31.0]}, "poids": 20, "src": "S p.647", "txt": "sur le ménisque latéral, sous le chef latéral du gastrocnémien et le ligament collatéral fibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [112.0, 448.0, -14.0]}, "poids": 20, "src": "S p.647", "txt": "sur le ménisque latéral, sous le chef latéral du gastrocnémien et le ligament collatéral fibulaire"},
+    {"t": "longe", "avec": ["Femur", "Tibia", "Popliteus muscle"], "d": 12, "ou": {"soi": [0, 1]}, "src": "S p.647", "txt": "contre l'articulation"}
+  ]
+},
+"Inferior medial genicular artery": {
+  "origine": [{"a": "Popliteal artery", "src": "R p.8"}],
+  "fin": [{"a": "Patellar anastomosis", "src": "S p.649"}],
+  "calibre": [2.4, 2.1, 1.8, 1.5],
+  "pli": 80,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [69.5, 428.0, -57.5]}, "poids": 20, "src": "S p.647", "txt": "sous le chef médial du gastrocnémien, puis sous le ligament collatéral tibial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [60.0, 425.0, -54.5]}, "poids": 20, "src": "S p.647", "txt": "sous le chef médial du gastrocnémien, puis sous le ligament collatéral tibial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [50.0, 421.0, -48.3]}, "poids": 20, "src": "S p.647", "txt": "sous le chef médial du gastrocnémien, puis sous le ligament collatéral tibial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [42.5, 418.0, -42.0]}, "poids": 20, "src": "S p.647", "txt": "sous le chef médial du gastrocnémien, puis sous le ligament collatéral tibial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [41.0, 413.0, -30.0]}, "poids": 20, "src": "S p.647", "txt": "sous le chef médial du gastrocnémien, puis sous le ligament collatéral tibial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [45.5, 411.0, -20.0]}, "poids": 20, "src": "S p.647", "txt": "sous le chef médial du gastrocnémien, puis sous le ligament collatéral tibial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [53.0, 413.0, -9.5]}, "poids": 20, "src": "S p.647", "txt": "sous le chef médial du gastrocnémien, puis sous le ligament collatéral tibial"},
+    {"t": "longe", "avec": ["Tibia", "Popliteus muscle"], "d": 8, "ou": {"soi": [0.2, 1]}, "src": "S p.647", "txt": "contourne le condyle médial du tibia, sous le ligament collatéral tibial"}
+  ]
+},
+"Middle genicular artery": {
+  "origine": [{"a": "Popliteal artery", "src": "R p.8"}, {"par": {"xyz": [99, 485, -56]}, "src": "A Gray"}, {"par": {"xyz": [106, 474, -59]}, "src": "A Gray"}],
+  "calibre": [2.2, 1.8, 1.2, 0.8],
+  "rameaux": 0.6,
+  "libres": 5,
+  "mineur": true,
+  "traverse": ["Medial head of gastrocnemius", "Lateral head of gastrocnemius", "Plantaris muscle"],
+  "pli": 80,
+  "regles": [
+    {"t": "dans", "avec": ["Medial head of gastrocnemius", "Lateral head of gastrocnemius", "Plantaris muscle"], "toutes": true, "min": 0.05, "src": "R p.8", "txt": "le modèle montre ici les artères surales : elles entrent dans les chefs du gastrocnémien"}
+  ]
+},
+"Patellar anastomosis": {
+  "origine": [{"a": ["Superior medial genicular artery"], "src": "S p.649"}, {"a": "Anterior tibial artery", "pres": {"xyz": [101, 370.5, -37]}, "src": "R p.9"}],
+  "calibre": 1.7,
+  "mineur": true,
+  "traverse": ["Vastus lateralis muscle", "Vastus medialis muscle", "Tibialis anterior muscle"],
+  "pli": 80,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [107.0, 410.0, -3.0]}, "poids": 20, "toutes": true, "src": "R p.9", "txt": "récurrente tibiale antérieure : remonte à travers le tibial antérieur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [108.5, 400.0, -10.0]}, "poids": 20, "toutes": true, "src": "R p.9", "txt": "récurrente tibiale antérieure : remonte à travers le tibial antérieur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [107.0, 390.0, -23.0]}, "poids": 20, "toutes": true, "src": "R p.9", "txt": "récurrente tibiale antérieure : remonte à travers le tibial antérieur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105.5, 382.0, -29.5]}, "poids": 20, "toutes": true, "src": "R p.9", "txt": "récurrente tibiale antérieure : remonte à travers le tibial antérieur"},
+    {"t": "dans", "avec": ["Crural fascia", "Fascia lata"], "toutes": true, "min": 0.85, "poids": 3, "src": "S p.649", "txt": "sous le fascia, contre le genou"},
+    {"t": "longe", "avec": ["Femur", "Tibia", "Patella"], "d": 16, "toutes": true, "src": "S p.649", "txt": "cercle artériel péri-rotulien"}
+  ]
+},
+"Genicular veins": {
+  "origine": [{"a": "Popliteal vein", "src": "S p.647"}, {"a": "Anterior tibial veins", "pres": {"xyz": [103, 366.5, -37.5]}, "src": "S p.647"}],
+  "calibre": 1.9,
+  "mineur": true,
+  "pli": 80,
+  "traverse": ["Adductor magnus", "Vastus medialis muscle"],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [90.0, 508.0, -29.5]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère supéro-latérale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [98.0, 507.0, -27.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère supéro-latérale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [106.0, 505.0, -22.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère supéro-latérale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [110.5, 494.0, -19.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère supéro-latérale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [113.5, 486.0, -17.5]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère supéro-latérale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [117.5, 478.0, -14.5]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère supéro-latérale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [117.0, 468.0, -6.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère supéro-latérale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [88.0, 444.0, -54.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère inféro-latérale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [97.0, 443.5, -52.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère inféro-latérale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105.0, 444.0, -50.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère inféro-latérale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [112.6, 446.0, -45.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère inféro-latérale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [115.5, 444.0, -36.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère inféro-latérale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [113.5, 440.0, -24.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère inféro-latérale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105.0, 431.0, -8.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère inféro-latérale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [66.0, 436.0, -55.5]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère inféro-médiale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [56.0, 430.0, -52.5]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère inféro-médiale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [46.0, 424.0, -46.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère inféro-médiale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [78.0, 528.0, -32.5]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère supéro-médiale, puis devant la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [72.5, 525.0, -32.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère supéro-médiale, puis devant la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [66.0, 520.0, -29.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère supéro-médiale, puis devant la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [59.0, 512.0, -23.5]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère supéro-médiale, puis devant la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [54.0, 500.0, -20.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère supéro-médiale, puis devant la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [47.5, 490.0, -15.5]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère supéro-médiale, puis devant la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [46.0, 480.0, -13.5]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère supéro-médiale, puis devant la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [46.5, 470.0, -6.5]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère supéro-médiale, puis devant la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [90.0, 470.0, 17.0]}, "poids": 20, "toutes": true, "src": "S p.647", "txt": "avec l’artère supéro-médiale, puis devant la patella"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105.0, 420.0, 3.0]}, "poids": 20, "toutes": true, "src": "R p.9", "txt": "avec la récurrente tibiale antérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [109.0, 410.0, -5.5]}, "poids": 20, "toutes": true, "src": "R p.9", "txt": "avec la récurrente tibiale antérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [111.0, 400.0, -13.0]}, "poids": 20, "toutes": true, "src": "R p.9", "txt": "avec la récurrente tibiale antérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [109.0, 390.0, -20.5]}, "poids": 20, "toutes": true, "src": "R p.9", "txt": "avec la récurrente tibiale antérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [108.0, 382.0, -26.0]}, "poids": 20, "toutes": true, "src": "R p.9", "txt": "avec la récurrente tibiale antérieure"},
+    {"t": "dans", "avec": ["Crural fascia", "Fascia lata"], "toutes": true, "min": 0.85, "poids": 3, "src": "S p.649", "txt": "sous le fascia, contre le genou"},
+    {"t": "longe", "avec": ["Femur", "Tibia", "Patella", "Popliteus muscle"], "d": 16, "toutes": true, "src": "S p.647", "txt": "satellites des artères articulaires, contre l'articulation"}
+  ]
+},
+"Dorsalis pedis artery": {
+  "origine": [{"a": "Anterior tibial artery", "src": "R p.21"}],
+  "fin": [{"a": "Dorsal metatarsal arteries", "src": "R p.21"}],
+  "calibre": [2.8, 2.6, 2.5],
+  "pli": 60,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [80.0, 81.0, -10.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sur le tarse, entre les tendons du long extenseur de l’hallux et du long extenseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [80.0, 78.3, -5.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sur le tarse, entre les tendons du long extenseur de l’hallux et du long extenseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [80.0, 77.2, 0.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sur le tarse, entre les tendons du long extenseur de l’hallux et du long extenseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [80.0, 74.0, 7.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sur le tarse, entre les tendons du long extenseur de l’hallux et du long extenseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [79.7, 71.0, 14.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sur le tarse, entre les tendons du long extenseur de l’hallux et du long extenseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [81.5, 66.0, 25.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sur le tarse, entre les tendons du long extenseur de l’hallux et du long extenseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [83.0, 55.5, 35.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sur le tarse, entre les tendons du long extenseur de l’hallux et du long extenseur des orteils"}
+  ]
+},
+"Lateral tarsal artery": {
+  "origine": [{"a": ["Dorsalis pedis artery", "Anterior tibial artery"], "src": "R p.21"}],
+  "fin": [{"a": "Arcuate artery", "src": "R p.21"}],
+  "calibre": [2, 1.8, 1.6],
+  "pli": 80,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [83.0, 80.0, -13.0]}, "poids": 20, "src": "R p.21", "txt": "en dehors, sous le court extenseur des orteils, contre le tarse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [87.7, 72.0, -15.0]}, "poids": 20, "src": "R p.21", "txt": "en dehors, sous le court extenseur des orteils, contre le tarse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [89.0, 64.0, -15.5]}, "poids": 20, "src": "R p.21", "txt": "en dehors, sous le court extenseur des orteils, contre le tarse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [93.5, 59.5, -16.0]}, "poids": 20, "src": "R p.21", "txt": "en dehors, sous le court extenseur des orteils, contre le tarse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [99.5, 55.5, -16.5]}, "poids": 20, "src": "R p.21", "txt": "en dehors, sous le court extenseur des orteils, contre le tarse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105.5, 49.0, -15.0]}, "poids": 20, "src": "R p.21", "txt": "en dehors, sous le court extenseur des orteils, contre le tarse"}
+  ]
+},
+"Arcuate artery": {
+  "origine": [{"a": "Dorsalis pedis artery", "src": "R p.21"}],
+  "fin": [{"a": "Lateral tarsal artery", "src": "R p.21"}],
+  "calibre": [2, 1.9, 1.8],
+  "pli": 80,
+  "regles": [
+    {"t": "sous", "avec": "Extensor digitorum brevis", "k": "sup+lat", "d": 25, "ou": {"soi": [0.35, 0.75]}, "src": "R p.21", "txt": "sous le court extenseur, sur la base des métatarsiens"},
+    {"t": "passe", "d": 3, "par": {"xyz": [91.0, 64.5, 21.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sur la base des métatarsiens"},
+    {"t": "passe", "d": 3, "par": {"xyz": [98.0, 61.0, 14.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sur la base des métatarsiens"},
+    {"t": "passe", "d": 3, "par": {"xyz": [103.5, 54.8, 7.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sur la base des métatarsiens"},
+    {"t": "passe", "d": 3, "par": {"xyz": [106.5, 51.0, 0.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sur la base des métatarsiens"},
+    {"t": "passe", "d": 3, "par": {"xyz": [110.0, 44.5, -8.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sur la base des métatarsiens"}
+  ]
+},
+"Dorsal metatarsal arteries": {
+  "origine": [{"a": "Arcuate artery", "src": "R p.21"}],
+  "fin": [{"a": "Dorsal digital arteries of foot", "src": "R p.21"}],
+  "mineur": true,
+  "pli": 60,
+  "regles": [
+    {"t": "sur", "avec": "Dorsal interossei muscles of foot", "k": "sup+lat", "d": 12, "toutes": true, "min": 0.45, "ou": {"dela": {"xyz": [80, 60, 35]}, "vers": "ant"}, "src": "R p.21", "txt": "sur les interosseux dorsaux, sous les tendons extenseurs"}
+  ]
+},
+"Deep plantar artery": {
+  "origine": [{"a": "Dorsalis pedis artery", "src": "R p.21"}, {"a": "Plantar arch", "pres": {"xyz": [87.8, 43, 21]}, "src": "R p.11"}],
+  "calibre": [2, 1.8],
+  "mineur": true,
+  "pli": 80,
+  "traverse": ["Dorsal interossei muscles of foot"],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [83.3, 49.0, 31.0]}, "poids": 20, "src": "R p.21", "txt": "plonge entre les deux premiers métatarsiens vers l’arcade plantaire"}
+  ]
+},
+"Dorsal venous arch of foot": {
+  "origine": [{"a": "Great saphenous vein", "src": "R p.21"}],
+  "fin": [{"a": "Small saphenous vein", "src": "R p.21"}],
+  "calibre": [2.6, 2.4, 2.4, 2.4],
+  "pli": 60,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [112.5, 48.0, -15.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sous la peau, par-dessus les tendons extenseurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [113.0, 51.5, -8.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sous la peau, par-dessus les tendons extenseurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [113.0, 58.0, 0.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sous la peau, par-dessus les tendons extenseurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [111.5, 61.5, 7.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sous la peau, par-dessus les tendons extenseurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [108.5, 65.0, 14.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sous la peau, par-dessus les tendons extenseurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [101.0, 68.5, 21.0]}, "poids": 20, "toutes": true, "src": "R p.21", "txt": "sous la peau, par-dessus les tendons extenseurs"},
+    {"t": "hors", "avec": "Crural fascia", "ou": {"soi": [0, 1]}, "poids": 6, "src": "R p.21", "txt": "sous la peau, par-dessus les tendons extenseurs"},
+    {"t": "longe", "avec": "Crural fascia", "d": 4, "ou": {"soi": [0, 1]}, "poids": 3, "src": "R p.21", "txt": "sous la peau, sur le fascia"}
+  ]
+},
+"Dorsal metatarsal veins": {
+  "origine": [{"a": "Dorsal venous arch of foot", "src": "R p.21"}],
+  "fin": [{"a": "Dorsal digital veins of foot", "src": "R p.21"}],
+  "mineur": true,
+  "pli": 60,
+  "regles": [
+    {"t": "hors", "avec": "Crural fascia", "toutes": true, "poids": 6, "src": "R p.21", "txt": "sous la peau du dos du pied"},
+    {"t": "longe", "avec": "Crural fascia", "d": 4, "toutes": true, "poids": 3, "src": "R p.21", "txt": "sous la peau, sur le fascia"}
+  ]
+},
+"Intercapitular veins of foot": {
+  "origine": [{"a": "Dorsal metatarsal veins", "src": "R p.21"}, {"a": "Plantar metatarsal veins", "src": "A Gray"}, {"a": "Plantar metatarsal veins", "src": "A Gray"}, {"a": "Plantar metatarsal veins", "src": "A Gray"}, {"a": "Plantar metatarsal veins", "src": "A Gray"}, {"a": "Plantar metatarsal veins", "src": "A Gray"}, {"a": "Plantar metatarsal veins", "src": "A Gray"}, {"a": "Plantar metatarsal veins", "src": "A Gray"}, {"a": "Plantar metatarsal veins", "src": "A Gray"}],
+  "mineur": true,
+  "pli": 80,
+  "traverse": ["Dorsal interossei muscles of foot", "Plantar interossei muscles", "Transverse head of adductor hallucis", "Oblique head of adductor hallucis"],
+  "regles": [
+    {"t": "longe", "avec": ["Dorsal interossei muscles of foot", "Plantar interossei muscles"], "d": 12, "toutes": true, "min": 0.6, "src": "A Gray", "txt": "traverse l’espace entre deux métatarsiens"}
+  ]
+},
+"Lateral plantar artery": {
+  "origine": [{"a": "Posterior tibial artery", "src": "R p.10"}],
+  "fin": [{"a": "Plantar arch", "src": "R p.11"}],
+  "calibre": [2.4, 2, 1.8],
+  "pli": 60,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [66.5, 35.0, -29.5]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre le court fléchisseur des orteils et le carré plantaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [72.6, 26.6, -25.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre le court fléchisseur des orteils et le carré plantaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [80.0, 23.4, -21.8]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre le court fléchisseur des orteils et le carré plantaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [88.0, 22.8, -17.5]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre le court fléchisseur des orteils et le carré plantaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [95.0, 22.6, -13.8]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre le court fléchisseur des orteils et le carré plantaire"}
+  ]
+},
+"Lateral plantar veins": {
+  "origine": [{"a": "Posterior tibial veins", "src": "R p.10"}],
+  "fin": [{"a": "Plantar venous arch", "src": "R p.11"}],
+  "calibre": [2.1, 1.9, 1.8],
+  "pli": 60,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [67.3, 34.0, -30.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre le court fléchisseur des orteils et le carré plantaire, avec l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [71.2, 28.8, -27.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre le court fléchisseur des orteils et le carré plantaire, avec l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [74.5, 25.0, -22.5]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre le court fléchisseur des orteils et le carré plantaire, avec l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [80.0, 22.9, -19.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre le court fléchisseur des orteils et le carré plantaire, avec l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [88.0, 22.4, -15.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre le court fléchisseur des orteils et le carré plantaire, avec l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [95.0, 22.0, -11.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre le court fléchisseur des orteils et le carré plantaire, avec l'artère"}
+  ]
+},
+"Medial plantar artery": {
+  "origine": [{"a": "Posterior tibial artery", "src": "R p.10"}],
+  "fin": [{"a": "Superficial branch of medial plantar artery", "src": "R p.10"}],
+  "calibre": [2.3, 2, 1.7],
+  "pli": 60,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [65.3, 39.0, -25.0]}, "poids": 20, "toutes": true, "src": "R p.10", "txt": "entre l'abducteur de l'hallux et le court fléchisseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [65.7, 42.3, -15.0]}, "poids": 20, "toutes": true, "src": "R p.10", "txt": "entre l'abducteur de l'hallux et le court fléchisseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [65.8, 43.5, -8.0]}, "poids": 20, "toutes": true, "src": "R p.10", "txt": "entre l'abducteur de l'hallux et le court fléchisseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [65.0, 41.0, 0.0]}, "poids": 20, "toutes": true, "src": "R p.10", "txt": "entre l'abducteur de l'hallux et le court fléchisseur des orteils"},
+    {"t": "passe", "d": 3, "par": {"xyz": [62.0, 41.0, 5.0]}, "poids": 20, "toutes": true, "src": "R p.10", "txt": "entre l'abducteur de l'hallux et le court fléchisseur des orteils"}
+  ]
+},
+"Superficial branch of medial plantar artery": {
+  "origine": [{"a": "Medial plantar artery", "src": "R p.10"}],
+  "fin": [{"a": "First metatarsal bone", "d": 6, "src": "A Gray"}],
+  "libres": 1,
+  "calibre": [1.7, 1.5, 1.2],
+  "regles": [
+    {"t": "longe", "avec": "Abductor hallucis", "d": 6, "ou": {"soi": [0, 0.9]}, "src": "A Gray", "txt": "le long de l'abducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [60.5, 38.0, 28.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "au bord médial de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [62.5, 34.4, 43.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "au bord médial de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [62.7, 28.5, 58.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "au bord médial de l'hallux"}
+  ]
+},
+"Medial plantar veins": {
+  "origine": [{"a": "Posterior tibial veins", "src": "R p.10"}],
+  "fin": [{"a": "Plantar digital veins", "src": "A Gray"}],
+  "calibre": [2.1, 1.8, 1.5],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [63.2, 37.8, -25.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "entre l'abducteur de l'hallux et le court fléchisseur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [65.0, 38.9, -15.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "entre l'abducteur de l'hallux et le court fléchisseur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [66.0, 39.0, -8.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "entre l'abducteur de l'hallux et le court fléchisseur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [65.6, 38.8, 0.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "entre l'abducteur de l'hallux et le court fléchisseur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [66.3, 36.5, 7.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "entre l'abducteur de l'hallux et le court fléchisseur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [64.0, 36.5, 14.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "entre l'abducteur de l'hallux et le court fléchisseur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [63.6, 33.3, 21.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "entre l'abducteur de l'hallux et le court fléchisseur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [64.4, 31.0, 28.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "entre l'abducteur de l'hallux et le court fléchisseur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [64.0, 30.3, 35.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "entre l'abducteur de l'hallux et le court fléchisseur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [64.3, 29.0, 43.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "entre l'abducteur de l'hallux et le court fléchisseur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [62.6, 27.5, 50.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "entre l'abducteur de l'hallux et le court fléchisseur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [63.0, 24.0, 58.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "entre l'abducteur de l'hallux et le court fléchisseur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [61.6, 20.5, 65.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "entre l'abducteur de l'hallux et le court fléchisseur de l'hallux"}
+  ]
+},
+"Plantar arch": {
+  "origine": [{"a": "Lateral plantar artery", "src": "R p.11"}],
+  "fin": [{"a": ["Superficial branch of medial plantar artery", "Medial plantar artery"], "src": "A Gray"}],
+  "calibre": [1.9, 1.9, 1.8, 1.6],
+  "pli": 80,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [102.5, 21.3, -11.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "profonde : sur la base des métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [102.4, 24.0, -8.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "profonde : sur la base des métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [103.2, 29.5, 1.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "profonde : sur la base des métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [104.0, 31.5, 8.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "profonde : sur la base des métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [103.3, 34.0, 14.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "profonde : sur la base des métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [102.0, 37.8, 19.5]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "profonde : sur la base des métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [98.5, 40.5, 21.5]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "profonde : sur la base des métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [95.0, 41.7, 22.5]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "profonde : sur la base des métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [91.0, 42.3, 22.5]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "profonde : sur la base des métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [87.8, 43.0, 21.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "profonde : sur la base des métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [86.0, 38.0, 18.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "profonde : sur la base des métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [81.0, 37.0, 13.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "profonde : sur la base des métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [76.0, 37.8, 9.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "profonde : sur la base des métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [71.0, 39.2, 7.5]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "profonde : sur la base des métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [65.0, 40.0, 7.5]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "profonde : sur la base des métatarsiens, au-dessus de l'adducteur de l'hallux"}
+  ]
+},
+"Plantar venous arch": {
+  "origine": [{"a": "Lateral plantar veins", "src": "R p.11"}],
+  "fin": [{"a": "Medial plantar veins", "src": "A Gray"}],
+  "calibre": [1.9, 1.8, 1.7, 1.6],
+  "pli": 80,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [102.0, 18.5, -11.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec l'arcade artérielle, profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [101.5, 20.5, -8.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec l'arcade artérielle, profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [102.3, 26.0, 1.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec l'arcade artérielle, profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105.3, 29.7, 8.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec l'arcade artérielle, profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105.0, 32.2, 14.5]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec l'arcade artérielle, profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [103.6, 36.0, 20.5]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec l'arcade artérielle, profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [100.5, 38.7, 23.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec l'arcade artérielle, profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [96.0, 40.0, 24.5]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec l'arcade artérielle, profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [91.5, 40.7, 25.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec l'arcade artérielle, profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [88.0, 41.0, 24.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec l'arcade artérielle, profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [81.5, 35.0, 19.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec l'arcade artérielle, profonde"},
+    {"t": "passe", "d": 3, "par": {"xyz": [75.0, 33.0, 15.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec l'arcade artérielle, profonde"}
+  ]
+},
+"Plantar metatarsal arteries": {
+  "origine": [{"a": "Plantar arch", "src": "R p.11"}],
+  "fin": [{"a": "Common plantar digital arteries", "src": "R p.11"}],
+  "mineur": true,
+  "pli": 60,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [88.5, 42.8, 28.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre les métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [86.3, 41.0, 35.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre les métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [85.0, 37.5, 43.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre les métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [84.3, 35.0, 50.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre les métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [84.2, 27.8, 58.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre les métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [99.3, 38.7, 21.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre les métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [99.0, 37.0, 28.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre les métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [99.7, 33.0, 43.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre les métatarsiens, au-dessus de l'adducteur de l'hallux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [100.8, 26.5, 58.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "entre les métatarsiens, au-dessus de l'adducteur de l'hallux"}
+  ]
+},
+"Plantar metatarsal veins": {
+  "origine": [{"a": "Plantar venous arch", "src": "R p.11"}],
+  "fin": [{"a": "Plantar digital veins", "src": "R p.11"}],
+  "mineur": true,
+  "pli": 60,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [90.0, 41.0, 28.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec les artères métatarsiennes plantaires"},
+    {"t": "passe", "d": 3, "par": {"xyz": [88.0, 39.5, 35.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec les artères métatarsiennes plantaires"},
+    {"t": "passe", "d": 3, "par": {"xyz": [86.8, 36.8, 43.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec les artères métatarsiennes plantaires"},
+    {"t": "passe", "d": 3, "par": {"xyz": [86.0, 33.8, 50.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec les artères métatarsiennes plantaires"},
+    {"t": "passe", "d": 3, "par": {"xyz": [86.0, 26.3, 58.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec les artères métatarsiennes plantaires"},
+    {"t": "passe", "d": 3, "par": {"xyz": [100.5, 36.0, 21.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec les artères métatarsiennes plantaires"},
+    {"t": "passe", "d": 3, "par": {"xyz": [100.3, 34.5, 28.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec les artères métatarsiennes plantaires"},
+    {"t": "passe", "d": 3, "par": {"xyz": [100.6, 30.5, 43.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec les artères métatarsiennes plantaires"},
+    {"t": "passe", "d": 3, "par": {"xyz": [101.8, 23.5, 58.0]}, "poids": 20, "toutes": true, "src": "R p.11", "txt": "avec les artères métatarsiennes plantaires"}
+  ]
+},
+"Common plantar digital arteries": {
+  "origine": [{"a": "Plantar metatarsal arteries", "src": "R p.11"}],
+  "fin": [{"a": "Proper plantar digital arteries", "src": "R p.11"}],
+  "mineur": true,
+  "pli": 60,
+  "regles": [
+    {"t": "longe", "avec": ["Proximal phalanx of first finger of foot", "Proximal phalanx of second finger of foot", "Proximal phalanx of third finger of foot", "Proximal phalanx of fourth finger of foot", "Proximal phalanx of fifth finger of foot", "Second metatarsal bone", "Third metatarsal bone", "Fourth metatarsal bone", "Fifth metatarsal bone"], "d": 12, "toutes": true, "src": "A Gray", "txt": "entre les têtes des métatarsiens"}
+  ]
+},
+"Perforating branches of plantar metatarsal arteries": {
+  "origine": [{"a": "Plantar metatarsal arteries", "src": "A Gray"}, {"a": "Plantar metatarsal arteries", "src": "A Gray"}, {"a": "Plantar metatarsal arteries", "src": "A Gray"}, {"a": "Plantar metatarsal arteries", "src": "A Gray"}, {"a": "Plantar metatarsal arteries", "src": "A Gray"}],
+  "fin": [{"a": "Dorsal metatarsal arteries", "src": "A Gray"}],
+  "mineur": true,
+  "pli": 80,
+  "traverse": ["Dorsal interossei muscles of foot", "Plantar interossei muscles", "Transverse head of adductor hallucis"],
+  "regles": [
+    {"t": "longe", "avec": ["Dorsal interossei muscles of foot", "Plantar interossei muscles"], "d": 12, "toutes": true, "min": 0.6, "src": "A Gray", "txt": "traverse l’espace entre deux métatarsiens"}
+  ]
+},
+"Calcaneal branches of posterior tibial artery": {
+  "origine": [{"a": "Posterior tibial artery", "src": "R p.10"}],
+  "libres": 1,
+  "calibre": [1.8, 1.2],
+  "mineur": true,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": "Calcaneus", "d": 16, "src": "A Gray", "txt": "vers la face médiale du talon"}
+  ]
+},
+"Calcaneal branches of fibular artery": {
+  "origine": [{"a": "Fibular artery", "pres": {"xyz": [92.5, 64, -62]}, "src": "R p.10"}],
+  "libres": 1,
+  "calibre": [1.4, 1],
+  "mineur": true,
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": "Calcaneus", "d": 16, "src": "A Gray", "txt": "vers la face latérale du talon"},
+    {"t": "loin", "avec": "Sural nerve", "d": 0.4, "poids": 3, "src": "A Gray", "txt": "à côté du nerf sural"}
+  ]
+},
+"Proper plantar digital arteries": {
+  "origine": [{"a": "Common plantar digital arteries", "src": "R p.11"}, {"a": "Distal phalanx of first finger of foot", "pres": {"xyz": [91.5, 12.7, 127]}, "d": 3, "src": "R p.11"}, {"a": "Distal phalanx of second finger of foot", "pres": {"xyz": [98.2, 12.1, 130]}, "d": 3, "src": "R p.11"}, {"a": "Distal phalanx of second finger of foot", "pres": {"xyz": [108.1, 12.1, 130]}, "d": 3, "src": "R p.11"}, {"a": "Distal phalanx of third finger of foot", "pres": {"xyz": [113.5, 11.3, 124]}, "d": 3, "src": "R p.11"}, {"a": "Distal phalanx of third finger of foot", "pres": {"xyz": [123.5, 11.3, 124]}, "d": 3, "src": "R p.11"}, {"a": "Distal phalanx of fourth finger of foot", "pres": {"xyz": [128.9, 10.7, 112]}, "d": 3, "src": "R p.11"}, {"a": "Distal phalanx of fourth finger of foot", "pres": {"xyz": [137.5, 10.7, 112]}, "d": 3, "src": "R p.11"}, {"a": "Distal phalanx of fifth finger of foot", "pres": {"xyz": [139.9, 10.5, 94]}, "d": 3, "src": "R p.11"}, {"a": "Distal phalanx of fifth finger of foot", "pres": {"xyz": [147.5, 10.5, 94]}, "d": 3, "src": "R p.11"}],
+  "fin": [{"a": ["Distal phalanx of first finger of foot", "Distal phalanx of second finger of foot", "Distal phalanx of third finger of foot", "Distal phalanx of fourth finger of foot", "Distal phalanx of fifth finger of foot"], "src": "R p.11"}],
+  "mineur": true,
+  "pli": 60,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [82.9, 18.1, 96]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 1, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [87.7, 15.3, 105]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 1, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [90.2, 14.0, 114]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 1, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [91.5, 19.8, 97]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 2, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [93.8, 15.9, 106]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 2, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [94.2, 15.4, 115]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 2, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [96.8, 12.2, 124]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 2, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [102.4, 19.8, 97]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 2, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105.7, 15.9, 106]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 2, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105.6, 15.4, 115]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 2, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [109.1, 12.2, 124]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 2, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [106.6, 17.6, 92]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 3, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [108.5, 14.9, 101]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 3, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [110.0, 13.9, 110]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 3, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [115.4, 17.6, 92]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 3, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [120.0, 14.9, 101]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 3, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [120.8, 13.9, 110]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 3, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [122.2, 13.2, 88]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 4, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [123.1, 12.7, 97]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 4, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [126.4, 11.8, 106]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 4, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [132.6, 13.2, 88]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 4, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [134.7, 12.7, 97]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 4, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [137.9, 11.8, 106]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 4, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [134.7, 11.8, 82]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 5, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [146.6, 11.8, 82]}, "poids": 12, "toutes": true, "src": "R p.11", "txt": "de part et d’autre des orteils, côté plantaire : orteil 5, bord latéral"}
+  ]
+},
+"Dorsal digital arteries of foot": {
+  "origine": [{"a": "Dorsal metatarsal arteries", "src": "R p.21"}, {"a": "Distal phalanx of first finger of foot", "pres": {"xyz": [91.4, 15.9, 127]}, "d": 3, "src": "R p.21"}, {"a": "Distal phalanx of second finger of foot", "pres": {"xyz": [98.3, 14.8, 130]}, "d": 3, "src": "R p.21"}, {"a": "Distal phalanx of second finger of foot", "pres": {"xyz": [108.0, 14.8, 130]}, "d": 3, "src": "R p.21"}, {"a": "Distal phalanx of third finger of foot", "pres": {"xyz": [113.6, 13.9, 124]}, "d": 3, "src": "R p.21"}, {"a": "Distal phalanx of third finger of foot", "pres": {"xyz": [123.4, 13.9, 124]}, "d": 3, "src": "R p.21"}, {"a": "Distal phalanx of fourth finger of foot", "pres": {"xyz": [129.0, 12.9, 112]}, "d": 3, "src": "R p.21"}, {"a": "Distal phalanx of fourth finger of foot", "pres": {"xyz": [137.4, 12.9, 112]}, "d": 3, "src": "R p.21"}, {"a": "Distal phalanx of fifth finger of foot", "pres": {"xyz": [147.4, 12.4, 94]}, "d": 3, "src": "R p.21"}],
+  "fin": [{"a": ["Distal phalanx of first finger of foot", "Distal phalanx of second finger of foot", "Distal phalanx of third finger of foot", "Distal phalanx of fourth finger of foot", "Distal phalanx of fifth finger of foot"], "src": "R p.21"}],
+  "mineur": true,
+  "pli": 60,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [82.8, 23.8, 96]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 1, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [87.6, 21.0, 105]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 1, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [90.1, 19.5, 114]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 1, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [91.6, 22.5, 97]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 2, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [93.9, 19.8, 106]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 2, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [94.3, 19.3, 115]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 2, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [96.9, 15.6, 124]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 2, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [102.3, 22.5, 97]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 2, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105.6, 19.8, 106]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 2, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105.5, 19.3, 115]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 2, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [109.0, 15.6, 124]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 2, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [106.7, 20.7, 92]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 3, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [108.6, 18.4, 101]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 3, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [110.1, 17.3, 110]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 3, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [115.3, 20.7, 92]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 3, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [119.9, 18.4, 101]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 3, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [120.7, 17.3, 110]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 3, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [122.3, 17.4, 88]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 4, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [123.2, 16.2, 97]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 4, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [126.5, 15.5, 106]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 4, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [132.5, 17.4, 88]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 4, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [134.6, 16.2, 97]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 4, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [137.8, 15.5, 106]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 4, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [146.5, 14.9, 82]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 5, bord latéral"},
+    {"t": "loin", "avec": "Sural nerve", "d": 0.4, "poids": 3, "toutes": true, "src": "A Gray", "txt": "à côté du nerf sural"}
+  ]
+},
+"Plantar digital veins": {
+  "origine": [{"a": "Plantar metatarsal veins", "src": "R p.11"}, {"a": "Distal phalanx of first finger of foot", "pres": {"xyz": [77.2, 11.0, 127]}, "d": 3, "src": "A Gray"}, {"a": "Distal phalanx of first finger of foot", "pres": {"xyz": [91.4, 11.0, 127]}, "d": 3, "src": "A Gray"}, {"a": "Distal phalanx of second finger of foot", "pres": {"xyz": [98.3, 10.7, 130]}, "d": 3, "src": "A Gray"}, {"a": "Distal phalanx of second finger of foot", "pres": {"xyz": [108.0, 10.7, 130]}, "d": 3, "src": "A Gray"}, {"a": "Distal phalanx of third finger of foot", "pres": {"xyz": [113.6, 9.9, 124]}, "d": 3, "src": "A Gray"}, {"a": "Distal phalanx of third finger of foot", "pres": {"xyz": [123.4, 9.9, 124]}, "d": 3, "src": "A Gray"}, {"a": "Distal phalanx of fourth finger of foot", "pres": {"xyz": [129.0, 9.5, 112]}, "d": 3, "src": "A Gray"}, {"a": "Distal phalanx of fourth finger of foot", "pres": {"xyz": [137.4, 9.5, 112]}, "d": 3, "src": "A Gray"}, {"a": "Distal phalanx of fifth finger of foot", "pres": {"xyz": [140.0, 9.4, 94]}, "d": 3, "src": "A Gray"}, {"a": "Distal phalanx of fifth finger of foot", "pres": {"xyz": [147.4, 9.4, 94]}, "d": 3, "src": "A Gray"}],
+  "fin": [{"a": ["Distal phalanx of first finger of foot", "Distal phalanx of second finger of foot", "Distal phalanx of third finger of foot", "Distal phalanx of fourth finger of foot", "Distal phalanx of fifth finger of foot"], "src": "A Gray"}],
+  "mineur": true,
+  "pli": 60,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [64.8, 15.1, 96]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 1, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [67.7, 12.3, 105]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 1, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [68.3, 11.1, 114]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 1, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [82.8, 15.1, 96]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 1, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [87.6, 12.3, 105]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 1, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [90.1, 11.1, 114]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 1, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [91.6, 18.4, 97]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 2, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [93.9, 13.8, 106]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 2, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [94.3, 13.4, 115]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 2, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [96.9, 10.4, 124]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 2, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [102.3, 18.4, 97]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 2, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105.6, 13.8, 106]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 2, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105.5, 13.4, 115]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 2, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [109.0, 10.4, 124]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 2, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [106.7, 15.9, 92]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 3, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [108.6, 13.0, 101]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 3, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [110.1, 12.0, 110]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 3, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [115.3, 15.9, 92]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 3, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [119.9, 13.0, 101]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 3, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [120.7, 12.0, 110]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 3, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [122.3, 11.0, 88]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 4, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [123.2, 10.8, 97]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 4, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [126.5, 9.9, 106]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 4, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [132.5, 11.0, 88]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 4, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [134.6, 10.8, 97]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 4, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [137.8, 9.9, 106]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 4, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [134.8, 10.1, 82]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 5, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [146.5, 10.1, 82]}, "poids": 12, "toutes": true, "src": "A Gray", "txt": "de part et d’autre des orteils, côté plantaire : orteil 5, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [109.0, 17.2, 0.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "au bord latéral de la plante, contre l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [114.8, 16.2, 14.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "au bord latéral de la plante, contre l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [120.0, 13.0, 28.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "au bord latéral de la plante, contre l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [127.0, 10.3, 43.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "au bord latéral de la plante, contre l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [133.0, 9.0, 58.0]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "au bord latéral de la plante, contre l'artère"}
+  ]
+},
+"Dorsal digital veins of foot": {
+  "origine": [{"a": "Dorsal metatarsal veins", "src": "R p.21"}, {"a": "Distal phalanx of first finger of foot", "pres": {"xyz": [90.8, 16.2, 127]}, "d": 3, "src": "R p.21"}, {"a": "Distal phalanx of second finger of foot", "pres": {"xyz": [98.9, 15.1, 130]}, "d": 3, "src": "R p.21"}, {"a": "Distal phalanx of second finger of foot", "pres": {"xyz": [107.4, 15.1, 130]}, "d": 3, "src": "R p.21"}, {"a": "Distal phalanx of third finger of foot", "pres": {"xyz": [114.2, 14.2, 124]}, "d": 3, "src": "R p.21"}, {"a": "Distal phalanx of third finger of foot", "pres": {"xyz": [122.8, 14.2, 124]}, "d": 3, "src": "R p.21"}, {"a": "Distal phalanx of fourth finger of foot", "pres": {"xyz": [129.6, 13.2, 112]}, "d": 3, "src": "R p.21"}, {"a": "Distal phalanx of fourth finger of foot", "pres": {"xyz": [136.8, 13.2, 112]}, "d": 3, "src": "R p.21"}, {"a": "Distal phalanx of fifth finger of foot", "pres": {"xyz": [146.8, 12.6, 94]}, "d": 3, "src": "R p.21"}],
+  "fin": [{"a": ["Distal phalanx of first finger of foot", "Distal phalanx of second finger of foot", "Distal phalanx of third finger of foot", "Distal phalanx of fourth finger of foot", "Distal phalanx of fifth finger of foot"], "src": "R p.21"}],
+  "mineur": true,
+  "pli": 60,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [82.2, 25.6, 96]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 1, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [87.0, 22.9, 105]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 1, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [89.5, 21.3, 114]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 1, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [92.2, 23.3, 97]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 2, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [94.5, 21.1, 106]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 2, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [94.9, 20.5, 115]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 2, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [97.5, 16.7, 124]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 2, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [101.7, 23.3, 97]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 2, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105.0, 21.1, 106]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 2, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [104.9, 20.5, 115]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 2, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [108.4, 16.7, 124]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 2, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [107.3, 21.7, 92]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 3, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [109.2, 19.5, 101]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 3, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [110.7, 18.4, 110]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 3, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [114.7, 21.7, 92]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 3, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [119.3, 19.5, 101]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 3, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [120.1, 18.4, 110]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 3, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [122.9, 18.8, 88]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 4, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [123.8, 17.3, 97]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 4, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [127.1, 16.6, 106]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 4, bord médial"},
+    {"t": "passe", "d": 3, "par": {"xyz": [131.9, 18.8, 88]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 4, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [134.0, 17.3, 97]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 4, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [137.2, 16.6, 106]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 4, bord latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [145.9, 15.9, 82]}, "poids": 12, "toutes": true, "src": "R p.21", "txt": "de part et d’autre des orteils, côté dorsal : orteil 5, bord latéral"}
+  ]
+}
+}
