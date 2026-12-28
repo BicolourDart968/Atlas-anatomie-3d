@@ -765,3 +765,123 @@ EXPORT(mesh) void mesh(const u8 *p, i32 len, u16 *sets, i32 what, i32 n, i32 ni,
   else
     for (i32 i = 0; i < n * 3; i++) nor[i] = (float)m.N[i] * f[7] + f[4 + i % 3];
 }
+
+// ---- What can be seen from a place (visibles.js says what for). The structures that hide (role 2: opaque, 4: also from behind) are drawn in a small image
+// of depths, then every structure asked for (role 1) is looked for behind it: out is 1 as soon as one of its vertices may be seen, 2 when none is
+// in the picture, 0 when all are hidden; + 4 for a structure that has SEEN_OWN pixels of the image: these alone hide enough. No pixel is asked of a thin nerve: its vertices are enough. They are asked by groups of SEEN_GROUP first
+// (g: sphere around each group), and most groups are answered at once.
+// The answer holds while the eye moves by less than `move` metres. What lies at depth z is hidden from all these places if every surface around it, in
+// the picture, is nearer than it, as far as the line of sight slides before it comes out in front of them: move * focal * (1 / near - 1 / z) pixels.
+// SEEN_STEPS squares are tried, of 1, 2, 4, 8, 16 pixels on each side. m: rows x, y, z of the camera, already in pixels, so that a point is at (x / z, y / z).
+// slack: metres the simplified surfaces may be off. S: SEEN_STEPS * 2 + 3 images of W * H floats. xyz: 3 floats for each vertex of the largest structure, or n numbers.
+#define SEEN_STEPS 5
+#define SEEN_GROUP 32
+#define SEEN_OWN 1
+typedef struct { const float *p, *g; const u16 *t; i32 nv, ni; float x, y, z, r; } Body; // vertices, their groups, triangles, sphere around
+typedef struct { const float *m, *S; i32 W, H; float slide, slack, focal; } Look;
+static inline float least_(float a, float b) { return a < b ? a : b; }
+static inline float most_(float a, float b) { return a > b ? a : b; }
+static const float SEEN_NEAR = 0.004f;
+// Smallest (or largest) of the pixels at -r, 0 and r, along the rows then the columns.
+static void widen(const float *from, float *to, float *mid, i32 W, i32 H, i32 r, i32 most) {
+  for (i32 y = 0; y < H; y++) {
+    const float *a = from + y * W;
+    float *b = mid + y * W;
+    for (i32 x = 0; x < W; x++) {
+      float p = a[x < r ? 0 : x - r], q = a[x], s = a[x + r >= W ? W - 1 : x + r];
+      b[x] = most ? most_(most_(p, q), s) : least_(least_(p, q), s);
+    }
+  }
+  for (i32 y = 0; y < H; y++) {
+    const float *p = mid + (y < r ? 0 : y - r) * W, *q = mid + y * W, *s = mid + (y + r >= H ? H - 1 : y + r) * W;
+    float *b = to + y * W;
+    if (most) for (i32 x = 0; x < W; x++) b[x] = most_(most_(p[x], q[x]), s[x]);
+    else for (i32 x = 0; x < W; x++) b[x] = least_(least_(p[x], q[x]), s[x]);
+  }
+}
+// A sphere (r = 0: a vertex): 0 hidden, 1 may be seen, 2 out of the picture.
+static inline i32 looked(const Look *l, const float *p, float r) {
+  const float *m = l->m;
+  float z = m[8] * p[0] + m[9] * p[1] + m[10] * p[2] + m[11];
+  if (z < SEEN_NEAR - r) return 2;
+  if (z - r < SEEN_NEAR) return 1;
+  float w = 1 / z, x = (m[0] * p[0] + m[1] * p[1] + m[2] * p[2] + m[3]) * w, y = (m[4] * p[0] + m[5] * p[1] + m[6] * p[2] + m[7]) * w, wide = r > 0 ? r * l->focal / (z - r) * 1.2f : 0;
+  if (!(x + wide >= 0 && y + wide >= 0 && x - wide < l->W && y - wide < l->H)) return 2;
+  if (!(x >= 0 && y >= 0 && x < l->W && y < l->H)) return 1;
+  i32 at = (i32)y * l->W + (i32)x, size = l->W * l->H;
+  float in = z - r - l->slack, far = 1 / (z + r);
+  const float *F = l->S;
+  for (i32 j = 0; j < SEEN_STEPS; j++, F += 2 * size) {
+    if (F[at] * in <= 1) return 1; // something farther, or nothing, in this square: in the larger ones too
+    if ((1 << j) >= 1 + wide + l->slide * (F[at + size] - far)) return 0;
+  }
+  return 1;
+}
+EXPORT(seen) void seen(i32 n, const Body *B, const u8 *role, const float *m, i32 W, i32 H, float move, float slack, float focal, u8 *out, float *S, float *xyz) {
+  i32 size = W * H;
+  float *Z = S + size * SEEN_STEPS * 2; // 1 / depth, 0 where there is nothing
+  i32 *own = (i32 *)(Z + size * 2); // whose pixel it is
+  Look look = {m, S, W, H, move * focal, slack, focal};
+  for (i32 k = 0; k < size; k++) Z[k] = 0;
+  for (i32 b = 0; b < n; b++) {
+    out[b] = 0;
+    if (!role[b]) continue;
+    const Body *s = B + b;
+    float side = most_(focal, W) * 1.2f, x = m[0] * s->x + m[1] * s->y + m[2] * s->z + m[3], y = m[4] * s->x + m[5] * s->y + m[6] * s->z + m[7], z = m[8] * s->x + m[9] * s->y + m[10] * s->z + m[11], up = most_(focal, H) * 1.2f;
+    if (z < -s->r || x < -s->r * side || y < -s->r * up || x - z * W > s->r * side || y - z * H > s->r * up) out[b] = 2;
+    if (out[b] || !(role[b] & 2)) continue;
+    const float *p = s->p;
+    for (i32 v = 0; v < s->nv * 3; v += 3) {
+      float d = m[8] * p[v] + m[9] * p[v + 1] + m[10] * p[v + 2] + m[11], w = d > SEEN_NEAR ? 1 / d : 0;
+      xyz[v] = (m[0] * p[v] + m[1] * p[v + 1] + m[2] * p[v + 2] + m[3]) * w;
+      xyz[v + 1] = (m[4] * p[v] + m[5] * p[v + 1] + m[6] * p[v + 2] + m[7]) * w;
+      xyz[v + 2] = w;
+    }
+    const u16 *t = s->t;
+    for (i32 k = 0; k < s->ni; k += 3) {
+      const float *a = xyz + t[k] * 3, *c = xyz + t[k + 1] * 3, *e = xyz + t[k + 2] * 3;
+      float x0 = a[0], y0 = a[1], x1 = c[0], y1 = c[1], x2 = e[0], y2 = e[1], area = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0);
+      if (!a[2] || !c[2] || !e[2] || area == 0 || (area < 0 && !(role[b] & 4))) continue;
+      float lx = least_(least_(x0, x1), x2), hx = most_(most_(x0, x1), x2), ly = least_(least_(y0, y1), y2), hy = most_(most_(y0, y1), y2);
+      if (!(hx > 0 && hy > 0 && lx < W && ly < H)) continue;
+      // Pixels whose centre is inside. The numbers are small: the casts are safe.
+      i32 X0 = lx > 0.5f ? (i32)(lx + 0.5f) : 0, X1 = hx < W - 0.5f ? (i32)(hx + 0.5f) - 1 : W - 1, Y0 = ly > 0.5f ? (i32)(ly + 0.5f) : 0, Y1 = hy < H - 0.5f ? (i32)(hy + 0.5f) - 1 : H - 1;
+      if (X0 > X1 || Y0 > Y1) continue;
+      float g = 1 / area, ax = (y1 - y2) * g, ay = (x2 - x1) * g, bx = (y2 - y0) * g, by = (x0 - x2) * g, px = X0 + 0.5f, py = Y0 + 0.5f;
+      float ra = (px - x2) * ax + (py - y2) * ay, rb = (px - x2) * bx + (py - y2) * by, dx = ax * (a[2] - e[2]) + bx * (c[2] - e[2]);
+      for (i32 Y = Y0; Y <= Y1; Y++, ra += ay, rb += by) {
+        float u = ra, v = rb, d = e[2] + ra * (a[2] - e[2]) + rb * (c[2] - e[2]), *row = Z + Y * W;
+        for (i32 X = X0; X <= X1; X++, u += ax, v += bx, d += dx)
+          if (u >= -1e-4f && v >= -1e-4f && u + v <= 1.0001f && d > row[X]) row[X] = d, own[Y * W + X] = b;
+      }
+    }
+  }
+  for (i32 j = 0; j < SEEN_STEPS; j++) { // farthest then nearest surface in each square
+    i32 r = j ? 1 << (j - 1) : 1;
+    widen(j ? S + (j - 1) * 2 * size : Z, S + j * 2 * size, Z + size, W, H, r, 0);
+    widen(j ? S + (j * 2 - 1) * size : Z, S + (j * 2 + 1) * size, Z + size, W, H, r, 1);
+  }
+  for (i32 b = 0; b < n; b++) {
+    if (out[b] || !(role[b] & 1)) continue;
+    const Body *s = B + b;
+    i32 found = looked(&look, &s->x, s->r);
+    if (found) {
+      found = 2;
+      for (i32 v = 0; v < s->nv && found != 1; v += SEEN_GROUP) {
+        const float *g = s->g + v / SEEN_GROUP * 4, *p = s->p + v * 3, *end = s->p + (v + SEEN_GROUP < s->nv ? v + SEEN_GROUP : s->nv) * 3;
+        i32 a = looked(&look, g, g[3]);
+        if (a == 2) continue;
+        if (a) for (a = 2; p < end && a != 1; p += 3) {
+          i32 q = looked(&look, p, 0);
+          if (q != 2) a = q;
+        }
+        if (a != 2) found = a;
+      }
+    }
+    out[b] = found;
+  }
+  i32 *many = (i32 *)xyz;
+  for (i32 b = 0; b < n; b++) many[b] = 0;
+  for (i32 k = 0; k < size; k++)
+    if (Z[k] > 0 && ++many[own[k]] == SEEN_OWN) out[own[k]] |= 4;
+}

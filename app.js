@@ -256,6 +256,7 @@ function camGo(toT, toP, imm) {
   controls._scale = 1;
   controls._performCursorZoom = false;
   wzP = 0;
+  glide = null;
   controls.enabled = false;
   needsRender = true;
   cameraTween = {
@@ -266,6 +267,16 @@ function camGo(toT, toP, imm) {
     fromP: camera.position.clone(),
     toP,
   };
+}
+// The first frame of a flight is the slowest (sheet filled, highlight sent to the graphics chip): by the clock on the wall the second one
+// was up to a third of the way. The clock is held back by what a frame takes over the pace of the last three; while that is not known,
+// over 33 ms. A phone that is slow all along still flies in the time set.
+function flightHold(w, d) {
+  let g = (w.gaps ??= []),
+    most = g.length < 3 ? 33 : Math.max(33, 1.5 * Math.min(...g));
+  w.t0 += Math.max(0, d - most);
+  g.push(d);
+  if (g.length > 3) g.shift();
 }
 function camStop() {
   if (cameraTween) {
@@ -389,7 +400,7 @@ try {
 //    differences.
 // 3. The image is multiplied by the occlusion, blurred 4 x 4 (the size of the sample rotation pattern) between pixels of like depth.
 //    Shadows are warm, not grey. The canvas alpha is kept.
-// In motion: 8 samples, and 4 filtered reads for the blur (the noise that this leaves does not show on a picture that moves).
+// In motion: 8 samples, and 4 filtered reads for the blur, placed so that they weigh the same 4 x 4.
 // ---- Frame pipeline. Measured on an integrated GPU with the detailed models (3 to 4 million triangles, several per pixel): a pass
 // over the geometry costs about 10 ms whatever its resolution or shader, 4x multisampling 8 ms more (mostly its resolve), and reading
 // the depth of a multisampled target back (a blit) as much as a pass. Drawing depth, then the multisampled scene, left no time: the
@@ -410,13 +421,38 @@ try {
 var FX = {
     ao: true,
     // The finest scale of the muscle fibres in a frame in motion. Without it the muscles are smoother while they turn, and a close-up turns
-    // faster on a phone: a touch screen goes without (Maxime's choice). A still frame always has it.
-    fine: !isTouch,
+    // faster on a phone: a touch screen goes without in Fluide (Maxime's choice). In Détaillée the body must look the same turning as at rest
+    // (his choice too). A still frame always has it.
+    fine: !isTouch || !isLite,
+    lisse: false, // touch: the edges of a frame in motion are multisampled, as in a still frame, instead of smoothed by the quad (FXAA)
     wet: true,
     fas: true,
     aa: true,
+    colle: true, // touch: the body follows the finger without damping, and glides on at the speed of the finger (see Fingers)
+    elan: 90, // colle: how long the glide lasts, in ms (at a given speed it goes elan times that speed; the damping of the mouse is worth 131)
+    net: true, // touch: every image of a movement is a light one, from the first, none is a still image under a finger, and one still image ends it
+    vol: true, // touch: the clock of a camera flight waits for a late frame, so that the view does not jump (see flightHold)
+    appr: true, // touch: the adaptive resolution learns across short gestures and keeps what it learned for each scene (see rsScene)
+    // In motion, no back faces of vessels, nerves, viscera and ligaments (see Back faces).
+    envers: isTouch,
+    // In motion, cheaper reads of the muscle fibres (fibRead).
+    lect: isTouch && isLite,
+    // In motion, the transparent veils (fascias, faded layers) in one pass instead of two (see Veils).
+    voile: isTouch,
+    // In motion, bones, muscles and vessels are coloured in half precision (see Half precision).
+    demi: isTouch,
+    // A pinch does not wait for raycast trees: the zoom focus tests the triangles itself, after the next frame (see "Zoom focus without trees").
+    pince: isTouch,
+    // The structures hidden behind others are left out of the whole body too, not only from near (see visibles.js).
+    vusLoin: isTouch && !isLite,
+    // Opening and hiding send less at once: fibre textures one by one (fibDraw), the copies for farMake in pieces and never under a finger,
+    // and a hidden structure only re-sends the triangle list from where it changes (showView).
+    etale: isTouch,
   },
   FXU = {
+    l: {
+      value: 0,
+    },
     w: {
       value: 1,
     },
@@ -527,9 +563,11 @@ gl_FragColor=vec4(vec3(1.-clamp(o/nF*5.,0.,1.)*smoothstep(1.,3.,rs/px.y)),1.);}`
         },
       },
     ),
-    // In motion (mo), four reads each between four texels of the occlusion, instead of sixteen.
+    // In motion (mo), four reads each between four texels of the occlusion, instead of sixteen. They must fall right on the corners of those texels
+    // (c0): only then is it the plain mean of 4 x 4, which wipes out the rotation pattern of the samples. Off the corners a fine grid was left, that
+    // crawled over the pale tendons as soon as the body turned. The depth is read a quarter of a texel aside, off the corner.
     bl =
-      "float s=0.,w=0.;int n=mo>.5?2:4;for(int j=0;j<n;j++)for(int i=0;i<n;i++){vec2 u=vUv+(mo>.5?vec2(float(i),float(j))*2.-1.:vec2(float(i),float(j))-1.5)*px;float k=max(.02,1.-abs((1.-textureLod(tD,u,0.).x)/d0-1.)*25.);s+=textureLod(tA,u,0.).x*k;w+=k;}vec3 o=mix(vec3(.30,.17,.16),vec3(1.),s/w);",
+      "float s=0.,w=0.;int n=mo>.5?2:4;vec2 c0=mo>.5?floor(vUv/px+.5)*px:vUv,dq=mo>.5?px*.25:vec2(0.);for(int j=0;j<n;j++)for(int i=0;i<n;i++){vec2 u=c0+(mo>.5?vec2(float(i),float(j))*2.-1.:vec2(float(i),float(j))-1.5)*px;float k=max(.02,1.-abs((1.-textureLod(tD,u+dq,0.).x)/d0-1.)*25.);s+=textureLod(tA,u,0.).x*k;w+=k;}vec3 o=mix(vec3(.30,.17,.16),vec3(1.),s/w);",
     // FXAA 3.11 (T. Lottes), quality variant with a short search, on the encoded colour (cp: its texel). The sub-pixel term is kept low:
     // it is the one that softens texture detail, and the fibres must stay as sharp in motion as at rest.
     fx = `float lm(vec2 u){return dot(textureLod(tC,u,0.).rgb,vec3(.299,.587,.114));}
@@ -624,7 +662,9 @@ function fibSharp(still) {
   }
   fibAni = n;
 }
-function aoDraw() {
+// part: draws the scene in place of three.js, for a slice of the still image (see FX.coupe); false when more slices are to come.
+function aoDraw(part) {
+  if (!part) coupeJob = null;
   FXU.w.value = +FX.wet;
   FXU.b.value = +FX.fas;
   let ao = FX.ao && !noAo;
@@ -636,9 +676,20 @@ function aoDraw() {
   let { R, M, A, mA, mC, q, cam, dm, sz } = aoS,
     mo = one && (FX.mot == null ? mot : FX.mot),
     D = mo ? M : R,
-    k = mo ? rsc : 1;
+    k = mo ? rsc : 1,
+    lisse = mo && msaa && FX.lisse;
+  if (mo && D.samples !== (lisse ? 4 : 0)) {
+    D.samples = lisse ? 4 : 0;
+    D.dispose();
+  }
   FXU.m.value = mo ? (FX.fine ? 1 : 2) : 0;
+  if (vus) vus.frame(mo);
   fibSharp(!mo);
+  FXU.l.value = mo && FX.lect ? 0.5 : 0;
+  if (mo) {
+    motionSides(true);
+    if (entre && entre.draw(k, ao, !motion.on)) return void motionSides(false); // see Images in between
+  }
   renderer.getDrawingBufferSize(sz);
   let dw = Math.max(1, one ? Math.round(sz.x * k) : sz.x >> 1),
     dh = Math.max(1, one ? Math.round(sz.y * k) : sz.y >> 1),
@@ -649,8 +700,12 @@ function aoDraw() {
   if (D.width !== dw || D.height !== dh) D.setSize(dw, dh);
   if (A.width !== w || A.height !== h) A.setSize(w, h);
   renderer.setRenderTarget(D);
-  if (one) renderer.render(scene, camera);
-  else {
+  if (part) {
+    if (!part(D)) return;
+  } else if (one) {
+    renderer.render(scene, camera);
+    if (mo) motionSides(false);
+  } else {
     let hid = [];
     for (let c of chunks) {
       if (c.mesh.visible && c.mesh.material.transparent) {
@@ -685,7 +740,7 @@ function aoDraw() {
   v.px.value.set(1 / w, 1 / h);
   v.cp.value.set(1 / dw, 1 / dh);
   v.on.value = +ao;
-  v.aa.value = +(mo && msaa && FX.aa);
+  v.aa.value = +(mo && msaa && FX.aa && !lisse);
   q.material = mC;
   if (one) renderer.render(q, cam);
   else {
@@ -696,7 +751,233 @@ function aoDraw() {
     renderer.autoClear = ac;
   }
 }
-FX.draw = aoDraw;
+FX.draw = () => {
+  if (coupeJob) needsRender = true; // it drops the still image being built
+  aoDraw();
+};
+// ---- Back faces and Veils: what a frame in motion leaves out. motionSides(true) before the scene is drawn, motionSides(false) after it: a
+// still frame, a tap or a compilation never sees these settings. Not with a clipping plane (the inside shows), nor in the motion mode and the
+// exploded view (shaders of their own).
+// Back faces (FX.envers): bones and muscles never draw theirs, the plain material does, for the sheets and the open vessels, half of its
+// triangles for nothing. In motion they go, except those of the structures of data/envers.json (outils/envers.mjs), which would show a hole:
+// in a chunk that has both kinds, the runs of triangles of one kind are the groups of the geometry, and material.onBeforeRender sets the side
+// of each. A group is one more draw for the processor, so a run without back faces shorter than RUN_LEAST triangles keeps them, with its
+// neighbours; the far view has its sheets first (farMake), two runs at most. three.js reads the side at every draw; without needsUpdate the
+// program stays the same one. Not on highlightMaterial, which the taps use.
+// Veils (FX.voile): three.js draws a transparent double-sided mesh twice, back faces then front faces, and looks for its program again
+// each time. Once is enough on a picture that moves; that program is asked for as soon as a veil shows, and waited for (veilWarm).
+var RUN_LEAST = 8000,
+  openSheets = null, // ids, once read
+  openSheet = (s) => +!!openSheets?.has(s.id),
+  backFront = new Set(), // meshes drawn without back faces, during a frame in motion
+  backMixed = [], // among them, those with groups
+  veilReady = new Set(),
+  sheetsRead =
+    one &&
+    isTouch &&
+    new Promise((go) => addEventListener("load", () => setTimeout(go, 1500)))
+      .then(() => fetch("data/envers.json"))
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+      .then((ids) => void (openSheets = new Set(ids)))
+      .catch((e) => console.warn("Faces arrière", e)); // everything keeps its back faces
+// The runs of a view of a chunk: groups (materialIndex 1: with back faces), or a boolean if it is all of one kind (true: no back faces).
+function backRuns(c) {
+  let w = c.views[c.far];
+  if (w.runs !== undefined && w.runSig === w.sig && w.runIndex === w.index) return w.runs;
+  let groups = [],
+    at = 0,
+    add = (list, start, count, materialIndex) => {
+      let last = list[list.length - 1];
+      if (last && last.materialIndex === materialIndex && last.start + last.count === start) last.count += count;
+      else list.push({ start, count, materialIndex });
+      return list;
+    };
+  for (let s of c.far ? c.farOrder : c.structs) {
+    let [a, b] = c.far ? w.ranges.get(s) : [s.i0, s.i1];
+    if (w.index !== w.attr) {
+      if (!isShown(s)) continue;
+      b = at + b - a;
+      a = at;
+    } else if (a > at) add(groups, at, a - at, 1); // triangles that no structure claims any more (p3Join): drawn, as in a still frame
+    at = Math.max(at, b);
+    if (b > a) add(groups, a, b - a, openSheet(s));
+  }
+  if (w.index === w.attr && w.all.length > at) add(groups, at, w.all.length - at, 1);
+  if (groups.length > 2) {
+    let kept = [];
+    for (let g of groups) add(kept, g.start, g.count, g.count < RUN_LEAST * 3 ? 1 : g.materialIndex);
+    groups = kept;
+  }
+  w.runSig = w.sig;
+  w.runIndex = w.index;
+  return (w.runs = groups.length > 1 ? groups : !groups[0]?.materialIndex);
+}
+function motionSides(on) {
+  let plain = materials.plain;
+  if (!on) {
+    for (let m of backMixed) {
+      m.material = plain;
+      m.geometry.groups = [];
+    }
+    backMixed.length = 0;
+    backFront.clear();
+    plain.side = DoubleSide;
+    for (let [m, usual] of halfDrawn) m.material = usual;
+    halfDrawn.clear();
+    if (halves) halves.plain.side = DoubleSide;
+    for (let m of [materials.fascia, xrayMaterial]) {
+      if (m.forceSinglePass) m.userData.once = m.version;
+      m.forceSinglePass = false;
+    }
+    return;
+  }
+  if (renderer.clippingPlanes.length || motion.on || exploded) return;
+  if (FX.envers && openSheets)
+    for (let c of chunks) {
+      if (c.empty || !c.mesh.visible || c.mesh.material !== plain) continue;
+      let runs = backRuns(c);
+      if (!runs) continue;
+      backFront.add(c.mesh);
+      if (runs === true) continue;
+      c.mesh.geometry.groups = runs;
+      c.mesh.material = [plain, plain];
+      backMixed.push(c.mesh);
+    }
+  if (FX.voile)
+    for (let m of [materials.fascia, xrayMaterial]) {
+      if (!veilReady.has(m)) continue;
+      m.forceSinglePass = true;
+      if (m.version !== m.userData.once) m.needsUpdate = true; // drawn in two passes since: back to the program of both sides
+    }
+  if (FX.demi && halves)
+    for (let c of chunks) {
+      if (c.empty || !c.mesh.visible) continue;
+      let usual = c.mesh.material,
+        list = Array.isArray(usual),
+        kind = halfKind(list ? usual[0] : usual);
+      if (!kind || !halfReady.has(kind)) continue;
+      c.mesh.material = list ? [halves[kind], halves[kind]] : halves[kind];
+      halfDrawn.set(c.mesh, list ? plain : usual);
+    }
+}
+// ---- Half precision (FX.demi): on the graphics chip of a phone, numbers of 16 bits are worked out twice as fast as those of 32, and the
+// colour of the muscles is most of a frame. In motion, the opaque chunks are drawn with twins of their materials (halves), the same shaders
+// with mediump by default; what needs more (positions, texture coordinates and their derivatives, the noise of the bones) says highp in the
+// shader itself, which changes nothing for the still image. On a Mali-G68: 49 to 27 ms per image, bones and muscles; colours within 1/255.
+// A computer ignores mediump: any change of these shaders has to be looked at on a phone.
+// EPSILON: three.js divides 0.5 by it on the edge of a muscle, more than 16 bits can hold, and the pixel came out black.
+var halves = null,
+  halfReady = new Set(), // kinds whose program is there
+  halfAsked = new Set(),
+  halfDrawn = new Map(), // mesh: its usual material, during a frame in motion
+  halfKind = (m) => (m === materials.muscle ? "muscle" : m === materials.bone ? "bone" : m === materials.plain ? "plain" : null);
+function withHalf(m) {
+  let prev = m.onBeforeCompile,
+    key = m.customProgramCacheKey() + " half";
+  m.onBeforeCompile = (t, r) => {
+    prev.call(m, t, r);
+    t.fragmentShader =
+      "precision mediump float;\nprecision mediump sampler2D;\n" +
+      t.fragmentShader
+        .replace("varying vec3 vViewPosition;", "varying highp vec3 vViewPosition;")
+        .replace("#include <common>", "#include <common>\n#undef EPSILON\n#define EPSILON 1e-4\n");
+  };
+  m.customProgramCacheKey = () => key;
+}
+function halfWarm() {
+  if (!one || !isTouch || !FX.demi) return;
+  for (let kind of ["bone", "muscle", "plain"]) {
+    if (halfAsked.has(kind) || !chunks.some((c) => c.mesh.visible && c.mesh.material === materials[kind])) continue;
+    halfAsked.add(kind);
+    let random = Math.random; // see farGeometry
+    Math.random = () => 0;
+    try {
+      if (!halves) {
+        halves = chunkMaterials();
+        for (let m of Object.values(halves)) {
+          withPlace(m);
+          withHalf(m);
+        }
+        halves.bone.side = halves.muscle.side = FrontSide; // as updateChunks sets the usual ones without a clipping plane
+      }
+      shaderWarm("half " + kind, [halves[kind]]).then(() => {
+        halfReady.add(kind);
+        requestRender();
+      });
+    } finally {
+      Math.random = random;
+    }
+  }
+}
+function veilWarm() {
+  if (!one || !isTouch) return;
+  for (let m of [materials.fascia, xrayMaterial]) {
+    if (m.userData.asked || !chunks.some((c) => c.mesh.visible && c.mesh.material === m)) continue;
+    m.userData.asked = true;
+    m.forceSinglePass = true;
+    let random = Math.random; // see farGeometry
+    Math.random = () => 0;
+    try {
+      shaderWarm("veil " + m.type, [m]).then(() => veilReady.add(m));
+    } finally {
+      Math.random = random;
+      m.forceSinglePass = false;
+    }
+  }
+}
+// ---- Images in between (FX.entre, off by default; touch screens): during a movement the geometry is drawn over several frames, and each one shows
+// the last whole image seen from where the camera is now. The whole of it is in entre.js, loaded when it is turned on: true, slices as
+// needed; 2, 3 or 4, that many; false. FX.entreS: {n: slices in force, pictures: geometry images, shown: frames that show one, usual: frames drawn as without it}.
+var entre = null,
+  entreOn = false;
+Object.defineProperty(FX, "entre", {
+  get: () => entreOn,
+  set: async (on) => {
+    entreOn = on;
+    if (on && one && isTouch && !entre) {
+      let { create } = await import("./entre.js").catch(() => ({}));
+      if (!create) return void console.warn("entre.js n'a pas pu être lu");
+      if (!aoS) aoS = aoInit();
+      if (entreOn && !entre)
+        entre = create({ renderer, scene, camera, controls, chunks, live: landmarkMarker, passes: () => aoS, usual: aoShade, key: () => [explodeU.xpK.value, FXU.w.value, FXU.b.value, FXU.m.value, +FX.ao], again: requestRender, heavy: (m) => m === materials.muscle, posed: () => vus?.posed() });
+    }
+    if (entre && !entreOn) {
+      entre.dispose();
+      entre = null;
+    }
+    entre?.set(+entreOn);
+  },
+});
+Object.defineProperty(FX, "entreS", { get: () => entre?.state });
+// The passes that follow the scene in aoDraw, for a target D in motion: its shadows, then its colour times them, smoothed, into the target to.
+function aoShade(D, to, ao) {
+  let { A, mA, mC, q, cam } = aoS,
+    w = Math.max(1, D.width >> 1),
+    h = Math.max(1, D.height >> 1),
+    u = mA.uniforms,
+    v = mC.uniforms;
+  if (A.width !== w || A.height !== h) A.setSize(w, h);
+  if (ao) {
+    u.tD.value = D.depthTexture;
+    u.pI.value.copy(camera.projectionMatrixInverse);
+    u.px.value.set(1 / w, 1 / h);
+    u.asp.value = w / h;
+    u.prj.value = camera.projectionMatrix.elements[5] * 0.5;
+    u.rad.value = 0.014 * Math.min(3, Math.max(1, camera.position.distanceTo(controls.target) / 0.5));
+    q.material = mA;
+    renderer.setRenderTarget(A);
+    renderer.render(q, cam);
+  }
+  v.tD.value = D.depthTexture;
+  v.tC.value = D.texture;
+  v.px.value.set(1 / w, 1 / h);
+  v.cp.value.set(1 / D.width, 1 / D.height);
+  v.on.value = +ao;
+  v.aa.value = +(msaa && FX.aa);
+  q.material = mC;
+  renderer.setRenderTarget(to);
+  renderer.render(q, cam);
+}
 Object.defineProperty(FX, "st", {
   get: () => [rsl, mot, noAo, rsc],
 });
@@ -709,6 +990,8 @@ Object.defineProperty(FX, "pin", {
     rsF = [];
     rsP = rsG = rsX = 0;
     rsW = 4;
+    rsSeen.clear();
+    rsKey = null;
   },
 });
 // ---- Shaders compiled ahead. The first frame that uses a shader waits for its compilation (0.2 to 0.9 s of frozen page). shaderWarm asks
@@ -776,6 +1059,187 @@ var shaderWarmLayer = (key) => {
   return shaderWarm(k, k === "bone" ? [materials.bone, highlightMaterial] : [materials[k]]);
 };
 
+// ---- Still image in slices (FX.coupe, off by default; touch screens only). The still image (all the triangles, multisampled) is one long block for
+// the graphics chip: a finger that comes back during it waits for its end. In slices, it is drawn over several frames into its own target
+// (R), a slice being sent once the one before (at first: the movement) is finished; the canvas keeps the last image in motion until the whole is there. A finger
+// down, or anything that asks for a new frame, drops it: at most one slice is in the way. Only the still image that follows a movement goes
+// this way (frame asks for it); one asked for by a tap or a menu is drawn at once, so its answer does not come later.
+// Same pixels as in one go: three.js makes and sorts its list as usual, and a slice keeps the next stretch of it (a run of objects, the
+// first and last cut between two triangles unless transparent, which may be drawn twice). The target is resolved with the last one only
+// (samples 0 meanwhile: three.js then leaves the samples where they are), and the camera is held where the first slice found it.
+// FX.pret is true when the image on screen is the final one (for captures: page.waitForFunction(() => atlas.fx.pret)), whatever FX.coupe.
+// FX.still() draws the still image in one go and gives its time in ms; FX.coupeT is the last build: {total, drops, slices: [[triangles, ms of page,
+// ms until the chip is done], ..., [0, ...] (resolve, shadows, canvas)]}, to within 4 ms, the grain of the timers.
+// A build always ends: complete, dropped, or replaced by the whole image (coupeWhole, then coupeT.whole) past COUPE_LIMIT. An error turns FX.coupe off.
+var COUPE_MS = 10, // aim for a slice
+  COUPE_BACK = 250, // ms without a finger before it starts again
+  COUPE_LIMIT = 2000, // ms for a build, then the image is drawn whole
+  COUPE_HELD = 5000, // the same under a finger that does not move
+  COUPE_MOST = 8, // slices at most: each one costs a load and a store of the target on a phone
+  coupeRate = 40000, // triangles per ms, learnt from the slices
+  coupeJob = null,
+  coupeDrops = 0;
+FX.coupe = false;
+FX.coupeT = null;
+// Milliseconds from t0 until the graphics chip has done all that was asked so far; a chip that has not answered after a second is not waited for.
+function chipDone(t0) {
+  let gl = renderer.getContext(),
+    sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0),
+    asked = performance.now();
+  gl.flush();
+  return new Promise((ok) => {
+    let look = () => {
+      if (performance.now() - asked < 1000 && !gl.isContextLost() && gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) return setTimeout(look, 1);
+      gl.deleteSync(sync);
+      ok(performance.now() - t0);
+    };
+    look();
+  });
+}
+function coupeStart() {
+  // With that extension three.js lets the chip resolve the samples at each slice: the edges would differ.
+  if (!FX.coupe || !one || !isTouch || FX.mot != null || renderer.extensions.has("WEBGL_multisampled_render_to_texture")) return false;
+  let job = (coupeJob = { slices: [] });
+  coupeRun(job).catch((e) => {
+    console.warn("Image fixe par tranches", e);
+    FX.coupe = false;
+    coupeJob = null;
+    needsRender = true;
+  });
+  return true;
+}
+// A build that does not end: the ordinary still image takes its place.
+function coupeWhole(job) {
+  camera.updateMatrixWorld();
+  cmP.copy(camera.matrixWorld);
+  markerPlace();
+  labelsPlace();
+  aoDraw();
+  Zh = performance.now();
+  FX.coupeT = { whole: true, drops: ++coupeDrops, slices: job.slices };
+}
+async function coupeRun(job) {
+  await chipDone(0); // what is left of the movement: the first slice would wait behind it, and a finger behind both
+  for (;;) {
+    await new Promise(requestAnimationFrame);
+    if (job !== coupeJob) return void coupeDrops++;
+    if (needsRender || chunksDirty || cameraTween || wzP || !FX.coupe || FX.mot != null) {
+      coupeJob = null;
+      coupeDrops++;
+      needsRender = true;
+      return;
+    }
+    if (renderer.getContext().isContextLost()) {
+      coupeJob = null; // the whole image is drawn when it is given back (webglcontextrestored)
+      coupeDrops++;
+      return;
+    }
+    let now = performance.now();
+    if (!pointersDown && job.slices.length && now - job.t0 > COUPE_LIMIT) return coupeWhole(job);
+    if (pointersDown) {
+      job.down ??= now;
+      if (now - job.down > COUPE_HELD) return coupeWhole(job);
+      if (job.slices.length) coupeDrops++;
+      job.slices = []; // from the start, once the finger is up
+      job.held = now;
+      continue;
+    }
+    job.down = null;
+    if (now - job.held < COUPE_BACK) continue; // it may come back
+    let t0 = performance.now(),
+      { end, count } = coupeSlice(job),
+      page = performance.now() - t0,
+      slices = job.slices;
+    Zh = t0;
+    if (end) {
+      coupeJob = null;
+      cmP.copy(camera.matrixWorld);
+    }
+    let ms = await chipDone(t0);
+    slices.push([count, page, ms]);
+    if (count > 1e5 && ms < 1000) coupeRate += (count / Math.max(1, ms) - coupeRate) / 2;
+    if (end) {
+      FX.coupeT = { total: performance.now() - job.t0, drops: coupeDrops, slices };
+      return;
+    }
+  }
+}
+function coupeSlice(job) {
+  let first = !job.slices.length;
+  if (first) Object.assign(job, { t0: performance.now(), at: 0, from: 0, length: 1, p: camera.position.clone(), q: camera.quaternion.clone() });
+  let end = job.at >= job.length,
+    count = 0,
+    list = renderer.renderLists.get(scene, 0),
+    sort = list.sort,
+    clear = renderer.autoClear,
+    p = camera.position.clone(),
+    q = camera.quaternion.clone();
+  list.sort = (a, b) => {
+    sort(a, b);
+    let { opaque, transparent } = list,
+      solid = opaque.length,
+      items = [...opaque, ...transparent],
+      size = ({ geometry: g }) => Math.max(0, Math.min((g.index || Object.values(g.attributes)[0]).count - g.drawRange.start, g.drawRange.count)),
+      // drawn twice, both sides one after the other
+      times = ({ material: m }) => (m.transparent && m.side === DoubleSide && !m.forceSinglePass ? 2 : 1);
+    if (first) job.all = items.reduce((n, x) => n + (size(x) * times(x)) / 3, 0);
+    job.length = items.length;
+    opaque.length = transparent.length = 0;
+    let most = end ? 0 : Math.max(COUPE_MS * coupeRate, job.all / COUPE_MOST);
+    while (count < most && job.at < items.length) {
+      let x = items[job.at],
+        left = size(x) - job.from,
+        n = 3 * Math.ceil(most - count);
+      if (job.at >= solid || x.group || left - n < 6e4) n = left;
+      if (n < left || job.from) x.group = { start: x.geometry.drawRange.start + job.from, count: n, materialIndex: 0 };
+      (job.at < solid ? opaque : transparent).push(x);
+      count += (n * times(x)) / 3;
+      if (n < left) job.from += n;
+      else {
+        job.at++;
+        job.from = 0;
+      }
+    }
+  };
+  camera.position.copy(job.p);
+  camera.quaternion.copy(job.q);
+  camera.updateMatrixWorld();
+  if (first) markerPlace();
+  if (end) labelsPlace();
+  try {
+    aoDraw((D) => {
+      let samples = D.samples;
+      if (!end) D.samples = 0;
+      renderer.autoClear = first;
+      try {
+        renderer.render(scene, camera);
+      } finally {
+        renderer.autoClear = clear;
+        D.samples = samples;
+      }
+      return end;
+    });
+  } finally {
+    list.sort = sort;
+    camera.position.copy(p);
+    camera.quaternion.copy(q);
+  }
+  return { end, count };
+}
+Object.defineProperty(FX, "pret", {
+  get: () => !(needsRender || chunksDirty || cameraTween || wzP || coupeJob || renderer.getContext().isContextLost()) && (FX.mot != null || !(mot || noAo || (farPin === null && chunks.some((c) => c.far)))),
+});
+FX.still = async () => {
+  await chipDone(0);
+  let t0 = performance.now(),
+    m = FX.mot;
+  farViews(false);
+  FX.mot = false;
+  aoDraw();
+  FX.mot = m;
+  return chipDone(t0);
+};
+
 // ---- Adaptive resolution. A device that cannot hold the frame rate during a gesture draws fewer pixels (rsc: the motion target
 // shrinks, or the canvas on touch devices); still frames are always at full resolution. In small steps (RSL), and only on evidence:
 // - frames are judged in windows of 30 in a row within one gesture, or of one second if that is sooner (at least 8), by their mean interval
@@ -790,8 +1254,9 @@ var shaderWarmLayer = (key) => {
 // a softer picture. The steps are larger than they were, so that each one is seen in the frames, and a touch screen starts on the second.
 // With ?deux-passes the first step down is not the resolution but the depth pass of the shadows (noAo): it draws the whole geometry a second
 // time. A phone slowed by the triangles gains nothing from fewer pixels, and rsStep gave up there with both passes still drawn.
-var RSL = one ? [1, 0.85, 0.72, 0.6] : [1, 1, 0.85, 0.75, 0.65],
-  RS0 = one && isTouch ? 1 : 0,
+// In Détaillée a touch screen starts sharp and never goes under 85 %: who chose it wants the detail while the body turns too.
+var RSL = !one ? [1, 1, 0.85, 0.75, 0.65] : isTouch && !isLite ? [1, 0.85] : [1, 0.85, 0.72, 0.6],
+  RS0 = one && isTouch && isLite ? 1 : 0,
   noAo = false,
   rsl = RS0,
   rsF = [],
@@ -802,8 +1267,26 @@ var RSL = one ? [1, 0.85, 0.72, 0.6] : [1, 1, 0.85, 0.75, 0.65],
   rsD = 1,
   rsPin = null,
   cmP = new Matrix4();
+// With FX.appr the windows go on from one gesture to the next (without the first two frames of each), for a swipe is over before 30 frames.
+// They then mix gestures, so each scene has its own: layers shown, transparent ones, Estomper, near or far. A scene seen for the first time starts from the
+// level in force, and one seen before gets back its level and its verdicts (rsX, rsW); a trial that the change interrupts is taken back.
+// Kept in memory only: a level learned on a hot phone must not last until the next day.
+var rsSeen = new Map(),
+  rsKey = null,
+  rsFar = false;
+function rsScene() {
+  rsFar = camera.position.distanceTo(controls.target) > (rsFar ? 1.2 : 1.4);
+  let k = +rsFar * 2 + +fadeActive();
+  for (let x of layers) k = k * 3 + (x.on && x.state === "on" ? (x.xray ? 2 : 1) : 0);
+  if (k === rsKey) return;
+  if (rsP) rsl -= rsD;
+  if (rsKey !== null) rsSeen.set(rsKey, [rsl, rsF, rsG, rsW, rsX]);
+  rsKey = k;
+  rsP = 0;
+  [rsl, rsF, rsG, rsW, rsX] = rsSeen.get(k) || [rsl, [], 0, 4, 0];
+}
 function rsStep(d) {
-  if (rsPin !== null || Eo < 5 || p1Busy || p1Q.length || layers.some((x) => x.state === "loading")) return;
+  if (rsPin !== null || Eo < (FX.appr && isTouch && one ? 3 : 5) || p1Busy || p1Q.length || layers.some((x) => x.state === "loading")) return;
   rsF.push(Math.min(d, 200));
   if (rsF.length < 30 && (rsF.length < 8 || rsF.reduce((x, y) => x + y) < 1000)) return;
   let n = Math.floor(rsF.length * 0.9),
@@ -843,17 +1326,154 @@ function rsEnd() {
   if (p.length() * k < 1.5e-4 * camera.position.distanceTo(controls.target)) p.set(0, 0, 0);
 }
 
+// ---- Fingers. OrbitControls damps every movement: under a finger the body trails about 55 ms behind, at any frame rate. With FX.colle a
+// touch is applied whole (damping factor 1), rotation, pan and pinch alike, and what goes on after the release is made here: the glide
+// starts at the speed of the last 60 ms of the finger and dies away with the time constant FX.elan. Taps do not glide, nor does a finger that
+// stopped before it left. The mouse, the wheel and the keyboard keep the damping of OrbitControls.
+// Two fingers never leave together: the glide starts with the first one, and for TAIL ms the other one no longer turns the body.
+var fingers = new Map(), // touch pointers down: id -> [x, y]
+  fingerUp = -1e9, // when the last one left
+  fingerTime = 0, // of the last movement
+  fingerLag = 0, // age of that movement in the frame that showed it
+  fingerPath = [], // last movements: [time, x, y, ln of the spread], x and y in the middle of two fingers
+  fingerFrom = null, // where a lone finger landed
+  tail = 0, // when the first of two fingers left, while the other one is ignored
+  glide = null, // {t, pan, x, y, z: speeds per ms, cx, cy: centre of the zoom}
+  TAIL = 120;
+function fingerMark(t) {
+  let [a, b] = fingers.values();
+  if (!a || fingers.size > 2) return void (fingerPath = []);
+  fingerPath.push(b ? [t, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.log(Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1])))] : [t, a[0], a[1], 0]);
+  if (fingerPath.length > 40) fingerPath.shift();
+}
+function glideFrom(now, pan) {
+  let n = fingerPath.length,
+    b = fingerPath[n - 1];
+  if (n < 2) return null;
+  // The oldest place of the last 60 ms; the one before the last if the frames are longer than that.
+  let a = fingerPath[Math.min(n - 2, fingerPath.findIndex((s) => b[0] - s[0] <= 60))],
+    d = b[0] - a[0],
+    // Stopped for 60 ms before it left: no speed. Up to 80 where the screen reports the finger only every 30 ms: that is not yet a stop.
+    held = Math.min(45, Math.max(25, 1.5 * (b[0] - fingerPath[n - 2][0]))),
+    k = Math.min(1, (held + 35 - (now - b[0])) / 35) / d;
+  if (d < 4 || k <= 0) return null;
+  return { t: b[0] + fingerLag, pan, x: (b[1] - a[1]) * k, y: (b[2] - a[2]) * k, z: (b[3] - a[3]) * k, cx: b[1], cy: b[2] };
+}
+function glideStep(now) {
+  let g = glide,
+    d = Math.min(50, Math.max(0, now - g.t)),
+    left = Math.exp(-d / FX.elan),
+    a = FX.elan * (1 - left),
+    turn = (2 * Math.PI) / canvas.clientHeight;
+  if (g.pan) {
+    controls._dollyOut(Math.exp(g.z * a * controls.zoomSpeed));
+    controls._updateZoomParameters(g.cx, g.cy);
+    controls._pan(g.x * a, g.y * a);
+  } else {
+    controls._rotateLeft(turn * g.x * a);
+    controls._rotateUp(turn * g.y * a);
+  }
+  g.t = Math.max(now, g.t);
+  g.x *= left;
+  g.y *= left;
+  g.z *= left;
+  // Over when it no longer shows: as rsEnd for a rotation, a tenth of a pixel per frame for a pan.
+  let v = Math.hypot(g.x, g.y) * 16.7;
+  if (g.pan ? v < 0.1 && Math.abs(g.z) * 16.7 < 2e-4 : v * turn < 1.5e-4) glide = null;
+}
+// Is the finger, or its glide, what moves the camera?
+var fingerLeads = () => FX.colle && (fingers.size > 0 || !!glide);
+// OrbitControls announces no movement under 1 mm, that is 27 pixels when the camera is 4 cm away.
+function fingerShows() {
+  let m = cmP.elements,
+    p = camera.position;
+  return Math.hypot(p.x - m[12], p.y - m[13], p.z - m[14]) > 2e-4 * p.distanceTo(controls.target);
+}
+// On capture: before the handlers of OrbitControls, which apply a movement at once.
+canvas.addEventListener(
+  "pointerdown",
+  (e) => {
+    glide = null;
+    tail = 0;
+    if (e.pointerType !== "touch") return;
+    if (e.isPrimary) fingers.clear(); // the first finger of a gesture: one whose end was never announced is gone
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    fingerPath = [];
+    fingerFrom = fingers.size === 1 ? [e.clientX, e.clientY] : null;
+    fingerMark(e.timeStamp);
+    if (!FX.colle) return;
+    // The finger catches the body: what was left of a damped movement would now be applied at once.
+    controls._sphericalDelta.set(0, 0, 0);
+    controls._panOffset.set(0, 0, 0);
+    controls.dampingFactor = 1;
+  },
+  true,
+);
+canvas.addEventListener(
+  "pointermove",
+  (e) => {
+    if (!fingers.has(e.pointerId)) return;
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    fingerTime = e.timeStamp;
+    if (tail && e.timeStamp - tail < TAIL) controls.state = -1;
+    else {
+      if (tail) {
+        // It stayed: it turns the body from here.
+        tail = 0;
+        glide = null;
+        controls._onTouchStart(e);
+      }
+      fingerMark(e.timeStamp);
+    }
+  },
+  true,
+);
+for (let k of ["pointerup", "pointercancel"])
+  canvas.addEventListener(
+    k,
+    (e) => {
+      if (!fingers.has(e.pointerId)) return;
+      let pan = fingers.size === 2,
+        tap = fingerFrom && Math.hypot(e.clientX - fingerFrom[0], e.clientY - fingerFrom[1]) <= 6;
+      if (FX.colle && controls.enabled && !tail && !tap && fingers.size < 3 && k === "pointerup") {
+        glide = glideFrom(e.timeStamp, pan);
+        if (pan) tail = e.timeStamp;
+      }
+      fingers.delete(e.pointerId);
+      fingerPath = [];
+      if (!fingers.size) tail = 0;
+      fingerUp = performance.now();
+    },
+    true,
+  );
+document.addEventListener("visibilitychange", () => fingers.clear()); // or a lost finger would hold the still image back
+
 // ---- Render loop (frame): camera tween, controls, chunk index updates, landmark marker and exam pins, then aoDraw.
 var rfT = 0,
-  rfDrawn = false; // the frame before was drawn
+  rfDrawn = false, // the frame before was drawn
+  moveT = -1e9; // FX.net: last frame in which the view moved
+// FX.net: is this frame one in motion? Known before it is drawn, so the first one of a gesture has the triangles of the far view already.
+// The view moves, or a finger is down, or it moved less than half a second ago (the still image is on its way), or frames follow each other.
+// Has the camera left the place of the last image? OrbitControls works its place out again at each frame: in some views the last digit
+// (1e-17 m) never settles, and an exact comparison would take a still view for one that moves, for ever.
+function viewMoved() {
+  let a = cmP.elements;
+  return camera.matrixWorld.elements.some((x, k) => Math.abs(x - a[k]) > 1e-9);
+}
+function frameMoves(i) {
+  if (cameraTween || wzP || glide || (motion.on && motion.playing) || viewMoved()) moveT = i;
+  return moveT === i || fingers.size > 0 || (mot && i - moveT < 500) || Eo > 2;
+}
 function frame(i) {
   let rfD = i - rfT,
     follows = rfDrawn && rfD < 1000;
   rfT = i;
   rfDrawn = false;
+  let net = FX.net && isTouch && one;
   if (motion.on) motionTick(i);
   if ((requestAnimationFrame(frame), cameraTween)) {
     if (cameraTween.t0 == null) cameraTween.t0 = i;
+    else if (FX.vol && isTouch && cameraTween.t0 > 0) flightHold(cameraTween, rfD);
     let s = Math.min(1, (i - cameraTween.t0) / cameraTween.dur),
       r = s < 0.5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2;
     controls.target.lerpVectors(cameraTween.fromT, cameraTween.toT, r);
@@ -874,38 +1494,51 @@ function frame(i) {
     });
     needsRender = true;
   }
+  let led = fingerLeads(); // before the glide ends
+  if (fingerTime) {
+    fingerLag = Math.min(20, Math.max(0, i - fingerTime));
+    fingerTime = 0;
+  }
+  if (glide) glideStep(i);
   if (
-    ((controls.dampingFactor = 1 - Math.pow(0.88, Math.min(rfD, 50) / 16.7)),
+    ((controls.dampingFactor = led ? 1 : 1 - Math.pow(0.88, Math.min(rfD, 50) / 16.7)),
     pointersDown || rsEnd(),
     controls.update() && (needsRender = true),
+    led && fingerShows() && (needsRender = true),
     chunksDirty && (updateChunks(), (needsRender = true)),
     !needsRender)
   ) {
+    if (net && (fingers.size || i - fingerUp < 250)) return; // the finger may move again, or come back
     if ((mot || noAo || (farPin === null && chunks.some((c) => c.far))) && i - Zh > (!one ? 1200 : isTouch ? 500 : 220)) {
       if (!one) setResolutionScale(1);
       noAo = false;
       mot = false;
       farViews(false);
       Eo = 0;
+      // The end of a movement, under the threshold of OrbitControls, was not drawn: without this the next frame would be taken for one in motion.
+      if (net) camera.updateMatrixWorld(), cmP.copy(camera.matrixWorld);
+      if (coupeStart()) return; // the still image, in slices
       needsRender = true;
     }
     return;
   }
   needsRender = false;
   rfDrawn = true;
-  let t = i - Zh;
+  let t = i - Zh,
+    learn = FX.appr && isTouch && one && rsPin === null;
   Zh = i;
+  if (learn) rsScene(), setResolutionScale(RSL[rsl]);
   if (t < 120 || follows) {
     Eo++;
-    rsStep(rfD);
+    if (follows || !isTouch || !(FX.colle || learn)) rsStep(rfD); // a finger that moves slowly leaves refreshes without a frame: rfD is then not the time of one
     if (one || Eo > 2) {
       setResolutionScale(RSL[rsl]);
       noAo = !one && rsl > 0;
-      farViews(isTouch);
+      if (!net) farViews(isTouch);
     }
   } else {
     Eo = 0;
-    rsF.length = 0;
+    if (!learn) rsF.length = 0;
   }
   let e = camera.position.distanceTo(controls.target);
   camera.near = Math.max(0.001, e * 0.01);
@@ -913,15 +1546,26 @@ function frame(i) {
   if (viewOffset < 0) updateViewOffset();
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
-  mot = one && (Eo > 2 || !cmP.equals(camera.matrixWorld));
+  mot = net ? frameMoves(i) : one && (Eo > 2 || viewMoved());
+  if (net) farViews(mot);
   cmP.copy(camera.matrixWorld);
+  markerPlace();
+  labelsPlace();
+  for (let c of chunks) if (c.far) farCopy(c, c.far);
+  aoDraw();
+}
+// The ball of the marked landmark, part of the scene, then the labels over the image (landmark, exam pins), where the camera is now.
+function markerPlace() {
+  if (!markedLandmark) return;
+  landmarkMarker.position.fromArray(markedLandmark.p);
+  landmarkMarker.scale.setScalar(camera.position.distanceTo(landmarkMarker.position) * 0.008);
+  landmarkMarker.updateMatrixWorld();
+}
+function labelsPlace() {
   let n = $("#mark"),
     cw = canvas.clientWidth,
     ch = canvas.clientHeight;
   if (markedLandmark) {
-    landmarkMarker.position.fromArray(markedLandmark.p);
-    landmarkMarker.scale.setScalar(camera.position.distanceTo(landmarkMarker.position) * 0.008);
-    landmarkMarker.updateMatrixWorld();
     Ji.copy(landmarkMarker.position).project(camera);
     n.hidden = Ji.z > 1;
     n.style.transform = `translate3d(${(((Ji.x + 1) / 2) * cw).toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(10px,-50%)`;
@@ -931,8 +1575,6 @@ function frame(i) {
     s.el.hidden = Ji.z > 1;
     s.el.style.transform = `translate3d(${(((Ji.x + 1) / 2) * cw).toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(-50%,-50%)`;
   }
-  for (let c of chunks) if (c.far) farCopy(c);
-  aoDraw();
 }
 
 // ---- Loaders and materials: glTF/Draco, the muscle fibre shader (withFibreShader), plain, bone, highlight and x-ray materials.
@@ -984,6 +1626,10 @@ vFib.w = float(fibW) * 0.2; vApW = vxBytes(vx.y).w; vObj = transformed;`,
       t.uniforms.fxW = FXU.w;
       t.uniforms.fxB = FXU.b;
       t.uniforms.fxM = FXU.m;
+      t.uniforms.fxL = FXU.l;
+      t.uniforms.mAlbM = t.uniforms.mAlb;
+      t.uniforms.mNorM = t.uniforms.mNor;
+      t.uniforms.fNorM = { value: fT.f };
       t.uniforms.fNor = {
         value: fT.f,
       };
@@ -992,7 +1638,8 @@ vFib.w = float(fibW) * 0.2; vApW = vxBytes(vx.y).w; vObj = transformed;`,
           "#include <common>",
           `#include <common>
 uniform sampler2D mAlb, mNor, tAlb, tNor, fNor;
-uniform float fxW, fxB, fxM;
+uniform float fxW, fxB, fxM, fxL;
+uniform mediump sampler2D mAlbM, mNorM, fNorM; // the same, for the reads in motion (fxL)
 float gCr;
 // Wet flesh, per light (direction L, colour C): small glints on the crests of the bundles (cr), on the shaded normal N, so they break
 // into streaks along the fibres. A broad sheen on the smooth normal of the mesh made the muscle a plastic shell.
@@ -1000,23 +1647,40 @@ vec3 fibWet(vec3 L, vec3 C, vec3 V, vec3 N, float cr) {
   float nh = clamp(dot(N, normalize(L + V)), 0.0, 1.0) * step(0.0, dot(N, L));
   return C * (pow(nh, 70.0) * 0.2 * cr * fxW);
 }
-varying vec4 vFib;
+varying highp vec4 vFib; // highp: see Half precision
 varying float vApW;
-varying vec3 vObj;
+varying highp vec3 vObj;
 // Procedural fibre textures (canvas, built once; see fibTex): muscle 1024 px (about 340 fibres across 16 cm), tendon 512 px.
 // Palette (linear): flesh base, silky pink-silver glaze of the myotendinous zone.
 const vec3 FL_B = ${fG("#b4483f")}, GLZ_A = ${fG("#d9b4ad")}, GLZ_B = ${fG("#e3cbc4")};
 // Tangent frame from screen derivatives (as three.js does without tangents), applied to a tangent-space normal m.
-vec3 fibPert(vec3 N, vec3 q0, vec3 q1, vec2 uv, vec3 m) {
-  vec2 s0 = dFdx(uv), s1 = dFdy(uv);
-  vec3 q1p = cross(q1, N), q0p = cross(N, q0);
-  vec3 T = q1p * s0.x + q0p * s1.x, B = q1p * s0.y + q0p * s1.y;
-  float d = max(dot(T, T), dot(B, B)), sc = d == 0.0 ? 0.0 : inversesqrt(d);
+vec3 fibPert(vec3 N, highp vec3 q0, highp vec3 q1, highp vec2 uv, vec3 m) {
+  highp vec2 s0 = dFdx(uv), s1 = dFdy(uv);
+  highp vec3 q1p = cross(q1, N), q0p = cross(N, q0);
+  highp vec3 T = q1p * s0.x + q0p * s1.x, B = q1p * s0.y + q0p * s1.y;
+  highp float d = max(dot(T, T), dot(B, B)), sc = d == 0.0 ? 0.0 : inversesqrt(d);
   return normalize(mat3(T * sc, B * sc, N) * m);
 }
 // The five reads of one plane, with the derivatives of uv: fine normal (mn) and colour (ma), the same 4x coarser (mc, mb), fascicles (fa).
 // far: the fine scale is left out.
-void fibRead(vec2 uv, vec2 dx, vec2 dy, vec2 shift, vec2 S, bool far, out vec4 mn, out vec4 mc, out vec3 ma, out vec3 mb, out vec4 fa) {
+// fxL (FX.lect), in motion: the mip level is worked out once, and read with textureLod in samplers of medium precision, both cheaper than
+// textureGrad with its anisotropic filter on the graphics chip of a phone. The level is between the one of an isotropic filter (fxL = 1, too soft on
+// a muscle seen at an angle) and that of the anisotropic one (0.25, grainy with a single read). The filter between two levels stays: without it a line
+// would slide over the large muscles. The still image keeps its own reads.
+void fibRead(highp vec2 uv, highp vec2 dx, highp vec2 dy, vec2 shift, vec2 S, bool far, out vec4 mn, out vec4 mc, out vec3 ma, out vec3 mb, out vec4 fa) {
+  if (fxL > 0.0) {
+    highp float gx = dot(dx, dx), gy = dot(dy, dy), lod = 10.0 + 0.5 * log2(max(max(gx, gy) * fxL, min(gx, gy)) + 1e-12);
+    mc = textureLod(mNorM, uv * 0.25 + shift, lod - 2.0);
+    mb = textureLod(mAlbM, uv * 0.25 + shift, lod - 2.0).rgb;
+    fa = textureLod(fNorM, uv * S, lod - 1.0 + log2(S.x));
+    mn = vec4(0.5, 0.5, 0.5, 1.0);
+    ma = mb;
+    if (!far) {
+      mn = textureLod(mNorM, uv, lod);
+      ma = textureLod(mAlbM, uv, lod).rgb;
+    }
+    return;
+  }
   mc = textureGrad(mNor, uv * 0.25 + shift, dx * 0.25, dy * 0.25);
   mb = textureGrad(mAlb, uv * 0.25 + shift, dx * 0.25, dy * 0.25).rgb;
   fa = textureGrad(fNor, uv * S, dx * S, dy * S);
@@ -1038,18 +1702,18 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
   // (fq.x, fq.y) are the two planes of a biplanar projection, blended by the angle around the axis (the normal of a round section is
   // radial), so there is no seam and no stretching. The fan convergence is already in these coordinates (moteur.fibreSlices).
   bool fibR = vFib.w < 0.0;
-  vec2 fq = fibR ? vFib.x * normalize(vFib.yz + 1e-9) : vFib.yz;
-  float fqL = max(length(fq), 1e-6);
+  highp vec2 fq = fibR ? vFib.x * normalize(vFib.yz + 1e-9) : vFib.yz;
+  highp float fqL = max(length(fq), 1e-6);
   float fwA = fibR ? pow(abs(fq.y) / fqL, 4.0) : 1.0, fwB = fibR ? pow(abs(fq.x) / fqL, 4.0) : 0.0;
   fwB = fwB / (fwA + fwB + 1e-6);
   // In motion the two planes are blended over a narrow band only: elsewhere one of them is enough (5 reads instead of 10).
   if (fxM > 0.5) fwB = smoothstep(0.35, 0.65, fwB);
-  float fal = fibR ? dot(vObj, vec3(0.3, 0.9, 0.3)) : vFib.x;
-  vec2 uvA = vec2(fq.x, fal) / 0.16, uvB = vec2(fq.y, fal) / 0.16 + vec2(0.37, 0.61);
+  highp float fal = fibR ? dot(vObj, vec3(0.3, 0.9, 0.3)) : vFib.x;
+  highp vec2 uvA = vec2(fq.x, fal) / 0.16, uvB = vec2(fq.y, fal) / 0.16 + vec2(0.37, 0.61);
   // 18 texture reads in all, and on a close-up they are most of the frame. Those whose weight is exactly zero are skipped: the second
   // plane on a sheet (fwB = 0), the junction noise away from the junction, the tendon textures on flesh; 5 are left on most pixels and
   // the image is the same. Inside a branch the mip level must come from derivatives taken outside it (textureGrad).
-  vec2 dxA = dFdx(uvA), dyA = dFdy(uvA), dxB = dFdx(uvB), dyB = dFdy(uvB);
+  highp vec2 dxA = dFdx(uvA), dyA = dFdy(uvA), dxB = dFdx(uvB), dyB = dFdy(uvB);
   // Flesh: fine scale (about 19 fibres/cm) plus the same texture 4x coarser, which carries the fibres at normal viewing distance.
   vec4 mnA, mcA, faA, mnB, mcB, faB;
   vec3 maA, mbA, maB, mbB;
@@ -1115,7 +1779,7 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
         .replace(
           "#include <normal_fragment_maps>",
           `#include <normal_fragment_maps>
-  vec3 fdx = dFdx(-vViewPosition), fdy = dFdy(-vViewPosition);
+  highp vec3 fdx = dFdx(-vViewPosition), fdy = dFdy(-vViewPosition);
   // No relief on grazing faces (muscle edges, silhouettes). Modest normal scale, 0.45 on flesh and 0.4 on tendon.
   float fbf = smoothstep(0.12, 0.45, abs(dot(normal, normalize(vViewPosition)))) * fibM;
   vec2 xyA = mix(mix(mnA.xy, mcA.xy, 0.35), tnA.xy, aponMask), xyB = mix(mix(mnB.xy, mcB.xy, 0.35), tnB.xy, aponMask);
@@ -1145,7 +1809,7 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
 #include <opaque_fragment>`,
         );
     }),
-    (i.customProgramCacheKey = () => "fib8"),
+    (i.customProgramCacheKey = () => "fib9"),
     i
   ),
   jh = (i) =>
@@ -1171,9 +1835,14 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
       );
     }),
     (i.customProgramCacheKey = () => "gz2"),
+    // The side of each draw, see Back faces. Double if the program has to be made: it is made for both sides.
+    (i.onBeforeRender = (r, s, c, g, o, group) => {
+      i.side = backFront.has(o) && !(group && group.materialIndex) && r.properties.get(i).__version === i.version ? FrontSide : DoubleSide;
+    }),
     i
   ),
-  materials = {
+  // The three materials of the opaque chunks; made a second time for the frames in motion (see Half precision).
+  chunkMaterials = () => ({
     plain: GZ(
       jh({
         shine: 28,
@@ -1196,7 +1865,8 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
         polygonOffsetUnits: 1,
       },
     ),
-  },
+  }),
+  materials = chunkMaterials(),
   highlightMaterial = jh({
     shine: 40,
     spec: 3355443,
@@ -1320,14 +1990,23 @@ function rebuildChunkIndex(i) {
 // when the attribute it comes from changes (farCopy): corrections, tendons, exploded view, movements. Its triangles are asked of a worker once the layers shown
 // are loaded (farMake), and only where they serve: on a touch screen.
 // Far enough: a cube of farIndex is under FAR_PIXELS pixels (of the screen, not of the page) at the centre of the chunk. FX.far, for the bench: true, false, or null (by itself).
-var FAR_PIXELS = 5,
+// In Détaillée the cubes are of 2 mm and serve from where they are under 4 pixels (0.9 m on a phone, the body well over the screen): those of 6 mm left
+// dents in the sheets of the abdomen and moved the edges of the tendons, and all of it jumped back into place when the body stopped. From 2.5 pixels only (1.4 m), the
+// body filling the screen was the slowest view: all triangles, 41 ms per image on a Mali-G68 against 25. 1 mm for the bones and muscles of the head: 2 mm
+// opened the seam between the two halves of the lips.
+// In Détaillée the bones, joints and muscles have a third view, FAR_AGAIN times coarser (3 mm), by the same rule: from 1.4 m on, the whole body. On a
+// Mali-G68, 27 to 22 ms per image. c.far: 0 all the triangles, 1 or 2 the view in force (c.views).
+var FAR_AGAIN = 1.5,
+  FAR_PIXELS = isLite ? 5 : 4,
+  FAR_FINE = 0.002,
+  FAR_FACE = 0.001,
   FAR_JOBS = 4,
   farPin = null,
   chunkView = (geo, all, verts) => {
     let attr = new BufferAttribute(all, 1);
     return { geo, all, verts, attr, draw: null, drawAttr: null, sig: 0, index: attr, count: 1 / 0 };
   },
-  farSize = (c) => FAR_THIN[layers[c.sys].key] || FAR_CELL,
+  farSize = (c) => (isLite ? FAR_THIN[layers[c.sys].key] || FAR_CELL : /^(skeletal|muscular|joints)$/.test(layers[c.sys].key) && c.geo.boundingSphere?.center.y > 1.42 ? FAR_FACE : FAR_FINE),
   farAsked = [],
   farBusy = false;
 // A geometry draws its identifier with Math.random, at a moment that depends on the workers: smoke.mjs, which replays Math.random from a seed,
@@ -1344,28 +2023,39 @@ function farGeometry() {
 async function farMake() {
   if (farBusy || (!isTouch && farPin === null)) return;
   farBusy = true;
+  await Promise.race([sheetsRead, new Promise((r) => setTimeout(r, 5000))]); // a network that hangs must not cost the far views
   let running = new Set();
-  while (farAsked.length) {
+  while (farAsked.length || running.size) {
+    if (!farAsked.length) {
+      await Promise.race(running); // a second view that comes asks for the third
+      continue;
+    }
     // Not while a layer is awaited: its files come first, and the copies cost the page a few milliseconds.
-    while (layers.some((l) => l.on && l.state === "loading")) await new Promise((r) => setTimeout(r, 50));
+    // FX.etale: nor under a finger.
+    while (layers.some((l) => l.on && l.state === "loading") || (FX.etale && pointersDown)) await new Promise((r) => setTimeout(r, 50));
     // A few at a time: each one carries a copy of its chunk, and all of them together would take as much memory as the layers.
     while (running.size >= FAR_JOBS) await Promise.race(running);
     let c = farAsked.shift(),
-      structs = c.structs.slice(),
-      msg = {
-        pos: c.pos.slice(),
-        vx: c.vx.slice(),
-        index: c.all.slice(),
-        ranges: structs.map((s) => [s.v0, s.v1, s.i0, s.i1]),
-        size: farSize(c),
-      };
+      level = c.views[1] ? 2 : 1,
+      structs = c.structs.slice().sort((a, b) => openSheet(b) - openSheet(a)), // two draws at most, see Back faces
+      msg = { ranges: structs.map((s) => [s.v0, s.v1, s.i0, s.i1]), size: farSize(c) * (level > 1 ? FAR_AGAIN : 1), least: FAR_THIN[layers[c.sys].key] ? 0.0015 : 0.001 };
+    // Up to 15 MB to copy for a chunk of the head: one array per task with FX.etale.
+    for (let [k, a] of [["pos", c.pos], ["vx", c.vx], ["index", c.all]]) {
+      msg[k] = a.slice();
+      if (FX.etale) await yieldMain();
+    }
     let job = ouvriers
       .run("far", msg, { rank: () => 1, transfer: [msg.pos.buffer, msg.vx.buffer, msg.index.buffer] })
       .then(({ out }) => {
-        c.farRanges = new Map(structs.map((s, k) => [s, out.ranges[k]]));
-        c.views[1] = chunkView(farGeometry(), out.index, out.verts);
-        c.views[1].sig = -2; // to be made
-        farCopy(c);
+        c.farOrder = structs;
+        let view = chunkView(farGeometry(), out.index, out.verts);
+        view.ranges = new Map(structs.map((s, k) => [s, out.ranges[k]]));
+        view.sig = -2; // to be made
+        c.views[level] = view;
+        farCopy(c, level);
+        if (level > 1) return;
+        if (vus) vus.feed();
+        if (!isLite && !FAR_THIN[layers[c.sys].key]) farAsked.push(c); // its third view, after the second of all the others
       })
       .catch((e) => console.warn("Vue de loin", e)) // the chunk keeps all its triangles
       .then(() => running.delete(job));
@@ -1381,11 +2071,13 @@ function farSent() {
 // A graphics context lost (a phone does it to a page in the background) and given back: three.js sends every attribute again, but these have
 // nothing left to send. They are copied again, all of them (frame), and the setting of the fibre textures too.
 canvas.addEventListener("webglcontextrestored", () => {
-  for (let c of chunks) if (c.views[1]) for (let a of Object.values(c.views[1].geo.attributes)) a.from = null;
+  for (let c of chunks) for (let w of c.views.slice(1)) if (w) for (let a of Object.values(w.geo.attributes)) a.from = null;
   fibAni = 0;
+  coupeJob = null; // its first slices are lost
+  requestRender(); // nothing else asks for an image
 });
-function farCopy(c) {
-  let { geo, verts } = c.views[1],
+function farCopy(c, level) {
+  let { geo, verts } = c.views[level],
     from = c.geo.attributes,
     n = verts.length;
   geo.boundingSphere = c.geo.boundingSphere;
@@ -1408,7 +2100,7 @@ function farCopy(c) {
   }
 }
 function showView(c) {
-  let w = c.views[+c.far];
+  let w = c.views[c.far];
   if (w.sig !== c.sig) {
     w.sig = c.sig;
     w.index = w.attr;
@@ -1418,14 +2110,19 @@ function showView(c) {
         w.draw = new w.all.constructor(w.all.length);
         w.drawAttr = new BufferAttribute(w.draw, 1);
       }
-      let n = 0;
-      for (let s of c.structs) {
+      let n = 0,
+        from = -1; // the first element of draw that changes: what comes before is on the card already
+      for (let s of c.far ? c.farOrder : c.structs) {
         if (!isShown(s)) continue;
-        let part = c.far ? w.all.subarray(...c.farRanges.get(s)) : w.all.subarray(s.i0, s.i1);
-        w.draw.set(part, n);
+        let part = c.far ? w.all.subarray(...w.ranges.get(s)) : w.all.subarray(s.i0, s.i1);
+        for (let k = 0; from < 0 && k < part.length; k++) if (w.draw[n + k] !== part[k]) from = n + k;
+        if (from >= 0) w.draw.set(part, n);
         n += part.length;
       }
-      w.drawAttr.needsUpdate = true;
+      // FX.etale: only the changed end of the list is sent (all of it the first time, and after a lost context).
+      if (!FX.etale) w.drawAttr.clearUpdateRanges();
+      else if (from >= 0) w.drawAttr.addUpdateRange(from, n - from);
+      if (from >= 0 || !FX.etale) w.drawAttr.needsUpdate = true;
       w.index = w.drawAttr;
       w.count = n;
     }
@@ -1447,7 +2144,8 @@ function farViews(moving) {
   let reach = (canvas.clientHeight * Lo) / (2 * Math.tan(MathUtils.degToRad(camera.fov) / 2) * FAR_PIXELS);
   for (let c of chunks) {
     let b = c.geo.boundingSphere,
-      far = !!c.views[1] && (farPin ?? (moving && camera.position.distanceTo(b.center) > reach * farSize(c)));
+      away = camera.position.distanceTo(b.center) / (reach * farSize(c)),
+      far = !c.views[1] || !(farPin ?? (moving && away > 1)) ? 0 : c.views[2] && away > FAR_AGAIN ? 2 : 1;
     if (far === c.far) continue;
     c.far = far;
     if (!c.empty) showView(c);
@@ -1455,6 +2153,7 @@ function farViews(moving) {
 }
 function updateChunks() {
   chunksDirty = false;
+  if (vus) vus.renew();
   let i = fadeActive(),
     s = renderer.clippingPlanes.length ? DoubleSide : FrontSide;
   for (let m of [materials.bone, materials.muscle]) {
@@ -1473,8 +2172,44 @@ function updateChunks() {
     t.mesh.material = e ? (i && brainKeep ? nearMaterial : xrayMaterial) : masteryKeep ? masteryMat() : t.mat;
     t.mesh.renderOrder = e ? 1 : t.mat.p2ro || 0;
   }
+  veilWarm();
+  halfWarm();
   if (cut) cutDraw();
 }
+// ---- Only what can be seen (visibles.js). atlas.fx.vus = true: in motion, from near, on a touch screen, the structures hidden behind others are not
+// drawn (on in Détaillée; off in Fluide, and then the file is not even read). atlas.fx.vusEtat: ms of the worker for a view, ms until its answer, frames limited
+// and whole, triangles of the last frame and what they would have been.
+var vus = null,
+  vusOn = false;
+Object.defineProperty(FX, "vus", {
+  get: () => vusOn,
+  set: (v) => {
+    vusOn = !!v && isTouch && one;
+    if (vusOn && !vus)
+      Promise.all([import("./visibles.js"), moteur.start()])
+        .then(([{ visibles }, module]) => {
+          vus ||= visibles({
+            module,
+            chunks,
+            camera,
+            target: controls.target,
+            renderer,
+            shown: isShown,
+            kept: isSelectedPart,
+            thin: (c) => THIN_LAYERS.has(layers[c.sys].key),
+            afar: () => FX.vusLoin,
+            busy: () => layers.some((l) => l.state === "loading"),
+            idle: () => motion.on || examState.on || explodeU.xpK.value > 0 || renderer.clippingPlanes.length > 0,
+          });
+          vus.on = vusOn;
+        })
+        .catch((e) => console.warn("Structures visibles", e)); // everything is drawn
+    if (vus) vus.on = vusOn;
+    requestRender();
+  },
+});
+Object.defineProperty(FX, "vusEtat", { get: () => vus && { ...vus.state } });
+if (!isLite && isTouch && one) addEventListener("load", () => setTimeout(() => (FX.vus = true), 1500)); // after the first image
 function bodyZone(i) {
   return i.y > 1.42
     ? 0
@@ -1524,17 +2259,17 @@ vBo = vec3(float(bow & 255u) / 255.0, float(bow >> 8) / 255.0, vxBytes(vx.y).w);
   ],
   BONE_F = `varying vec3 vBo;
 varying vec4 vBa;
-varying vec3 vWp;
-float bHash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-vec4 bNoise(vec3 x){vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f),du=6.*f*(1.-f);
-  float a=bHash(i),b=bHash(i+vec3(1,0,0)),c=bHash(i+vec3(0,1,0)),d=bHash(i+vec3(1,1,0)),e=bHash(i+vec3(0,0,1)),f1=bHash(i+vec3(1,0,1)),g=bHash(i+vec3(0,1,1)),h=bHash(i+vec3(1,1,1));
-  float k1=b-a,k2=c-a,k3=e-a,k4=a-b-c+d,k5=a-c-e+g,k6=a-b-e+f1,k7=-a+b+c-d+e-f1-g+h;
+varying highp vec3 vWp;
+highp float bHash(highp vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+highp vec4 bNoise(highp vec3 x){highp vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f),du=6.*f*(1.-f);
+  highp float a=bHash(i),b=bHash(i+vec3(1,0,0)),c=bHash(i+vec3(0,1,0)),d=bHash(i+vec3(1,1,0)),e=bHash(i+vec3(0,0,1)),f1=bHash(i+vec3(1,0,1)),g=bHash(i+vec3(0,1,1)),h=bHash(i+vec3(1,1,1));
+  highp float k1=b-a,k2=c-a,k3=e-a,k4=a-b-c+d,k5=a-c-e+g,k6=a-b-e+f1,k7=-a+b+c-d+e-f1-g+h;
   return vec4(a+k1*u.x+k2*u.y+k3*u.z+k4*u.x*u.y+k5*u.y*u.z+k6*u.z*u.x+k7*u.x*u.y*u.z,
     du*vec3(k1+k4*u.y+k6*u.z+k7*u.y*u.z,k2+k5*u.z+k4*u.x+k7*u.z*u.x,k3+k6*u.x+k5*u.y+k7*u.x*u.y));}`,
   BONE_N = `
   float bCav=vBo.x*.8,bRug=vBo.y,bCart=vBo.z;
   float bFade=(1.-bCart)*(1.-smoothstep(5e-4,1.5e-3,length(fwidth(vWp))));
-  vec3 bD=vBa.xyz,bQ=vWp-bD*dot(vWp,bD)*.88;
+  highp vec3 bD=vBa.xyz,bQ=vWp-bD*dot(vWp,bD)*.88;
   float bLong=dot(bD,bD),bSh=vBa.w*bLong,bEp=bLong-bSh;
   // From afar bFade is zero: the fine grain and the pores have no weight, and are not computed.
   vec4 bG=vec4(0.);
@@ -1553,7 +2288,7 @@ vec4 bNoise(vec3 x){vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f),du=6.*f*(1.-f);
   bTint*=mix(vec3(1.),vec3(.95,.9,.8),.6*bEp)*(1.-.07*bSh*bFade*smoothstep(.6,1.2,bG.x));
   bTint=mix(bTint,bTint*vec3(.9,.82,.66),bCav*.7);
   float bPo=0.;
-  vec3 bPc=vWp*700.,bPi=floor(bPc);
+  highp vec3 bPc=vWp*700.,bPi=floor(bPc);
   if(bFade>0.&&bHash(bPi+11.)>=.975-.05*bEp){
     vec3 bPj=vec3(bHash(bPi+3.),bHash(bPi+5.),bHash(bPi+9.))-.5;
     float bPr=.08+.14*bHash(bPi+13.);
@@ -2192,11 +2927,15 @@ function fibDraw() {
         }
       }
     })
-    .then((out) => {
+    .then(async (out) => {
       for (let k of Object.keys(out)) {
         let n = Math.sqrt(out[k].length / 4);
         fT[k].image = new ImageData(out[k], n, n);
         fT[k].needsUpdate = true;
+        // FX.etale: sent one by one, not all five in the first frame that shows the muscles.
+        if (!FX.etale) continue;
+        renderer.initTexture(fT[k]);
+        await new Promise((r) => setTimeout(r, 32));
       }
       requestRender();
     })
@@ -2405,7 +3144,7 @@ function chunkFinish(i, { pos: r, place, vx, full, index: l, ranges, boxes }) {
     structs: i.map((v) => v.st),
     all: l,
     views: [view, null],
-    far: false,
+    far: 0,
     geo: g,
     mesh: p,
     mat: m,
@@ -3650,20 +4389,95 @@ function zFocus(x, y, f) {
   let r = canvas.getBoundingClientRect();
   pointerNdc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
   raycaster.setFromCamera(pointerNdc, camera);
+  let point = FX.pince ? focusPoint(ms) : firstHit(ms)?.point;
+  if (!point) return;
+  let w = camera.getWorldDirection(new Vector3()),
+    d = point.clone().sub(camera.position).dot(w);
+  if (d > controls.minDistance * 1.5) controls.target.copy(camera.position).addScaledVector(w, d);
+}
+// The first point of the meshes along the ray of raycaster, on the kept side of the clipping planes.
+function firstHit(meshes) {
   let cp = renderer.clippingPlanes;
   raycaster.firstHitOnly = !cp.length;
-  let h = raycaster.intersectObjects(ms, false).find((q) => cp.every((p) => p.distanceToPoint(q.point) >= 0));
+  let h = raycaster.intersectObjects(meshes, false).find((q) => cp.every((p) => p.distanceToPoint(q.point) >= 0));
   raycaster.firstHitOnly = false;
-  if (!h) return;
-  let w = camera.getWorldDirection(new Vector3()),
-    d = h.point.clone().sub(camera.position).dot(w);
-  if (d > controls.minDistance * 1.5) controls.target.copy(camera.position).addScaledVector(w, d);
+  return h;
+}
+// ---- Zoom focus without trees (FX.pince). firstHit builds the raycast tree of every mesh whose box the ray enters that has none yet: half a
+// second of frozen page under the second finger of a pinch, just after layers were opened. Here the meshes are taken in the order the ray
+// enters their box and the search stops at the first box that begins behind the nearest hit; without a tree, their triangles are tested one by
+// one (a few structures, not the whole body). The same point as firstHit, and no tree is made.
+function focusPoint(meshes) {
+  let ray = raycaster.ray,
+    cp = renderer.clippingPlanes,
+    p = new Vector3(),
+    list = [];
+  for (let m of meshes) {
+    let box = m.geometry.boundingBox;
+    if (box.containsPoint(ray.origin)) list.push([0, m]);
+    else if (ray.intersectBox(box, p)) list.push([ray.origin.distanceTo(p), m]);
+  }
+  list.sort((a, b) => a[0] - b[0]);
+  let { x: ox, y: oy, z: oz } = ray.origin,
+    { x: dx, y: dy, z: dz } = ray.direction,
+    best = Infinity;
+  for (let [near, m] of list) {
+    if (near >= best) break;
+    let g = m.geometry;
+    if (g.boundsTree) {
+      let h = firstHit([m]);
+      if (h && h.distance < best) best = h.distance;
+      continue;
+    }
+    // Möller–Trumbore.
+    let v = g.attributes.position.array,
+      I = g.index.array,
+      one = m.material.side === FrontSide;
+    for (let k = 0; k < I.length; k += 3) {
+      let a = I[k] * 3,
+        b = I[k + 1] * 3,
+        c = I[k + 2] * 3,
+        ux = v[b] - v[a],
+        uy = v[b + 1] - v[a + 1],
+        uz = v[b + 2] - v[a + 2],
+        wx = v[c] - v[a],
+        wy = v[c + 1] - v[a + 1],
+        wz = v[c + 2] - v[a + 2],
+        px = dy * wz - dz * wy,
+        py = dz * wx - dx * wz,
+        pz = dx * wy - dy * wx,
+        det = ux * px + uy * py + uz * pz;
+      if (one ? det <= 0 : det === 0) continue;
+      let sx = ox - v[a],
+        sy = oy - v[a + 1],
+        sz = oz - v[a + 2],
+        s = (sx * px + sy * py + sz * pz) / det;
+      if (s < 0 || s > 1) continue;
+      let qx = sy * uz - sz * uy,
+        qy = sz * ux - sx * uz,
+        qz = sx * uy - sy * ux,
+        t = (dx * qx + dy * qy + dz * qz) / det;
+      if (t < 0 || s + t > 1) continue;
+      let far = (wx * qx + wy * qy + wz * qz) / det;
+      if (far < 0 || far >= best) continue;
+      if (cp.length) {
+        ray.at(far, p);
+        if (!cp.every((plane) => plane.distanceToPoint(p) >= 0)) continue;
+      }
+      best = far;
+    }
+  }
+  return best < Infinity ? ray.at(best, p) : null;
 }
 var zPtr = new Map();
 canvas.addEventListener("pointerdown", (e) => {
   if (e.pointerType !== "mouse" && (zPtr.set(e.pointerId, [e.clientX, e.clientY]), zPtr.size === 2)) {
-    let [a, b] = [...zPtr.values()];
-    zFocus((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, true);
+    let [a, b] = [...zPtr.values()],
+      x = (a[0] + b[0]) / 2, // the fingers as they were put down
+      y = (a[1] + b[1]) / 2;
+    // With FX.pince, after the frame that follows, not under the finger.
+    if (FX.pince) requestAnimationFrame(() => setTimeout(() => zFocus(x, y, true)));
+    else zFocus(x, y, true);
   }
 });
 canvas.addEventListener("pointermove", (e) => {
@@ -3730,7 +4544,10 @@ function qThru(x, y) {
 }
 var tapStart = null,
   pointersDown = 0;
+// A finger whose end was never announced (page left during a gesture) must not count for ever: it would hold the still image and undo the taps.
+document.addEventListener("visibilitychange", () => (pointersDown = 0));
 canvas.addEventListener("pointerdown", (i) => {
+  if (i.isPrimary && i.pointerType === "touch") pointersDown = 0; // the first finger of a gesture
   pointersDown++;
   tapStart =
     pointersDown === 1
