@@ -1,5 +1,7 @@
 // Mesure sur un vrai téléphone : sert l'atlas sur le réseau local et reçoit les résultats de outils/mesure-page.js.
 //   node outils/mesure.mjs [port]            affiche l'adresse à ouvrir sur le téléphone (même Wi-Fi), 8770 par défaut
+//   …/?mesure=gestes#fluide                  gestes courts joués sur la page, puis 40 s d'usage libre (2 minutes)
+//   …/?essai=vus,coupe#fluide                allume ces réglages FX (avec ou sans mesure)
 //   node outils/mesure.mjs --lire [a] [b]    résumé d'un relevé, ou de deux côte à côte (sans nom : le dernier reçu)
 // Les relevés arrivent dans outils/captures/telephone-<date>.json, complétés après chaque étape : si l'onglet plante, ce qui précède reste.
 // Rien n'est gardé en cache par le téléphone, chaque ouverture est une première visite. La page demande un réseau de 9 Mb/s
@@ -24,8 +26,14 @@ function read(names) {
   if (!files.length) return console.log("Aucun relevé dans outils/captures.");
   const runs = files.map((f) => JSON.parse(fs.readFileSync(path.join(OUT, f), "utf8")));
   const keys = [...new Set(runs.flatMap((r) => (r.resume || []).map((l) => l[0])))];
-  console.log(["".padEnd(50), ...files.map((f, i) => `${f.replace(/^telephone-|\.json$/g, "")} (${runs[i].version})`.padEnd(38))].join(""));
-  for (const k of keys) console.log([k.padEnd(50), ...runs.map((r) => String(r.resume.find((l) => l[0] === k)?.[1] ?? "").padEnd(38))].join(""));
+  const heads = files.map((f, i) => `${f.replace(/^telephone-|\.json$/g, "")} (${runs[i].version})`);
+  console.log(["".padEnd(50), ...heads.map((h) => h.padEnd(38))].join(""));
+  for (const k of keys) {
+    const values = runs.map((r) => String(r.resume?.find((l) => l[0] === k)?.[1] ?? ""));
+    // Long values (gestures, switches) do not fit in columns: one line per run under the label.
+    if (values.length > 1 && values.some((v) => v.length > 37)) console.log([k, ...values.map((v, i) => `  ${heads[i]} : ${v}`)].join("\n"));
+    else console.log([k.padEnd(50), ...values.map((v) => v.padEnd(38))].join(""));
+  }
 }
 
 if (args[0] === "--lire") {
@@ -115,4 +123,5 @@ srv.listen(port, "0.0.0.0", () => {
   console.log("À ouvrir sur le téléphone, connecté au même Wi-Fi que ce PC :");
   for (const [name, list] of Object.entries(os.networkInterfaces()))
     for (const a of list) if (a.family === "IPv4" && !a.internal) console.log(`  http://${a.address}:${port}/?mesure#fluide   (${name})`);
+  console.log("À la place de ?mesure : ?mesure=gestes (2 minutes, dont 40 s avec le doigt).");
 });

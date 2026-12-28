@@ -2,6 +2,7 @@
 // It runs by itself in two page loads: the first measures everything; the second (?mesure=suite) starts at 9 Mb/s.
 // ?mesure=demarrage only starts the atlas, four times (20 seconds); ?mesure=pres only turns close views, with and without the fine fibres (1 minute). The results are sent after each step, so a tab that crashes leaves
 // what came before, and the step it died in.
+// ?mesure=gestes (about 2 minutes) plays short gestures with real pointer events on the canvas, then asks for 40 seconds with the finger.
 // Frames are timed in two ways:
 // - turn(): the camera turns as under a finger, the intervals between frames are kept. That is what is seen, but never faster than the
 //   screen refreshes, so two fast settings look equal;
@@ -9,9 +10,14 @@
 //   longer overlap: for comparing settings with each other, not for a frame rate.
 (function () {
   "use strict";
-  const KEY = "atlas-mesure", mode = new URLSearchParams(location.search).get("mesure"), second = mode === "suite", boots = mode === "demarrage", near = mode === "pres", STEPS = boots ? 4 : near ? 6 : 25;
+  const KEY = "atlas-mesure", mode = new URLSearchParams(location.search).get("mesure"), second = mode === "suite", boots = mode === "demarrage", near = mode === "pres", played = mode === "gestes";
+  const PART = boots ? "tours" : near ? "pres" : played ? "gestes" : null; // the key of the run that each short mode fills
+  const kindOf = (r) => ["tours", "pres", "gestes"].find((k) => r?.[k]) || null;
+  let STEPS = boots ? 4 : near ? 6 : played ? 7 : 25;
   // &leger: one frame per setting in cost(), to try the page on a PC. Frames in a row hang the driver of an Intel Iris Xe (lost context, frozen PC).
   const LIGHT = /[?&]leger(&|$)/.test(location.search);
+  const ESSAI = (/[?&](essai=[^&]*)/.exec(location.search) || [])[1]; // ?essai=a,b (see index.html): kept across the reloads
+  const KEPT = (LIGHT ? "&leger" : "") + (ESSAI ? "&" + ESSAI : "");
   const raf = () => new Promise(requestAnimationFrame), sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
   const r1 = (x) => Math.round(x * 10) / 10, sum = (a) => a.reduce((x, y) => x + y, 0);
   const quant = (a, q) => (a.length ? r1([...a].sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(a.length * q))]) : null);
@@ -21,11 +27,11 @@
   try { run = JSON.parse(sessionStorage.getItem(KEY)); } catch {}
   if (boots) {
     if (!run?.tours || run.fini) run = null;
-  } else if (run?.tours || near !== !!run?.pres) run = null;
+  } else if (kindOf(run) !== PART) run = null;
   if (boots && run) run.numero = run.tours.length;
   else if (run && !run.fini && (second ? run.part === 3 : run.part === 1)) broken = true;
   else if (second && run?.part === 2) run.part = 3;
-  else run = { id: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 19).replace("T", "-").replace(/:/g, ""), part: second ? 3 : 1, numero: 0, etape: "démarrage", mesures: {}, couches: {}, erreurs: [], contextesPerdus: [], ...(boots ? { tours: [] } : near ? { pres: {} } : {}) };
+  else run = { id: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 19).replace("T", "-").replace(/:/g, ""), part: second ? 3 : 1, numero: 0, etape: "démarrage", mesures: {}, couches: {}, erreurs: [], contextesPerdus: [], ...(PART ? { [PART]: boots ? [] : {} } : {}) };
   const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(run)); } catch {} };
   keep();
   const send = async () => {
@@ -234,6 +240,7 @@
       dessin: [g.drawingBufferWidth, g.drawingBufferHeight], coeurs: navigator.hardwareConcurrency, memoire: navigator.deviceMemory ?? null,
       puce: x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER), lissage: g.getParameter(g.SAMPLES), periode: quant(d, 0.5),
       chronoPuce: !!g.getExtension("EXT_disjoint_timer_query_webgl2"), tactile: matchMedia("(pointer: coarse)").matches, qualite: atlas.QUALITY,
+      extensions: g.getSupportedExtensions(), ...qualities(), essai: ESSAI ? ESSAI.slice(6) : null,
       contexteSur: isSecureContext, serviceWorker: !!navigator.serviceWorker?.controller, reseau: navigator.connection?.effectiveType ?? null, ouvriers: atlas.ouvriers?.workers ?? null,
     };
     return run.appareil;
@@ -273,7 +280,7 @@
     run.part = 2;
     await flow(9);
     await send();
-    location.replace(location.pathname + "?mesure=suite" + (LIGHT ? "&leger" : "") + location.hash);
+    location.replace(location.pathname + "?mesure=suite" + KEPT + location.hash);
     await sleep(1e9);
   }
   async function then() {
@@ -314,6 +321,269 @@
     await sleep(1e9);
   }
 
+  // ---- Quality: what this address has kept, and what the atlas would take without the #fluide of the address (same rule as index.html).
+  function qualities() {
+    let gardee = null;
+    try { gardee = localStorage.getItem("atlas-qualite"); } catch {}
+    const auto = matchMedia("(pointer: coarse)").matches || Math.min(innerWidth, innerHeight) < 700 || (navigator.deviceMemory && navigator.deviceMemory <= 4) ? "fluide" : "detaille";
+    return { qualiteGardee: gardee, qualiteSansDiese: gardee === "fluide" || gardee === "detaille" ? gardee : auto };
+  }
+
+  // ---- Gestures: real pointer events on the canvas, so that the controls, the damping, the adaptive resolution and the still frame run as
+  // under a finger. While recording, every screen refresh (ticks) and every draw of the scene (draws) is kept.
+  const canvas = () => document.querySelector("#view");
+  let rec = null, finger = 100;
+  function record() {
+    const r = atlas.renderer, render = r.render, log = { ticks: [], draws: [], gestures: [], on: true };
+    r.render = function (scene, camera) {
+      const out = render.apply(this, arguments);
+      if (scene.isScene && camera === atlas.camera)
+        log.draws.push({ t: performance.now(), mot: atlas.fx.st[1], tri: r.info.render.triangles, p: camera.position.clone(), az: atlas.controls.getAzimuthalAngle() });
+      return out;
+    };
+    (function tick() {
+      if (!log.on) return;
+      log.ticks.push(performance.now());
+      requestAnimationFrame(tick);
+    })();
+    // A synthetic pointer cannot be captured: OrbitControls would throw.
+    canvas().setPointerCapture = canvas().releasePointerCapture = () => {};
+    log.stop = () => {
+      log.on = false;
+      r.render = render;
+      delete canvas().setPointerCapture;
+      delete canvas().releasePointerCapture;
+    };
+    return (rec = log);
+  }
+  // Events come between two frames, as those of a real finger.
+  const between = async () => (await raf(), await sleep(0));
+  const point = (type, id, [x, y], first) =>
+    canvas().dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: "touch", isPrimary: first, clientX: x, clientY: y, button: type === "pointermove" ? -1 : 0, buttons: type === "pointerup" ? 0 : 1, bubbles: true, cancelable: true }));
+  // at(k), k from 0 to 1: the place of each finger. A finger that does not move sends nothing.
+  async function touch(ms, at, kind = "glisse") {
+    await between();
+    let last = at(0);
+    const ids = last.map(() => ++finger), g = { kind, down: performance.now() };
+    const az = atlas.controls.getAzimuthalAngle(), pos = atlas.camera.position.clone();
+    ids.forEach((id, n) => point("pointerdown", id, last[n], n === 0));
+    try {
+      for (let k = 0; k < 1; ) {
+        await between();
+        k = Math.min(1, (performance.now() - g.down) / ms);
+        const next = at(k);
+        next.forEach((xy, n) => {
+          if (xy[0] === last[n][0] && xy[1] === last[n][1]) return;
+          g.move ??= performance.now();
+          point("pointermove", ids[n], xy, n === 0);
+        });
+        last = next;
+      }
+    } finally {
+      ids.forEach((id, n) => point("pointerup", id, last[n], n === 0));
+      g.up = performance.now();
+      g.move ??= g.up; // a tap: the image answers the finger lifted
+      Object.assign(g, { az, pos, azUp: atlas.controls.getAzimuthalAngle() });
+      rec.gestures.push(g);
+    }
+    return g;
+  }
+  const spot = () => {
+    const b = canvas().getBoundingClientRect();
+    return { w: b.width, x: b.left + b.width / 2, y: b.top + b.height * 0.4 };
+  };
+  const swipe = (dir, ms = 300) => {
+    const { w, x, y } = spot();
+    return touch(ms, (k) => [[x + dir * w * 0.3 * (k - 0.5), y]]);
+  };
+  const drag = (ms) => {
+    const { w, x, y } = spot();
+    return touch(ms, (k) => [[x + w * 0.3 * Math.sin(k * 2 * Math.PI), y]], "traine");
+  };
+  // Moves, rests without lifting, moves again.
+  const rest = () => {
+    const { w, x, y } = spot();
+    return touch(3000, (k) => [[x + w * 0.2 * (k < 0.1 ? k / 0.1 : k < 0.9 ? 1 : 1 + (k - 0.9) / 0.1), y]], "pose"); // 2.4 s still: longer than the inertia
+  };
+  const pinch = (out) => {
+    const { w, x, y } = spot();
+    return touch(500, (k) => {
+      const d = w * (out ? 0.1 + 0.2 * k : 0.3 - 0.2 * k);
+      return [[x - d, y], [x + d, y]];
+    }, "pince");
+  };
+  // A tap on the middle of the chest, the flight and its still frame; then the sheet is closed and the view put back.
+  async function tap(back, wait = 1800) {
+    const { x, y } = spot();
+    await touch(60, () => [[x, y]], "toucher");
+    const g = rec.gestures.at(-1);
+    await sleep(wait);
+    g.end = atlas.camera.position.clone();
+    g.until = performance.now();
+    document.querySelector("#sClose").click();
+    await sleep(250);
+    back();
+  }
+
+  // The figures of a recording. gesture: what its own events give; frames: the intervals between refreshes from start to end.
+  function analyse(log) {
+    const G = log.gestures, D = log.draws, T = log.ticks, period = run.appareil?.periode || 16.7;
+    const first = [], held = [], after = [], stillGap = [], open = [], rest = [], done = [], jump = [], gaps = [];
+    for (let k = 1; k < T.length; k++) gaps.push(r1(T[k] - T[k - 1]));
+    const longest = (a, b) => Math.max(0, ...T.slice(1).map((t, k) => (t > a && T[k] < b ? t - T[k] : 0)));
+    G.forEach((g, n) => {
+      const next = G[n + 1]?.down ?? Infinity;
+      const d = D.find((x) => x.t >= g.move && x.t < next);
+      if (d) first.push((T.find((t) => t > d.t) ?? d.t) - g.move);
+      held.push(D.filter((x) => !x.mot && x.t > g.down + 5 && x.t < g.up).length);
+      // the still frame: the first one after the last moving one (a tap draws the selection before the flight)
+      const win = g.kind === "toucher" ? g.until : next, moved = D.filter((x) => x.mot && x.t > g.up && x.t < win).at(-1)?.t ?? g.up;
+      const still = D.find((x) => !x.mot && x.t > moved && x.t < win);
+      if (still) after.push(still.t - g.up), stillGap.push(longest(still.t - 1, Math.min(still.t + 300, next)));
+      const moving = D.filter((x) => x.mot && x.t >= g.move && x.t < (g.kind === "toucher" ? g.until : g.up));
+      if (moving.length > 1) open.push(moving[0].tri), rest.push(moving.at(-1).tri);
+      if (g.kind === "toucher" && g.end) {
+        const way = g.pos.distanceTo(g.end), moved = D.find((x) => x.t > g.up && x.p.distanceTo(g.pos) > 1e-5);
+        if (way > 0.01 && moved) jump.push((100 * moved.p.distanceTo(g.pos)) / way);
+      } else if (g.kind !== "pince") {
+        // the share of the turn made when the finger leaves: all of it without damping
+        const end = D.filter((x) => x.t > g.up && x.t < next).at(-1), turn = (a) => Math.atan2(Math.sin(a - g.az), Math.cos(a - g.az));
+        if (end && Math.abs(turn(end.az)) > 0.02) done.push((100 * turn(g.azUp)) / turn(end.az));
+      }
+    });
+    return {
+      gestes: G.length,
+      premiere: quant(first, 0.5), premierePire: quant(first, 1),
+      ecartMax: quant(gaps, 1), p90: quant(gaps, 0.9), lentes: gaps.length ? Math.round((100 * gaps.filter((x) => x > period * 1.5).length) / gaps.length) : null,
+      fixeSousLeDoigt: sum(held),
+      fixeApres: quant(after, 0.5), fixeTrou: quant(stillGap, 0.5),
+      trisPremiere: quant(open, 0.5), trisDernieres: quant(rest, 0.5),
+      suivi: quant(done, 0.5), saut: quant(jump, 0.5), vols: jump.length,
+      intervalles: gaps,
+    };
+  }
+  async function session(work) {
+    const log = record();
+    watch();
+    try {
+      await work();
+      await sleep(900); // the still frame of the last gesture
+    } finally {
+      log.stop();
+    }
+    return Object.assign(analyse(log), frozen());
+  }
+  // A still frame drawn and waited for, with all its triangles: the true cost of what follows a gesture.
+  async function stillCost() {
+    const all = [];
+    atlas.fx.pin = 0;
+    atlas.fx.far = false;
+    atlas.fx.mot = false;
+    try {
+      for (let k = 0; k < (LIGHT ? 1 : 5); k++) {
+        all.push(...cost(1).total);
+        await sleep(100);
+      }
+    } finally {
+      atlas.fx.pin = atlas.fx.far = atlas.fx.mot = null;
+    }
+    return quant(all, 0.5);
+  }
+  const fresh = async (place) => {
+    atlas.fx.pin = 0;
+    atlas.fx.pin = null; // the adaptive resolution starts again
+    place();
+    await sleep(1200);
+  };
+  // Waits for the still frame of the gesture just ended to be asked for (the inertia first: about 2 s), so that the finger comes back on it.
+  async function stillAsked(g) {
+    for (const t0 = performance.now(); performance.now() - t0 < 5000 && !rec.draws.some((d) => !d.mot && d.t > g.up); ) await raf();
+  }
+  async function gestures(place) {
+    const R = {}, times = (n) => [...Array(LIGHT ? Math.min(n, 2) : n).keys()], side = (k) => (k % 2 ? -1 : 1);
+    const part = async (name, work) => {
+      await fresh(place);
+      R[name] = await session(work);
+    };
+    await part("pausesCourtes", async () => { for (const k of times(6)) await swipe(side(k)), await sleep(200); });
+    await part("pausesLongues", async () => { for (const k of times(4)) await swipe(side(k)), await sleep(2200); });
+    // the finger comes back as the still frame starts
+    await part("reprises", async () => { for (const k of times(5)) await stillAsked(await swipe(side(k))); });
+    await part("doigtPose", async () => { for (const k of times(2)) await rest(), await sleep(700); });
+    await part("pincement", async () => { for (const k of times(4)) await pinch(k % 2 === 0), await sleep(900); });
+    await part("toucherVol", async () => { for (const k of times(3)) await tap(place, k ? 1800 : 2200); });
+    await fresh(place);
+    R.imageFixe = await stillCost();
+    return R;
+  }
+
+  // Forty seconds of real use: the same figures, from the finger.
+  async function free(seconds) {
+    const log = record();
+    delete canvas().setPointerCapture; // real fingers are captured as usual
+    delete canvas().releasePointerCapture;
+    const live = new Map();
+    const watched = (e) => {
+      if (!e.isTrusted || e.target !== canvas()) return;
+      const t = performance.now(), az = atlas.controls.getAzimuthalAngle();
+      if (e.type === "pointerdown") live.set(e.pointerId, { kind: live.size ? "pince" : "glisse", down: t, x: e.clientX, y: e.clientY, az, pos: atlas.camera.position.clone() });
+      const g = live.get(e.pointerId);
+      if (!g) return;
+      if (e.type === "pointermove" && g.move == null && Math.hypot(e.clientX - g.x, e.clientY - g.y) > 3) g.move = t;
+      if (e.type === "pointerup" || e.type === "pointercancel") {
+        live.delete(e.pointerId);
+        log.gestures.push(Object.assign(g, { up: t, azUp: az, move: g.move ?? t }));
+      }
+    };
+    const kinds = ["pointerdown", "pointermove", "pointerup", "pointercancel"];
+    for (const k of kinds) addEventListener(k, watched, { capture: true, passive: true });
+    const style = panel.style.cssText, html = panel.innerHTML;
+    panel.style.cssText += ";top:0;bottom:auto;pointer-events:none;opacity:.85";
+    document.body.style.pointerEvents = "";
+    watch();
+    try {
+      for (let s = seconds; s > 0; s--) {
+        panel.innerHTML = `<b>À vous : tournez, zoomez, touchez comme d'habitude (${s} s)</b>`;
+        await sleep(1000);
+      }
+    } finally {
+      log.stop();
+      for (const k of kinds) removeEventListener(k, watched, { capture: true });
+      document.body.style.pointerEvents = "none";
+      panel.style.cssText = style;
+      panel.innerHTML = html;
+    }
+    log.gestures.sort((a, b) => a.down - b.down);
+    return Object.assign(analyse(log), frozen());
+  }
+
+  const OTHERS = ["arteries", "veins", "nervous", "visceral", "joints"];
+  async function playedRun() {
+    const R = run.gestes;
+    await step("ouverture des muscles", () => open("muscular"), true);
+    await step("gestes : os et muscles, corps entier", async () => (R.muscles = await gestures(whole)));
+    whole();
+    await step("ouverture des autres couches", async () => { for (const k of OTHERS) await open(k); }, true);
+    await step("gestes : sept couches, de près", async () => (R.beaucoup = await gestures(close)));
+    await step("à vous : usage libre", async () => (whole(), (R.libre = await free(LIGHT ? 4 : 40))), true);
+  }
+
+  // ---- Summary of the gestures.
+  function summaryGestures(put, num) {
+    const P = { pausesCourtes: "gestes courts, pauses de 0,2 s", pausesLongues: "gestes courts, pauses de 2,2 s", reprises: "reprise à l'arrivée de l'image fixe", doigtPose: "doigt posé", pincement: "pincement", toucherVol: "toucher puis vol" };
+    const ms = (x) => (x == null ? "?" : num(Math.round(x)) + " ms");
+    const line = (r) => r && `1re image ${ms(r.premiere)} (pire ${ms(r.premierePire)}) · plus long trou ${ms(r.ecartMax)} · p90 ${ms(r.p90)} · ${r.lentes} % lentes · images fixes sous le doigt ${r.fixeSousLeDoigt}` + (r.fixeApres == null ? "" : ` · image fixe ${ms(r.fixeApres)} après (trou ${ms(r.fixeTrou)})`) + (r.saut == null ? "" : ` · départ du vol : saut de ${Math.round(r.saut)} %`) + (r.tache ? ` · tâche longue ${ms(r.tache)}` : "");
+    for (const [k, n] of [["muscles", "Os et muscles, entier"], ["beaucoup", "Sept couches, de près"]]) {
+      const g = run.gestes?.[k];
+      if (!g) continue;
+      for (const [p, label] of Object.entries(P)) put(`${n} : ${label}`, line(g[p]));
+      put(`${n} : part du mouvement faite au lâcher`, g.pausesLongues?.suivi != null && Math.round(g.pausesLongues.suivi) + " %");
+      put(`${n} : 1re image d'un geste / dernière`, g.pausesLongues?.trisPremiere && `${Math.round(g.pausesLongues.trisPremiere / 1000)} / ${Math.round(g.pausesLongues.trisDernieres / 1000)} milliers de triangles`);
+      put(`${n} : image fixe, dessinée et attendue`, g.imageFixe != null && ms(g.imageFixe));
+    }
+    const f = run.gestes?.libre;
+    put("Usage libre", f && `${f.gestes} gestes · ${line(f)} · blocage ${ms(f.blocage)}`);
+  }
   // ---- Summary: [label, value] lines, shown here and by « node outils/mesure.mjs --lire ».
   function summary() {
     const a = run.appareil || {}, M = run.mesures, L = [], put = (n, v) => v != null && L.push([n, v]);
@@ -321,6 +591,9 @@
     const show = (r) => r && `${num(r.parSeconde)} images/s · p90 ${num(r.p90)} ms · ${r.lentes} % lentes · niveau ${r.niveau}`;
     const boot = (d) => d && `${sec(d.squelette)} · blocage ${d.blocage} ms`;
     put("Puce graphique", a.puce);
+    put("Qualité", a.qualite && `${a.qualite} · gardée à cette adresse : ${a.qualiteGardee || "aucune"} · sans le #fluide : ${a.qualiteSansDiese}`);
+    put("Réglages forcés (?essai)", a.essai && decodeURIComponent(a.essai));
+    put("Extensions WebGL", a.extensions && `${a.extensions.length} (liste dans le relevé)`);
     put("Écran", a.dessin && `${a.dessin.join(" × ")} points · ratio ${num(a.ratio)} · ${Math.round(1000 / a.periode)} Hz`);
     put("Cœurs, mémoire", a.coeurs && `${a.coeurs} cœurs · ${a.memoire ? a.memoire + " Go" : "mémoire inconnue"}`);
     (run.tours || []).forEach((d, k) => put(`Démarrage ${k + 1}`, `${sec(d.squelette)} · ` + Object.entries(d.reperes).map(([n, t]) => `${n} ${sec(t)}`).join(" · ")));
@@ -350,6 +623,7 @@
       const left = c.ratioDemi.total / c.sansOmbres.total; // what stays with 16 times fewer pixels than ratio 2
       put(n, (left > 0.7 ? "les triangles" : left < 0.4 ? "les pixels" : "triangles et pixels") + ` (${Math.round(left * 100)} % du temps reste avec très peu de pixels)`);
     }
+    summaryGestures(put, num);
     const w = Object.values(run.couches).at(-1);
     put("Géométrie en mémoire", w?.octets && Math.round(w.octets / 1e6) + " Mo");
     put("Contextes WebGL perdus", run.contextesPerdus.length ? run.contextesPerdus.join(", ") : "aucun");
@@ -362,7 +636,7 @@
     run.etape = "fini";
     run.resume = summary();
     await send();
-    history.replaceState(null, "", location.pathname + "?mesure" + (boots ? "=demarrage" : near ? "=pres" : "") + (LIGHT ? "&leger" : "") + location.hash);
+    history.replaceState(null, "", location.pathname + "?mesure" + (boots ? "=demarrage" : near ? "=pres" : played ? "=gestes" : "") + KEPT + location.hash);
     panel.style.top = "0";
     panel.style.overflow = "auto";
     panel.innerHTML = '<h2 style="font-size:20px;margin:8px 0"></h2><p></p><p><button data-a="copy">Copier les résultats</button> <button data-a="again">Recommencer</button></p><table style="border-collapse:collapse;width:100%;font-size:14px"></table>';
@@ -404,7 +678,7 @@
       run.interruption = run.etape;
       flow(0);
     } else {
-      try { await (boots ? starts() : near ? (await step("démarrage", startup, true), await step("appareil", device), await closeUp()) : second ? then() : first()); } catch (e) { run.erreurs.push(`${run.etape} : ${e.message}`); }
+      try { await (boots ? starts() : near || played ? (await step("démarrage", startup, true), await step("appareil", device), await (near ? closeUp() : playedRun())) : second ? then() : first()); } catch (e) { run.erreurs.push(`${run.etape} : ${e.message}`); }
     }
     await finish();
   });
