@@ -400,7 +400,7 @@ try {
 //    differences.
 // 3. The image is multiplied by the occlusion, blurred 4 x 4 (the size of the sample rotation pattern) between pixels of like depth.
 //    Shadows are warm, not grey. The canvas alpha is kept.
-// In motion: 8 samples, and 4 filtered reads for the blur (the noise that this leaves does not show on a picture that moves).
+// In motion: 8 samples, and 4 filtered reads for the blur, placed so that they weigh the same 4 x 4.
 // ---- Frame pipeline. Measured on an integrated GPU with the detailed models (3 to 4 million triangles, several per pixel): a pass
 // over the geometry costs about 10 ms whatever its resolution or shader, 4x multisampling 8 ms more (mostly its resolve), and reading
 // the depth of a multisampled target back (a blit) as much as a pass. Drawing depth, then the multisampled scene, left no time: the
@@ -557,9 +557,11 @@ gl_FragColor=vec4(vec3(1.-clamp(o/nF*5.,0.,1.)*smoothstep(1.,3.,rs/px.y)),1.);}`
         },
       },
     ),
-    // In motion (mo), four reads each between four texels of the occlusion, instead of sixteen.
+    // In motion (mo), four reads each between four texels of the occlusion, instead of sixteen. They must fall right on the corners of those texels
+    // (c0): only then is it the plain mean of 4 x 4, which wipes out the rotation pattern of the samples. Off the corners a fine grid was left, that
+    // crawled over the pale tendons as soon as the body turned. The depth is read a quarter of a texel aside, off the corner.
     bl =
-      "float s=0.,w=0.;int n=mo>.5?2:4;for(int j=0;j<n;j++)for(int i=0;i<n;i++){vec2 u=vUv+(mo>.5?vec2(float(i),float(j))*2.-1.:vec2(float(i),float(j))-1.5)*px;float k=max(.02,1.-abs((1.-textureLod(tD,u,0.).x)/d0-1.)*25.);s+=textureLod(tA,u,0.).x*k;w+=k;}vec3 o=mix(vec3(.30,.17,.16),vec3(1.),s/w);",
+      "float s=0.,w=0.;int n=mo>.5?2:4;vec2 c0=mo>.5?floor(vUv/px+.5)*px:vUv,dq=mo>.5?px*.25:vec2(0.);for(int j=0;j<n;j++)for(int i=0;i<n;i++){vec2 u=c0+(mo>.5?vec2(float(i),float(j))*2.-1.:vec2(float(i),float(j))-1.5)*px;float k=max(.02,1.-abs((1.-textureLod(tD,u+dq,0.).x)/d0-1.)*25.);s+=textureLod(tA,u,0.).x*k;w+=k;}vec3 o=mix(vec3(.30,.17,.16),vec3(1.),s/w);",
     // FXAA 3.11 (T. Lottes), quality variant with a short search, on the encoded colour (cp: its texel). The sub-pixel term is kept low:
     // it is the one that softens texture detail, and the fibres must stay as sharp in motion as at rest.
     fx = `float lm(vec2 u){return dot(textureLod(tC,u,0.).rgb,vec3(.299,.587,.114));}
