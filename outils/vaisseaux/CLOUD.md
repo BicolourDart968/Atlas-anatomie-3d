@@ -27,3 +27,6 @@ Sept points, dans l'ordre. Lire `LISEZMOI.md`, puis `../nerfs/LISEZMOI.md`, puis
    structures mal nommées. N'y dire vérifié que ce qui a été mesuré ou regardé.
 
 Les corrections du site (`data/vaisseaux-*.json`, `data/calculs`) se refont à la fin, sur le PC, une fois toutes les régions réunies.
+
+**Signal de fin** : quand tout est poussé et le rapport écrit dans tes notes, et seulement alors, pousser le même commit sur la branche signal donnée dans la consigne
+(`git push origin HEAD:refs/heads/claude/fini-vx-…`). Personne ne surveille à la main : c'est elle qui relance la suite.
