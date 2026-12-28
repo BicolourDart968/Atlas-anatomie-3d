@@ -346,17 +346,27 @@
   function chipDone(s) {
     const g = gl(), sync = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0), t0 = performance.now();
     if (!sync) return;
+    const log = rec;
+    if (log) log.pending++;
     g.flush();
     const look = () => {
-      if (g.isContextLost()) return;
-      if (g.getSyncParameter(sync, g.SYNC_STATUS) === g.SIGNALED) s.done = performance.now();
-      else if (performance.now() - t0 < 2000) return setTimeout(look, 1);
-      g.deleteSync(sync);
+      const lost = g.isContextLost();
+      if (!lost && g.getSyncParameter(sync, g.SYNC_STATUS) === g.SIGNALED) s.done = performance.now();
+      else if (!lost && performance.now() - t0 < 3000) return setTimeout(look, 1);
+      if (!lost) g.deleteSync(sync);
+      s.over = true;
+      if (log) log.pending--;
     };
     look();
   }
+  // The chip has done all that was asked. A PC can be a second late on a page that shows 60 images per second; more work on top makes its driver drop the context.
+  async function idle() {
+    const s = {};
+    chipDone(s);
+    for (const t0 = performance.now(); !s.over && performance.now() - t0 < 3000; ) await sleep(5);
+  }
   function record() {
-    const r = atlas.renderer, render = r.render, top = scene(), log = { ticks: [], draws: [], shown: [], gestures: [], wait: null, on: true };
+    const r = atlas.renderer, render = r.render, top = scene(), log = { ticks: [], draws: [], shown: [], gestures: [], wait: null, pending: 0, on: true };
     r.render = function (what) {
       const out = render.apply(this, arguments), t = performance.now(), mot = atlas.fx.st[1];
       if (what === top) log.draws.push({ t, mot, niveau: atlas.fx.st[0], echelle: atlas.fx.st[3], tri: r.info.render.triangles, p: atlas.camera.position.clone(), az: atlas.controls.getAzimuthalAngle() });
@@ -529,6 +539,7 @@
     try {
       await work();
       await sleep(tail); // the still frame of the last gesture
+      for (const t0 = performance.now(); log.pending && performance.now() - t0 < 1500; ) await sleep(10);
     } finally {
       log.stop();
     }
@@ -663,7 +674,7 @@
     whole();
     await step("ouverture des autres couches", async () => { for (const k of OTHERS) await open(k); }, true);
     await step("gestes : sept couches, de près", async () => (R.beaucoup = await gestures(close)));
-    await step("à vous : usage libre", async () => (whole(), (R.libre = await free(LIGHT ? 4 : 40))), true);
+    await step("à vous : usage libre", async () => (whole(), (R.libre = await free(LIGHT ? 9 : 40))), true);
   }
 
   // ---- Switches: each FX switch without and with it, in the scenes (at) and under the gestures (play) where it acts. Pairs in the order without
@@ -700,7 +711,9 @@
       cam.position.sub(t).applyAxisAngle({ x: 0, y: 1, z: 0 }, angle).add(t);
       atlas.controls.update();
       await raf();
+      await idle();
       atlas.fx.draw();
+      await idle();
       await sleep(120);
       return { cout: quant(cost(LIGHT ? 1 : 2).total, 0.5) };
     } finally {
@@ -726,14 +739,18 @@
   }
   // put(v) sets the switch; got.sans and got.avec receive one entry per run, the two of a pair at the same place.
   const PLAYS = {
-    // One drag, the value changes at each crossing.
+    // Drags of four crossings, which end where they began; the value changes at each crossing.
     async crossings({ s, put, place, got }) {
       await fresh(place);
       atlas.fx.pin = 0;
-      const values = order(s.pairs), log = record();
-      let marks;
-      try { marks = await swing(values, put); } finally { log.stop(); }
-      values.forEach((v, k) => got[v].push(stretch(log, marks[k] + SETTLE, marks[k + 1])));
+      const values = order(s.pairs);
+      for (let n = 0; n < values.length; n += 4) {
+        const four = values.slice(n, n + 4), log = record();
+        let marks;
+        await idle();
+        try { marks = await swing(four, put); } finally { log.stop(); }
+        four.forEach((v, k) => got[v].push(stretch(log, marks[k] + SETTLE, marks[k + 1])));
+      }
       got.cout = { sans: [], avec: [] };
       for (const [k, v] of order(6).entries()) put(v), got.cout[v].push(await price(place, ((k >> 1) - 2.5) / 5));
     },
