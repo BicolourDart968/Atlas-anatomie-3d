@@ -1,6 +1,6 @@
 {
 "_": "Plexus lombaire et sacré, fesse, périnée, cuisse, saphène. A = anatomie classique (Gray, 42e éd. ; Rouvière). Les repères xyz sont les foramens intervertébraux (le modèle n'a pas de nerfs spinaux lombaires).",
-"Iliohypogastric nerve": {
+"Iliohypogastric nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [{"par": {"xyz": [16, 1131, -38]}, "d": 3, "src": "A Gray (rameau de T12 à la racine L1)"}, {"par": {"xyz": [14, 1099, -28]}, "d": 3, "src": "S p.318 (L1)"}],
   "fin": [{"a": "Internal abdominal oblique muscle", "d": 2}],
   "traverse": ["Psoas major", "Transversus abdominis muscle"],
