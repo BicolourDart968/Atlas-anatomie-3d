@@ -37,6 +37,17 @@ function early(rel, href, priority) {
 }
 /* ?mesure: the measurement on a real phone (outils/mesure.mjs). Written, so that it runs before app.js; nothing is loaded without it. */
 if (/[?&]mesure(=|&|$)/.test(location.search)) document.write('<script src="outils/mesure-page.js"><\/script>');
+/* ?essai=a,b : turns these switches of atlas.fx on, to try on a phone what is off by default. Nothing runs without it. */
+(function (m) {
+  if (!m) return;
+  var wait = setInterval(function () {
+    if (!window.atlas) return;
+    clearInterval(wait);
+    decodeURIComponent(m[1]).split(",").forEach(function (n) {
+      if (/^[a-z]+$/i.test(n) && typeof window.atlas.fx[n] !== "function") window.atlas.fx[n] = true;
+    });
+  }, 30);
+})(/[?&]essai=([^&]*)/.exec(location.search));
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
