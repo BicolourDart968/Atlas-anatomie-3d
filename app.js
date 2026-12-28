@@ -965,7 +965,8 @@ function chipDone(t0) {
   });
 }
 function coupeStart() {
-  if (!FX.coupe || !one || !isTouch || FX.mot != null) return false;
+  // With that extension three.js lets the chip resolve the samples at each slice: the edges would differ.
+  if (!FX.coupe || !one || !isTouch || FX.mot != null || renderer.extensions.has("WEBGL_multisampled_render_to_texture")) return false;
   let job = (coupeJob = { slices: [] });
   coupeRun(job).catch((e) => {
     console.warn("Image fixe par tranches", e);
