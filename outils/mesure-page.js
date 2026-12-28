@@ -431,7 +431,7 @@
   };
   // One long drag to and fro, a crossing of SWING ms for each value: every crossing shows the same views. put(value) is called as it starts.
   // Gives the time each one started, and the end of the drag.
-  const SWING = 800;
+  const SWING = 700;
   async function swing(values, put) {
     const { w, x, y } = spot(), marks = [];
     const g = await touch(values.length * SWING, (k) => {
@@ -442,9 +442,9 @@
     return [...marks, g.up];
   }
   // Moves, rests without lifting, moves again.
-  const rest = () => {
+  const rest = (ms = 3000) => {
     const { w, x, y } = spot();
-    return touch(3000, (k) => [[x + w * 0.2 * (k < 0.1 ? k / 0.1 : k < 0.9 ? 1 : 1 + (k - 0.9) / 0.1), y]], "pose"); // 2.4 s still: longer than the inertia
+    return touch(ms, (k) => [[x + w * 0.2 * (k < 0.1 ? k / 0.1 : k < 0.9 ? 1 : 1 + (k - 0.9) / 0.1), y]], "pose"); // 2.4 s still: longer than the inertia
   };
   const pinch = (out) => {
     const { w, x, y } = spot();
@@ -481,14 +481,15 @@
     const longest = (a, b) => Math.max(0, ...T.slice(1).map((t, k) => (t > a && T[k] < b ? t - T[k] : 0)));
     G.forEach((g, n) => {
       const next = G[n + 1]?.down ?? Infinity;
-      if (g.seen) (g.kind === "toucher" ? taps : first).push((g.seen.done ?? g.seen.t) - g.move), sentAt.push(g.seen.t - g.move);
-      if (g.seen && g.back) back.push((g.seen.done ?? g.seen.t) - g.down);
+      if (g.seen) sentAt.push(g.seen.t - g.move);
+      if (g.seen?.done) (g.kind === "toucher" ? taps : first).push(g.seen.done - g.move);
+      if (g.seen?.done && g.back) back.push(g.seen.done - g.down);
       held.push(D.filter((x) => !x.mot && x.t > g.down + 5 && x.t < g.up).length);
       // the still frame: the first one after the last moving one (a tap draws the selection before the flight)
       const win = g.kind === "toucher" ? g.until : next, moved = D.filter((x) => x.mot && x.t > g.up && x.t < win).at(-1)?.t ?? g.up;
       const still = D.find((x) => !x.mot && x.t > moved && x.t < win);
       const ready = log.shown.find((x) => !x.mot && x.t > moved && x.t < win); // with fx.coupe, only the last slice reaches the screen
-      if (ready && !G[n + 1]?.back) whole.push((ready.done ?? ready.t) - g.up);
+      if (ready?.done && !G[n + 1]?.back) whole.push(ready.done - g.up);
       const end = (g.kind === "traine" ? g.up : moved) + 5;
       if (n >= from) gaps.push(...moves(log, g.move + (g.kind === "traine" ? 300 : 0), end));
       worst = Math.max(worst, longest(g.down, end));
@@ -557,7 +558,7 @@
   async function atRest() {
     for (let k = 0; k < 3; k++) await raf();
     for (const t0 = performance.now(); (atlas.fx.st[1] || atlas.fx.pret === false) && performance.now() - t0 < 4000; ) await raf();
-    await sleep(80);
+    await sleep(200); // over 120 ms: sooner, app.js takes the next image for one that follows (Eo)
   }
   // Just after a gesture: waits until the page has sent the still image (its first slice, with fx.coupe). The inertia comes first: about 2 s.
   // What follows runs right after that frame, while the graphics chip draws it: swipe(dir, true) puts the finger back on it.
@@ -660,13 +661,13 @@
   // with, with without, so that a phone that warms up slows both alike. A switch absent from atlas.fx is left out. Every switch is put back.
   // state: the property of atlas.fx where the switch tells what it does; it changes once it is ready.
   const SWITCHES = {
-    colle: { play: "release", at: ["muscles"], pairs: 4 },
+    colle: { play: "release", at: ["muscles"], pairs: 3 },
     net: { play: "rest", at: ["beaucoup"], place: () => whole(), pairs: 3 }, // from afar: the light first image is the far view
     appr: { play: "series", at: ["beaucoup"], place: () => whole(), pairs: 3 },
-    coupe: { play: "back", at: ["beaucoup"], pairs: 4 },
-    vol: { play: "taps", at: ["beaucoup"], pairs: 4 },
+    coupe: { play: "back", at: ["beaucoup"], pairs: 3 },
+    vol: { play: "taps", at: ["beaucoup"], place: () => view([0, 1.15, 0], 1.1), pairs: 4 }, // the trunk and the arms: enough muscles to choose from
     envers: { play: "crossings", at: ["beaucoup", "masques"], pairs: 8 }, // bones and muscles have no back faces
-    lect: { play: "crossings", at: ["muscles", "beaucoup"], pairs: 8 },
+    lect: { play: "crossings", at: ["muscles"], pairs: 8 },
     voile: { play: "crossings", at: ["estompe"], pairs: 8 }, // nothing is transparent elsewhere
     vus: { play: "drags", at: ["beaucoup", "masques"], pairs: 3, state: "vusEtat" },
     entre: { play: "drags", at: ["beaucoup"], pairs: 3, pin: 1, state: "entreS", free: true }, // free: its images cannot be priced one by one
@@ -748,11 +749,11 @@
     },
     // A swipe from a still image, until the next one.
     async release({ s, put, place, got }) {
-      for (const v of order(s.pairs)) put(v), await fresh(place), got[v].push(await session(async () => { await swipe(1); await stillAsked(); }, { tail: 100 }));
+      for (const v of order(s.pairs)) put(v), await fresh(place), got[v].push(await session(async () => { await swipe(1); await stillDone(); }, { tail: 50 }));
     },
     // From a still image: the finger moves, rests, moves, leaves; then the still image.
     async rest({ s, put, place, got }) {
-      for (const v of order(s.pairs)) put(v), await fresh(place), got[v].push(await session(async () => { await rest(); await stillDone(); }, { tail: 50 }));
+      for (const v of order(s.pairs)) put(v), await fresh(place), got[v].push(await session(async () => { await rest(atlas.fx.colle ? 2200 : 3000); await stillDone(); }, { tail: 50 }));
     },
     // A swipe, the finger back on the still image as it is drawn, then the next still image to its end.
     async back({ s, put, place, got }) {
@@ -760,10 +761,19 @@
     },
     // The first flight to a structure is the one that stumbles, so each tap takes a new one: the left and the right one of the same muscle make a pair.
     async taps({ s, put, place, got }) {
-      const spots = [[0.12, -0.05], [0.3, 0.02], [0.2, 0.3], [0.33, -0.18]], values = order(s.pairs);
-      for (let k = 0; k < values.length; k++) {
+      const values = order(s.pairs), spots = [], seen = new Set();
+      await fresh(place);
+      const { w, x, y } = spot();
+      for (let k = 0; k < 80 && spots.length < values.length / 2; k++) {
+        const dx = 0.06 + ((k * 3) % 8) * 0.05, dy = Math.floor(k / 8) * 0.08 - 0.4, [a, b] = [-dx, dx].map((d) => atlas.pick(x + d * w, y + dy * w, true));
+        if (!a || !b || a.n !== b.n || a === b || seen.has(a.n)) continue;
+        seen.add(a.n);
+        spots.push([dx, dy]);
+        k = (Math.floor(k / 8) + 1) * 8 - 1; // the next one lower down
+      }
+      for (let k = 0; k < values.length && spots[k >> 1]; k++) {
         const [dx, dy] = spots[k >> 1], v = values[k];
-        put(v), await fresh(place), got[v].push(await session(() => tap(place, 1500, k % 2 ? dx : -dx, dy), { tail: 0 }));
+        put(v), await fresh(place), got[v].push(await session(() => tap(place, 1400, k % 2 ? dx : -dx, dy), { tail: 0 }));
       }
     },
     // Short swipes in a row, at the resolution the atlas chooses, forgotten before each series; only the last three count in the rate.
