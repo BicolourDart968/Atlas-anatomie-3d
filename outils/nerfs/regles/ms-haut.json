@@ -385,7 +385,7 @@
     {"t": "cote", "avec": "Scapula", "k": "med", "d": 14, "ou": {"soi": [0.6, 1]}, "src": "S p.306", "txt": "le long du bord médial de la scapula"}
   ]
 },
-"Long thoracic nerve": {
+"Long thoracic nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [{"a": "Roots of brachial plexus", "src": "S p.306 / R p.23"}, {"a": "Roots of brachial plexus", "src": "A Gray (racine C7)"}],
   "fin": [{"a": ["Serratus anterior"], "src": "S p.306"}],
   "traverse": ["Scalenus medius"],
