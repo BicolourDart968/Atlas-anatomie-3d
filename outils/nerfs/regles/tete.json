@@ -2378,41 +2378,7 @@
     "txt": "naît juste sous le foramen ovale",
     "poids": 12
    },
-   {
-    "t": "cote",
-    "avec": [
-     "Superior head of lateral pterygoid muscle",
-     "Medial pterygoid muscle"
-    ],
-    "k": "post+med+lat",
-    "d": 14,
-    "ou": [
-     {
-      "dela": {
-       "xyz": [
-        0,
-        1566,
-        0
-       ]
-      },
-      "vers": "sup"
-     },
-     {
-      "dela": {
-       "xyz": [
-        0,
-        1574,
-        0
-       ]
-      },
-      "vers": "inf"
-     }
-    ],
-    "src": "A Gray",
-    "txt": "sort derrière le ptérygoïdien latéral",
-    "min": 0.6,
-    "cos": 0.3
-   }
+   {"t": "cote", "avec": ["Superior head of lateral pterygoid muscle", "Medial pterygoid muscle"], "k": "post", "d": 14, "ou": [{"dela": {"xyz": [0, 1566, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 1574, 0]}, "vers": "inf"}], "src": "A Gray", "txt": "sort derrière le ptérygoïdien latéral", "min": 0.6, "cos": 0.3}
   ]
  },
  "Buccal nerve": {

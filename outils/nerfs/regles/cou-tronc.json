@@ -315,46 +315,7 @@
     "src": "S p.441",
     "txt": "en dehors de l'artère carotide commune"
    },
-   {
-    "t": "cote",
-    "avec": [
-     "Left subclavian artery",
-     "Right subclavian artery"
-    ],
-    "k": "ant",
-    "d": 10,
-    "ou": [
-     {
-      "pres": [
-       "Left subclavian artery",
-       "Right subclavian artery"
-      ],
-      "d": 10
-     },
-     {
-      "dela": {
-       "xyz": [
-        0,
-        1405,
-        0
-       ]
-      },
-      "vers": "sup"
-     },
-     {
-      "dela": {
-       "xyz": [
-        0,
-        1425,
-        0
-       ]
-      },
-      "vers": "inf"
-     }
-    ],
-    "src": "A Gray",
-    "txt": "en avant de l'artère subclavière à l'entrée du thorax"
-   },
+   {"t": "cote", "avec": "Right subclavian artery", "k": "ant", "d": 10, "ou": [{"pres": "Right subclavian artery", "d": 10}, {"dela": {"xyz": [0, 1405, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 1425, 0]}, "vers": "inf"}], "src": "A Gray", "txt": "en avant de l'artère subclavière à l'entrée du thorax", "seul": "r"},
    {
     "t": "cote",
     "avec": [
@@ -389,36 +350,7 @@
     "src": "A Gray",
     "txt": "en arrière de la veine brachiocéphalique et de la jonction jugulo-subclavière"
    },
-   {
-    "t": "cote",
-    "avec": "Trachea",
-    "k": "lat",
-    "d": 25,
-    "ou": [
-     {
-      "dela": {
-       "xyz": [
-        0,
-        1372,
-        0
-       ]
-      },
-      "vers": "sup"
-     },
-     {
-      "dela": {
-       "xyz": [
-        0,
-        1432,
-        0
-       ]
-      },
-      "vers": "inf"
-     }
-    ],
-    "src": "A Gray",
-    "txt": "en dehors de la trachée à l'étage supérieur du médiastin"
-   },
+   {"t": "cote", "avec": "Trachea", "k": "lat", "d": 15, "ou": [{"dela": {"xyz": [0, 1372, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 1432, 0]}, "vers": "inf"}], "src": "A Gray", "txt": "en dehors de la trachée à l'étage supérieur du médiastin"},
    {
     "t": "cote",
     "avec": [
@@ -580,37 +512,7 @@
     "poids": 12,
     "seul": "l"
    },
-   {
-    "t": "cote",
-    "avec": "Phrenic nerve",
-    "k": "post",
-    "d": 45,
-    "ou": [
-     {
-      "dela": {
-       "xyz": [
-        0,
-        1364,
-        0
-       ]
-      },
-      "vers": "sup"
-     },
-     {
-      "dela": {
-       "xyz": [
-        0,
-        1392,
-        0
-       ]
-      },
-      "vers": "inf"
-     }
-    ],
-    "txt": "gauche : en arrière du phrénique sur l'arc aortique",
-    "src": "A Gray",
-    "seul": "l"
-   },
+   {"t": "cote", "avec": "Phrenic nerve", "k": "post", "d": 30, "ou": [{"dela": {"xyz": [0, 1364, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 1392, 0]}, "vers": "inf"}], "txt": "gauche : en arrière du phrénique sur l'arc aortique", "src": "A Gray", "seul": "l"},
    {
     "t": "hors",
     "avec": [
@@ -1247,8 +1149,7 @@
    }
   ],
   "traverse": [
-   "Inferior pharyngeal constrictor",
-   "Palatopharyngeus muscle"
+   "Inferior pharyngeal constrictor"
   ],
   "pli": 130,
   "limites": {
