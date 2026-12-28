@@ -431,8 +431,13 @@ var FX = {
     net: true, // touch: every image of a movement is a light one, from the first, none is a still image under a finger, and one still image ends it
     vol: true, // touch: the clock of a camera flight waits for a late frame, so that the view does not jump (see flightHold)
     appr: true, // touch: the adaptive resolution learns across short gestures and keeps what it learned for each scene (see rsScene)
+    // In motion, cheaper reads of the muscle fibres (fibRead).
+    lect: isTouch,
   },
   FXU = {
+    l: {
+      value: 0,
+    },
     w: {
       value: 1,
     },
@@ -655,6 +660,7 @@ function aoDraw() {
     k = mo ? rsc : 1;
   FXU.m.value = mo ? (FX.fine ? 1 : 2) : 0;
   fibSharp(!mo);
+  FXU.l.value = mo && FX.lect ? 0.5 : 0;
   renderer.getDrawingBufferSize(sz);
   let dw = Math.max(1, one ? Math.round(sz.x * k) : sz.x >> 1),
     dh = Math.max(1, one ? Math.round(sz.y * k) : sz.y >> 1),
@@ -1164,6 +1170,10 @@ vFib.w = float(fibW) * 0.2; vApW = vxBytes(vx.y).w; vObj = transformed;`,
       t.uniforms.fxW = FXU.w;
       t.uniforms.fxB = FXU.b;
       t.uniforms.fxM = FXU.m;
+      t.uniforms.fxL = FXU.l;
+      t.uniforms.mAlbM = t.uniforms.mAlb;
+      t.uniforms.mNorM = t.uniforms.mNor;
+      t.uniforms.fNorM = { value: fT.f };
       t.uniforms.fNor = {
         value: fT.f,
       };
@@ -1172,7 +1182,8 @@ vFib.w = float(fibW) * 0.2; vApW = vxBytes(vx.y).w; vObj = transformed;`,
           "#include <common>",
           `#include <common>
 uniform sampler2D mAlb, mNor, tAlb, tNor, fNor;
-uniform float fxW, fxB, fxM;
+uniform float fxW, fxB, fxM, fxL;
+uniform mediump sampler2D mAlbM, mNorM, fNorM; // the same, for the reads in motion (fxL)
 float gCr;
 // Wet flesh, per light (direction L, colour C): small glints on the crests of the bundles (cr), on the shaded normal N, so they break
 // into streaks along the fibres. A broad sheen on the smooth normal of the mesh made the muscle a plastic shell.
@@ -1196,7 +1207,24 @@ vec3 fibPert(vec3 N, vec3 q0, vec3 q1, vec2 uv, vec3 m) {
 }
 // The five reads of one plane, with the derivatives of uv: fine normal (mn) and colour (ma), the same 4x coarser (mc, mb), fascicles (fa).
 // far: the fine scale is left out.
+// fxL (FX.lect), in motion: the mip level is worked out once, and read with textureLod in samplers of medium precision, both cheaper than
+// textureGrad with its anisotropic filter on the graphics chip of a phone. The level is between the one of an isotropic filter (fxL = 1, too soft on
+// a muscle seen at an angle) and that of the anisotropic one (0.25, grainy with a single read). The filter between two levels stays: without it a line
+// would slide over the large muscles. The still image keeps its own reads.
 void fibRead(vec2 uv, vec2 dx, vec2 dy, vec2 shift, vec2 S, bool far, out vec4 mn, out vec4 mc, out vec3 ma, out vec3 mb, out vec4 fa) {
+  if (fxL > 0.0) {
+    float gx = dot(dx, dx), gy = dot(dy, dy), lod = 10.0 + 0.5 * log2(max(max(gx, gy) * fxL, min(gx, gy)) + 1e-12);
+    mc = textureLod(mNorM, uv * 0.25 + shift, lod - 2.0);
+    mb = textureLod(mAlbM, uv * 0.25 + shift, lod - 2.0).rgb;
+    fa = textureLod(fNorM, uv * S, lod - 1.0 + log2(S.x));
+    mn = vec4(0.5, 0.5, 0.5, 1.0);
+    ma = mb;
+    if (!far) {
+      mn = textureLod(mNorM, uv, lod);
+      ma = textureLod(mAlbM, uv, lod).rgb;
+    }
+    return;
+  }
   mc = textureGrad(mNor, uv * 0.25 + shift, dx * 0.25, dy * 0.25);
   mb = textureGrad(mAlb, uv * 0.25 + shift, dx * 0.25, dy * 0.25).rgb;
   fa = textureGrad(fNor, uv * S, dx * S, dy * S);
@@ -1325,7 +1353,7 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
 #include <opaque_fragment>`,
         );
     }),
-    (i.customProgramCacheKey = () => "fib8"),
+    (i.customProgramCacheKey = () => "fib9"),
     i
   ),
   jh = (i) =>
