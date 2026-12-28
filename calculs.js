@@ -602,18 +602,6 @@ var P1_PM = [
   P1_BR = "Brachialis muscle",
   P1_CB = "Coracobrachialis muscle",
   P1_HU = "Humerus",
-  P1_PX = [
-    "Roots of brachial plexus",
-    "Superior trunk of brachial plexus",
-    "Middle trunk of brachial plexus",
-    "Inferior trunk of brachial plexus",
-    "Anterior division of superior trunk of brachial plexus",
-    "Anterior division of middle trunk of brachial plexus",
-    "Anterior division of inferior trunk of brachial plexus",
-    "Posterior division of superior trunk of brachial plexus",
-    "Posterior division of middle trunk of brachial plexus",
-    "Posterior division of inferior trunk of brachial plexus",
-  ],
   P1_SN = ["Superior subscapular nerve", "Inferior subscapular nerve"];
 // Ray structures are built once per muscle set and projection, shared by every fix that uses them, and dropped when the queue is done.
 // A part is named by its structure and the number of times it moved (key).
@@ -889,53 +877,26 @@ export var p1Fix = [
       );
     },
   },
-  // 1B. Brachial plexus in the neck: trunks and divisions out of the omohyoid, which crosses them (course: superior trunk above its tendon,
-  // inferior trunk against the clavicle), to the nearest free side. Roots, trunks and divisions move as one so they stay joined.
+  // 1B. Subscapular nerves in the axilla: out of the serratus anterior, on the front of subscapularis (course: « à la face antérieure de la
+  // scapula »), between it and the serratus (the two overlap a few mm in the model: the nerves then sit on the serratus, in the subscapularis'
+  // front layer). The nerves drawn anew (P3_NERFS) are already on their course: no fix here must push them.
   {
-    ids: P1_PX,
-    refs: ["Omohyoid muscle"],
-    run(T, R) {
-      let o = p1C("front", [R["Omohyoid muscle"]], p1Front, P1_ZF);
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let I = o(x, y, z);
-          return I.length ? p1Gap(d, I, -1 / 0, 1 / 0, P1_M) : null;
-        },
-        P1_ZF,
-        P1_Z,
-        T.r,
-        0.012,
-      );
-    },
-  },
-  // 1B. Posterior cord, divisions and subscapular nerves in the axilla: out of the serratus anterior. The subscapular nerves lie on the
-  // front of subscapularis (course: « à la face antérieure de la scapula »), between it and the serratus (the two overlap a few mm in the
-  // model: the nerves then sit on the serratus, in the subscapularis' front layer); the plexus parts in the axilla.
-  // Moved as one, attached to the nerves that leave them (axillary, radial, thoracodorsal).
-  {
-    ids: [...P1_PX.slice(1), "Posterior cord of brachial plexus", ...P1_SN],
+    ids: P1_SN,
     refs: [P1_SA, P1_SS, P1_TM],
     anchors: ["Axillary nerve", "Radial nerve"],
     run(T, R, A) {
       let W = p1Wall(R[P1_SA]),
         sa = W.ray([R[P1_SA]]),
-        ss = W.ray([R[P1_SS], R[P1_TM]]),
-        nS = T.ids.length - 2;
+        ss = W.ray([R[P1_SS], R[P1_TM]]);
       return p1Push(
         T.pos,
         T.v0,
         T.v1,
-        (x, y, z, d, k) => {
+        (x, y, z, d) => {
           let c = sa(x, y, z);
           if (!c.length) return null;
-          let s = ss(x, y, z),
-            O = p1Merge(c, s);
-          return T.who[k] >= nS
-            ? p1Gap(d, O, p1Top(c) + 0.3 * T.r, s.length ? s[0][0] - P1_M : 1 / 0, P1_M, -1)
-            : p1Gap(d, O, p1Top(c) + 0.5 * T.r, 1 / 0, P1_M);
+          let s = ss(x, y, z);
+          return p1Gap(d, p1Merge(c, s), p1Top(c) + 0.3 * T.r, s.length ? s[0][0] - P1_M : 1 / 0, P1_M, -1);
         },
         W.dir,
         W.depth,
@@ -978,32 +939,6 @@ export var p1Fix = [
       );
     },
   })),
-  // 1B. Musculocutaneous nerve: after piercing coracobrachialis (left as it is), between biceps in front and brachialis behind (course:
-  // « chemine entre le muscle brachial et le muscle biceps brachial »).
-  {
-    id: "Musculocutaneous nerve",
-    refs: [P1_HU, ...P1_BI, P1_BR],
-    run(T, R) {
-      let H = p1Hum(R[P1_HU]),
-        bi = H.ray(P1_BI.map((k) => R[k])),
-        br = H.ray([R[P1_BR]]);
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let B = bi(x, y, z),
-            b = br(x, y, z);
-          if (!B.length && !b.length) return null;
-          return p1Gap(d, p1Merge(B, b), b.length ? p1Top(b) + P1_M : -1 / 0, B.length ? B[0][0] - P1_M : 1 / 0, P1_M);
-        },
-        H.dir,
-        H.depth,
-        T.r,
-        0.012,
-      );
-    },
-  },
   // 1C. Median and ulnar nerves in the arm: with the brachial artery in the medial bicipital groove, medial to coracobrachialis and the
   // biceps (only the musculocutaneous nerve pierces coracobrachialis). In the model both nerves run 1.5 to 2 cm lateral to the artery,
   // inside the medial edge of the two muscles. Their stretch along the muscles is brought against the artery (centres 4.5 mm apart):
@@ -1108,12 +1043,17 @@ var P1_BA = [
 // obliquely down and out through coracobrachialis (course: « perfore le muscle coraco-brachial »), to the loaded nerve, which then runs
 // between biceps and brachialis. It enters the deep medial face of the muscle about 4 cm below the tip of the coracoid process.
 // A tube along a Catmull-Rom curve through C[1]..C[n-2] (C[0] and C[n-1] only shape the ends), radius r, 8 sides, normals outward.
-function p3Tube(C, r) {
+// step: distance between two rings (m); without it, 10 rings from one point to the next.
+function p3Tube(C, r, step) {
   let L = [],
     cr = (a, b, c, d, t) => 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
   for (let s = 1; s < C.length - 2; s++)
-    for (let k = 0; k < (s === C.length - 3 ? 11 : 10); k++)
-      L.push([0, 1, 2].map((j) => cr(C[s - 1][j], C[s][j], C[s + 1][j], C[s + 2][j], k / 10)));
+    for (
+      let k = 0, m = step ? Math.max(2, Math.ceil(Math.hypot(...[0, 1, 2].map((j) => C[s + 1][j] - C[s][j])) / step)) : 10;
+      k < (s === C.length - 3 ? m + 1 : m);
+      k++
+    )
+      L.push([0, 1, 2, 3].map((j) => (j < 3 || C[s][3] ? cr(C[s - 1][j], C[s][j], C[s + 1][j], C[s + 2][j], k / m) : r)));
   let N = null,
     F = L.map((p, i) => {
       let a = L[Math.max(0, i - 1)],
@@ -1128,10 +1068,10 @@ function p3Tube(C, r) {
       N = N.map((v) => v / l);
       return [p, N, [T[1] * N[2] - T[2] * N[1], T[2] * N[0] - T[0] * N[2], T[0] * N[1] - T[1] * N[0]]];
     });
-  return p2Grid(9, L.length, (u, v) => {
+  return p2Grid(r > 0.003 ? 14 : 9, L.length, (u, v) => {
     let [p, n, b] = F[Math.round(v * (L.length - 1))],
-      c = Math.cos(u * 2 * Math.PI) * r,
-      s = Math.sin(u * 2 * Math.PI) * r;
+      c = Math.cos(u * 2 * Math.PI) * p[3],
+      s = Math.sin(u * 2 * Math.PI) * p[3];
     return [p[0] + n[0] * c + b[0] * s, p[1] + n[1] * c + b[1] * s, p[2] + n[2] * c + b[2] * s];
   });
 }
@@ -1149,26 +1089,76 @@ function p3Mid(p, y, h) {
     }
   return n ? c.map((v) => v / n) : null;
 }
+// Each nerve: a list of tubes [radius, points]; the first and last points only give the direction of the ends. A fourth number is the radius there.
+var P3_NERFS = {
+  "Musculocutaneous nerve": [[0.00130, [[0.1230, 1.3910, -0.0104], [0.1275, 1.3873, -0.0099], [0.1325, 1.3812, -0.0111], [0.1390, 1.3740, -0.0120], [0.1465, 1.3650, -0.0125], [0.1520, 1.3535, -0.0133], [0.1577, 1.3360, -0.0148], [0.1630, 1.3200, -0.0158], [0.1670, 1.3070, -0.0172], [0.1730, 1.2960, -0.0188], [0.1810, 1.2860, -0.0208], [0.1905, 1.2760, -0.0213], [0.2002, 1.2672, -0.0191], [0.2037, 1.2551, -0.0192], [0.2047, 1.2431, -0.0208], [0.2055, 1.2302, -0.0228], [0.2074, 1.2188, -0.0244], [0.2098, 1.2041, -0.0261], [0.2122, 1.1889, -0.0281], [0.2131, 1.1770, -0.0285], [0.2138, 1.1647, -0.0277], [0.2146, 1.1523, -0.0253], [0.2155, 1.1407, -0.0217], [0.2171, 1.1285, -0.0193], [0.2206, 1.1158, -0.0184], [0.2244, 1.1029, -0.0184], [0.2230, 1.0950, -0.0176], [0.2240, 1.0890, -0.0174]]]],
+  "Roots of brachial plexus": [
+    // racine C5
+    [0.00170, [[0.0100, 1.5030, -0.0180], [0.0173, 1.4980, -0.0130], [0.0240, 1.4876, -0.0092], [0.0312, 1.4757, -0.0055], [0.0377, 1.4663, -0.0035], [0.0435, 1.4589, -0.0059], [0.0480, 1.4570, -0.0078], [0.0514, 1.4543, -0.0086], [0.0592, 1.4481, -0.0105]]],
+    // racine C6
+    [0.00170, [[0.0200, 1.4740, -0.0230], [0.0263, 1.4710, -0.0190], [0.0306, 1.4683, -0.0126], [0.0339, 1.4655, -0.0062], [0.0403, 1.4639, -0.0045], [0.0450, 1.4593, -0.0068], [0.0500, 1.4553, -0.0083], [0.0560, 1.4506, -0.0096]]],
+    // racine C7
+    [0.00190, [[0.0140, 1.4550, -0.0270], [0.0194, 1.4520, -0.0240], [0.0269, 1.4505, -0.0174], [0.0347, 1.4484, -0.0095], [0.0397, 1.4468, -0.0034], [0.0460, 1.4445, -0.0057], [0.0500, 1.4415, -0.0105], [0.0557, 1.4375, -0.0161], [0.0601, 1.4345, -0.0189]]],
+    // racine C8
+    [0.00180, [[0.0120, 1.4480, -0.0300], [0.0180, 1.4460, -0.0270], [0.0270, 1.4435, -0.0189], [0.0348, 1.4404, -0.0107], [0.0406, 1.4375, -0.0046], [0.0479, 1.4351, -0.0050], [0.0505, 1.4326, -0.0093], [0.0579, 1.4307, -0.0111], [0.0640, 1.4275, -0.0125]]],
+    // racine T1
+    [0.00170, [[0.0080, 1.4320, -0.0380], [0.0140, 1.4340, -0.0350], [0.0217, 1.4371, -0.0286], [0.0300, 1.4390, -0.0190], [0.0364, 1.4378, -0.0105], [0.0406, 1.4354, -0.0057], [0.0470, 1.4340, -0.0075], [0.0520, 1.4322, -0.0097], [0.0580, 1.4306, -0.0111]]],
+  ],
+  "Superior trunk of brachial plexus": [[0.00230, [[0.0460, 1.4585, -0.0073], [0.0514, 1.4543, -0.0086], [0.0592, 1.4481, -0.0105], [0.0647, 1.4432, -0.0119], [0.0712, 1.4364, -0.0138], [0.0773, 1.4293, -0.0153], [0.0825, 1.4220, -0.0164], [0.0870, 1.4166, -0.0166], [0.0910, 1.4120, -0.0166]]]],
+  "Middle trunk of brachial plexus": [[0.00200, [[0.0480, 1.4416, -0.0095], [0.0525, 1.4397, -0.0134], [0.0557, 1.4375, -0.0161], [0.0601, 1.4345, -0.0189], [0.0651, 1.4312, -0.0213], [0.0706, 1.4278, -0.0227], [0.0760, 1.4248, -0.0234], [0.0820, 1.4206, -0.0220], [0.0865, 1.4172, -0.0214], [0.0910, 1.4136, -0.0210]]]],
+  "Inferior trunk of brachial plexus": [[0.00230, [[0.0460, 1.4335, -0.0083], [0.0500, 1.4327, -0.0091], [0.0579, 1.4307, -0.0111], [0.0661, 1.4263, -0.0130], [0.0718, 1.4228, -0.0135], [0.0784, 1.4197, -0.0133], [0.0840, 1.4170, -0.0121], [0.0880, 1.4144, -0.0124], [0.0920, 1.4108, -0.0128]]]],
+  "Anterior division of superior trunk of brachial plexus": [[0.00160, [[0.0800, 1.4250, -0.0160], [0.0840, 1.4202, -0.0164], [0.0882, 1.4161, -0.0153], [0.0926, 1.4120, -0.0151], [0.0972, 1.4091, -0.0143], [0.1020, 1.4057, -0.0140], [0.1060, 1.4028, -0.0143], [0.1105, 1.3999, -0.0134], [0.1150, 1.3970, -0.0124]]]],
+  "Posterior division of superior trunk of brachial plexus": [[0.00160, [[0.0800, 1.4250, -0.0160], [0.0840, 1.4202, -0.0166], [0.0888, 1.4166, -0.0176], [0.0934, 1.4129, -0.0190], [0.0972, 1.4092, -0.0206], [0.1006, 1.4052, -0.0218], [0.1036, 1.4006, -0.0226], [0.1070, 1.3968, -0.0220], [0.1110, 1.3925, -0.0208]]]],
+  "Anterior division of middle trunk of brachial plexus": [[0.00160, [[0.0800, 1.4220, -0.0222], [0.0838, 1.4192, -0.0217], [0.0876, 1.4140, -0.0193], [0.0911, 1.4105, -0.0189], [0.0958, 1.4072, -0.0179], [0.1006, 1.4042, -0.0168], [0.1054, 1.4020, -0.0152], [0.1105, 1.3996, -0.0135], [0.1150, 1.3970, -0.0124]]]],
+  "Posterior division of middle trunk of brachial plexus": [[0.00160, [[0.0800, 1.4224, -0.0223], [0.0838, 1.4196, -0.0219], [0.0893, 1.4174, -0.0221], [0.0930, 1.4131, -0.0236], [0.0959, 1.4094, -0.0242], [0.0988, 1.4058, -0.0242], [0.1018, 1.4024, -0.0236], [0.1055, 1.3984, -0.0224], [0.1095, 1.3940, -0.0213]]]],
+  "Anterior division of inferior trunk of brachial plexus": [[0.00160, [[0.0810, 1.4188, -0.0124], [0.0850, 1.4164, -0.0121], [0.0886, 1.4128, -0.0116], [0.0916, 1.4093, -0.0113], [0.0946, 1.4062, -0.0110], [0.0978, 1.4033, -0.0106], [0.1010, 1.4000, -0.0096], [0.1045, 1.3968, -0.0084], [0.1080, 1.3933, -0.0074]]]],
+  "Posterior division of inferior trunk of brachial plexus": [[0.00160, [[0.0810, 1.4188, -0.0124], [0.0850, 1.4162, -0.0124], [0.0877, 1.4118, -0.0140], [0.0904, 1.4076, -0.0160], [0.0940, 1.4039, -0.0180], [0.0984, 1.4008, -0.0199], [0.1030, 1.3982, -0.0215], [0.1080, 1.3954, -0.0218], [0.1130, 1.3904, -0.0203]]]],
+  "Posterior cord of brachial plexus": [[0.00235, [[0.0990, 1.4055, -0.0236], [0.1021, 1.4020, -0.0233], [0.1068, 1.3969, -0.0221], [0.1119, 1.3914, -0.0206], [0.1167, 1.3852, -0.0190], [0.1208, 1.3800, -0.0177], [0.1245, 1.3750, -0.0170]]]],
+  "Sciatic nerve": [
+    // tronc : racine L5, puis tronc lombo-sacré, puis nerf ; il s'épaissit à mesure que les racines le rejoignent
+    [0.00450, [[0.0269, 0.9835, -0.0366, 0.00250], [0.0290, 0.9760, -0.0320, 0.00250], [0.0311, 0.9685, -0.0273, 0.00256], [0.0334, 0.9609, -0.0230, 0.00263], [0.0357, 0.9529, -0.0193, 0.00269], [0.0380, 0.9445, -0.0169, 0.00276], [0.0399, 0.9357, -0.0160, 0.00294], [0.0415, 0.9268, -0.0167, 0.00322], [0.0427, 0.9181, -0.0191, 0.00350], [0.0437, 0.9099, -0.0229, 0.00375], [0.0446, 0.9023, -0.0277, 0.00398], [0.0456, 0.8951, -0.0331, 0.00420], [0.0471, 0.8883, -0.0389, 0.00430], [0.0491, 0.8818, -0.0449, 0.00440], [0.0520, 0.8755, -0.0508, 0.00449], [0.0558, 0.8693, -0.0562, 0.00450], [0.0600, 0.8626, -0.0606, 0.00450], [0.0644, 0.8553, -0.0637, 0.00450], [0.0685, 0.8473, -0.0650, 0.00450], [0.0719, 0.8390, -0.0644, 0.00450], [0.0743, 0.8306, -0.0620, 0.00450], [0.0757, 0.8224, -0.0583, 0.00450], [0.0762, 0.8145, -0.0540, 0.00450], [0.0760, 0.8066, -0.0495, 0.00450], [0.0751, 0.7987, -0.0450, 0.00450], [0.0737, 0.7908, -0.0409, 0.00450], [0.0719, 0.7827, -0.0371, 0.00450], [0.0699, 0.7745, -0.0339, 0.00450], [0.0679, 0.7660, -0.0313, 0.00450], [0.0660, 0.7574, -0.0294, 0.00450], [0.0644, 0.7485, -0.0283, 0.00450], [0.0633, 0.7395, -0.0277, 0.00450], [0.0626, 0.7305, -0.0275, 0.00450], [0.0624, 0.7214, -0.0276, 0.00450], [0.0628, 0.7123, -0.0278, 0.00450], [0.0636, 0.7033, -0.0280, 0.00450], [0.0647, 0.6943, -0.0282, 0.00450], [0.0660, 0.6853, -0.0285, 0.00450], [0.0673, 0.6764, -0.0290, 0.00450], [0.0685, 0.6674, -0.0296, 0.00450], [0.0693, 0.6584, -0.0303, 0.00450], [0.0698, 0.6493, -0.0310, 0.00450], [0.0702, 0.6403, -0.0316, 0.00450], [0.0706, 0.6312, -0.0322, 0.00450], [0.0710, 0.6222, -0.0327, 0.00450], [0.0715, 0.6132, -0.0333, 0.00450], [0.0722, 0.6041, -0.0338, 0.00450], [0.0729, 0.5951, -0.0343, 0.00450], [0.0737, 0.5861, -0.0349, 0.00450], [0.0744, 0.5770, -0.0355, 0.00450], [0.0751, 0.5680, -0.0363, 0.00450], [0.0757, 0.5590, -0.0371, 0.00430], [0.0763, 0.5500, -0.0380, 0.00400], [0.0769, 0.5410, -0.0390, 0.00370], [0.0775, 0.5320, -0.0400, 0.00370]]],
+    // racine L4 : son dernier point visible est sur l'axe du tronc, dans sa direction : le bout reste caché dedans
+    [0.00140, [[0.0235, 1.0168, -0.0175, 0.00140], [0.0250, 1.0110, -0.0170, 0.00140], [0.0265, 1.0052, -0.0165, 0.00140], [0.0280, 0.9993, -0.0162, 0.00140], [0.0295, 0.9934, -0.0162, 0.00140], [0.0308, 0.9875, -0.0163, 0.00140], [0.0321, 0.9816, -0.0165, 0.00140], [0.0332, 0.9756, -0.0169, 0.00140], [0.0342, 0.9697, -0.0172, 0.00140], [0.0351, 0.9637, -0.0176, 0.00140], [0.0358, 0.9577, -0.0179, 0.00140], [0.0366, 0.9517, -0.0178, 0.00140], [0.0377, 0.9457, -0.0172, 0.00140], [0.0388, 0.9398, -0.0165, 0.00140]]],
+    // racine S1 : son dernier point visible est sur l'axe du tronc, dans sa direction : le bout reste caché dedans
+    [0.00260, [[0.0177, 0.9388, -0.0407, 0.00260], [0.0210, 0.9341, -0.0385, 0.00260], [0.0244, 0.9294, -0.0362, 0.00260], [0.0275, 0.9243, -0.0343, 0.00260], [0.0305, 0.9191, -0.0328, 0.00260], [0.0339, 0.9141, -0.0315, 0.00260], [0.0375, 0.9090, -0.0307, 0.00260], [0.0410, 0.9039, -0.0307, 0.00260], [0.0439, 0.8986, -0.0319, 0.00260], [0.0460, 0.8933, -0.0344, 0.00260], [0.0481, 0.8880, -0.0369, 0.00260]]],
+    // racine S2 : son dernier point visible est sur l'axe du tronc, dans sa direction : le bout reste caché dedans
+    [0.00210, [[0.0123, 0.9252, -0.0633, 0.00210], [0.0165, 0.9225, -0.0600, 0.00210], [0.0207, 0.9198, -0.0566, 0.00210], [0.0248, 0.9169, -0.0534, 0.00210], [0.0288, 0.9137, -0.0504, 0.00210], [0.0327, 0.9101, -0.0476, 0.00210], [0.0364, 0.9061, -0.0452, 0.00210], [0.0399, 0.9016, -0.0433, 0.00210], [0.0429, 0.8965, -0.0422, 0.00210], [0.0454, 0.8911, -0.0422, 0.00210], [0.0475, 0.8857, -0.0434, 0.00210], [0.0496, 0.8806, -0.0458, 0.00210], [0.0516, 0.8755, -0.0483, 0.00210]]],
+    // racine S3 : son dernier point visible est sur l'axe du tronc, dans sa direction : le bout reste caché dedans
+    [0.00150, [[0.0096, 0.9088, -0.0823, 0.00150], [0.0130, 0.9070, -0.0780, 0.00150], [0.0164, 0.9053, -0.0737, 0.00150], [0.0197, 0.9033, -0.0694, 0.00150], [0.0230, 0.9012, -0.0651, 0.00150], [0.0262, 0.8989, -0.0609, 0.00150], [0.0296, 0.8963, -0.0570, 0.00150], [0.0332, 0.8935, -0.0535, 0.00150], [0.0370, 0.8902, -0.0506, 0.00150], [0.0410, 0.8866, -0.0487, 0.00150], [0.0452, 0.8827, -0.0482, 0.00150], [0.0491, 0.8787, -0.0493, 0.00150], [0.0526, 0.8746, -0.0516, 0.00150], [0.0560, 0.8706, -0.0539, 0.00150]]],
+  ],
+  "Femoral nerve": [
+    // tronc : racine L2 puis nerf
+    [0.00250, [[0.0045, 1.0698, -0.0285, 0.00180], [0.0125, 1.0680, -0.0250, 0.00180], [0.0206, 1.0663, -0.0215, 0.00180], [0.0285, 1.0640, -0.0181, 0.00180], [0.0362, 1.0607, -0.0149, 0.00180], [0.0432, 1.0560, -0.0121, 0.00180], [0.0492, 1.0498, -0.0097, 0.00180], [0.0542, 1.0426, -0.0076, 0.00180], [0.0581, 1.0348, -0.0059, 0.00180], [0.0614, 1.0266, -0.0043, 0.00183], [0.0642, 1.0183, -0.0028, 0.00192], [0.0667, 1.0098, -0.0013, 0.00200], [0.0688, 1.0013, 0.0004, 0.00209], [0.0706, 0.9927, 0.0021, 0.00217], [0.0720, 0.9841, 0.0041, 0.00226], [0.0731, 0.9755, 0.0064, 0.00234], [0.0738, 0.9669, 0.0089, 0.00240], [0.0740, 0.9584, 0.0117, 0.00247], [0.0738, 0.9500, 0.0148, 0.00250], [0.0733, 0.9417, 0.0181, 0.00250], [0.0726, 0.9335, 0.0216, 0.00250], [0.0719, 0.9254, 0.0252, 0.00250], [0.0711, 0.9172, 0.0288, 0.00250], [0.0706, 0.9090, 0.0323, 0.00250], [0.0704, 0.9006, 0.0354, 0.00250], [0.0706, 0.8921, 0.0382, 0.00250], [0.0711, 0.8835, 0.0405, 0.00250], [0.0718, 0.8748, 0.0424, 0.00250], [0.0727, 0.8660, 0.0437, 0.00250], [0.0736, 0.8571, 0.0444, 0.00250], [0.0745, 0.8482, 0.0445, 0.00250], [0.0753, 0.8393, 0.0438, 0.00250], [0.0759, 0.8305, 0.0425, 0.00250], [0.0763, 0.8217, 0.0408, 0.00250], [0.0767, 0.8130, 0.0388, 0.00250], [0.0772, 0.8042, 0.0369, 0.00250], [0.0777, 0.7955, 0.0352, 0.00250], [0.0783, 0.7867, 0.0339, 0.00250], [0.0790, 0.7778, 0.0329, 0.00250], [0.0797, 0.7689, 0.0322, 0.00250], [0.0804, 0.7600, 0.0321, 0.00250], [0.0810, 0.7511, 0.0324, 0.00250], [0.0815, 0.7422, 0.0332, 0.00250], [0.0819, 0.7334, 0.0348, 0.00250], [0.0820, 0.7247, 0.0370, 0.00250], [0.0815, 0.7162, 0.0397, 0.00250], [0.0803, 0.7077, 0.0424, 0.00250], [0.0788, 0.6992, 0.0445, 0.00249], [0.0771, 0.6906, 0.0461, 0.00247], [0.0754, 0.6818, 0.0472, 0.00244], [0.0737, 0.6731, 0.0478, 0.00241], [0.0723, 0.6642, 0.0479, 0.00238], [0.0711, 0.6554, 0.0476, 0.00235], [0.0703, 0.6465, 0.0467, 0.00232], [0.0699, 0.6377, 0.0452, 0.00230], [0.0699, 0.6290, 0.0431, 0.00230], [0.0700, 0.6203, 0.0409, 0.00230]]],
+    // racine L3
+    [0.00170, [[0.0082, 1.0410, -0.0213, 0.00170], [0.0150, 1.0410, -0.0190, 0.00170], [0.0218, 1.0410, -0.0167, 0.00170], [0.0287, 1.0407, -0.0149, 0.00170], [0.0357, 1.0395, -0.0134, 0.00170], [0.0423, 1.0370, -0.0123, 0.00170], [0.0482, 1.0332, -0.0111, 0.00170], [0.0534, 1.0284, -0.0097, 0.00170], [0.0579, 1.0231, -0.0079, 0.00170], [0.0618, 1.0174, -0.0059, 0.00170], [0.0652, 1.0115, -0.0037, 0.00170], [0.0681, 1.0053, -0.0014, 0.00170], [0.0703, 0.9989, 0.0008, 0.00170], [0.0716, 0.9921, 0.0027, 0.00170], [0.0719, 0.9850, 0.0039, 0.00170], [0.0723, 0.9780, 0.0052, 0.00170]]],
+    // racine L4
+    [0.00170, [[0.0174, 1.0148, -0.0165, 0.00170], [0.0235, 1.0115, -0.0170, 0.00170], [0.0296, 1.0081, -0.0175, 0.00170], [0.0356, 1.0045, -0.0180, 0.00170], [0.0414, 1.0007, -0.0185, 0.00170], [0.0471, 0.9966, -0.0185, 0.00170], [0.0526, 0.9924, -0.0180, 0.00170], [0.0578, 0.9879, -0.0165, 0.00170], [0.0624, 0.9835, -0.0139, 0.00170], [0.0664, 0.9792, -0.0100, 0.00170], [0.0694, 0.9753, -0.0052, 0.00170], [0.0717, 0.9714, 0.0002, 0.00170], [0.0732, 0.9673, 0.0056, 0.00170], [0.0740, 0.9625, 0.0106, 0.00170], [0.0743, 0.9567, 0.0145, 0.00170], [0.0740, 0.9502, 0.0169, 0.00170], [0.0735, 0.9433, 0.0175, 0.00170], [0.0729, 0.9364, 0.0182, 0.00170]]],
+  ],
+};
 export var p3Gen = [
-  {
-    id: "Musculocutaneous nerve",
-    refs: [P1_CB, "Median nerve", P1_HU, ...P1_BI, P1_BR],
-    gen(T, R) {
-      let y1 = -1 / 0;
-      for (let i = T.v0; i < T.v1; i++) y1 = Math.max(y1, T.pos[i * 3 + 1]);
-      let cb = R[P1_CB],
-        me = R["Median nerve"],
-        C = [
-          p3Mid(me, y1 + 0.075, 0.004),
-          p3Mid(me, y1 + 0.062, 0.004),
-          p3Mid(cb, y1 + 0.028, 0.004),
-          p3Mid(cb, y1 + 0.012, 0.004),
-          p3Mid(T, y1 - 0.002, 0.003),
-          p3Mid(T, y1 - 0.014, 0.004),
-        ];
-      return C.every(Boolean) ? p3Tube(C, p1Radius(T.pos, T.idx, T.i0, T.i1)) : null;
+  // Nerves drawn anew as tubes (rep), points on the left side, x mirrored: the model's musculocutaneous nerve starts only at mid-arm and its
+  // missing first part never joined it cleanly; the brachial plexus, from the roots to the posterior cord, is made of crumpled
+  // sheets that do not meet; the sciatic nerve is flattened and
+  // pinched under the gluteus maximus, and the femoral nerve has a collar where its L4 root joins it.
+  ...Object.keys(P3_NERFS).map((id) => ({
+    id,
+    refs: [],
+    gen(T) {
+      let sg = T.pos[T.v0 * 3] < 0 ? -1 : 1,
+        L = P3_NERFS[id].map(([r, C]) => p3Tube(C.map((p) => [p[0] * sg, ...p.slice(1)]), r, 0.002)),
+        pos = new Float32Array(L.reduce((n, t) => n + t.pos.length, 0)),
+        idx = new Uint32Array(L.reduce((n, t) => n + t.idx.length, 0)),
+        a = 0,
+        b = 0;
+      for (let t of L) {
+        pos.set(t.pos, a);
+        for (let k = 0; k < t.idx.length; k++) idx[b + k] = t.idx[k] + a / 3;
+        a += t.pos.length;
+        b += t.idx.length;
+      }
+      return { pos, idx, rep: 1 };
     },
-  },
+  })),
   // Brachial veins: the model's mesh is one flattened ribbon, 1.5 to 2 cm lateral to and behind the artery, with a 3 cm sideways hook
   // at mid-arm that no move can straighten. It is replaced (rep) by the two brachial veins of the course (« deux veines satellites de
   // l'artère brachiale »), 3 mm across, against the artery: both begin at the union of the radial and ulnar veins at the elbow, the
