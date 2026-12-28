@@ -45,7 +45,7 @@ node outils/precalcul.mjs && node outils/versions.mjs                           
 - `traverse` : muscles, os ou vaisseaux qu'il traverse **vraiment** en anatomie ; `"*"` = tous les muscles (rameaux musculaires seulement).
 - `detache` : nerfs que l'un de ses bouts touche par hasard dans le modèle : le correcteur ne l'y attache pas.
 - `regles` : `t` type, `avec` structure(s), `ou` fenêtre, `min` part exigée, `src` source, `txt` énoncé en français, `toutes: true` pour
-  mesurer aussi les branches (sinon seulement le tronc : du bout d'origine au bout le plus lointain), `poids` (1,5) pour le correcteur.
+  mesurer aussi les branches (sinon seulement le tronc : du bout d'origine au bout le plus lointain), `poids` (1,5 ; 4 pour `passe`) pour le correcteur.
 - `limites` : `{"muscle": "raison"}`, ou `limite` dans une règle : écart impossible à corriger **à cause du modèle**, avec la raison. Il
   reste compté à part, jamais comme juste.
 

@@ -30,7 +30,7 @@ def souder(P, R, e):
 class Ligne:
     """ligne centrale d'un nerf : arbre, tronc (du bout d'origine au bout le plus lointain), position f le long du trajet"""
     def __init__(s, G, i, pres=None):
-        s.i = i; s.P, s.R, nb, s.comp, _ = G.squelette(i); n = len(s.P); e = np.array([(a, b) for a in range(n) for b in nb[a] if a < b], int).reshape(-1, 2); e, s.comp = souder(s.P, s.R, e)
+        s.i = i; s.P, s.R, nb, s.comp, _ = G.squelette(i); n = len(s.P); e = np.array([(a, b) for a in range(n) for b in nb[a] if a < b], int).reshape(-1, 2); n0 = len(e); e, s.comp = souder(s.P, s.R, e); s.soudes = e[n0:]
         w = np.linalg.norm(s.P[e[:, 0]] - s.P[e[:, 1]], axis=1) + 1e-6; T = minimum_spanning_tree(coo_matrix((w, (e[:, 0], e[:, 1])), (n, n))); s.M = T + T.T; T = T.tocoo(); s.E = np.c_[T.row, T.col]
         s.nb = [[] for _ in range(n)]
         for a, b in s.E: s.nb[a].append(b); s.nb[b].append(a)

@@ -66,6 +66,9 @@ def resoudre(G, J, bouge, fixes, tenu, tours=80, bavard=True):
     ra, ca, va, fa = [], [], [], []
     for k, (b, L) in enumerate(lie.items()): ra += [k] * 3; ca += [b, L[0][0], L[1][0]]; va += [1, -L[0][1], -L[1][1]]
     if lie: C = coo_matrix((va, (ra, ca)), (len(lie), N)).tocsr(); Q = Q + C.T @ C * 60
+    # soudures entre les morceaux d'un même nerf : tenues aussi fort que les attaches
+    U = np.vstack([LL[i].soudes + off[i] for i in ids])
+    if len(U): k = np.arange(len(U)); C = coo_matrix((np.r_[np.ones(len(U)), -np.ones(len(U))], (np.r_[k, k], np.r_[U[:, 0], U[:, 1]])), (len(U), N)).tocsr(); Q = Q + C.T @ C * 60; Qb = Qb + C.T @ (C @ x0) * 60
     pa = np.zeros(N)
     for b, q in ancre.items(): pa[b] = 60
     qa = np.zeros((N, 3))
@@ -110,7 +113,7 @@ def resoudre(G, J, bouge, fixes, tenu, tours=80, bavard=True):
                     if not len(w): continue
                     q = X.point(g['par']); dd = np.linalg.norm(P[w] - q, axis=1); k = w[dd.argmin()]; D = g.get('d', 8) / 1e3 * .5; T = q + RG.unit(P[k] - q) * min(D, dd.min())
                     if 'k' in g and (P[k] - q) @ X.axe(g['k']) < D * .5: T = q + X.axe(g['k']) * D
-                    if dd.min() > D or 'k' in g: tire(o + K[[k]], T[None], 4., False)
+                    if dd.min() > D or 'k' in g: tire(o + K[[k]], T[None], g.get('poids', 4.), False)
                     continue
                 w = np.where(X.fenetre(g.get('ou'), P, L.f[K]))[0]
                 if not len(w): continue
