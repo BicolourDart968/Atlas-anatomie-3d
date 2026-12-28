@@ -268,6 +268,16 @@ function camGo(toT, toP, imm) {
     toP,
   };
 }
+// The first frame of a flight is the slowest (sheet filled, highlight sent to the graphics chip): by the clock on the wall the second one
+// was up to a third of the way. The clock is held back by what a frame takes over the pace of the last three; while that is not known,
+// over 33 ms. A phone that is slow all along still flies in the time set.
+function flightHold(w, d) {
+  let g = (w.gaps ??= []),
+    most = g.length < 3 ? 33 : Math.max(33, 1.5 * Math.min(...g));
+  w.t0 += Math.max(0, d - most);
+  g.push(d);
+  if (g.length > 3) g.shift();
+}
 function camStop() {
   if (cameraTween) {
     cameraTween = null;
@@ -419,6 +429,7 @@ var FX = {
     colle: true, // touch: the body follows the finger without damping, and glides on at the speed of the finger (see Fingers)
     elan: 90, // colle: how long the glide lasts, in ms (at a given speed it goes elan times that speed; the damping of the mouse is worth 131)
     net: true, // touch: every image of a movement is a light one, from the first, none is a still image under a finger, and one still image ends it
+    vol: true, // touch: the clock of a camera flight waits for a late frame, so that the view does not jump (see flightHold)
   },
   FXU = {
     w: {
@@ -986,6 +997,7 @@ function frame(i) {
   if (motion.on) motionTick(i);
   if ((requestAnimationFrame(frame), cameraTween)) {
     if (cameraTween.t0 == null) cameraTween.t0 = i;
+    else if (FX.vol && isTouch && cameraTween.t0 > 0) flightHold(cameraTween, rfD);
     let s = Math.min(1, (i - cameraTween.t0) / cameraTween.dur),
       r = s < 0.5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2;
     controls.target.lerpVectors(cameraTween.fromT, cameraTween.toT, r);
