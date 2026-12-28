@@ -435,6 +435,8 @@ var FX = {
     envers: isTouch,
     // In motion, cheaper reads of the muscle fibres (fibRead).
     lect: isTouch,
+    // In motion, the transparent veils (fascias, faded layers) in one pass instead of two (see Veils).
+    voile: isTouch,
   },
   FXU = {
     l: {
@@ -724,7 +726,7 @@ function aoDraw() {
   }
 }
 FX.draw = aoDraw;
-// ---- Back faces: what a frame in motion leaves out. motionSides(true) before the scene is drawn, motionSides(false) after it: a
+// ---- Back faces and Veils: what a frame in motion leaves out. motionSides(true) before the scene is drawn, motionSides(false) after it: a
 // still frame, a tap or a compilation never sees these settings. Not with a clipping plane (the inside shows), nor in the motion mode and the
 // exploded view (shaders of their own).
 // Back faces (FX.envers): bones and muscles never draw theirs, the plain material does, for the sheets and the open vessels, half of its
@@ -733,11 +735,14 @@ FX.draw = aoDraw;
 // of each. A group is one more draw for the processor, so a run without back faces shorter than RUN_LEAST triangles keeps them, with its
 // neighbours; the far view has its sheets first (farMake), two runs at most. three.js reads the side at every draw; without needsUpdate the
 // program stays the same one. Not on highlightMaterial, which the taps use.
+// Veils (FX.voile): three.js draws a transparent double-sided mesh twice, back faces then front faces, and looks for its program again
+// each time. Once is enough on a picture that moves; that program is asked for as soon as a veil shows, and waited for (veilWarm).
 var RUN_LEAST = 8000,
   openSheets = null, // ids, once read
   openSheet = (s) => +!!openSheets?.has(s.id),
   backFront = new Set(), // meshes drawn without back faces, during a frame in motion
   backMixed = [], // among them, those with groups
+  veilReady = new Set(),
   sheetsRead =
     one &&
     isTouch &&
@@ -787,6 +792,10 @@ function motionSides(on) {
     backMixed.length = 0;
     backFront.clear();
     plain.side = DoubleSide;
+    for (let m of [materials.fascia, xrayMaterial]) {
+      if (m.forceSinglePass) m.userData.once = m.version;
+      m.forceSinglePass = false;
+    }
     return;
   }
   if (renderer.clippingPlanes.length || motion.on || exploded) return;
@@ -801,6 +810,28 @@ function motionSides(on) {
       c.mesh.material = [plain, plain];
       backMixed.push(c.mesh);
     }
+  if (FX.voile)
+    for (let m of [materials.fascia, xrayMaterial]) {
+      if (!veilReady.has(m)) continue;
+      m.forceSinglePass = true;
+      if (m.version !== m.userData.once) m.needsUpdate = true; // drawn in two passes since: back to the program of both sides
+    }
+}
+function veilWarm() {
+  if (!one || !isTouch) return;
+  for (let m of [materials.fascia, xrayMaterial]) {
+    if (m.userData.asked || !chunks.some((c) => c.mesh.visible && c.mesh.material === m)) continue;
+    m.userData.asked = true;
+    m.forceSinglePass = true;
+    let random = Math.random; // see farGeometry
+    Math.random = () => 0;
+    try {
+      shaderWarm("veil " + m.type, [m]).then(() => veilReady.add(m));
+    } finally {
+      Math.random = random;
+      m.forceSinglePass = false;
+    }
+  }
 }
 Object.defineProperty(FX, "st", {
   get: () => [rsl, mot, noAo, rsc],
@@ -1770,6 +1801,7 @@ function updateChunks() {
     t.mesh.material = e ? (i && brainKeep ? nearMaterial : xrayMaterial) : masteryKeep ? masteryMat() : t.mat;
     t.mesh.renderOrder = e ? 1 : t.mat.p2ro || 0;
   }
+  veilWarm();
   if (cut) cutDraw();
 }
 function bodyZone(i) {
