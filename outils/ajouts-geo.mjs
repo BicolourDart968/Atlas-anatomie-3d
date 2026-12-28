@@ -142,7 +142,7 @@ async function relever(qualite, fichier) {
 export async function charger(qualite = "detaille", source = regions()) {
   // La section des ajouts d'app.js ne change pas la géométrie d'origine : la retoucher ne périme pas le relevé.
   const texte = (f) => fs.readFileSync(path.join(ROOT, f), "utf8").replace(/\r/g, "").replace(/\/\/ ---- Added structures[^]*?(?=\n\/\/ ---- )/, "");
-  const cle = createHash("sha1").update(["app.js", "calculs.js", "moteur.js", "moteur.wasm", "data/index.json", "data/trajets.json", "data/hors-os.json", "data/nerfs.json"].map(texte).join()).digest("hex");
+  const cle = createHash("sha1").update(["app.js", "calculs.js", "moteur.js", "moteur.wasm", "data/index.json", "data/trajets.json", "data/hors-os.json", "data/nerfs.json", "data/vaisseaux-detaille.json", "data/vaisseaux-fluide.json"].map(texte).join()).digest("hex");
   const fichier = path.join(CAPTURES, `geo-${qualite}-${cle.slice(0, 8)}.bin`);
   if (!fs.existsSync(fichier)) await relever(qualite, fichier);
   const ouvrir = () => {

@@ -2452,9 +2452,12 @@ function p3Join(st, g) {
 // vessels out of the bones and puts the cut ends of the nerves back on their trunk. ?avant-os in the URL loads without it.
 // data/nerfs.json (outils/nerfs), same format, comes last: the nerves follow the strict rules of outils/nerfs/regles, measured on the result
 // of the first two; its keys end in .l or .r, one per side, because the body is not symmetrical. ?avant-nerfs in the URL loads without it.
+// data/vaisseaux-<quality>.json (outils/vaisseaux) does the same for arteries and veins, last: one displacement per vertex (Int16 x 3, 1/50 mm,
+// base64), in the order of the model, since their tubes are made anew. ?avant-vaisseaux in the URL loads without it.
 var P4 = null,
   P5 = {},
-  P6 = {};
+  P6 = {},
+  P7 = {};
 // One structure at once, for outils/trajets.js.
 function p4Move(st, N, sg) {
   moteur.followNodes(st.chunk.pos, st.v0, st.v1, N, sg);
@@ -2474,19 +2477,19 @@ function p4All() {
         writes: L.map((x) => x.st),
         make: () => ({
           kind: "follow",
-          msg: { list: L.map(({ st, moves, sg }) => ({ pos: st.chunk.pos.slice(st.v0 * 3, st.v1 * 3), moves, sg })) },
+          msg: { list: L.map(({ st, moves, sg, add }) => ({ pos: st.chunk.pos.slice(st.v0 * 3, st.v1 * 3), moves, sg, add })) },
         }),
         done: (out) => L.forEach(({ st }, k) => (st.chunk.pos.set(out[k], st.v0 * 3), p1Done(st))),
       });
     };
   for (let sd of ["l", "r"])
-    for (let id of new Set([P4, P5, P6].flatMap(Object.keys).map((k) => k.replace(/\.[lr]$/, "")))) {
+    for (let id of new Set([P4, P5, P6, P7].flatMap(Object.keys).map((k) => k.replace(/\.[lr]$/, "")))) {
       let st = structById.get(id + "." + sd) || structById.get(id);
       if (!st || !st.chunk || layers[st.sys].ready || st.p4 === st.chunk) continue;
       if (p1Fix.some((F, fi) => (F.ids || [F.id]).includes(id) && st["p1c" + fi] !== st.chunk) || p3Gen.some((G) => G.id === id && !st.p3))
         continue;
       let sg = st.id.endsWith(".r") || (st.id === id && structById.has(id + ".l")) ? -1 : 1; // some right copies have no suffix
-      batch.push({ st, moves: [P4, P5, P6].map((P) => P[id + "." + sd] || P[id]).filter(Boolean), sg });
+      batch.push({ st, moves: [P4, P5, P6].map((P) => P[id + "." + sd] || P[id]).filter(Boolean), sg, add: P7[st.id] });
       if ((size += st.v1 - st.v0) > 20000) flush();
       st.p4 = st.chunk;
     }
@@ -2504,10 +2507,13 @@ function coursesLoad() {
   if (/[?&]brut(&|$)/.test(location.search)) P4 = {};
   if (P4) return;
   return (coursesP ||= Promise.all(
-    ["trajets", ...(/[?&]avant-os(&|$)/.test(location.search) ? [] : ["hors-os", ...(/[?&]avant-nerfs(&|$)/.test(location.search) ? [] : ["nerfs"])])].map((f) => fetch("data/" + f + ".json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(f + " " + r.status))))),
+    ["trajets", ...(/[?&]avant-os(&|$)/.test(location.search) ? [] : ["hors-os", ...(/[?&]avant-nerfs(&|$)/.test(location.search) ? [] : ["nerfs"]), ...(/[?&]avant-vaisseaux(&|$)/.test(location.search) ? [] : ["vaisseaux-" + (isLite ? "fluide" : "detaille")])])].map((f) => fetch("data/" + f + ".json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(f + " " + r.status))))),
   )
     .then((J) => {
-      for (let j of J) for (let k in j) j[k] = Float32Array.from(j[k], (v) => v / 1e4);
+      for (let j of J)
+        for (let k in j)
+          j[k] = typeof j[k] === "string" ? new Int16Array(Uint8Array.from(atob(j[k]), (c) => c.charCodeAt(0)).buffer) : Float32Array.from(j[k], (v) => v / 1e4);
+      if (!/[?&]avant-(os|vaisseaux)(&|$)/.test(location.search)) P7 = J.pop();
       [P4, P5 = {}, P6 = {}] = J;
     })
     .catch((e) => {
@@ -3367,7 +3373,7 @@ function bvRun(d) {
 // of the fixes below, nor the layers they read. Without it (missing file), or with ?calcul in the URL, everything is computed as before:
 // this is how the tool makes the files (?calcul=releve keeps what each structure was before the fixes, in st.raw).
 var READY = /^(muscular|nervous|arteries|veins|fascia)$/,
-  COMPUTE = /[?&](calcul|brut|avant-os|avant-nerfs|ajouts)(=|&|$)/.test(location.search),
+  COMPUTE = /[?&](calcul|brut|avant-os|avant-nerfs|avant-vaisseaux|ajouts)(=|&|$)/.test(location.search),
   RECORD = /[?&]calcul=releve(&|$)/.test(location.search),
   patchOf = (st, what) => {
     let p = layers[st.sys].ready && layers[st.sys].ready.get(st.i);

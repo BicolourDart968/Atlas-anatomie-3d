@@ -2763,10 +2763,12 @@ export var jobs = {
   generate({ list, n, target, refs }) {
     return list === 3 ? p3Gen[n].gen(part(target), partsOf(refs)) : p2Gen[n].gen(partsOf(refs));
   },
-  // Displacements of data/trajets.json then data/hors-os.json, on several structures.
+  // Displacements of data/trajets.json, hors-os.json and nerfs.json (nodes), then of data/vaisseaux-*.json (add: one per vertex), on several structures.
   follow({ list }) {
-    return list.map(({ pos, moves, sg }) => {
+    return list.map(({ pos, moves, sg, add }) => {
       for (let nodes of moves) moteur.followNodes(pos, 0, pos.length / 3, nodes, sg);
+      if (add && add.length !== pos.length) throw new Error("data/vaisseaux-*.json does not match the model");
+      if (add) for (let i = 0; i < pos.length; i++) pos[i] += add[i] / 5e4;
       return pos;
     });
   },
