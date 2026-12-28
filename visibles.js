@@ -298,13 +298,16 @@ export function visibles(atlas) {
     return true;
   }
 
-  // ---- Drawing. The parts of a chunk for an answer, made once.
-  function parts(c, a) {
+  // ---- Drawing. The parts of a chunk for an answer, made once. group: only those of a stretch of its list, when a frame in motion draws the chunk
+  // in several (Back faces, in app.js).
+  function parts(c, a, group) {
     const lists = (a.lists ||= new Map()),
-      key = c.far ? "far" : "near",
+      key = (c.far ? "far" : "near") + (group ? " " + group.start + " " + group.count : ""),
       has = lists.get(c) || {};
     if (has[key]) return has[key];
     const known = held.get(c).known,
+      first = group ? group.start : 0,
+      stop = group ? group.start + group.count : 1 / 0,
       w = c.views[+c.far],
       whole = w.index === w.attr,
       starts = [],
@@ -313,13 +316,17 @@ export function visibles(atlas) {
       total = 0,
       end = -1;
     const draw = (from, size) => {
+      size = Math.min(from + size, stop) - Math.max(from, first);
+      if (size <= 0) return;
+      from = Math.max(from, first);
       const near = end >= 0 && from >= end && from - end <= GAP ? from - end : -1;
       if (near < 0) starts.push(from), counts.push(size);
       else counts[counts.length - 1] += near + size;
       total += size + Math.max(0, near);
       end = from + size;
     };
-    for (const s of c.structs) {
+    // In the order of the list being drawn (showView): the far view has its own.
+    for (const s of c.far ? c.farOrder : c.structs) {
       if (!atlas.shown(s)) continue;
       const [i0, i1] = c.far ? c.farRanges.get(s) : [s.i0, s.i1],
         from = whole ? i0 : n,
@@ -335,18 +342,18 @@ export function visibles(atlas) {
     return has[key];
   }
   const drawing = { range: null, start: 0, count: 0, list: null };
-  function begin(r, s, cam, geometry) {
+  function begin(r, s, cam, geometry, material, group) {
     drawing.list = null;
     if (!used || cam !== camera) return;
     const c = this.userData.vus,
       all = geometry.drawRange;
     if (geometry !== c.views[+c.far].geo || !held.has(c) || !opaque(c)) return;
-    const list = parts(c, used);
+    const list = parts(c, used, group);
     Object.assign(drawing, { range: all, start: all.start, count: all.count, list });
     all.start = list.starts[0] || 0;
     all.count = list.counts[0] || 0;
     state.triangles += list.total / 3;
-    state.all += Math.min(drawing.count, geometry.index.count) / 3;
+    state.all += Math.min(drawing.count, group ? group.count : geometry.index.count) / 3;
   }
   function finish(r, s, cam, geometry) {
     const { list, range } = drawing;
