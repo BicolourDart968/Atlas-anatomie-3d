@@ -27,12 +27,12 @@ function read(names) {
   const runs = files.map((f) => JSON.parse(fs.readFileSync(path.join(OUT, f), "utf8")));
   const keys = [...new Set(runs.flatMap((r) => (r.resume || []).map((l) => l[0])))];
   const heads = files.map((f, i) => `${f.replace(/^telephone-|\.json$/g, "")} (${runs[i].version})`);
-  console.log(["".padEnd(50), ...heads.map((h) => h.padEnd(38))].join(""));
+  console.log(["".padEnd(62), ...heads.map((h) => h.padEnd(38))].join(""));
   for (const k of keys) {
     const values = runs.map((r) => String(r.resume?.find((l) => l[0] === k)?.[1] ?? ""));
     // Long values (gestures, switches) do not fit in columns: one line per run under the label.
     if (values.length > 1 && values.some((v) => v.length > 37)) console.log([k, ...values.map((v, i) => `  ${heads[i]} : ${v}`)].join("\n"));
-    else console.log([k.padEnd(50), ...values.map((v) => v.padEnd(38))].join(""));
+    else console.log([k.padEnd(62), ...values.map((v) => v.padEnd(38))].join(""));
   }
 }
 
