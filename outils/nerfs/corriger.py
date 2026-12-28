@@ -47,7 +47,7 @@ def resoudre(G, J, bouge, fixes, tenu, tours=80, bavard=True):
     for i in ids:
         L = LL[i]; r = J.get(nom(i), {}); mis = set()
         for o in r.get('origine', []):
-            if 'par' in o: q = X.point(o['par']); b = min(L.bouts, key=lambda b: np.linalg.norm(L.P[b] - q)); ancre[off[i] + b] = q; mis.add(b); continue
+            if 'par' in o: q = X.point(o['par']); b = min(L.bouts, key=lambda b: np.linalg.norm(L.P[b] - q)); ancre[off[i] + b] = q; mis.add(b); (len(mis) == 1 and L.arbre(L.P[b])); continue
             C = X.ids(o['a']); D = [(float(G.proche(j, L.P[b])[0][0]), b, j) for b in L.bouts for j in C if b not in mis]
             if not D: continue
             _, b, j = min(D); mis.add(b); q = G.proche(j, L.P[b])[2][0]
@@ -156,18 +156,21 @@ def tourne(v, w):
     """fait tourner chaque v du vecteur rotation w (Rodrigues)"""
     a = np.linalg.norm(w, axis=1, keepdims=True); k = w / np.maximum(a, 1e-12); return v * np.cos(a) + np.cross(k, v) * np.sin(a) + k * (k * v).sum(1, keepdims=True) * (1 - np.cos(a))
 
-def defroisser(V, D, F, g, seuil=1e-3, tours=24):
+def defroisser(V, D, F, g, et, bout, seuil=1e-3, tours=24):
     """Au bout fourchu d'un tronc, deux sommets voisins suivent deux segments différents et la surface part en pique. On lisse le déplacement,
-    seulement autour des arêtes qui changent de longueur de plus de `seuil` : le reste du nerf garde sa place exacte."""
+    seulement autour des arêtes dont la longueur s'écarte de plus de `seuil` de ce que veulent l'étirement du nerf et son calibre (`et` : bornes par
+    sommet). Sans ces bornes, un nerf étiré régulièrement était lissé partout et son bout se détachait de son tronc.
+    bout : sommets proches d'un bout ; ceux qu'aucun froissement ne touche ne bougent pas."""
     e = np.vstack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); e = np.unique(np.sort(g[e], axis=1), axis=0); e = e[e[:, 0] != e[:, 1]]; a, b = e.T
     if not len(e): return D
-    M = coo_matrix((np.ones(2 * len(e)), (np.r_[a, b], np.r_[b, a])), (len(V),) * 2).tocsr(); m = np.maximum(np.asarray(M.sum(1)).ravel(), 1)[:, None]; l = np.linalg.norm(V[a] - V[b], axis=1); D = D.copy()
+    M = coo_matrix((np.ones(2 * len(e)), (np.r_[a, b], np.r_[b, a])), (len(V),) * 2).tocsr(); m = np.maximum(np.asarray(M.sum(1)).ravel(), 1)[:, None]; l = np.linalg.norm(V[a] - V[b], axis=1); bas = l * np.minimum(et[0][a], et[0][b]) - seuil; haut = l * np.maximum(et[1][a], et[1][b]) + seuil; D = D.copy(); fixe = None
     for _ in range(tours):
-        W = V + D; k = np.abs(np.linalg.norm(W[a] - W[b], axis=1) - l) > seuil
+        W = V + D; w = np.linalg.norm(W[a] - W[b], axis=1); k = (w > haut) | (w < bas)
         if not k.any(): break
+        if fixe is None: fixe = bout.copy(); fixe[a[k]] = fixe[b[k]] = False
         z = np.zeros(len(V)); z[a[k]] = z[b[k]] = 1
         for _ in range(2): z = np.maximum(z, (M @ z > 0) * 1.)
-        D = np.where(z[:, None] > 0, .5 * D + .5 * (M @ D) / m, D)
+        D = np.where((z[:, None] > 0) & ~fixe[:, None], .5 * D + .5 * (M @ D) / m, D)
     return D
 
 def rayons(G, i, r, P):
@@ -197,18 +200,28 @@ def noeuds(V, P, x, E, F=None, ray=None):
         autre = lambda a, b: next((k for k in nb[a] if k != b), a) if len(nb[a]) == 2 else a
         ta = np.array([(x[b] - x[autre(a, b)]) * (.5 if autre(a, b) != a else 1) for a, b in E]); tb = np.array([(x[autre(b, a)] - x[a]) * (.5 if autre(b, a) != b else 1) for a, b in E])
         L = np.linalg.norm(x[E[:, 1]] - x[E[:, 0]], axis=1, keepdims=True); ta = RG.unit(ta) * L; tb = RG.unit(tb) * L
-        best = np.full(len(V), 1e9); D = np.zeros_like(V); A = P[E[:, 0]]; B = P[E[:, 1]]; l2 = np.maximum(((B - A) ** 2).sum(1), 1e-12)
+        best = np.full(len(V), 1e9); seg = np.zeros(len(V), int); T = np.zeros(len(V)); O = np.zeros_like(V); C = np.zeros_like(V); K = np.ones(len(V)); D = np.zeros_like(V); A = P[E[:, 0]]; B = P[E[:, 1]]; l2 = np.maximum(((B - A) ** 2).sum(1), 1e-12)
         ech = np.ones(len(V))
         if ray is not None:
             k = cKDTree(P).query(V)[1]; ech = (2 * ray / np.maximum(diametres(V0, F, P, E, P), 4e-4)).clip(.3, 7)
             for _ in range(2): ech = .5 * ech + .5 * np.bincount(E.ravel(), ech[E[:, ::-1]].ravel(), len(P)) / np.maximum(np.bincount(E.ravel(), minlength=len(P)), 1)
             # un sommet loin de sa ligne (éperon, embranchement non suivi) ne doit pas être projeté encore plus loin
-            ech = ech[k]; lim = 1.3 * ray[k]
+            ech = ech[k]
         cand = cKDTree((A + B) / 2).query(V, k=min(12, len(E)))[1].reshape(len(V), -1)
         for q in cand.T:
             e = E[q]; t = np.clip(((V - A[q]) * (B[q] - A[q])).sum(1) / l2[q], 0, 1)[:, None]; o = V - (A[q] + t * (B[q] - A[q])); d = np.linalg.norm(o, axis=1); h = d < best - 1e-7
-            N = (2 * t**3 - 3 * t**2 + 1) * x[e[:, 0]] + (t**3 - 2 * t**2 + t) * ta[q] + (3 * t**2 - 2 * t**3) * x[e[:, 1]] + (t**3 - t**2) * tb[q] + tourne(o, S[e[:, 0]] + t * (S[e[:, 1]] - S[e[:, 0]])) * (ech if ray is None else np.where(d * ech > lim, np.maximum(lim / np.maximum(d, 1e-6), np.minimum(ech, 1)), ech))[:, None]; D[h] = (N - V)[h]; best[h] = d[h]
-        if F is not None: D = defroisser(V, D, np.asarray(F).reshape(-1, 3).astype(int), g)
+            N = (2 * t**3 - 3 * t**2 + 1) * x[e[:, 0]] + (t**3 - 2 * t**2 + t) * ta[q] + (3 * t**2 - 2 * t**3) * x[e[:, 1]] + (t**3 - t**2) * tb[q]; C[h] = N[h]; best[h] = d[h]; seg[h] = q[h]; T[h] = t[h, 0]; O[h] = o[h]
+        e = E[seg]; W = S[e[:, 0]] + T[:, None] * (S[e[:, 1]] - S[e[:, 0]]); K = ech
+        if ray is not None:
+            # loin des fourches et des bouts, chaque section est recentrée et mise au rayon voulu : agrandir l'écart à la ligne agrandissait
+            # aussi les zigzags du modèle, et le nerf épaissi avait l'air d'un collier de perles
+            Q = V - O; dg = np.bincount(E.ravel(), minlength=len(P)); loin = lambda k: cKDTree(P[k]).query(Q)[0] if k.any() else np.full(len(V), 1.)
+            f = np.minimum(np.clip((loin(dg > 2) - .003) / .004, 0, 1), np.clip((loin(dg < 2) - .001) / .002, 0, 1)); vois = cKDTree(Q).query_ball_point(Q, .003); u = RG.unit(P[e[:, 1]] - P[e[:, 0]])
+            M = np.array([O[k].mean(0) for k in vois]); R = O - f[:, None] * M; R -= f[:, None] * u * (R * u).sum(1, keepdims=True); l = np.maximum(np.linalg.norm(R, axis=1), 1e-6); rv = ray[e[:, 0]] + T * (ray[e[:, 1]] - ray[e[:, 0]]); lim = 1.3 * rv
+            K = np.where(l * ech > lim, np.maximum(lim / l, np.minimum(ech, 1)), ech); K = f * np.minimum(1.04 * rv / l, 8) + (1 - f) * K; O = R
+        D = C + tourne(O, W) * K[:, None] - V
+        if F is not None:
+            z = (np.linalg.norm(x[E[:, 1]] - x[E[:, 0]], axis=1) / np.sqrt(l2))[seg]; z = np.stack([np.ones(len(V)), z, ech]); D = defroisser(V, D, np.asarray(F).reshape(-1, 3).astype(int), g, (z.min(0), z.max(0).clip(1, 6)), cKDTree(P[np.bincount(E.ravel(), minlength=len(P)) < 2]).query(V - O)[0] < .004 if (np.bincount(E.ravel(), minlength=len(P)) < 2).any() else np.zeros(len(V), bool))
     return [float(z) if z % 1 else int(z) for z in np.round(np.hstack([V, D]) * 1e4, 1).ravel()]
 
 if __name__ == '__main__':
