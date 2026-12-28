@@ -347,7 +347,8 @@ gl_FragColor=sky?none(air):col(fill,far);}`,
         now = performance.now();
       last = s;
       if (!fixed) pace(now);
-      rested = was && was.p.equals(camera.position) && was.q.equals(camera.quaternion) ? rested + 1 : 0;
+      // Not to the last digit: OrbitControls may never settle on it (viewMoved in app.js).
+      rested = was && was.p.distanceTo(camera.position) < 1e-9 && was.q.toArray().every((x, i) => Math.abs(x - camera.quaternion.toArray()[i]) < 1e-9) ? rested + 1 : 0;
       let n = moving && same && rested < REST ? state.n : 1;
       if (n === 1) {
         lost();
