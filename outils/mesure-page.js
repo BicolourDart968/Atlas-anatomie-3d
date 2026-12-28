@@ -15,7 +15,7 @@
   const PART = boots ? "tours" : near ? "pres" : played ? "gestes" : tried ? "essais" : null; // the key of the run that each short mode fills
   const kindOf = (r) => ["tours", "pres", "gestes", "essais"].find((k) => r?.[k]) || null;
   let STEPS = boots ? 4 : near ? 6 : played ? 7 : tried ? 40 : 25; // essais: counted again once the switches are known
-  // &leger: one frame per setting in cost(), two pairs per switch in ?mesure=essais (too few to conclude), to try the page on a PC. Frames in a row hang the driver of an Intel Iris Xe (lost context, frozen PC).
+  // &leger: one frame per setting in cost(), one pair per switch in ?mesure=essais (too few to conclude), to try the page on a PC. Frames in a row hang the driver of an Intel Iris Xe (lost context, frozen PC).
   const LIGHT = /[?&]leger(&|$)/.test(location.search);
   const ESSAI = (/[?&](essai=[^&]*)/.exec(location.search) || [])[1]; // ?essai=a,b (see index.html): kept across the reloads
   const ONLY = (/[?&](seulement=[^&]*)/.exec(location.search) || [])[1]; // ?mesure=essais&seulement=vus,envers: these switches only
@@ -425,9 +425,9 @@
     const b = canvas().getBoundingClientRect();
     return { w: b.width, x: b.left + b.width / 2, y: b.top + b.height * 0.4 };
   };
-  const swipe = (dir, now) => {
-    const { w, x, y } = spot();
-    return touch(300, (k) => [[x + dir * w * 0.3 * (k - 0.5), y]], "glisse", now);
+  const swipe = async (dir, now) => {
+    const { w, x, y } = spot(), g = await touch(300, (k) => [[x + dir * w * 0.3 * (k - 0.5), y]], "glisse", now);
+    return Object.assign(g, { speed: (2 * Math.PI * w * 0.3) / canvas().clientHeight / 300 }); // of the finger, in rad of turn per ms (OrbitControls)
   };
   // One long drag to and fro, a crossing of SWING ms for each value: every crossing shows the same views. put(value) is called as it starts.
   // Gives the time each one started, and the end of the drag.
@@ -476,7 +476,7 @@
   // The figures of a recording. from: the first gesture whose images count in the rate.
   function analyse(log, from = 0) {
     const G = log.gestures, D = log.draws, T = log.ticks, period = run.appareil?.periode || 16.7;
-    const first = [], taps = [], back = [], sentAt = [], held = [], after = [], whole = [], stillGap = [], open = [], rest = [], done = [], jump = [], gaps = [];
+    const first = [], taps = [], back = [], behind = [], sentAt = [], held = [], after = [], whole = [], stillGap = [], open = [], rest = [], done = [], jump = [], gaps = [];
     let worst = 0;
     const longest = (a, b) => Math.max(0, ...T.slice(1).map((t, k) => (t > a && T[k] < b ? t - T[k] : 0)));
     G.forEach((g, n) => {
@@ -500,6 +500,8 @@
         const way = g.pos.distanceTo(g.end), moved = D.find((x) => x.t > g.up && x.p.distanceTo(g.pos) > 1e-5);
         if (way > 0.01 && moved) jump.push((100 * moved.p.distanceTo(g.pos)) / way);
       } else if (g.kind !== "pince") {
+        // How long ago the finger was where the body is, once under way.
+        if (g.speed) for (const x of D) if (x.t > g.down + 150 && x.t < g.up) behind.push(x.t - g.down - Math.abs(Math.atan2(Math.sin(x.az - g.az), Math.cos(x.az - g.az))) / g.speed);
         // the share of the turn made when the finger leaves: all of it without damping
         const end = D.filter((x) => x.t > g.up && x.t < next).at(-1), turn = (a) => Math.atan2(Math.sin(a - g.az), Math.cos(a - g.az));
         if (end && Math.abs(turn(end.az)) > 0.02) done.push((100 * turn(g.azUp)) / turn(end.az));
@@ -516,6 +518,7 @@
       fixeSousLeDoigt: sum(held),
       fixeApres: quant(after, 0.5), fixeFinie: quant(whole, 0.5), fixeTrou: quant(stillGap, 0.5),
       trisPremiere: quant(open, 0.5), trisDernieres: quant(rest, 0.5),
+      retard: quant(behind, 0.5), // of the body behind the finger, during a swipe
       suivi: quant(done, 0.5), saut: quant(jump, 0.5), vols: jump.length, touches: G.map((g) => g.name).filter(Boolean),
       intervalles: gaps,
     };
@@ -678,7 +681,7 @@
     vus: { play: "drags", at: ["beaucoup", "masques"], pairs: 3, state: "vusEtat" },
     entre: { play: "drags", at: ["beaucoup"], pairs: 3, pin: 1, state: "entreS", free: true }, // free: its images cannot be priced one by one
   };
-  const order = (pairs) => [...Array(LIGHT ? 2 : pairs).keys()].flatMap((k) => (k % 2 ? ["avec", "sans"] : ["sans", "avec"]));
+  const order = (pairs) => [...Array(LIGHT ? 1 : pairs).keys()].flatMap((k) => (k % 2 ? ["avec", "sans"] : ["sans", "avec"]));
   // Images in motion between two moments of a long drag. msImage: time per image shown; dessins: draws of the scene, fewer with fx.entre.
   function stretch(log, a, b) {
     const T = log.ticks.filter((t) => t >= a && t <= b), gaps = moves(log, a, b), D = log.draws.filter((d) => d.mot && d.t >= T[0] && d.t <= T.at(-1));
@@ -856,6 +859,7 @@
       if (!g) continue;
       for (const [p, label] of Object.entries(P)) put(`${n} : ${label}`, line(g[p]));
       put(`${n} : part du mouvement faite au lâcher`, g.pausesLongues?.suivi != null && Math.round(g.pausesLongues.suivi) + " %");
+      put(`${n} : retard du corps sur le doigt`, g.pausesLongues?.retard != null && ms(g.pausesLongues.retard));
       put(`${n} : 1re image d'un geste / dernière`, g.pausesLongues?.trisPremiere && `${Math.round(g.pausesLongues.trisPremiere / 1000)} / ${Math.round(g.pausesLongues.trisDernieres / 1000)} milliers de triangles`);
       put(`${n} : image fixe, dessinée et attendue`, g.imageFixe != null && ms(g.imageFixe));
     }
@@ -866,10 +870,10 @@
   const FIGURES = {
     msImage: ["temps par image affichée", "ms", -1, 0.1], cout: ["coût d'une image, sans plafond", "ms", -1, 0.1], dessins: ["dessins de la scène par seconde", "", 0, 0], p90: ["une image sur dix plus longue que", "ms", 0, 0],
     premiere: ["1re image", "ms", -1, 4], retour: ["du doigt reposé à son image", "ms", -1, 4], fixeApres: ["image fixe commencée après", "ms", -1, 4], fixeFinie: ["image fixe finie après", "ms", -1, 4],
-    fixeSousLeDoigt: ["images fixes sous le doigt", "", -1, 0], suivi: ["mouvement fait au lâcher", "%", 1, 1], saut: ["saut au départ du vol", "%", -1, 0.5], ecartMax: ["plus long trou", "ms", -1, 1],
+    fixeSousLeDoigt: ["images fixes sous le doigt", "", -1, 0], retard: ["retard du corps sur le doigt", "ms", -1, 2], suivi: ["mouvement fait au lâcher", "%", 0, 1], saut: ["saut au départ du vol", "%", -1, 0.5], ecartMax: ["plus long trou", "ms", -1, 1],
     trisPremiere: ["triangles de la 1re image", "", -1, 0], nettete: ["netteté finale", "%", 0, 0], reponse: ["réponse au toucher", "ms", 0, 0],
   };
-  const SHOWN = { crossings: ["msImage", "cout", "p90"], drags: ["msImage", "cout", "p90", "dessins"], release: ["suivi", "premiere"], rest: ["fixeSousLeDoigt", "premiere", "trisPremiere", "fixeApres"], back: ["retour", "fixeFinie"], taps: ["saut", "ecartMax", "reponse"], series: ["msImage", "nettete"] };
+  const SHOWN = { crossings: ["msImage", "cout", "p90"], drags: ["msImage", "cout", "p90", "dessins"], release: ["retard", "premiere", "suivi"], rest: ["fixeSousLeDoigt", "premiere", "trisPremiere", "fixeApres"], back: ["retour", "fixeFinie"], taps: ["saut", "ecartMax", "reponse"], series: ["msImage", "nettete"] };
   const T95 = [12.71, 4.3, 3.18, 2.78, 2.57, 2.45, 2.36, 2.31, 2.26]; // Student, two sides, 1 to 9 degrees of freedom
   // The mean difference sans - avec over the pairs, and its margin at 95 %. A pair with a stall of over 250 ms in a long drag is left out, and said.
   function compare(sans, avec, key) {
