@@ -936,6 +936,7 @@ var shaderWarmLayer = (key) => {
 // FX.still() draws the still image in one go and gives its time in ms; FX.coupeT is the last build: {total, drops, slices: [[triangles, ms of page,
 // ms until the chip is done], ..., [0, ...] (resolve, shadows, canvas)]}, to within 4 ms, the grain of the timers.
 var COUPE_MS = 10, // aim for a slice
+  COUPE_BACK = 250, // ms without a finger before it starts again
   COUPE_MOST = 8, // slices at most: each one costs a load and a store of the target on a phone
   coupeRate = 40000, // triangles per ms, learnt from the slices
   coupeJob = null,
@@ -980,8 +981,10 @@ async function coupeRun(job) {
     if (pointersDown) {
       if (job.slices.length) coupeDrops++;
       job.slices = []; // from the start, once the finger is up
+      job.held = performance.now();
       continue;
     }
+    if (performance.now() - job.held < COUPE_BACK) continue; // it may come back
     let t0 = performance.now(),
       { end, count } = coupeSlice(job),
       page = performance.now() - t0,
