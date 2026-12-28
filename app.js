@@ -935,22 +935,26 @@ var shaderWarmLayer = (key) => {
 // FX.pret is true when the image on screen is the final one (for captures: page.waitForFunction(() => atlas.fx.pret)), whatever FX.coupe.
 // FX.still() draws the still image in one go and gives its time in ms; FX.coupeT is the last build: {total, drops, slices: [[triangles, ms of page,
 // ms until the chip is done], ..., [0, ...] (resolve, shadows, canvas)]}, to within 4 ms, the grain of the timers.
+// A build always ends: complete, dropped, or replaced by the whole image (coupeWhole, then coupeT.whole) past COUPE_LIMIT. An error turns FX.coupe off.
 var COUPE_MS = 10, // aim for a slice
   COUPE_BACK = 250, // ms without a finger before it starts again
+  COUPE_LIMIT = 2000, // ms for a build, then the image is drawn whole
+  COUPE_HELD = 5000, // the same under a finger that does not move
   COUPE_MOST = 8, // slices at most: each one costs a load and a store of the target on a phone
   coupeRate = 40000, // triangles per ms, learnt from the slices
   coupeJob = null,
   coupeDrops = 0;
 FX.coupe = false;
 FX.coupeT = null;
-// Milliseconds from t0 until the graphics chip has done all that was asked so far.
+// Milliseconds from t0 until the graphics chip has done all that was asked so far; a chip that has not answered after a second is not waited for.
 function chipDone(t0) {
   let gl = renderer.getContext(),
-    sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0),
+    asked = performance.now();
   gl.flush();
   return new Promise((ok) => {
     let look = () => {
-      if (!gl.isContextLost() && gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) return setTimeout(look, 1);
+      if (performance.now() - asked < 1000 && !gl.isContextLost() && gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) return setTimeout(look, 1);
       gl.deleteSync(sync);
       ok(performance.now() - t0);
     };
@@ -959,8 +963,24 @@ function chipDone(t0) {
 }
 function coupeStart() {
   if (!FX.coupe || !one || !isTouch || FX.mot != null) return false;
-  coupeRun((coupeJob = { slices: [] }));
+  let job = (coupeJob = { slices: [] });
+  coupeRun(job).catch((e) => {
+    console.warn("Image fixe par tranches", e);
+    FX.coupe = false;
+    coupeJob = null;
+    needsRender = true;
+  });
   return true;
+}
+// A build that does not end: the ordinary still image takes its place.
+function coupeWhole(job) {
+  camera.updateMatrixWorld();
+  cmP.copy(camera.matrixWorld);
+  markerPlace();
+  labelsPlace();
+  aoDraw();
+  Zh = performance.now();
+  FX.coupeT = { whole: true, drops: ++coupeDrops, slices: job.slices };
 }
 async function coupeRun(job) {
   await chipDone(0); // what is left of the movement: the first slice would wait behind it, and a finger behind both
@@ -978,13 +998,16 @@ async function coupeRun(job) {
       coupeDrops++;
       return;
     }
+    let now = performance.now();
+    if (now - (pointersDown ? (job.down ??= now) : job.slices.length ? job.t0 : now) > (pointersDown ? COUPE_HELD : COUPE_LIMIT)) return coupeWhole(job);
     if (pointersDown) {
       if (job.slices.length) coupeDrops++;
       job.slices = []; // from the start, once the finger is up
-      job.held = performance.now();
+      job.held = now;
       continue;
     }
-    if (performance.now() - job.held < COUPE_BACK) continue; // it may come back
+    job.down = null;
+    if (now - job.held < COUPE_BACK) continue; // it may come back
     let t0 = performance.now(),
       { end, count } = coupeSlice(job),
       page = performance.now() - t0,
@@ -996,7 +1019,7 @@ async function coupeRun(job) {
     }
     let ms = await chipDone(t0);
     slices.push([count, page, ms]);
-    if (count > 1e5) coupeRate += (count / ms - coupeRate) / 2;
+    if (count > 1e5 && ms < 1000) coupeRate += (count / Math.max(1, ms) - coupeRate) / 2;
     if (end) {
       FX.coupeT = { total: performance.now() - job.t0, drops: coupeDrops, slices };
       return;
