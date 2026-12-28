@@ -1,0 +1,776 @@
+{
+"_note": "Jambe et pied. « de mémoire » : anatomie classique (Gray) non relue dans le texte. Clés : identifiants du modèle ; trois rétinaculums y sont croisés (voir leurs nom_src).",
+"Medial head of gastrocnemius": {
+  "nom": "Chef médial du gastrocnémien",
+  "origine": [
+    {"a": "Femur", "zone": [["f", 0.84, 0.98], ["med", 0, 0.5], ["face", "post", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face postérieure du condyle médial et surface poplitée juste au-dessus"}
+  ],
+  "fin": [
+    {"a": "Calcaneal tendon", "src": "fiche", "txt": "tendon calcanéen"}
+  ],
+  "fusion": ["Calcaneal tendon", "Lateral head of gastrocnemius"],
+  "fusion_src": "chefs unis par un raphé médian, puis par le tendon calcanéen",
+  "volume": [120, 400],
+  "volume_src": "de mémoire : ordre de grandeur des volumes mesurés en IRM chez l'adulte (250 cm³ environ), bornes larges",
+  "regles": [
+    {"t": "sur", "avec": "Soleus muscle", "k": "post", "src": "fiche", "txt": "superficiel : recouvre le soléaire"},
+    {"t": "sur", "avec": "Popliteus muscle", "k": "post", "src": "Gray, de mémoire", "txt": "passe en arrière du poplité"},
+    {"t": "sur", "avec": "Plantaris muscle", "k": "post", "ou": ["Tibia", 0.1, 0.6], "src": "fiche", "txt": "le tendon du plantaire descend sous lui, entre gastrocnémien et soléaire"},
+    {"t": "cote", "avec": "Lateral head of gastrocnemius", "k": "med", "src": "fiche", "txt": "chef médial, en dedans du latéral"},
+    {"t": "etendue", "sur": "Tibia", "fin": [0.45, 0.72], "src": "Gray, de mémoire", "txt": "le ventre du chef médial finit vers le milieu de la jambe, avant le tendon calcanéen"}
+  ]
+},
+"Lateral head of gastrocnemius": {
+  "nom": "Chef latéral du gastrocnémien",
+  "origine": [
+    {"a": "Femur", "zone": [["f", 0.86, 0.98], ["lat", 0, 0.5], ["face", "post+lat", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "faces latérale et postérieure du condyle latéral"}
+  ],
+  "fin": [
+    {"a": "Calcaneal tendon", "src": "fiche", "txt": "tendon calcanéen"}
+  ],
+  "fusion": ["Calcaneal tendon", "Medial head of gastrocnemius"],
+  "fusion_src": "chefs unis par un raphé médian, puis par le tendon calcanéen",
+  "volume": [70, 280],
+  "volume_src": "de mémoire : ordre de grandeur des volumes mesurés en IRM chez l'adulte (150 cm³ environ), bornes larges",
+  "regles": [
+    {"t": "sur", "avec": "Soleus muscle", "k": "post", "src": "fiche", "txt": "superficiel : recouvre le soléaire"},
+    {"t": "sur", "avec": "Plantaris muscle", "k": "post", "src": "R (plantaire : court sous le gastrocnémien latéral)", "txt": "le corps charnu du plantaire est sous lui"},
+    {"t": "sur", "avec": "Popliteus muscle", "k": "post", "src": "Gray, de mémoire", "txt": "passe en arrière du poplité"},
+    {"t": "cote", "avec": "Medial head of gastrocnemius", "k": "lat", "src": "fiche", "txt": "chef latéral"},
+    {"t": "etendue", "sur": "Tibia", "fin": [0.4, 0.68], "src": "Gray, de mémoire", "txt": "le ventre du chef latéral finit un peu plus haut que le médial, au milieu de la jambe"}
+  ]
+},
+"Soleus muscle": {
+  "nom": "Muscle soléaire",
+  "origine": [
+    {"a": "Fibula", "zone": [["f", 0, 0.3], ["face", "post", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face postérieure de la tête et du quart supérieur de la fibula"},
+    {"a": "Tibia", "zone": [["f", 0.14, 0.35], ["face", "post", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "ligne du soléaire"},
+    {"a": "Tibia", "zone": [["f", 0.33, 0.67], ["med", 0, 0.55]], "src": "Gray, de mémoire", "txt": "tiers moyen du bord médial du tibia"}
+  ],
+  "fin": [
+    {"a": "Calcaneal tendon", "src": "fiche", "txt": "tendon calcanéen"}
+  ],
+  "fusion": ["Calcaneal tendon"],
+  "fusion_src": "le tendon calcanéen naît en partie de lui",
+  "volume": [200, 700],
+  "volume_src": "de mémoire : ordre de grandeur des volumes mesurés en IRM chez l'adulte (440 cm³ environ), bornes larges",
+  "regles": [
+    {"t": "sous", "avec": "Medial head of gastrocnemius", "k": "post", "src": "fiche", "txt": "en avant du gastrocnémien"},
+    {"t": "sous", "avec": "Lateral head of gastrocnemius", "k": "post", "src": "fiche", "txt": "en avant du gastrocnémien"},
+    {"t": "sur", "avec": "Tibialis posterior muscle", "k": "post", "src": "Gray, de mémoire", "txt": "plan superficiel, en arrière du plan profond"},
+    {"t": "sur", "avec": "Flexor digitorum longus", "k": "post", "src": "Gray, de mémoire", "txt": "plan superficiel, en arrière du plan profond"},
+    {"t": "sur", "avec": "Flexor hallucis longus", "k": "post", "src": "Gray, de mémoire", "txt": "plan superficiel, en arrière du plan profond"},
+    {"t": "cote", "avec": "Fibularis longus muscle", "k": "med+post", "src": "Gray, de mémoire", "txt": "en arrière et en dedans de la loge latérale"},
+    {"t": "etendue", "sur": "Tibia", "debut": [0.02, 0.14], "fin": [0.65, 1.05], "src": "Gray, de mémoire", "txt": "commence à la tête de la fibula, descend bien plus bas que les gastrocnémiens"}
+  ]
+},
+"Calcaneal tendon": {
+  "nom": "Tendon calcanéen",
+  "origine": [
+    {"a": "Medial head of gastrocnemius", "src": "fiche", "txt": "tendon commun du triceps sural"},
+    {"a": "Lateral head of gastrocnemius", "src": "fiche", "txt": "tendon commun du triceps sural"},
+    {"a": "Soleus muscle", "src": "fiche", "txt": "tendon commun du triceps sural"}
+  ],
+  "fin": [
+    {"a": "Calcaneus", "zone": [["f", 0, 0.2], ["face", "post", 60], ["sup", 0.3, 0.75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "tiers moyen de la face postérieure de la tubérosité du calcanéus, la bourse le séparant du tiers supérieur"}
+  ],
+  "fusion": ["Medial head of gastrocnemius", "Lateral head of gastrocnemius", "Soleus muscle"],
+  "fusion_src": "tendon commun du triceps sural",
+  "regles": [
+    {"t": "sur", "avec": "Soleus muscle", "k": "post", "src": "Gray, de mémoire", "txt": "en arrière du soléaire"},
+    {"t": "sur", "avec": "Flexor hallucis longus", "k": "post", "src": "Gray, de mémoire", "txt": "en arrière du plan profond, séparé par de la graisse"},
+    {"t": "loin", "avec": "Flexor hallucis longus", "d": 2, "src": "Gray, de mémoire", "txt": "graisse et espace rétrocalcanéen entre lui et le long fléchisseur de l'hallux"},
+    {"t": "etendue", "sur": "Tibia", "debut": [0.42, 0.7], "fin": [1.05, 1.3], "src": "Gray, de mémoire", "txt": "commence vers le milieu de la jambe (15 cm environ) et finit sur le calcanéus"}
+  ]
+},
+"Plantaris muscle": {
+  "nom": "Muscle plantaire",
+  "origine": [
+    {"a": "Femur", "zone": [["f", 0.82, 0.95], ["lat", 0, 0.55], ["face", "post+lat", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "bas de la ligne supracondylaire latérale du fémur, au-dessus du chef latéral du gastrocnémien"}
+  ],
+  "fin": [
+    {"a": "Calcaneus", "zone": [["f", 0, 0.3], ["med", 0, 0.6], ["face", "post+med", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "calcanéus, en dedans du tendon calcanéen"}
+  ],
+  "volume": [1, 20],
+  "volume_src": "de mémoire : corps charnu de 7 à 10 cm et tendon filiforme, 5 à 15 cm³",
+  "regles": [
+    {"t": "sous", "avec": "Lateral head of gastrocnemius", "k": "post", "src": "R (muscle plantaire grêle)", "txt": "court sous le chef latéral du gastrocnémien"},
+    {"t": "sous", "avec": "Medial head of gastrocnemius", "k": "post", "ou": ["Tibia", 0.1, 0.6], "src": "fiche", "txt": "tendon entre gastrocnémien et soléaire"},
+    {"t": "sur", "avec": "Soleus muscle", "k": "post", "ou": ["Tibia", 0.1, 0.6], "src": "fiche", "txt": "tendon entre gastrocnémien et soléaire"},
+    {"t": "sur", "avec": "Popliteus muscle", "k": "post", "src": "Gray, de mémoire", "txt": "croise le poplité en arrière"},
+    {"t": "cote", "avec": "Calcaneal tendon", "k": "med", "ou": ["Tibia", 0.75, 1.2], "d": 4, "src": "fiche", "txt": "longe le bord médial du tendon calcanéen"}
+  ]
+},
+"Popliteus muscle": {
+  "nom": "Muscle poplité",
+  "origine": [
+    {"a": "Femur", "zone": [["pres", "Groove for popliteus muscle", 14], ["face", "lat", 70]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face latérale du condyle latéral, partie antérieure de la gouttière du poplité"},
+    {"a": "Lateral meniscus", "d": 3, "src": "fiche", "txt": "ménisque latéral"}
+  ],
+  "fin": [
+    {"a": "Tibia", "zone": [["f", 0.08, 0.3], ["med", 0, 0.6], ["face", "post", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face postérieure du tibia, au-dessus de la ligne du soléaire"}
+  ],
+  "volume": [10, 40],
+  "volume_src": "de mémoire : ordre de grandeur des volumes mesurés en IRM chez l'adulte (20 cm³ environ), bornes larges",
+  "regles": [
+    {"t": "sous", "avec": "Medial head of gastrocnemius", "k": "post", "src": "fiche", "txt": "fond de la fosse poplitée, en avant des gastrocnémiens"},
+    {"t": "sous", "avec": "Lateral head of gastrocnemius", "k": "post", "src": "fiche", "txt": "fond de la fosse poplitée, en avant des gastrocnémiens"},
+    {"t": "sous", "avec": "Plantaris muscle", "k": "post", "src": "Gray, de mémoire", "txt": "en avant du plantaire"},
+    {"t": "sous", "avec": "Fibular collateral ligament", "k": "lat", "ou": ["Femur", 0.9, 1.05], "src": "fiche", "txt": "son tendon passe sous le ligament collatéral fibulaire"},
+    {"t": "etendue", "sur": "Tibia", "fin": [0.15, 0.32], "src": "Gray, de mémoire", "txt": "finit au quart supérieur du tibia, au-dessus de la ligne du soléaire"},
+    {"t": "longe", "avec": "Tibia", "ou": ["Tibia", 0.08, 0.3], "d": 3, "src": "Gray, de mémoire", "txt": "plaqué sur la face postérieure du tibia"}
+  ]
+},
+"Tibialis posterior muscle": {
+  "nom": "Muscle tibial postérieur",
+  "origine": [
+    {"a": "Tibia", "zone": [["f", 0.15, 0.65], ["lat", 0, 0.7], ["face", "post", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face postérieure du tibia, en dehors du long fléchisseur des orteils"},
+    {"a": "Fibula", "zone": [["f", 0.12, 0.65], ["face", "med+post", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face médiale et postérieure de la fibula"},
+    {"a": "Interosseous membrane of leg", "src": "fiche", "txt": "membrane interosseuse"}
+  ],
+  "fin": [
+    {"a": "Navicular bone", "zone": [["med", 0, 0.3], ["face", "med+inf", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "tubérosité de l'os naviculaire"},
+    {"a": "Medial cuneiform bone", "zone": [["face", "inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "expansions plantaires : cunéiforme médial"},
+    {"a": "Intermediate cuneiform bone", "zone": [["face", "inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "expansions plantaires : cunéiforme intermédiaire"},
+    {"a": "Lateral cuneiform bone", "zone": [["face", "inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "expansions plantaires : cunéiforme latéral"},
+    {"a": "Cuboid bone", "zone": [["face", "inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "expansions plantaires : cuboïde"},
+    {"a": "Second metatarsal bone", "zone": [["f", 0, 0.25], ["face", "inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "expansions plantaires : base du 2e métatarsien"},
+    {"a": "Third metatarsal bone", "zone": [["f", 0, 0.25], ["face", "inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "expansions plantaires : base du 3e métatarsien"},
+    {"a": "Fourth metatarsal bone", "zone": [["f", 0, 0.25], ["face", "inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "expansions plantaires : base du 4e métatarsien"}
+  ],
+  "volume": [45, 180],
+  "volume_src": "de mémoire : ordre de grandeur des volumes mesurés en IRM chez l'adulte (100 cm³ environ), bornes larges",
+  "regles": [
+    {"t": "sous", "avec": "Soleus muscle", "k": "post", "src": "fiche", "txt": "plan profond, en avant du soléaire"},
+    {"t": "cote", "avec": "Flexor digitorum longus", "k": "lat", "ou": ["Tibia", 0.25, 0.6], "src": "fiche", "txt": "en dehors du long fléchisseur des orteils"},
+    {"t": "cote", "avec": "Flexor hallucis longus", "k": "med+ant", "ou": ["Tibia", 0.4, 0.8], "src": "fiche", "txt": "en dedans et en avant du long fléchisseur de l'hallux (le plus profond des trois)"},
+    {"t": "sous", "avec": "Flexor digitorum longus", "k": "post", "ou": ["Tibia", 0.6, 0.97], "src": "fiche", "txt": "croisé en arrière par le long fléchisseur des orteils au-dessus de la cheville"},
+    {"t": "cote", "avec": "Flexor digitorum longus", "k": "ant", "ou": ["Tibia", 0.94, 1.02], "src": "fiche", "txt": "derrière la malléole médiale, le plus en avant des trois tendons"},
+    {"t": "passe", "par": {"os": "Tibia", "zone": [["f", 0.93, 1], ["med", 0, 0.35], ["face", "post", 65]]}, "d": 2, "src": "fiche", "txt": "dans le sillon de la malléole médiale, contre l'os"},
+    {"t": "longe", "avec": "Interosseous membrane of leg", "ou": ["Tibia", 0.25, 0.6], "d": 3, "src": "fiche", "txt": "plaqué sur la membrane interosseuse"},
+    {"t": "etendue", "sur": "Tibia", "debut": [0.1, 0.3], "src": "Gray, de mémoire", "txt": "commence sous la ligne du soléaire"}
+  ]
+},
+"Flexor digitorum longus": {
+  "nom": "Long fléchisseur des orteils",
+  "origine": [
+    {"a": "Tibia", "zone": [["f", 0.2, 0.75], ["med", 0, 0.6], ["face", "post", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "partie médiale de la face postérieure du tibia, sous la ligne du soléaire"}
+  ],
+  "fin": [
+    {"a": "Distal phalanx of second finger of foot", "zone": [["f", 0, 0.4], ["face", "inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face plantaire de la base de la phalange distale, 2e orteil"},
+    {"a": "Distal phalanx of third finger of foot", "zone": [["f", 0, 0.4], ["face", "inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face plantaire de la base de la phalange distale, 3e orteil"},
+    {"a": "Distal phalanx of fourth finger of foot", "zone": [["f", 0, 0.4], ["face", "inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face plantaire de la base de la phalange distale, 4e orteil"},
+    {"a": "Distal phalanx of fifth finger of foot", "zone": [["f", 0, 0.4], ["face", "inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face plantaire de la base de la phalange distale, 5e orteil"}
+  ],
+  "fusion": ["Lumbrical muscles of foot", "Quadratus plantae muscle"],
+  "fusion_src": "les lombricaux naissent de ses tendons et le carré plantaire s'y termine (fiche)",
+  "volume": [12, 60],
+  "volume_src": "de mémoire : ordre de grandeur des volumes mesurés en IRM chez l'adulte (30 cm³ environ), bornes larges",
+  "regles": [
+    {"t": "sous", "avec": "Soleus muscle", "k": "post", "src": "Gray, de mémoire", "txt": "plan profond, en avant du soléaire"},
+    {"t": "cote", "avec": "Tibialis posterior muscle", "k": "med", "ou": ["Tibia", 0.25, 0.6], "src": "fiche", "txt": "en dedans du tibial postérieur, contre le tibia"},
+    {"t": "sur", "avec": "Tibialis posterior muscle", "k": "post", "ou": ["Tibia", 0.6, 0.97], "src": "fiche", "txt": "croise le tibial postérieur en arrière, au-dessus de la cheville"},
+    {"t": "cote", "avec": "Tibialis posterior muscle", "k": "post", "ou": ["Tibia", 0.94, 1.02], "src": "fiche", "txt": "derrière la malléole médiale, en arrière du tibial postérieur"},
+    {"t": "cote", "avec": "Flexor hallucis longus", "k": "med+ant", "ou": ["Tibia", 0.9, 1.05], "src": "fiche", "txt": "derrière la malléole médiale, en avant et en dedans du long fléchisseur de l'hallux"},
+    {"t": "sur", "avec": "Flexor hallucis longus", "k": "inf", "ou": ["Calcaneus", 0.85, 1.5], "src": "Gray, de mémoire", "txt": "à la plante, croise le tendon du long fléchisseur de l'hallux en passant plus superficiel que lui"},
+    {"t": "sous", "avec": "Flexor digitorum brevis", "k": "inf", "ou": ["Second metatarsal bone", -0.5, 0.8], "src": "fiche", "txt": "plus profond que le court fléchisseur des orteils, qu'il ne perfore qu'aux orteils"},
+    {"t": "sur", "avec": "Oblique head of adductor hallucis", "k": "inf", "ou": ["Calcaneus", 0.88, 4], "src": "Gray, de mémoire", "txt": "plus superficiel que l'adducteur de l'hallux"},
+    {"t": "sous", "avec": "Abductor hallucis", "k": "med+inf", "ou": ["Calcaneus", 0.6, 1.4], "src": "fiche", "txt": "entre dans la plante sous l'abducteur de l'hallux"}
+  ]
+},
+"Flexor hallucis longus": {
+  "nom": "Long fléchisseur de l'hallux",
+  "origine": [
+    {"a": "Fibula", "zone": [["f", 0.3, 0.85], ["face", "post", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "deux tiers inférieurs de la face postérieure de la fibula"},
+    {"a": "Interosseous membrane of leg", "src": "fiche", "txt": "membrane interosseuse"}
+  ],
+  "fin": [
+    {"a": "Distal phalanx of first finger of foot", "zone": [["f", 0, 0.4], ["face", "inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face plantaire de la base de la phalange distale de l'hallux"}
+  ],
+  "volume": [30, 140],
+  "volume_src": "de mémoire : ordre de grandeur des volumes mesurés en IRM chez l'adulte (80 cm³ environ), bornes larges",
+  "regles": [
+    {"t": "sous", "avec": "Soleus muscle", "k": "post", "src": "Gray, de mémoire", "txt": "plan profond, en avant du soléaire"},
+    {"t": "cote", "avec": "Tibialis posterior muscle", "k": "lat+post", "ou": ["Tibia", 0.4, 0.8], "src": "fiche", "txt": "le plus latéral du plan profond, le tibial postérieur étant le plus profond"},
+    {"t": "cote", "avec": "Flexor digitorum longus", "k": "lat+post", "ou": ["Tibia", 0.9, 1.05], "src": "fiche", "txt": "derrière la malléole médiale, le plus en arrière et en dehors des trois"},
+    {"t": "passe", "par": {"os": "Talus", "zone": [["pres", "Groove for tendon of flexor hallucis longus of talus", 6]]}, "d": 2, "src": "fiche", "txt": "dans le sillon de la face postérieure du talus, entre les deux tubercules"},
+    {"t": "passe", "par": {"os": "Calcaneus", "zone": [["f", 0.55, 0.85], ["med", 0, 0.25], ["face", "inf+med", 70]]}, "d": 2, "src": "R (sustentaculum tali)", "txt": "dans le sillon creusé sous le sustentaculum tali"},
+    {"t": "sous", "avec": "Flexor digitorum longus", "k": "inf", "ou": ["Calcaneus", 0.85, 1.5], "src": "Gray, de mémoire", "txt": "croise le long fléchisseur des orteils à la plante, plus profond que lui"},
+    {"t": "cote", "avec": "Medial head of flexor hallucis brevis", "k": "lat+inf", "ou": ["First metatarsal bone", 0.3, 0.95], "axe": "ant", "src": "fiche", "txt": "son tendon passe entre les deux chefs du court fléchisseur, dans leur gouttière plantaire"},
+    {"t": "cote", "avec": "Lateral head of flexor hallucis brevis", "k": "med+inf", "ou": ["First metatarsal bone", 0.3, 0.95], "axe": "ant", "src": "fiche", "txt": "son tendon passe entre les deux chefs du court fléchisseur, dans leur gouttière plantaire"},
+    {"t": "sur", "avec": "Lateral head of flexor hallucis brevis", "k": "inf", "ou": ["First metatarsal bone", 0, 0.95], "src": "Gray, de mémoire", "txt": "superficiel au court fléchisseur de l'hallux"},
+    {"t": "passe", "par": {"centre": "Sesamoid bones of foot"}, "d": 4, "src": "R (os sésamoïdes)", "txt": "entre les deux os sésamoïdes"},
+    {"t": "etendue", "sur": "Fibula", "debut": [0.22, 0.45], "src": "Gray, de mémoire", "txt": "commence au tiers supérieur de la fibula"}
+  ]
+},
+"Fibularis longus muscle": {
+  "nom": "Muscle long fibulaire",
+  "origine": [
+    {"a": "Fibula", "zone": [["f", 0, 0.09], ["lat", 0, 0.7]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "tête de la fibula"},
+    {"a": "Fibula", "zone": [["f", 0.1, 0.66], ["face", "lat", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "deux tiers supérieurs de la face latérale de la fibula"}
+  ],
+  "fin": [
+    {"a": "Medial cuneiform bone", "zone": [["inf", 0, 0.55], ["face", "lat+inf", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "cunéiforme médial, partie latérale et plantaire"},
+    {"a": "First metatarsal bone", "zone": [["f", 0, 0.25], ["face", "lat+inf", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base du 1er métatarsien, côté latéral et plantaire"}
+  ],
+  "volume": [30, 130],
+  "volume_src": "de mémoire : ordre de grandeur des volumes mesurés en IRM chez l'adulte (80 cm³ environ), bornes larges",
+  "regles": [
+    {"t": "sur", "avec": "Fibularis brevis muscle", "k": "lat", "ou": ["Fibula", 0.4, 0.85], "src": "fiche", "txt": "recouvre le court fibulaire"},
+    {"t": "cote", "avec": "Fibula", "k": "post", "ou": ["Fibula", 0.88, 1], "src": "fiche", "txt": "passe derrière la malléole latérale"},
+    {"t": "cote", "avec": "Fibularis brevis muscle", "k": "post", "ou": ["Fibula", 0.88, 1], "src": "fiche", "txt": "derrière la malléole, en arrière du court fibulaire"},
+    {"t": "cote", "avec": "Fibularis brevis muscle", "k": "inf+post", "ou": [{"niv": "Calcaneus"}, ["Calcaneus", 0.5, 0.95]], "axe": "ant+inf", "src": "fiche (rétinaculum inférieur des fibulaires)", "txt": "sur le calcanéus, au-dessous du court fibulaire (trochlée fibulaire entre les deux)"},
+    {"t": "passe", "par": {"os": "Cuboid bone", "zone": [["f", 0.3, 0.75], ["face", "inf", 65]]}, "d": 2, "src": "fiche", "txt": "dans le sillon du cuboïde, à la face plantaire"},
+    {"t": "sous", "avec": "Flexor digitorum brevis", "k": "inf", "ou": ["Calcaneus", 0.88, 4], "src": "Gray, de mémoire", "txt": "traverse la plante dans le plan le plus profond"},
+    {"t": "sous", "avec": "Quadratus plantae muscle", "k": "inf", "ou": ["Calcaneus", 0.88, 4], "src": "Gray, de mémoire", "txt": "plus profond que le carré plantaire"},
+    {"t": "sous", "avec": "Flexor digitorum longus", "k": "inf", "ou": ["Calcaneus", 0.88, 4], "src": "Gray, de mémoire", "txt": "plus profond que le long fléchisseur des orteils"},
+    {"t": "sous", "avec": "Oblique head of adductor hallucis", "k": "inf", "ou": ["Calcaneus", 0.88, 4], "src": "Gray, de mémoire", "txt": "recouvert par le chef oblique de l'adducteur, qui naît de sa gaine"},
+    {"t": "cote", "avec": "Extensor digitorum longus", "k": "post", "ou": ["Fibula", 0.1, 0.7], "src": "Gray, de mémoire", "txt": "en arrière de la loge antérieure"},
+    {"t": "cote", "avec": "Soleus muscle", "k": "lat+ant", "ou": ["Fibula", 0.1, 0.6], "src": "Gray, de mémoire", "txt": "en avant et en dehors du soléaire"}
+  ]
+},
+"Fibularis brevis muscle": {
+  "nom": "Muscle court fibulaire",
+  "origine": [
+    {"a": "Fibula", "zone": [["f", 0.34, 0.85], ["face", "lat", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "deux tiers inférieurs de la face latérale de la fibula"}
+  ],
+  "fin": [
+    {"a": "Fifth metatarsal bone", "zone": [["f", 0, 0.2], ["face", "lat+sup+post", 85]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "tubérosité du 5e métatarsien"}
+  ],
+  "volume": [10, 65],
+  "volume_src": "de mémoire : ordre de grandeur des volumes mesurés en IRM chez l'adulte (35 cm³ environ), bornes larges",
+  "regles": [
+    {"t": "sous", "avec": "Fibularis longus muscle", "k": "lat", "ou": ["Fibula", 0.4, 0.85], "src": "fiche", "txt": "sous le long fibulaire"},
+    {"t": "cote", "avec": "Fibularis longus muscle", "k": "ant", "ou": ["Fibula", 0.88, 1], "src": "fiche", "txt": "derrière la malléole latérale, en avant du long fibulaire"},
+    {"t": "longe", "avec": "Fibula", "ou": ["Fibula", 0.4, 0.99], "d": 2, "src": "fiche (rétinaculum supérieur des fibulaires)", "txt": "contre l'os, y compris derrière la malléole latérale"},
+    {"t": "cote", "avec": "Fibula", "k": "post", "ou": ["Fibula", 0.88, 1], "src": "fiche", "txt": "passe derrière la malléole latérale"},
+    {"t": "cote", "avec": "Fibularis longus muscle", "k": "sup+ant", "ou": [{"niv": "Calcaneus"}, ["Calcaneus", 0.5, 0.95]], "axe": "ant+inf", "src": "fiche (rétinaculum inférieur des fibulaires)", "txt": "sur le calcanéus, au-dessus du long fibulaire"},
+    {"t": "cote", "avec": "Extensor digitorum longus", "k": "post", "ou": ["Fibula", 0.4, 0.85], "src": "Gray, de mémoire", "txt": "en arrière de la loge antérieure"},
+    {"t": "etendue", "sur": "Fibula", "debut": [0.25, 0.45], "src": "fiche", "txt": "commence à la jonction tiers supérieur et tiers moyen de la fibula"}
+  ]
+},
+"Tibialis anterior muscle": {
+  "nom": "Muscle tibial antérieur",
+  "origine": [
+    {"a": "Tibia", "zone": [["f", 0.03, 0.13], ["lat", 0, 0.45]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "condyle latéral du tibia"},
+    {"a": "Tibia", "zone": [["f", 0.12, 0.6], ["face", "lat", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "moitié à deux tiers supérieurs de la face latérale du tibia"},
+    {"a": "Interosseous membrane of leg", "src": "fiche", "txt": "membrane interosseuse"}
+  ],
+  "fin": [
+    {"a": "Medial cuneiform bone", "zone": [["face", "med+inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "cunéiforme médial, faces médiale et plantaire"},
+    {"a": "First metatarsal bone", "zone": [["f", 0, 0.25], ["face", "med+inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base du 1er métatarsien, côté médial"}
+  ],
+  "volume": [60, 230],
+  "volume_src": "de mémoire : ordre de grandeur des volumes mesurés en IRM chez l'adulte (135 cm³ environ), bornes larges",
+  "regles": [
+    {"t": "cote", "avec": "Tibia", "k": "lat", "ou": ["Tibia", 0.12, 0.7], "src": "fiche", "txt": "contre la face latérale du tibia"},
+    {"t": "longe", "avec": "Tibia", "ou": ["Tibia", 0.12, 0.7], "d": 2, "src": "fiche", "txt": "contre la face latérale du tibia"},
+    {"t": "cote", "avec": "Extensor digitorum longus", "k": "med+ant", "ou": ["Tibia", 0.1, 0.97], "src": "fiche", "txt": "en dedans du long extenseur des orteils"},
+    {"t": "cote", "avec": "Extensor hallucis longus", "k": "med+ant", "ou": ["Tibia", 0.5, 0.97], "src": "fiche", "txt": "le plus médial des tendons devant la cheville"},
+    {"t": "sur", "avec": "Tibia", "k": "ant", "ou": ["Tibia", 0.8, 0.98], "src": "Gray, de mémoire", "txt": "devant l'extrémité inférieure du tibia"},
+    {"t": "etendue", "sur": "Tibia", "debut": [0.02, 0.14], "src": "Gray, de mémoire", "txt": "commence au condyle latéral"}
+  ]
+},
+"Extensor hallucis longus": {
+  "nom": "Long extenseur de l'hallux",
+  "origine": [
+    {"a": "Fibula", "zone": [["f", 0.25, 0.75], ["face", "ant+med", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "partie moyenne de la face antéro-médiale de la fibula"},
+    {"a": "Interosseous membrane of leg", "src": "fiche", "txt": "membrane interosseuse"}
+  ],
+  "fin": [
+    {"a": "Distal phalanx of first finger of foot", "zone": [["f", 0, 0.4], ["face", "sup", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face dorsale de la base de la phalange distale de l'hallux"}
+  ],
+  "volume": [6, 45],
+  "volume_src": "de mémoire : petit muscle de la loge antérieure, 15 à 30 cm³",
+  "regles": [
+    {"t": "entre", "avec": ["Tibialis anterior muscle", "Extensor digitorum longus"], "ou": ["Tibia", 0.5, 0.97], "src": "fiche", "txt": "entre le tibial antérieur et le long extenseur des orteils"},
+    {"t": "cote", "avec": "Tibialis anterior muscle", "k": "lat", "ou": ["Tibia", 0.84, 0.97], "src": "Gray, de mémoire", "txt": "devant la cheville, en dehors du tibial antérieur"},
+    {"t": "cote", "avec": "Extensor digitorum longus", "k": "med", "ou": ["Tibia", 0.84, 0.97], "src": "Gray, de mémoire", "txt": "devant la cheville, en dedans du long extenseur des orteils"},
+    {"t": "sous", "avec": "Tibialis anterior muscle", "k": "ant", "ou": ["Tibia", 0.35, 0.65], "src": "fiche", "txt": "caché en haut par le tibial antérieur"},
+    {"t": "cote", "avec": "Tendon of extensor digitorum longus", "k": "med", "ou": ["First metatarsal bone", 0, 1], "axe": "ant", "src": "fiche", "txt": "au dos du pied, en dedans des tendons du long extenseur des orteils"},
+    {"t": "sur", "avec": "First metatarsal bone", "k": "sup", "src": "Gray, de mémoire", "txt": "longe le dos du 1er métatarsien"},
+    {"t": "etendue", "sur": "Fibula", "debut": [0.18, 0.45], "src": "Gray, de mémoire", "txt": "commence dans le quart supérieur à moyen de la fibula"}
+  ]
+},
+"Extensor digitorum longus": {
+  "nom": "Muscle long extenseur des orteils",
+  "origine": [
+    {"a": "Tibia", "zone": [["f", 0, 0.13], ["lat", 0, 0.35]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "condyle latéral du tibia"},
+    {"a": "Fibula", "zone": [["f", 0.03, 0.75], ["face", "ant+med", 85]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "trois quarts supérieurs de la face antéro-médiale de la fibula"},
+    {"a": "Interosseous membrane of leg", "src": "fiche", "txt": "membrane interosseuse"}
+  ],
+  "fin": [
+    {"a": "Tendon of extensor digitorum longus", "src": "fiche", "txt": "se continue par ses quatre tendons, pièce à part dans l'atlas"}
+  ],
+  "fusion": ["Tendon of extensor digitorum longus", "Fibularis tertius muscle"],
+  "fusion_src": "le tendon est la suite du muscle ; le troisième fibulaire est souvent fusionné avec lui (fiche)",
+  "volume": [20, 120],
+  "volume_src": "de mémoire : ordre de grandeur des volumes mesurés en IRM chez l'adulte (60 à 80 cm³), bornes larges",
+  "regles": [
+    {"t": "cote", "avec": "Tibialis anterior muscle", "k": "lat+post", "ou": ["Tibia", 0.1, 0.84], "src": "fiche", "txt": "en dehors (et en arrière, vers la fibula) du tibial antérieur"},
+    {"t": "cote", "avec": "Tibialis anterior muscle", "k": "lat", "ou": ["Tibia", 0.84, 0.97], "src": "fiche", "txt": "devant la cheville, en dehors du tibial antérieur"},
+    {"t": "cote", "avec": "Extensor hallucis longus", "k": "lat", "ou": ["Tibia", 0.84, 0.97], "src": "Gray, de mémoire", "txt": "en dehors du long extenseur de l'hallux"},
+    {"t": "cote", "avec": "Fibularis longus muscle", "k": "ant", "ou": ["Fibula", 0.1, 0.7], "src": "Gray, de mémoire", "txt": "en avant de la loge latérale"},
+    {"t": "longe", "avec": "Fibula", "ou": ["Fibula", 0.08, 0.7], "d": 3, "src": "fiche", "txt": "contre la fibula"},
+    {"t": "sur", "avec": "Tibia", "k": "ant", "ou": ["Tibia", 0.9, 0.98], "src": "Gray, de mémoire", "txt": "devant l'extrémité inférieure du tibia"},
+    {"t": "etendue", "sur": "Tibia", "debut": [0, 0.12], "fin": [0.8, 1.1], "src": "Gray, de mémoire", "txt": "du condyle latéral du tibia à la cheville"}
+  ]
+},
+"Tendon of extensor digitorum longus": {
+  "nom": "Tendon du long extenseur des orteils",
+  "origine": [
+    {"a": "Extensor digitorum longus", "src": "fiche", "txt": "suite du muscle"}
+  ],
+  "fin": [
+    {"a": "Distal phalanx of second finger of foot", "zone": [["f", 0, 0.4], ["face", "sup", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base de la phalange distale, face dorsale, 2e orteil"},
+    {"a": "Distal phalanx of third finger of foot", "zone": [["f", 0, 0.4], ["face", "sup", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base de la phalange distale, face dorsale, 3e orteil"},
+    {"a": "Distal phalanx of fourth finger of foot", "zone": [["f", 0, 0.4], ["face", "sup", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base de la phalange distale, face dorsale, 4e orteil"},
+    {"a": "Distal phalanx of fifth finger of foot", "zone": [["f", 0, 0.4], ["face", "sup", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base de la phalange distale, face dorsale, 5e orteil"},
+    {"a": "Middle phalanx of second finger of foot", "zone": [["f", 0, 0.4], ["face", "sup", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base de la phalange moyenne, face dorsale, 2e orteil"},
+    {"a": "Middle phalanx of third finger of foot", "zone": [["f", 0, 0.4], ["face", "sup", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base de la phalange moyenne, face dorsale, 3e orteil"},
+    {"a": "Middle phalanx of fourth finger of foot", "zone": [["f", 0, 0.4], ["face", "sup", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base de la phalange moyenne, face dorsale, 4e orteil"},
+    {"a": "Middle phalanx of fifth finger of foot", "zone": [["f", 0, 0.4], ["face", "sup", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base de la phalange moyenne, face dorsale, 5e orteil"}
+  ],
+  "fusion": ["Extensor digitorum longus", "Extensor digitorum brevis"],
+  "fusion_src": "suite du muscle ; les tendons du court extenseur le rejoignent aux orteils 2 à 4 (fiche)",
+  "regles": [
+    {"t": "sur", "avec": "Extensor digitorum brevis", "k": "sup", "ou": ["Third metatarsal bone", -1, 0.85], "src": "fiche", "txt": "passe au-dessus du court extenseur des orteils (avant leur fusion aux orteils)"},
+    {"t": "sur", "avec": "Extensor hallucis brevis", "k": "sup", "src": "Gray, de mémoire", "txt": "passe au-dessus du court extenseur de l'hallux"},
+    {"t": "cote", "avec": "Extensor hallucis longus", "k": "lat", "ou": ["First metatarsal bone", -0.3, 1], "axe": "ant", "src": "fiche", "txt": "en dehors du long extenseur de l'hallux"},
+    {"t": "cote", "avec": "Fibularis tertius muscle", "k": "med+sup", "ou": ["Cuboid bone", -0.3, 1.1], "axe": "ant+inf", "src": "Gray, de mémoire", "txt": "en dedans du troisième fibulaire, le dos du pied descendant vers le dehors"},
+    {"t": "sur", "avec": "Dorsal interossei muscles of foot", "k": "sup", "src": "Gray, de mémoire", "txt": "plus superficiel que les interosseux dorsaux"}
+  ]
+},
+"Fibularis tertius muscle": {
+  "nom": "Muscle troisième fibulaire",
+  "origine": [
+    {"a": "Fibula", "zone": [["f", 0.6, 0.9], ["face", "ant+med", 85]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "partie distale de la face antérieure de la fibula"}
+  ],
+  "fin": [
+    {"a": "Fifth metatarsal bone", "zone": [["f", 0, 0.4], ["face", "sup", 70]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face dorsale de la base du 5e métatarsien"}
+  ],
+  "fusion": ["Extensor digitorum longus"],
+  "fusion_src": "souvent fusionné avec le long extenseur des orteils (fiche)",
+  "volume": [1, 20],
+  "volume_src": "de mémoire : petit muscle inconstant, 3 à 10 cm³",
+  "regles": [
+    {"t": "cote", "avec": "Extensor digitorum longus", "k": "lat+post", "ou": ["Fibula", 0.7, 0.95], "src": "fiche", "txt": "en dehors du long extenseur des orteils, côté fibula"},
+    {"t": "cote", "avec": "Fibula", "k": "ant", "ou": ["Fibula", 0.85, 1], "src": "fiche", "txt": "passe devant la malléole latérale"},
+    {"t": "sur", "avec": "Extensor digitorum brevis", "k": "sup+lat", "src": "Gray, de mémoire", "txt": "croise le court extenseur des orteils par-dessus"},
+    {"t": "cote", "avec": "Tendon of extensor digitorum longus", "k": "lat+inf", "ou": ["Cuboid bone", -0.3, 1.1], "axe": "ant+inf", "src": "Gray, de mémoire", "txt": "le plus latéral des tendons du dos du pied, qui descend vers le dehors"},
+    {"t": "etendue", "sur": "Fibula", "debut": [0.55, 0.8], "src": "Gray, de mémoire", "txt": "naît du tiers inférieur de la fibula"}
+  ]
+},
+"Extensor digitorum brevis": {
+  "nom": "Court extenseur des orteils",
+  "origine": [
+    {"a": "Calcaneus", "zone": [["f", 0.6, 1], ["face", "sup+lat", 80], ["lat", 0, 0.7]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "partie antérieure de la face supéro-latérale du calcanéus"}
+  ],
+  "fin": [
+    {"a": "Tendon of extensor digitorum longus", "zone": [["Proximal phalanx of second finger of foot", 0, 1.05], ["Proximal phalanx of second finger of foot", -0.15, 1.15, "med"]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "tendon du long extenseur, 2e orteil"},
+    {"a": "Tendon of extensor digitorum longus", "zone": [["Proximal phalanx of third finger of foot", 0, 1.05], ["Proximal phalanx of third finger of foot", -0.15, 1.15, "med"]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "tendon du long extenseur, 3e orteil"},
+    {"a": "Tendon of extensor digitorum longus", "zone": [["Proximal phalanx of fourth finger of foot", 0, 1.05], ["Proximal phalanx of fourth finger of foot", -0.15, 1.15, "med"]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "tendon du long extenseur, 4e orteil"}
+  ],
+  "fusion": ["Extensor hallucis brevis", "Tendon of extensor digitorum longus"],
+  "fusion_src": "le court extenseur de l'hallux est sa partie médiale ; ses tendons rejoignent ceux du long extenseur (fiche)",
+  "regles": [
+    {"t": "sous", "avec": "Tendon of extensor digitorum longus", "k": "sup", "ou": ["Third metatarsal bone", -1, 0.85], "src": "fiche", "txt": "sous les tendons du long extenseur des orteils (avant leur fusion aux orteils)"},
+    {"t": "cote", "avec": "Extensor hallucis brevis", "k": "lat", "axe": "ant", "src": "fiche", "txt": "en dehors du court extenseur de l'hallux"},
+    {"t": "sous", "avec": "Fibularis tertius muscle", "k": "sup+lat", "src": "Gray, de mémoire", "txt": "croisé par le tendon du troisième fibulaire"},
+    {"t": "sur", "avec": "Dorsal interossei muscles of foot", "k": "sup", "src": "Gray, de mémoire", "txt": "plus superficiel que les interosseux dorsaux"},
+    {"t": "sur", "avec": "Cuboid bone", "k": "sup", "src": "Gray, de mémoire", "txt": "sur le dos du tarse"}
+  ]
+},
+"Extensor hallucis brevis": {
+  "nom": "Court extenseur de l'hallux",
+  "origine": [
+    {"a": "Calcaneus", "zone": [["f", 0.6, 1], ["face", "sup+lat", 80], ["lat", 0, 0.7]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "partie antérieure de la face supéro-latérale du calcanéus"}
+  ],
+  "fin": [
+    {"a": "Proximal phalanx of first finger of foot", "zone": [["f", 0, 0.4], ["face", "sup", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face dorsale de la base de la phalange proximale de l'hallux"}
+  ],
+  "fusion": ["Extensor digitorum brevis"],
+  "fusion_src": "partie médiale du court extenseur des orteils (fiche)",
+  "regles": [
+    {"t": "cote", "avec": "Extensor digitorum brevis", "k": "med", "axe": "ant", "src": "fiche", "txt": "partie la plus médiale du court extenseur"},
+    {"t": "cote", "avec": "Extensor hallucis longus", "k": "lat", "ou": ["First metatarsal bone", -0.3, 0.8], "axe": "ant", "src": "Gray, de mémoire", "txt": "en dehors du tendon du long extenseur de l'hallux"},
+    {"t": "sous", "avec": "Tendon of extensor digitorum longus", "k": "sup", "src": "Gray, de mémoire", "txt": "sous les tendons du long extenseur des orteils"},
+    {"t": "sur", "avec": "Intermediate cuneiform bone", "k": "sup", "src": "Gray, de mémoire", "txt": "sur le dos du tarse"}
+  ]
+},
+"Abductor hallucis": {
+  "nom": "Abducteur de l'hallux",
+  "origine": [
+    {"a": "Calcaneus", "zone": [["f", 0, 0.45], ["face", "inf", 75], ["med", 0, 0.5]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "processus médial de la tubérosité du calcanéus"},
+    {"a": "Flexor retinaculum of ankle", "src": "fiche", "txt": "rétinaculum des fléchisseurs"}
+  ],
+  "fin": [
+    {"a": "Proximal phalanx of first finger of foot", "zone": [["f", 0, 0.4], ["face", "med+inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "bord médial de la base de la phalange proximale de l'hallux"}
+  ],
+  "fusion": ["Medial head of flexor hallucis brevis"],
+  "fusion_src": "tendon uni à celui du chef médial du court fléchisseur (fiche)",
+  "regles": [
+    {"t": "cote", "avec": "Flexor digitorum brevis", "k": "med", "axe": "ant", "src": "fiche", "txt": "bord médial de la plante"},
+    {"t": "sur", "avec": "Flexor digitorum longus", "k": "med+inf", "ou": ["Calcaneus", 0.5, 1.4], "src": "fiche", "txt": "recouvre l'entrée des tendons et du paquet plantaire"},
+    {"t": "sur", "avec": "Flexor hallucis longus", "k": "med+inf", "ou": ["Calcaneus", 0.5, 1.4], "src": "fiche", "txt": "recouvre l'entrée des tendons et du paquet plantaire"},
+    {"t": "cote", "avec": "Medial head of flexor hallucis brevis", "k": "med", "ou": ["First metatarsal bone", 0, 1], "axe": "ant", "src": "Gray, de mémoire", "txt": "en dedans du court fléchisseur de l'hallux"},
+    {"t": "cote", "avec": "First metatarsal bone", "k": "med+inf", "ou": ["First metatarsal bone", 0.2, 0.95], "axe": "ant", "src": "fiche", "txt": "longe le bord médial et plantaire du 1er métatarsien"}
+  ]
+},
+"Flexor digitorum brevis": {
+  "nom": "Court fléchisseur des orteils",
+  "origine": [
+    {"a": "Calcaneus", "zone": [["f", 0, 0.45], ["face", "inf", 75], ["med", 0, 0.6]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "processus médial de la tubérosité du calcanéus"},
+    {"a": "Plantar aponeurosis", "src": "fiche", "txt": "aponévrose plantaire"}
+  ],
+  "fin": [
+    {"a": "Middle phalanx of second finger of foot", "zone": [["f", 0, 0.7], ["face", "inf", 85]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "phalange moyenne, 2e orteil"},
+    {"a": "Middle phalanx of third finger of foot", "zone": [["f", 0, 0.7], ["face", "inf", 85]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "phalange moyenne, 3e orteil"},
+    {"a": "Middle phalanx of fourth finger of foot", "zone": [["f", 0, 0.7], ["face", "inf", 85]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "phalange moyenne, 4e orteil"},
+    {"a": "Middle phalanx of fifth finger of foot", "zone": [["f", 0, 0.7], ["face", "inf", 85]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "phalange moyenne, 5e orteil"}
+  ],
+  "regles": [
+    {"t": "sous", "avec": "Plantar aponeurosis", "k": "inf", "src": "fiche", "txt": "juste sous (au-dessus de) l'aponévrose plantaire"},
+    {"t": "sur", "avec": "Quadratus plantae muscle", "k": "inf", "src": "fiche", "txt": "recouvre le carré plantaire"},
+    {"t": "sur", "avec": "Flexor digitorum longus", "k": "inf", "ou": ["Second metatarsal bone", -0.5, 0.8], "src": "fiche", "txt": "plus superficiel que le long fléchisseur des orteils"},
+    {"t": "cote", "avec": "Abductor hallucis", "k": "lat", "axe": "ant", "src": "fiche", "txt": "entre l'abducteur de l'hallux et celui du petit orteil"},
+    {"t": "cote", "avec": "Abductor digiti minimi of foot", "k": "med", "axe": "ant", "src": "fiche", "txt": "entre l'abducteur de l'hallux et celui du petit orteil"},
+    {"t": "sur", "avec": "Lumbrical muscles of foot", "k": "inf", "src": "Gray, de mémoire", "txt": "recouvre les lombricaux"}
+  ]
+},
+"Abductor digiti minimi of foot": {
+  "nom": "Abducteur du petit orteil",
+  "origine": [
+    {"a": "Calcaneus", "zone": [["f", 0, 0.45], ["face", "inf", 75], ["lat", 0, 0.6]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "processus latéral et médial de la tubérosité du calcanéus"}
+  ],
+  "fin": [
+    {"a": "Proximal phalanx of fifth finger of foot", "zone": [["f", 0, 0.4], ["face", "lat+inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "bord latéral de la base de la phalange proximale du 5e orteil"}
+  ],
+  "regles": [
+    {"t": "cote", "avec": "Flexor digitorum brevis", "k": "lat", "axe": "ant", "src": "fiche", "txt": "bord latéral de la plante"},
+    {"t": "cote", "avec": "Flexor digiti minimi of foot", "k": "lat", "axe": "ant", "src": "Gray, de mémoire", "txt": "en dehors du court fléchisseur du petit orteil"},
+    {"t": "sur", "avec": "Quadratus plantae muscle", "k": "inf", "src": "Gray, de mémoire", "txt": "plus superficiel que le carré plantaire"},
+    {"t": "cote", "avec": "Fifth metatarsal bone", "k": "lat+inf", "ou": ["Fifth metatarsal bone", 0.2, 0.95], "axe": "ant", "src": "fiche", "txt": "longe le bord latéral et plantaire du 5e métatarsien"}
+  ]
+},
+"Quadratus plantae muscle": {
+  "nom": "Muscle carré plantaire",
+  "origine": [
+    {"a": "Calcaneus", "zone": [["f", 0.3, 0.85], ["med", 0, 0.45], ["face", "med+inf", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "chef médial : face médiale (concave) du calcanéus"},
+    {"a": "Calcaneus", "zone": [["f", 0.25, 0.9], ["lat", 0, 0.55], ["face", "lat+inf", 85]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "chef latéral : bord latéral de la face plantaire du calcanéus"}
+  ],
+  "fin": [
+    {"a": "Flexor digitorum longus", "zone": [["Calcaneus", 0.88, 4]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "tendon du long fléchisseur des orteils"}
+  ],
+  "fusion": ["Flexor digitorum longus"],
+  "fusion_src": "s'y termine (fiche)",
+  "regles": [
+    {"t": "sous", "avec": "Flexor digitorum brevis", "k": "inf", "src": "fiche", "txt": "plus profond que le court fléchisseur des orteils"},
+    {"t": "cote", "avec": "Flexor digitorum longus", "k": "lat", "ou": ["Calcaneus", 0.92, 1.4], "axe": "ant", "src": "fiche", "txt": "s'attache au bord latéral du tendon du long fléchisseur des orteils"},
+    {"t": "sur", "avec": "Fibularis longus muscle", "k": "inf", "ou": ["Calcaneus", 0.88, 4], "src": "Gray, de mémoire", "txt": "plus superficiel que le tendon du long fibulaire"},
+    {"t": "sur", "avec": "Calcaneus", "k": "inf", "src": "fiche", "txt": "sous le calcanéus"}
+  ]
+},
+"Lumbrical muscles of foot": {
+  "nom": "Muscles lombricaux du pied",
+  "pieces": 4,
+  "limites": {"continu": "le modèle ne contient que le premier lombrical (2e orteil) ; les trois autres manquent"},
+  "origine": [
+    {"a": "Flexor digitorum longus", "zone": [["Calcaneus", 0.88, 4]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "tendons du long fléchisseur des orteils"}
+  ],
+  "fin": [
+    {"a": "Proximal phalanx of second finger of foot", "zone": [["f", 0, 0.5], ["face", "med", 80]], "d": 3, "src": "fiche ; relief précis : Gray, de mémoire", "txt": "côté médial de la base de la phalange proximale et expansion de l'extenseur, 2e orteil"},
+    {"a": "Proximal phalanx of third finger of foot", "zone": [["f", 0, 0.5], ["face", "med", 80]], "d": 3, "limite": "lombrical absent du modèle", "src": "fiche ; relief précis : Gray, de mémoire", "txt": "côté médial de la base de la phalange proximale et expansion de l'extenseur, 3e orteil"},
+    {"a": "Proximal phalanx of fourth finger of foot", "zone": [["f", 0, 0.5], ["face", "med", 80]], "d": 3, "limite": "lombrical absent du modèle", "src": "fiche ; relief précis : Gray, de mémoire", "txt": "côté médial de la base de la phalange proximale et expansion de l'extenseur, 4e orteil"},
+    {"a": "Proximal phalanx of fifth finger of foot", "zone": [["f", 0, 0.5], ["face", "med", 80]], "d": 3, "limite": "lombrical absent du modèle", "src": "fiche ; relief précis : Gray, de mémoire", "txt": "côté médial de la base de la phalange proximale et expansion de l'extenseur, 5e orteil"}
+  ],
+  "fusion": ["Flexor digitorum longus"],
+  "fusion_src": "naissent de ses tendons (fiche)",
+  "regles": [
+    {"t": "sous", "avec": "Flexor digitorum brevis", "k": "inf", "src": "Gray, de mémoire", "txt": "plus profonds que le court fléchisseur des orteils"},
+    {"t": "sur", "avec": "Transverse head of adductor hallucis", "k": "inf", "src": "Gray, de mémoire", "txt": "passent sous (superficiels à) l'adducteur transverse et le ligament métatarsien transverse profond"},
+    {"t": "sur", "avec": "Deep transverse metatarsal ligament", "k": "inf", "src": "Gray, de mémoire", "txt": "plantaires par rapport au ligament métatarsien transverse profond"},
+    {"t": "longe", "avec": "Flexor digitorum longus", "ou": ["Second metatarsal bone", -0.3, 0.7], "axe": "ant", "d": 2, "src": "fiche", "txt": "le long des tendons du long fléchisseur des orteils"}
+  ]
+},
+"Medial head of flexor hallucis brevis": {
+  "nom": "Chef médial du court fléchisseur de l'hallux",
+  "origine": [
+    {"a": "Tibialis posterior muscle", "zone": [["Calcaneus", 0.88, 4]], "src": "Gray, de mémoire", "txt": "expansion du tendon du tibial postérieur, seule origine propre du chef médial"},
+    {"a": "Lateral cuneiform bone", "zone": [["face", "inf", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "cunéiforme latéral, face plantaire"}
+  ],
+  "fin": [
+    {"a": "Sesamoid bones of foot", "zone": [["med", 0, 0.45]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "sésamoïde médial"},
+    {"a": "Proximal phalanx of first finger of foot", "zone": [["f", 0, 0.4], ["face", "med+inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base de la phalange proximale de l'hallux, côté médial"}
+  ],
+  "fusion": ["Lateral head of flexor hallucis brevis", "Abductor hallucis", "Tibialis posterior muscle"],
+  "fusion_src": "origine commune avec le chef latéral, tendon uni à celui de l'abducteur (fiche) ; naît de l'expansion du tibial postérieur (Gray, de mémoire)",
+  "regles": [
+    {"t": "cote", "avec": "Lateral head of flexor hallucis brevis", "k": "med", "axe": "ant", "src": "fiche", "txt": "chef médial"},
+    {"t": "cote", "avec": "Abductor hallucis", "k": "lat", "ou": ["First metatarsal bone", 0, 1], "axe": "ant", "src": "fiche", "txt": "en dehors de l'abducteur de l'hallux"},
+    {"t": "sur", "avec": "First metatarsal bone", "k": "inf", "src": "Gray, de mémoire", "txt": "sous le 1er métatarsien"},
+    {"t": "cote", "avec": "Flexor hallucis longus", "k": "med+sup", "ou": ["First metatarsal bone", 0.3, 0.95], "axe": "ant", "src": "fiche", "txt": "le tendon du long fléchisseur passe entre les deux chefs"}
+  ]
+},
+"Lateral head of flexor hallucis brevis": {
+  "nom": "Chef latéral du court fléchisseur de l'hallux",
+  "origine": [
+    {"a": "Cuboid bone", "zone": [["med", 0, 0.6], ["face", "inf", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "cuboïde, partie médiale de la face plantaire"},
+    {"a": "Lateral cuneiform bone", "zone": [["face", "inf", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "cunéiforme latéral, face plantaire"}
+  ],
+  "fin": [
+    {"a": "Sesamoid bones of foot", "zone": [["lat", 0, 0.45]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "sésamoïde latéral"},
+    {"a": "Proximal phalanx of first finger of foot", "zone": [["f", 0, 0.4], ["face", "lat+inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base de la phalange proximale de l'hallux, côté latéral"}
+  ],
+  "fusion": ["Medial head of flexor hallucis brevis", "Oblique head of adductor hallucis", "Transverse head of adductor hallucis"],
+  "fusion_src": "origine commune des deux chefs ; tendon uni à celui de l'adducteur au sésamoïde latéral (Gray, de mémoire)",
+  "regles": [
+    {"t": "cote", "avec": "Medial head of flexor hallucis brevis", "k": "lat", "axe": "ant", "src": "fiche", "txt": "chef latéral"},
+    {"t": "cote", "avec": "Oblique head of adductor hallucis", "k": "med", "axe": "ant", "src": "Gray, de mémoire", "txt": "en dedans du chef oblique de l'adducteur"},
+    {"t": "sur", "avec": "First metatarsal bone", "k": "inf", "src": "Gray, de mémoire", "txt": "sous le 1er métatarsien"},
+    {"t": "cote", "avec": "Flexor hallucis longus", "k": "lat+sup", "ou": ["First metatarsal bone", 0.3, 0.95], "axe": "ant", "src": "fiche", "txt": "le tendon du long fléchisseur passe entre les deux chefs"}
+  ]
+},
+"Oblique head of adductor hallucis": {
+  "nom": "Chef oblique de l'adducteur de l'hallux",
+  "origine": [
+    {"a": "Second metatarsal bone", "zone": [["f", 0, 0.35], ["face", "inf", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base du 2e métatarsien"},
+    {"a": "Third metatarsal bone", "zone": [["f", 0, 0.35], ["face", "inf", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base du 3e métatarsien"},
+    {"a": "Fourth metatarsal bone", "zone": [["f", 0, 0.35], ["face", "inf", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base du 4e métatarsien"},
+    {"a": "Cuboid bone", "zone": [["med", 0, 0.6], ["face", "inf", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "cuboïde, partie médiale de la face plantaire"},
+    {"a": "Lateral cuneiform bone", "zone": [["face", "inf", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "cunéiforme latéral, face plantaire"},
+    {"a": "Plantar tendon sheath of fibularis longus muscle", "src": "Gray, de mémoire", "txt": "gaine du tendon du long fibulaire"}
+  ],
+  "fin": [
+    {"a": "Sesamoid bones of foot", "zone": [["lat", 0, 0.45]], "src": "Gray, de mémoire", "txt": "sésamoïde latéral"},
+    {"a": "Proximal phalanx of first finger of foot", "zone": [["f", 0, 0.4], ["face", "lat+inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "bord latéral de la base de la phalange proximale de l'hallux"}
+  ],
+  "fusion": ["Transverse head of adductor hallucis", "Lateral head of flexor hallucis brevis"],
+  "fusion_src": "tendon terminal commun sur le sésamoïde latéral (Gray, de mémoire)",
+  "regles": [
+    {"t": "sous", "avec": "Flexor digitorum longus", "k": "inf", "src": "Gray, de mémoire", "txt": "plus profond que les tendons du long fléchisseur des orteils"},
+    {"t": "sous", "avec": "Lumbrical muscles of foot", "k": "inf", "src": "Gray, de mémoire", "txt": "plus profond que les lombricaux"},
+    {"t": "cote", "avec": "Lateral head of flexor hallucis brevis", "k": "lat", "axe": "ant", "src": "Gray, de mémoire", "txt": "en dehors du court fléchisseur de l'hallux"},
+    {"t": "sur", "avec": "Dorsal interossei muscles of foot", "k": "inf", "src": "Gray, de mémoire", "txt": "plus superficiel que les interosseux"},
+    {"t": "sur", "avec": "Fibularis longus muscle", "k": "inf", "src": "Gray, de mémoire", "txt": "croise en dessous le tendon du long fibulaire"}
+  ]
+},
+"Transverse head of adductor hallucis": {
+  "nom": "Chef transverse de l'adducteur de l'hallux",
+  "origine": [
+    {"a": "Articular capsules of metatarsophalangeal joints", "zone": [{"pres": "Proximal phalanx of third finger of foot", "d": 10}, ["face", "inf", 85]], "d": 3, "src": "fiche ; relief précis : Gray, de mémoire", "txt": "capsule métatarso-phalangienne, 3e orteil"},
+    {"a": "Articular capsules of metatarsophalangeal joints", "zone": [{"pres": "Proximal phalanx of fourth finger of foot", "d": 10}, ["face", "inf", 85]], "d": 3, "src": "fiche ; relief précis : Gray, de mémoire", "txt": "capsule métatarso-phalangienne, 4e orteil"},
+    {"a": "Articular capsules of metatarsophalangeal joints", "zone": [{"pres": "Proximal phalanx of fifth finger of foot", "d": 10}, ["face", "inf", 85]], "d": 3, "src": "fiche ; relief précis : Gray, de mémoire", "txt": "capsule métatarso-phalangienne, 5e orteil"}
+  ],
+  "fin": [
+    {"a": "Sesamoid bones of foot", "zone": [["lat", 0, 0.45]], "src": "Gray, de mémoire", "txt": "sésamoïde latéral"},
+    {"a": "Proximal phalanx of first finger of foot", "zone": [["f", 0, 0.4], ["face", "lat+inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "bord latéral de la base de la phalange proximale de l'hallux"}
+  ],
+  "fusion": ["Oblique head of adductor hallucis", "Lateral head of flexor hallucis brevis"],
+  "fusion_src": "tendon terminal commun sur le sésamoïde latéral (Gray, de mémoire)",
+  "regles": [
+    {"t": "sous", "avec": "Flexor digitorum longus", "k": "inf", "src": "Gray, de mémoire", "txt": "plus profond que les tendons fléchisseurs"},
+    {"t": "sous", "avec": "Lumbrical muscles of foot", "k": "inf", "src": "Gray, de mémoire", "txt": "plus profond que les lombricaux"},
+    {"t": "sur", "avec": "Plantar interossei muscles", "k": "inf", "src": "Gray, de mémoire", "txt": "plus superficiel que les interosseux"},
+    {"t": "sur", "avec": "Third metatarsal bone", "k": "inf", "src": "Gray, de mémoire", "txt": "sous les têtes des métatarsiens"},
+    {"t": "sur", "avec": "Fourth metatarsal bone", "k": "inf", "src": "Gray, de mémoire", "txt": "sous les têtes des métatarsiens"}
+  ]
+},
+"Flexor digiti minimi of foot": {
+  "nom": "Court fléchisseur du petit orteil",
+  "nom_src": "c'est un orteil, pas un doigt",
+  "origine": [
+    {"a": "Fifth metatarsal bone", "zone": [["f", 0, 0.35], ["face", "inf+med", 85]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base du 5e métatarsien, face plantaire"}
+  ],
+  "fin": [
+    {"a": "Proximal phalanx of fifth finger of foot", "zone": [["f", 0, 0.4], ["face", "inf", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base de la phalange proximale du 5e orteil"}
+  ],
+  "fusion": ["(Opponens digiti minimi muscle of foot)"],
+  "fusion_src": "l'opposant est souvent rattaché au court fléchisseur (fiche)",
+  "regles": [
+    {"t": "sur", "avec": "Fifth metatarsal bone", "k": "inf", "src": "fiche", "txt": "sous le 5e métatarsien"},
+    {"t": "cote", "avec": "Abductor digiti minimi of foot", "k": "med", "axe": "ant", "src": "Gray, de mémoire", "txt": "en dedans de l'abducteur du petit orteil"},
+    {"t": "longe", "avec": "Fifth metatarsal bone", "ou": ["Fifth metatarsal bone", 0, 1], "axe": "ant", "d": 2, "src": "fiche", "txt": "le long du 5e métatarsien"},
+    {"t": "sur", "avec": "Plantar interossei muscles", "k": "inf", "src": "Gray, de mémoire", "txt": "plus superficiel que le 3e interosseux plantaire"}
+  ]
+},
+"(Opponens digiti minimi muscle of foot)": {
+  "nom": "(Opposant du petit orteil)",
+  "nom_src": "c'est un orteil, pas un doigt ; parenthèses : faisceau inconstant",
+  "origine": [
+    {"a": "Fifth metatarsal bone", "zone": [["f", 0, 0.35]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "base du 5e métatarsien"},
+    {"a": "Long plantar ligament", "src": "fiche", "txt": "ligament plantaire long"}
+  ],
+  "fin": [
+    {"a": "Fifth metatarsal bone", "zone": [["f", 0.3, 1], ["face", "lat+inf", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "bord latéral du 5e métatarsien"}
+  ],
+  "fusion": ["Flexor digiti minimi of foot"],
+  "fusion_src": "souvent rattaché au court fléchisseur du petit orteil (fiche)",
+  "regles": [
+    {"t": "longe", "avec": "Fifth metatarsal bone", "axe": "ant", "d": 2, "src": "fiche", "txt": "plaqué sur le 5e métatarsien"},
+    {"t": "cote", "avec": "Flexor digiti minimi of foot", "k": "lat+sup", "axe": "ant", "src": "Gray, de mémoire", "txt": "plus latéral et plus profond que le court fléchisseur"},
+    {"t": "cote", "avec": "Abductor digiti minimi of foot", "k": "med+sup", "axe": "ant", "src": "Gray, de mémoire", "txt": "plus profond que l'abducteur du petit orteil"},
+    {"t": "etendue", "sur": "Fifth metatarsal bone", "fin": [0.4, 1], "src": "Gray, de mémoire", "txt": "ne dépasse pas le 5e métatarsien"}
+  ]
+},
+"Plantar interossei muscles": {
+  "nom": "Muscles interosseux plantaires",
+  "pieces": 3,
+  "origine": [
+    {"a": "Third metatarsal bone", "zone": [["f", 0.05, 0.9], ["face", "med+inf", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face médiale du 3e métatarsien"},
+    {"a": "Fourth metatarsal bone", "zone": [["f", 0.05, 0.9], ["face", "med+inf", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face médiale du 4e métatarsien"},
+    {"a": "Fifth metatarsal bone", "zone": [["f", 0.05, 0.9], ["face", "med+inf", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face médiale du 5e métatarsien"}
+  ],
+  "fin": [
+    {"a": "Proximal phalanx of third finger of foot", "zone": [["f", 0, 0.4], ["face", "med", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "côté médial de la base de la phalange proximale, 3e orteil"},
+    {"a": "Proximal phalanx of fourth finger of foot", "zone": [["f", 0, 0.4], ["face", "med", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "côté médial de la base de la phalange proximale, 4e orteil"},
+    {"a": "Proximal phalanx of fifth finger of foot", "zone": [["f", 0, 0.4], ["face", "med", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "côté médial de la base de la phalange proximale, 5e orteil"}
+  ],
+  "regles": [
+    {"t": "sur", "avec": "Dorsal interossei muscles of foot", "k": "inf", "src": "Gray, de mémoire", "txt": "plus plantaires que les interosseux dorsaux"},
+    {"t": "sous", "avec": "Transverse head of adductor hallucis", "k": "inf", "src": "Gray, de mémoire", "txt": "plus profonds que l'adducteur transverse"},
+    {"t": "sous", "avec": "Flexor digitorum longus", "k": "inf", "src": "fiche", "txt": "plus profonds que les tendons fléchisseurs"},
+    {"t": "sous", "avec": "Deep transverse metatarsal ligament", "k": "inf", "src": "Gray, de mémoire", "txt": "passent au-dessus (dorsaux) du ligament métatarsien transverse profond"}
+  ]
+},
+"Dorsal interossei muscles of foot": {
+  "nom": "Muscles interosseux dorsaux du pied",
+  "pieces": 4,
+  "origine": [
+    {"a": "First metatarsal bone", "zone": [["f", 0.05, 0.9], ["face", "lat", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "1er espace : 1er métatarsien, face latérale"},
+    {"a": "Second metatarsal bone", "zone": [["f", 0.05, 0.9], ["face", "med", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "1er espace : 2e métatarsien, face médiale"},
+    {"a": "Second metatarsal bone", "zone": [["f", 0.05, 0.9], ["face", "lat", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "2e espace : 2e métatarsien"},
+    {"a": "Third metatarsal bone", "zone": [["f", 0.05, 0.9], ["face", "med", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "2e espace : 3e métatarsien"},
+    {"a": "Third metatarsal bone", "zone": [["f", 0.05, 0.9], ["face", "lat", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "3e espace : 3e métatarsien"},
+    {"a": "Fourth metatarsal bone", "zone": [["f", 0.05, 0.9], ["face", "med", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "3e espace : 4e métatarsien"},
+    {"a": "Fourth metatarsal bone", "zone": [["f", 0.05, 0.9], ["face", "lat", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "4e espace : 4e métatarsien"},
+    {"a": "Fifth metatarsal bone", "zone": [["f", 0.05, 0.9], ["face", "med", 80]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "4e espace : 5e métatarsien"}
+  ],
+  "fin": [
+    {"a": "Proximal phalanx of second finger of foot", "zone": [["f", 0, 0.4], ["face", "med", 80]], "src": "Gray, de mémoire", "txt": "1er : côté médial de la base de la phalange proximale du 2e orteil"},
+    {"a": "Proximal phalanx of second finger of foot", "zone": [["f", 0, 0.4], ["face", "lat", 80]], "src": "Gray, de mémoire", "txt": "2e : côté latéral du 2e orteil"},
+    {"a": "Proximal phalanx of third finger of foot", "zone": [["f", 0, 0.4], ["face", "lat", 80]], "src": "Gray, de mémoire", "txt": "3e : côté latéral du 3e orteil"},
+    {"a": "Proximal phalanx of fourth finger of foot", "zone": [["f", 0, 0.4], ["face", "lat", 80]], "src": "Gray, de mémoire", "txt": "4e : côté latéral du 4e orteil"}
+  ],
+  "regles": [
+    {"t": "sous", "avec": "Tendon of extensor digitorum longus", "k": "sup", "src": "Gray, de mémoire", "txt": "sous les tendons extenseurs"},
+    {"t": "sous", "avec": "Extensor digitorum brevis", "k": "sup", "src": "Gray, de mémoire", "txt": "sous le court extenseur des orteils"},
+    {"t": "sous", "avec": "Plantar interossei muscles", "k": "inf", "src": "Gray, de mémoire", "txt": "plus dorsaux que les interosseux plantaires"},
+    {"t": "sous", "avec": "Oblique head of adductor hallucis", "k": "inf", "src": "Gray, de mémoire", "txt": "plus profonds que l'adducteur de l'hallux"},
+    {"t": "sous", "avec": "Deep transverse metatarsal ligament", "k": "inf", "src": "Gray, de mémoire", "txt": "passent au-dessus (dorsaux) du ligament métatarsien transverse profond"}
+  ]
+},
+"Flexor retinaculum of ankle": {
+  "autre": true,
+  "nom": "Rétinaculum des fléchisseurs",
+  "origine": [
+    {"a": "Tibia", "zone": [["f", 0.92, 1], ["med", 0, 0.35]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "malléole médiale"}
+  ],
+  "fin": [
+    {"a": "Calcaneus", "zone": [["f", 0, 0.5], ["face", "med", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "face médiale du calcanéus"}
+  ],
+  "regles": [
+    {"t": "sur", "avec": "Tibialis posterior muscle", "k": "med", "src": "fiche", "txt": "recouvre le tendon du tibial postérieur"},
+    {"t": "sur", "avec": "Flexor digitorum longus", "k": "med", "src": "fiche", "txt": "recouvre le tendon du long fléchisseur des orteils"},
+    {"t": "sur", "avec": "Flexor hallucis longus", "k": "med", "src": "fiche", "txt": "recouvre le tendon du long fléchisseur de l'hallux"}
+  ]
+},
+"Superior extensor retinaculum of ankle": {
+  "autre": true,
+  "nom": "Rétinaculum supérieur des extenseurs",
+  "origine": [
+    {"a": "Fibula", "zone": [["f", 0.7, 0.95], ["face", "ant", 85]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "bord antérieur de la fibula, au-dessus de la malléole"}
+  ],
+  "fin": [
+    {"a": "Tibia", "zone": [["f", 0.75, 0.95], ["face", "ant+med", 85]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "bord antérieur du tibia"}
+  ],
+  "regles": [
+    {"t": "sur", "avec": "Tibialis anterior muscle", "k": "ant", "ou": {"niv": "Superior extensor retinaculum of ankle"}, "src": "fiche", "txt": "recouvre le tibial antérieur"},
+    {"t": "sur", "avec": "Extensor hallucis longus", "k": "ant", "ou": {"niv": "Superior extensor retinaculum of ankle"}, "src": "fiche", "txt": "recouvre le long extenseur de l'hallux"},
+    {"t": "sur", "avec": "Extensor digitorum longus", "k": "ant", "ou": {"niv": "Superior extensor retinaculum of ankle"}, "src": "fiche", "txt": "recouvre le long extenseur des orteils"},
+    {"t": "sur", "avec": "Fibularis tertius muscle", "k": "ant", "ou": {"niv": "Superior extensor retinaculum of ankle"}, "src": "fiche", "txt": "recouvre le troisième fibulaire"}
+  ]
+},
+"Inferior extensor retinaculum of ankle": {
+  "autre": true,
+  "nom": {"fr": "Rétinaculum supérieur des extenseurs (partie inférieure)", "en": "Superior extensor retinaculum of ankle (lower part)"},
+  "nom_src": "tendu de la fibula au tibia au-dessus de l'interligne : ce sont les attaches du rétinaculum supérieur ; l'inférieur naît du calcanéus (fiche)",
+  "origine": [
+    {"a": "Fibula", "zone": [["f", 0.8, 0.98], ["face", "ant", 85]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "bord antérieur de la fibula, au ras de la malléole"}
+  ],
+  "fin": [
+    {"a": "Tibia", "zone": [["f", 0.88, 1], ["face", "ant+med", 85]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "bord antérieur de l'extrémité inférieure du tibia"}
+  ],
+  "regles": [
+    {"t": "sur", "avec": "Tibialis anterior muscle", "k": "ant", "src": "fiche", "txt": "recouvre le tibial antérieur"},
+    {"t": "sur", "avec": "Extensor hallucis longus", "k": "ant", "src": "fiche", "txt": "recouvre le long extenseur de l'hallux"},
+    {"t": "sur", "avec": "Extensor digitorum longus", "k": "ant", "src": "fiche", "txt": "recouvre le long extenseur des orteils"},
+    {"t": "sur", "avec": "Fibularis tertius muscle", "k": "ant+lat", "src": "fiche", "txt": "recouvre le troisième fibulaire"}
+  ]
+},
+"Superior fibular retinaculum": {
+  "autre": true,
+  "nom": {"fr": "Rétinaculum inférieur des extenseurs", "en": "Inferior extensor retinaculum of ankle"},
+  "nom_src": "bande en Y couchée du calcanéus à la malléole médiale et au bord médial du pied, qui couvre les quatre extenseurs : description du rétinaculum inférieur des extenseurs (fiche)",
+  "origine": [
+    {"a": "Calcaneus", "zone": [["f", 0.55, 0.95], ["face", "sup", 75]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "tige : face supérieure de la partie antérieure du calcanéus, à l'entrée du sinus du tarse"}
+  ],
+  "fin": [
+    {"a": "Tibia", "zone": [["f", 0.92, 1], ["med", 0, 0.5]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "branche supérieure : malléole médiale"},
+    {"a": "Navicular bone", "zone": [["med", 0, 0.45]], "src": "Gray, de mémoire", "txt": "branche inférieure : bord médial du pied (naviculaire, cunéiforme médial, aponévrose plantaire)"}
+  ],
+  "regles": [
+    {"t": "sur", "avec": "Tibialis anterior muscle", "k": "ant+sup+med", "ou": ["Talus", 0.75, 1.7], "src": "fiche", "txt": "recouvre le tibial antérieur"},
+    {"t": "sur", "avec": "Extensor hallucis longus", "k": "ant+sup", "ou": ["Talus", 0.75, 1.7], "src": "fiche", "txt": "recouvre le long extenseur de l'hallux"},
+    {"t": "sur", "avec": "Tendon of extensor digitorum longus", "k": "ant+sup", "ou": ["Talus", 0.75, 1.7], "src": "fiche", "txt": "recouvre le long extenseur des orteils"},
+    {"t": "sur", "avec": "Fibularis tertius muscle", "k": "ant+sup+lat", "ou": ["Talus", 0.75, 1.7], "src": "fiche", "txt": "recouvre le troisième fibulaire"}
+  ]
+},
+"Inferior fibular retinaculum": {
+  "autre": true,
+  "nom": {"fr": "Bandelette latérale du fascia dorsal du pied", "en": "Lateral band of dorsal fascia of foot"},
+  "nom_src": "va du bord antérieur du rétinaculum inférieur des extenseurs à la base du 5e métatarsien, sans toucher ni le calcanéus ni les tendons fibulaires : ce n'est pas le rétinaculum inférieur des fibulaires (fiche) ; nom choisi avec prudence",
+  "origine": [
+    {"a": "Superior fibular retinaculum", "src": "Gray, de mémoire", "txt": "prolonge le rétinaculum inférieur des extenseurs (identifiant croisé)"}
+  ],
+  "fin": [
+    {"a": "Fifth metatarsal bone", "zone": [["f", 0, 0.35]], "src": "Gray, de mémoire", "txt": "bord latéral du pied, 5e métatarsien"}
+  ],
+  "regles": [
+    {"t": "sur", "avec": "Tendon of extensor digitorum longus", "k": "sup+lat", "src": "Gray, de mémoire", "txt": "recouvre les tendons latéraux du long extenseur des orteils"},
+    {"t": "sur", "avec": "Extensor digitorum brevis", "k": "sup+lat", "src": "Gray, de mémoire", "txt": "recouvre le court extenseur des orteils"}
+  ]
+},
+"Plantar aponeurosis": {
+  "autre": true,
+  "nom": "Aponévrose plantaire",
+  "origine": [
+    {"a": "Calcaneus", "zone": [["f", 0, 0.45], ["face", "inf", 75], ["med", 0, 0.6]], "src": "fiche ; relief précis : Gray, de mémoire", "txt": "processus médial de la tubérosité du calcanéus"}
+  ],
+  "fin": [
+    {"a": "First metatarsal bone", "zone": [["f", 0.75, 1], ["face", "inf", 80]], "d": 10, "src": "fiche", "txt": "se divise vers la base des orteils, près de la tête du 1er métatarsien"},
+    {"a": "Second metatarsal bone", "zone": [["f", 0.75, 1], ["face", "inf", 80]], "d": 10, "src": "fiche", "txt": "se divise vers la base des orteils, près de la tête du 2e métatarsien"},
+    {"a": "Third metatarsal bone", "zone": [["f", 0.75, 1], ["face", "inf", 80]], "d": 10, "src": "fiche", "txt": "se divise vers la base des orteils, près de la tête du 3e métatarsien"},
+    {"a": "Fourth metatarsal bone", "zone": [["f", 0.75, 1], ["face", "inf", 80]], "d": 10, "src": "fiche", "txt": "se divise vers la base des orteils, près de la tête du 4e métatarsien"},
+    {"a": "Fifth metatarsal bone", "zone": [["f", 0.75, 1], ["face", "inf", 80]], "d": 10, "src": "fiche", "txt": "se divise vers la base des orteils, près de la tête du 5e métatarsien"}
+  ],
+  "regles": [
+    {"t": "sur", "avec": "Flexor digitorum brevis", "k": "inf", "src": "fiche", "txt": "recouvre le court fléchisseur des orteils"},
+    {"t": "sur", "avec": "Flexor digitorum longus", "k": "inf", "ou": ["Calcaneus", 0.88, 4], "src": "Gray, de mémoire", "txt": "plus superficielle que les tendons fléchisseurs"}
+  ]
+},
+"Superficial transverse metatarsal ligament": {
+  "autre": true,
+  "nom": "Ligament métatarsien transverse superficiel",
+  "nom_src": "ordre des mots de la nomenclature (ligamentum metatarsale transversum superficiale)",
+  "origine": [
+    {"a": "Plantar aponeurosis", "src": "fiche", "txt": "partie distale de l'aponévrose plantaire"}
+  ],
+  "regles": [
+    {"t": "sur", "avec": "Flexor digitorum brevis", "k": "inf", "src": "fiche", "txt": "sous la peau, plus superficiel que les tendons fléchisseurs"},
+    {"t": "sur", "avec": "Flexor digitorum longus", "k": "inf", "src": "fiche", "txt": "sous la peau, plus superficiel que les tendons fléchisseurs"},
+    {"t": "sur", "avec": "Deep transverse metatarsal ligament", "k": "inf", "src": "Gray, de mémoire", "txt": "plus superficiel que le ligament transverse profond"},
+    {"t": "etendue", "sur": "Second metatarsal bone", "debut": [0.4, 1.05], "fin": [0.7, 1.3], "src": "fiche", "txt": "à la tête des métatarsiens, près de la racine des orteils"}
+  ]
+}
+}
