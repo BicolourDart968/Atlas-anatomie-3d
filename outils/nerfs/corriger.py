@@ -170,11 +170,17 @@ def noeuds(V, P, x, E):
             T = np.zeros_like(S)
             for j in (0, 1): np.add.at(T, E[:, j], S[E[:, 1 - j]])
             S = .5 * S + .5 * T / np.maximum(m, 1)[:, None]
+        # nouvelle ligne : une courbe (Hermite) par les nœuds, pas une ligne brisée
+        nb = [[] for _ in P]
+        for a, b in E: nb[a].append(b); nb[b].append(a)
+        autre = lambda a, b: next((k for k in nb[a] if k != b), a) if len(nb[a]) == 2 else a
+        ta = np.array([(x[b] - x[autre(a, b)]) * (.5 if autre(a, b) != a else 1) for a, b in E]); tb = np.array([(x[autre(b, a)] - x[a]) * (.5 if autre(b, a) != b else 1) for a, b in E])
+        L = np.linalg.norm(x[E[:, 1]] - x[E[:, 0]], axis=1, keepdims=True); ta = RG.unit(ta) * L; tb = RG.unit(tb) * L
         best = np.full(len(V), 1e9); D = np.zeros_like(V); A = P[E[:, 0]]; B = P[E[:, 1]]; l2 = np.maximum(((B - A) ** 2).sum(1), 1e-12)
         cand = cKDTree((A + B) / 2).query(V, k=min(12, len(E)))[1].reshape(len(V), -1)
         for q in cand.T:
             e = E[q]; t = np.clip(((V - A[q]) * (B[q] - A[q])).sum(1) / l2[q], 0, 1)[:, None]; o = V - (A[q] + t * (B[q] - A[q])); d = np.linalg.norm(o, axis=1); g = d < best - 1e-7
-            N = x[e[:, 0]] + t * (x[e[:, 1]] - x[e[:, 0]]) + tourne(o, S[e[:, 0]] + t * (S[e[:, 1]] - S[e[:, 0]])); D[g] = (N - V)[g]; best[g] = d[g]
+            N = (2 * t**3 - 3 * t**2 + 1) * x[e[:, 0]] + (t**3 - 2 * t**2 + t) * ta[q] + (3 * t**2 - 2 * t**3) * x[e[:, 1]] + (t**3 - t**2) * tb[q] + tourne(o, S[e[:, 0]] + t * (S[e[:, 1]] - S[e[:, 0]])); D[g] = (N - V)[g]; best[g] = d[g]
     return [float(z) if z % 1 else int(z) for z in np.round(np.hstack([V, D]) * 1e4, 1).ravel()]
 
 if __name__ == '__main__':
