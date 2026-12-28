@@ -147,7 +147,8 @@ GeoV.aretes = _aretes; GeoV.ar = property(lambda s: s.__dict__.setdefault('_ar',
 # La machine est partagée : un seul calcul lourd et une seule image à la fois, en priorité basse. Le système rend le verrou si le processus meurt.
 # Ailleurs que sous Windows (session cloud), pas de file.
 def tour(nom):
-    if os.name != 'nt': return
+    if os.name != 'nt' or nom in tour.pris: return
+    tour.pris.add(nom)
     import ctypes, msvcrt, tempfile, time
     k = ctypes.windll.kernel32; k.GetCurrentProcess.restype = ctypes.c_void_p
     k.SetPriorityClass(ctypes.c_void_p(k.GetCurrentProcess()), 0x4000)
@@ -157,4 +158,5 @@ def tour(nom):
         except OSError:
             if not dit: print('attend son tour (' + nom + ')', file=sys.stderr, flush=True); dit = True
             time.sleep(.5)
-    tour.f = f
+    tour.f.append(f)
+tour.pris = set(); tour.f = []

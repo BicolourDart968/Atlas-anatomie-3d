@@ -35,6 +35,17 @@ def assembler():
     def w(t): open(t, 'w', encoding='utf8').write('{' + ',\n'.join(json.dumps(k) + ':' + json.dumps(J[k], separators=(',', ':')) for k in sorted(J)) + '}\n')
     ecrire(os.path.join(ROOT, 'data/nerfs.json'), w); return len(J)
 
+suivre_f = False  # vaisseaux seulement (outils/vaisseaux/refaire.py)
+
+def position(L, q):
+    """part du trajet parcourue à chaque nœud de L, mesurée sur la ligne déplacée q"""
+    if not len(L.E): return
+    d = np.full(len(q), -1.); d[L.o] = 0; pile = [L.o]
+    for a in pile:
+        for b in L.nb[a]:
+            if d[b] < 0: d[b] = d[a] + np.linalg.norm(q[a] - q[b]); pile.append(b)
+    L.f = np.where(d < 0, .5, d / max(d[L.tronc[-1]], 1e-9))
+
 def resoudre(G, J, bouge, fixes, tenu, tours=80, bavard=True):
     """bouge : nerfs à replacer ; fixes : les autres nerfs ; tenu : {nerf: attaches lues avant tout déplacement}. -> {nerf: (x0, x, arêtes)}"""
     X = RG.Contexte(G, 'l'); nom = lambda i: i[:-2] if i.endswith('.l') else i; ids = [X.id(n) for n in bouge]; LL = {i: Ligne(G, i) for i in ids}; tous = ids + fixes
@@ -51,10 +62,12 @@ def resoudre(G, J, bouge, fixes, tenu, tours=80, bavard=True):
     for i in ids:
         L = LL[i]; r = J.get(nom(i), {}); mis = set()
         for o in r.get('origine', []):
-            if 'par' in o: q = X.point(o['par']); b = min(L.bouts, key=lambda b: np.linalg.norm(L.P[b] - q)); ancre[off[i] + b] = q; mis.add(b); (len(mis) == 1 and L.arbre(L.P[b])); continue
+            if 'par' in o: q = X.point(o['par']); b = min([z for z in L.bouts if not suivre_f or z not in mis] or L.bouts, key=lambda b: np.linalg.norm(L.P[b] - q)); ancre[off[i] + b] = q; mis.add(b); (len(mis) == 1 and L.arbre(L.P[b])); continue
             C = X.ids(o['a']); D = [(float(G.proche(j, L.P[b])[0][0]), b, j) for b in L.bouts for j in C if b not in mis]
             if not D: continue
-            _, b, j = min(D); mis.add(b); q = G.proche(j, L.P[b])[2][0]
+            _, b, j = min(D)
+            if suivre_f and o.get('pres'): b = min({z[1] for z in D}, key=lambda z: np.linalg.norm(L.P[z] - X.point(o['pres']))); j = min(z for z in D if z[1] == b)[2]  # le bout voulu
+            mis.add(b); q = G.proche(j, L.P[b])[2][0]
             if o.get('pres'): q = X.point(o['pres'])  # hauteur de naissance imposée
             if len(mis) == 1: L.arbre(L.P[b])
             if j in LL: lie[off[i] + b] = axe(j, q)
@@ -80,7 +93,13 @@ def resoudre(G, J, bouge, fixes, tenu, tours=80, bavard=True):
     if lie: C = coo_matrix((va, (ra, ca)), (len(lie), N)).tocsr(); Q = Q + C.T @ C * 60
     # soudures entre les morceaux d'un même nerf : tenues aussi fort que les attaches
     U = np.vstack([LL[i].soudes + off[i] for i in ids])
-    if len(U): k = np.arange(len(U)); C = coo_matrix((np.r_[np.ones(len(U)), -np.ones(len(U))], (np.r_[k, k], np.r_[U[:, 0], U[:, 1]])), (len(U), N)).tocsr(); Q = Q + C.T @ C * 60; Qb = Qb + C.T @ (C @ x0) * 60
+    if len(U):
+        k = np.arange(len(U)); C = coo_matrix((np.r_[np.ones(len(U)), -np.ones(len(U))], (np.r_[k, k], np.r_[U[:, 0], U[:, 1]])), (len(U), N)).tocsr(); g_ = C @ x0
+        if suivre_f:  # la base d'un rameau vient sur l'axe de son tronc : seul l'écart le long de lui est gardé
+            for n_, (z, y) in enumerate(U):
+                v_ = [w for w in nb[y] if w != z and own[w] == own[z] and not any((U[:, 0] == y) & (U[:, 1] == w)) and not any((U[:, 1] == y) & (U[:, 0] == w))]
+                t_ = RG.unit(x0[v_[0]] - (x0[v_[1]] if len(v_) > 1 else x0[y])) if v_ else np.zeros(3); g_[n_] = t_ * (g_[n_] @ t_) if len(v_) > 1 else 0
+        Q = Q + C.T @ C * 60; Qb = Qb + C.T @ g_ * 60
     pa = np.zeros(N)
     for b, q in ancre.items(): pa[b] = 60
     qa = np.zeros((N, 3))
@@ -104,6 +123,8 @@ def resoudre(G, J, bouge, fixes, tenu, tours=80, bavard=True):
     x = xs.copy(); vit = None; t0 = time.time()
     modele = {i: G.sk[i] for i in ids}
     for it in range(tours):
+        if suivre_f and it and it % 10 == 0:
+            for i in ids: position(LL[i], x[off[i]:off[i] + len(LL[i].P)])
         if it and it % 10 == 0:  # une règle qui vise un nerf déplacé en même temps lit sa nouvelle place
             for i in ids: q = x[off[i]:off[i] + len(LL[i].P)].copy(); G.sk[i] = (q,) + tuple(modele[i][1:]); G.kd.pop(i, None); G.boite[i] = (q.min(0) - .003, q.max(0) + .003)
         d = np.full(N, .012) + pa; b = x0 * .012 + qa * pa[:, None]; tan = np.zeros((N, 3))

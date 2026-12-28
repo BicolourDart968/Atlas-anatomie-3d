@@ -49,7 +49,7 @@ def bouts(G, L, tous):
 
 def auditer(G, cote, J, filtre=None, univ=True):
     J = {n: r for n, r in J.items() if (not filtre or any(q == n for q in filtre.split(';')) or filtre.lower() in n.lower()) and (cote == 'l' or n + '.r' in G.m or n not in G.m)}
-    tous = [i for i in G.vaisseaux()]; res = [q for q in AN.auditer(G, cote, J, tous) if q['regle'] != 'nerf' and not (q['regle'] == 'couvert' and J[q['nerf']].get('mineur'))]; K = RG.pour(J, cote); X = RG.Contexte(G, cote)
+    tous = [i for i in G.vaisseaux()]; res = [q for q in AN.auditer(G, cote, J, tous) if q['regle'] != 'nerf' and not (q['regle'] == 'couvert' and J[q['nerf']].get('mineur'))]; K = RG.pour(J, cote); K_ = RG.pour(RG.charger(), cote); X = RG.Contexte(G, cote)
     for n, r in K.items():
         try: i = X.id(n)
         except KeyError: continue
@@ -67,7 +67,8 @@ def auditer(G, cote, J, filtre=None, univ=True):
             if k.any(): T.append((int(k.sum()), j, P[k][0] * 1e3))
         s_ = sum(x[0] for x in T); note('croise', s_ <= 1, '%d/%d points ; ' % (s_, len(P)) + ', '.join('%s (%d, vers (%.0f, %.0f, %.0f))' % (j, k, *p) for k, j, p in sorted(T, key=lambda x: -x[0])[:5]), "n'entre dans aucun autre vaisseau")
         B = bouts(G, L, [j for j in tous if G.vrai[j] == G.vrai[i]])
-        mal = ['(%.0f, %.0f, %.0f) dans %s : axes à %.1f mm, rayons %.1f et %.1f' % (*(L.P[b] * 1e3), j, d * 1e3, rb * 1e3, rt * 1e3) for b, rb, j, d, bb, rt, an in B if j and (d > max(.35 * rt, .0008) or rb > 1.12 * rt)]
+        fils = {z for m, q in K_.items() if any(n in RG.liste(o.get('a', [])) for o in q.get('origine', [])) and (m + '.' + cote in G.m or m in G.m) for z in [X.id(m)]}  # ses branches : lui peut être plus gros
+        mal = ['(%.0f, %.0f, %.0f) dans %s : axes à %.1f mm, rayons %.1f et %.1f' % (*(L.P[b] * 1e3), j, d * 1e3, rb * 1e3, rt * 1e3) for b, rb, j, d, bb, rt, an in B if j and (d > max(.35 * rt, .0008) or (rb > 1.12 * rt and j not in fils))]
         note('raccord', not mal, '%d raccord(s) mal ajusté(s) ; ' % len(mal) + ' | '.join(mal[:4]), "chaque bout entre dans l'axe de son tronc, sans être plus gros que lui")
         fins = [X.ids(o['a']) if 'a' in o else [] for o in r.get('fin', [])]; fp = [X.point(o['par']) for o in r.get('fin', []) if 'par' in o]
         lib = [(b, rb) for b, rb, j, *_ in B if j is None and not any(G.proche(k, L.P[b])[0][0] < .004 for z in fins for k in z) and not any(np.linalg.norm(L.P[b] - q) < .01 for q in fp)]
@@ -83,6 +84,8 @@ if __name__ == '__main__':
     if not o.sans: poser(G)
     if o.formes: J = {(i[:-2] if i[-2:] in ('.l', '.r') else i): {'region': '-', 'regles': [], 'libre': True, 'pli': 80} for i in G.vaisseaux()}
     else: J = RG.charger(o.region)
+    for r in J.values():
+        if r.get('calibre') == 'modele': del r['calibre']  # la valeur par défaut
     res = [r for c in o.cote for r in auditer(G, c, J, o.vaisseau)]; der = None
     for r in res:
         if (r['ok'] and not o.tout) or o.resume: continue

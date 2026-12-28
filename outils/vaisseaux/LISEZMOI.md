@@ -42,6 +42,8 @@ node outils/precalcul.mjs && node outils/versions.mjs
 - `mineur` : petit vaisseau (réseau, rameau cutané, digital) : `origine`, `fin` et une ou deux règles suffisent.
 - Structure impaire : résolue avec la gauche. `lat` = vers la **gauche** du corps, `med` = vers la droite, x réel (négatif à droite).
 - `traverse`, `detache`, `fige`, `limites`, `pli`, `libre`, champs `_l` / `_r`, `seul` : comme pour les nerfs.
+- `depart` : `[{"pres": [x, y, z], "par": [[x, y, z], …]}]` : le tube le plus proche de `pres` part de la courbe `par` (bouts compris) au lieu de sa place dans le
+  modèle. Pour un vaisseau du mauvais côté d'un os, qu'il devrait sinon traverser pendant le calcul. Les règles font le reste ; `depart_r` pour la droite, x > 0 des deux côtés.
 - La gauche et la ligne médiane sont résolues d'abord, la droite ensuite.
 
 ## Trois choses à savoir

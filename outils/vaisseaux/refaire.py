@@ -9,6 +9,7 @@ rondes, rayon régulier, bouts arrondis, chaque branche entrant dans son tronc."
 import argparse, base64, glob, json, os, re, sys, time
 from commun import *
 import corriger as CN, audit as AN  # ceux de outils/nerfs
+CN.suivre_f = True  # `soi` se lit sur la ligne en cours de calcul, comme dans l'audit, et non sur celle du modèle
 from audit import Ligne
 from scipy.interpolate import CubicSpline
 DEP = os.path.join(ICI, 'deplacements')
@@ -145,6 +146,19 @@ def raccords(G, J, S, ray, tenu, nom):
         for b in out[i]: out[i][b] += (None, False, 0)[len(out[i][b]) - 3:]
     return out, seul
 
+def depart(G, i, r):
+    """`depart` de la fiche : [{"pres": [x, y, z], "par": [[x, y, z], ...]}] (mm, x > 0 à gauche). Le tube le plus proche de `pres` est posé sur la courbe
+    `par` avant tout calcul, pour un vaisseau que le modèle met du mauvais côté d'un os : il n'a plus à le traverser. L'ordre des points est libre."""
+    for z in r.get('depart', []):
+        P, _, nb = G.squelette(i)[:3]; M = [m for m in G.morceaux[i] if m[3] is not None]; q = np.array(z['pres'], float) / 1e3; Y = np.array(z['par'], float) / 1e3
+        assert M and len(Y) >= 2, i; o, n, t, _ = min(M, key=lambda m: np.linalg.norm(P[m[0]:m[0] + m[1]] - q, axis=1).min())
+        a, b = P[o], P[o + n - 1]
+        if np.linalg.norm(Y[0] - a) + np.linalg.norm(Y[-1] - b) > np.linalg.norm(Y[0] - b) + np.linalg.norm(Y[-1] - a): Y = Y[::-1]
+        V = G.m[i][1].copy(); k, w, f, T, cc = G.tubes(i); V1 = V[k].copy(); A0 = V1[T[t]['R']]; h = lambda Z: np.r_[0, np.cumsum(np.linalg.norm(np.diff(Z, axis=0), axis=1))]; u, v = h(Y), h(A0.mean(1)); R = np.interp(u / u[-1], v / v[-1], rayon_anneau(A0)); vide = np.zeros((0, 3))
+        A = anneaux(A0, Y, R, vide, vide, (False, False)); V1[T[t]['R']] = A
+        for p in T[t]['poles']: V1[p] = A[0 if np.linalg.norm(V[k][p] - A0[0].mean(0)) < np.linalg.norm(V[k][p] - A0[-1].mean(0)) else -1].mean(0)
+        G.poser(i, V1[w])
+
 def corriger(c, dossier, regs, seul, tours, deja=None):
     G = GeoV(dossier); G = G.miroir() if c == 'r' else G; J = RG.pour(RG.charger(','.join(regs)), c); seuls = seul.split(';') if seul else list(J); bouge = []; cle = {}; out = {}
     for n in seuls:
@@ -157,6 +171,7 @@ def corriger(c, dossier, regs, seul, tours, deja=None):
     for n in J: J[n].setdefault('calibre', 'modele')
     ids = {G.id(n, 'l') for n in bouge}; tous = [i for i in G.vaisseaux() if G.m[i][0]['side'] != 2]; fixes = [i for i in tous if i not in ids]; nom = lambda i: i[:-2] if i.endswith('.l') and i[:-2] in J else i
     tronc = {z: {t for q in v.get('origine', []) for t in RG.liste(q.get('a', []))} for k, v in RG.pour(RG.charger(), c).items() for z in (k, k + '.l', k + '.r') if z in G.m}
+    for i in ids: depart(G, i, J[nom(i)])
     tenu = {i: [t for t in attaches_v(G, Ligne(G, i), tous) if nom(i) not in tronc.get(t[1], ()) and not any(t[1] == RG.Contexte(G, 'l').id(z) for z in J[nom(i)].get('detache', []))] for i in ids}
     for f in glob.glob(DEP + '/*.npz'): appliquer(G, f, set(cle.values()) if seul or os.path.basename(f)[:-4] not in regs else None if os.path.basename(f)[:-4] not in regs else 'aucun')
     for i, V in (deja or {}).items():  # la gauche et la ligne médiane, déjà refaites : la droite s'y rattache
@@ -221,7 +236,8 @@ if __name__ == '__main__':
         if os.path.exists(f):
             with np.load(f) as Z: v = {k: Z[k] for k in Z.files}
         base = lambda k: k[:-2] if k[-2:] in ('.l', '.r') and k[:-2] in J else k
-        v = {k: q for k, q in v.items() if base(k) in J and not J[base(k)].get('fige')}; v.update({k[1]: q for k, q in faits.items() if k[0] == r})
+        fige = lambda k: J[base(k)].get('fige_r' if k.endswith('.r') else 'fige_l', J[base(k)].get('fige'))
+        v = {k: q for k, q in v.items() if base(k) in J and not fige(k)}; v.update({k[1]: q for k, q in faits.items() if k[0] == r})
         def w(p):
             with open(p, 'wb') as h: np.savez_compressed(h, **v)
         geo.ecrire(f, w)
