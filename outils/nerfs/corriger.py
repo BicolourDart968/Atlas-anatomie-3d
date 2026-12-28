@@ -1,5 +1,5 @@
 """Replace les nerfs pour que leurs règles tiennent (outils/nerfs/LISEZMOI.md) : écrit deplacements/<région>.json, réunis dans
-data/nerfs.json (nœuds de la ligne centrale et leur déplacement, en dixièmes de millimètre, côté gauche ; même format que trajets.json).
+data/nerfs.json (sommets de chaque nerf et leur déplacement, en dixièmes de millimètre, côté gauche ; même format que trajets.json).
 
     python outils/nerfs/corriger.py DOSSIER ms-haut,ms-bas [--nerf "Median nerve;Ulnar nerve"] [--tours 80]
 
@@ -19,6 +19,14 @@ from audit import Ligne, appliquer, attaches
 import regles as RG
 
 DEP = os.path.join(ICI, 'deplacements')
+
+def reprendre():
+    """copie neuve du dépôt : deplacements/ (ignoré par git) se refait depuis data/nerfs.json"""
+    f = os.path.join(ROOT, 'data/nerfs.json')
+    if glob.glob(DEP + '/*.json') or not os.path.exists(f): return
+    J = json.load(open(f, encoding='utf8')); reg = {k: v['region'] for k, v in RG.charger().items()}; S = {}
+    for k, v in J.items(): S.setdefault(reg.get(k, 'autres'), {})[k] = v
+    for k, v in S.items(): json.dump(v, open(os.path.join(DEP, k + '.json'), 'w', encoding='utf8'), separators=(',', ':'))
 
 def assembler():
     J = {}
@@ -144,12 +152,33 @@ def resoudre(G, J, bouge, fixes, tenu, tours=80, bavard=True):
         if bavard and it % 20 == 19: print('  tour %d : %.3f mm (%.0f s)' % (it + 1, np.linalg.norm(dx, axis=1).max() * 1e3, time.time() - t0), flush=True)
     return {i: (LL[i].P, x[off[i]:off[i] + len(LL[i].P)], LL[i].E) for i in ids}
 
-def noeuds(P, x, E):
-    """nœuds et milieux d'arêtes, en dixièmes de millimètre"""
-    A = np.vstack([P, (P[E[:, 0]] + P[E[:, 1]]) / 2]); D = np.vstack([x - P, (x - P)[E[:, 0]] / 2 + (x - P)[E[:, 1]] / 2]); return np.round(np.hstack([A, D]) * 1e4).astype(int).ravel().tolist()
+def tourne(v, w):
+    """fait tourner chaque v du vecteur rotation w (Rodrigues)"""
+    a = np.linalg.norm(w, axis=1, keepdims=True); k = w / np.maximum(a, 1e-12); return v * np.cos(a) + np.cross(k, v) * np.sin(a) + k * (k * v).sum(1, keepdims=True) * (1 - np.cos(a))
+
+def noeuds(V, P, x, E):
+    """[x, y, z, dx, dy, dz, ...] en dixièmes de millimètre : un nœud par sommet du maillage. Chaque section du tube suit sa ligne centrale ET
+    tourne avec elle ; déplacée sans tourner, elle s'aplatissait dans les virages et avançait par paliers entre deux nœuds."""
+    _, k = np.unique(np.round(V * 2e4).astype(int), axis=0, return_index=True); V = V[np.sort(k)]
+    if not len(E): D = np.repeat(x - P, len(V), 0)[:len(V)]
+    else:
+        u, v = RG.unit(P[E[:, 1]] - P[E[:, 0]]), RG.unit(x[E[:, 1]] - x[E[:, 0]]); c = np.cross(u, v); n = np.linalg.norm(c, axis=1, keepdims=True); W = c / np.maximum(n, 1e-9) * np.arctan2(n, (u * v).sum(1, keepdims=True))
+        S = np.zeros_like(P); m = np.zeros(len(P))  # rotation par nœud, lissée le long du nerf
+        for j in (0, 1): np.add.at(S, E[:, j], W); np.add.at(m, E[:, j], 1)
+        S /= np.maximum(m, 1)[:, None]
+        for _ in range(3):
+            T = np.zeros_like(S)
+            for j in (0, 1): np.add.at(T, E[:, j], S[E[:, 1 - j]])
+            S = .5 * S + .5 * T / np.maximum(m, 1)[:, None]
+        best = np.full(len(V), 1e9); D = np.zeros_like(V); A = P[E[:, 0]]; B = P[E[:, 1]]; l2 = np.maximum(((B - A) ** 2).sum(1), 1e-12)
+        cand = cKDTree((A + B) / 2).query(V, k=min(12, len(E)))[1].reshape(len(V), -1)
+        for q in cand.T:
+            e = E[q]; t = np.clip(((V - A[q]) * (B[q] - A[q])).sum(1) / l2[q], 0, 1)[:, None]; o = V - (A[q] + t * (B[q] - A[q])); d = np.linalg.norm(o, axis=1); g = d < best - 1e-7
+            N = x[e[:, 0]] + t * (x[e[:, 1]] - x[e[:, 0]]) + tourne(o, S[e[:, 0]] + t * (S[e[:, 1]] - S[e[:, 0]])); D[g] = (N - V)[g]; best[g] = d[g]
+    return [float(z) if z % 1 else int(z) for z in np.round(np.hstack([V, D]) * 1e4, 1).ravel()]
 
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('dossier'); a.add_argument('regions'); a.add_argument('--nerf'); a.add_argument('--tours', type=int, default=80); o = a.parse_args(); sys.stdout.reconfigure(encoding='utf8'); os.makedirs(DEP, exist_ok=True)
+    a = argparse.ArgumentParser(); a.add_argument('dossier'); a.add_argument('regions'); a.add_argument('--nerf'); a.add_argument('--tours', type=int, default=80); o = a.parse_args(); sys.stdout.reconfigure(encoding='utf8'); os.makedirs(DEP, exist_ok=True); reprendre()
     G = Geo(o.dossier); J = RG.charger(o.regions); regs = o.regions.split(','); garde = {}
     seuls = o.nerf.split(';') if o.nerf else list(J)
     bouge = []
@@ -167,7 +196,7 @@ if __name__ == '__main__':
     S = resoudre(G, J, bouge, fixes, tenu, o.tours); sortie = {r: dict(garde.get(r, {})) for r in regs}
     for n in bouge:
         P, x, E = S[G.id(n, 'l')]; m = np.linalg.norm(x - P, axis=1).max() * 1e3; r = J[n]['region']; sortie[r].pop(n, None)
-        if m > .15: sortie[r][n] = noeuds(P, x, E)
+        if m > .15: sortie[r][n] = noeuds(G.m[G.id(n, 'l')][1], P, x, E)
         if m > 12: print('  %s : déplacé de %.0f mm au plus' % (n, m))
     for r in regs: ecrire(os.path.join(DEP, r + '.json'), lambda t: json.dump(sortie[r], open(t, 'w', encoding='utf8'), separators=(',', ':')))
     print(assembler(), 'nerfs dans data/nerfs.json')
