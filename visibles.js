@@ -196,7 +196,7 @@ export function visibles(atlas) {
       const { verts, all } = view,
         pos = new Float32Array(verts.length * 3),
         index = all.slice(),
-        ranges = c.structs.map((s) => c.farRanges.get(s) || [0, 0]);
+        ranges = c.structs.map((s) => view.ranges.get(s) || [0, 0]);
       for (let i = 0, o = 0; i < verts.length; i++) for (let j = 0, v = verts[i] * 3; j < 3; j++) pos[o++] = c.pos[v++];
       worker.postMessage({ pos, index, ranges }, [pos.buffer, index.buffer]);
       held.set(c, { view, version, first: number, known: new Map(c.structs.map((s, k) => [s, ranges[k][1] > ranges[k][0] ? number + k : -1])) });
@@ -305,13 +305,13 @@ export function visibles(atlas) {
   // in several (Back faces, in app.js).
   function parts(c, a, group) {
     const lists = (a.lists ||= new Map()),
-      key = (c.far ? "far" : "near") + (group ? " " + group.start + " " + group.count : ""),
+      key = c.far + (group ? " " + group.start + " " + group.count : ""),
       has = lists.get(c) || {};
     if (has[key]) return has[key];
     const known = held.get(c).known,
       first = group ? group.start : 0,
       stop = group ? group.start + group.count : 1 / 0,
-      w = c.views[+c.far],
+      w = c.views[c.far],
       whole = w.index === w.attr,
       starts = [],
       counts = [];
@@ -331,7 +331,7 @@ export function visibles(atlas) {
     // In the order of the list being drawn (showView): the far view has its own.
     for (const s of c.far ? c.farOrder : c.structs) {
       if (!atlas.shown(s)) continue;
-      const [i0, i1] = c.far ? c.farRanges.get(s) : [s.i0, s.i1],
+      const [i0, i1] = c.far ? w.ranges.get(s) : [s.i0, s.i1],
         from = whole ? i0 : n,
         k = known.get(s);
       // Triangles that no structure claims any more (p3Join) are drawn as app.js draws them.
@@ -350,7 +350,7 @@ export function visibles(atlas) {
     if (!used || cam !== camera) return;
     const c = this.userData.vus,
       all = geometry.drawRange;
-    if (geometry !== c.views[+c.far].geo || !held.has(c) || !opaque(c, material)) return;
+    if (geometry !== c.views[c.far].geo || !held.has(c) || !opaque(c, material)) return;
     const list = parts(c, used, group);
     Object.assign(drawing, { range: all, start: all.start, count: all.count, list });
     all.start = list.starts[0] || 0;
@@ -426,7 +426,7 @@ export function visibles(atlas) {
       } else if (!moving || dt >= 0.3) speed = null;
       last = { now, eye, target, far, moving };
       // Seen whole, a chunk is drawn from afar: few triangles are left to save.
-      if (chunks.every((c) => c.far || !c.mesh.visible)) return;
+      if (!atlas.afar() && chunks.every((c) => c.far || !c.mesh.visible)) return;
       if (!moving) return feed();
       ask(true);
       open = true;

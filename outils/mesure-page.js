@@ -102,8 +102,8 @@
     let triangles = 0, octets = 0;
     for (const c of atlas.CHUNKS) {
       for (const a of [...Object.values(c.geo.attributes), c.geo.index]) octets += a?.array?.byteLength || 0;
-      const far = c.views[1]; // the copy for the view from afar
-      if (far) for (const a of [...Object.values(far.geo.attributes), far.attr]) octets += a.count * a.itemSize * (a.kind || far.all.constructor).BYTES_PER_ELEMENT;
+      for (const far of c.views.slice(1)) // the copies for the views from afar
+        if (far) for (const a of [...Object.values(far.geo.attributes), far.attr]) octets += a.count * a.itemSize * (a.kind || far.all.constructor).BYTES_PER_ELEMENT;
       if (c.mesh.visible && c.mesh.parent?.visible) triangles += Math.min(c.mesh.geometry.drawRange.count, c.mesh.geometry.index.count) / 3;
     }
     return { triangles: Math.round(triangles), octets, ...(performance.memory ? { tasJs: performance.memory.usedJSHeapSize } : {}) };
@@ -809,6 +809,7 @@
     lect: { play: "crossings", at: ["muscles"], pairs: 8 },
     fine: { play: "crossings", at: ["muscles"], pairs: 8 },
     demi: { play: "crossings", at: ["muscles", "beaucoup"], pairs: 8 },
+    vusLoin: { play: "crossings", at: ["beaucoup"], pairs: 8, state: "vusEtat" },
     lisse: { play: "crossings", at: ["muscles", "beaucoup"], pairs: 8 },
     voile: { play: "crossings", at: ["estompe"], pairs: 8 }, // nothing is transparent elsewhere
     vus: { play: "drags", at: ["beaucoup", "masques"], pairs: 3, state: "vusEtat" },

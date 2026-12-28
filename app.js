@@ -443,6 +443,8 @@ var FX = {
     demi: isTouch,
     // A pinch does not wait for raycast trees: the zoom focus tests the triangles itself, after the next frame (see "Zoom focus without trees").
     pince: isTouch,
+    // The structures hidden behind others are left out of the whole body too, not only from near (see visibles.js).
+    vusLoin: isTouch && !isLite,
     // Opening and hiding send less at once: fibre textures one by one (fibDraw), the copies for farMake in pieces and never under a finger,
     // and a hidden structure only re-sends the triangle list from where it changes (showView).
     etale: isTouch,
@@ -780,7 +782,7 @@ var RUN_LEAST = 8000,
       .catch((e) => console.warn("Faces arrière", e)); // everything keeps its back faces
 // The runs of a view of a chunk: groups (materialIndex 1: with back faces), or a boolean if it is all of one kind (true: no back faces).
 function backRuns(c) {
-  let w = c.views[+c.far];
+  let w = c.views[c.far];
   if (w.runs !== undefined && w.runSig === w.sig && w.runIndex === w.index) return w.runs;
   let groups = [],
     at = 0,
@@ -791,7 +793,7 @@ function backRuns(c) {
       return list;
     };
   for (let s of c.far ? c.farOrder : c.structs) {
-    let [a, b] = c.far ? c.farRanges.get(s) : [s.i0, s.i1];
+    let [a, b] = c.far ? w.ranges.get(s) : [s.i0, s.i1];
     if (w.index !== w.attr) {
       if (!isShown(s)) continue;
       b = at + b - a;
@@ -1549,7 +1551,7 @@ function frame(i) {
   cmP.copy(camera.matrixWorld);
   markerPlace();
   labelsPlace();
-  for (let c of chunks) if (c.far) farCopy(c);
+  for (let c of chunks) if (c.far) farCopy(c, c.far);
   aoDraw();
 }
 // The ball of the marked landmark, part of the scene, then the labels over the image (landmark, exam pins), where the camera is now.
@@ -1992,7 +1994,10 @@ function rebuildChunkIndex(i) {
 // dents in the sheets of the abdomen and moved the edges of the tendons, and all of it jumped back into place when the body stopped. From 2.5 pixels only (1.4 m), the
 // body filling the screen was the slowest view: all triangles, 41 ms per image on a Mali-G68 against 25. 1 mm for the bones and muscles of the head: 2 mm
 // opened the seam between the two halves of the lips.
-var FAR_PIXELS = isLite ? 5 : 4,
+// In Détaillée the bones, joints and muscles have a third view, FAR_AGAIN times coarser (3 mm), by the same rule: from 1.4 m on, the whole body. On a
+// Mali-G68, 27 to 22 ms per image. c.far: 0 all the triangles, 1 or 2 the view in force (c.views).
+var FAR_AGAIN = 1.5,
+  FAR_PIXELS = isLite ? 5 : 4,
   FAR_FINE = 0.002,
   FAR_FACE = 0.001,
   FAR_JOBS = 4,
@@ -2020,15 +2025,20 @@ async function farMake() {
   farBusy = true;
   await Promise.race([sheetsRead, new Promise((r) => setTimeout(r, 5000))]); // a network that hangs must not cost the far views
   let running = new Set();
-  while (farAsked.length) {
+  while (farAsked.length || running.size) {
+    if (!farAsked.length) {
+      await Promise.race(running); // a second view that comes asks for the third
+      continue;
+    }
     // Not while a layer is awaited: its files come first, and the copies cost the page a few milliseconds.
     // FX.etale: nor under a finger.
     while (layers.some((l) => l.on && l.state === "loading") || (FX.etale && pointersDown)) await new Promise((r) => setTimeout(r, 50));
     // A few at a time: each one carries a copy of its chunk, and all of them together would take as much memory as the layers.
     while (running.size >= FAR_JOBS) await Promise.race(running);
     let c = farAsked.shift(),
+      level = c.views[1] ? 2 : 1,
       structs = c.structs.slice().sort((a, b) => openSheet(b) - openSheet(a)), // two draws at most, see Back faces
-      msg = { ranges: structs.map((s) => [s.v0, s.v1, s.i0, s.i1]), size: farSize(c), least: FAR_THIN[layers[c.sys].key] ? 0.0015 : 0.001 };
+      msg = { ranges: structs.map((s) => [s.v0, s.v1, s.i0, s.i1]), size: farSize(c) * (level > 1 ? FAR_AGAIN : 1), least: FAR_THIN[layers[c.sys].key] ? 0.0015 : 0.001 };
     // Up to 15 MB to copy for a chunk of the head: one array per task with FX.etale.
     for (let [k, a] of [["pos", c.pos], ["vx", c.vx], ["index", c.all]]) {
       msg[k] = a.slice();
@@ -2038,11 +2048,14 @@ async function farMake() {
       .run("far", msg, { rank: () => 1, transfer: [msg.pos.buffer, msg.vx.buffer, msg.index.buffer] })
       .then(({ out }) => {
         c.farOrder = structs;
-        c.farRanges = new Map(structs.map((s, k) => [s, out.ranges[k]]));
-        c.views[1] = chunkView(farGeometry(), out.index, out.verts);
-        c.views[1].sig = -2; // to be made
-        farCopy(c);
+        let view = chunkView(farGeometry(), out.index, out.verts);
+        view.ranges = new Map(structs.map((s, k) => [s, out.ranges[k]]));
+        view.sig = -2; // to be made
+        c.views[level] = view;
+        farCopy(c, level);
+        if (level > 1) return;
         if (vus) vus.feed();
+        if (!isLite && !FAR_THIN[layers[c.sys].key]) farAsked.push(c); // its third view, after the second of all the others
       })
       .catch((e) => console.warn("Vue de loin", e)) // the chunk keeps all its triangles
       .then(() => running.delete(job));
@@ -2058,13 +2071,13 @@ function farSent() {
 // A graphics context lost (a phone does it to a page in the background) and given back: three.js sends every attribute again, but these have
 // nothing left to send. They are copied again, all of them (frame), and the setting of the fibre textures too.
 canvas.addEventListener("webglcontextrestored", () => {
-  for (let c of chunks) if (c.views[1]) for (let a of Object.values(c.views[1].geo.attributes)) a.from = null;
+  for (let c of chunks) for (let w of c.views.slice(1)) if (w) for (let a of Object.values(w.geo.attributes)) a.from = null;
   fibAni = 0;
   coupeJob = null; // its first slices are lost
   requestRender(); // nothing else asks for an image
 });
-function farCopy(c) {
-  let { geo, verts } = c.views[1],
+function farCopy(c, level) {
+  let { geo, verts } = c.views[level],
     from = c.geo.attributes,
     n = verts.length;
   geo.boundingSphere = c.geo.boundingSphere;
@@ -2087,7 +2100,7 @@ function farCopy(c) {
   }
 }
 function showView(c) {
-  let w = c.views[+c.far];
+  let w = c.views[c.far];
   if (w.sig !== c.sig) {
     w.sig = c.sig;
     w.index = w.attr;
@@ -2101,7 +2114,7 @@ function showView(c) {
         from = -1; // the first element of draw that changes: what comes before is on the card already
       for (let s of c.far ? c.farOrder : c.structs) {
         if (!isShown(s)) continue;
-        let part = c.far ? w.all.subarray(...c.farRanges.get(s)) : w.all.subarray(s.i0, s.i1);
+        let part = c.far ? w.all.subarray(...w.ranges.get(s)) : w.all.subarray(s.i0, s.i1);
         for (let k = 0; from < 0 && k < part.length; k++) if (w.draw[n + k] !== part[k]) from = n + k;
         if (from >= 0) w.draw.set(part, n);
         n += part.length;
@@ -2131,7 +2144,8 @@ function farViews(moving) {
   let reach = (canvas.clientHeight * Lo) / (2 * Math.tan(MathUtils.degToRad(camera.fov) / 2) * FAR_PIXELS);
   for (let c of chunks) {
     let b = c.geo.boundingSphere,
-      far = !!c.views[1] && (farPin ?? (moving && camera.position.distanceTo(b.center) > reach * farSize(c)));
+      away = camera.position.distanceTo(b.center) / (reach * farSize(c)),
+      far = !c.views[1] || !(farPin ?? (moving && away > 1)) ? 0 : c.views[2] && away > FAR_AGAIN ? 2 : 1;
     if (far === c.far) continue;
     c.far = far;
     if (!c.empty) showView(c);
@@ -2183,6 +2197,7 @@ Object.defineProperty(FX, "vus", {
             shown: isShown,
             kept: isSelectedPart,
             thin: (c) => THIN_LAYERS.has(layers[c.sys].key),
+            afar: () => FX.vusLoin,
             busy: () => layers.some((l) => l.state === "loading"),
             idle: () => motion.on || examState.on || explodeU.xpK.value > 0 || renderer.clippingPlanes.length > 0,
           });
@@ -3129,7 +3144,7 @@ function chunkFinish(i, { pos: r, place, vx, full, index: l, ranges, boxes }) {
     structs: i.map((v) => v.st),
     all: l,
     views: [view, null],
-    far: false,
+    far: 0,
     geo: g,
     mesh: p,
     mat: m,
