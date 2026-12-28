@@ -311,7 +311,7 @@
     {"t": "longe", "avec": "Antebrachial fascia", "d": 3, "ou": {"soi": [0.25, 1]}, "src": "A Gray", "txt": "au contact du fascia antébrachial"},
     {"t": "cote", "avec": "Cephalic vein", "k": "med+ant", "cos": 0, "poids": 5, "ou": ["Radius", 0.62, 0.9], "src": "R p.42 / A Gray", "txt": "en dedans et en avant de la veine céphalique"},
     {"t": "passe", "par": {"xyz": [281, 880, 28]}, "d": 8, "ou": {"soi": [0.85, 1]}, "src": "A Gray", "txt": "atteint le bord radial du poignet"}]},
-"Medial antebrachial cutaneous nerve": {
+"Medial antebrachial cutaneous nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [{"a": "Medial cord of brachial plexus", "src": "R p.42"}],
   "regles": [
     {"t": "hors", "avec": "Posterior circumflex humeral vein", "poids": 8, "src": "A Gray", "txt": "à côté de la veine"},
