@@ -1,6 +1,6 @@
 {
  "_": "Cou et tronc. Règles communes aux deux côtés (le correcteur calcule à gauche et reporte en miroir) ; les rapports propres à un côté (arc aortique, artère subclavière, atrium...) sont mesurés à part.",
- "Vagus nerve (X)": {
+ "Vagus nerve (X)": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [
    {
     "par": {
