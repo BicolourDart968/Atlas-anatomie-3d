@@ -110,7 +110,7 @@
     {"t": "longe", "avec": ["Talus", "Navicular bone", "Cuboid bone", "Lateral cuneiform bone", "Calcaneus"], "d": 8, "src": "A Gray", "txt": "contre le tarse"}
   ]
 },
-"Dorsal digital branches of deep fibular nerve": {
+"Dorsal digital branches of deep fibular nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [{"a": "Deep fibular nerve", "src": "S p.326"}],
   "regles": [
     {"t": "hors", "avec": ["Proper plantar digital arteries", "Dorsal digital arteries of foot"], "toutes": true, "poids": 8, "src": "A Gray", "txt": "à côté des vaisseaux digitaux, sans les traverser"},
