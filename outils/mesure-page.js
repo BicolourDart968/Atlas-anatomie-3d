@@ -39,6 +39,7 @@
   const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(run)); } catch {} };
   keep();
   const send = async () => {
+    try { run.resume = summary(); } catch {} // read by --lire even if the run stops here
     keep();
     try { sent = (await fetch("resultats", { method: "POST", body: JSON.stringify(run) })).ok; } catch { sent = false; }
   };
