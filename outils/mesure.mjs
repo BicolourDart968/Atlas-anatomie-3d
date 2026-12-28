@@ -123,5 +123,5 @@ srv.listen(port, "0.0.0.0", () => {
   console.log("À ouvrir sur le téléphone, connecté au même Wi-Fi que ce PC :");
   for (const [name, list] of Object.entries(os.networkInterfaces()))
     for (const a of list) if (a.family === "IPv4" && !a.internal) console.log(`  http://${a.address}:${port}/?mesure#fluide   (${name})`);
-  console.log("À la place de ?mesure : ?mesure=gestes (2 minutes, dont 40 s avec le doigt), ?mesure=essais (chaque réglage, avec et sans).");
+  console.log("À la place de ?mesure : ?mesure=gestes (2 minutes, dont 40 s avec le doigt), ?mesure=essais (chaque réglage, avec et sans), ?mesure=distance (rotation et zoom, du corps entier à de près).");
 });

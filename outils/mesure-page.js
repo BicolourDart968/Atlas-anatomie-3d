@@ -4,6 +4,7 @@
 // what came before, and the step it died in.
 // ?mesure=gestes (about 2 minutes) plays short gestures with real pointer events on the canvas, then asks for 40 seconds with the finger.
 // ?mesure=essais (about 5 minutes) compares each FX switch off and on (see the two blocks « Gestures » and « Switches » below).
+// ?mesure=distance (about 3 minutes) turns and zooms from the whole body to close up, then looks for what holds the slowest distance back.
 // Frames are timed in two ways:
 // - turn(): the camera turns as under a finger, the intervals between frames are kept. That is what is seen, but never faster than the
 //   screen refreshes, so two fast settings look equal;
@@ -11,10 +12,10 @@
 //   longer overlap: for comparing settings with each other, not for a frame rate.
 (function () {
   "use strict";
-  const KEY = "atlas-mesure", mode = new URLSearchParams(location.search).get("mesure"), second = mode === "suite", boots = mode === "demarrage", near = mode === "pres", played = mode === "gestes", tried = mode === "essais";
-  const PART = boots ? "tours" : near ? "pres" : played ? "gestes" : tried ? "essais" : null; // the key of the run that each short mode fills
-  const kindOf = (r) => ["tours", "pres", "gestes", "essais"].find((k) => r?.[k]) || null;
-  let STEPS = boots ? 4 : near ? 6 : played ? 7 : tried ? 40 : 25; // essais: counted again once the switches are known
+  const KEY = "atlas-mesure", mode = new URLSearchParams(location.search).get("mesure"), second = mode === "suite", boots = mode === "demarrage", near = mode === "pres", played = mode === "gestes", tried = mode === "essais", ranged = mode === "distance";
+  const PART = boots ? "tours" : near ? "pres" : played ? "gestes" : tried ? "essais" : ranged ? "distance" : null; // the key of the run that each short mode fills
+  const kindOf = (r) => ["tours", "pres", "gestes", "essais", "distance"].find((k) => r?.[k]) || null;
+  let STEPS = boots ? 4 : near ? 6 : played ? 7 : tried ? 40 : ranged ? 12 : 25; // essais: counted again once the switches are known
   // &leger: one frame per setting in cost(), one pair per switch in ?mesure=essais (too few to conclude), to try the page on a PC. Frames in a row hang the driver of an Intel Iris Xe (lost context, frozen PC).
   const LIGHT = /[?&]leger(&|$)/.test(location.search);
   const ESSAI = (/[?&](essai=[^&]*)/.exec(location.search) || [])[1]; // ?essai=a,b (see index.html): kept across the reloads
@@ -62,7 +63,7 @@
   const panel = document.createElement("div");
   panel.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99;background:#151c24;color:#e8edf2;font:15px/1.4 system-ui,sans-serif;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #3a4754;pointer-events:auto;box-sizing:border-box";
   const say = (text) => {
-    if (!panel.firstChild) panel.innerHTML = '<b></b><div style="height:6px;background:#263240;border-radius:3px;margin:8px 0"><i style="display:block;height:6px;border-radius:3px;background:#5fb3a1"></i></div><small>Environ ' + (tried ? 5 : 2) + ' minutes. Touchez l\'écran de temps en temps pour qu\'il ne s\'éteigne pas, et restez sur cette page.</small>';
+    if (!panel.firstChild) panel.innerHTML = '<b></b><div style="height:6px;background:#263240;border-radius:3px;margin:8px 0"><i style="display:block;height:6px;border-radius:3px;background:#5fb3a1"></i></div><small>Environ ' + (tried ? 5 : ranged ? 3 : 2) + ' minutes. Touchez l\'écran de temps en temps pour qu\'il ne s\'éteigne pas, et restez sur cette page.</small>';
     panel.querySelector("b").textContent = text;
     panel.querySelector("i").style.width = Math.min(100, (run.numero / STEPS) * 100) + "%";
   };
@@ -317,6 +318,124 @@
     whole();
     await step("ouverture des autres couches", async () => { for (const k of ["arteries", "veins", "nervous", "visceral", "joints"]) await open(k); }, true);
     await step("sept couches, de près", async () => (close(), (run.pres.beaucoup = await both())));
+  }
+
+  // ---- Distances. The body fills the screen somewhere between the view from afar and the close view: each has its own savings (fewer triangles, hidden
+  // structures left out), and neither may serve there. Distances are fractions of the one that shows the whole body. Everything as the atlas does by
+  // itself, then the slowest distance again with one thing changed at a time.
+  const NEARER = [1, 0.75, 0.6, 0.47, 0.35, 0.22], CHANGES = {
+    telQuel: ["tel quel"], demiPixels: ["moitié moins de points en largeur et hauteur", { ratio: 0.5 }], loin: ["triangles de la vue de loin", { far: true }], sansOmbres: ["sans ombres", { ao: false }],
+    sansFibres: ["sans les fibres fines", { fine: false }], sansCaches: ["structures cachées dessinées", { vus: false }],
+  };
+  async function rangedRun() {
+    const R = run.distance, all = Math.max(1.08 / Math.tan((atlas.camera.fov * Math.PI) / 360), 0.56 / (Math.tan((atlas.camera.fov * Math.PI) / 360) * atlas.camera.aspect));
+    const at = (f) => view([0, 0.9 + 0.3 * Math.min(1, (1 - f) / 0.5), 0], all * f);
+    const state = () => ({ ...(atlas.fx.vusEtat || {}) });
+    // Triangles of the scene in each image (the shadows and the copy to the canvas have two): the median says what a movement draws.
+    const rd = atlas.renderer, was = rd.render;
+    let counts = [];
+    rd.render = function (...a) { was.apply(this, a); if (this.info.render.triangles > 1000) counts.push(this.info.render.triangles); };
+    const spin = async (ms, skip) => {
+      await idle(); // what the movement before left to the chip must not count here, nor pile up
+      const a = state(), r = await ((counts = []), turn(ms, skip)), b = state();
+      return Object.assign(r, { tris: quant(counts, 0.5), loin: atlas.CHUNKS.filter((c) => c.mesh.visible && c.far).length, zones: atlas.CHUNKS.filter((c) => c.mesh.visible).length, limitees: (b.limited || 0) - (a.limited || 0), entieres: (b.whole || 0) - (a.whole || 0), vus: b.ms ?? null });
+    };
+    // Two fingers that open then close: the distance goes from the whole body to close up and back, with a slow turn.
+    const zoom = (ms) => new Promise((ok) => {
+      const cam = atlas.camera, t = atlas.controls.target, D = [];
+      let t0, last;
+      watch();
+      const tick = (now) => {
+        if (t0 === undefined) t0 = now;
+        else D.push([r1(now - last), r2(cam.position.distanceTo(t))]);
+        last = now;
+        const k = (now - t0) / ms;
+        if (k < 1) {
+          const f = Math.exp(Math.log(0.25) * (0.5 - 0.5 * Math.cos(k * 2 * Math.PI)));
+          t.set(0, 0.9 + 0.3 * Math.min(1, (1 - f) / 0.5), 0);
+          cam.position.set(Math.sin(k) * all * f, t.y, Math.cos(k) * all * f);
+          return requestAnimationFrame(tick);
+        }
+        const d = D.map((x) => x[0]);
+        ok({ parSeconde: r1((1000 * d.length) / sum(d)), p90: quant(d, 0.9), max: quant(d, 1), ouMax: D.reduce((a, b) => (b[0] > a[0] ? b : a))[1], ...frozen(), images: D });
+      };
+      requestAnimationFrame(tick);
+    });
+    async function scene(key, label) {
+      const S = (R[key] = { distances: [], zoom: [], causes: {} });
+      await step(`${label} : rotation, du corps entier à de près`, async () => {
+        S.distances.length = 0;
+        for (const f of NEARER) {
+          at(f);
+          await sleep(500);
+          S.distances.push({ part: f, metres: r2(all * f), ...(await spin(LIGHT ? 1200 : 2800, LIGHT ? 400 : 900)) });
+        }
+      });
+      await step(`${label} : zoom`, async () => { S.zoom = [];
+        for (let k = 0; k < 2; k++) {
+          await idle();
+          await sleep(500);
+          S.zoom.push(await zoom(3500));
+        }
+        await idle();
+      });
+      const worst = S.distances.reduce((a, b) => (b.parSeconde < a.parSeconde ? b : a), { parSeconde: 1e9 });
+      await step(`${label} : ce qui freine`, async () => {
+        S.pire = worst.part;
+        const names = Object.keys(CHANGES).filter((n) => n !== "sansCaches" || atlas.fx.vus);
+        for (const n of names) S.causes[n] = { tours: [], cout: [], page: [] };
+        // There and back: a phone that warms up slows every change alike. The time without the cap of the screen is taken on one frame, after a rest.
+        for (const n of LIGHT ? names : [...names, ...[...names].reverse()]) {
+          const { ratio, ...fx } = CHANGES[n][1] || {}, r = atlas.renderer, ratio0 = r.getPixelRatio(), old = Object.fromEntries(Object.keys(fx).map((k) => [k, atlas.fx[k]]));
+          at(worst.part);
+          atlas.fx.pin = 0;
+          Object.assign(atlas.fx, fx);
+          if (ratio) r.setPixelRatio(ratio0 * ratio);
+          try {
+            await sleep(250);
+            const v = await spin(1900, 600);
+            S.causes[n].tours.push(v.parSeconde);
+            S.causes[n].tris = v.tris;
+            await idle(); // the chip may be many images behind: frames drawn on top of that hang the driver of an Intel chip
+            await sleep(150);
+            atlas.fx.mot = true;
+            const c = cost(1);
+            await idle();
+            S.causes[n].cout.push(r1(c.total[0]));
+            S.causes[n].page.push(r1(c.page[0]));
+          } finally {
+            Object.assign(atlas.fx, old, { mot: null, pin: null });
+            if (ratio) r.setPixelRatio(ratio0);
+          }
+        }
+      });
+    }
+    // The layers one after the other, turned where the body fills the screen: what each one adds. Then the two full scenes.
+    R.ajouts = [];
+    const add = (key, label) => step(`${label}, en plein écran`, async () => {
+      if (key) { whole(); await open(key); await far(); await sleep(600); }
+      at(0.6);
+      await sleep(500);
+      const v = await spin(LIGHT ? 1200 : 2800, LIGHT ? 400 : 900);
+      R.ajouts.push({ label, ...v });
+    }, true);
+    await add(null, "squelette");
+    await add("muscular", "+ muscles");
+    await scene("muscles", "os et muscles");
+    await add("nervous", "+ nerfs et cerveau");
+    await add("veins", "+ veines");
+    await scene("beaucoup", "os, muscles, nerfs et veines");
+    rd.render = was;
+  }
+  function summaryRange(put, num) {
+    for (const a of run.distance?.ajouts || []) put(`En plein écran, ${a.label}`, `${num(a.parSeconde)} images/s · p90 ${num(a.p90)} ms · netteté ${Math.round(a.echelle * 100)} % · ${num(r2(a.tris / 1e6))} M triangles`);
+    for (const [k, n] of [["muscles", "Os et muscles"], ["beaucoup", "Os, muscles, nerfs et veines"]]) {
+      const S = run.distance?.[k];
+      if (!S) continue;
+      for (const d of S.distances) put(`${n}, à ${num(d.metres)} m (${Math.round(d.part * 100)} %)`, `${num(d.parSeconde)} images/s · p90 ${num(d.p90)} ms · pire ${num(d.max)} · netteté ${Math.round(d.echelle * 100)} % · ${num(r2(d.tris / 1e6))} M triangles · ${d.loin}/${d.zones} zones simplifiées · cachées retirées ${d.limitees} images sur ${d.limitees + d.entieres}`);
+      S.zoom.forEach((z, i) => put(`${n}, zoom ${i + 1}`, `${num(z.parSeconde)} images/s · p90 ${num(z.p90)} ms · plus long trou ${num(z.max)} ms à ${num(z.ouMax)} m`));
+      for (const [c, v] of Object.entries(S.causes)) if (v.tours.length) put(`${n}, à ${Math.round(S.pire * 100)} %, ${CHANGES[c][0]}`, `${v.tours.map(num).join(" et ")} images/s · une image seule ${v.cout.map(num).join(" et ")} ms (dont page ${v.page.map(num).join(" et ")}) · ${num(r2(v.tris / 1e6))} M triangles`);
+    }
   }
 
   async function starts() {
@@ -967,6 +1086,7 @@
     }
     summaryGestures(put, num);
     summaryTrials(put, num);
+    summaryRange(put, num);
     const w = Object.values(run.couches).at(-1);
     put("Géométrie en mémoire", w?.octets && Math.round(w.octets / 1e6) + " Mo");
     put("Contextes WebGL perdus", run.contextesPerdus.length ? run.contextesPerdus.join(", ") : "aucun");
@@ -979,7 +1099,7 @@
     run.etape = "fini";
     run.resume = summary();
     await send();
-    history.replaceState(null, "", location.pathname + "?mesure" + (boots ? "=demarrage" : near ? "=pres" : played || tried ? "=" + mode : "") + KEPT + location.hash);
+    history.replaceState(null, "", location.pathname + "?mesure" + (boots ? "=demarrage" : near ? "=pres" : played || tried || ranged ? "=" + mode : "") + KEPT + location.hash);
     panel.style.top = "0";
     panel.style.overflow = "auto";
     panel.innerHTML = '<h2 style="font-size:20px;margin:8px 0"></h2><p></p><p><button data-a="copy">Copier les résultats</button> <button data-a="again">Recommencer</button></p><table style="border-collapse:collapse;width:100%;font-size:14px"></table>';
@@ -1021,7 +1141,7 @@
       run.interruption = run.etape;
       flow(0);
     } else {
-      try { await (boots ? starts() : near || played || tried ? (await step("démarrage", startup, true), await step("appareil", device), await (near ? closeUp() : played ? playedRun() : triedRun())) : second ? then() : first()); } catch (e) { run.erreurs.push(`${run.etape} : ${e.message}`); }
+      try { await (boots ? starts() : near || played || tried || ranged ? (await step("démarrage", startup, true), await step("appareil", device), await (near ? closeUp() : played ? playedRun() : ranged ? rangedRun() : triedRun())) : second ? then() : first()); } catch (e) { run.erreurs.push(`${run.etape} : ${e.message}`); }
     }
     await finish();
   });
