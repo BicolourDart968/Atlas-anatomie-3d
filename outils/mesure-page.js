@@ -729,7 +729,7 @@
     },
     // For a switch that needs time to start: one drag for each value, once it is ready.
     async drags({ s, put, place, got }) {
-      const state = () => JSON.stringify(atlas.fx[s.state] ?? null);
+      const figures = () => Object.fromEntries(Object.entries(atlas.fx[s.state] ?? {}).filter(([, x]) => typeof x === "number")), state = () => JSON.stringify(figures());
       for (const v of order(s.pairs)) {
         put(v);
         const was = state();
@@ -737,10 +737,10 @@
         atlas.fx.pin = s.pin ?? 0;
         if (v === "avec") for (const t0 = performance.now(); performance.now() - t0 < (s.state in atlas.fx ? 3000 : 1500) && (!(s.state in atlas.fx) || state() === was); ) await sleep(50);
         await sleep(100);
-        const log = record(), before = { ...atlas.fx[s.state] };
+        const log = record(), before = figures();
         let marks;
         try { marks = await swing([v, v, v], () => {}); } finally { log.stop(); }
-        got[v].push({ ...stretch(log, marks[0] + SETTLE, marks.at(-1)), etat: [before, { ...atlas.fx[s.state] }] });
+        got[v].push({ ...stretch(log, marks[0] + SETTLE, marks.at(-1)), etat: [before, figures()] });
         if (s.free) continue;
         const two = [await price(place, -0.3), await price(place, 0.3)];
         (got.cout ??= { sans: [], avec: [] })[v].push({ cout: r1((two[0].cout + two[1].cout) / 2) });
