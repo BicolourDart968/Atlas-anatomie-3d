@@ -15,7 +15,7 @@
   const PART = boots ? "tours" : near ? "pres" : played ? "gestes" : tried ? "essais" : null; // the key of the run that each short mode fills
   const kindOf = (r) => ["tours", "pres", "gestes", "essais"].find((k) => r?.[k]) || null;
   let STEPS = boots ? 4 : near ? 6 : played ? 7 : tried ? 40 : 25; // essais: counted again once the switches are known
-  // &leger: one frame per setting in cost(), to try the page on a PC. Frames in a row hang the driver of an Intel Iris Xe (lost context, frozen PC).
+  // &leger: one frame per setting in cost(), two pairs per switch in ?mesure=essais (too few to conclude), to try the page on a PC. Frames in a row hang the driver of an Intel Iris Xe (lost context, frozen PC).
   const LIGHT = /[?&]leger(&|$)/.test(location.search);
   const ESSAI = (/[?&](essai=[^&]*)/.exec(location.search) || [])[1]; // ?essai=a,b (see index.html): kept across the reloads
   const ONLY = (/[?&](seulement=[^&]*)/.exec(location.search) || [])[1]; // ?mesure=essais&seulement=vus,envers: these switches only
@@ -442,9 +442,9 @@
     return [...marks, g.up];
   }
   // Moves, rests without lifting, moves again.
-  const rest = (ms = 3000) => {
+  const rest = (ms = 3000, dir = 1) => {
     const { w, x, y } = spot();
-    return touch(ms, (k) => [[x + w * 0.2 * (k < 0.1 ? k / 0.1 : k < 0.9 ? 1 : 1 + (k - 0.9) / 0.1), y]], "pose"); // 2.4 s still: longer than the inertia
+    return touch(ms, (k) => [[x + dir * w * 0.2 * (k < 0.1 ? k / 0.1 : k < 0.9 ? 1 : 1 + (k - 0.9) / 0.1), y]], "pose"); // 2.4 s still: longer than the inertia
   };
   const pinch = (out) => {
     const { w, x, y } = spot();
@@ -553,6 +553,12 @@
     for (const t0 = performance.now(); !atlas.controls.enabled && performance.now() - t0 < 2000; ) await raf(); // a flight would take the view away
     place();
     await atRest();
+  };
+  // The same for a run that begins where the one before ended, on its still image (stillDone).
+  const again = async () => {
+    atlas.fx.pin = 0;
+    atlas.fx.pin = null;
+    await sleep(200);
   };
   // The view stands still and its still image is on the screen, whole (fx.pret: see fx.coupe).
   async function atRest() {
@@ -672,7 +678,7 @@
     vus: { play: "drags", at: ["beaucoup", "masques"], pairs: 3, state: "vusEtat" },
     entre: { play: "drags", at: ["beaucoup"], pairs: 3, pin: 1, state: "entreS", free: true }, // free: its images cannot be priced one by one
   };
-  const order = (pairs) => [...Array(LIGHT ? Math.min(3, pairs) : pairs).keys()].flatMap((k) => (k % 2 ? ["avec", "sans"] : ["sans", "avec"]));
+  const order = (pairs) => [...Array(LIGHT ? 2 : pairs).keys()].flatMap((k) => (k % 2 ? ["avec", "sans"] : ["sans", "avec"]));
   // Images in motion between two moments of a long drag. msImage: time per image shown; dessins: draws of the scene, fewer with fx.entre.
   function stretch(log, a, b) {
     const T = log.ticks.filter((t) => t >= a && t <= b), gaps = moves(log, a, b), D = log.draws.filter((d) => d.mot && d.t >= T[0] && d.t <= T.at(-1));
@@ -705,11 +711,11 @@
     try {
       for (const v of ["avec", "sans"]) {
         put(v);
-        await fresh(place);
+        if (v === "avec" || s.play === "drags" || s.play === "crossings" || s.play === "taps") await fresh(place);
         if (s.play === "drags" && v === "avec") await sleep(1500);
         if (s.play === "taps") await tap(place, 1300, 0, v === "avec" ? 0 : 0.12);
         else if (s.play === "drags" || s.play === "crossings") atlas.fx.pin = s.pin ?? 0, await swing([v], () => {});
-        else await swipe(1), await stillDone();
+        else await swipe(v === "avec" ? 1 : -1), await stillDone();
       }
     } finally {
       log.stop();
@@ -748,16 +754,16 @@
       }
     },
     // A swipe from a still image, until the next one.
-    async release({ s, put, place, got }) {
-      for (const v of order(s.pairs)) put(v), await fresh(place), got[v].push(await session(async () => { await swipe(1); await stillDone(); }, { tail: 50 }));
+    async release({ s, put, got }) {
+      for (const [k, v] of order(s.pairs).entries()) put(v), await again(), got[v].push(await session(async () => { await swipe(k % 2 ? -1 : 1); await stillDone(); }, { tail: 50 }));
     },
     // From a still image: the finger moves, rests, moves, leaves; then the still image.
-    async rest({ s, put, place, got }) {
-      for (const v of order(s.pairs)) put(v), await fresh(place), got[v].push(await session(async () => { await rest(atlas.fx.colle ? 2200 : 3000); await stillDone(); }, { tail: 50 }));
+    async rest({ s, put, got }) {
+      for (const [k, v] of order(s.pairs).entries()) put(v), await again(), got[v].push(await session(async () => { await rest(atlas.fx.colle ? 2200 : 3000, k % 2 ? -1 : 1); await stillDone(); }, { tail: 50 }));
     },
     // A swipe, the finger back on the still image as it is drawn, then the next still image to its end.
-    async back({ s, put, place, got }) {
-      for (const v of order(s.pairs)) put(v), await fresh(place), got[v].push(await session(async () => { await swipe(1); await stillAsked(); await swipe(-1, true); await stillDone(); }, { tail: 50 }));
+    async back({ s, put, got }) {
+      for (const v of order(s.pairs)) put(v), await again(), got[v].push(await session(async () => { await swipe(1); await stillAsked(); await swipe(-1, true); await stillDone(); }, { tail: 50 }));
     },
     // The first flight to a structure is the one that stumbles, so each tap takes a new one: the left and the right one of the same muscle make a pair.
     async taps({ s, put, place, got }) {
