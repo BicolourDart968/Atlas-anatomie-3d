@@ -785,10 +785,11 @@ function backRuns(c) {
       if (!isShown(s)) continue;
       b = at + b - a;
       a = at;
-      at = b;
-    }
+    } else if (a > at) add(groups, at, a - at, 1); // triangles that no structure claims any more (p3Join): drawn, as in a still frame
+    at = Math.max(at, b);
     if (b > a) add(groups, a, b - a, openSheet(s));
   }
+  if (w.index === w.attr && w.all.length > at) add(groups, at, w.all.length - at, 1);
   if (groups.length > 2) {
     let kept = [];
     for (let g of groups) add(kept, g.start, g.count, g.count < RUN_LEAST * 3 ? 1 : g.materialIndex);
