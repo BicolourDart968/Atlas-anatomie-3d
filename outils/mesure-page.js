@@ -334,15 +334,40 @@
   }
 
   // ---- Gestures: real pointer events on the canvas, so that the controls, the damping, the adaptive resolution and the still frame run as
-  // under a finger. While recording, every screen refresh (ticks) and every draw of the scene (draws) is kept.
+  // under a finger. While recording are kept: every screen refresh (ticks), every draw of the scene (draws), and every image sent to the
+  // screen (shown: t, and tick, the refresh it belongs to).
+  // done, for the images that count (the first one of a gesture, the still ones): when the graphics chip has finished it. A fence is asked for
+  // once the page has sent the whole image, and looked at by a timer, so to within 4 ms, and nothing waits for it.
   const canvas = () => document.querySelector("#view");
+  const scene = () => { let o = atlas.CHUNKS[0].mesh; while (o.parent) o = o.parent; return o; }; // shaderWarm draws another one, empty
   let rec = null, finger = 100;
+  function chipDone(s) {
+    const g = gl(), sync = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0), t0 = performance.now();
+    if (!sync) return;
+    g.flush();
+    const look = () => {
+      if (g.isContextLost()) return;
+      if (g.getSyncParameter(sync, g.SYNC_STATUS) === g.SIGNALED) s.done = performance.now();
+      else if (performance.now() - t0 < 2000) return setTimeout(look, 1);
+      g.deleteSync(sync);
+    };
+    look();
+  }
   function record() {
-    const r = atlas.renderer, render = r.render, log = { ticks: [], draws: [], gestures: [], on: true };
-    r.render = function (scene, camera) {
-      const out = render.apply(this, arguments);
-      if (scene.isScene && camera === atlas.camera)
-        log.draws.push({ t: performance.now(), mot: atlas.fx.st[1], tri: r.info.render.triangles, p: camera.position.clone(), az: atlas.controls.getAzimuthalAngle() });
+    const r = atlas.renderer, render = r.render, top = scene(), log = { ticks: [], draws: [], shown: [], gestures: [], wait: null, on: true };
+    r.render = function (what) {
+      const out = render.apply(this, arguments), t = performance.now(), mot = atlas.fx.st[1];
+      if (what === top) log.draws.push({ t, mot, tri: r.info.render.triangles, p: atlas.camera.position.clone(), az: atlas.controls.getAzimuthalAngle() });
+      if (r.getRenderTarget() === null) {
+        let s = log.shown.at(-1);
+        if (s?.tick === log.ticks.length) Object.assign(s, { t, mot }); // the same image, in several passes
+        else {
+          log.shown.push((s = { t, mot, tick: log.ticks.length }));
+          if (log.wait || !mot) queueMicrotask(() => chipDone(s));
+          if (log.wait) log.wait.seen = s;
+          log.wait = null;
+        }
+      }
       return out;
     };
     (function tick() {
@@ -378,7 +403,7 @@
         const next = at(k);
         next.forEach((xy, n) => {
           if (xy[0] === last[n][0] && xy[1] === last[n][1]) return;
-          g.move ??= performance.now();
+          if (g.move == null) (g.move = performance.now()), (rec.wait = g);
           point("pointermove", ids[n], xy, n === 0);
         });
         last = next;
@@ -386,7 +411,7 @@
     } finally {
       ids.forEach((id, n) => point("pointerup", id, last[n], n === 0));
       g.up = performance.now();
-      g.move ??= g.up; // a tap: the image answers the finger lifted
+      if (g.move == null) (g.move = g.up), (rec.wait = g); // a tap: the image answers the finger lifted
       Object.assign(g, { az, pos, azUp: atlas.controls.getAzimuthalAngle() });
       rec.gestures.push(g);
     }
@@ -432,13 +457,12 @@
   // The figures of a recording. gesture: what its own events give; frames: the intervals between refreshes from start to end.
   function analyse(log) {
     const G = log.gestures, D = log.draws, T = log.ticks, period = run.appareil?.periode || 16.7;
-    const first = [], held = [], after = [], stillGap = [], open = [], rest = [], done = [], jump = [], gaps = [];
+    const first = [], sentAt = [], held = [], after = [], stillGap = [], open = [], rest = [], done = [], jump = [], gaps = [];
     for (let k = 1; k < T.length; k++) gaps.push(r1(T[k] - T[k - 1]));
     const longest = (a, b) => Math.max(0, ...T.slice(1).map((t, k) => (t > a && T[k] < b ? t - T[k] : 0)));
     G.forEach((g, n) => {
       const next = G[n + 1]?.down ?? Infinity;
-      const d = D.find((x) => x.t >= g.move && x.t < next);
-      if (d) first.push((T.find((t) => t > d.t) ?? d.t) - g.move);
+      if (g.seen) first.push((g.seen.done ?? g.seen.t) - g.move), sentAt.push(g.seen.t - g.move);
       held.push(D.filter((x) => !x.mot && x.t > g.down + 5 && x.t < g.up).length);
       // the still frame: the first one after the last moving one (a tap draws the selection before the flight)
       const win = g.kind === "toucher" ? g.until : next, moved = D.filter((x) => x.mot && x.t > g.up && x.t < win).at(-1)?.t ?? g.up;
@@ -457,7 +481,7 @@
     });
     return {
       gestes: G.length,
-      premiere: quant(first, 0.5), premierePire: quant(first, 1),
+      premiere: quant(first, 0.5), premierePire: quant(first, 1), premiereEnvoyee: quant(sentAt, 0.5), // finished by the graphics chip; sent by the page
       ecartMax: quant(gaps, 1), p90: quant(gaps, 0.9), lentes: gaps.length ? Math.round((100 * gaps.filter((x) => x > period * 1.5).length) / gaps.length) : null,
       fixeSousLeDoigt: sum(held),
       fixeApres: quant(after, 0.5), fixeTrou: quant(stillGap, 0.5),
@@ -533,9 +557,10 @@
       if (e.type === "pointerdown") live.set(e.pointerId, { kind: live.size ? "pince" : "glisse", down: t, x: e.clientX, y: e.clientY, az, pos: atlas.camera.position.clone() });
       const g = live.get(e.pointerId);
       if (!g) return;
-      if (e.type === "pointermove" && g.move == null && Math.hypot(e.clientX - g.x, e.clientY - g.y) > 3) g.move = t;
+      if (e.type === "pointermove" && g.move == null && Math.hypot(e.clientX - g.x, e.clientY - g.y) > 3) (g.move = t), (log.wait = g);
       if (e.type === "pointerup" || e.type === "pointercancel") {
         live.delete(e.pointerId);
+        if (g.move == null) log.wait = g;
         log.gestures.push(Object.assign(g, { up: t, azUp: az, move: g.move ?? t }));
       }
     };
