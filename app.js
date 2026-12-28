@@ -1003,8 +1003,10 @@ async function coupeRun(job) {
       return;
     }
     let now = performance.now();
-    if (now - (pointersDown ? (job.down ??= now) : job.slices.length ? job.t0 : now) > (pointersDown ? COUPE_HELD : COUPE_LIMIT)) return coupeWhole(job);
+    if (!pointersDown && job.slices.length && now - job.t0 > COUPE_LIMIT) return coupeWhole(job);
     if (pointersDown) {
+      job.down ??= now;
+      if (now - job.down > COUPE_HELD) return coupeWhole(job);
       if (job.slices.length) coupeDrops++;
       job.slices = []; // from the start, once the finger is up
       job.held = now;
