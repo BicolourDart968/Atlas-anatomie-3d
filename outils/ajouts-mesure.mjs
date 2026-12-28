@@ -7,6 +7,7 @@
 // Contrôles, champ "mesure" de l'ajout : bouts (chaque extrémité touche la structure où elle s'attache), dans (part de la ligne centrale à
 // l'intérieur d'une structure non déclarée dans traverse), rapports (distance, côté), continuité (chaque forme tient à une autre), angles.
 // Code de sortie 1 s'il reste une ERREUR. « note » = à regarder, sans échec.
+import fs from "node:fs";
 import { sideShapes, line, middle } from "../ajouts.js";
 import { charger, regions, options, trouver, autour, vers, mm } from "./ajouts-geo.mjs";
 
@@ -16,6 +17,8 @@ const PLEINS = ["muscular", "skeletal", "arteries", "veins", "nervous", "heart",
 // Enveloppes et espaces : un point « dedans » ne traverse rien.
 const ENVELOPPE = /^(Pleura|Platysma|Peritoneum)|bursa|sheath/i;
 const BOUT = 1, PART = 3, ANGLE = 45, PAS = 1;
+const lu = (f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8"), tubes = lu("calculs.js");
+const REPRIS = new Set([...Object.keys(JSON.parse(lu("data/nerfs.json"))), ...[...tubes.slice(tubes.indexOf("var P3_NERFS = {")).split(/\n\};/)[0].matchAll(/^  "?([^":\n]+)"?: \{/gm)].map((m) => m[1])]);
 const COTES = { ant: [0, 0, 1], post: [0, 0, -1], sup: [0, 1, 0], inf: [0, -1, 0] };
 const sub = (a, b) => a.map((v, k) => v - b[k]), len = (a) => Math.hypot(...a), pt = (p) => p.map((v) => v.toFixed(1)).join(", ");
 
@@ -27,6 +30,8 @@ function controle(X, a, side, qualite, o) {
   const M = { ...a.mesure, ...(side === 2 && a.droite?.mesure) }, F = sideShapes(a, side), G = X.G;
   const S = (id) => trouver(X, nomme(id, side), cote), S_ = (ids) => [].concat(ids).map(S), maille = (L) => ({ parts: L.flatMap((s) => G.mesh(s.id).parts) });
   const moi = X.parId.get(a.id + ["", ".l", ".r"][side]);
+  // Nerf déplacé ou redessiné par outils/nerfs : la ligne lue ici (la source) n'est plus celle qui s'affiche, outils/nerfs/audit.py la juge.
+  if (REPRIS.has(a.id) || REPRIS.has(`${a.id}.${cote}`)) return ["note   tracé repris par outils/nerfs : voir outils/nerfs/audit.py"];
   // Distance (mm) d'un point (mm) à des structures : { d, q (mm), dans }.
   const loin = (m, p) => {
     const w = p.map((v) => v / 1e3), n = G.near(m, w);
