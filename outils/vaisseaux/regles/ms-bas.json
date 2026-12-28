@@ -1,0 +1,471 @@
+{
+"_": "Avant-bras et main. Sources : R p. et S p. = numéro de la page du fichier du cours (Renard, synthèse), A = anatomie classique. `libre` : nerfs dont la position est en cours de reprise ailleurs ; le vaisseau n'est pas dévié pour eux, l'audit compte quand même les contacts.",
+"(Ulnar recurrent artery)": {
+  "origine": [{"a": "Ulnar artery", "pres": {"xyz": [227, 1057, -22]}, "src": "R p.29"}, {"a": "Superior ulnar collateral artery", "src": "R p.28"}],
+  "mineur": true,
+  "calibre": 1.4,
+  "regles": [
+    {"t": "sous", "avec": "Humero-ulnar head of flexor digitorum superficialis", "k": "ant", "d": 30, "ou": {"soi": [0.25, 0.8]}, "src": "A Gray", "txt": "remonte sous le fléchisseur superficiel des doigts"},
+    {"t": "passe", "d": 2, "par": {"xyz": [221.5, 1057, -22.6]}, "poids": 20, "src": "S p.579", "txt": "entre fléchisseurs superficiel et profond, vers l'arrière de l'épicondyle médial avec le nerf ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [214, 1060, -27.4]}, "poids": 20, "src": "S p.579", "txt": "entre fléchisseurs superficiel et profond, vers l'arrière de l'épicondyle médial avec le nerf ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [207.5, 1063, -31.2]}, "poids": 20, "src": "S p.579", "txt": "entre fléchisseurs superficiel et profond, vers l'arrière de l'épicondyle médial avec le nerf ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [201, 1066, -33]}, "poids": 20, "src": "S p.579", "txt": "entre fléchisseurs superficiel et profond, vers l'arrière de l'épicondyle médial avec le nerf ulnaire"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Anterior interosseous artery": {
+  "origine": [{"a": "Common interosseous artery", "src": "R p.29"}, {"a": "Posterior interosseous artery", "pres": {"xyz": [250, 914, -2]}, "src": "S p.593"}],
+  "fin": [{"a": ["Palmar carpal branch of radial artery", "Pronator quadratus"], "src": "R p.29"}],
+  "calibre": [1.6, 1.5, 1.3, 1.1],
+  "regles": [
+    {"t": "cote", "avec": "Interosseous membrane of forearm", "k": "ant", "d": 4, "cos": 0.4, "ou": ["Radius", 0.25, 0.9], "src": "R p.29", "txt": "en avant de la membrane interosseuse"},
+    {"t": "entre", "avec": [["Flexor digitorum profundus"], ["Flexor pollicis longus", "Interosseous membrane of forearm", "Radius"]], "d": 9, "ou": ["Radius", 0.35, 0.6], "src": "A Gray", "txt": "entre le fléchisseur profond des doigts et le long fléchisseur du pouce"},
+    {"t": "sous", "avec": "Pronator quadratus", "k": "ant", "ou": ["Radius", 0.77, 0.9], "src": "S p.593", "txt": "passe derrière le carré pronateur"},
+    {"t": "passe", "d": 2, "par": {"xyz": [241.6, 1000, -14.6]}, "poids": 30, "src": "A Gray", "txt": "sur la membrane, dans la fente entre fléchisseur profond et long fléchisseur du pouce"},
+    {"t": "passe", "d": 2, "par": {"xyz": [247.6, 985, -11.8]}, "poids": 30, "src": "A Gray", "txt": "sur la membrane, dans la fente entre fléchisseur profond et long fléchisseur du pouce"},
+    {"t": "passe", "d": 2, "par": {"xyz": [250.2, 970, -7.6]}, "poids": 30, "src": "A Gray", "txt": "sur la membrane, dans la fente entre fléchisseur profond et long fléchisseur du pouce"},
+    {"t": "passe", "d": 2, "par": {"xyz": [251.8, 950, -4]}, "poids": 30, "src": "A Gray", "txt": "sur la membrane, dans la fente entre fléchisseur profond et long fléchisseur du pouce"},
+    {"t": "passe", "d": 2, "par": {"xyz": [250.4, 930, 1]}, "poids": 30, "src": "A Gray", "txt": "sur la membrane, dans la fente entre fléchisseur profond et long fléchisseur du pouce"},
+    {"t": "passe", "d": 3, "par": {"xyz": [250.8, 919, -2]}, "poids": 20, "toutes": true, "src": "S p.593", "txt": "sa branche perforante traverse la membrane et rejoint l'interosseuse postérieure"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Common interosseous artery": {
+  "origine": [{"a": "Ulnar artery", "src": "R p.29"}],
+  "fin": [{"a": ["Anterior interosseous artery", "Posterior interosseous artery"], "src": "R p.29"}],
+  "mineur": true,
+  "calibre": 2,
+  "detache": ["Posterior interosseous artery", "Anterior interosseous artery", "Recurrent interosseous artery"],
+  "regles": [
+    {"t": "cote", "avec": "Radius", "k": "med+ant", "d": 8, "cos": 0.4, "src": "A Gray", "txt": "naît en dedans du radius, sous sa tubérosité"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Common palmar digital arteries": {
+  "origine": [{"a": "Superficial palmar arch", "src": "R p.32"}],
+  "mineur": true,
+  "calibre": 1.5,
+  "regles": [
+    {"t": "cote", "avec": ["Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"], "k": "ant", "d": 20, "cos": 0.2, "toutes": true, "src": "S p.603", "txt": "en avant des métacarpiens et des lombricaux"},
+    {"t": "passe", "d": 2, "par": {"xyz": [249.8, 801, 42.8]}, "poids": 20, "toutes": true, "src": "S p.603", "txt": "sous l'aponévrose palmaire, entre les tendons des quatrième et cinquième doigts"},
+    {"t": "passe", "d": 2, "par": {"xyz": [247.8, 791, 46]}, "poids": 20, "toutes": true, "src": "S p.603", "txt": "sous l'aponévrose palmaire, entre les tendons des quatrième et cinquième doigts"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Deep palmar arch": {
+  "origine": [{"a": "Radial artery", "src": "R p.28"}, {"a": "Superficial palmar arch", "pres": {"xyz": [255.5, 855, 28]}, "src": "S p.606"}],
+  "calibre": [2.1, 1.8, 1.6, 1.3],
+  "pli": 85,
+  "traverse": ["Opponens digiti minimi muscle of hand", "Flexor digiti minimi of hand", "Abductor digiti minimi of hand", "Oblique head of adductor pollicis", "Dorsal interossei muscles of hand"],
+  "regles": [
+    {"t": "entre", "avec": [["First metacarpal bone", "Trapezium bone"], ["Second metacarpal bone", "Trapezoid bone"]], "d": 9, "ou": {"soi": [0.06, 0.2]}, "src": "S p.606", "txt": "plonge entre les bases des deux premiers métacarpiens (chefs du premier interosseux dorsal)"},
+    {"t": "cote", "avec": "Flexor digitorum profundus", "k": "post", "d": 9, "cos": 0.3, "ou": {"soi": [0.35, 0.65]}, "src": "S p.600", "txt": "en arrière des tendons fléchisseurs"},
+    {"t": "cote", "avec": ["Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"], "k": "ant", "d": 6, "cos": 0.4, "ou": {"soi": [0.25, 0.68]}, "src": "S p.607", "txt": "en avant des bases des métacarpiens"},
+    {"t": "passe", "d": 2, "par": {"xyz": [288.4, 840.5, 18.6]}, "poids": 25, "ou": {"soi": [0.028, 0.128]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [288, 836.5, 23]}, "poids": 25, "ou": {"soi": [0.11, 0.21]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [284.5, 835.5, 27]}, "poids": 25, "ou": {"soi": [0.183, 0.283]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [279, 835.4, 29.6]}, "poids": 25, "ou": {"soi": [0.267, 0.367]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [273, 834.6, 30.2]}, "poids": 25, "ou": {"soi": [0.35, 0.45]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [266.5, 832, 28.8]}, "poids": 25, "ou": {"soi": [0.447, 0.547]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [260.5, 829.5, 28.2]}, "poids": 25, "ou": {"soi": [0.536, 0.636]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [255, 828.7, 29]}, "poids": 25, "ou": {"soi": [0.613, 0.713]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [250.8, 831.5, 31]}, "poids": 25, "ou": {"soi": [0.687, 0.787]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [249, 838, 32]}, "poids": 25, "ou": {"soi": [0.78, 0.88]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [249.2, 845, 33.4]}, "poids": 25, "ou": {"soi": [0.878, 0.978]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Deep venous palmar arch": {
+  "origine": [{"a": "Ulnar veins", "src": "A Gray"}, {"a": "Radial veins", "src": "A Gray"}],
+  "calibre": 1.4,
+  "pli": 85,
+  "traverse": ["Opponens digiti minimi muscle of hand", "Flexor digiti minimi of hand", "Abductor digiti minimi of hand", "Oblique head of adductor pollicis", "Dorsal interossei muscles of hand"],
+  "regles": [
+    {"t": "longe", "avec": ["Deep palmar arch", "Radial artery"], "d": 5, "min": 0.85, "src": "S p.611", "txt": "accompagne l'arcade artérielle profonde et la fin de l'artère radiale"},
+    {"t": "cote", "avec": ["Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"], "k": "ant", "d": 7, "cos": 0.3, "ou": {"soi": [0.35, 0.7]}, "src": "S p.607", "txt": "en avant des métacarpiens"},
+    {"t": "passe", "d": 2, "par": {"xyz": [274, 831.5, 30]}, "poids": 20, "src": "A Gray", "txt": "juste au-delà de l'arcade artérielle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [266.5, 828.5, 28]}, "poids": 20, "src": "A Gray", "txt": "juste au-delà de l'arcade artérielle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [260.5, 826, 27.4]}, "poids": 20, "src": "A Gray", "txt": "juste au-delà de l'arcade artérielle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [254, 825, 28.6]}, "poids": 20, "src": "A Gray", "txt": "juste au-delà de l'arcade artérielle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [248.3, 829.5, 32]}, "poids": 20, "src": "A Gray", "txt": "juste au-delà de l'arcade artérielle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [289.6, 850, 18]}, "poids": 20, "src": "A Gray", "txt": "dans la tabatière avec l'artère radiale"},
+    {"t": "passe", "d": 2, "par": {"xyz": [290, 840, 17.8]}, "poids": 20, "src": "A Gray", "txt": "dans la tabatière avec l'artère radiale"},
+    {"t": "passe", "d": 2, "par": {"xyz": [289.6, 833.5, 23.5]}, "poids": 20, "src": "A Gray", "txt": "dans la tabatière avec l'artère radiale"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Dorsal carpal anastomosis": {
+  "origine": [{"a": "Radial artery", "src": "R p.44"}],
+  "fin": [{"a": "Dorsal carpal branch of ulnar artery", "src": "S p.595"}],
+  "mineur": true,
+  "calibre": 1.4,
+  "regles": [
+    {"t": "cote", "avec": ["Capitate bone", "Trapezoid bone", "Third metacarpal bone", "Second metacarpal bone"], "k": "post", "d": 6, "src": "S p.598", "txt": "sur la face dorsale du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [281, 842.6, 12.6]}, "poids": 25, "ou": {"soi": [0.142, 0.342]}, "src": "S p.598", "txt": "arcade sur le dos du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [275, 840.6, 9.4]}, "poids": 25, "ou": {"soi": [0.406, 0.606]}, "src": "S p.598", "txt": "arcade sur le dos du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [268, 839, 8.4]}, "poids": 25, "ou": {"soi": [0.676, 0.876]}, "src": "S p.598", "txt": "arcade sur le dos du carpe"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Dorsal carpal branch of ulnar artery": {
+  "origine": [{"a": "Ulnar artery", "src": "S p.595"}, {"a": "Dorsal carpal anastomosis", "src": "S p.595"}],
+  "calibre": 1.4,
+  "pli": 80,
+  "regles": [
+    {"t": "cote", "avec": ["Triquetrum bone", "Hamate bone", "Lunate bone", "Capitate bone"], "k": "med+post", "d": 8, "cos": 0, "ou": {"soi": [0.2, 0.6]}, "src": "A Gray", "txt": "contourne le bord ulnaire du carpe"},
+    {"t": "cote", "avec": ["Hamate bone", "Capitate bone", "Fourth metacarpal bone"], "k": "post", "d": 6, "ou": {"soi": [0.62, 1]}, "src": "S p.598", "txt": "sur le dos du carpe, sous les extenseurs"},
+    {"t": "sous", "avec": "Humeral head of flexor carpi ulnaris", "k": "ant", "d": 15, "ou": {"soi": [0.08, 0.25]}, "min": 0.6, "src": "A Gray", "txt": "sous le fléchisseur ulnaire du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [245.4, 861, 24]}, "poids": 25, "ou": {"soi": [0.072, 0.212]}, "src": "A Gray", "txt": "naît contre le pisiforme, passe derrière le tendon du fléchisseur ulnaire, contourne le bord ulnaire du carpe et gagne son dos"},
+    {"t": "passe", "d": 2, "par": {"xyz": [241.8, 856.5, 20.8]}, "poids": 25, "ou": {"soi": [0.201, 0.341]}, "src": "A Gray", "txt": "naît contre le pisiforme, passe derrière le tendon du fléchisseur ulnaire, contourne le bord ulnaire du carpe et gagne son dos"},
+    {"t": "passe", "d": 2, "par": {"xyz": [239.4, 851, 18]}, "poids": 25, "ou": {"soi": [0.33, 0.47]}, "src": "A Gray", "txt": "naît contre le pisiforme, passe derrière le tendon du fléchisseur ulnaire, contourne le bord ulnaire du carpe et gagne son dos"},
+    {"t": "passe", "d": 2, "par": {"xyz": [240.4, 845.5, 14.8]}, "poids": 25, "ou": {"soi": [0.455, 0.595]}, "src": "A Gray", "txt": "naît contre le pisiforme, passe derrière le tendon du fléchisseur ulnaire, contourne le bord ulnaire du carpe et gagne son dos"},
+    {"t": "passe", "d": 2, "par": {"xyz": [245.4, 841.5, 11.8]}, "poids": 25, "ou": {"soi": [0.593, 0.733]}, "src": "A Gray", "txt": "naît contre le pisiforme, passe derrière le tendon du fléchisseur ulnaire, contourne le bord ulnaire du carpe et gagne son dos"},
+    {"t": "passe", "d": 2, "par": {"xyz": [253, 839.6, 10]}, "poids": 25, "ou": {"soi": [0.75, 0.89]}, "src": "A Gray", "txt": "naît contre le pisiforme, passe derrière le tendon du fléchisseur ulnaire, contourne le bord ulnaire du carpe et gagne son dos"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Dorsal digital arteries of hand": {
+  "origine": [{"a": "Dorsal metacarpal arteries", "src": "R p.29"}],
+  "mineur": true,
+  "libres": 8,
+  "regles": [
+    {"t": "longe", "avec": ["Proximal phalanx of first finger of hand", "Distal phalanx of first finger of hand", "Proximal phalanx of second finger of hand", "Middle phalanx of second finger of hand", "Distal phalanx of second finger of hand", "Proximal phalanx of third finger of hand", "Middle phalanx of third finger of hand", "Distal phalanx of third finger of hand", "Proximal phalanx of fourth finger of hand", "Middle phalanx of fourth finger of hand", "Distal phalanx of fourth finger of hand", "Proximal phalanx of fifth finger of hand", "Middle phalanx of fifth finger of hand", "Distal phalanx of fifth finger of hand", "First metacarpal bone", "Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone", "Dorsal interossei muscles of hand"], "d": 8, "toutes": true, "src": "S p.607", "txt": "de chaque côté des doigts, contre les phalanges"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Dorsal digital veins of hand": {
+  "origine": [{"a": "Dorsal venous network of hand", "src": "A Gray"}],
+  "mineur": true,
+  "libres": 9,
+  "regles": [
+    {"t": "longe", "avec": ["Proximal phalanx of first finger of hand", "Distal phalanx of first finger of hand", "Proximal phalanx of second finger of hand", "Middle phalanx of second finger of hand", "Distal phalanx of second finger of hand", "Proximal phalanx of third finger of hand", "Middle phalanx of third finger of hand", "Distal phalanx of third finger of hand", "Proximal phalanx of fourth finger of hand", "Middle phalanx of fourth finger of hand", "Distal phalanx of fourth finger of hand", "Proximal phalanx of fifth finger of hand", "Middle phalanx of fifth finger of hand", "Distal phalanx of fifth finger of hand", "First metacarpal bone", "Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone", "Dorsal interossei muscles of hand", "Trapezium bone"], "d": 9, "toutes": true, "src": "A Gray", "txt": "de chaque côté des doigts, contre les phalanges"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Dorsal metacarpal arteries": {
+  "origine": [{"a": "Dorsal carpal anastomosis", "src": "R p.29"}],
+  "mineur": true,
+  "calibre": 1.3,
+  "regles": [
+    {"t": "cote", "avec": ["Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"], "k": "post", "d": 9, "cos": 0, "toutes": true, "src": "S p.611", "txt": "sur les interosseux dorsaux, en arrière des métacarpiens"},
+    {"t": "longe", "avec": ["Dorsal interossei muscles of hand", "Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"], "d": 5, "toutes": true, "src": "S p.611", "txt": "dans les espaces intermétacarpiens"},
+    {"t": "passe", "d": 2, "par": {"xyz": [262.4, 829, 10]}, "poids": 20, "toutes": true, "src": "R p.29", "txt": "naissent de l'arcade sur la rangée distale du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [250.6, 829, 12.6]}, "poids": 20, "toutes": true, "src": "R p.29", "txt": "naissent de l'arcade sur la rangée distale du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [275, 831, 10.6]}, "poids": 20, "toutes": true, "src": "R p.29", "txt": "naissent de l'arcade sur la rangée distale du carpe"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Dorsal venous network of hand": {
+  "origine": [{"a": "Basilic vein", "src": "R p.42"}, {"a": "Cephalic vein", "src": "R p.42"}],
+  "mineur": true,
+  "calibre": [2.6, 2.2, 2.6],
+  "pli": 80,
+  "regles": [
+    {"t": "cote", "avec": ["Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone", "Hamate bone", "Trapezoid bone"], "k": "post", "d": 12, "cos": 0.4, "src": "S p.611", "txt": "sous la peau, en arrière des métacarpiens"},
+    {"t": "cote", "avec": ["Extensor digitorum", "Extensor indicis", "Extensor digiti minimi"], "k": "post", "d": 12, "cos": 0, "ou": {"pres": ["Extensor digitorum", "Extensor indicis", "Extensor digiti minimi"], "d": 5}, "src": "S p.611", "txt": "en arrière des tendons extenseurs, jamais en avant d'eux"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Median cubital vein": {
+  "origine": [{"a": "Basilic vein", "src": "S p.587"}, {"a": "Cephalic vein", "src": "S p.587"}, {"a": "Median antebrachial vein", "src": "S p.587"}],
+  "regles": [
+    {"t": "loin", "avec": "Antebrachial fascia", "d": 0.7, "ou": {"dela": {"xyz": [222, 1098, 0]}, "vers": "inf"}, "toutes": true, "src": "S p.587", "txt": "superficielle : en dehors du fascia antébrachial"},
+    {"t": "cote", "avec": "Brachial artery", "k": "ant", "d": 8, "ou": {"pres": "Brachial artery", "d": 5}, "toutes": true, "src": "A Gray", "txt": "croise l'artère brachiale en avant, séparée d'elle par l'expansion du biceps"},
+    {"t": "passe", "d": 1.5, "par": {"xyz": [220, 1107, -6.5]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "en avant des vaisseaux brachiaux"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Palmar carpal branch of radial artery": {
+  "origine": [{"a": "Radial artery", "src": "S p.591"}, {"a": "Ulnar artery", "src": "S p.591"}],
+  "mineur": true,
+  "calibre": 1,
+  "regles": [
+    {"t": "cote", "avec": ["Pronator quadratus", "Radius"], "k": "ant", "d": 6, "cos": 0.3, "src": "S p.606", "txt": "transversal, en avant du carré pronateur et du radius"},
+    {"t": "cote", "avec": "Flexor digitorum profundus", "k": "post", "d": 9, "cos": 0.3, "ou": {"pres": "Flexor digitorum profundus", "d": 5}, "src": "A Gray", "txt": "en arrière des tendons fléchisseurs"},
+    {"t": "passe", "d": 2, "par": {"xyz": [256, 875, 24]}, "poids": 20, "src": "S p.606", "txt": "devant le bord distal du carré pronateur"},
+    {"t": "passe", "d": 2, "par": {"xyz": [263, 875, 24.2]}, "poids": 20, "src": "S p.606", "txt": "devant le bord distal du carré pronateur"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Palmar digital veins": {
+  "origine": [{"a": "Superficial venous palmar arch", "src": "A Gray"}],
+  "mineur": true,
+  "libres": 9,
+  "regles": [
+    {"t": "longe", "avec": ["Proper palmar digital arteries", "Common palmar digital arteries", "Princeps pollicis artery", "Palmar metacarpal arteries", "Superficial palmar arch", "Dorsal digital arteries of hand"], "d": 8, "min": 0.85, "toutes": true, "src": "S p.611", "txt": "satellites des artères digitales palmaires"}
+  ],
+  "traverse": ["Abductor pollicis brevis", "Superficial head of flexor pollicis brevis", "Deep head of flexor pollicis brevis", "Opponens pollicis muscle", "Oblique head of adductor pollicis", "Transverse head of adductor pollicis", "Dorsal interossei muscles of hand"],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Palmar metacarpal arteries": {
+  "origine": [{"a": "Deep palmar arch", "src": "S p.606"}, {"a": "Common palmar digital arteries", "src": "S p.607"}, {"a": "Common palmar digital arteries", "src": "S p.607"}, {"a": "Common palmar digital arteries", "src": "S p.607"}, {"a": "Common palmar digital arteries", "src": "S p.607"}],
+  "mineur": true,
+  "calibre": 1.2,
+  "pli": 80,
+  "regles": [
+    {"t": "cote", "avec": ["Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"], "k": "ant", "d": 12, "cos": 0, "toutes": true, "src": "S p.606", "txt": "en avant des interosseux et des métacarpiens"},
+    {"t": "passe", "d": 2, "par": {"xyz": [262.8, 824, 28]}, "poids": 20, "toutes": true, "src": "S p.606", "txt": "sur la face palmaire des interosseux, jamais entre les métacarpiens"},
+    {"t": "passe", "d": 2, "par": {"xyz": [262.6, 816, 28.8]}, "poids": 20, "toutes": true, "src": "S p.606", "txt": "sur la face palmaire des interosseux, jamais entre les métacarpiens"},
+    {"t": "passe", "d": 2, "par": {"xyz": [263, 808, 30.2]}, "poids": 20, "toutes": true, "src": "S p.606", "txt": "sur la face palmaire des interosseux, jamais entre les métacarpiens"},
+    {"t": "passe", "d": 2, "par": {"xyz": [263, 801, 34]}, "poids": 20, "toutes": true, "src": "S p.606", "txt": "sur la face palmaire des interosseux, jamais entre les métacarpiens"},
+    {"t": "passe", "d": 2, "par": {"xyz": [252.3, 824, 28.6]}, "poids": 20, "toutes": true, "src": "S p.606", "txt": "même trajet dans le quatrième espace"},
+    {"t": "passe", "d": 2, "par": {"xyz": [250.3, 816, 30.5]}, "poids": 20, "toutes": true, "src": "S p.606", "txt": "même trajet dans le quatrième espace"},
+    {"t": "passe", "d": 2, "par": {"xyz": [250, 808, 33]}, "poids": 20, "toutes": true, "src": "S p.606", "txt": "même trajet dans le quatrième espace"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Posterior interosseous artery": {
+  "origine": [{"a": "Common interosseous artery", "src": "R p.29"}, {"a": "Dorsal carpal branch of ulnar artery", "pres": {"xyz": [253, 837.6, 10]}, "src": "R p.29"}],
+  "calibre": [1.6, 1.4, 1.2, 1],
+  "pli": 80,
+  "traverse": ["Supinator"],
+  "regles": [
+    {"t": "cote", "avec": "Interosseous membrane of forearm", "k": "post", "d": 20, "cos": 0.4, "ou": ["Radius", 0.25, 0.93], "src": "R p.29", "txt": "en arrière de la membrane interosseuse"},
+    {"t": "entre", "avec": [["Extensor digiti minimi", "Humeral head of extensor carpi ulnaris", "Extensor digitorum"], ["Abductor pollicis longus", "Extensor pollicis longus", "Extensor pollicis brevis"]], "d": 7, "ou": ["Radius", 0.25, 0.6], "src": "A Gray", "txt": "entre le plan superficiel et le plan profond des extenseurs"},
+    {"t": "passe", "d": 2, "par": {"xyz": [238.6, 1031, -28]}, "poids": 25, "ou": {"soi": [0.009, 0.089]}, "src": "R p.29", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [241, 1023, -31.6]}, "poids": 25, "ou": {"soi": [0.052, 0.132]}, "src": "R p.29", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [241.6, 1010, -33.4]}, "poids": 25, "ou": {"soi": [0.114, 0.194]}, "src": "R p.29", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [241.8, 1000, -30.8]}, "poids": 25, "ou": {"soi": [0.163, 0.243]}, "src": "R p.29", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [243.2, 985, -28.8]}, "poids": 25, "ou": {"soi": [0.235, 0.315]}, "src": "R p.29", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [243, 970, -26.4]}, "poids": 25, "ou": {"soi": [0.307, 0.387]}, "src": "R p.29", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [244, 955, -23]}, "poids": 25, "ou": {"soi": [0.38, 0.46]}, "src": "R p.29", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [246, 942, -18.4]}, "poids": 25, "ou": {"soi": [0.446, 0.526]}, "src": "R p.29", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [248.4, 930, -13.4]}, "poids": 25, "ou": {"soi": [0.509, 0.589]}, "src": "R p.29", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [250.2, 918, -7.6]}, "poids": 25, "ou": {"soi": [0.573, 0.653]}, "src": "R p.29", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [251.6, 905, -1.4]}, "poids": 25, "ou": {"soi": [0.641, 0.721]}, "src": "R p.29", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [254, 890, 3]}, "poids": 25, "ou": {"soi": [0.716, 0.796]}, "src": "R p.29", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [256, 880, 6]}, "poids": 25, "ou": {"soi": [0.767, 0.847]}, "src": "R p.29", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [255.4, 872, 9]}, "poids": 25, "ou": {"soi": [0.808, 0.888]}, "src": "R p.29", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [255, 860, 8.2]}, "poids": 25, "ou": {"soi": [0.865, 0.945]}, "src": "R p.29", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [254.2, 850, 8.6]}, "poids": 25, "ou": {"soi": [0.912, 0.992]}, "src": "R p.29", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Princeps pollicis artery": {
+  "origine": [{"a": "Deep palmar arch", "src": "S p.606"}, {"a": "Proper palmar digital arteries", "pres": {"xyz": [322.5, 803, 62.5]}, "src": "A Gray"}],
+  "mineur": true,
+  "calibre": [1.9, 1.6, 1.3],
+  "traverse": ["Oblique head of adductor pollicis", "Dorsal interossei muscles of hand"],
+  "regles": [
+    {"t": "cote", "avec": ["First metacarpal bone", "Proximal phalanx of first finger of hand"], "k": "med", "d": 12, "cos": 0, "src": "A Gray", "txt": "le long du bord ulnaire du premier métacarpien"},
+    {"t": "longe", "avec": ["Oblique head of adductor pollicis", "Transverse head of adductor pollicis"], "d": 6, "ou": {"soi": [0.1, 0.6]}, "src": "A Gray", "txt": "contre l'adducteur du pouce"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Proper palmar digital arteries": {
+  "origine": [{"a": "Princeps pollicis artery", "pres": {"xyz": [308, 806, 46]}, "src": "A Gray"}, {"a": "Radial artery", "src": "A Gray"}],
+  "mineur": true,
+  "libres": 10,
+  "regles": [
+    {"t": "cote", "avec": ["Proximal phalanx of first finger of hand", "Distal phalanx of first finger of hand", "Proximal phalanx of second finger of hand", "Middle phalanx of second finger of hand", "Distal phalanx of second finger of hand", "Proximal phalanx of third finger of hand", "Middle phalanx of third finger of hand", "Distal phalanx of third finger of hand", "Proximal phalanx of fourth finger of hand", "Middle phalanx of fourth finger of hand", "Distal phalanx of fourth finger of hand", "Proximal phalanx of fifth finger of hand", "Middle phalanx of fifth finger of hand", "Distal phalanx of fifth finger of hand", "Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"], "k": "ant+sup", "d": 16, "cos": 0, "toutes": true, "src": "S p.607", "txt": "sur les côtés des doigts, du côté palmaire des phalanges"},
+    {"t": "longe", "avec": ["Proximal phalanx of first finger of hand", "Distal phalanx of first finger of hand", "Proximal phalanx of second finger of hand", "Middle phalanx of second finger of hand", "Distal phalanx of second finger of hand", "Proximal phalanx of third finger of hand", "Middle phalanx of third finger of hand", "Distal phalanx of third finger of hand", "Proximal phalanx of fourth finger of hand", "Middle phalanx of fourth finger of hand", "Distal phalanx of fourth finger of hand", "Proximal phalanx of fifth finger of hand", "Middle phalanx of fifth finger of hand", "Distal phalanx of fifth finger of hand"], "d": 9, "ou": {"pres": ["Proximal phalanx of first finger of hand", "Distal phalanx of first finger of hand", "Proximal phalanx of second finger of hand", "Middle phalanx of second finger of hand", "Distal phalanx of second finger of hand", "Proximal phalanx of third finger of hand", "Middle phalanx of third finger of hand", "Distal phalanx of third finger of hand", "Proximal phalanx of fourth finger of hand", "Middle phalanx of fourth finger of hand", "Distal phalanx of fourth finger of hand", "Proximal phalanx of fifth finger of hand", "Middle phalanx of fifth finger of hand", "Distal phalanx of fifth finger of hand"], "d": 9}, "toutes": true, "src": "S p.606", "txt": "le long des phalanges, jusqu'à la pulpe"},
+    {"t": "passe", "d": 2, "par": {"xyz": [311.5, 798.5, 53]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "artère du bord ulnaire du pouce, au-delà de la division de l'artère principale"},
+    {"t": "passe", "d": 2, "par": {"xyz": [316, 790, 58.5]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "artère du bord ulnaire du pouce, au-delà de la division de l'artère principale"},
+    {"t": "passe", "d": 2, "par": {"xyz": [310.5, 832, 45]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "artère du bord radial du pouce, contre le premier métacarpien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [318, 820, 55]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "artère du bord radial du pouce, contre le premier métacarpien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [322, 804, 62]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "artère du bord radial du pouce, contre le premier métacarpien"}
+  ],
+  "traverse": ["Abductor pollicis brevis", "Superficial head of flexor pollicis brevis", "Deep head of flexor pollicis brevis", "Opponens pollicis muscle", "Oblique head of adductor pollicis", "Transverse head of adductor pollicis", "Dorsal interossei muscles of hand"],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Radial artery": {
+  "origine": [{"a": "Brachial artery", "src": "R p.28"}],
+  "fin": [{"a": "Deep palmar arch", "src": "R p.28"}],
+  "calibre": [3.4, 2.8, 2.5, 2.2],
+  "regles": [
+    {"t": "cote", "avec": "Brachioradialis muscle", "k": "med+ant", "d": 9, "cos": 0.3, "ou": ["Radius", 0.1, 0.55], "src": "R p.28", "txt": "médiale au brachio-radial, dans le sillon entre lui et le plan antérieur"},
+    {"t": "cote", "avec": "Superficial head of pronator teres", "k": "ant", "d": 8, "ou": ["Radius", 0.05, 0.3], "src": "R p.28", "txt": "passe en avant du rond pronateur"},
+    {"t": "cote", "avec": "Flexor carpi radialis", "k": "lat", "d": 16, "ou": ["Radius", 0.45, 0.92], "src": "S p.589", "txt": "en dehors du fléchisseur radial du carpe jusqu'au poignet (gouttière du pouls)"},
+    {"t": "cote", "avec": "Radius", "k": "ant", "d": 20, "ou": ["Radius", 0.2, 0.9], "src": "S p.581", "txt": "en avant du radius dans l'avant-bras"},
+    {"t": "cote", "avec": ["Abductor pollicis longus", "Extensor pollicis brevis"], "k": "med", "d": 8, "cos": 0.3, "ou": {"niv": "Scaphoid bone"}, "src": "S p.598", "txt": "médiale au tendon du long abducteur du pouce, qui la croise : fond de la tabatière"},
+    {"t": "longe", "avec": ["Scaphoid bone", "Trapezium bone"], "d": 6, "ou": {"niv": "Scaphoid bone"}, "src": "R p.44", "txt": "sur le scaphoïde et le trapèze, dans la tabatière anatomique"},
+    {"t": "passe", "d": 4, "par": {"xyz": [286, 846, 16]}, "src": "S p.606", "txt": "gagne la face dorsale à la base du premier espace"},
+    {"t": "passe", "d": 3, "par": {"xyz": [228, 1080, -4.5]}, "poids": 20, "src": "R p.28", "txt": "sillon entre rond pronateur et brachio-radial, sous le bord médial de ce muscle"},
+    {"t": "passe", "d": 3, "par": {"xyz": [231.5, 1072, -2.8]}, "poids": 20, "src": "R p.28", "txt": "sillon entre rond pronateur et brachio-radial, sous le bord médial de ce muscle"},
+    {"t": "passe", "d": 3, "par": {"xyz": [236.5, 1060, -0.2]}, "poids": 20, "src": "R p.28", "txt": "sillon entre rond pronateur et brachio-radial, sous le bord médial de ce muscle"},
+    {"t": "passe", "d": 3, "par": {"xyz": [242.5, 1042, 2.6]}, "poids": 20, "src": "R p.28", "txt": "sillon entre rond pronateur et brachio-radial, sous le bord médial de ce muscle"},
+    {"t": "passe", "d": 3, "par": {"xyz": [247, 1030, 2.4]}, "poids": 20, "src": "R p.28", "txt": "sillon entre rond pronateur et brachio-radial, sous le bord médial de ce muscle"},
+    {"t": "passe", "d": 3, "par": {"xyz": [252.5, 1010, 2.5]}, "poids": 20, "src": "R p.28", "txt": "sillon entre rond pronateur et brachio-radial, sous le bord médial de ce muscle"},
+    {"t": "passe", "d": 3, "par": {"xyz": [255.5, 1000, 2.4]}, "poids": 20, "src": "R p.28", "txt": "sillon entre rond pronateur et brachio-radial, sous le bord médial de ce muscle"},
+    {"t": "passe", "d": 3, "par": {"xyz": [258, 985, 4.8]}, "poids": 20, "src": "R p.28", "txt": "sillon entre rond pronateur et brachio-radial, sous le bord médial de ce muscle"},
+    {"t": "passe", "d": 3, "par": {"xyz": [260.7, 960, 7.5]}, "poids": 20, "src": "A Gray", "txt": "sur le fléchisseur superficiel des doigts puis le long fléchisseur du pouce"},
+    {"t": "passe", "d": 3, "par": {"xyz": [263, 945, 10]}, "poids": 20, "src": "A Gray", "txt": "sur le fléchisseur superficiel des doigts puis le long fléchisseur du pouce"},
+    {"t": "passe", "d": 3, "par": {"xyz": [264, 930, 12]}, "poids": 20, "src": "A Gray", "txt": "sur le fléchisseur superficiel des doigts puis le long fléchisseur du pouce"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Radial recurrent artery": {
+  "origine": [{"a": "Radial artery", "src": "R p.28"}, {"a": "Radial collateral artery", "src": "R p.28"}],
+  "mineur": true,
+  "calibre": 1.7,
+  "regles": [
+    {"t": "cote", "avec": "Brachioradialis muscle", "k": "med+post", "d": 9, "cos": 0.3, "src": "S p.586", "txt": "remonte en dedans et en arrière du brachio-radial"},
+    {"t": "cote", "avec": ["Radius", "Supinator"], "k": "ant", "d": 16, "cos": 0.2, "src": "A Gray", "txt": "en avant de la tête du radius et du supinateur"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Radial veins": {
+  "origine": [{"a": "Brachial veins", "pres": {"xyz": [232, 1085, -9.5]}, "src": "A Gray"}, {"a": "Dorsal digital veins of hand", "src": "A Gray"}],
+  "calibre": [3, 2.4, 2, 1.6],
+  "detache": ["Ulnar veins"],
+  "regles": [
+    {"t": "longe", "avec": "Radial artery", "d": 3.5, "ou": ["Radius", 0.04, 1], "src": "S p.586", "txt": "satellite de l'artère radiale"},
+    {"t": "loin", "avec": "Radial artery", "d": 0, "ou": ["Radius", 0.04, 0.93], "src": "A Gray", "txt": "accolée à l'artère sans s'y confondre"},
+    {"t": "cote", "avec": "Radius", "k": "ant", "d": 20, "cos": 0.4, "ou": ["Radius", 0.15, 0.9], "src": "S p.596", "txt": "en avant du radius"},
+    {"t": "passe", "d": 2, "par": {"xyz": [233.8, 1078, -6.5]}, "poids": 20, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+    {"t": "passe", "d": 2, "par": {"xyz": [235.2, 1072, -5]}, "poids": 20, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+    {"t": "passe", "d": 2, "par": {"xyz": [240.5, 1060, -1.6]}, "poids": 20, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+    {"t": "passe", "d": 2, "par": {"xyz": [245.8, 1042, 0.8]}, "poids": 20, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+    {"t": "passe", "d": 2, "par": {"xyz": [249.8, 1030, 1]}, "poids": 20, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+    {"t": "passe", "d": 2, "par": {"xyz": [255, 1010, 0.6]}, "poids": 20, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+    {"t": "passe", "d": 2, "par": {"xyz": [259.8, 985, 2.5]}, "poids": 20, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+    {"t": "passe", "d": 2, "par": {"xyz": [263, 960, 5.2]}, "poids": 20, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+    {"t": "passe", "d": 2, "par": {"xyz": [265.6, 945, 7.6]}, "poids": 20, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+    {"t": "passe", "d": 2, "par": {"xyz": [266.7, 930, 9.6]}, "poids": 20, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+    {"t": "passe", "d": 2, "par": {"xyz": [267.6, 915, 12]}, "poids": 20, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Recurrent interosseous artery": {
+  "origine": [{"a": "Posterior interosseous artery", "pres": {"xyz": [240, 1014, -16]}, "src": "R p.29"}, {"a": "Middle collateral artery", "src": "R p.28"}],
+  "calibre": 1.6,
+  "traverse": ["Supinator"],
+  "pli": 80,
+  "detache": ["Common interosseous artery", "Anterior interosseous artery", "Ulnar artery"],
+  "regles": [
+    {"t": "cote", "avec": "Supinator", "k": "post", "d": 16, "cos": 0.3, "ou": ["Radius", 0.02, 0.2], "src": "A Gray", "txt": "en arrière du supinateur, dans la loge postérieure"},
+    {"t": "sous", "avec": "Anconeus muscle", "k": "post", "d": 16, "ou": {"dela": {"xyz": [232, 1072, -49]}, "vers": "sup"}, "src": "R p.29", "txt": "passe sous l'anconé"},
+    {"t": "passe", "d": 2, "par": {"xyz": [239, 1035, -36.5]}, "poids": 20, "src": "R p.28", "txt": "remonte entre le supinateur et l'anconé"},
+    {"t": "passe", "d": 2, "par": {"xyz": [237.7, 1042, -40]}, "poids": 20, "src": "R p.28", "txt": "remonte entre le supinateur et l'anconé"},
+    {"t": "passe", "d": 2, "par": {"xyz": [236.8, 1050, -42.8]}, "poids": 20, "src": "R p.28", "txt": "remonte entre le supinateur et l'anconé"},
+    {"t": "passe", "d": 2, "par": {"xyz": [235.2, 1060, -46]}, "poids": 20, "src": "R p.28", "txt": "remonte entre le supinateur et l'anconé"},
+    {"t": "passe", "d": 2, "par": {"xyz": [232.8, 1072, -49.3]}, "poids": 20, "src": "R p.28", "txt": "remonte entre le supinateur et l'anconé"},
+    {"t": "passe", "d": 2, "par": {"xyz": [231, 1085, -50.2]}, "poids": 20, "src": "R p.28", "txt": "remonte entre le supinateur et l'anconé"},
+    {"t": "passe", "d": 2, "par": {"xyz": [231, 1100, -52.3]}, "poids": 20, "src": "R p.28", "txt": "remonte entre le supinateur et l'anconé"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Superficial palmar arch": {
+  "origine": [{"a": "Ulnar artery", "src": "R p.32"}, {"a": "Radial artery", "src": "S p.591"}],
+  "calibre": [2.2, 2, 1.7, 1.4],
+  "pli": 80,
+  "traverse": ["Abductor pollicis brevis", "Superficial head of flexor pollicis brevis", "Deep head of flexor pollicis brevis", "Opponens pollicis muscle"],
+  "regles": [
+    {"t": "cote", "avec": ["Humero-ulnar head of flexor digitorum superficialis", "Flexor digitorum profundus"], "k": "ant", "d": 9, "cos": 0.3, "ou": {"dela": {"xyz": [260, 826, 38]}, "vers": "inf"}, "src": "S p.600", "txt": "en avant des tendons fléchisseurs"},
+    {"t": "sous", "avec": ["Palmaris longus muscle", "Palmar aponeurosis"], "k": "ant", "d": 14, "ou": {"dela": {"xyz": [260, 832, 38]}, "vers": "inf"}, "src": "S p.603", "txt": "sous l'aponévrose palmaire moyenne"},
+    {"t": "cote", "avec": ["Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"], "k": "ant", "d": 22, "cos": 0.4, "ou": {"dela": {"xyz": [260, 832, 38]}, "vers": "inf"}, "src": "S p.607", "txt": "en avant des métacarpiens"},
+    {"t": "cote", "avec": ["Hamate bone", "Pisiform bone"], "k": "lat+ant", "d": 9, "cos": 0.3, "ou": {"soi": [0, 0.2]}, "src": "S p.590", "txt": "en avant de l'hamatum et latérale au pisiforme, à la sortie du canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [248.6, 857, 33]}, "poids": 25, "ou": {"soi": [0.025, 0.095]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [249.6, 850, 35]}, "poids": 25, "ou": {"soi": [0.075, 0.145]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [250.6, 843, 36.8]}, "poids": 25, "ou": {"soi": [0.125, 0.195]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [251.4, 836, 38.6]}, "poids": 25, "ou": {"soi": [0.174, 0.244]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [251.2, 827, 39]}, "poids": 25, "ou": {"soi": [0.235, 0.305]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [251.8, 818, 39]}, "poids": 25, "ou": {"soi": [0.297, 0.367]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [255, 811, 39]}, "poids": 25, "ou": {"soi": [0.349, 0.419]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [260.5, 807.8, 39]}, "poids": 25, "ou": {"soi": [0.392, 0.462]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [267, 807.6, 39.2]}, "poids": 25, "ou": {"soi": [0.437, 0.507]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [273, 810.5, 39.2]}, "poids": 25, "ou": {"soi": [0.482, 0.552]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [276.4, 816, 39.2]}, "poids": 25, "ou": {"soi": [0.526, 0.596]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [276.6, 823, 39]}, "poids": 25, "ou": {"soi": [0.574, 0.644]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [275, 830, 38.6]}, "poids": 25, "ou": {"soi": [0.623, 0.693]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [273.8, 836, 38]}, "poids": 25, "ou": {"soi": [0.665, 0.735]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [273.6, 843, 37.8]}, "poids": 25, "ou": {"soi": [0.712, 0.782]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [274.6, 850, 37.2]}, "poids": 25, "ou": {"soi": [0.76, 0.83]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [275.8, 858, 33.8]}, "poids": 25, "ou": {"soi": [0.82, 0.89]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+    {"t": "passe", "d": 2, "par": {"xyz": [276.6, 866, 29]}, "poids": 25, "ou": {"soi": [0.884, 0.954]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Superficial venous palmar arch": {
+  "origine": [{"a": "Median antebrachial vein", "pres": {"xyz": [270.5, 871, 30]}, "src": "A Gray"}, {"a": "Median antebrachial vein", "pres": {"xyz": [256.5, 869, 31]}, "src": "A Gray"}],
+  "calibre": 1.7,
+  "pli": 80,
+  "traverse": ["Superficial head of flexor pollicis brevis", "Deep head of flexor pollicis brevis"],
+  "regles": [
+    {"t": "longe", "avec": "Superficial palmar arch", "d": 5, "min": 0.8, "src": "S p.611", "txt": "accompagne l'arcade artérielle superficielle"},
+    {"t": "cote", "avec": ["Humero-ulnar head of flexor digitorum superficialis", "Flexor digitorum profundus"], "k": "ant", "d": 9, "cos": 0.3, "ou": {"dela": {"xyz": [260, 826, 38]}, "vers": "inf"}, "src": "S p.600", "txt": "en avant des tendons fléchisseurs"},
+    {"t": "sous", "avec": ["Palmaris longus muscle", "Palmar aponeurosis"], "k": "ant", "d": 14, "ou": {"dela": {"xyz": [260, 826, 38]}, "vers": "inf"}, "src": "A Gray", "txt": "sous l'aponévrose palmaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [271.6, 858, 35.8]}, "poids": 25, "ou": {"soi": [0.075, 0.145]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [269.8, 851, 38]}, "poids": 25, "ou": {"soi": [0.133, 0.203]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [269.4, 845, 37.6]}, "poids": 25, "ou": {"soi": [0.179, 0.249]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [270, 838, 37.2]}, "poids": 25, "ou": {"soi": [0.233, 0.303]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [271.6, 830, 38.2]}, "poids": 25, "ou": {"soi": [0.297, 0.367]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [272.8, 822, 38.6]}, "poids": 25, "ou": {"soi": [0.359, 0.429]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [270.6, 815, 38.8]}, "poids": 25, "ou": {"soi": [0.415, 0.485]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [265.5, 812, 38.8]}, "poids": 25, "ou": {"soi": [0.461, 0.531]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [260, 812.6, 38.8]}, "poids": 25, "ou": {"soi": [0.504, 0.574]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [256.4, 816.5, 38.6]}, "poids": 25, "ou": {"soi": [0.544, 0.614]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [255.2, 823, 37.9]}, "poids": 25, "ou": {"soi": [0.596, 0.666]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [255.2, 831, 37.4]}, "poids": 25, "ou": {"soi": [0.657, 0.727]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [254.8, 838, 37.2]}, "poids": 25, "ou": {"soi": [0.711, 0.781]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [253.4, 845, 38]}, "poids": 25, "ou": {"soi": [0.766, 0.836]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [252.6, 851, 36.8]}, "poids": 25, "ou": {"soi": [0.814, 0.884]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+    {"t": "passe", "d": 2, "par": {"xyz": [252.6, 859, 34.8]}, "poids": 25, "ou": {"soi": [0.877, 0.947]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Ulnar artery": {
+  "origine": [{"a": "Brachial artery", "src": "R p.29"}],
+  "fin": [{"a": "Superficial palmar arch", "src": "R p.32"}],
+  "calibre": [3.8, 3.2, 2.9, 2.6],
+  "regles": [
+    {"t": "sous", "avec": ["Superficial head of pronator teres", "Deep head of pronator teres"], "k": "ant", "ou": {"niv": "Quadrate ligament", "m": -6}, "src": "R p.29", "txt": "passe sous le rond pronateur"},
+    {"t": "sous", "avec": ["Humero-ulnar head of flexor digitorum superficialis", "Radial head of flexor digitorum superficialis"], "k": "ant", "ou": ["Ulna", 0.3, 0.5], "src": "S p.589", "txt": "passe sous l'arcade du fléchisseur superficiel des doigts"},
+    {"t": "sur", "avec": "Flexor digitorum profundus", "k": "ant", "ou": ["Ulna", 0.35, 0.5], "src": "R p.29", "txt": "sur le fléchisseur profond des doigts"},
+    {"t": "cote", "avec": "Humeral head of flexor carpi ulnaris", "k": "lat", "d": 9, "cos": 0.3, "ou": ["Ulna", 0.52, 0.97], "src": "R p.29", "txt": "latérale au fléchisseur ulnaire du carpe jusqu'au poignet"},
+    {"t": "cote", "avec": "Pronator quadratus", "k": "ant", "d": 6, "cos": 0.4, "ou": ["Ulna", 0.76, 0.92], "src": "S p.591", "txt": "devant le carré pronateur"},
+    {"t": "cote", "avec": "Pisiform bone", "k": "lat", "d": 8, "cos": 0.3, "ou": {"dela": {"xyz": [248, 858, 33]}, "vers": "inf"}, "src": "R p.29", "txt": "latérale au pisiforme : canal ulnaire (Guyon)"},
+    {"t": "sous", "avec": "Flexor retinaculum of wrist", "k": "ant", "d": 14, "ou": {"dela": {"xyz": [247, 868, 30]}, "vers": "inf"}, "src": "S p.590", "txt": "sous le ligament carpien palmaire, plafond du canal ulnaire"},
+    {"t": "cote", "avec": ["Flexor digitorum profundus", "Humero-ulnar head of flexor digitorum superficialis"], "k": "med", "d": 8, "cos": 0.3, "ou": {"dela": {"xyz": [247, 872, 30]}, "vers": "inf"}, "src": "S p.590", "txt": "médiale aux tendons fléchisseurs : hors du canal carpien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [226.6, 1085, -12.2]}, "poids": 25, "ou": {"soi": [0.005, 0.065]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [226, 1077, -17]}, "poids": 25, "ou": {"soi": [0.043, 0.103]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [226.2, 1066, -20.4]}, "poids": 25, "ou": {"soi": [0.09, 0.15]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [228.5, 1052, -18.5]}, "poids": 25, "ou": {"soi": [0.149, 0.209]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [232.5, 1042, -13.5]}, "poids": 25, "ou": {"soi": [0.197, 0.257]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [234, 1028, -7.6]}, "poids": 25, "ou": {"soi": [0.259, 0.319]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [231.8, 1014, -2.8]}, "poids": 25, "ou": {"soi": [0.32, 0.38]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [227.6, 1000, 0.8]}, "poids": 25, "ou": {"soi": [0.382, 0.442]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [223.2, 985, 1.2]}, "poids": 25, "ou": {"soi": [0.446, 0.506]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [221.8, 970, -0.6]}, "poids": 25, "ou": {"soi": [0.508, 0.568]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [222.8, 955, 0.4]}, "poids": 25, "ou": {"soi": [0.569, 0.629]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [227, 942, 4]}, "poids": 25, "ou": {"soi": [0.627, 0.687]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [231.4, 930, 8]}, "poids": 25, "ou": {"soi": [0.682, 0.742]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [236.4, 915, 12.8]}, "poids": 25, "ou": {"soi": [0.749, 0.809]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [240, 902, 16.2]}, "poids": 25, "ou": {"soi": [0.806, 0.866]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [243.2, 890, 19]}, "poids": 25, "ou": {"soi": [0.858, 0.918]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [245.2, 880, 22.3]}, "poids": 25, "ou": {"soi": [0.902, 0.962]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+    {"t": "passe", "d": 2, "par": {"xyz": [246.3, 872, 26.3]}, "poids": 25, "ou": {"soi": [0.938, 0.998]}, "src": "S p.589", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+},
+"Ulnar veins": {
+  "origine": [{"a": "Brachial veins", "pres": {"xyz": [231, 1084, -10]}, "src": "A Gray"}, {"a": "Superficial venous palmar arch", "pres": {"xyz": [260, 850, 27]}, "src": "A Gray"}],
+  "calibre": [3, 2.6, 2.2, 1.6],
+  "detache": ["Radial veins", "Median antebrachial vein"],
+  "regles": [
+    {"t": "longe", "avec": "Ulnar artery", "d": 3.5, "ou": ["Ulna", 0.15, 1], "src": "S p.611", "txt": "satellite de l'artère ulnaire"},
+    {"t": "loin", "avec": "Ulnar artery", "d": 0, "ou": ["Ulna", 0.15, 0.97], "src": "A Gray", "txt": "accolée à l'artère sans s'y confondre"},
+    {"t": "sous", "avec": ["Humero-ulnar head of flexor digitorum superficialis", "Radial head of flexor digitorum superficialis"], "k": "ant", "ou": ["Ulna", 0.3, 0.5], "src": "A Gray", "txt": "sous le fléchisseur superficiel des doigts"},
+    {"t": "hors", "avec": "Flexor digitorum profundus", "src": "A Gray", "txt": "en avant du fléchisseur profond des doigts, pas dans son épaisseur"},
+    {"t": "passe", "d": 2, "par": {"xyz": [229.2, 1068, -16.4]}, "poids": 25, "ou": {"soi": [0.005, 0.065]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [231.4, 1052, -20.4]}, "poids": 25, "ou": {"soi": [0.074, 0.134]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [235.4, 1042, -16.2]}, "poids": 25, "ou": {"soi": [0.122, 0.182]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [237.2, 1028, -9]}, "poids": 25, "ou": {"soi": [0.187, 0.247]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [235.2, 1014, -1]}, "poids": 25, "ou": {"soi": [0.254, 0.314]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [231, 1000, 1.6]}, "poids": 25, "ou": {"soi": [0.315, 0.375]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [226.6, 985, 2.6]}, "poids": 25, "ou": {"soi": [0.38, 0.44]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [225.2, 970, 1.8]}, "poids": 25, "ou": {"soi": [0.442, 0.502]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [226.2, 955, 2.6]}, "poids": 25, "ou": {"soi": [0.505, 0.565]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [230.4, 942, 4.4]}, "poids": 25, "ou": {"soi": [0.561, 0.621]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [233.4, 930, 5.8]}, "poids": 25, "ou": {"soi": [0.613, 0.673]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [237.6, 915, 10]}, "poids": 25, "ou": {"soi": [0.68, 0.74]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [241.6, 902, 13.6]}, "poids": 25, "ou": {"soi": [0.738, 0.798]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [245.6, 890, 17.2]}, "poids": 25, "ou": {"soi": [0.792, 0.852]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [247.8, 880, 21.4]}, "poids": 25, "ou": {"soi": [0.838, 0.898]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [249, 872, 25]}, "poids": 25, "ou": {"soi": [0.874, 0.934]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [249.9, 865, 28]}, "poids": 25, "ou": {"soi": [0.906, 0.966]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+    {"t": "passe", "d": 2, "par": {"xyz": [251.4, 858, 31.6]}, "poids": 25, "ou": {"soi": [0.939, 0.999]}, "src": "S p.611", "txt": "en dehors de l'artère ulnaire, dans le même interstice"}
+  ],
+  "libre": ["Median nerve", "Ulnar nerve", "Superficial branch of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Muscular branches of ulnar nerve", "Palmar branch of ulnar nerve", "Palmar branch of median nerve", "Superficial branch of ulnar nerve", "Dorsal branch of ulnar nerve", "(Communicating branch of median nerve with ulnar nerve)", "Deep branch of ulnar nerve", "Proper palmar digital branches of ulnar nerve", "Common palmar digital branches of ulnar nerve", "Common palmar digital branches of median nerve", "Dorsal digital branches of radial nerve", "Proper palmar digital branches of median nerve", "Dorsal digital branches of ulnar nerve", "Lateral antebrachial cutaneous nerve", "Posterior antebrachial cutaneous nerve"]
+}
+}
