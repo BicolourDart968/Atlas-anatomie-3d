@@ -421,8 +421,9 @@ try {
 var FX = {
     ao: true,
     // The finest scale of the muscle fibres in a frame in motion. Without it the muscles are smoother while they turn, and a close-up turns
-    // faster on a phone: a touch screen goes without (Maxime's choice). A still frame always has it.
-    fine: !isTouch,
+    // faster on a phone: a touch screen goes without in Fluide (Maxime's choice). In Détaillée the body must look the same turning as at rest
+    // (his choice too). A still frame always has it.
+    fine: !isTouch || !isLite,
     wet: true,
     fas: true,
     aa: true,
@@ -434,7 +435,7 @@ var FX = {
     // In motion, no back faces of vessels, nerves, viscera and ligaments (see Back faces).
     envers: isTouch,
     // In motion, cheaper reads of the muscle fibres (fibRead).
-    lect: isTouch,
+    lect: isTouch && isLite,
     // In motion, the transparent veils (fascias, faded layers) in one pass instead of two (see Veils).
     voile: isTouch,
     // A pinch does not wait for raycast trees: the zoom focus tests the triangles itself, after the next frame (see "Zoom focus without trees").
@@ -1181,8 +1182,9 @@ FX.still = async () => {
 // a softer picture. The steps are larger than they were, so that each one is seen in the frames, and a touch screen starts on the second.
 // With ?deux-passes the first step down is not the resolution but the depth pass of the shadows (noAo): it draws the whole geometry a second
 // time. A phone slowed by the triangles gains nothing from fewer pixels, and rsStep gave up there with both passes still drawn.
-var RSL = one ? [1, 0.85, 0.72, 0.6] : [1, 1, 0.85, 0.75, 0.65],
-  RS0 = one && isTouch ? 1 : 0,
+// In Détaillée a touch screen starts sharp and never goes under 85 %: who chose it wants the detail while the body turns too.
+var RSL = !one ? [1, 1, 0.85, 0.75, 0.65] : isTouch && !isLite ? [1, 0.85] : [1, 0.85, 0.72, 0.6],
+  RS0 = one && isTouch && isLite ? 1 : 0,
   noAo = false,
   rsl = RS0,
   rsF = [],
