@@ -439,6 +439,9 @@ var FX = {
     voile: isTouch,
     // A pinch does not wait for raycast trees: the zoom focus tests the triangles itself, after the next frame (see "Zoom focus without trees").
     pince: isTouch,
+    // Opening and hiding send less at once: fibre textures one by one (fibDraw), the copies for farMake in pieces and never under a finger,
+    // and a hidden structure only re-sends the triangle list from where it changes (showView).
+    etale: isTouch,
   },
   FXU = {
     l: {
@@ -2523,11 +2526,15 @@ function fibDraw() {
         }
       }
     })
-    .then((out) => {
+    .then(async (out) => {
       for (let k of Object.keys(out)) {
         let n = Math.sqrt(out[k].length / 4);
         fT[k].image = new ImageData(out[k], n, n);
         fT[k].needsUpdate = true;
+        // FX.etale: sent one by one, not all five in the first frame that shows the muscles.
+        if (!FX.etale) continue;
+        renderer.initTexture(fT[k]);
+        await new Promise((r) => setTimeout(r, 32));
       }
       requestRender();
     })
