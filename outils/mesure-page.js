@@ -23,6 +23,8 @@
   const r1 = (x) => Math.round(x * 10) / 10, sum = (a) => a.reduce((x, y) => x + y, 0);
   const quant = (a, q) => (a.length ? r1([...a].sort((x, y) => x - y)[Math.min(a.length - 1, Math.floor(a.length * q))]) : null);
 
+  const isSwitch = (n) => typeof atlas.fx[n] === "boolean"; // a name this version of the atlas does not have is neither lit (index.html) nor tried
+
   // ---- The run, kept across the two loads. part: 1 first load, 2 about to load again, 3 second load.
   let run = null, broken = false, sent = null, hidden = 0;
   try { run = JSON.parse(sessionStorage.getItem(KEY)); } catch {}
@@ -242,6 +244,7 @@
       puce: x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER), lissage: g.getParameter(g.SAMPLES), periode: quant(d, 0.5),
       chronoPuce: !!g.getExtension("EXT_disjoint_timer_query_webgl2"), tactile: matchMedia("(pointer: coarse)").matches, qualite: atlas.QUALITY,
       extensions: g.getSupportedExtensions(), ...qualities(), essai: ESSAI ? ESSAI.slice(6) : null,
+      essaiInconnus: ESSAI ? decodeURIComponent(ESSAI.slice(6)).split(",").filter((n) => !isSwitch(n)) : [],
       contexteSur: isSecureContext, serviceWorker: !!navigator.serviceWorker?.controller, reseau: navigator.connection?.effectiveType ?? null, ouvriers: atlas.ouvriers?.workers ?? null,
     };
     return run.appareil;
@@ -609,9 +612,9 @@
     return out.filter((s) => s.hidden).length;
   }
   async function triedRun() {
-    const R = run.essais, names = Object.keys(SWITCHES).filter((n) => n in atlas.fx);
+    const R = run.essais, names = Object.keys(SWITCHES).filter(isSwitch);
     R.presents = names;
-    R.absents = Object.keys(SWITCHES).filter((n) => !(n in atlas.fx));
+    R.absents = Object.keys(SWITCHES).filter((n) => !isSwitch(n));
     STEPS = 5 + names.length * 3 + (names.includes("voile") ? 1 : 0);
     const scene = async (key, label) => {
       for (const n of names) await step(`essai ${n} : ${label}`, async () => ((R[key] ??= {})[n] = await trial(n, close)));
@@ -690,7 +693,7 @@
     const boot = (d) => d && `${sec(d.squelette)} · blocage ${d.blocage} ms`;
     put("Puce graphique", a.puce);
     put("Qualité", a.qualite && `${a.qualite} · gardée à cette adresse : ${a.qualiteGardee || "aucune"} · sans le #fluide : ${a.qualiteSansDiese}`);
-    put("Réglages forcés (?essai)", a.essai && decodeURIComponent(a.essai));
+    put("Réglages forcés (?essai)", a.essai && decodeURIComponent(a.essai) + (a.essaiInconnus?.length ? ` · inconnus ici, ignorés : ${a.essaiInconnus.join(", ")}` : ""));
     put("Extensions WebGL", a.extensions && `${a.extensions.length} (liste dans le relevé)`);
     put("Écran", a.dessin && `${a.dessin.join(" × ")} points · ratio ${num(a.ratio)} · ${Math.round(1000 / a.periode)} Hz`);
     put("Cœurs, mémoire", a.coeurs && `${a.coeurs} cœurs · ${a.memoire ? a.memoire + " Go" : "mémoire inconnue"}`);
