@@ -1,0 +1,810 @@
+{
+"Internal jugular vein": {
+  "origine": [{"a": ["Left brachiocephalic vein", "Right brachiocephalic vein"], "src": "S p.303"}],
+  "origine_l": [{"a": "Left brachiocephalic vein", "src": "S p.303"}],
+  "origine_r": [{"a": "Right brachiocephalic vein", "src": "S p.303"}],
+  "fin": [{"a": "Inferior petrosal sinus", "src": "S p.100"}],
+  "calibre": [9, 8.4, 7.4, 6.2, 5.8, 5.6, 5.2, 4.8, 4.2, 3.2, 2.2],
+  "pli": 90,
+  "regles": [
+    {"t": "cote", "avec": "Left common carotid artery", "k": "lat+ant", "d": 14, "ou": [{"dela": {"xyz": [30, 1425, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1462, 0]}, "vers": "inf"}], "seul": "l", "poids": 0.5, "src": "S p.279", "txt": "à la racine du cou, en dehors et en avant de la carotide commune"},
+    {"t": "cote", "avec": "Right common carotid artery", "k": "lat", "d": 10, "ou": [{"dela": {"xyz": [30, 1425, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1462, 0]}, "vers": "inf"}], "seul": "r", "poids": 0.5, "src": "S p.279", "txt": "latérale à la carotide commune dans la gaine carotidienne"},
+    {"t": "cote", "avec": "Left common carotid artery", "k": "lat", "d": 8, "ou": [{"dela": {"xyz": [30, 1462, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1484, 0]}, "vers": "inf"}], "seul": "l", "poids": 0.5, "src": "S p.279", "txt": "latérale à la carotide commune dans la gaine carotidienne"},
+    {"t": "cote", "avec": "Right common carotid artery", "k": "lat", "d": 8, "ou": [{"dela": {"xyz": [30, 1462, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1484, 0]}, "vers": "inf"}], "seul": "r", "poids": 0.5, "src": "S p.279", "txt": "latérale à la carotide commune dans la gaine carotidienne"},
+    {"t": "cote", "avec": "Internal carotid artery", "k": "lat+post", "d": 9, "ou": [{"dela": {"xyz": [30, 1488, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1562, 0]}, "vers": "inf"}], "poids": 0.5, "src": "S p.278", "txt": "au cou, en dehors de la carotide interne et de plus en plus en arrière d'elle vers la base du crâne"},
+    {"t": "sous", "avec": "Sternocleidomastoid muscle", "k": "ant+lat", "ou": [{"dela": {"xyz": [30, 1450, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1530, 0]}, "vers": "inf"}], "poids": 0.3, "src": "S p.303", "txt": "chemine sous le sterno-cléido-mastoïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [27.5, 1430, 12]}, "poids": 30, "seul": "l", "src": "A Gray", "txt": "en avant et en dehors de la carotide commune à la racine du cou"},
+    {"t": "passe", "d": 2, "par": {"xyz": [27.5, 1430, 13]}, "poids": 30, "seul": "r", "src": "A Gray", "txt": "en avant et en dehors de la carotide commune à la racine du cou"},
+    {"t": "passe", "d": 2, "par": {"xyz": [29.3, 1444, 9.5]}, "poids": 30, "src": "S p.303", "txt": "sous le sterno-cléido-mastoïdien, en avant du scalène antérieur, au côté latéral de la carotide commune"},
+    {"t": "passe", "d": 2, "par": {"xyz": [31, 1452, 8.2]}, "poids": 30, "src": "S p.303", "txt": "sous le sterno-cléido-mastoïdien, en avant du scalène antérieur, au côté latéral de la carotide commune"},
+    {"t": "passe", "d": 2, "par": {"xyz": [32.4, 1459, 6.6]}, "poids": 30, "src": "S p.303", "txt": "sous le sterno-cléido-mastoïdien, en avant du scalène antérieur, au côté latéral de la carotide commune"},
+    {"t": "passe", "d": 2, "par": {"xyz": [33.7, 1465, 4.6]}, "poids": 30, "src": "S p.303", "txt": "sous le sterno-cléido-mastoïdien, en avant du scalène antérieur, au côté latéral de la carotide commune"},
+    {"t": "passe", "d": 2, "par": {"xyz": [35.2, 1471, 2.4]}, "poids": 30, "src": "S p.279", "txt": "latérale à la carotide commune, sous le sterno-cléido-mastoïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [36.8, 1477.5, 0]}, "poids": 30, "src": "S p.279", "txt": "latérale à la carotide commune, sous le sterno-cléido-mastoïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [37.9, 1484, -2.6]}, "poids": 30, "src": "S p.278", "txt": "latérale à la bifurcation carotidienne puis à la carotide interne"},
+    {"t": "passe", "d": 2, "par": {"xyz": [38.5, 1490, -4.4]}, "poids": 30, "src": "S p.278", "txt": "latérale à la bifurcation carotidienne puis à la carotide interne"},
+    {"t": "passe", "d": 2, "par": {"xyz": [38.6, 1496, -5.4]}, "poids": 30, "src": "S p.278", "txt": "latérale à la bifurcation carotidienne puis à la carotide interne"},
+    {"t": "passe", "d": 2, "par": {"xyz": [38.5, 1502, -5.6]}, "poids": 30, "src": "S p.278", "txt": "latérale à la bifurcation carotidienne puis à la carotide interne"},
+    {"t": "passe", "d": 2, "par": {"xyz": [37.7, 1508, -5.4]}, "poids": 30, "src": "S p.278", "txt": "latérale à la bifurcation carotidienne puis à la carotide interne"},
+    {"t": "passe", "d": 2, "par": {"xyz": [37.2, 1514, -4.8]}, "poids": 30, "src": "S p.278", "txt": "latérale à la bifurcation carotidienne puis à la carotide interne"},
+    {"t": "passe", "d": 2, "par": {"xyz": [37.4, 1520, -3.6]}, "poids": 30, "src": "S p.278", "txt": "latérale à la bifurcation carotidienne puis à la carotide interne"},
+    {"t": "passe", "d": 2, "par": {"xyz": [36.6, 1526, -3.2]}, "poids": 30, "src": "S p.278", "txt": "latérale à la bifurcation carotidienne puis à la carotide interne"},
+    {"t": "passe", "d": 2, "par": {"xyz": [36.2, 1531, -3.4]}, "poids": 30, "src": "S p.151", "txt": "dans l'espace rétrostylien, en dehors et en arrière de la carotide interne"},
+    {"t": "passe", "d": 2, "par": {"xyz": [35.5, 1536, -5]}, "poids": 30, "src": "S p.151", "txt": "dans l'espace rétrostylien, en dehors et en arrière de la carotide interne"},
+    {"t": "passe", "d": 2, "par": {"xyz": [34, 1542, -4.4]}, "poids": 30, "src": "S p.151", "txt": "dans l'espace rétrostylien, en dehors et en arrière de la carotide interne"},
+    {"t": "passe", "d": 2, "par": {"xyz": [34.6, 1549, -4]}, "poids": 30, "src": "S p.151", "txt": "dans l'espace rétrostylien, en dehors et en arrière de la carotide interne"},
+    {"t": "passe", "d": 2, "par": {"xyz": [36, 1557, -6]}, "poids": 30, "src": "S p.151", "txt": "dans l'espace rétrostylien, en dehors et en arrière de la carotide interne"}
+  ],
+  "libre": ["Sternocleidomastoid muscle", "Posterior belly of digastric muscle", "Stylohyoid muscle", "Omohyoid muscle", "Scalenus anterior muscle", "Scalenus medius muscle", "Left common carotid artery", "Right common carotid artery", "Internal carotid artery", "External carotid artery", "Accessory nerve (XI)", "Vagus nerve (X)", "Glossopharyngeal nerve (IX)", "Phrenic nerve", "Supraclavicular nerves", "Transverse cervical nerve", "Great auricular nerve", "Inferior thyroid artery", "Ascending cervical artery", "Superior thyroid vein", "Lingual vein", "Superior thyroid artery"],
+  "limites": {"vaisseau": "les nerfs du cou (XI, phrénique, grand auriculaire) occupent encore l'interstice postéro-latéral à la carotide, seule place de la veine entre l'artère et le sterno-cléido-mastoïdien ; leur trajet est provisoire et sera refait autour d'elle"}
+},
+"Left common carotid artery": {
+  "origine": [{"a": "Aortic arch"}],
+  "fin": [{"a": "Internal carotid artery.l"}, {"a": "External carotid artery.l"}],
+  "regles": [
+    {"t": "cote", "avec": "Trachea", "k": "lat", "d": 20, "ou": [{"dela": {"xyz": [30, 1425, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1455, 0]}, "vers": "inf"}], "src": "S p.277", "txt": "latérale à la trachée, à la base du cou"},
+    {"t": "cote", "avec": "Thyroid gland", "k": "lat+post", "d": 10, "ou": [{"dela": {"xyz": [30, 1459, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1480, 0]}, "vers": "inf"}], "src": "S p.277", "txt": "en arrière et en dehors du lobe de la thyroïde"},
+    {"t": "sous", "avec": "Sternocleidomastoid muscle.l", "k": "ant+lat", "ou": [{"dela": {"xyz": [30, 1440, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1482, 0]}, "vers": "inf"}], "src": "S p.277", "txt": "recouverte par le sterno-cléido-mastoïdien"},
+    {"t": "cote", "avec": "Vertebra C6", "k": "ant", "d": 25, "ou": [{"dela": {"xyz": [30, 1457, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1472, 0]}, "vers": "inf"}], "src": "A Gray", "txt": "devant le tubercule antérieur de C6"}
+  ]
+},
+"Right common carotid artery": {
+  "origine": [{"a": "Brachiocephalic trunk"}],
+  "fin": [{"a": "Internal carotid artery.r"}, {"a": "External carotid artery.r"}],
+  "regles": [
+    {"t": "cote", "avec": "Trachea", "k": "med", "d": 20, "ou": [{"dela": {"xyz": [30, 1425, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1455, 0]}, "vers": "inf"}], "src": "S p.277", "txt": "latérale à la trachée, à la base du cou"},
+    {"t": "cote", "avec": "Thyroid gland", "k": "med+post", "d": 10, "ou": [{"dela": {"xyz": [30, 1459, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1480, 0]}, "vers": "inf"}], "src": "S p.277", "txt": "en arrière et en dehors du lobe de la thyroïde"},
+    {"t": "sous", "avec": "Sternocleidomastoid muscle.r", "k": "ant+med", "ou": [{"dela": {"xyz": [30, 1440, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1482, 0]}, "vers": "inf"}], "src": "S p.277", "txt": "recouverte par le sterno-cléido-mastoïdien"},
+    {"t": "cote", "avec": "Vertebra C6", "k": "ant", "d": 25, "ou": [{"dela": {"xyz": [30, 1457, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1472, 0]}, "vers": "inf"}], "src": "A Gray", "txt": "devant le tubercule antérieur de C6"}
+  ]
+},
+"External carotid artery": {
+  "origine": [{"a": ["Left common carotid artery", "Right common carotid artery"]}],
+  "fin": [{"a": "Superficial temporal artery"}, {"a": "Maxillary artery"}],
+  "libre": ["Posterior belly of digastric muscle", "Stylohyoid muscle", "Sternocleidomastoid muscle", "Internal carotid artery", "Internal jugular vein", "Stylopharyngeus muscle", "Middle pharyngeal constrictor", "Medial pterygoid muscle", "Styloglossus muscle", "Hypoglossal nerve (XII)", "Glossopharyngeal nerve (IX)", "Vagus nerve (X)", "Superior laryngeal nerve", "Facial nerve (VII)"],
+  "calibre": [6.6, 6.2, 5.8, 5.6, 5.4, 5.2, 5],
+  "regles": [
+    {"t": "cote", "avec": "Internal carotid artery", "k": "med+ant", "d": 12, "ou": [{"dela": {"xyz": [30, 1500, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1518, 0]}, "vers": "inf"}], "poids": 0.4, "src": "S p.278", "txt": "d'abord en dedans et en avant de la carotide interne"},
+    {"t": "sous", "avec": "Posterior belly of digastric muscle", "k": "lat", "ou": [{"dela": {"xyz": [30, 1524, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1532, 0]}, "vers": "inf"}], "poids": 0.4, "src": "A Gray", "txt": "croise la face profonde du ventre postérieur du digastrique"},
+    {"t": "sous", "avec": "Stylohyoid muscle", "k": "lat", "ou": [{"dela": {"xyz": [30, 1530, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1539, 0]}, "vers": "inf"}], "poids": 0.4, "src": "A Gray", "txt": "croise la face profonde du stylo-hyoïdien"},
+    {"t": "dans", "avec": "Parotid gland", "ou": [{"dela": {"xyz": [30, 1545, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1560, 0]}, "vers": "inf"}], "src": "S p.143", "txt": "traverse la parotide"},
+    {"t": "cote", "avec": "Mandible", "k": "post", "d": 14, "ou": [{"dela": {"xyz": [30, 1546, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1559, 0]}, "vers": "inf"}], "src": "S p.275", "txt": "monte en arrière de la branche de la mandibule jusque derrière son col"},
+    {"t": "passe", "d": 2, "par": {"xyz": [30.8, 1497, 3.2]}, "poids": 30, "src": "S p.278", "txt": "en dedans et en avant de la carotide interne, puis sous le digastrique et le stylo-hyoïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [29.8, 1504, 5.6]}, "poids": 30, "src": "S p.278", "txt": "en dedans et en avant de la carotide interne, puis sous le digastrique et le stylo-hyoïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [28.2, 1511, 7]}, "poids": 30, "src": "S p.278", "txt": "en dedans et en avant de la carotide interne, puis sous le digastrique et le stylo-hyoïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [25.6, 1518, 7.8]}, "poids": 30, "src": "S p.278", "txt": "en dedans et en avant de la carotide interne, puis sous le digastrique et le stylo-hyoïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [24, 1524, 7.6]}, "poids": 30, "src": "S p.278", "txt": "en dedans et en avant de la carotide interne, puis sous le digastrique et le stylo-hyoïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [25.8, 1530, 8.6]}, "poids": 30, "src": "S p.278", "txt": "en dedans et en avant de la carotide interne, puis sous le digastrique et le stylo-hyoïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [29.8, 1536, 8.4]}, "poids": 30, "src": "S p.278", "txt": "en dedans et en avant de la carotide interne, puis sous le digastrique et le stylo-hyoïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [34, 1541.5, 7.6]}, "poids": 30, "src": "S p.278", "txt": "en dedans et en avant de la carotide interne, puis sous le digastrique et le stylo-hyoïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [38.5, 1547, 5.8]}, "poids": 30, "src": "S p.278", "txt": "en dedans et en avant de la carotide interne, puis sous le digastrique et le stylo-hyoïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [42, 1553, 4.6]}, "poids": 30, "src": "S p.278", "txt": "en dedans et en avant de la carotide interne, puis sous le digastrique et le stylo-hyoïdien"}
+  ]
+},
+"External jugular vein": {
+  "origine": [{"a": ["Left subclavian vein", "Right subclavian vein"], "pres": {"xyz": [46, 1409, 20]}}],
+  "fin": [{"a": "Posterior division of retromandibular vein"}],
+  "origine_r": [{"a": ["Left subclavian vein", "Right subclavian vein"], "pres": {"xyz": [46, 1408, 23]}}],
+  "regles": [
+    {"t": "cote", "avec": "Scalenus anterior muscle", "k": "ant+lat", "d": 22, "ou": [{"dela": {"xyz": [30, 1418, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1440, 0]}, "vers": "inf"}], "src": "A Gray", "txt": "en avant du scalène antérieur avant de se jeter dans la subclavière"},
+    {"t": "cote", "avec": "Sternocleidomastoid muscle", "k": "lat+ant", "d": 8, "ou": [{"dela": {"xyz": [30, 1484, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1532, 0]}, "vers": "inf"}], "src": "S p.276", "txt": "croise la face superficielle du sterno-cléido-mastoïdien"},
+    {"t": "sous", "avec": "Platysma", "k": "ant+lat", "ou": [{"dela": {"xyz": [30, 1455, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1520, 0]}, "vers": "inf"}], "min": 0.8, "src": "S p.276", "txt": "sous le platysma"},
+    {"t": "passe", "d": 3, "par": {"xyz": [46.8, 1438, 8.6]}, "poids": 20, "src": "A Gray", "txt": "contourne en avant le scalène antérieur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [46.4, 1446, 6.5]}, "poids": 20, "src": "A Gray", "txt": "contourne en avant le scalène antérieur"}
+  ]
+},
+"Posterior division of retromandibular vein": {
+  "origine": [{"a": "External jugular vein"}],
+  "fin": [{"a": "Retromandibular vein"}],
+  "calibre": 3,
+  "regles": [
+    {"t": "cote", "avec": "Sternocleidomastoid muscle", "k": "ant+lat", "d": 8, "src": "S p.143", "txt": "passe à la surface du sterno-cléido-mastoïdien pour former la jugulaire externe"}
+  ]
+},
+"Anterior division of retromandibular vein": {
+  "origine": [{"a": "Common facial vein"}],
+  "fin": [{"a": "Retromandibular vein"}],
+  "calibre": 3,
+  "regles": [
+    {"t": "cote", "avec": "Posterior belly of digastric muscle", "k": "lat+ant", "d": 12, "src": "S p.143", "txt": "descend en dehors du ventre postérieur du digastrique"}
+  ]
+},
+"Retromandibular vein": {
+  "origine": [{"a": ["Anterior division of retromandibular vein", "Posterior division of retromandibular vein"]}],
+  "fin": [{"a": "Superficial temporal veins"}, {"a": "Maxillary veins"}],
+  "calibre": 3,
+  "regles": [
+    {"t": "cote", "avec": "External carotid artery", "k": "lat+ant", "d": 14, "src": "S p.143", "txt": "dans la parotide, plus superficielle que la carotide externe"},
+    {"t": "dans", "avec": "Parotid gland", "src": "S p.143", "txt": "traverse la parotide"}
+  ]
+},
+"Common facial vein": {
+  "origine": [{"a": "Internal jugular vein", "pres": {"xyz": [37.2, 1517, -3.6]}}],
+  "fin": [{"a": "Facial vein"}, {"a": "Anterior division of retromandibular vein"}],
+  "libre": ["Sternocleidomastoid muscle", "Internal carotid artery", "External carotid artery", "Posterior belly of digastric muscle", "Stylohyoid muscle", "Hypoglossal nerve (XII)", "Glossopharyngeal nerve (IX)"],
+  "calibre": [3.4, 3.2],
+  "pli": 80,
+  "regles": [
+    {"t": "cote", "avec": "Internal carotid artery", "k": "lat+ant", "d": 14, "src": "S p.276", "txt": "croise la face superficielle des carotides"},
+    {"t": "passe", "d": 2, "par": {"xyz": [35.3, 1521, 1.6]}, "poids": 25, "src": "S p.276", "txt": "entre la carotide interne et le sterno-cléido-mastoïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [34, 1525, 6]}, "poids": 25, "src": "S p.276", "txt": "entre la carotide interne et le sterno-cléido-mastoïdien"}
+  ]
+},
+"Anterior jugular vein": {
+  "origine": [{"a": "External jugular vein"}],
+  "fin": [],
+  "libres": 1,
+  "pli": 75,
+  "calibre": [2, 1.7, 1.4, 1],
+  "regles": [
+    {"t": "sous", "avec": "Sternocleidomastoid muscle", "k": "ant", "ou": [{"dela": {"xyz": [14, 1500, 0]}, "vers": "lat"}, {"dela": {"xyz": [28, 1500, 0]}, "vers": "med"}], "min": 0.7, "src": "S p.276", "txt": "passe en arrière du sterno-cléido-mastoïdien au bas du cou"},
+    {"t": "cote", "avec": ["Sternohyoid muscle", "Trachea"], "k": "ant", "d": 12, "ou": [{"dela": {"xyz": [30, 1428, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1460, 0]}, "vers": "inf"}], "src": "S p.276", "txt": "près de la ligne médiane, devant les muscles sous-hyoïdiens"}
+  ]
+},
+"Superior thyroid artery": {
+  "origine": [{"a": "External carotid artery"}],
+  "fin": [{"a": "Thyroid gland"}, {"a": "Quadrangular membrane"}, {"a": "Thyrohyoid muscle"}],
+  "libres": 1,
+  "pli": 80,
+  "regles": [
+    {"t": "cote", "avec": "Thyroid gland", "k": "sup+ant", "d": 16, "ou": [{"dela": {"xyz": [30, 1470, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1486, 0]}, "vers": "inf"}], "src": "S p.297", "txt": "descend vers le pôle supérieur de la thyroïde"},
+    {"t": "sous", "avec": "Sternocleidomastoid muscle", "k": "ant+lat", "ou": [{"dela": {"xyz": [30, 1486, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1497, 0]}, "vers": "inf"}], "min": 0.7, "src": "A Gray", "txt": "sous le bord antérieur du sterno-cléido-mastoïdien"},
+    {"t": "passe", "d": 3, "par": {"xyz": [27, 1493, 8]}, "poids": 20, "src": "S p.275", "txt": "descend en avant et en dedans, depuis le début de la carotide externe"},
+    {"t": "passe", "d": 3, "par": {"xyz": [23, 1488, 10.5]}, "poids": 20, "src": "S p.275", "txt": "descend en avant et en dedans, depuis le début de la carotide externe"},
+    {"t": "passe", "d": 3, "par": {"xyz": [20, 1481.5, 14]}, "poids": 20, "src": "S p.275", "txt": "descend en avant et en dedans, depuis le début de la carotide externe"}
+  ]
+},
+"Superior thyroid vein": {
+  "origine": [{"par": {"xyz": [17.5, 1479, 13]}, "d": 3}, {"a": "Internal jugular vein", "pres": {"xyz": [35.6, 1473, 1.6]}}],
+  "fin": [{"a": "Thyroid gland"}],
+  "detache": ["External jugular vein"],
+  "libre": ["Sternocleidomastoid muscle", "Internal jugular vein", "External jugular vein", "Platysma", "Left common carotid artery", "Right common carotid artery"],
+  "calibre": [1.4, 1.8],
+  "pli": 70,
+  "regles": [
+    {"t": "cote", "avec": ["Left common carotid artery", "Right common carotid artery"], "k": "ant", "d": 14, "ou": [{"dela": {"xyz": [24, 1500, 0]}, "vers": "lat"}, {"dela": {"xyz": [33, 1500, 0]}, "vers": "med"}], "src": "S p.297", "txt": "croise en avant la carotide commune"},
+    {"t": "passe", "d": 3, "par": {"xyz": [23, 1480, 11.5]}, "poids": 20, "src": "S p.297", "txt": "gagne la jugulaire interne en croisant la face antérieure de la carotide commune"},
+    {"t": "passe", "d": 3, "par": {"xyz": [28, 1478, 8]}, "poids": 20, "src": "S p.297", "txt": "gagne la jugulaire interne en croisant la face antérieure de la carotide commune"}
+  ]
+},
+"Thyrocervical trunk": {
+  "origine": [{"a": ["Left subclavian artery", "Right subclavian artery"], "pres": {"xyz": [37, 1415.4, 0.3]}}],
+  "fin": [{"a": "Inferior thyroid artery"}, {"a": "Transverse cervical artery"}, {"a": "Suprascapular artery"}],
+  "detache": ["Internal thoracic artery", "Vertebral artery"],
+  "libre": ["Scalenus anterior muscle"],
+  "origine_r": [{"a": ["Left subclavian artery", "Right subclavian artery"], "pres": {"xyz": [37, 1418, 3]}}],
+  "calibre": 4.4,
+  "regles": [
+    {"t": "cote", "avec": "Scalenus anterior muscle", "k": "med", "d": 10, "min": 0.6, "src": "S p.302", "txt": "le long du bord médial du scalène antérieur"}
+  ]
+},
+"Inferior thyroid artery": {
+  "origine": [{"a": "Thyrocervical trunk"}],
+  "fin": [{"a": "Thyroid gland"}],
+  "libre": ["Scalenus anterior muscle", "Longus colli muscle", "Internal jugular vein", "Vagus nerve (X)", "Phrenic nerve", "Sympathetic trunk", "Left common carotid artery", "Right common carotid artery"],
+  "pli": 80,
+  "calibre": [3, 2.8, 2.4, 2],
+  "regles": [
+    {"t": "cote", "avec": "Scalenus anterior muscle", "k": "med", "d": 8, "ou": [{"dela": {"xyz": [30, 1434, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1450, 0]}, "vers": "inf"}], "poids": 0.5, "src": "A Gray", "txt": "monte le long du bord médial du scalène antérieur"},
+    {"t": "cote", "avec": ["Left common carotid artery", "Right common carotid artery"], "k": "post", "d": 10, "ou": [{"dela": {"xyz": [19, 1500, 0]}, "vers": "lat"}, {"dela": {"xyz": [26, 1500, 0]}, "vers": "med"}], "poids": 0.5, "src": "S p.297", "txt": "croise en arrière la carotide commune"},
+    {"t": "passe", "d": 2, "par": {"xyz": [33.2, 1440, 1]}, "poids": 30, "src": "S p.297", "txt": "passe en arrière de la gaine carotidienne à hauteur de C6 et gagne la face postérieure du lobe thyroïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [31, 1447, -0.5]}, "poids": 30, "src": "S p.297", "txt": "passe en arrière de la gaine carotidienne à hauteur de C6 et gagne la face postérieure du lobe thyroïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [27.6, 1454, -2.6]}, "poids": 30, "src": "S p.297", "txt": "passe en arrière de la gaine carotidienne à hauteur de C6 et gagne la face postérieure du lobe thyroïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [24.6, 1459, -4.4]}, "poids": 30, "src": "S p.297", "txt": "passe en arrière de la gaine carotidienne à hauteur de C6 et gagne la face postérieure du lobe thyroïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [21, 1462.5, -4.8]}, "poids": 30, "src": "S p.297", "txt": "passe en arrière de la gaine carotidienne à hauteur de C6 et gagne la face postérieure du lobe thyroïdien"},
+    {"t": "passe", "d": 2, "par": {"xyz": [17.6, 1465, -2.6]}, "poids": 30, "src": "S p.297", "txt": "passe en arrière de la gaine carotidienne à hauteur de C6 et gagne la face postérieure du lobe thyroïdien"}
+  ]
+},
+"Ascending cervical artery": {
+  "origine": [{"a": "Inferior thyroid artery"}],
+  "fin": [],
+  "libre": ["Scalenus anterior muscle", "Phrenic nerve", "Internal jugular vein", "Longus capitis muscle", "Left common carotid artery", "Right common carotid artery"],
+  "libres": 1,
+  "calibre": [1.6, 1.4, 1.2],
+  "regles": [
+    {"t": "cote", "avec": "Scalenus anterior muscle", "k": "med+ant", "d": 10, "ou": [{"dela": {"xyz": [30, 1456, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1490, 0]}, "vers": "inf"}], "poids": 0.5, "src": "A Gray", "txt": "monte en dedans du scalène antérieur et du nerf phrénique"},
+    {"t": "passe", "d": 3, "par": {"xyz": [26.6, 1459, -3.4]}, "poids": 20, "src": "A Gray", "txt": "monte entre le scalène antérieur et le long de la tête"},
+    {"t": "passe", "d": 3, "par": {"xyz": [26.4, 1467, -6]}, "poids": 20, "src": "A Gray", "txt": "monte entre le scalène antérieur et le long de la tête"},
+    {"t": "passe", "d": 3, "par": {"xyz": [27, 1477, -7]}, "poids": 20, "src": "A Gray", "txt": "monte entre le scalène antérieur et le long de la tête"},
+    {"t": "passe", "d": 3, "par": {"xyz": [27, 1488, -7]}, "poids": 20, "src": "A Gray", "txt": "monte entre le scalène antérieur et le long de la tête"},
+    {"t": "passe", "d": 3, "par": {"xyz": [27, 1500, -6]}, "poids": 20, "src": "A Gray", "txt": "monte entre le scalène antérieur et le long de la tête"}
+  ]
+},
+"Transverse cervical artery": {
+  "origine": [{"a": "Thyrocervical trunk"}],
+  "fin": [{"a": ["Ascending part of trapezius muscle", "Transverse part of trapezius muscle", "Levator scapulae"]}],
+  "libre": ["Scalenus anterior muscle", "Phrenic nerve", "External jugular vein"],
+  "libres": 2,
+  "pli": 90,
+  "regles": [
+    {"t": "cote", "avec": "Scalenus anterior muscle", "k": "ant", "d": 8, "ou": [{"dela": {"xyz": [37, 1500, 0]}, "vers": "lat"}, {"dela": {"xyz": [43, 1500, 0]}, "vers": "med"}], "poids": 0.5, "src": "S p.302", "txt": "passe en avant du scalène antérieur"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [37, 1432.5, 7]}, "poids": 25, "src": "S p.302", "txt": "croise en avant le scalène antérieur"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [41, 1434, 8.4]}, "poids": 25, "src": "S p.302", "txt": "croise en avant le scalène antérieur"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [45, 1434, 4.6]}, "poids": 25, "src": "S p.302", "txt": "croise en avant le scalène antérieur"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [50, 1433, 1.4]}, "poids": 25, "src": "S p.302", "txt": "croise en avant le scalène antérieur"}
+  ]
+},
+"Costocervical trunk": {
+  "origine": [{"a": ["Left subclavian artery", "Right subclavian artery"]}],
+  "fin": [{"a": "Supreme intercostal artery"}, {"a": "Deep cervical artery"}],
+  "mineur": true,
+  "calibre": [3, 2.6],
+  "regles": [
+    {"t": "cote", "avec": "First rib", "k": "sup+ant", "d": 30, "min": 0.6, "src": "S p.302", "txt": "passe en arrière au-dessus du dôme pleural vers le col de la première côte"}
+  ]
+},
+"Deep cervical artery": {
+  "origine": [{"a": "Costocervical trunk"}],
+  "fin": [],
+  "libre": ["Splenius colli muscle", "Splenius capitis muscle", "Ascending part of trapezius muscle", "Longissimus capitis muscle", "Longissimus colli muscle", "Levator scapulae", "Spinalis capitis muscle", "Semispinalis colli muscle", "Roots of brachial plexus"],
+  "libres": 1,
+  "pli": 70,
+  "calibre": [2, 1.8, 1.6, 1.4, 1],
+  "regles": [
+    {"t": "entre", "avec": ["Spinalis capitis muscle", "Semispinalis colli muscle"], "d": 10, "ou": [{"dela": {"xyz": [30, 1458, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1500, 0]}, "vers": "inf"}], "poids": 0.5, "src": "R p.37", "txt": "monte entre le semi-épineux de la tête et celui du cou"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [40, 1441, -20]}, "poids": 20, "src": "S p.302", "txt": "passe en arrière entre le processus transverse de C7 et le col de la première côte"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [36, 1446, -25]}, "poids": 20, "src": "S p.302", "txt": "passe en arrière entre le processus transverse de C7 et le col de la première côte"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [33, 1447.5, -29]}, "poids": 20, "src": "S p.302", "txt": "passe en arrière entre le processus transverse de C7 et le col de la première côte"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [31.5, 1449.5, -34]}, "poids": 20, "src": "S p.302", "txt": "passe en arrière entre le processus transverse de C7 et le col de la première côte"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [29.4, 1453, -39.4]}, "poids": 20, "src": "S p.302", "txt": "passe en arrière entre le processus transverse de C7 et le col de la première côte"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [24.5, 1462, -41.5]}, "poids": 20, "src": "R p.37", "txt": "monte en avant du semi-épineux de la tête"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [22, 1469, -41.4]}, "poids": 20, "src": "R p.37", "txt": "monte en avant du semi-épineux de la tête"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [20, 1475, -41]}, "poids": 20, "src": "R p.37", "txt": "monte en avant du semi-épineux de la tête"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [17.4, 1483, -41]}, "poids": 20, "src": "R p.37", "txt": "monte en avant du semi-épineux de la tête"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [15.5, 1490, -41]}, "poids": 20, "src": "R p.37", "txt": "monte en avant du semi-épineux de la tête"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [14, 1500, -41]}, "poids": 20, "src": "R p.37", "txt": "monte en avant du semi-épineux de la tête"}
+  ]
+},
+"Vertebral artery": {
+  "origine": [{"a": ["Left subclavian artery", "Right subclavian artery"], "pres": {"xyz": [30.5, 1412.3, -1.9]}}],
+  "fin": [{"a": "Basilar artery"}],
+  "detache": ["Internal thoracic artery", "Thyrocervical trunk"],
+  "origine_r": [{"a": ["Left subclavian artery", "Right subclavian artery"], "pres": {"xyz": [31, 1418, 3]}}],
+  "pli": 85,
+  "calibre": [4.2, 4, 3.8, 3.6, 3.4, 3.4],
+  "regles": [
+    {"t": "cote", "avec": "Longus colli muscle", "k": "lat", "d": 12, "ou": [{"dela": {"xyz": [30, 1440, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1458, 0]}, "vers": "inf"}], "src": "A Gray", "txt": "monte en dehors du long du cou jusqu'au foramen transversaire de C6"},
+    {"t": "cote", "avec": "Atlas (C1)", "k": "sup", "d": 10, "ou": [{"dela": {"xyz": [30, 1551, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1556, 0]}, "vers": "inf"}], "min": 0.7, "src": "R p.38", "txt": "creuse son sillon sur l'arc postérieur de l'atlas, derrière la masse latérale"},
+    {"t": "passe", "d": 3, "par": {"xyz": [22, 1463, -17]}, "poids": 20, "src": "S p.302", "txt": "monte dans les foramens transversaires de C6 à C1"},
+    {"t": "passe", "d": 3, "par": {"xyz": [19, 1473, -15]}, "poids": 20, "src": "S p.302", "txt": "monte dans les foramens transversaires de C6 à C1"},
+    {"t": "passe", "d": 3, "par": {"xyz": [18, 1485, -13]}, "poids": 20, "src": "S p.302", "txt": "monte dans les foramens transversaires de C6 à C1"},
+    {"t": "passe", "d": 3, "par": {"xyz": [17, 1497, -12]}, "poids": 20, "src": "S p.302", "txt": "monte dans les foramens transversaires de C6 à C1"},
+    {"t": "passe", "d": 3, "par": {"xyz": [17, 1509, -12]}, "poids": 20, "src": "S p.302", "txt": "monte dans les foramens transversaires de C6 à C1"},
+    {"t": "passe", "d": 3, "par": {"xyz": [19, 1521, -15]}, "poids": 20, "src": "S p.302", "txt": "monte dans les foramens transversaires de C6 à C1"},
+    {"t": "passe", "d": 3, "par": {"xyz": [25, 1537, -15]}, "poids": 20, "src": "S p.302", "txt": "monte dans les foramens transversaires de C6 à C1"},
+    {"t": "passe", "d": 3, "par": {"xyz": [24, 1552.6, -27]}, "poids": 20, "src": "R p.38", "txt": "contourne la masse latérale de l'atlas puis entre par le foramen magnum"},
+    {"t": "passe", "d": 3, "par": {"xyz": [14, 1570, -17]}, "poids": 20, "src": "R p.38", "txt": "contourne la masse latérale de l'atlas puis entre par le foramen magnum"}
+  ]
+},
+"Vertebral vein": {
+  "origine": [{"a": ["Left brachiocephalic vein", "Right brachiocephalic vein"]}],
+  "fin": [{"a": "Occipital vein"}],
+  "detache": ["Left subclavian vein", "Right subclavian vein"],
+  "pli": 75,
+  "calibre": [3.4, 3, 2.4, 2, 2, 2, 1.8, 1.6],
+  "regles": [
+    {"t": "longe", "avec": "Vertebral artery", "d": 5, "ou": [{"dela": {"xyz": [30, 1462, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1540, 0]}, "vers": "inf"}], "src": "S p.302", "txt": "accompagne l'artère vertébrale dans les foramens transversaires"},
+    {"t": "cote", "avec": "Vertebral artery", "k": "ant+lat", "d": 14, "ou": [{"dela": {"xyz": [30, 1428, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1448, 0]}, "vers": "inf"}], "src": "A Gray", "txt": "descend devant l'artère au bas du cou jusqu'à la veine brachio-céphalique"}
+  ]
+},
+"Lingual artery": {
+  "origine": [{"a": "External carotid artery"}],
+  "fin": [{"a": "Tongue"}],
+  "libre": ["Posterior belly of digastric muscle", "Stylohyoid muscle", "Middle pharyngeal constrictor", "Hyoglossus muscle", "Hypoglossal nerve (XII)"],
+  "libres": 2,
+  "pli": 75,
+  "calibre": [2.8, 2.6, 2.4, 2.2, 1.8, 1.4],
+  "regles": [
+    {"t": "sous", "avec": "Hyoglossus muscle", "k": "lat", "d": 20, "ou": [{"dela": {"xyz": [30, 1500, 38]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 56]}, "vers": "post"}], "poids": 0.5, "min": 0.8, "src": "S p.262", "txt": "passe sous le hyo-glosse, entre lui et le génio-glosse"},
+    {"t": "dans", "avec": "Tongue", "src": "S p.262", "txt": "s'épuise dans la langue"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [25, 1513.5, 10]}, "poids": 20, "src": "S p.262", "txt": "au-dessus de la grande corne de l'os hyoïde, contre le constricteur moyen, sous le digastrique"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [21.5, 1513, 14]}, "poids": 20, "src": "S p.262", "txt": "au-dessus de la grande corne de l'os hyoïde, contre le constricteur moyen, sous le digastrique"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [18.4, 1513.5, 19]}, "poids": 20, "src": "S p.262", "txt": "au-dessus de la grande corne de l'os hyoïde, contre le constricteur moyen, sous le digastrique"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [15.6, 1514, 25]}, "poids": 20, "src": "S p.262", "txt": "au-dessus de la grande corne de l'os hyoïde, contre le constricteur moyen, sous le digastrique"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [12.6, 1514.5, 31]}, "poids": 20, "src": "S p.262", "txt": "au-dessus de la grande corne de l'os hyoïde, contre le constricteur moyen, sous le digastrique"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [10, 1515, 37]}, "poids": 20, "src": "S p.262", "txt": "au-dessus de la grande corne de l'os hyoïde, contre le constricteur moyen, sous le digastrique"}
+  ]
+},
+"Lingual vein": {
+  "origine": [{"a": "Common facial vein"}],
+  "fin": [{"a": "Tongue"}],
+  "mineur": true,
+  "libre": ["Stylohyoid muscle", "Posterior belly of digastric muscle", "Medial pterygoid muscle"],
+  "libres": 1,
+  "calibre": [1.6, 1.2, 0.8],
+  "pli": 70,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [33.8, 1529.5, 13.6]}, "poids": 20, "src": "S p.276", "txt": "gagne la langue en dehors du stylo-hyoïdien puis au-dessus de la glande submandibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [32.4, 1531, 18.6]}, "poids": 20, "src": "S p.276", "txt": "gagne la langue en dehors du stylo-hyoïdien puis au-dessus de la glande submandibulaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [28.6, 1534.6, 22]}, "poids": 20, "src": "S p.276", "txt": "gagne la langue en dehors du stylo-hyoïdien puis au-dessus de la glande submandibulaire"}
+  ]
+},
+"Facial artery": {
+  "origine": [{"a": "External carotid artery"}],
+  "fin": [{"a": "Angular artery"}],
+  "libre": ["Posterior belly of digastric muscle", "Stylohyoid muscle", "Platysma", "Risorius muscle", "Stylopharyngeus muscle", "Middle pharyngeal constrictor", "Styloglossus muscle", "Superior pharyngeal constrictor", "Medial pterygoid muscle", "Hypoglossal nerve (XII)", "Glossopharyngeal nerve (IX)", "Lingual nerve", "Lingual artery", "Facial nerve (VII)"],
+  "pli": 100,
+  "calibre": [3, 2.8, 2.6, 2.4, 2.2, 2],
+  "regles": [
+    {"t": "sous", "avec": "Posterior belly of digastric muscle", "k": "lat", "ou": [{"dela": {"xyz": [30, 1500, 8]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 15]}, "vers": "post"}], "min": 0.6, "poids": 0.4, "src": "S p.133", "txt": "naît sous le ventre postérieur du digastrique"},
+    {"t": "cote", "avec": "Submandibular gland", "k": "sup+post", "d": 10, "ou": [{"dela": {"xyz": [30, 1500, 22]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 34]}, "vers": "post"}], "min": 0.6, "poids": 0.4, "src": "A Gray", "txt": "creuse la face postéro-supérieure de la glande submandibulaire"},
+    {"t": "cote", "avec": "Superficial part of masseter", "k": "ant", "d": 14, "ou": [{"dela": {"xyz": [30, 1509, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1518, 0]}, "vers": "inf"}, {"dela": {"xyz": [30, 1500, 44]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 60]}, "vers": "post"}], "min": 0.7, "poids": 0.4, "src": "S p.133", "txt": "croise le bord inférieur de la mandibule en avant du masséter"},
+    {"t": "cote", "avec": "Mandible", "k": "lat", "d": 6, "ou": [{"dela": {"xyz": [30, 1512, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1522, 0]}, "vers": "inf"}, {"dela": {"xyz": [30, 1500, 47]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 60]}, "vers": "post"}], "poids": 0.4, "src": "S p.133", "txt": "monte sur la face externe de la mandibule"},
+    {"t": "cote", "avec": "Bucinator", "k": "lat", "d": 8, "ou": [{"dela": {"xyz": [30, 1526, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1546, 0]}, "vers": "inf"}], "poids": 0.4, "src": "S p.249", "txt": "monte sur le buccinateur, vers la commissure puis le nez"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [23.2, 1526, 12.6]}, "poids": 25, "src": "A Gray", "txt": "sous le digastrique et le stylo-hyoïdien"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [25, 1528, 19]}, "poids": 25, "src": "A Gray", "txt": "sous le digastrique et le stylo-hyoïdien"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [28, 1525, 25]}, "poids": 25, "src": "A Gray", "txt": "sous le digastrique et le stylo-hyoïdien"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [29, 1519, 30.4]}, "poids": 25, "src": "S p.133", "txt": "contourne la glande submandibulaire puis le bord inférieur de la mandibule, en avant du masséter"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [30.4, 1513, 35]}, "poids": 25, "src": "S p.133", "txt": "contourne la glande submandibulaire puis le bord inférieur de la mandibule, en avant du masséter"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [31.6, 1508.4, 40]}, "poids": 25, "src": "S p.133", "txt": "contourne la glande submandibulaire puis le bord inférieur de la mandibule, en avant du masséter"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [34, 1507.6, 44.6]}, "poids": 25, "src": "S p.133", "txt": "contourne la glande submandibulaire puis le bord inférieur de la mandibule, en avant du masséter"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [36.9, 1511.5, 48.5]}, "poids": 25, "src": "S p.133", "txt": "contourne la glande submandibulaire puis le bord inférieur de la mandibule, en avant du masséter"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [36.6, 1518, 53.4]}, "poids": 25, "src": "S p.133", "txt": "contourne la glande submandibulaire puis le bord inférieur de la mandibule, en avant du masséter"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [35.8, 1525, 58]}, "poids": 25, "src": "S p.133", "txt": "contourne la glande submandibulaire puis le bord inférieur de la mandibule, en avant du masséter"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [34, 1532, 61.6]}, "poids": 25, "src": "S p.133", "txt": "contourne la glande submandibulaire puis le bord inférieur de la mandibule, en avant du masséter"}
+  ]
+},
+"Facial vein": {
+  "origine": [{"a": "Common facial vein"}],
+  "fin": [{"a": "Angular vein"}],
+  "libre": ["Platysma", "Risorius muscle", "Superficial part of masseter", "Facial artery", "Zygomaticus major muscle", "Facial nerve (VII)", "Submental artery"],
+  "pli": 90,
+  "calibre": [3, 2.8, 2.6, 2.4, 2],
+  "regles": [
+    {"t": "cote", "avec": "Submandibular gland", "k": "lat", "d": 12, "ou": [{"dela": {"xyz": [30, 1500, 28]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 38]}, "vers": "post"}], "min": 0.7, "src": "S p.249", "txt": "superficielle par rapport à la glande submandibulaire"},
+    {"t": "cote", "avec": "Facial artery", "k": "post+lat", "d": 9, "ou": [{"dela": {"xyz": [30, 1510, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1545, 0]}, "vers": "inf"}, {"dela": {"xyz": [30, 1500, 42]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 70]}, "vers": "post"}], "poids": 0.5, "src": "S p.133", "txt": "derrière l'artère faciale au bord antérieur du masséter"},
+    {"t": "cote", "avec": "Mandible", "k": "lat", "d": 7, "ou": [{"dela": {"xyz": [30, 1512, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1522, 0]}, "vers": "inf"}, {"dela": {"xyz": [30, 1500, 42]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 60]}, "vers": "post"}], "poids": 0.5, "src": "S p.133", "txt": "croise la face externe de la mandibule"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [33, 1525, 14]}, "poids": 25, "src": "S p.133", "txt": "croise la mandibule derrière l'artère faciale"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [32.4, 1522, 21]}, "poids": 25, "src": "S p.133", "txt": "croise la mandibule derrière l'artère faciale"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [32.3, 1518, 27]}, "poids": 25, "src": "S p.133", "txt": "croise la mandibule derrière l'artère faciale"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [32.6, 1512.5, 33]}, "poids": 25, "src": "S p.133", "txt": "croise la mandibule derrière l'artère faciale"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [33.4, 1507.6, 38.6]}, "poids": 25, "src": "S p.133", "txt": "croise la mandibule derrière l'artère faciale"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [36.8, 1507.5, 42]}, "poids": 25, "src": "S p.133", "txt": "croise la mandibule derrière l'artère faciale"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [39, 1512, 45]}, "poids": 25, "src": "S p.133", "txt": "croise la mandibule derrière l'artère faciale"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [39.2, 1518, 49]}, "poids": 25, "src": "S p.133", "txt": "croise la mandibule derrière l'artère faciale"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [38.4, 1524, 53.4]}, "poids": 25, "src": "S p.133", "txt": "croise la mandibule derrière l'artère faciale"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [37.2, 1530, 57.6]}, "poids": 25, "src": "S p.133", "txt": "croise la mandibule derrière l'artère faciale"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [36, 1537, 62]}, "poids": 25, "src": "S p.133", "txt": "croise la mandibule derrière l'artère faciale"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [34, 1544, 66]}, "poids": 25, "src": "S p.133", "txt": "croise la mandibule derrière l'artère faciale"}
+  ]
+},
+"Submental artery": {
+  "origine": [{"a": "Facial artery"}],
+  "fin": [],
+  "mineur": true,
+  "detache": ["Inferior alveolar artery"],
+  "libre": ["Platysma", "Submental vein"],
+  "libres": 3,
+  "pli": 80,
+  "calibre": [2, 1.6, 1.2, 0.8],
+  "regles": [
+    {"t": "cote", "avec": "Mandible", "k": "inf+med", "d": 14, "ou": [{"dela": {"xyz": [30, 1500, 42]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 60]}, "vers": "post"}], "poids": 0.5, "min": 0.7, "src": "S p.249", "txt": "suit le bord inférieur de la mandibule, sous le mylo-hyoïdien"},
+    {"t": "passe", "d": 3, "par": {"xyz": [27, 1504.4, 43]}, "poids": 20, "src": "S p.249", "txt": "court sous le mylo-hyoïdien, le long de la mandibule"},
+    {"t": "passe", "d": 3, "par": {"xyz": [23.4, 1500.6, 48]}, "poids": 20, "src": "S p.249", "txt": "court sous le mylo-hyoïdien, le long de la mandibule"},
+    {"t": "passe", "d": 3, "par": {"xyz": [19.6, 1498.4, 53]}, "poids": 20, "src": "S p.249", "txt": "court sous le mylo-hyoïdien, le long de la mandibule"},
+    {"t": "passe", "d": 3, "par": {"xyz": [15.4, 1497, 59]}, "poids": 20, "src": "S p.249", "txt": "court sous le mylo-hyoïdien, le long de la mandibule"}
+  ]
+},
+"Submental vein": {
+  "origine": [{"a": "Facial vein"}],
+  "fin": [],
+  "mineur": true,
+  "libre": ["Platysma", "Submental artery"],
+  "libres": 1,
+  "pli": 70,
+  "calibre": [1.6, 1.4, 1],
+  "regles": [
+    {"t": "cote", "avec": "Mandible", "k": "inf+med", "d": 12, "ou": [{"dela": {"xyz": [30, 1500, 44]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 72]}, "vers": "post"}], "poids": 0.5, "min": 0.7, "src": "S p.249", "txt": "suit le bord inférieur de la mandibule"},
+    {"t": "passe", "d": 3, "par": {"xyz": [30.4, 1504.6, 43]}, "poids": 20, "src": "S p.249", "txt": "court le long du bord inférieur de la mandibule"},
+    {"t": "passe", "d": 3, "par": {"xyz": [26.6, 1500.6, 48]}, "poids": 20, "src": "S p.249", "txt": "court le long du bord inférieur de la mandibule"},
+    {"t": "passe", "d": 3, "par": {"xyz": [22.4, 1497.4, 53]}, "poids": 20, "src": "S p.249", "txt": "court le long du bord inférieur de la mandibule"},
+    {"t": "passe", "d": 3, "par": {"xyz": [17.6, 1495.4, 59]}, "poids": 20, "src": "S p.249", "txt": "court le long du bord inférieur de la mandibule"},
+    {"t": "passe", "d": 3, "par": {"xyz": [12.4, 1494.6, 66]}, "poids": 20, "src": "S p.249", "txt": "court le long du bord inférieur de la mandibule"},
+    {"t": "passe", "d": 3, "par": {"xyz": [7.4, 1494.6, 73]}, "poids": 20, "src": "S p.249", "txt": "court le long du bord inférieur de la mandibule"}
+  ]
+},
+"Superior labial artery": {
+  "origine": [{"a": "Facial artery"}],
+  "fin": [],
+  "mineur": true,
+  "traverse": ["Orbicularis oris muscle"],
+  "libres": 1,
+  "calibre": [1.4, 1.1, 0.8],
+  "regles": [
+    {"t": "longe", "avec": "Orbicularis oris muscle", "d": 3, "ou": [{"dela": {"xyz": [30, 1500, 74]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 95]}, "vers": "post"}], "src": "S p.249", "txt": "chemine dans l'épaisseur de la lèvre supérieure"}
+  ]
+},
+"Superior labial vein": {
+  "origine": [{"a": "Facial vein"}],
+  "fin": [],
+  "mineur": true,
+  "traverse": ["Orbicularis oris muscle"],
+  "libres": 1,
+  "calibre": [1.4, 1.1, 0.8],
+  "regles": [
+    {"t": "longe", "avec": "Orbicularis oris muscle", "d": 3, "ou": [{"dela": {"xyz": [30, 1500, 74]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 95]}, "vers": "post"}], "src": "S p.249", "txt": "chemine dans la lèvre supérieure"}
+  ]
+},
+"Inferior labial artery": {
+  "origine": [{"a": "Facial artery"}],
+  "fin": [],
+  "mineur": true,
+  "traverse": ["Orbicularis oris muscle", "Depressor labii inferioris"],
+  "libres": 1,
+  "calibre": [1.4, 1.1, 0.8],
+  "regles": [
+    {"t": "sous", "avec": "Depressor anguli oris", "k": "ant+lat", "ou": [{"dela": {"xyz": [18, 1500, 0]}, "vers": "lat"}, {"dela": {"xyz": [30, 1500, 0]}, "vers": "med"}], "min": 0.5, "src": "S p.249", "txt": "passe sous l'abaisseur de l'angle de la bouche"}
+  ]
+},
+"Inferior labial veins": {
+  "origine": [{"a": "Facial vein"}],
+  "fin": [{"a": "Submental vein"}],
+  "mineur": true,
+  "traverse": ["Orbicularis oris muscle", "Depressor labii inferioris", "Depressor anguli oris"],
+  "libres": 1,
+  "pli": 120,
+  "calibre": [1.4, 1.2, 1],
+  "regles": [
+    {"t": "cote", "avec": "Mandible", "k": "ant+lat", "d": 10, "ou": [{"dela": {"xyz": [30, 1500, 62]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 85]}, "vers": "post"}], "min": 0.6, "src": "S p.249", "txt": "devant la mandibule, dans la lèvre inférieure"}
+  ]
+},
+"Angular artery": {
+  "origine": [{"a": "Facial artery"}],
+  "fin": [],
+  "mineur": true,
+  "libres": 4,
+  "rayon_min": 0.3,
+  "regles": [
+    {"t": "cote", "avec": ["Maxilla", "Nasal bone"], "k": "ant+lat", "d": 8, "ou": [{"dela": {"xyz": [30, 1562, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1600, 0]}, "vers": "inf"}], "min": 0.8, "src": "S p.249", "txt": "monte dans le sillon naso-génien puis le long du nez"}
+  ]
+},
+"Angular vein": {
+  "origine": [{"a": "Facial vein"}],
+  "fin": [],
+  "mineur": true,
+  "libres": 2,
+  "rayon_min": 0.4,
+  "regles": [
+    {"t": "cote", "avec": ["Maxilla", "Nasal bone"], "k": "ant+lat", "d": 8, "ou": [{"dela": {"xyz": [30, 1562, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1600, 0]}, "vers": "inf"}], "min": 0.8, "src": "S p.249", "txt": "monte le long du nez vers l'angle médial de l'œil"}
+  ]
+},
+"Ascending pharyngeal artery": {
+  "origine": [{"a": "External carotid artery"}, {"a": "Facial artery"}],
+  "fin": [],
+  "mineur": true,
+  "traverse": ["Superior pharyngeal constrictor", "Levator veli palatini muscle", "Tensor veli palatini muscle", "Palatoglossus muscle", "Palatopharyngeus muscle"],
+  "libre": ["Posterior belly of digastric muscle", "Stylohyoid muscle", "Styloglossus muscle", "Stylopharyngeus muscle", "Medial pterygoid muscle"],
+  "libres": 2,
+  "pli": 70,
+  "rayon_min": 0.35,
+  "regles": [
+    {"t": "cote", "avec": ["Superior pharyngeal constrictor", "Middle pharyngeal constrictor"], "k": "lat+post", "d": 14, "ou": [{"dela": {"xyz": [30, 1530, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1548, 0]}, "vers": "inf"}], "min": 0.7, "src": "S p.275", "txt": "monte contre la paroi latérale du pharynx"}
+  ]
+},
+"Occipital artery": {
+  "origine": [{"a": "External carotid artery"}],
+  "fin": [{"a": "Epicranial aponeurosis"}],
+  "traverse": ["Epicranial aponeurosis"],
+  "libre": ["Sternocleidomastoid muscle"],
+  "libres": 8,
+  "rayon_min": 0.4,
+  "pli": 60,
+  "regles": [
+    {"t": "sous", "avec": "Posterior belly of digastric muscle", "k": "lat+inf", "ou": [{"dela": {"xyz": [30, 1500, -16]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, -4]}, "vers": "post"}], "min": 0.6, "src": "S p.275", "txt": "en dedans du ventre postérieur du digastrique"},
+    {"t": "cote", "avec": "Temporal bone", "k": "med+inf", "d": 16, "ou": [{"dela": {"xyz": [30, 1500, -34]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, -20]}, "vers": "post"}], "min": 0.7, "src": "R p.37", "txt": "en dedans du processus mastoïde"},
+    {"t": "sous", "avec": "Splenius capitis muscle", "k": "post+lat", "ou": [{"dela": {"xyz": [30, 1500, -44]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, -32]}, "vers": "post"}], "min": 0.6, "src": "R p.37", "txt": "sous le splénius de la tête"},
+    {"t": "cote", "avec": "Occipital bone", "k": "post+lat", "d": 9, "ou": [{"dela": {"xyz": [30, 1590, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1640, 0]}, "vers": "inf"}], "src": "S p.317", "txt": "monte sur l'écaille de l'occipital"}
+  ]
+},
+"Occipital vein": {
+  "origine": [{"a": "External jugular vein"}],
+  "fin": [{"a": "Epicranial aponeurosis"}],
+  "traverse": ["Epicranial aponeurosis", "Occipitalis muscle"],
+  "mineur": true,
+  "libres": 2,
+  "calibre": [2, 1.8, 1.6, 1.4, 1.2, 1],
+  "pli": 60,
+  "regles": [
+    {"t": "cote", "avec": "Occipital bone", "k": "post+lat+inf", "d": 9, "ou": [{"dela": {"xyz": [30, 1500, -110]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, -50]}, "vers": "post"}], "src": "S p.317", "txt": "descend sur l'écaille de l'occipital, avec l'artère"}
+  ]
+},
+"Posterior auricular artery": {
+  "origine": [{"a": "External carotid artery"}],
+  "fin": [],
+  "detache": ["Superficial temporal artery"],
+  "traverse": ["Epicranial aponeurosis"],
+  "libres": 2,
+  "pli": 60,
+  "calibre": [1.9, 1.7, 1.5, 1.3],
+  "regles": [
+    {"t": "cote", "avec": "Temporal bone", "k": "lat+inf", "d": 12, "ou": [{"dela": {"xyz": [30, 1500, -50]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, -8]}, "vers": "post"}], "src": "S p.275", "txt": "monte entre le conduit auditif et la mastoïde, puis derrière l'oreille"}
+  ]
+},
+"Posterior auricular vein": {
+  "origine": [{"a": ["Posterior division of retromandibular vein", "External jugular vein"], "pres": {"xyz": [49, 1538, -0.6]}}],
+  "fin": [],
+  "detache": ["Retromandibular vein", "Superficial temporal veins"],
+  "libre": ["Parotid gland", "Sternocleidomastoid muscle", "Great auricular nerve"],
+  "libres": 1,
+  "calibre": [1.6, 1.4, 1.2, 1],
+  "regles": [
+    {"t": "cote", "avec": "Sternocleidomastoid muscle", "k": "lat+ant", "d": 12, "ou": [{"dela": {"xyz": [30, 1542, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1564, 0]}, "vers": "inf"}], "min": 0.6, "src": "S p.133", "txt": "descend à la surface du sterno-cléido-mastoïdien vers la jugulaire externe"},
+    {"t": "cote", "avec": "Temporal bone", "k": "lat", "d": 8, "ou": [{"dela": {"xyz": [30, 1578, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1618, 0]}, "vers": "inf"}], "src": "S p.133", "txt": "descend derrière l'oreille"},
+    {"t": "passe", "d": 3, "par": {"xyz": [54, 1548, -3.4]}, "poids": 20, "src": "S p.133", "txt": "descend derrière le lobule de l'oreille vers la jugulaire externe"},
+    {"t": "passe", "d": 3, "par": {"xyz": [58.4, 1558, -7.4]}, "poids": 20, "src": "S p.133", "txt": "descend derrière le lobule de l'oreille vers la jugulaire externe"},
+    {"t": "passe", "d": 3, "par": {"xyz": [61.4, 1567, -13]}, "poids": 20, "src": "S p.133", "txt": "descend derrière le lobule de l'oreille vers la jugulaire externe"}
+  ]
+},
+"Superficial temporal artery": {
+  "origine": [{"a": "External carotid artery"}],
+  "fin": [{"a": "Epicranial aponeurosis"}],
+  "traverse": ["Epicranial aponeurosis", "Temporoparietalis muscle"],
+  "libres": 14,
+  "pli": 70,
+  "rayon_min": 0.35,
+  "regles": [
+    {"t": "cote", "avec": "Temporal bone", "k": "lat", "d": 10, "ou": [{"dela": {"xyz": [30, 1578, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1600, 0]}, "vers": "inf"}], "src": "S p.133", "txt": "croise la racine du zygoma en avant du tragus"},
+    {"t": "cote", "avec": "Temporalis muscle", "k": "lat", "d": 8, "ou": [{"dela": {"xyz": [30, 1602, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1640, 0]}, "vers": "inf"}], "src": "S p.133", "txt": "monte sur le fascia du muscle temporal"}
+  ]
+},
+"Superficial temporal veins": {
+  "origine": [{"a": "Retromandibular vein"}],
+  "fin": [{"a": "Epicranial aponeurosis"}],
+  "traverse": ["Epicranial aponeurosis", "Temporoparietalis muscle"],
+  "libres": 3,
+  "pli": 60,
+  "calibre": [2.2, 2, 1.6, 1.3, 1],
+  "regles": [
+    {"t": "cote", "avec": "Temporal bone", "k": "lat", "d": 14, "ou": [{"dela": {"xyz": [30, 1578, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1600, 0]}, "vers": "inf"}], "src": "S p.133", "txt": "croise la racine du zygoma en avant de l'oreille"},
+    {"t": "cote", "avec": "Temporalis muscle", "k": "lat", "d": 9, "ou": [{"dela": {"xyz": [30, 1606, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1650, 0]}, "vers": "inf"}], "src": "S p.133", "txt": "descend sur le fascia du muscle temporal"}
+  ]
+},
+"Frontal branch of superficial temporal artery": {
+  "origine": [{"a": "Superficial temporal artery"}],
+  "fin": [],
+  "mineur": true,
+  "traverse": ["Frontalis muscle", "Epicranial aponeurosis"],
+  "detache": ["Supra-orbital artery"],
+  "libres": 1,
+  "calibre": [1.2, 1, 0.7],
+  "regles": [
+    {"t": "cote", "avec": ["Frontal bone", "Temporalis muscle"], "k": "lat+ant", "d": 7, "src": "S p.133", "txt": "sinueuse sur le front"}
+  ]
+},
+"Transverse facial artery": {
+  "origine": [{"a": "Superficial temporal artery"}],
+  "fin": [{"a": "Angular artery"}],
+  "libre": ["Superficial part of masseter", "Parotid gland", "Facial nerve (VII)"],
+  "pli": 60,
+  "calibre": [1.8, 1.5, 1.2],
+  "regles": [
+    {"t": "cote", "avec": "Superficial part of masseter", "k": "lat", "d": 6, "ou": [{"dela": {"xyz": [30, 1500, 20]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 50]}, "vers": "post"}], "min": 0.8, "src": "S p.275", "txt": "croise le masséter entre le conduit parotidien et l'arcade zygomatique"},
+    {"t": "cote", "avec": "Zygomatic bone", "k": "inf", "d": 12, "ou": [{"dela": {"xyz": [30, 1500, 36]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 66]}, "vers": "post"}], "min": 0.6, "src": "S p.275", "txt": "sous l'arcade zygomatique"},
+    {"t": "passe", "d": 3, "par": {"xyz": [64.6, 1571, 16]}, "poids": 20, "src": "S p.275", "txt": "croise la face, un doigt sous l'arcade zygomatique"},
+    {"t": "passe", "d": 3, "par": {"xyz": [63.6, 1564.6, 30]}, "poids": 20, "src": "S p.275", "txt": "croise la face, un doigt sous l'arcade zygomatique"},
+    {"t": "passe", "d": 3, "par": {"xyz": [61, 1559.6, 42]}, "poids": 20, "src": "S p.275", "txt": "croise la face, un doigt sous l'arcade zygomatique"},
+    {"t": "passe", "d": 3, "par": {"xyz": [55.6, 1556.4, 51]}, "poids": 20, "src": "S p.275", "txt": "croise la face, un doigt sous l'arcade zygomatique"},
+    {"t": "passe", "d": 3, "par": {"xyz": [48, 1555, 59]}, "poids": 20, "src": "S p.275", "txt": "croise la face, un doigt sous l'arcade zygomatique"},
+    {"t": "passe", "d": 3, "par": {"xyz": [39.6, 1556, 66.4]}, "poids": 20, "src": "S p.275", "txt": "croise la face, un doigt sous l'arcade zygomatique"}
+  ]
+},
+"Maxillary artery": {
+  "origine": [{"a": "External carotid artery"}],
+  "fin": [{"a": "Infra-orbital artery"}, {"a": "Descending palatine artery"}],
+  "traverse": ["Maxilla", "Upper first molar tooth", "Upper second molar tooth", "Upper second premolar"],
+  "libres": 8,
+  "pli": 95,
+  "rayon_min": 0.35,
+  "regles": [
+    {"t": "cote", "avec": "Mandible", "k": "med", "d": 14, "ou": [{"dela": {"xyz": [30, 1500, 4]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 18]}, "vers": "post"}], "min": 0.8, "src": "S p.156", "txt": "passe derrière puis en dedans du col de la mandibule"},
+    {"t": "sur", "avec": "Inferior head of lateral pterygoid muscle", "k": "lat", "ou": [{"dela": {"xyz": [30, 1500, 14]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 27]}, "vers": "post"}], "min": 0.6, "src": "S p.156", "txt": "croise la face externe du ptérygoïdien latéral"},
+    {"t": "cote", "avec": "Maxilla", "k": "post", "d": 16, "ou": [{"dela": {"xyz": [30, 1500, 31]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 43]}, "vers": "post"}], "min": 0.7, "src": "S p.157", "txt": "gagne la fosse ptérygo-palatine, derrière la tubérosité du maxillaire"}
+  ]
+},
+"Middle meningeal artery": {
+  "origine": [{"a": "Maxillary artery"}],
+  "fin": [{"par": {"xyz": [28, 1589, 8.6]}}],
+  "mineur": true,
+  "traverse": ["Sphenoid bone"],
+  "libres": 1,
+  "pli": 75,
+  "calibre": [2, 1.8, 1.4],
+  "regles": [
+    {"t": "dans", "avec": "Sphenoid bone", "src": "S p.156", "txt": "entre dans le crâne par le foramen épineux"},
+    {"t": "passe", "d": 3, "par": {"xyz": [31, 1569.4, 9]}, "poids": 20, "src": "S p.156", "txt": "monte en dedans du ptérygoïdien latéral, traverse le foramen épineux puis tapisse la fosse moyenne"},
+    {"t": "passe", "d": 3, "par": {"xyz": [28.4, 1575, 8.4]}, "poids": 20, "src": "S p.156", "txt": "monte en dedans du ptérygoïdien latéral, traverse le foramen épineux puis tapisse la fosse moyenne"},
+    {"t": "passe", "d": 3, "par": {"xyz": [28, 1581, 8.4]}, "poids": 20, "src": "S p.156", "txt": "monte en dedans du ptérygoïdien latéral, traverse le foramen épineux puis tapisse la fosse moyenne"}
+  ]
+},
+"Accessory branch of middle meningeal artery": {
+  "origine": [{"a": "Maxillary artery"}],
+  "fin": [{"par": {"xyz": [22.5, 1589, 12]}}],
+  "mineur": true,
+  "traverse": ["Sphenoid bone"],
+  "libre": ["Trigeminal nerve (V)", "Posterior division of mandibular nerve", "Anterior division of mandibular nerve", "Meningeal branch of maxillary nerve"],
+  "libres": 1,
+  "pli": 70,
+  "calibre": [1, 0.8, 0.7],
+  "regles": [
+    {"t": "passe", "d": 2.5, "par": {"xyz": [26, 1571.6, 13]}, "poids": 20, "src": "A Gray", "txt": "traverse le foramen ovale avec le nerf mandibulaire"},
+    {"t": "passe", "d": 2.5, "par": {"xyz": [23, 1577, 13]}, "poids": 20, "src": "A Gray", "txt": "traverse le foramen ovale avec le nerf mandibulaire"}
+  ]
+},
+"Inferior alveolar artery": {
+  "origine": [{"a": "Maxillary artery"}],
+  "fin": [{"a": "Mental branch of inferior alveolar artery"}],
+  "traverse": ["Mandible", "Lower first molar tooth", "Lower second molar tooth", "Lower first premolar", "Lower second premolar", "Lower canine"],
+  "calibre": [2, 1.8, 1.6, 1.4, 1.1],
+  "pli": 60,
+  "regles": [
+    {"t": "dans", "avec": "Mandible", "min": 0.35, "src": "S p.156", "txt": "court dans le canal de la mandibule"},
+    {"t": "cote", "avec": "Mandible", "k": "med", "d": 10, "ou": [{"dela": {"xyz": [30, 1546, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1562, 0]}, "vers": "inf"}], "src": "S p.156", "txt": "descend contre la face médiale de la branche jusqu'au foramen mandibulaire"}
+  ]
+},
+"Mental branch of inferior alveolar artery": {
+  "origine": [{"a": "Inferior alveolar artery"}],
+  "fin": [{"a": "Inferior labial artery"}],
+  "mineur": true,
+  "traverse": ["Mandible", "Mentalis muscle", "Depressor labii inferioris", "Lower first premolar"],
+  "libres": 1,
+  "rayon_min": 0.3,
+  "regles": [
+    {"t": "cote", "avec": "Mandible", "k": "ant+lat", "d": 6, "ou": [{"dela": {"xyz": [30, 1500, 75]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 90]}, "vers": "post"}], "min": 0.5, "src": "S p.156", "txt": "sort par le foramen mentonnier"}
+  ]
+},
+"Mylohyoid branch of inferior alveolar artery": {
+  "origine": [{"a": "Inferior alveolar artery"}],
+  "fin": [],
+  "mineur": true,
+  "libres": 2,
+  "calibre": [1.2, 0.9, 0.6],
+  "libre": ["Medial pterygoid muscle"],
+  "pli": 60,
+  "regles": [
+    {"t": "cote", "avec": "Mandible", "k": "med", "d": 10, "min": 0.6, "src": "S p.156", "txt": "descend contre la face médiale de la mandibule vers le mylo-hyoïdien"}
+  ]
+},
+"Buccal artery": {
+  "origine": [{"a": "Maxillary artery"}],
+  "fin": [{"a": "Facial artery"}],
+  "mineur": true,
+  "detache": ["Anterior deep temporal artery", "Posterior superior alveolar artery"],
+  "calibre": [1.4, 1.2, 1],
+  "regles": [
+    {"t": "cote", "avec": "Bucinator", "k": "lat", "d": 8, "ou": [{"dela": {"xyz": [30, 1500, 46]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 70]}, "vers": "post"}], "min": 0.8, "src": "S p.157", "txt": "gagne la face externe du buccinateur"}
+  ]
+},
+"Anterior deep temporal artery": {
+  "origine": [{"a": "Maxillary artery"}],
+  "fin": [{"a": "Temporalis muscle"}],
+  "mineur": true,
+  "detache": ["Anterior temporal branch", "Buccal artery"],
+  "libre": ["Temporalis muscle"],
+  "libres": 3,
+  "calibre": [1.5, 1.2, 0.9],
+  "regles": [
+    {"t": "sous", "avec": "Temporalis muscle", "k": "lat", "ou": [{"dela": {"xyz": [30, 1588, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1612, 0]}, "vers": "inf"}], "min": 0.7, "src": "S p.157", "txt": "monte entre le muscle temporal et la fosse temporale"}
+  ]
+},
+"Posterior deep temporal artery": {
+  "origine": [{"a": "Maxillary artery"}],
+  "fin": [{"a": "Temporalis muscle"}],
+  "mineur": true,
+  "detache": ["Anterior temporal branch", "Buccal artery"],
+  "libre": ["Temporalis muscle"],
+  "libres": 3,
+  "calibre": [1.5, 1.2, 0.9],
+  "regles": [
+    {"t": "sous", "avec": "Temporalis muscle", "k": "lat", "ou": [{"dela": {"xyz": [30, 1588, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1612, 0]}, "vers": "inf"}], "min": 0.7, "src": "S p.157", "txt": "monte entre le muscle temporal et la fosse temporale"}
+  ]
+},
+"Posterior superior alveolar artery": {
+  "origine": [{"a": "Maxillary artery"}],
+  "fin": [],
+  "mineur": true,
+  "traverse": ["Maxilla", "Upper first molar tooth", "Upper second molar tooth", "Upper second premolar"],
+  "detache": ["Buccal artery", "Anterior deep temporal artery"],
+  "libres": 1,
+  "calibre": [1.2, 0.9],
+  "regles": [
+    {"t": "cote", "avec": "Maxilla", "k": "post+lat", "d": 10, "ou": [{"dela": {"xyz": [30, 1500, 28]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 42]}, "vers": "post"}], "min": 0.6, "src": "S p.157", "txt": "descend sur la tubérosité du maxillaire où elle pénètre"}
+  ]
+},
+"Infra-orbital artery": {
+  "origine": [{"a": "Maxillary artery"}],
+  "fin": [{"a": "Angular artery"}, {"a": "Transverse facial artery"}],
+  "mineur": true,
+  "traverse": ["Maxilla"],
+  "pli": 60,
+  "calibre": [1.8, 1.6, 1.3],
+  "regles": [
+    {"t": "dans", "avec": "Maxilla", "min": 0.3, "src": "S p.157", "txt": "court dans le canal infra-orbitaire, sous le plancher de l'orbite"}
+  ]
+},
+"Descending palatine artery": {
+  "origine": [{"a": "Maxillary artery", "pres": {"xyz": [29.6, 1574, 43.6]}}],
+  "fin": [{"a": "Greater palatine artery"}],
+  "mineur": true,
+  "traverse": ["Palatine bone", "Maxilla", "Sphenoid bone"],
+  "detache": ["Artery of pterygoid canal"],
+  "calibre": [1.4, 1.2],
+  "pli": 80,
+  "regles": [
+    {"t": "longe", "avec": "Palatine bone", "d": 4, "ou": [{"dela": {"xyz": [30, 1555, 0]}, "vers": "sup"}, {"dela": {"xyz": [30, 1570, 0]}, "vers": "inf"}], "src": "S p.157", "txt": "descend dans le canal grand palatin"},
+    {"t": "passe", "d": 3, "par": {"xyz": [24, 1573, 42.4]}, "poids": 20, "src": "S p.157", "txt": "de la fosse ptérygo-palatine au foramen grand palatin"},
+    {"t": "passe", "d": 3, "par": {"xyz": [18.6, 1569, 42.6]}, "poids": 20, "src": "S p.157", "txt": "de la fosse ptérygo-palatine au foramen grand palatin"}
+  ]
+},
+"Greater palatine artery": {
+  "origine": [{"a": "Descending palatine artery"}],
+  "fin": [{"a": "Posterior septal branches of sphenopalatine artery"}],
+  "mineur": true,
+  "traverse": ["Palatine bone", "Maxilla"],
+  "calibre": [1.1, 0.9, 0.7],
+  "pli": 70,
+  "regles": [
+    {"t": "cote", "avec": ["Maxilla", "Palatine bone"], "k": "inf+med", "d": 6, "ou": [{"dela": {"xyz": [30, 1500, 50]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 78]}, "vers": "post"}], "min": 0.7, "src": "S p.157", "txt": "court vers l'avant sous le palais osseux"}
+  ]
+},
+"Artery of pterygoid canal": {
+  "origine": [{"a": "Maxillary artery"}],
+  "fin": [{"a": "Posterior septal branches of sphenopalatine artery"}, {"a": "Unidentified branch of artery of pterygoid canal"}],
+  "mineur": true,
+  "traverse": ["Palatine bone", "Sphenoid bone"],
+  "detache": ["Buccal artery"],
+  "calibre": [1.4, 1.1, 0.9],
+  "pli": 60,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [26, 1575.6, 35]}, "poids": 20, "src": "S p.157", "txt": "quitte la fosse ptérygo-palatine pour la cavité nasale (artère sphéno-palatine)"},
+    {"t": "passe", "d": 3, "par": {"xyz": [20, 1575.6, 37]}, "poids": 20, "src": "S p.157", "txt": "quitte la fosse ptérygo-palatine pour la cavité nasale (artère sphéno-palatine)"},
+    {"t": "passe", "d": 3, "par": {"xyz": [14, 1573, 37.4]}, "poids": 20, "src": "S p.157", "txt": "quitte la fosse ptérygo-palatine pour la cavité nasale (artère sphéno-palatine)"}
+  ]
+},
+"Posterior septal branches of sphenopalatine artery": {
+  "origine": [{"a": "Artery of pterygoid canal"}],
+  "fin": [{"a": "Greater palatine artery"}],
+  "mineur": true,
+  "traverse": ["Maxilla", "Vomer"],
+  "calibre": [0.9, 0.8, 0.6],
+  "pli": 70,
+  "regles": [
+    {"t": "cote", "avec": ["Vomer", "Nasal septal cartilage"], "k": "lat", "d": 6, "ou": [{"dela": {"xyz": [30, 1500, 46]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 76]}, "vers": "post"}], "min": 0.8, "src": "S p.157", "txt": "court sur la cloison nasale, vers le canal incisif"}
+  ]
+},
+"Posterior lateral nasal branches of sphenopalatine artery.": {
+  "origine": [{"a": "Artery of pterygoid canal"}],
+  "fin": [],
+  "mineur": true,
+  "traverse": ["Palatine bone", "Inferior nasal concha bone", "Maxilla", "Ethmoid bone"],
+  "detache": ["Anterior ethmoidal artery"],
+  "libres": 3,
+  "rayon_min": 0.3,
+  "pli": 140,
+  "regles": [
+    {"t": "longe", "avec": ["Inferior nasal concha bone", "Ethmoid bone", "Maxilla", "Palatine bone"], "d": 5, "ou": [{"dela": {"xyz": [30, 1500, 48]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 76]}, "vers": "post"}], "min": 0.7, "src": "S p.157", "txt": "se ramifient sur la paroi latérale des fosses nasales"}
+  ]
+},
+"Unidentified branch of artery of pterygoid canal": {
+  "origine": [{"a": "Artery of pterygoid canal"}],
+  "fin": [],
+  "mineur": true,
+  "traverse": ["Ethmoid bone", "Vomer"],
+  "libres": 1,
+  "calibre": [0.8, 0.7, 0.6],
+  "pli": 70,
+  "regles": [
+    {"t": "cote", "avec": ["Vomer", "Nasal septal cartilage", "Ethmoid bone"], "k": "lat", "d": 6, "ou": [{"dela": {"xyz": [30, 1500, 42]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 76]}, "vers": "post"}], "min": 0.7, "src": "A Gray", "txt": "court sur la cloison nasale"}
+  ]
+},
+"Maxillary veins": {
+  "origine": [{"a": "Retromandibular vein"}],
+  "fin": [{"a": "Facial vein"}],
+  "libre": ["Medial pterygoid muscle"],
+  "pli": 60,
+  "calibre": [2.4, 2.2, 2, 1.8, 1.6],
+  "regles": [
+    {"t": "cote", "avec": "Mandible", "k": "med", "d": 16, "ou": [{"dela": {"xyz": [30, 1500, 8]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 42]}, "vers": "post"}], "min": 0.7, "src": "S p.157", "txt": "plexus ptérygoïdien : en dedans de la branche de la mandibule"},
+    {"t": "cote", "avec": "Bucinator", "k": "lat", "d": 8, "ou": [{"dela": {"xyz": [30, 1500, 48]}, "vers": "ant"}, {"dela": {"xyz": [30, 1500, 66]}, "vers": "post"}], "min": 0.7, "src": "A Gray", "txt": "rejoint la veine faciale sur le buccinateur"}
+  ]
+}
+}
