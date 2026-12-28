@@ -1478,7 +1478,7 @@
    }
   ]
  },
- "Ophthalmic nerve": {
+ "Ophthalmic nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [
    {
     "a": "Trigeminal nerve (V)",
