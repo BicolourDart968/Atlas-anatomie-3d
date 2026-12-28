@@ -894,7 +894,13 @@
     put("Muscles superficiels masqués", E.nbMasques);
     put("Lecture", "moyenne (du plus petit au plus grand) ; GAIN ou PERTE seulement si l'écart dépasse le bruit, à 95 % : sur vingt lignes, une peut encore être un hasard");
     for (const [k, n] of [["muscles", "Os et muscles"], ["beaucoup", "Sept couches"], ["masques", "Sept couches masquées"], ["estompe", "Estompées"]])
-      for (const [name, got] of Object.entries(E[k] || {})) for (const f of SHOWN[SWITCHES[name].play]) if (f !== "cout" || got.cout) put(`${n}, ${name} : ${FIGURES[f][0]}`, verdict(f === "cout" ? got.cout : got, f, num));
+      for (const [name, got] of Object.entries(E[k] || {})) {
+        for (const f of SHOWN[SWITCHES[name].play]) if (f !== "cout" || got.cout) put(`${n}, ${name} : ${FIGURES[f][0]}`, verdict(f === "cout" ? got.cout : got, f, num));
+        // What the switch says it did (vus: images limited or whole; entre: images of the geometry, images shown): without it, a gain of zero could be a switch that never started.
+        const did = {};
+        for (const r of got.avec) for (const [x, was] of Object.entries(r.etat?.[0] || {})) if (Number.isInteger(was) && r.etat[1][x] > was && Number.isInteger(r.etat[1][x])) did[x] = (did[x] || 0) + r.etat[1][x] - was;
+        if (SWITCHES[name].state) put(`${n}, ${name} : ce qu'il a fait`, Object.entries(did).map(([x, v]) => `${x} ${v}`).join(" · ") || "rien de compté");
+      }
   }
 
   // ---- Summary: [label, value] lines, shown here and by « node outils/mesure.mjs --lire ».
