@@ -156,22 +156,18 @@ def tourne(v, w):
     """fait tourner chaque v du vecteur rotation w (Rodrigues)"""
     a = np.linalg.norm(w, axis=1, keepdims=True); k = w / np.maximum(a, 1e-12); return v * np.cos(a) + np.cross(k, v) * np.sin(a) + k * (k * v).sum(1, keepdims=True) * (1 - np.cos(a))
 
-def defroisser(V, D, F, g, et, bout, seuil=1e-3, tours=24):
-    """Au bout fourchu d'un tronc, deux sommets voisins suivent deux segments différents et la surface part en pique. On lisse le déplacement,
-    seulement autour des arêtes dont la longueur s'écarte de plus de `seuil` de ce que veulent l'étirement du nerf et son calibre (`et` : bornes par
-    sommet). Sans ces bornes, un nerf étiré régulièrement était lissé partout et son bout se détachait de son tronc.
-    bout : sommets proches d'un bout ; ceux qu'aucun froissement ne touche ne bougent pas."""
-    e = np.vstack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); e = np.unique(np.sort(g[e], axis=1), axis=0); e = e[e[:, 0] != e[:, 1]]; a, b = e.T
+def tendre(V, D, F, g, W, u, ech, z, w):
+    """Surface sans pli : chaque arête du modèle, tournée comme le nerf (W), étirée de z le long de lui (u) et de ech en travers, donne une
+    arête voulue ; on cherche les positions qui les respectent au mieux tout en restant près de V + D (poids w par sommet : fort sur les
+    sections nettes, faible aux fourches et aux bouts, où deux sommets voisins suivent deux branches et où la surface se froissait)."""
+    e = np.vstack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); e = np.unique(np.sort(g[e], axis=1), axis=0); e = e[e[:, 0] != e[:, 1]]; a, b = e.T; n = len(V)
     if not len(e): return D
-    M = coo_matrix((np.ones(2 * len(e)), (np.r_[a, b], np.r_[b, a])), (len(V),) * 2).tocsr(); m = np.maximum(np.asarray(M.sum(1)).ravel(), 1)[:, None]; l = np.linalg.norm(V[a] - V[b], axis=1); bas = l * np.minimum(et[0][a], et[0][b]) - seuil; haut = l * np.maximum(et[1][a], et[1][b]) + seuil; D = D.copy(); fixe = None
-    for _ in range(tours):
-        W = V + D; w = np.linalg.norm(W[a] - W[b], axis=1); k = (w > haut) | (w < bas)
-        if not k.any(): break
-        if fixe is None: fixe = bout.copy(); fixe[a[k]] = fixe[b[k]] = False
-        z = np.zeros(len(V)); z[a[k]] = z[b[k]] = 1
-        for _ in range(2): z = np.maximum(z, (M @ z > 0) * 1.)
-        D = np.where((z[:, None] > 0) & ~fixe[:, None], .5 * D + .5 * (M @ D) / m, D)
-    return D
+    M = coo_matrix((np.ones(2 * len(e)), (np.r_[a, b], np.r_[b, a])), (n, n)).tocsr(); m = np.maximum(np.asarray(M.sum(1)).ravel(), 1)[:, None]; X = np.c_[W, ech, z]
+    for _ in range(12): X = .5 * X + .5 * (M @ X) / m  # la transformation varie doucement sur la surface
+    def suit(k, v): t = (v * u[k]).sum(1, keepdims=True) * u[k]; return tourne(v * X[k, 3:4] + t * (X[k, 4:5] - X[k, 3:4]), X[k, :3])
+    v = V[b] - V[a]; t = (suit(a, v) + suit(b, v)) / 2; q = 1 / np.maximum(np.linalg.norm(v, axis=1), 1e-4); q /= q.mean()
+    B = coo_matrix((np.r_[-q, q], (np.r_[np.arange(len(e)), np.arange(len(e))], np.r_[a, b])), (len(e), n)).tocsr(); S = splu((B.T @ B + diags(w)).tocsc())
+    return S.solve(np.asarray(B.T @ (t * q[:, None])) + w[:, None] * (V + D)) - V
 
 def rayons(G, i, r, P):
     """rayon voulu (`calibre` de la fiche) à chaque nœud de la ligne"""
@@ -183,7 +179,7 @@ def rayons(G, i, r, P):
         d = cKDTree(L.P[L.tronc]).query(L.P)[0]; R *= 1 - (1 - r['rameaux']) * np.clip(d / .006, 0, 1)
     return R
 
-def noeuds(V, P, x, E, F=None, ray=None, plexus=False):
+def noeuds(V, P, x, E, F=None, ray=None):
     """[x, y, z, dx, dy, dz, ...] en dixièmes de millimètre : un nœud par sommet du maillage. Chaque section du tube suit sa ligne centrale ET
     tourne avec elle ; déplacée sans tourner, elle s'aplatissait dans les virages et avançait par paliers entre deux nœuds. ray : rayon voulu à chaque nœud (calibre)."""
     _, k, inv = np.unique(np.round(V * 2e4).astype(int), axis=0, return_index=True, return_inverse=True); V0 = V; V = V[np.sort(k)]; rang = np.empty(len(k), int); rang[np.argsort(k)] = np.arange(len(k)); g = rang[inv.ravel()]
@@ -215,12 +211,12 @@ def noeuds(V, P, x, E, F=None, ray=None, plexus=False):
             e = E[q]; t = np.clip(((V - A[q]) * (B[q] - A[q])).sum(1) / l2[q], 0, 1)[:, None]; o = V - (A[q] + t * (B[q] - A[q])); d = np.linalg.norm(o, axis=1); h = d < best - 1e-7
             N = (2 * t**3 - 3 * t**2 + 1) * x[e[:, 0]] + (t**3 - 2 * t**2 + t) * ta[q] + (3 * t**2 - 2 * t**3) * x[e[:, 1]] + (t**3 - t**2) * tb[q]; C[h] = N[h]; best[h] = d[h]; seg[h] = q[h]; T[h] = t[h, 0]; O[h] = o[h]
         e = E[seg]; W = S[e[:, 0]] + T[:, None] * (S[e[:, 1]] - S[e[:, 0]]); K = ech
+        Q = V - O; dg = np.bincount(E.ravel(), minlength=len(P)); loin = lambda k: cKDTree(P[k]).query(Q)[0] if k.any() else np.full(len(V), 1.)
+        f = np.minimum(np.clip((loin(dg > 2) - .003) / .004, 0, 1), np.clip((loin(dg < 2) - .001) / .002, 0, 1)); u = RG.unit(P[e[:, 1]] - P[e[:, 0]])
+        u = RG.unit(np.array([(u[k] * np.sign(u[k] @ u[a])[:, None]).mean(0) for a, k in enumerate(cKDTree(Q).query_ball_point(Q, .004))]))
         if ray is not None:
             # loin des fourches et des bouts, chaque section est recentrée et mise au rayon voulu : agrandir l'écart à la ligne agrandissait
             # aussi les zigzags du modèle, et le nerf épaissi avait l'air d'un collier de perles
-            Q = V - O; dg = np.bincount(E.ravel(), minlength=len(P)); loin = lambda k: cKDTree(P[k]).query(Q)[0] if k.any() else np.full(len(V), 1.)
-            f = np.minimum(np.clip((loin(dg > 2) - .003) / .004, 0, 1), np.clip((loin(dg < 2) - .001) / .002, 0, 1)); u = RG.unit(P[e[:, 1]] - P[e[:, 0]])
-            u = RG.unit(np.array([(u[k] * np.sign(u[k] @ u[a])[:, None]).mean(0) for a, k in enumerate(cKDTree(Q).query_ball_point(Q, .004))]))
             # l'anneau d'un sommet : ses voisins à la même hauteur le long du nerf (0,5 mm). La ligne du modèle zigzague d'un anneau à l'autre
             M = np.zeros_like(V); Cm = np.zeros_like(V); la = np.clip(2.4 * ray[k0] / ech, .0025, .012)
             for a, k in enumerate(cKDTree(V).query_ball_point(V, la)): p = np.exp(-(((V[k] - V[a]) @ u[a]) / .0005) ** 2 / 2); M[a] = p @ V[k] / p.sum(); Cm[a] = p @ C[k] / p.sum()
@@ -228,10 +224,8 @@ def noeuds(V, P, x, E, F=None, ray=None, plexus=False):
             K = np.where(l * ech > lim, np.maximum(lim / l, np.minimum(ech, 1)), ech); K = f * np.minimum(1.04 * rv / l, 8) + (1 - f) * K; O = R
         D = C + tourne(O, W) * K[:, None] - V
         if F is not None:
-            z = (np.linalg.norm(x[E[:, 1]] - x[E[:, 0]], axis=1) / np.sqrt(l2))[seg]; dg = np.bincount(E.ravel(), minlength=len(P)) < 2; bout = cKDTree(P[dg]).query(V - O)[0] < .004 if dg.any() else np.zeros(len(V), bool)
-            # racine, tronc, division ou faisceau d'un plexus : presque tout y est bout ou fourche, il ne s'allonge pas, seul le calibre compte
-            if plexus: z = np.ones(len(V)); bout[:] = False
-            z = np.stack([np.ones(len(V)), z, ech]); D = defroisser(V, D, np.asarray(F).reshape(-1, 3).astype(int), g, (z.min(0), z.max(0).clip(1, 6)), bout)
+            la, lb = np.sqrt(l2), np.linalg.norm(x[E[:, 1]] - x[E[:, 0]], axis=1); c = (A + B) / 2; z = np.array([lb[k].sum() / la[k].sum() for k in cKDTree(c).query_ball_point(c, .006)])[seg].clip(.3, 6)
+            D = tendre(V, D, np.asarray(F).reshape(-1, 3).astype(int), g, W, u, ech, z, .02 + np.maximum(f, .6 * np.clip((loin(dg > 2) - .003) / .004, 0, 1)) + .6 * (loin(dg < 2) < .0015))
     return [float(z) if z % 1 else int(z) for z in np.round(np.hstack([V, D]) * 1e4, 1).ravel()]
 
 if __name__ == '__main__':
@@ -257,7 +251,7 @@ if __name__ == '__main__':
     for n in bouge:
         P, x, E = S[G.id(n, 'l')]; m = np.linalg.norm(x - P, axis=1).max() * 1e3; r = J[n]['region']; sortie[r].pop(n, None)
         ray = rayons(G, G.id(n, 'l'), J[n], P) if J[n].get('calibre') else None
-        if m > .15 or ray is not None: sortie[r][n] = noeuds(G.m[G.id(n, 'l')][1], P, x, E, G.m[G.id(n, 'l')][2], ray, 'plexus' in n)
+        if m > .15 or ray is not None: sortie[r][n] = noeuds(G.m[G.id(n, 'l')][1], P, x, E, G.m[G.id(n, 'l')][2], ray)
         if m > 12: print('  %s : déplacé de %.0f mm au plus' % (n, m))
     for r in regs: ecrire(os.path.join(DEP, r + '.json'), lambda t: json.dump(sortie[r], open(t, 'w', encoding='utf8'), separators=(',', ':')))
     print(assembler(), 'nerfs dans data/nerfs.json')
