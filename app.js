@@ -256,6 +256,7 @@ function camGo(toT, toP, imm) {
   controls._scale = 1;
   controls._performCursorZoom = false;
   wzP = 0;
+  glide = null;
   controls.enabled = false;
   needsRender = true;
   cameraTween = {
@@ -415,6 +416,8 @@ var FX = {
     wet: true,
     fas: true,
     aa: true,
+    colle: true, // touch: the body follows the finger without damping, and glides on at the speed of the finger (see Fingers)
+    elan: 90, // colle: how long the glide lasts, in ms (at a given speed it goes elan times that speed; the damping of the mouse is worth 131)
   },
   FXU = {
     w: {
@@ -843,6 +846,123 @@ function rsEnd() {
   if (p.length() * k < 1.5e-4 * camera.position.distanceTo(controls.target)) p.set(0, 0, 0);
 }
 
+// ---- Fingers. OrbitControls damps every movement: under a finger the body trails about 55 ms behind, at any frame rate. With FX.colle a
+// touch is applied whole (damping factor 1), rotation, pan and pinch alike, and what goes on after the release is made here: the glide
+// starts at the speed of the last 60 ms of the finger and dies away with the time constant FX.elan. Taps do not glide, nor does a finger that
+// stopped before it left. The mouse, the wheel and the keyboard keep the damping of OrbitControls.
+// Two fingers never leave together: the glide starts with the first one, and for TAIL ms the other one no longer turns the body.
+var fingers = new Map(), // touch pointers down: id -> [x, y]
+  fingerTime = 0, // of the last movement
+  fingerLag = 0, // age of that movement in the frame that showed it
+  fingerPath = [], // last movements: [time, x, y, ln of the spread], x and y in the middle of two fingers
+  fingerFrom = null, // where a lone finger landed
+  tail = 0, // when the first of two fingers left, while the other one is ignored
+  glide = null, // {t, pan, x, y, z: speeds per ms, cx, cy: centre of the zoom}
+  TAIL = 120;
+function fingerMark(t) {
+  let [a, b] = fingers.values();
+  if (!a || fingers.size > 2) return void (fingerPath = []);
+  fingerPath.push(b ? [t, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.log(Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1])))] : [t, a[0], a[1], 0]);
+  if (fingerPath.length > 40) fingerPath.shift();
+}
+function glideFrom(now, pan) {
+  let n = fingerPath.length,
+    b = fingerPath[n - 1];
+  if (n < 2) return null;
+  // The oldest place of the last 60 ms; the one before the last if the frames are longer than that.
+  let a = fingerPath[Math.min(n - 2, fingerPath.findIndex((s) => b[0] - s[0] <= 60))],
+    d = b[0] - a[0],
+    k = Math.min(1, (60 - (now - b[0])) / 35) / d; // stopped for 60 ms before it left: no speed
+  if (d < 4 || k <= 0) return null;
+  return { t: b[0] + fingerLag, pan, x: (b[1] - a[1]) * k, y: (b[2] - a[2]) * k, z: (b[3] - a[3]) * k, cx: b[1], cy: b[2] };
+}
+function glideStep(now) {
+  let g = glide,
+    d = Math.min(50, Math.max(0, now - g.t)),
+    left = Math.exp(-d / FX.elan),
+    a = FX.elan * (1 - left),
+    turn = (2 * Math.PI) / canvas.clientHeight;
+  if (g.pan) {
+    controls._dollyOut(Math.exp(g.z * a * controls.zoomSpeed));
+    controls._updateZoomParameters(g.cx, g.cy);
+    controls._pan(g.x * a, g.y * a);
+  } else {
+    controls._rotateLeft(turn * g.x * a);
+    controls._rotateUp(turn * g.y * a);
+  }
+  g.t = Math.max(now, g.t);
+  g.x *= left;
+  g.y *= left;
+  g.z *= left;
+  // Over when it no longer shows: as rsEnd for a rotation, a tenth of a pixel per frame for a pan.
+  let v = Math.hypot(g.x, g.y) * 16.7;
+  if (g.pan ? v < 0.1 && Math.abs(g.z) * 16.7 < 2e-4 : v * turn < 1.5e-4) glide = null;
+}
+// Is the finger, or its glide, what moves the camera?
+var fingerLeads = () => FX.colle && (fingers.size > 0 || !!glide);
+// OrbitControls announces no movement under 1 mm, that is 27 pixels when the camera is 4 cm away.
+function fingerShows() {
+  let m = cmP.elements,
+    p = camera.position;
+  return Math.hypot(p.x - m[12], p.y - m[13], p.z - m[14]) > 2e-4 * p.distanceTo(controls.target);
+}
+// On capture: before the handlers of OrbitControls, which apply a movement at once.
+canvas.addEventListener(
+  "pointerdown",
+  (e) => {
+    glide = null;
+    tail = 0;
+    if (e.pointerType !== "touch") return;
+    if (e.isPrimary) fingers.clear(); // the first finger of a gesture: one whose end was never announced is gone
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    fingerPath = [];
+    fingerFrom = fingers.size === 1 ? [e.clientX, e.clientY] : null;
+    fingerMark(e.timeStamp);
+    if (!FX.colle) return;
+    // The finger catches the body: what was left of a damped movement would now be applied at once.
+    controls._sphericalDelta.set(0, 0, 0);
+    controls._panOffset.set(0, 0, 0);
+    controls.dampingFactor = 1;
+  },
+  true,
+);
+canvas.addEventListener(
+  "pointermove",
+  (e) => {
+    if (!fingers.has(e.pointerId)) return;
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    fingerTime = e.timeStamp;
+    if (tail && e.timeStamp - tail < TAIL) controls.state = -1;
+    else {
+      if (tail) {
+        // It stayed: it turns the body from here.
+        tail = 0;
+        glide = null;
+        controls._onTouchStart(e);
+      }
+      fingerMark(e.timeStamp);
+    }
+  },
+  true,
+);
+for (let k of ["pointerup", "pointercancel"])
+  canvas.addEventListener(
+    k,
+    (e) => {
+      if (!fingers.has(e.pointerId)) return;
+      let pan = fingers.size === 2,
+        tap = fingerFrom && Math.hypot(e.clientX - fingerFrom[0], e.clientY - fingerFrom[1]) <= 6;
+      if (FX.colle && controls.enabled && !tail && !tap && fingers.size < 3 && k === "pointerup") {
+        glide = glideFrom(e.timeStamp, pan);
+        if (pan) tail = e.timeStamp;
+      }
+      fingers.delete(e.pointerId);
+      fingerPath = [];
+      if (!fingers.size) tail = 0;
+    },
+    true,
+  );
+
 // ---- Render loop (frame): camera tween, controls, chunk index updates, landmark marker and exam pins, then aoDraw.
 var rfT = 0,
   rfDrawn = false; // the frame before was drawn
@@ -874,10 +994,17 @@ function frame(i) {
     });
     needsRender = true;
   }
+  let led = fingerLeads(); // before the glide ends
+  if (fingerTime) {
+    fingerLag = Math.min(20, Math.max(0, i - fingerTime));
+    fingerTime = 0;
+  }
+  if (glide) glideStep(i);
   if (
-    ((controls.dampingFactor = 1 - Math.pow(0.88, Math.min(rfD, 50) / 16.7)),
+    ((controls.dampingFactor = led ? 1 : 1 - Math.pow(0.88, Math.min(rfD, 50) / 16.7)),
     pointersDown || rsEnd(),
     controls.update() && (needsRender = true),
+    led && fingerShows() && (needsRender = true),
     chunksDirty && (updateChunks(), (needsRender = true)),
     !needsRender)
   ) {
@@ -897,7 +1024,7 @@ function frame(i) {
   Zh = i;
   if (t < 120 || follows) {
     Eo++;
-    rsStep(rfD);
+    if (follows || !isTouch || !FX.colle) rsStep(rfD); // a finger that moves slowly leaves refreshes without a frame: rfD is then not the time of one
     if (one || Eo > 2) {
       setResolutionScale(RSL[rsl]);
       noAo = !one && rsl > 0;
