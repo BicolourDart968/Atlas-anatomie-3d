@@ -1,0 +1,133 @@
+"""Audit des trajets des nerfs contre leurs règles (outils/nerfs/LISEZMOI.md).
+
+    python outils/nerfs/audit.py DOSSIER [--region ms-haut,ms-bas] [--nerf "Median nerve"] [--cote l|r|lr] [--tout] [--json f] [--sans]
+
+DOSSIER : extraction de la géométrie SANS cette étape (extraire.mjs DOSSIER "?avant-nerfs"). Les déplacements de data/nerfs.json y sont
+appliqués avant la mesure, sauf --sans. --deja : la géométrie est déjà celle de l'atlas (extraction sans "?avant-nerfs"), ne rien ajouter."""
+import argparse, json, os, sys, time
+import geo  # avant numpy : un seul fil par processus
+import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import dijkstra, minimum_spanning_tree
+from geo import Geo, ROOT, TUBES
+import regles as RG
+
+UNIV = {'continu': "d'un seul tenant, chaque morceau attaché", 'origine': 'naît de son tronc', 'fin': 'atteint sa cible', 'os': "n'entre dans aucun os",
+        'muscle': "ne traverse aucun muscle non déclaré", 'vaisseau': "n'entre dans aucun vaisseau", 'nerf': "ne se confond avec aucun autre nerf", 'pli': 'sans coude ni zigzag', 'couvert': 'trajet décrit par ses règles'}
+
+class Ligne:
+    """ligne centrale d'un nerf : arbre, tronc (du bout d'origine au bout le plus lointain), position f le long du trajet"""
+    def __init__(s, G, i, pres=None):
+        s.i = i; s.P, s.R, nb, s.comp, _ = G.squelette(i); n = len(s.P); e = np.array([(a, b) for a in range(n) for b in nb[a] if a < b], int).reshape(-1, 2)
+        w = np.linalg.norm(s.P[e[:, 0]] - s.P[e[:, 1]], axis=1) + 1e-6; T = minimum_spanning_tree(coo_matrix((w, (e[:, 0], e[:, 1])), (n, n))); s.M = T + T.T; T = T.tocoo(); s.E = np.c_[T.row, T.col]
+        s.nb = [[] for _ in range(n)]
+        for a, b in s.E: s.nb[a].append(b); s.nb[b].append(a)
+        s.bouts = [a for a in range(n) if len(s.nb[a]) <= 1]; s.arbre(pres)
+    def arbre(s, pres=None):
+        """pres : point près duquel est l'origine"""
+        p = s.P[s.bouts]; h = np.linalg.norm(p - pres, axis=1) if pres is not None else np.linalg.norm(p - [0, np.clip(p[:, 1].mean(), .95, 1.45), -.05], axis=1)
+        s.o = s.bouts[int(np.argmin(h))]; d, pr = dijkstra(s.M, False, s.o, return_predecessors=True); d[~np.isfinite(d)] = -1; k = int(np.argmax(d)); s.f = np.where(d < 0, .5, d / max(d[k], 1e-9)); s.long = d[k]; L = [k]
+        while L[-1] != s.o: L.append(pr[L[-1]])
+        s.tronc = np.array(L[::-1])
+
+def attaches(G, L, ids, marge=.0015):
+    """bouts de L au contact d'un autre nerf : (noeud, nerf, distance d'axe à axe)"""
+    A = []
+    for b in L.bouts:
+        best = None
+        for j in ids:
+            if j == L.i or (L.P[b] < G.boite[j][0] - .004).any() or (L.P[b] > G.boite[j][1] + .004).any(): continue
+            d = G.proche(j, L.P[b])[0][0] - L.R[b]
+            if d < marge and (best is None or d < best[2]): best = (b, j, d)
+        if best: A.append(best)
+    return A
+
+def auditer(G, cote, J, nerfs_ids, filtre=None):
+    X = RG.Contexte(G, cote); res = []; solides = [i for i in G.m if RG.est_plein(G, i)]; vaiss = [i for i, v in G.m.items() if v[0]['sys'] in ('arteries', 'veins') and i in G.boite]
+    for n, r in J.items():
+        if filtre and filtre.lower() not in n.lower(): continue
+        def note(regle, ok, mes, src='', txt='', src_regle=False, lim_=''): res.append({'nerf': n, 'cote': cote, 'region': r['region'], 'regle': regle, 'ok': bool(ok), 'limite': '' if ok else r.get('limites', {}).get(regle, '') if not src_regle else lim_, 'mesure': mes, 'src': src, 'txt': txt or UNIV.get(regle, '')})
+        try: i = X.id(n)
+        except KeyError as e: note('origine', False, str(e)); continue
+        L = Ligne(G, i); P, R, f = L.P, L.R, L.f; A = attaches(G, L, nerfs_ids); lo, hi = G.boite[i]
+        # origine : chaque tronc déclaré reçoit un bout du nerf ; le premier donne le bout proximal
+        for k, o in enumerate(r.get('origine', [])):
+            try:
+                if 'par' in o: d = np.linalg.norm(P - X.point(o['par']), axis=1); d = d - o.get('d', 8) / 1e3 + .0015; b = np.array(L.bouts)[np.argmin(d[L.bouts])]
+                else: d = X.plus_proche(o['a'], P)[0] - R; b = np.array(L.bouts)[np.argmin(d[L.bouts])]; d = d - o.get('d', 1.5) / 1e3 + .0015
+                # un tronc qui naît d'une racine modélisée à part : c'est elle qui le touche
+                note('origine', d[b] <= .0015, 'bout à %.1f mm de la limite' % ((d[b] - .0015) * 1e3), o.get('src', ''), 'naît de : ' + str(o.get('a') or o['par']))
+                if k == 0: L.arbre(P[b]); f = L.f
+            except KeyError as e: note('origine', False, str(e), '', str(o))
+        for o in r.get('fin', []):
+            try: d = (np.linalg.norm(P - X.point(o['par']), axis=1) - o.get('d', 8) / 1e3) if 'par' in o else X.plus_proche(o['a'], P)[0] - R - o.get('d', 2) / 1e3; b = d.argmin(); note('fin', d[b] <= 0, 'à %.1f mm de la limite' % (d[b] * 1e3), o.get('src', ''), 'atteint : ' + str(o.get('a') or o['par']))
+            except KeyError as e: note('fin', False, str(e), '', str(o))
+        cs = set(L.comp); att = {a[0] for a in A}; seul = [c for c in cs if not any(L.comp[b] == c for b in att)]
+        note('continu', len(cs) == 1 or not seul, '%d morceau(x), %d sans attache' % (len(cs), len(seul)))
+        # obstacles
+        tr = r.get('traverse', []); tous = '*' in tr; ex = set()
+        for t in tr:
+            if t != '*': ex |= set(X.ids(t))
+        pire = {'os': [], 'muscle': []}
+        for j in solides:
+            a, b = G.boite[j]
+            if j in ex or (a > hi).any() or (b < lo).any() or (tous and G.sys(j) == 'muscular'): continue
+            m = ((P > a) & (P < b)).all(1)
+            if not m.any(): continue
+            d = G.champ(j)(P[m]); os_ = G.sys(j) == 'skeletal'; k = (d < 0 if os_ else d < -RG.PROF).sum()
+            if k: pire['os' if os_ else 'muscle'].append((int(k), j, -d.min() * 1e3))
+        for q in ('os', 'muscle'):
+            s = sum(x[0] for x in pire[q]); lim = 0 if q == 'os' else max(1, .03 * len(P)); note(q, s <= lim, '%d/%d points ; ' % (s, len(P)) + ', '.join('%s (%d, %.1f mm)' % (j, k, d) for k, j, d in sorted(pire[q], reverse=True)[:5]))
+        for q, S in (('vaisseau', vaiss), ('nerf', nerfs_ids)):
+            T = []; proche_att = np.zeros(len(P), bool)
+            for b, j, d in A: proche_att |= np.linalg.norm(P - P[b], axis=1) < .012
+            for j in S:
+                if j == i or j in ex or (G.boite[j][0] > hi).any() or (G.boite[j][1] < lo).any(): continue
+                d = G.proche(j, P)[0]; k = d < -.0002  # l'axe du nerf entre dans l'autre tube
+                if q == 'nerf':
+                    k &= ~proche_att  # une branche se détache de son tronc : ils se touchent là
+                    if k.any():
+                        Lj = Ligne(G, j)
+                        for b, jj, _ in attaches(G, Lj, [i]): k &= np.linalg.norm(P - Lj.P[b], axis=1) > .012
+                if k.any(): T.append((int(k.sum()), j))
+            s = sum(x[0] for x in T); note(q, s <= (0 if q == 'vaisseau' else 1), '%d/%d points ; ' % (s, len(P)) + ', '.join('%s (%d)' % (j, k) for k, j in sorted(T, reverse=True)[:5]))
+        # plis : angle entre les directions des 8 mm d'avant et des 8 mm d'après, sur le tronc ; un coude voulu se déclare ("pli": degrés)
+        Q = P[L.tronc]; c = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]; lim = r.get('pli', 50)
+        if c[-1] > .02:
+            s = np.arange(0, c[-1], .002); q = np.c_[[np.interp(s, c, Q[:, k]) for k in range(3)]].T; w = 4; u = RG.unit(q[w:] - q[:-w]); an = np.degrees(np.arccos(np.clip((u[:-w] * u[w:]).sum(1), -1, 1))); k = int(an.argmax()); x = q[k + w] * 1e3
+            corde = np.array([np.linalg.norm(q[min(a + 15, len(q) - 1)] - q[a]) / (.002 * (min(a + 15, len(q) - 1) - a)) for a in range(0, len(q) - 5, 3)]) if len(q) > 6 else np.ones(1)
+            note('pli', an.max() <= lim and corde.min() >= .8, 'coude de %d° en (%.0f, %.0f, %.0f), sinuosité %.2f' % (an.max(), *x, corde.min()))
+        # règles propres
+        vu = np.zeros(len(P), bool); T = np.zeros(len(P), bool); T[L.tronc] = True
+        for g in r.get('regles', []):
+            K = np.arange(len(P)) if g.get('toutes') else L.tronc
+            try:
+                ok, part, mes = RG.mesure(X, g, P[K], R[K], f[K])
+                if g['t'] == 'passe': vu |= np.linalg.norm(P - X.point(g['par']), axis=1) < .015
+                else: vu[K] |= X.fenetre(g.get('ou'), P[K], f[K])
+            except KeyError as e: ok, mes = False, str(e)
+            note(g['t'], ok, mes, g.get('src', ''), g['txt'], True, g.get('limite', ''))
+        if not r.get('libre'): note('couvert', vu[L.tronc].mean() >= .8, '%d %% du tronc' % (100 * vu[L.tronc].mean()))
+    return res
+
+def appliquer(G, D):
+    for n, v in D.items():
+        N = np.array(v, float).reshape(-1, 6) / 1e4
+        for i in {n, n + '.l', n + '.r'} & set(G.m): G.deplacer(i, N)
+
+if __name__ == '__main__':
+    a = argparse.ArgumentParser(); a.add_argument('dossier'); a.add_argument('--region'); a.add_argument('--nerf'); a.add_argument('--cote', default='l'); a.add_argument('--tout', action='store_true'); a.add_argument('--json'); a.add_argument('--sans', action='store_true'); a.add_argument('--deja', action='store_true'); a.add_argument('--resume', action='store_true')
+    o = a.parse_args(); sys.stdout.reconfigure(encoding='utf8'); t = time.time(); G = Geo(o.dossier); f = os.path.join(ROOT, 'data/nerfs.json')
+    if not o.sans and not o.deja and os.path.exists(f): appliquer(G, json.load(open(f, encoding='utf8')))
+    J = RG.charger(o.region); ids = [i for i, v in G.m.items() if v[0]['sys'] == 'nervous' and i in G.boite and RG.est_nerf(i)]; res = []
+    for c in o.cote: res += auditer(G, c, J, ids, o.nerf)
+    der = None
+    for r in res:
+        if r['ok'] and not o.tout or o.resume: continue
+        if (r['nerf'], r['cote']) != der: der = (r['nerf'], r['cote']); print('\n%s (%s)' % der)
+        print('  %s %-8s %s%s : %s' % ('ok ' if r['ok'] else 'lim' if r['limite'] else 'NON', r['regle'], r['txt'], ' [' + r['src'] + ']' if r['src'] else '', r['mesure'] + (' — limite : ' + r['limite'] if r['limite'] else '')))
+    N = {}
+    for r in res: x = N.setdefault((r['nerf'], r['cote']), [0, 0]); x[0] += r['ok']; x[1] += 1
+    print('\n%d règles sur %d tiennent ; %d nerfs sur %d tout à fait conformes (%.0f s)' % (sum(r['ok'] for r in res), len(res), sum(a == b for a, b in N.values()), len(N), time.time() - t))
+    print('%d écarts expliqués par une limite du modèle, %d sans explication' % (sum(bool(r['limite']) for r in res), sum(not r['ok'] and not r['limite'] for r in res)))
+    if o.json: json.dump(res, open(o.json, 'w', encoding='utf8'), ensure_ascii=False, indent=0)

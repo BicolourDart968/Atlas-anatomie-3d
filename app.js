@@ -2450,8 +2450,11 @@ function p3Join(st, g) {
 // fixes above are done for the structure, since the nodes were measured on their result. ?brut in the URL loads without it.
 // data/hors-os.json (outils/hors-os.py), same format, comes second: its nodes are measured on the result of the first. It takes nerves and
 // vessels out of the bones and puts the cut ends of the nerves back on their trunk. ?avant-os in the URL loads without it.
+// data/nerfs.json (outils/nerfs), same format, comes last: the nerves follow the strict rules of outils/nerfs/regles, measured on the result
+// of the first two. ?avant-nerfs in the URL loads without it.
 var P4 = null,
-  P5 = {};
+  P5 = {},
+  P6 = {};
 // One structure at once, for outils/trajets.js.
 function p4Move(st, N, sg) {
   moteur.followNodes(st.chunk.pos, st.v0, st.v1, N, sg);
@@ -2477,13 +2480,13 @@ function p4All() {
       });
     };
   for (let sd of ["l", "r"])
-    for (let id of new Set([...Object.keys(P4), ...Object.keys(P5)])) {
+    for (let id of new Set([...Object.keys(P4), ...Object.keys(P5), ...Object.keys(P6)])) {
       let st = structById.get(id + "." + sd) || structById.get(id);
       if (!st || !st.chunk || layers[st.sys].ready || st.p4 === st.chunk) continue;
       if (p1Fix.some((F, fi) => (F.ids || [F.id]).includes(id) && st["p1c" + fi] !== st.chunk) || p3Gen.some((G) => G.id === id && !st.p3))
         continue;
       let sg = st.id.endsWith(".r") || (st.id === id && structById.has(id + ".l")) ? -1 : 1; // some right copies have no suffix
-      batch.push({ st, moves: [P4[id], P5[id]].filter(Boolean), sg });
+      batch.push({ st, moves: [P4[id], P5[id], P6[id]].filter(Boolean), sg });
       if ((size += st.v1 - st.v0) > 20000) flush();
       st.p4 = st.chunk;
     }
@@ -2501,11 +2504,11 @@ function coursesLoad() {
   if (/[?&]brut(&|$)/.test(location.search)) P4 = {};
   if (P4) return;
   return (coursesP ||= Promise.all(
-    ["trajets", ...(/[?&]avant-os(&|$)/.test(location.search) ? [] : ["hors-os"])].map((f) => fetch("data/" + f + ".json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(f + " " + r.status))))),
+    ["trajets", ...(/[?&]avant-os(&|$)/.test(location.search) ? [] : ["hors-os", ...(/[?&]avant-nerfs(&|$)/.test(location.search) ? [] : ["nerfs"])])].map((f) => fetch("data/" + f + ".json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(f + " " + r.status))))),
   )
     .then((J) => {
       for (let j of J) for (let k in j) j[k] = Float32Array.from(j[k], (v) => v / 1e4);
-      [P4, P5 = {}] = J;
+      [P4, P5 = {}, P6 = {}] = J;
     })
     .catch((e) => {
       // Without them the nerves would stay out of place with no sign of it: the layer fails, and asks again at the next tap.
@@ -3364,7 +3367,7 @@ function bvRun(d) {
 // of the fixes below, nor the layers they read. Without it (missing file), or with ?calcul in the URL, everything is computed as before:
 // this is how the tool makes the files (?calcul=releve keeps what each structure was before the fixes, in st.raw).
 var READY = /^(muscular|nervous|arteries|veins|fascia)$/,
-  COMPUTE = /[?&](calcul|brut|avant-os|ajouts)(=|&|$)/.test(location.search),
+  COMPUTE = /[?&](calcul|brut|avant-os|avant-nerfs|ajouts)(=|&|$)/.test(location.search),
   RECORD = /[?&]calcul=releve(&|$)/.test(location.search),
   patchOf = (st, what) => {
     let p = layers[st.sys].ready && layers[st.sys].ready.get(st.i);

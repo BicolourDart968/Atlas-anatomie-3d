@@ -24,7 +24,7 @@ export const SET = 105;
 const PAS = 1e-5, SETS = 9 * 9;
 
 // ---- Ce dont dépend la géométrie.
-const FICHIERS = ["calculs.js", "moteur.js", "outils/moteur.c", "ajouts.js", "data/index.json", "data/ajouts.json", "data/trajets.json", "data/hors-os.json"];
+const FICHIERS = ["calculs.js", "moteur.js", "outils/moteur.c", "ajouts.js", "data/index.json", "data/ajouts.json", "data/trajets.json", "data/hors-os.json", "data/nerfs.json"];
 const FONCTIONS = ["bodyZone", "chunkSpec", "chunksMake", "chunkPlace", "chunkFinish", "addedMake", "addedBuild", "fasciaBuild", "buildProceduralFascias", "p3Join", "p2Open", "p1Done", "p1Apo", "p4All",
   "applyPhase1AnatomicalFixes", "applyPhase2FasciaFixes", "fixPump", "fixRun", "partRefs", "tendonRounds",
   "applyTendonWeights", "loadFixMuscles", "p1Part", "CS"];

@@ -1,0 +1,167 @@
+"""Replace les nerfs pour que leurs règles tiennent (outils/nerfs/LISEZMOI.md) : écrit deplacements/<région>.json, réunis dans
+data/nerfs.json (nœuds de la ligne centrale et leur déplacement, en dixièmes de millimètre, côté gauche ; même format que trajets.json).
+
+    python outils/nerfs/corriger.py DOSSIER ms-haut,ms-bas [--nerf "Median nerve;Ulnar nerve"] [--tours 80]
+
+DOSSIER : extraction faite avec "?avant-nerfs". Les régions citées ensemble sont résolues ensemble ; les nerfs des autres régions restent
+où leur propre fichier les met. --nerf : ne bouge que ceux-là (et les branches qui en partent), les autres gardent leur dernier résultat.
+
+Un seul système linéaire, résolu à chaque tour : rester lisse, rester près de sa place, bout de branche sur l'axe de son tronc, aller où
+chaque règle le demande, sortir des os, des muscles non déclarés, des vaisseaux et des autres nerfs."""
+import argparse, glob, json, os, sys, time
+import geo  # avant numpy : un seul fil par processus
+import numpy as np
+from scipy.sparse import coo_matrix, diags
+from scipy.sparse.linalg import splu
+from scipy.spatial import cKDTree
+from geo import Geo, ICI, ROOT, ecrire
+from audit import Ligne, appliquer, attaches
+import regles as RG
+
+DEP = os.path.join(ICI, 'deplacements')
+
+def assembler():
+    J = {}
+    for f in sorted(glob.glob(DEP + '/*.json')): J.update(json.load(open(f, encoding='utf8')))
+    def w(t): open(t, 'w', encoding='utf8').write('{' + ',\n'.join(json.dumps(k) + ':' + json.dumps(J[k], separators=(',', ':')) for k in sorted(J)) + '}\n')
+    ecrire(os.path.join(ROOT, 'data/nerfs.json'), w); return len(J)
+
+def resoudre(G, J, bouge, fixes, tours=80, bavard=True):
+    """bouge : nerfs à replacer ; fixes : les autres nerfs. -> {nerf: (x0, x, arêtes)}"""
+    X = RG.Contexte(G, 'l'); nom = lambda i: i[:-2] if i.endswith('.l') else i; ids = [X.id(n) for n in bouge]; LL = {i: Ligne(G, i) for i in ids}; tous = ids + fixes
+    off = {}; N = 0
+    for i in ids: off[i] = N; N += len(LL[i].P)
+    x0 = np.vstack([LL[i].P for i in ids]); R = np.concatenate([np.full(len(LL[i].P), np.median(LL[i].R)) for i in ids]); own = np.concatenate([np.full(len(LL[i].P), k) for k, i in enumerate(ids)])
+    # attaches : nœud -> nœud d'un nerf qui bouge aussi (système couplé), ou point fixe
+    lie = {}; ancre = {}; sup = []
+    def axe(j, p):  # nœuds du tronc et parts, au plus près de p
+        L = LL[j]; a, b = L.P[L.E[:, 0]], L.P[L.E[:, 1]]; u = b - a; t = np.clip(((p - a) * u).sum(1) / np.maximum((u * u).sum(1), 1e-12), 0, 1); k = np.linalg.norm(a + t[:, None] * u - p, axis=1).argmin(); return (off[j] + L.E[k, 0], 1 - t[k]), (off[j] + L.E[k, 1], t[k])
+    for i in ids:
+        L = LL[i]; r = J.get(nom(i), {}); mis = set()
+        for o in r.get('origine', []):
+            if 'par' in o: q = X.point(o['par']); b = min(L.bouts, key=lambda b: np.linalg.norm(L.P[b] - q)); ancre[off[i] + b] = q; mis.add(b); continue
+            C = X.ids(o['a']); D = [(float(G.proche(j, L.P[b])[0][0]), b, j) for b in L.bouts for j in C if b not in mis]
+            if not D: continue
+            _, b, j = min(D); mis.add(b); q = G.proche(j, L.P[b])[2][0]
+            if o.get('pres'): q = X.point(o['pres'])  # hauteur de naissance imposée
+            if len(mis) == 1: L.arbre(L.P[b])
+            if j in LL: lie[off[i] + b] = axe(j, q)
+            elif G.sys(j) == 'nervous': ancre[off[i] + b] = G.proche(j, q)[2][0]
+            else: ancre[off[i] + b] = q
+        for b, j, d in attaches(G, L, tous):  # attaches déjà bonnes : gardées
+            if b in mis or (j in LL and any(k[0] in range(off[j], off[j] + len(LL[j].P)) for k in ())): continue
+            if j in LL:
+                if off[i] + b in lie or any(own[k] == ids.index(j) and any(own[a[0]] == ids.index(i) for a in v) for k, v in lie.items()): continue
+                lie[off[i] + b] = axe(j, L.P[b])
+            else: ancre[off[i] + b] = G.proche(j, L.P[b])[2][0]
+    att = np.array(sorted(set(lie) | set(ancre)), int); E = np.vstack([LL[i].E + off[i] for i in ids]); nb = [[] for _ in range(N)]
+    for a, b in E: nb[a].append(b); nb[b].append(a)
+    # forme de référence : la ligne d'origine lissée (le modèle ondule), bouts et fourches tenus par leurs voisins
+    A = coo_matrix((np.ones(2 * len(E)), (np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E[:, 0]])), (N, N)).tocsr(); deg = np.asarray(A.sum(1)).ravel(); W = diags(1 / np.maximum(deg, 1)) @ A; xs = x0.copy(); int_ = deg >= 2
+    for _ in range(12): xs[int_] = (.5 * xs + .5 * (W @ xs))[int_]
+    B = (diags(np.ones(N)) - W)[np.where(int_)[0]]; lap = (B @ xs) * .3; wb = 12.; Q = (B.T @ B) * wb; Qb = B.T @ lap * wb
+    # déplacement régulier le long du nerf (une branche suit son tronc)
+    e = len(E); S = coo_matrix((np.r_[np.ones(e), -np.ones(e)], (np.r_[np.arange(e), np.arange(e)], np.r_[E[:, 0], E[:, 1]])), (e, N)).tocsr(); ws = .15; Q = Q + S.T @ S * ws; Qb = Qb + S.T @ (S @ x0) * ws
+    ra, ca, va, fa = [], [], [], []
+    for k, (b, L) in enumerate(lie.items()): ra += [k] * 3; ca += [b, L[0][0], L[1][0]]; va += [1, -L[0][1], -L[1][1]]
+    if lie: C = coo_matrix((va, (ra, ca)), (len(lie), N)).tocsr(); Q = Q + C.T @ C * 60
+    pa = np.zeros(N)
+    for b, q in ancre.items(): pa[b] = 60
+    qa = np.zeros((N, 3))
+    for b, q in ancre.items(): qa[b] = q
+    ex = {i: set() for i in ids}; muscle = {i: True for i in ids}
+    for i in ids:
+        for t in J.get(nom(i), {}).get('traverse', []):
+            if t == '*': muscle[i] = False
+            else: ex[i] |= set(X.ids(t))
+    lo, hi = x0.min(0) - .03, x0.max(0) + .03; solides = [j for j in G.m if RG.est_plein(G, j) and not (G.boite[j][0] > hi).any() and not (G.boite[j][1] < lo).any()]
+    vois = {j: np.array([not ((j in ex[i]) or (G.sys(j) == 'muscular' and not muscle[i])) for i in ids]) for j in solides}
+    # le déplacement sert aux deux côtés : les os, muscles et vaisseaux de droite comptent aussi, en miroir
+    MIR = np.array([-1., 1, 1]); droite = lambda j: j[:-2] + '.r' if j.endswith('.l') and j[:-2] + '.r' in G.boite else None
+    vq, vr, vo = [], [], []; noms_v = [j for j, v in G.m.items() if (v[0]['sys'] in ('arteries', 'veins') or j in fixes) and j in G.boite and not (G.boite[j][0] > hi).any() and not (G.boite[j][1] < lo).any()]
+    for k, j in enumerate(noms_v):
+        q, r = G.fin(j)[:2]; vq.append(q); vr.append(r); vo.append(np.full(len(q), k)); jd = droite(j) if j not in fixes else None
+        if jd: q, rr = G.fin(jd)[:2]; vq.append(q * MIR); vr.append(rr); vo.append(np.full(len(q), k))
+    KV = cKDTree(np.vstack(vq)) if vq else None; vq, vr, vo = (np.vstack(vq), np.concatenate(vr), np.concatenate(vo)) if vq else (None, None, None); veine = np.array([G.sys(j) == 'veins' for j in noms_v]); exv = np.array([[j in ex[i] for j in noms_v] for i in ids]).reshape(len(ids), -1)
+    # distance au plus proche point d'attache, le long du nerf : les règles y montent en puissance
+    hop = np.full(N, 99.); hop[att] = 0; q = list(att)
+    for a in q:
+        for b in nb[a]:
+            if hop[b] > hop[a] + 1: hop[b] = hop[a] + 1; q.append(b)
+    x = xs.copy(); vit = None; t0 = time.time()
+    for it in range(tours):
+        d = np.full(N, .012) + pa; b = x0 * .012 + qa * pa[:, None]; tan = np.zeros((N, 3))
+        for a, c in E: v = x[c] - x[a]; tan[a] += v * np.sign(v @ tan[a] or 1); tan[c] += v * np.sign(v @ tan[c] or 1)
+        tan = RG.unit(tan)
+        def tire(I, T, w, lateral=True):
+            ok = np.isfinite(T[:, 0]); I, T = I[ok], T[ok]
+            if not len(I): return
+            v = T - x[I]
+            if lateral: v = v - tan[I] * (v * tan[I]).sum(1, keepdims=True)
+            l = np.linalg.norm(v, axis=1, keepdims=True); v = v * np.minimum(1, .006 / np.maximum(l, 1e-9)); w = np.broadcast_to(w, ok.shape)[ok] if np.ndim(w) else np.full(len(I), w); np.add.at(d, I, w); np.add.at(b, I, (x[I] + v) * w[:, None])
+        # règles
+        for i in ids:
+            L = LL[i]; o = off[i]
+            for g in J.get(nom(i), {}).get('regles', []):
+                K = np.arange(len(L.P)) if g.get('toutes') else L.tronc; P = x[o + K]; r = R[o + K]
+                if g['t'] == 'passe':
+                    w = np.where(X.fenetre(g.get('ou'), P, L.f[K]))[0]
+                    if not len(w): continue
+                    q = X.point(g['par']); dd = np.linalg.norm(P[w] - q, axis=1); k = w[dd.argmin()]; D = g.get('d', 8) / 1e3 * .5; T = q + RG.unit(P[k] - q) * min(D, dd.min())
+                    if 'k' in g and (P[k] - q) @ X.axe(g['k']) < D * .5: T = q + X.axe(g['k']) * D
+                    if dd.min() > D or 'k' in g: tire(o + K[[k]], T[None], 4., False)
+                    continue
+                w = np.where(X.fenetre(g.get('ou'), P, L.f[K]))[0]
+                if not len(w): continue
+                T = RG.cible(X, g, P[w], r[w])
+                if g['t'] == 'dans':  # ne demande qu'une part du trajet : les points les plus proches du muscle
+                    c = np.linalg.norm(T - P[w], axis=1); c[np.isnan(c)] = 0; n = int(np.ceil((g.get('min', RG.MIN['dans']) + .1) * len(w))); T[np.argsort(c)[n:]] = np.nan
+                I = o + K[w]; tire(I, T, g.get('poids', 1.5) * np.minimum(1, hop[I] / 3))
+        # obstacles
+        for j in solides:
+            a, c = G.boite[j]; m = np.where(((x > a - .002) & (x < c + .002)).all(1) & vois[j][own])[0]
+            if not len(m): continue
+            C = G.champ(j); s = C(x[m]); g_ = None; jd = droite(j)
+            if jd:
+                Cd = G.champ(jd); sd = Cd(x[m] * MIR); pire = sd < s
+                if (sd < R[m] + .0004).any(): g_ = np.where(pire[:, None], Cd.grad(x[m] * MIR) * MIR, C.grad(x[m])); s = np.minimum(s, sd)
+            os_ = G.sys(j) == 'skeletal'; mg = R[m] + (.0004 if os_ else .0002); k = s < mg
+            if k.any(): g_ = C.grad(x[m[k]]) if g_ is None else g_[k]; m = m[k]; tire(m, x[m] + g_ * (mg[k] - s[k])[:, None], (8. if os_ else 2.5) * (np.minimum(1, (hop[m] + 1) / 3) if not os_ else 1.), False)
+        if KV:
+            D, k = KV.query(x, k=6)
+            for c in range(6):
+                g = D[:, c] - vr[k[:, c]] - R; m = np.where((g < .0003) & ~exv[own, vo[k[:, c]]] & (hop > 2))[0]
+                if len(m): v = RG.unit(x[m] - vq[k[m, c]]); tire(m, x[m] + v * (.0004 - g[m])[:, None], np.where(veine[vo[k[m, c]]], 1.5, 5.))
+        mid = (x[E[:, 0]] + x[E[:, 1]]) / 2; Z = np.vstack([x, mid]); zo = np.r_[own, own[E[:, 0]]]; zr = np.r_[R, R[E[:, 0]]]; zh = np.r_[hop, np.minimum(hop[E[:, 0]], hop[E[:, 1]])]; D, k = cKDTree(Z).query(x, k=10)
+        for c in range(1, 10):
+            q = k[:, c]; g = D[:, c] - zr[q] - R; m = np.where((g < .0002) & (zo[q] != own) & (hop > 3) & (zh[q] > 3))[0]
+            if len(m): v = RG.unit(x[m] - Z[q[m]]); tire(m, x[m] + v * (.0003 - g[m])[:, None] / 2, 2.)
+        y = splu((Q + diags(d)).tocsc()).solve(Qb + b); dx = y - x; x = x + dx * (.8 if it < tours * .5 else .8 * (tours - it) / (tours * .5) + .1)
+        if bavard and it % 20 == 19: print('  tour %d : %.3f mm (%.0f s)' % (it + 1, np.linalg.norm(dx, axis=1).max() * 1e3, time.time() - t0), flush=True)
+    return {i: (LL[i].P, x[off[i]:off[i] + len(LL[i].P)], LL[i].E) for i in ids}
+
+def noeuds(P, x, E):
+    """nœuds et milieux d'arêtes, en dixièmes de millimètre"""
+    A = np.vstack([P, (P[E[:, 0]] + P[E[:, 1]]) / 2]); D = np.vstack([x - P, (x - P)[E[:, 0]] / 2 + (x - P)[E[:, 1]] / 2]); return np.round(np.hstack([A, D]) * 1e4).astype(int).ravel().tolist()
+
+if __name__ == '__main__':
+    a = argparse.ArgumentParser(); a.add_argument('dossier'); a.add_argument('regions'); a.add_argument('--nerf'); a.add_argument('--tours', type=int, default=80); o = a.parse_args(); sys.stdout.reconfigure(encoding='utf8'); os.makedirs(DEP, exist_ok=True)
+    G = Geo(o.dossier); J = RG.charger(o.regions); regs = o.regions.split(','); garde = {}
+    for f in glob.glob(DEP + '/*.json'):
+        r = os.path.basename(f)[:-5]; v = json.load(open(f, encoding='utf8'))
+        if r not in regs: appliquer(G, v)
+        elif o.nerf: garde[r] = v
+    seuls = o.nerf.split(';') if o.nerf else list(J)
+    for r, v in garde.items(): appliquer(G, {k: q for k, q in v.items() if k not in seuls})
+    bouge = []
+    for n in seuls:
+        try: G.id(n, 'l'); bouge.append(n)
+        except KeyError as e: print(e)
+    ids = {G.id(n, 'l') for n in bouge}; fixes = [i for i, v in G.m.items() if v[0]['sys'] == 'nervous' and i in G.boite and RG.est_nerf(i) and i not in ids and v[0]['side'] != 2]
+    S = resoudre(G, J, bouge, fixes, o.tours); sortie = {r: dict(garde.get(r, {})) for r in regs}
+    for n in bouge:
+        P, x, E = S[G.id(n, 'l')]; m = np.linalg.norm(x - P, axis=1).max() * 1e3; r = J[n]['region']; sortie[r].pop(n, None)
+        if m > .15: sortie[r][n] = noeuds(P, x, E)
+        if m > 12: print('  %s : déplacé de %.0f mm au plus' % (n, m))
+    for r in regs: ecrire(os.path.join(DEP, r + '.json'), lambda t: json.dump(sortie[r], open(t, 'w', encoding='utf8'), separators=(',', ':')))
+    print(assembler(), 'nerfs dans data/nerfs.json')
