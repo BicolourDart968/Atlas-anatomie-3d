@@ -146,7 +146,7 @@ def auditer(G, cote, J, nerfs_ids, filtre=None):
             s = np.arange(0, c[-1], .002); q = np.c_[[np.interp(s, c, Q[:, k]) for k in range(3)]].T; w = 4; u = RG.unit(q[w:] - q[:-w]); an = np.degrees(np.arccos(np.clip((u[:-w] * u[w:]).sum(1), -1, 1))); k = int(an.argmax()); x = q[k + w] * 1e3
             corde = np.array([np.linalg.norm(q[min(a + 15, len(q) - 1)] - q[a]) / (.002 * (min(a + 15, len(q) - 1) - a)) for a in range(0, len(q) - 5, 3)]) if len(q) > 6 else np.ones(1)
             note('pli', an.max() <= lim and corde.min() >= .8, 'coude de %d° en (%.0f, %.0f, %.0f), sinuosité %.2f' % (an.max(), *x, corde.min()))
-        if 'calibre' in r:
+        if r.get('calibre'):
             z = L.tronc[milieu(P[L.tronc])]; v = calibre(r, f[z]); d = 1e3 * diametres(G.m[i][1], G.m[i][2], P, L.E, P[z]); e = np.abs(d / v - 1); note('calibre', (e <= .15).mean() >= .85, '%.1f à %.1f mm, voulu %s' % (*np.percentile(d, [10, 90]), r['calibre']))
         # un tronc et son prolongement (faisceau -> nerf) : même ligne, épaisseurs voisines
         for t in r.get('suite', []):

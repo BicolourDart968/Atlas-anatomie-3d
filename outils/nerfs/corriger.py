@@ -232,7 +232,7 @@ if __name__ == '__main__':
     S = resoudre(G, J, bouge, fixes, tenu, o.tours); sortie = {r: dict(garde.get(r, {})) for r in regs}
     for n in bouge:
         P, x, E = S[G.id(n, 'l')]; m = np.linalg.norm(x - P, axis=1).max() * 1e3; r = J[n]['region']; sortie[r].pop(n, None)
-        ray = rayons(G, G.id(n, 'l'), J[n], P) if 'calibre' in J[n] else None
+        ray = rayons(G, G.id(n, 'l'), J[n], P) if J[n].get('calibre') else None
         if m > .15 or ray is not None: sortie[r][n] = noeuds(G.m[G.id(n, 'l')][1], P, x, E, G.m[G.id(n, 'l')][2], ray)
         if m > 12: print('  %s : déplacé de %.0f mm au plus' % (n, m))
     for r in regs: ecrire(os.path.join(DEP, r + '.json'), lambda t: json.dump(sortie[r], open(t, 'w', encoding='utf8'), separators=(',', ':')))
