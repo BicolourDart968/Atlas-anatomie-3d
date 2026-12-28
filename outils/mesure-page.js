@@ -357,7 +357,7 @@
     const r = atlas.renderer, render = r.render, top = scene(), log = { ticks: [], draws: [], shown: [], gestures: [], wait: null, on: true };
     r.render = function (what) {
       const out = render.apply(this, arguments), t = performance.now(), mot = atlas.fx.st[1];
-      if (what === top) log.draws.push({ t, mot, tri: r.info.render.triangles, p: atlas.camera.position.clone(), az: atlas.controls.getAzimuthalAngle() });
+      if (what === top) log.draws.push({ t, mot, niveau: atlas.fx.st[0], echelle: atlas.fx.st[3], tri: r.info.render.triangles, p: atlas.camera.position.clone(), az: atlas.controls.getAzimuthalAngle() });
       if (r.getRenderTarget() === null) {
         let s = log.shown.at(-1);
         if (s?.tick === log.ticks.length) Object.assign(s, { t, mot }); // the same image, in several passes
@@ -490,8 +490,10 @@
         if (end && Math.abs(turn(end.az)) > 0.02) done.push((100 * turn(g.azUp)) / turn(end.az));
       }
     });
+    const inMotion = D.filter((x) => x.mot), ends = (f) => (inMotion.length ? [inMotion[0][f], inMotion.at(-1)[f]] : null);
     return {
       gestes: G.length,
+      niveau: ends("niveau"), echelle: ends("echelle"), // adaptive resolution, first and last image in motion
       premiere: quant(first, 0.5), premierePire: quant(first, 1), premiereEnvoyee: quant(sentAt, 0.5), // finished by the graphics chip; sent by the page
       parSeconde: gaps.length ? r1((1000 * gaps.length) / sum(gaps)) : null, ecartMax: r1(worst), p90: quant(gaps, 0.9), lentes: gaps.length ? Math.round((100 * gaps.filter((x) => x > period * 1.5).length) / gaps.length) : null,
       fixeSousLeDoigt: sum(held),
@@ -685,7 +687,7 @@
   function summaryGestures(put, num) {
     const P = { pausesCourtes: "gestes courts, pauses de 0,2 s", pausesLongues: "gestes courts, pauses de 2,2 s", reprises: "reprise à l'arrivée de l'image fixe", doigtPose: "doigt posé", pincement: "pincement", toucherVol: "toucher puis vol" };
     const ms = (x) => (x == null ? "?" : num(Math.round(x)) + " ms");
-    const line = (r) => r && `1re image ${ms(r.premiere)} (pire ${ms(r.premierePire)}) · plus long trou ${ms(r.ecartMax)} · p90 ${ms(r.p90)} · ${r.lentes} % lentes · images fixes sous le doigt ${r.fixeSousLeDoigt}` + (r.fixeApres == null ? "" : ` · image fixe commencée ${ms(r.fixeApres)} après, finie ${ms(r.fixeFinie)} (trou ${ms(r.fixeTrou)})`) + (r.saut == null ? "" : ` · départ du vol : saut de ${Math.round(r.saut)} %`) + (r.tache ? ` · tâche longue ${ms(r.tache)}` : "");
+    const line = (r) => r && `1re image ${ms(r.premiere)} (pire ${ms(r.premierePire)}) · ${r.parSeconde == null ? "?" : num(r.parSeconde)} images/s · netteté ${r.echelle ? r.echelle.map((x) => Math.round(x * 100)).join(" à ") : "?"} % · plus long trou ${ms(r.ecartMax)} · p90 ${ms(r.p90)} · ${r.lentes} % lentes · images fixes sous le doigt ${r.fixeSousLeDoigt}` + (r.fixeApres == null ? "" : ` · image fixe commencée ${ms(r.fixeApres)} après, finie ${ms(r.fixeFinie)} (trou ${ms(r.fixeTrou)})`) + (r.saut == null ? "" : ` · départ du vol : saut de ${Math.round(r.saut)} %`) + (r.tache ? ` · tâche longue ${ms(r.tache)}` : "");
     for (const [k, n] of [["muscles", "Os et muscles, entier"], ["beaucoup", "Sept couches, de près"]]) {
       const g = run.gestes?.[k];
       if (!g) continue;
