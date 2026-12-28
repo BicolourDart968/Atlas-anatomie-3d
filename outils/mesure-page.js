@@ -667,7 +667,7 @@
     lect: { play: "crossings", at: ["muscles", "beaucoup"], pairs: 8 },
     voile: { play: "crossings", at: ["estompe"], pairs: 8 }, // nothing is transparent elsewhere
     vus: { play: "drags", at: ["beaucoup", "masques"], pairs: 3, state: "vusEtat" },
-    entre: { play: "drags", at: ["beaucoup"], pairs: 3, pin: 1, state: "entreS" },
+    entre: { play: "drags", at: ["beaucoup"], pairs: 3, pin: 1, state: "entreS", free: true }, // free: its images cannot be priced one by one
   };
   const order = (pairs) => [...Array(LIGHT ? Math.min(3, pairs) : pairs).keys()].flatMap((k) => (k % 2 ? ["avec", "sans"] : ["sans", "avec"]));
   // Images in motion between two moments of a long drag. msImage: time per image shown; dessins: draws of the scene, fewer with fx.entre.
@@ -677,6 +677,24 @@
     return { msImage: gaps.length ? r2(ms / gaps.length) : null, dessins: r1((1000 * D.length) / ms), p90: quant(gaps, 0.9), ecartMax: quant(gaps, 1), tris: quant(D.map((d) => d.tri), 0.5), echelle: D.length ? [D[0].echelle, D.at(-1).echelle] : null, intervalles: gaps };
   }
   const SETTLE = 250; // ms left out after a change of value
+  // The time of an image in motion without the cap of the screen: drawn, waited for (cost), seen from an angle. The first image and the pause let a
+  // switch that works aside answer for that view, and the driver breathe.
+  async function price(place, angle) {
+    const cam = atlas.camera, t = atlas.controls.target;
+    try {
+      atlas.fx.pin = 0;
+      atlas.fx.mot = true;
+      place();
+      cam.position.sub(t).applyAxisAngle({ x: 0, y: 1, z: 0 }, angle).add(t);
+      atlas.controls.update();
+      await raf();
+      atlas.fx.draw();
+      await sleep(120);
+      return { cout: quant(cost(LIGHT ? 1 : 2).total, 0.5) };
+    } finally {
+      atlas.fx.mot = null;
+    }
+  }
   // What is paid once (a program, a file, a worker, targets of another size, the raycast tree and the light of a structure) is paid here, with
   // each value, before anything is counted.
   async function warm({ s, put, place }) {
@@ -704,6 +722,8 @@
       let marks;
       try { marks = await swing(values, put); } finally { log.stop(); }
       values.forEach((v, k) => got[v].push(stretch(log, marks[k] + SETTLE, marks[k + 1])));
+      got.cout = { sans: [], avec: [] };
+      for (const [k, v] of order(6).entries()) put(v), got.cout[v].push(await price(place, ((k >> 1) - 2.5) / 5));
     },
     // For a switch that needs time to start: one drag for each value, once it is ready.
     async drags({ s, put, place, got }) {
@@ -719,6 +739,9 @@
         let marks;
         try { marks = await swing([v, v, v], () => {}); } finally { log.stop(); }
         got[v].push({ ...stretch(log, marks[0] + SETTLE, marks.at(-1)), etat: [before, { ...atlas.fx[s.state] }] });
+        if (s.free) continue;
+        const two = [await price(place, -0.3), await price(place, 0.3)];
+        (got.cout ??= { sans: [], avec: [] })[v].push({ cout: r1((two[0].cout + two[1].cout) / 2) });
       }
     },
     // A swipe from a still image, until the next one.
@@ -820,12 +843,12 @@
   }
   // What each figure is: name, unit, which way is better (0: said, not judged), and the least that can be told apart (the timer of chipDone: 4 ms).
   const FIGURES = {
-    msImage: ["temps par image affichée", "ms", -1, 0.1], dessins: ["dessins de la scène par seconde", "", 0, 0], p90: ["une image sur dix plus longue que", "ms", 0, 0],
+    msImage: ["temps par image affichée", "ms", -1, 0.1], cout: ["coût d'une image, sans plafond", "ms", -1, 0.1], dessins: ["dessins de la scène par seconde", "", 0, 0], p90: ["une image sur dix plus longue que", "ms", 0, 0],
     premiere: ["1re image", "ms", -1, 4], retour: ["du doigt reposé à son image", "ms", -1, 4], fixeApres: ["image fixe commencée après", "ms", -1, 4], fixeFinie: ["image fixe finie après", "ms", -1, 4],
     fixeSousLeDoigt: ["images fixes sous le doigt", "", -1, 0], suivi: ["mouvement fait au lâcher", "%", 1, 1], saut: ["saut au départ du vol", "%", -1, 0.5], ecartMax: ["plus long trou", "ms", -1, 1],
     trisPremiere: ["triangles de la 1re image", "", -1, 0], nettete: ["netteté finale", "%", 0, 0], reponse: ["réponse au toucher", "ms", 0, 0],
   };
-  const SHOWN = { crossings: ["msImage", "p90"], drags: ["msImage", "p90", "dessins"], release: ["suivi", "premiere"], rest: ["fixeSousLeDoigt", "premiere", "trisPremiere", "fixeApres"], back: ["retour", "fixeFinie"], taps: ["saut", "ecartMax", "reponse"], series: ["msImage", "nettete"] };
+  const SHOWN = { crossings: ["msImage", "cout", "p90"], drags: ["msImage", "cout", "p90", "dessins"], release: ["suivi", "premiere"], rest: ["fixeSousLeDoigt", "premiere", "trisPremiere", "fixeApres"], back: ["retour", "fixeFinie"], taps: ["saut", "ecartMax", "reponse"], series: ["msImage", "nettete"] };
   const T95 = [12.71, 4.3, 3.18, 2.78, 2.57, 2.45, 2.36, 2.31, 2.26]; // Student, two sides, 1 to 9 degrees of freedom
   // The mean difference sans - avec over the pairs, and its margin at 95 %. A pair with a stall of over 250 ms in a long drag is left out, and said.
   function compare(sans, avec, key) {
@@ -840,7 +863,7 @@
     if (!c.n) return "?";
     const gain = c.mean * -better, sure = c.margin != null && Math.abs(c.mean) > c.margin, period = run.appareil?.periode || 16.7;
     return `sans ${side(c.sans)} · avec ${side(c.avec)}` + (!better ? "" : c.margin == null ? " · trop peu de paires pour conclure" : ` · ${sure ? (gain > 0 ? "GAIN" : "PERTE") : "écart non prouvé"} ${fine(Math.abs(c.mean))} ± ${fine(c.margin)}${u}`)
-      + (key === "msImage" && sum(c.sans) / c.n < period * 1.05 ? " · déjà au rythme de l'écran" : "") + (c.out ? ` · ${c.out} paire(s) écartée(s), bloquées` : "");
+      + (key === "msImage" && sum(c.sans) / c.n < period * 1.05 ? " · déjà au rythme de l'écran : voir le coût" : "") + (c.out ? ` · ${c.out} paire(s) écartée(s), bloquées` : "");
   }
   function summaryTrials(put, num) {
     const E = run.essais;
@@ -850,7 +873,7 @@
     put("Muscles superficiels masqués", E.nbMasques);
     put("Lecture", "moyenne (du plus petit au plus grand) ; GAIN ou PERTE seulement si l'écart dépasse le bruit, à 95 % : sur vingt lignes, une peut encore être un hasard");
     for (const [k, n] of [["muscles", "Os et muscles"], ["beaucoup", "Sept couches"], ["masques", "Sept couches masquées"], ["estompe", "Estompées"]])
-      for (const [name, got] of Object.entries(E[k] || {})) for (const f of SHOWN[SWITCHES[name].play]) put(`${n}, ${name} : ${FIGURES[f][0]}`, verdict(got, f, num));
+      for (const [name, got] of Object.entries(E[k] || {})) for (const f of SHOWN[SWITCHES[name].play]) if (f !== "cout" || got.cout) put(`${n}, ${name} : ${FIGURES[f][0]}`, verdict(f === "cout" ? got.cout : got, f, num));
   }
 
   // ---- Summary: [label, value] lines, shown here and by « node outils/mesure.mjs --lire ».
