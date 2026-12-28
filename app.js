@@ -972,7 +972,12 @@ async function coupeRun(job) {
       needsRender = true;
       return;
     }
-    if (pointersDown || renderer.getContext().isContextLost()) {
+    if (renderer.getContext().isContextLost()) {
+      coupeJob = null; // the whole image is drawn when it is given back (webglcontextrestored)
+      coupeDrops++;
+      return;
+    }
+    if (pointersDown) {
       if (job.slices.length) coupeDrops++;
       job.slices = []; // from the start, once the finger is up
       continue;
@@ -1056,7 +1061,7 @@ function coupeSlice(job) {
   return { end, count };
 }
 Object.defineProperty(FX, "pret", {
-  get: () => !(needsRender || chunksDirty || cameraTween || wzP || coupeJob) && (FX.mot != null || !(mot || noAo || (farPin === null && chunks.some((c) => c.far)))),
+  get: () => !(needsRender || chunksDirty || cameraTween || wzP || coupeJob || renderer.getContext().isContextLost()) && (FX.mot != null || !(mot || noAo || (farPin === null && chunks.some((c) => c.far)))),
 });
 FX.still = async () => {
   await chipDone(0);
@@ -1868,6 +1873,8 @@ function farSent() {
 canvas.addEventListener("webglcontextrestored", () => {
   for (let c of chunks) if (c.views[1]) for (let a of Object.values(c.views[1].geo.attributes)) a.from = null;
   fibAni = 0;
+  coupeJob = null; // its first slices are lost
+  requestRender(); // nothing else asks for an image
 });
 function farCopy(c) {
   let { geo, verts } = c.views[1],
