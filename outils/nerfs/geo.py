@@ -22,6 +22,15 @@ def ecrire(f, faire):
     except PermissionError:
         os.remove(t)  # un autre processus l'a écrit et le lit déjà
 
+def diametres(V, F, P, E, p, d=.004):
+    """vrai diamètre d'un tube autour des points p : aire de sa surface / (pi x longueur de sa ligne), sur +- d. Le rayon de `skel` ne
+    convient pas : il compte aussi l'espacement des sommets le long du nerf (3,5 mm au lieu de 2 pour le nerf médian)."""
+    t = V[np.asarray(F).reshape(-1, 3)]; n = np.linalg.norm(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), axis=1) / 2; L = np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1); k = np.maximum(np.ceil(L / .001).astype(int), 1)
+    # triangles longs coupés en 16 : leur centre seul tomberait dans la section voisine
+    for _ in range(2): m = (t + np.roll(t, -1, 1)) / 2; t = np.concatenate([np.stack([t[:, 0], m[:, 0], m[:, 2]], 1), np.stack([m[:, 0], t[:, 1], m[:, 1]], 1), np.stack([m[:, 2], m[:, 1], t[:, 2]], 1), m]); n = np.tile(n / 4, 4)
+    e = np.repeat(np.arange(len(E)), k); s = (np.concatenate([np.arange(j) for j in k]) + .5) / k[e]; Q = P[E[e, 0]] + s[:, None] * (P[E[e, 1]] - P[E[e, 0]]); K = cKDTree(Q); A = np.bincount(K.query(t.mean(1))[1], n, len(Q)); l = L[e] / k[e]
+    return np.array([A[q].sum() / max(l[q].sum(), 1e-9) / np.pi if q else 0 for q in K.query_ball_point(Q[K.query(p)[1]], d)])
+
 class Champ:
     """distance signée (négative dedans), lue par interpolation trilinéaire dans un fichier projeté en mémoire"""
     def __init__(s, f, lo, h): s.f = f; s.lo = lo; s.h = h; s.hi = lo + (np.array(f.shape) - 1) * h

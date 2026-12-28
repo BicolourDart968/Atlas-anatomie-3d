@@ -14,8 +14,8 @@ import numpy as np
 from scipy.sparse import coo_matrix, diags
 from scipy.sparse.linalg import splu
 from scipy.spatial import cKDTree
-from geo import Geo, ICI, ROOT, ecrire
-from audit import Ligne, appliquer, attaches
+from geo import Geo, ICI, ROOT, diametres, ecrire
+from audit import Ligne, appliquer, attaches, calibre
 import regles as RG
 
 DEP = os.path.join(ICI, 'deplacements')
@@ -170,10 +170,17 @@ def defroisser(V, D, F, g, seuil=1e-3, tours=24):
         D = np.where(z[:, None] > 0, .5 * D + .5 * (M @ D) / m, D)
     return D
 
-def noeuds(V, P, x, E, F=None):
+def rayons(G, i, r, P):
+    """rayon voulu (`calibre` de la fiche) à chaque nœud de la ligne"""
+    L = Ligne(G, i); assert len(L.P) == len(P), i
+    for o in r.get('origine', [])[:1]:
+        d = np.linalg.norm(L.P - RG.Contexte(G, 'l').point(o['par']), axis=1) if 'par' in o else RG.Contexte(G, 'l').plus_proche(o['a'], L.P)[0]; L.arbre(L.P[L.bouts[int(np.argmin(d[L.bouts]))]])
+    return calibre(r, L.f) / 2e3
+
+def noeuds(V, P, x, E, F=None, ray=None):
     """[x, y, z, dx, dy, dz, ...] en dixièmes de millimètre : un nœud par sommet du maillage. Chaque section du tube suit sa ligne centrale ET
-    tourne avec elle ; déplacée sans tourner, elle s'aplatissait dans les virages et avançait par paliers entre deux nœuds."""
-    _, k, inv = np.unique(np.round(V * 2e4).astype(int), axis=0, return_index=True, return_inverse=True); V = V[np.sort(k)]; rang = np.empty(len(k), int); rang[np.argsort(k)] = np.arange(len(k)); g = rang[inv.ravel()]
+    tourne avec elle ; déplacée sans tourner, elle s'aplatissait dans les virages et avançait par paliers entre deux nœuds. ray : rayon voulu à chaque nœud (calibre)."""
+    _, k, inv = np.unique(np.round(V * 2e4).astype(int), axis=0, return_index=True, return_inverse=True); V0 = V; V = V[np.sort(k)]; rang = np.empty(len(k), int); rang[np.argsort(k)] = np.arange(len(k)); g = rang[inv.ravel()]
     if not len(E): D = np.repeat(x - P, len(V), 0)[:len(V)]
     else:
         u, v = RG.unit(P[E[:, 1]] - P[E[:, 0]]), RG.unit(x[E[:, 1]] - x[E[:, 0]]); c = np.cross(u, v); n = np.linalg.norm(c, axis=1, keepdims=True); W = c / np.maximum(n, 1e-9) * np.arctan2(n, (u * v).sum(1, keepdims=True))
@@ -191,10 +198,16 @@ def noeuds(V, P, x, E, F=None):
         ta = np.array([(x[b] - x[autre(a, b)]) * (.5 if autre(a, b) != a else 1) for a, b in E]); tb = np.array([(x[autre(b, a)] - x[a]) * (.5 if autre(b, a) != b else 1) for a, b in E])
         L = np.linalg.norm(x[E[:, 1]] - x[E[:, 0]], axis=1, keepdims=True); ta = RG.unit(ta) * L; tb = RG.unit(tb) * L
         best = np.full(len(V), 1e9); D = np.zeros_like(V); A = P[E[:, 0]]; B = P[E[:, 1]]; l2 = np.maximum(((B - A) ** 2).sum(1), 1e-12)
+        ech = np.ones(len(V))
+        if ray is not None:
+            k = cKDTree(P).query(V)[1]; ech = (2 * ray / np.maximum(diametres(V0, F, P, E, P), 4e-4)).clip(.3, 7)
+            for _ in range(2): ech = .5 * ech + .5 * np.bincount(E.ravel(), ech[E[:, ::-1]].ravel(), len(P)) / np.maximum(np.bincount(E.ravel(), minlength=len(P)), 1)
+            # un sommet loin de sa ligne (éperon, embranchement non suivi) ne doit pas être projeté encore plus loin
+            ech = ech[k]; lim = 1.3 * ray[k]
         cand = cKDTree((A + B) / 2).query(V, k=min(12, len(E)))[1].reshape(len(V), -1)
         for q in cand.T:
             e = E[q]; t = np.clip(((V - A[q]) * (B[q] - A[q])).sum(1) / l2[q], 0, 1)[:, None]; o = V - (A[q] + t * (B[q] - A[q])); d = np.linalg.norm(o, axis=1); h = d < best - 1e-7
-            N = (2 * t**3 - 3 * t**2 + 1) * x[e[:, 0]] + (t**3 - 2 * t**2 + t) * ta[q] + (3 * t**2 - 2 * t**3) * x[e[:, 1]] + (t**3 - t**2) * tb[q] + tourne(o, S[e[:, 0]] + t * (S[e[:, 1]] - S[e[:, 0]])); D[h] = (N - V)[h]; best[h] = d[h]
+            N = (2 * t**3 - 3 * t**2 + 1) * x[e[:, 0]] + (t**3 - 2 * t**2 + t) * ta[q] + (3 * t**2 - 2 * t**3) * x[e[:, 1]] + (t**3 - t**2) * tb[q] + tourne(o, S[e[:, 0]] + t * (S[e[:, 1]] - S[e[:, 0]])) * (ech if ray is None else np.where(d * ech > lim, np.maximum(lim / np.maximum(d, 1e-6), np.minimum(ech, 1)), ech))[:, None]; D[h] = (N - V)[h]; best[h] = d[h]
         if F is not None: D = defroisser(V, D, np.asarray(F).reshape(-1, 3).astype(int), g)
     return [float(z) if z % 1 else int(z) for z in np.round(np.hstack([V, D]) * 1e4, 1).ravel()]
 
@@ -219,7 +232,8 @@ if __name__ == '__main__':
     S = resoudre(G, J, bouge, fixes, tenu, o.tours); sortie = {r: dict(garde.get(r, {})) for r in regs}
     for n in bouge:
         P, x, E = S[G.id(n, 'l')]; m = np.linalg.norm(x - P, axis=1).max() * 1e3; r = J[n]['region']; sortie[r].pop(n, None)
-        if m > .15: sortie[r][n] = noeuds(G.m[G.id(n, 'l')][1], P, x, E, G.m[G.id(n, 'l')][2])
+        ray = rayons(G, G.id(n, 'l'), J[n], P) if 'calibre' in J[n] else None
+        if m > .15 or ray is not None: sortie[r][n] = noeuds(G.m[G.id(n, 'l')][1], P, x, E, G.m[G.id(n, 'l')][2], ray)
         if m > 12: print('  %s : déplacé de %.0f mm au plus' % (n, m))
     for r in regs: ecrire(os.path.join(DEP, r + '.json'), lambda t: json.dump(sortie[r], open(t, 'w', encoding='utf8'), separators=(',', ':')))
     print(assembler(), 'nerfs dans data/nerfs.json')

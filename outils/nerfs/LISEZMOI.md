@@ -46,6 +46,8 @@ node outils/precalcul.mjs && node outils/versions.mjs                           
 - `detache` : nerfs que l'un de ses bouts touche par hasard dans le modèle : le correcteur ne l'y attache pas.
 - `regles` : `t` type, `avec` structure(s), `ou` fenêtre, `min` part exigée, `src` source, `txt` énoncé en français, `toutes: true` pour
   mesurer aussi les branches (sinon seulement le tronc : du bout d'origine au bout le plus lointain), `poids` (1,5 ; 4 pour `passe`) pour le correcteur.
+- `calibre` : diamètre voulu en mm, ou une liste du début à la fin du nerf (`[4.5, 4, 3.5]`) : le correcteur épaissit ou affine le tube. Valeurs communes dans `calibres.json`.
+- `suite` : structures qui le prolongent (faisceau → nerf) : lignes à 1,5 mm au plus, diamètres dans un rapport de 1,35 au plus.
 - `limites` : `{"muscle": "raison"}`, ou `limite` dans une règle : écart impossible à corriger **à cause du modèle**, avec la raison. Il
   reste compté à part, jamais comme juste.
 

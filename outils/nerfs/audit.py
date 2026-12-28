@@ -9,11 +9,11 @@ import geo  # avant numpy : un seul fil par processus
 import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra, minimum_spanning_tree
-from geo import Geo, ROOT, TUBES
+from geo import Geo, ROOT, TUBES, diametres
 import regles as RG
 
 UNIV = {'continu': "d'un seul tenant, chaque morceau attaché", 'origine': 'naît de son tronc', 'fin': 'atteint sa cible', 'os': "n'entre dans aucun os",
-        'muscle': "ne traverse aucun muscle non déclaré", 'vaisseau': "n'entre dans aucun vaisseau", 'nerf': "ne se confond avec aucun autre nerf", 'pli': 'sans coude ni zigzag', 'couvert': 'trajet décrit par ses règles'}
+        'muscle': "ne traverse aucun muscle non déclaré", 'vaisseau': "n'entre dans aucun vaisseau", 'nerf': "ne se confond avec aucun autre nerf", 'pli': 'sans coude ni zigzag', 'calibre': 'épaisseur demandée (± 15 %)', 'suite': "se prolonge sans coupure ni saut d'épaisseur", 'couvert': 'trajet décrit par ses règles'}
 
 def souder(P, R, e):
     """beaucoup de nerfs sont faits de plusieurs maillages qui se touchent : relie chaque bout au morceau qu'il touche. -> arêtes, composantes"""
@@ -63,6 +63,21 @@ class Ligne:
         s.o = s.bouts[int(np.argmin(h))]; d, pr = dijkstra(s.M, False, s.o, return_predecessors=True); d[~np.isfinite(d)] = -1; k = int(np.argmax(d)); s.f = np.where(d < 0, .5, d / max(d[k], 1e-9)); s.long = d[k]; L = [k]
         while L[-1] != s.o: L.append(pr[L[-1]])
         s.tronc = np.array(L[::-1])
+
+def calibre(r, f):
+    """diamètre voulu (mm) à la position f : un nombre, ou plusieurs valeurs également espacées du début à la fin"""
+    c = np.atleast_1d(np.array(r['calibre'], float)); return np.interp(f, np.linspace(0, 1, len(c)), c) if len(c) > 1 else np.full(len(f), c[0])
+
+def milieu(Q, d=.004):
+    """points d'un trajet à plus de 4 mm de ses bouts : la surface qui ferme un bout compte dans l'aire et fausse le diamètre"""
+    c = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]; k = (c > d) & (c < c[-1] - d); return k if k.any() else np.abs(c - c[-1] / 2) <= np.abs(c - c[-1] / 2).min() + 1e-9
+
+def jonction(G, L, K):
+    """où deux nerfs se prolongent : écart entre les deux lignes (mm), et diamètre de chacun entre 3 et 15 mm de là"""
+    D = np.linalg.norm(L.P[:, None] - K.P[None], axis=2); a, b = np.unravel_index(D.argmin(), D.shape)
+    def diam(Q, p):
+        d = np.linalg.norm(Q.P - p, axis=1); k = (d > .003) & (d < .015); return 1e3 * float(np.median(diametres(G.m[Q.i][1], G.m[Q.i][2], Q.P, Q.E, Q.P[k] if k.any() else Q.P)))
+    return D[a, b] * 1e3, diam(L, L.P[a]), diam(K, K.P[b])
 
 def attaches(G, L, ids, marge=.0015):
     """bouts de L au contact d'un autre nerf : (noeud, nerf, distance d'axe à axe)"""
@@ -131,6 +146,12 @@ def auditer(G, cote, J, nerfs_ids, filtre=None):
             s = np.arange(0, c[-1], .002); q = np.c_[[np.interp(s, c, Q[:, k]) for k in range(3)]].T; w = 4; u = RG.unit(q[w:] - q[:-w]); an = np.degrees(np.arccos(np.clip((u[:-w] * u[w:]).sum(1), -1, 1))); k = int(an.argmax()); x = q[k + w] * 1e3
             corde = np.array([np.linalg.norm(q[min(a + 15, len(q) - 1)] - q[a]) / (.002 * (min(a + 15, len(q) - 1) - a)) for a in range(0, len(q) - 5, 3)]) if len(q) > 6 else np.ones(1)
             note('pli', an.max() <= lim and corde.min() >= .8, 'coude de %d° en (%.0f, %.0f, %.0f), sinuosité %.2f' % (an.max(), *x, corde.min()))
+        if 'calibre' in r:
+            z = L.tronc[milieu(P[L.tronc])]; v = calibre(r, f[z]); d = 1e3 * diametres(G.m[i][1], G.m[i][2], P, L.E, P[z]); e = np.abs(d / v - 1); note('calibre', (e <= .15).mean() >= .85, '%.1f à %.1f mm, voulu %s' % (*np.percentile(d, [10, 90]), r['calibre']))
+        # un tronc et son prolongement (faisceau -> nerf) : même ligne, épaisseurs voisines
+        for t in r.get('suite', []):
+            try: d, a, b = jonction(G, L, Ligne(G, X.id(t))); note('suite', d <= 1.5 and max(a, b) / min(a, b) <= 1.35, 'écart %.1f mm, diamètres %.1f et %.1f mm' % (d, a, b), '', 'se prolonge par : ' + t)
+            except KeyError as e: note('suite', False, str(e))
         # règles propres
         vu = np.zeros(len(P), bool); T = np.zeros(len(P), bool); T[L.tronc] = True
         for g in r.get('regles', []):

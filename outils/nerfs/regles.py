@@ -18,6 +18,9 @@ def charger(region=None):
             if k[0] == '_': continue
             if k in J: raise ValueError(f'{k} est dans deux régions : {J[k]["region"]} et {r}')
             J[k] = {**v, 'region': r}
+    # épaisseurs communes à toutes les régions ; la fiche du nerf l'emporte
+    for k, v in json.load(open(os.path.join(ICI, 'calibres.json'), encoding='utf8')).items():
+        if k in J: J[k] = {**v, **J[k]}
     return J
 
 def unit(v): return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
