@@ -387,7 +387,7 @@
     {"t": "passe", "par": {"xyz": [7, 825, 16]}, "d": 4, "poids": 10, "src": "S p.323", "txt": "longe la branche ischio-pubienne par sa face médiale jusque sous la symphyse (nerf dorsal du pénis)"}
   ]
 },
-"Perineal nerve": {
+"Perineal nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [{"a": "Pudendal nerve", "src": "S p.323"}],
   "regles": [
     {"t": "cote", "avec": "Hip bone", "k": "med", "d": 25, "ou": {"soi": [0, 0.4]}, "src": "A Gray", "txt": "en dedans de la branche ischio-pubienne"},
