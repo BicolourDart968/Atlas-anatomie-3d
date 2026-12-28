@@ -134,6 +134,7 @@ export function visibles(atlas) {
     askedNumber = 0,
     answers = [],
     used = null, // the answer in force for the frame being drawn
+    open = false, // may this frame use one?
     look = "", // chunks shown and how, at the last frame
     last = null, // eye and target of the frame before
     speed = null,
@@ -372,6 +373,10 @@ export function visibles(atlas) {
     else for (let k = 1; k <= n; k++) gl.drawElements(gl.TRIANGLES, list.counts[k], type, list.bytes[k]);
     renderer.info.update(list.total - list.counts[0], gl.TRIANGLES, 1);
   }
+  function choose() {
+    used = answers.find(holds) || null;
+    state[used ? "limited" : "whole"]++;
+  }
   function renew() {
     age++;
     answers.length = 0;
@@ -389,9 +394,16 @@ export function visibles(atlas) {
       if (on) start(), feed();
       else stop();
     },
+    // The camera has been moved to draw this frame from elsewhere (entre.js): the answer in force must hold there.
+    posed() {
+      if (!open) return;
+      state[used ? "limited" : "whole"]--;
+      choose();
+    },
     // Before each frame. moving: a frame in motion.
     frame(moving) {
       used = null;
+      open = false;
       state.triangles = state.all = 0;
       if (!on || atlas.busy() || atlas.idle() || gl.isContextLost()) {
         last = speed = null;
@@ -415,12 +427,8 @@ export function visibles(atlas) {
       if (chunks.every((c) => c.far || !c.mesh.visible)) return;
       if (!moving) return feed();
       ask(true);
-      for (const a of answers)
-        if (holds(a)) {
-          used = a;
-          break;
-        }
-      state[used ? "limited" : "whole"]++;
+      open = true;
+      choose();
       for (const c of chunks)
         if (held.has(c) && c.mesh.userData.vus !== c) {
           c.mesh.userData.vus = c;

@@ -863,7 +863,7 @@ Object.defineProperty(FX, "entre", {
       if (!create) return void console.warn("entre.js n'a pas pu être lu");
       if (!aoS) aoS = aoInit();
       if (entreOn && !entre)
-        entre = create({ renderer, scene, camera, controls, chunks, live: landmarkMarker, passes: () => aoS, usual: aoShade, key: () => [explodeU.xpK.value, FXU.w.value, FXU.b.value, FXU.m.value, +FX.ao], again: requestRender, heavy: (m) => m === materials.muscle });
+        entre = create({ renderer, scene, camera, controls, chunks, live: landmarkMarker, passes: () => aoS, usual: aoShade, key: () => [explodeU.xpK.value, FXU.w.value, FXU.b.value, FXU.m.value, +FX.ao], again: requestRender, heavy: (m) => m === materials.muscle, posed: () => vus?.posed() });
     }
     if (entre && !entreOn) {
       entre.dispose();

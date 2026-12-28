@@ -28,7 +28,7 @@ const MARGIN = 0.08, // of the width and of the height, both sides together
   SLOW = 18.5, // ms between two frames, as rsStep
   FAST = 17.5;
 
-export function create({ renderer, scene, camera, controls, chunks, live, passes, usual, key, again, heavy }) {
+export function create({ renderer, scene, camera, controls, chunks, live, passes, usual, key, again, heavy, posed }) {
   let target = () =>
       Object.assign(
         new WebGLRenderTarget(1, 1, { depthTexture: new DepthTexture(1, 1), internalFormat: "RGBA8", colorSpace: renderer.outputColorSpace }),
@@ -274,6 +274,7 @@ gl_FragColor=sky?none(air):col(fill,far);}`,
       camera.updateMatrixWorld();
     };
     pose(job.pos, job.turn, job.proj);
+    posed();
     try {
       renderer.setRenderTarget(T);
       renderer.autoClear = first;
