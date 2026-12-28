@@ -193,7 +193,9 @@ if __name__ == '__main__':
         except KeyError as e: print(e)
     # un tronc déplacé avant ses branches les perdrait, ou toucherait un nerf voisin : les attaches se lisent sur le modèle
     ids = {G.id(n, 'l') for n in bouge}; nerfs = [i for i, v in G.m.items() if v[0]['sys'] == 'nervous' and i in G.boite and RG.est_nerf(i) and v[0]['side'] != 2]; fixes = [i for i in nerfs if i not in ids]
-    tenu = {i: attaches(G, Ligne(G, i), nerfs) for i in ids}
+    # une branche tient à son tronc, jamais l'inverse : ancrés l'un à l'autre dans deux régions, ils dérivaient à chaque passage
+    tronc = {(k if k + '.l' not in G.m else k + '.l'): {t for q in v.get('origine', []) for t in RG.liste(q.get('a', []))} for k, v in RG.charger().items()}
+    tenu = {i: [t for t in attaches(G, Ligne(G, i), nerfs) if (i[:-2] if i.endswith('.l') else i) not in tronc.get(t[1], ())] for i in ids}
     for f in glob.glob(DEP + '/*.json'):
         r = os.path.basename(f)[:-5]; v = json.load(open(f, encoding='utf8'))
         if r not in regs: appliquer(G, v)
