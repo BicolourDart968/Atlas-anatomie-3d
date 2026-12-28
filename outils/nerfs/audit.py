@@ -30,28 +30,33 @@ def souder(P, R, e):
 class Ligne:
     """ligne centrale d'un nerf : arbre, tronc (du bout d'origine au bout le plus lointain), position f le long du trajet"""
     def __init__(s, G, i, pres=None):
-        s.i = i; s.P, s.R, nb, s.comp, _ = G.squelette(i); n = len(s.P); e = np.array([(a, b) for a in range(n) for b in nb[a] if a < b], int).reshape(-1, 2); ne = {(min(a, b), max(a, b)) for a, b in e.tolist()}; e, s.comp = souder(s.P, s.R, e)
+        s.i = i; s.P, s.R, nb, s.comp, _ = G.squelette(i); n = len(s.P); e = np.array([(a, b) for a in range(n) for b in nb[a] if a < b], int).reshape(-1, 2); e, s.comp = souder(s.P, s.R, e)
         w = np.linalg.norm(s.P[e[:, 0]] - s.P[e[:, 1]], axis=1) + 1e-6; T = minimum_spanning_tree(coo_matrix((w, (e[:, 0], e[:, 1])), (n, n))); s.M = T + T.T; T = T.tocoo(); s.E = np.c_[T.row, T.col]
         s.nb = [[] for _ in range(n)]
         for a, b in s.E: s.nb[a].append(b); s.nb[b].append(a)
-        s.bouts = [a for a in range(n) if len(s.nb[a]) <= 1]; s.bouts += s.racines(ne); s.arbre(pres)
-    def racines(s, ne):
-        """soudures en V : deux branches qui partent du même point. C'est la racine du nerf, donc un bout, bien qu'il ait deux voisins"""
-        V = []
-        for a, b in s.E:
-            if (min(a, b), max(a, b)) in ne: continue
-            dans = lambda q, p=None: [k for k in s.nb[q] if k != p and (min(q, k), max(q, k)) in ne]  # voisins du même maillage
-            if len(dans(a)) != 1 or len(dans(b)) != 1: continue
-            def loin(q):  # 5 noeuds plus loin dans le maillage
-                p = None
-                for _ in range(5):
-                    n = dans(q, p)
-                    if len(n) != 1: break
-                    p, q = q, n[0]
-                return s.P[q]
-            u, v = loin(a) - s.P[a], loin(b) - s.P[b]
-            if u @ v > -.3 * np.linalg.norm(u) * np.linalg.norm(v): V += [a, b]
-        return V
+        s.bouts = [a for a in range(n) if len(s.nb[a]) <= 1]; s.bouts += s.racines(); s.arbre(pres)
+    def racines(s):
+        """nœuds d'où toutes les branches partent du même côté (V, éventail) : la racine d'un nerf, donc un bout, bien qu'elle ait
+        plusieurs voisins. Vrai à 2 et à 5 nœuds de distance : une crosse (nerf laryngé récurrent) n'en est pas une."""
+        def loin(p, q, m):
+            for _ in range(m - 1):
+                n = [k for k in s.nb[q] if k != p]
+                if len(n) != 1: break
+                p, q = q, n[0]
+            return s.P[q]
+        def eventail(a, m):
+            # branches vues depuis a ; un voisin très proche (soudure) est ouvert à son tour
+            V, vus, pile = [], {a}, [a]
+            while pile:
+                c = pile.pop()
+                for k in s.nb[c]:
+                    if k in vus: continue
+                    vus.add(k)
+                    if np.linalg.norm(s.P[k] - s.P[a]) < .002: pile.append(k)
+                    else: V.append(loin(c, k, m) - s.P[a])
+            if len(V) < 2: return False
+            U = np.array(V) / np.linalg.norm(V, axis=1, keepdims=True); return (U @ U.T).min() > .3
+        return [a for a in range(len(s.P)) if len(s.nb[a]) > 1 and eventail(a, 2) and eventail(a, 5)]
     def arbre(s, pres=None):
         """pres : point près duquel est l'origine"""
         p = s.P[s.bouts]; h = np.linalg.norm(p - pres, axis=1) if pres is not None else np.linalg.norm(p - [0, np.clip(p[:, 1].mean(), .95, 1.45), -.05], axis=1)
