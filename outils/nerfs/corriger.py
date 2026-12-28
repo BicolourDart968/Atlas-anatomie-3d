@@ -240,6 +240,7 @@ if __name__ == '__main__':
     seuls = o.nerf.split(';') if o.nerf else list(J)
     bouge = []
     for n in seuls:
+        if J[n].get('fige'): continue
         try: G.id(n, 'l'); bouge.append(n)
         except KeyError as e: print(e)
     # un tronc déplacé avant ses branches les perdrait, ou toucherait un nerf voisin : les attaches se lisent sur le modèle
