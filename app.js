@@ -418,6 +418,7 @@ var FX = {
     aa: true,
     colle: true, // touch: the body follows the finger without damping, and glides on at the speed of the finger (see Fingers)
     elan: 90, // colle: how long the glide lasts, in ms (at a given speed it goes elan times that speed; the damping of the mouse is worth 131)
+    net: true, // touch: every image of a movement is a light one, from the first, none is a still image under a finger, and one still image ends it
   },
   FXU = {
     w: {
@@ -852,6 +853,7 @@ function rsEnd() {
 // stopped before it left. The mouse, the wheel and the keyboard keep the damping of OrbitControls.
 // Two fingers never leave together: the glide starts with the first one, and for TAIL ms the other one no longer turns the body.
 var fingers = new Map(), // touch pointers down: id -> [x, y]
+  fingerUp = -1e9, // when the last one left
   fingerTime = 0, // of the last movement
   fingerLag = 0, // age of that movement in the frame that showed it
   fingerPath = [], // last movements: [time, x, y, ln of the spread], x and y in the middle of two fingers
@@ -959,18 +961,28 @@ for (let k of ["pointerup", "pointercancel"])
       fingers.delete(e.pointerId);
       fingerPath = [];
       if (!fingers.size) tail = 0;
+      fingerUp = performance.now();
     },
     true,
   );
+document.addEventListener("visibilitychange", () => fingers.clear()); // or a lost finger would hold the still image back
 
 // ---- Render loop (frame): camera tween, controls, chunk index updates, landmark marker and exam pins, then aoDraw.
 var rfT = 0,
-  rfDrawn = false; // the frame before was drawn
+  rfDrawn = false, // the frame before was drawn
+  moveT = -1e9; // FX.net: last frame in which the view moved
+// FX.net: is this frame one in motion? Known before it is drawn, so the first one of a gesture has the triangles of the far view already.
+// The view moves, or a finger is down, or it moved less than half a second ago (the still image is on its way), or frames follow each other.
+function frameMoves(i) {
+  if (cameraTween || wzP || glide || (motion.on && motion.playing) || !cmP.equals(camera.matrixWorld)) moveT = i;
+  return moveT === i || fingers.size > 0 || (mot && i - moveT < 500) || Eo > 2;
+}
 function frame(i) {
   let rfD = i - rfT,
     follows = rfDrawn && rfD < 1000;
   rfT = i;
   rfDrawn = false;
+  let net = FX.net && isTouch && one;
   if (motion.on) motionTick(i);
   if ((requestAnimationFrame(frame), cameraTween)) {
     if (cameraTween.t0 == null) cameraTween.t0 = i;
@@ -1008,12 +1020,15 @@ function frame(i) {
     chunksDirty && (updateChunks(), (needsRender = true)),
     !needsRender)
   ) {
+    if (net && (fingers.size || i - fingerUp < 250)) return; // the finger may move again, or come back
     if ((mot || noAo || (farPin === null && chunks.some((c) => c.far))) && i - Zh > (!one ? 1200 : isTouch ? 500 : 220)) {
       if (!one) setResolutionScale(1);
       noAo = false;
       mot = false;
       farViews(false);
       Eo = 0;
+      // The end of a movement, under the threshold of OrbitControls, was not drawn: without this the next frame would be taken for one in motion.
+      if (net) camera.updateMatrixWorld(), cmP.copy(camera.matrixWorld);
       needsRender = true;
     }
     return;
@@ -1028,7 +1043,7 @@ function frame(i) {
     if (one || Eo > 2) {
       setResolutionScale(RSL[rsl]);
       noAo = !one && rsl > 0;
-      farViews(isTouch);
+      if (!net) farViews(isTouch);
     }
   } else {
     Eo = 0;
@@ -1040,7 +1055,8 @@ function frame(i) {
   if (viewOffset < 0) updateViewOffset();
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
-  mot = one && (Eo > 2 || !cmP.equals(camera.matrixWorld));
+  mot = net ? frameMoves(i) : one && (Eo > 2 || !cmP.equals(camera.matrixWorld));
+  if (net) farViews(mot);
   cmP.copy(camera.matrixWorld);
   let n = $("#mark"),
     cw = canvas.clientWidth,
