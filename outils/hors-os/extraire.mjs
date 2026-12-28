@@ -4,7 +4,9 @@ import http from "node:http"; import fs from "node:fs"; import path from "node:p
 const [,, out, query="", q="detaille", keys="skeletal,muscular,nervous,arteries,veins,joints,visceral"] = process.argv;
 fs.mkdirSync(out,{recursive:true});
 const ROOT=path.resolve("."); const T={".html":"text/html; charset=utf-8",".js":"text/javascript",".json":"application/json",".css":"text/css"};
-const srv=http.createServer((a,r)=>{let p=decodeURIComponent(new URL(a.url,"http://x").pathname); if(p.endsWith("/"))p+="index.html"; fs.readFile(path.join(ROOT,p),(e,b)=>e?r.writeHead(404).end():r.writeHead(200,{"Content-Type":T[path.extname(p)]||"application/octet-stream"}).end(b))});
+// outils/snc/generer.py coupe en deux le globe pâle du modèle : il lui faut le bloc entier, que l'atlas ne montre plus.
+const modele=(b)=>String(b).replace(/"External segment of (globus pallidus\.[lr]")/g,(m,x)=>'"G'+x.slice(1));
+const srv=http.createServer((a,r)=>{let p=decodeURIComponent(new URL(a.url,"http://x").pathname); if(p.endsWith("/"))p+="index.html"; fs.readFile(path.join(ROOT,p),(e,b)=>e?r.writeHead(404).end():(p==="/data/index.json"&&(b=modele(b)),r.writeHead(200,{"Content-Type":T[path.extname(p)]||"application/octet-stream"}).end(b)))});
 await new Promise(ok=>srv.listen(0,"127.0.0.1",ok));
 const b=await chromium.launch({args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]});
 const pg=await b.newPage({viewport:{width:300,height:300}}); pg.setDefaultTimeout(600000);

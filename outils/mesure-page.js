@@ -1,6 +1,6 @@
 // ---- Measurement on a real phone (?mesure in the URL, see outils/mesure.mjs). Loaded by index.html in that mode only, before app.js.
 // It runs by itself in two page loads: the first measures everything; the second (?mesure=suite) starts at 9 Mb/s.
-// ?mesure=demarrage only starts the atlas, four times (20 seconds). The results are sent after each step, so a tab that crashes leaves
+// ?mesure=demarrage only starts the atlas, four times (20 seconds); ?mesure=pres only turns close views, with and without the fine fibres (1 minute). The results are sent after each step, so a tab that crashes leaves
 // what came before, and the step it died in.
 // Frames are timed in two ways:
 // - turn(): the camera turns as under a finger, the intervals between frames are kept. That is what is seen, but never faster than the
@@ -9,7 +9,7 @@
 //   longer overlap: for comparing settings with each other, not for a frame rate.
 (function () {
   "use strict";
-  const KEY = "atlas-mesure", mode = new URLSearchParams(location.search).get("mesure"), second = mode === "suite", boots = mode === "demarrage", STEPS = boots ? 4 : 25;
+  const KEY = "atlas-mesure", mode = new URLSearchParams(location.search).get("mesure"), second = mode === "suite", boots = mode === "demarrage", near = mode === "pres", STEPS = boots ? 4 : near ? 6 : 25;
   // &leger: one frame per setting in cost(), to try the page on a PC. Frames in a row hang the driver of an Intel Iris Xe (lost context, frozen PC).
   const LIGHT = /[?&]leger(&|$)/.test(location.search);
   const raf = () => new Promise(requestAnimationFrame), sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -21,11 +21,11 @@
   try { run = JSON.parse(sessionStorage.getItem(KEY)); } catch {}
   if (boots) {
     if (!run?.tours || run.fini) run = null;
-  } else if (run?.tours) run = null;
+  } else if (run?.tours || near !== !!run?.pres) run = null;
   if (boots && run) run.numero = run.tours.length;
   else if (run && !run.fini && (second ? run.part === 3 : run.part === 1)) broken = true;
   else if (second && run?.part === 2) run.part = 3;
-  else run = { id: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 19).replace("T", "-").replace(/:/g, ""), part: second ? 3 : 1, numero: 0, etape: "démarrage", mesures: {}, couches: {}, erreurs: [], contextesPerdus: [], ...(boots ? { tours: [] } : {}) };
+  else run = { id: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 19).replace("T", "-").replace(/:/g, ""), part: second ? 3 : 1, numero: 0, etape: "démarrage", mesures: {}, couches: {}, erreurs: [], contextesPerdus: [], ...(boots ? { tours: [] } : near ? { pres: {} } : {}) };
   const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(run)); } catch {} };
   keep();
   const send = async () => {
@@ -282,6 +282,30 @@
     await flow(0);
   }
 
+  // ---- Close views with (avec) and without (sans) the fine fibres in motion, at full resolution, in the order avec sans sans avec, twice; then as the
+  // atlas does by itself.
+  async function closeUp() {
+    const old = atlas.fx.fine, both = async () => {
+      const got = { avec: [], sans: [] };
+      try {
+        atlas.fx.pin = 0;
+        for (const n of ["avec", "sans", "sans", "avec", "avec", "sans", "sans", "avec"]) {
+          atlas.fx.fine = n === "avec";
+          got[n].push((await turn(2300, 700)).parSeconde);
+        }
+      } finally {
+        atlas.fx.fine = old;
+        atlas.fx.pin = null;
+      }
+      return Object.assign(got, { seul: await turn(5000, 2500) });
+    };
+    await step("ouverture des muscles", () => open("muscular"), true);
+    await step("os et muscles, de près", async () => (close(), (run.pres.muscles = await both())));
+    whole();
+    await step("ouverture des autres couches", async () => { for (const k of ["arteries", "veins", "nervous", "visceral", "joints"]) await open(k); }, true);
+    await step("sept couches, de près", async () => (close(), (run.pres.beaucoup = await both())));
+  }
+
   async function starts() {
     await step(`démarrage ${run.tours.length + 1} sur 4`, async () => { run.tours.push(await startup()); }, true);
     if (run.tours.length === 4) return device();
@@ -308,6 +332,12 @@
       put(n + ", corps entier", show(M[k]?.entier));
       put(n + ", de près", show(M[k]?.pres));
     }
+    for (const [k, n] of [["muscles", "Os et muscles"], ["beaucoup", "Sept couches"]]) {
+      const p = run.pres?.[k];
+      if (!p) continue;
+      for (const v of ["avec", "sans"]) put(`${n}, de près, ${v} fibres fines`, `${num(r1(sum(p[v]) / p[v].length))} images/s (${p[v].map(num).join(" ; ")})`);
+      put(`${n}, de près, réglage automatique`, show(p.seul));
+    }
     const NAMES = { complet: "complet", sansOmbres: "sans ombres", ratio1: "sans ombres, ratio 1", ratioDemi: "sans ombres, ratio 0,5", loin: "simplifié, sans ombres", loinOmbres: "simplifié" };
     const costsOf = (c, where) => { for (const [k, v] of Object.entries(c || {})) put(`Coût ${where}, ${NAMES[k]}`, `${num(v.total)} ms (dont page ${num(v.page)})`); };
     costsOf(M.muscles?.cout, "entier");
@@ -332,7 +362,7 @@
     run.etape = "fini";
     run.resume = summary();
     await send();
-    history.replaceState(null, "", location.pathname + "?mesure" + (boots ? "=demarrage" : "") + (LIGHT ? "&leger" : "") + location.hash);
+    history.replaceState(null, "", location.pathname + "?mesure" + (boots ? "=demarrage" : near ? "=pres" : "") + (LIGHT ? "&leger" : "") + location.hash);
     panel.style.top = "0";
     panel.style.overflow = "auto";
     panel.innerHTML = '<h2 style="font-size:20px;margin:8px 0"></h2><p></p><p><button data-a="copy">Copier les résultats</button> <button data-a="again">Recommencer</button></p><table style="border-collapse:collapse;width:100%;font-size:14px"></table>';
@@ -374,7 +404,7 @@
       run.interruption = run.etape;
       flow(0);
     } else {
-      try { await (boots ? starts() : second ? then() : first()); } catch (e) { run.erreurs.push(`${run.etape} : ${e.message}`); }
+      try { await (boots ? starts() : near ? (await step("démarrage", startup, true), await step("appareil", device), await closeUp()) : second ? then() : first()); } catch (e) { run.erreurs.push(`${run.etape} : ${e.message}`); }
     }
     await finish();
   });

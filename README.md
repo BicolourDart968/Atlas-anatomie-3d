@@ -11,13 +11,14 @@ Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : 4 131 struct
 - Groupes : chaque niveau de la hiérarchie (« Compartiment antérieur du bras »…) s'ouvre en fiche de groupe, avec la liste des structures incluses, et peut être isolé, estompé ou cadré d'un coup.
 - Recherche par nom dans les trois langues ; les groupes sont proposés en premier (« œil » se tape aussi « oeil »).
 - Mode Mouvement : 53 mouvements (tête et cou, rachis, épaule, coude, main, hanche, genou, pied) joués sur le modèle, avec les muscles moteurs, synergistes et antagonistes, qui raccourcissent ou s'allongent ; et un quiz « Mouvements ».
-- Neuroanatomie : le bouton « Cerveau » isole l'encéphale. « Lobes » retire un hémisphère entier, un lobe ou tout le cortex d'un coup. « Étudier » ouvre 11 thèmes du cours et 5 coupes frontales et horizontale (ou un plan mobile), et montre les rapports de chaque structure, dans la fiche et en 3D.
+- Neuroanatomie : le bouton « Cerveau » isole l'encéphale. « Lobes » retire un hémisphère entier, un lobe ou tout le cortex d'un coup. « Étudier » ouvre 11 thèmes du cours et 8 coupes frontales et horizontale (ou un plan mobile), dont trois (genou du corps calleux, foramens de Monro, postérieure) qui disent quelles structures médianes et latérales sont visibles ou non et par où elles passent, et montre les rapports de chaque structure, dans la fiche et en 3D.
 - Vue éclatée : quand une partie est isolée, le curseur « Écarter » écarte les structures pour voir les profondes.
 - Mode dissection, quiz « Localiser », « Nommer » et « Fiches musculaires » (origine, terminaison, action, innervation), par chapitre du cours de bac 1 ou sur les couches affichées.
 - Fiches en français pour chaque structure : situation, rapports, fonction, vascularisation et innervation, clinique.
 - Révision espacée : chaque réponse aux quiz « Localiser », « Nommer » et « Fiches » programme la prochaine révision (1, 3, 7, 16, puis 35 jours) ; « À revoir aujourd'hui » interroge ce qui est dû.
 - « Ma maîtrise » : progrès par chapitre, et chaque chapitre coloré en 3D selon le niveau. La progression reste sur l'appareil ; elle s'exporte, s'importe et s'efface.
 - Cas cliniques : 72 courtes histoires de patients. On touche la structure lésée ou on choisit le déficit, puis la correction s'affiche en 3D. Contenu écrit par IA pour réviser, non relu par un médecin.
+- QCM d'annales : 23 questions vrai ou faux sur le système nerveux central, chaque proposition justifiée ; reformulées d'après des annales de Nice (année et numéro cités) ou rédigées par IA d'après le cours.
 - Hors ligne : l'atlas s'installe comme une application. Ce qui a déjà été ouvert reste disponible sans réseau ; Réglages > « Garder l'atlas hors ligne » télécharge tout (environ 33 Mo en Fluide). Sur iPhone, l'ajouter d'abord à l'écran d'accueil.
 - Icône sur l'écran d'accueil : Réglages > « Ajouter à l'écran d'accueil ».
 - Examen de dissection : épingles numérotées dans les régions des TP (abords postérieur et antérieur des membres pelvien et thoracique), placées sur les structures du dossier de TP, en plan superficiel ou profond.

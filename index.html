@@ -325,6 +325,7 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 #qReview:disabled b { color: var(--text-2); }
 #qMastery { margin: 16px; }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 16px; }
+.tiles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tile { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; padding: 12px; border-radius: var(--r2);
   background: var(--raised); }
 .tile .ic { margin-bottom: 4px; }
@@ -409,6 +410,17 @@ button.link { min-height: 30px; }
   text-decoration-color: var(--accent); text-underline-offset: 3px; cursor: pointer; }
 #sheetBody dl.rap { grid-template-columns: minmax(84px, auto) 1fr; line-height: 1.45; }
 #sheetBody .en { color: var(--text-3); font-size: 12px; margin-top: 8px; }
+/* Coupes frontales : ce qui se voit ou non, et le tableau des trois coupes. */
+.vislist { list-style: none; margin: 0; padding: 0; }
+.vislist li { display: flex; gap: 9px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.vislist li:last-child { border-bottom: 0; }
+.vislist p { margin: 2px 0 0; color: var(--text-2); font-size: 13.5px; }
+.vislist small { color: var(--text-3); font-size: 12px; }
+.vis { color: var(--ok); font-weight: 700; }
+.vis.no { color: var(--bad); }
+.viscmp { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.viscmp th, .viscmp td { padding: 5px 4px; border-bottom: 1px solid var(--line); text-align: center; }
+.viscmp th:first-child, .viscmp td:first-child { text-align: left; }
 /* Texte Wikipédia replié, avec l'allure d'un titre de rubrique. */
 .wiki { margin-top: 14px; border-top: 1px solid var(--line); }
 .wiki summary { padding: 12px 0; cursor: pointer; color: var(--text-2); font-size: 13.5px; }
@@ -560,6 +572,13 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 #quiz.cas #quizChoices small, #quiz.cas summary { color: var(--text-2); font-size: 12px; }
 #quiz.cas summary { padding: 6px 0; cursor: pointer; }
 #quiz.cas #quizBtns { position: sticky; bottom: -14px; background: var(--surface); margin: 2px 0 -14px; padding: 5px 0 9px; }
+/* QCM d'annales : une proposition par ligne, deux boutons ; à la correction, un filet vert ou rouge. */
+#quiz.cas .qcmp { padding: 6px 0; border-bottom: 1px solid var(--line); }
+#quiz.cas .qcmp.ok, #quiz.cas .qcmp.bad { padding-left: 9px; border-left: 3px solid var(--ok); margin-bottom: 5px; }
+#quiz.cas .qcmp.bad { border-left-color: var(--bad); }
+.qcmvf { display: flex; gap: 6px; margin-top: 4px; }
+#quiz.cas .qcmvf .btn { flex: 1; min-height: 38px; text-align: center; }
+.qcmvf .btn[aria-pressed="true"] { background: var(--solid); border-color: var(--solid); color: var(--on-solid); }
 @media (max-width: 899px) and (min-height: 481px) {
   #quiz.cas { max-height: 62%; }
 }
@@ -846,9 +865,10 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
       <button class="opt tile" data-mode="fiche"><svg class="ic"><use href="#i-cards"/></svg><b>Fiches musculaires</b><small>Origine, action, innervation</small></button>
     </div>
     <h3>Tout le programme</h3>
-    <div class="tiles">
+    <div class="tiles two">
       <button class="opt tile" data-mode="motion"><svg class="ic"><use href="#i-motion"/></svg><b>Mouvements</b><small>Trouver les muscles qui agissent</small></button>
       <button class="opt tile" id="qCases"><svg class="ic"><use href="#i-case"/></svg><b>Cas cliniques</b><small>Un patient, une lésion</small></button>
+      <button class="opt tile" id="qQcm"><svg class="ic"><use href="#i-cards"/></svg><b>QCM d'annales</b><small>Système nerveux central, vrai ou faux</small></button>
       <button class="opt tile" id="btnExam"><svg class="ic"><use href="#i-exam"/></svg><b>Examen de TP</b><small>Épingles à nommer, corrigées</small></button>
     </div>
     <button class="opt" id="qMastery" data-pop="progress" aria-expanded="false" aria-controls="progress"><svg class="ic"><use href="#i-bars"/></svg><span><b>Ma maîtrise</b><small>Progrès par chapitre, colorés sur le modèle.</small></span></button>
@@ -922,7 +942,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   <p><b>Dissection</b> : chaque structure touchée est retirée, pour descendre plan par plan. « Annuler » la remet.</p>
   <p><b>Cerveau</b> : ne garde que l'encéphale, à faire tourner et disséquer. Un nouvel appui rend la vue d'avant.</p>
   <h3>Réviser</h3>
-  <p>Quiz sur les couches affichées ou un chapitre du cours, révision du jour, cas cliniques, examen de TP et progression. « Quitter », en haut à gauche, ramène au modèle.</p>
+  <p>Quiz sur les couches affichées ou un chapitre du cours, révision du jour, cas cliniques, QCM d'annales, examen de TP et progression. « Quitter », en haut à gauche, ramène au modèle.</p>
   <h3>Mouvement</h3>
   <p>Choisissez un mouvement : l'os tourne autour de l'articulation et les muscles qui le font s'allument (orange : moteurs, bleu : synergistes, violet : antagonistes). Faites défiler la barre, touchez un muscle pour sa fiche.</p>
 </section>

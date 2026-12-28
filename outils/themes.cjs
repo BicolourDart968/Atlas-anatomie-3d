@@ -62,7 +62,7 @@ const AJOUTER = {
   's-myo-tronc': ['Pectoralis major muscle', 'Iliopsoas muscle'],
   's-ncran': [...branche('nervous', /^Peripheral nervous system > (Cranial nerves|Autonomic)/), 'Accessory nerve (XI)'],
   's-os-tete': ['Hyoid bone'],
-  's-snc': ['Pons', 'Hypothalamus', 'Hippocampus', 'Putamen', 'Globus pallidus', 'Amygdaloid body', 'Anterior root of spinal nerve', 'Cauda equina',
+  's-snc': ['Pons', 'Hypothalamus', 'Hippocampus', 'Putamen', 'External segment of globus pallidus', 'Internal segment of globus pallidus', 'Amygdaloid body', 'Anterior root of spinal nerve', 'Cauda equina',
     'Anterior horn of spinal cord', 'Posterior horn of spinal cord', 'Central sulcus', 'Postcentral gyrus', 'Choroid plexus', 'Aqueduct of midbrain',
     'Superior colliculus', 'Inferior colliculus', 'Mamillary body', 'Insula (Subcentral gyrus and ant. and post. sulci*)', 'Pineal gland'],
   's-coeur': ['Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Inferior vena cava (thoracic part)',
