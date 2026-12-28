@@ -654,7 +654,9 @@ function fibSharp(still) {
   }
   fibAni = n;
 }
-function aoDraw() {
+// part: draws the scene in place of three.js, for a slice of the still image (see FX.coupe); false when more slices are to come.
+function aoDraw(part) {
+  if (!part) coupeJob = null;
   FXU.w.value = +FX.wet;
   FXU.b.value = +FX.fas;
   let ao = FX.ao && !noAo;
@@ -682,7 +684,9 @@ function aoDraw() {
   if (D.width !== dw || D.height !== dh) D.setSize(dw, dh);
   if (A.width !== w || A.height !== h) A.setSize(w, h);
   renderer.setRenderTarget(D);
-  if (one) {
+  if (part) {
+    if (!part(D)) return;
+  } else if (one) {
     renderer.render(scene, camera);
     if (mo) motionSides(false);
   } else {
@@ -731,7 +735,7 @@ function aoDraw() {
     renderer.autoClear = ac;
   }
 }
-FX.draw = aoDraw;
+FX.draw = () => aoDraw();
 // ---- Back faces and Veils: what a frame in motion leaves out. motionSides(true) before the scene is drawn, motionSides(false) after it: a
 // still frame, a tap or a compilation never sees these settings. Not with a clipping plane (the inside shows), nor in the motion mode and the
 // exploded view (shaders of their own).
@@ -918,6 +922,151 @@ function shaderWarm(key, list, { motion = false, planes = [] } = {}) {
 var shaderWarmLayer = (key) => {
   let k = { skeletal: "bone", muscular: "muscle", fascia: "fascia" }[key] || "plain";
   return shaderWarm(k, k === "bone" ? [materials.bone, highlightMaterial] : [materials[k]]);
+};
+
+// ---- Still image in slices (FX.coupe, off by default; touch screens only). The still image (all the triangles, multisampled) is one long block for
+// the graphics chip: a finger that comes back during it waits for its end. In slices, it is drawn over several frames into its own target
+// (R), a slice being sent once the one before (at first: the movement) is finished; the canvas keeps the last image in motion until the whole is there. A finger
+// down, or anything that asks for a new frame, drops it: at most one slice is in the way. Only the still image that follows a movement goes
+// this way (frame asks for it); one asked for by a tap or a menu is drawn at once, so its answer does not come later.
+// Same pixels as in one go: three.js makes and sorts its list as usual, and a slice keeps the next stretch of it (a run of objects, the
+// first and last cut between two triangles unless transparent, which may be drawn twice). The target is resolved with the last one only
+// (samples 0 meanwhile: three.js then leaves the samples where they are), and the camera is held where the first slice found it.
+// FX.pret is true when the image on screen is the final one (for captures: page.waitForFunction(() => atlas.fx.pret)), whatever FX.coupe.
+// FX.still() draws the still image in one go and gives its time in ms; FX.coupeT is the last build: {total, drops, slices: [[triangles, ms of page,
+// ms until the chip is done], ..., [0, ...] (resolve, shadows, canvas)]}, to within 4 ms, the grain of the timers.
+var COUPE_MS = 10, // aim for a slice
+  COUPE_MOST = 8, // slices at most: each one costs a load and a store of the target on a phone
+  coupeRate = 40000, // triangles per ms, learnt from the slices
+  coupeJob = null,
+  coupeDrops = 0;
+FX.coupe = false;
+FX.coupeT = null;
+// Milliseconds from t0 until the graphics chip has done all that was asked so far.
+function chipDone(t0) {
+  let gl = renderer.getContext(),
+    sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+  gl.flush();
+  return new Promise((ok) => {
+    let look = () => {
+      if (!gl.isContextLost() && gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) return setTimeout(look, 1);
+      gl.deleteSync(sync);
+      ok(performance.now() - t0);
+    };
+    look();
+  });
+}
+function coupeStart() {
+  if (!FX.coupe || !one || !isTouch || FX.mot != null) return false;
+  coupeRun((coupeJob = { slices: [] }));
+  return true;
+}
+async function coupeRun(job) {
+  await chipDone(0); // what is left of the movement: the first slice would wait behind it, and a finger behind both
+  for (;;) {
+    await new Promise(requestAnimationFrame);
+    if (job !== coupeJob) return void coupeDrops++;
+    if (needsRender || chunksDirty || cameraTween || wzP || !FX.coupe || FX.mot != null) {
+      coupeJob = null;
+      coupeDrops++;
+      needsRender = true;
+      return;
+    }
+    if (pointersDown || renderer.getContext().isContextLost()) {
+      if (job.slices.length) coupeDrops++;
+      job.slices = []; // from the start, once the finger is up
+      continue;
+    }
+    let t0 = performance.now(),
+      { end, count } = coupeSlice(job),
+      page = performance.now() - t0,
+      slices = job.slices;
+    Zh = t0;
+    if (end) {
+      coupeJob = null;
+      cmP.copy(camera.matrixWorld);
+    }
+    let ms = await chipDone(t0);
+    slices.push([count, page, ms]);
+    if (count > 1e5) coupeRate += (count / ms - coupeRate) / 2;
+    if (end) {
+      FX.coupeT = { total: performance.now() - job.t0, drops: coupeDrops, slices };
+      return;
+    }
+  }
+}
+function coupeSlice(job) {
+  let first = !job.slices.length;
+  if (first) Object.assign(job, { t0: performance.now(), at: 0, from: 0, length: 1, p: camera.position.clone(), q: camera.quaternion.clone() });
+  let end = job.at >= job.length,
+    count = 0,
+    list = renderer.renderLists.get(scene, 0),
+    sort = list.sort,
+    clear = renderer.autoClear,
+    p = camera.position.clone(),
+    q = camera.quaternion.clone();
+  list.sort = (a, b) => {
+    sort(a, b);
+    let { opaque, transparent } = list,
+      solid = opaque.length,
+      items = [...opaque, ...transparent],
+      size = ({ geometry: g }) => Math.max(0, Math.min((g.index || Object.values(g.attributes)[0]).count - g.drawRange.start, g.drawRange.count)),
+      // drawn twice, both sides one after the other
+      times = ({ material: m }) => (m.transparent && m.side === DoubleSide && !m.forceSinglePass ? 2 : 1);
+    if (first) job.all = items.reduce((n, x) => n + (size(x) * times(x)) / 3, 0);
+    job.length = items.length;
+    opaque.length = transparent.length = 0;
+    let most = end ? 0 : Math.max(COUPE_MS * coupeRate, job.all / COUPE_MOST);
+    while (count < most && job.at < items.length) {
+      let x = items[job.at],
+        left = size(x) - job.from,
+        n = 3 * Math.ceil(most - count);
+      if (job.at >= solid || x.group || left - n < 6e4) n = left;
+      if (n < left || job.from) x.group = { start: x.geometry.drawRange.start + job.from, count: n, materialIndex: 0 };
+      (job.at < solid ? opaque : transparent).push(x);
+      count += (n * times(x)) / 3;
+      if (n < left) job.from += n;
+      else {
+        job.at++;
+        job.from = 0;
+      }
+    }
+  };
+  camera.position.copy(job.p);
+  camera.quaternion.copy(job.q);
+  camera.updateMatrixWorld();
+  try {
+    aoDraw((D) => {
+      let samples = D.samples;
+      if (!end) D.samples = 0;
+      renderer.autoClear = first;
+      try {
+        renderer.render(scene, camera);
+      } finally {
+        renderer.autoClear = clear;
+        D.samples = samples;
+      }
+      return end;
+    });
+  } finally {
+    list.sort = sort;
+    camera.position.copy(p);
+    camera.quaternion.copy(q);
+  }
+  return { end, count };
+}
+Object.defineProperty(FX, "pret", {
+  get: () => !(needsRender || chunksDirty || cameraTween || wzP || coupeJob) && (FX.mot != null || !(mot || noAo || (farPin === null && chunks.some((c) => c.far)))),
+});
+FX.still = async () => {
+  await chipDone(0);
+  let t0 = performance.now(),
+    m = FX.mot;
+  farViews(false);
+  FX.mot = false;
+  aoDraw();
+  FX.mot = m;
+  return chipDone(t0);
 };
 
 // ---- Adaptive resolution. A device that cannot hold the frame rate during a gesture draws fewer pixels (rsc: the motion target
@@ -1190,6 +1339,7 @@ function frame(i) {
       Eo = 0;
       // The end of a movement, under the threshold of OrbitControls, was not drawn: without this the next frame would be taken for one in motion.
       if (net) camera.updateMatrixWorld(), cmP.copy(camera.matrixWorld);
+      if (coupeStart()) return; // the still image, in slices
       needsRender = true;
     }
     return;
