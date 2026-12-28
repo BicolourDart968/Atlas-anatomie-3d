@@ -818,27 +818,39 @@
     const f = run.gestes?.libre;
     put("Usage libre", f && `${f.gestes} gestes dont ${f.touchers} touchers et ${f.pinces} pincements · ${line(f)} · blocage ${ms(f.blocage)}`);
   }
+  // What each figure is: name, unit, which way is better (0: said, not judged), and the least that can be told apart (the timer of chipDone: 4 ms).
+  const FIGURES = {
+    msImage: ["temps par image affichée", "ms", -1, 0.1], dessins: ["dessins de la scène par seconde", "", 0, 0], p90: ["une image sur dix plus longue que", "ms", 0, 0],
+    premiere: ["1re image", "ms", -1, 4], retour: ["du doigt reposé à son image", "ms", -1, 4], fixeApres: ["image fixe commencée après", "ms", -1, 4], fixeFinie: ["image fixe finie après", "ms", -1, 4],
+    fixeSousLeDoigt: ["images fixes sous le doigt", "", -1, 0], suivi: ["mouvement fait au lâcher", "%", 1, 1], saut: ["saut au départ du vol", "%", -1, 0.5], ecartMax: ["plus long trou", "ms", -1, 1],
+    trisPremiere: ["triangles de la 1re image", "", -1, 0], nettete: ["netteté finale", "%", 0, 0], reponse: ["réponse au toucher", "ms", 0, 0],
+  };
+  const SHOWN = { crossings: ["msImage", "p90"], drags: ["msImage", "p90", "dessins"], release: ["suivi", "premiere"], rest: ["fixeSousLeDoigt", "premiere", "trisPremiere", "fixeApres"], back: ["retour", "fixeFinie"], taps: ["saut", "ecartMax", "reponse"], series: ["msImage", "nettete"] };
+  const T95 = [12.71, 4.3, 3.18, 2.78, 2.57, 2.45, 2.36, 2.31, 2.26]; // Student, two sides, 1 to 9 degrees of freedom
+  // The mean difference sans - avec over the pairs, and its margin at 95 %. A pair with a stall of over 250 ms in a long drag is left out, and said.
+  function compare(sans, avec, key) {
+    const of = (r) => (key === "nettete" ? r.echelle && 100 * r.echelle.at(-1) : r[key]), all = sans.map((r, k) => [r, avec[k]]).filter(([a, b]) => a && b && of(a) != null && of(b) != null);
+    const kept = all.filter((p) => !(key === "msImage" && p.some((r) => r.ecartMax > 250))), d = kept.map(([a, b]) => of(a) - of(b)), n = d.length;
+    const mean = n ? sum(d) / n : null, sd = n > 1 ? Math.sqrt(sum(d.map((x) => (x - mean) ** 2)) / (n - 1)) : null;
+    return { sans: kept.map((p) => of(p[0])), avec: kept.map((p) => of(p[1])), n, out: all.length - n, mean, margin: n > 2 ? Math.max(FIGURES[key][3], (T95[n - 2] * sd) / Math.sqrt(n)) : null };
+  }
+  function verdict(got, key, num) {
+    const [, unit, better] = FIGURES[key], c = compare(got.sans, got.avec, key), u = unit && " " + unit, fine = (x) => num(Math.abs(x) >= 100 ? Math.round(x) : r1(x));
+    const side = (a) => `${fine(sum(a) / a.length)}${u} (${fine(Math.min(...a))} à ${fine(Math.max(...a))})`;
+    if (!c.n) return "?";
+    const gain = c.mean * -better, sure = c.margin != null && Math.abs(c.mean) > c.margin, period = run.appareil?.periode || 16.7;
+    return `sans ${side(c.sans)} · avec ${side(c.avec)}` + (!better ? "" : c.margin == null ? " · trop peu de paires pour conclure" : ` · ${sure ? (gain > 0 ? "GAIN" : "PERTE") : "écart non prouvé"} ${fine(Math.abs(c.mean))} ± ${fine(c.margin)}${u}`)
+      + (key === "msImage" && sum(c.sans) / c.n < period * 1.05 ? " · déjà au rythme de l'écran" : "") + (c.out ? ` · ${c.out} paire(s) écartée(s), bloquées` : "");
+  }
   function summaryTrials(put, num) {
     const E = run.essais;
     if (!E?.presents) return;
     put("Réglages essayés", E.presents.join(", ") || "aucun");
     put("Réglages absents", E.absents.join(", ") || "aucun");
     put("Muscles superficiels masqués", E.nbMasques);
-    const mean = (runs, f) => {
-      const a = runs.map((r) => r[f]).filter((x) => x != null);
-      return a.length ? num(r1(sum(a) / a.length)) : "?";
-    };
+    put("Lecture", "moyenne (du plus petit au plus grand) ; GAIN ou PERTE seulement si l'écart dépasse le bruit, à 95 % : sur vingt lignes, une peut encore être un hasard");
     for (const [k, n] of [["muscles", "Os et muscles"], ["beaucoup", "Sept couches"], ["masques", "Sept couches masquées"], ["estompe", "Estompées"]])
-      for (const [name, got] of Object.entries(E[k] || {}))
-        for (const v of ["sans", "avec"]) {
-          const a = got[v], play = SWITCHES[name].play;
-          put(`${n}, ${name}, ${v}`, play === "crossings" || play === "drags" ? `${mean(a, "msImage")} ms par image · p90 ${mean(a, "p90")} ms`
-            : play === "taps" ? `saut au départ ${mean(a, "saut")} % · plus long trou ${mean(a, "ecartMax")} ms`
-            : play === "release" ? `au lâcher ${mean(a, "suivi")} % · 1re image ${mean(a, "premiere")} ms`
-            : play === "rest" ? `images fixes sous le doigt ${mean(a, "fixeSousLeDoigt")} · 1re image ${mean(a, "premiere")} ms · image fixe ${mean(a, "fixeApres")} ms après`
-            : play === "back" ? `du doigt reposé à son image ${mean(a, "retour")} ms · image fixe finie ${mean(a, "fixeFinie")} ms après`
-            : `${mean(a, "msImage")} ms par image · netteté finale ${a.map((r) => Math.round(r.echelle?.[1] * 100)).join(" ; ")} %`);
-        }
+      for (const [name, got] of Object.entries(E[k] || {})) for (const f of SHOWN[SWITCHES[name].play]) put(`${n}, ${name} : ${FIGURES[f][0]}`, verdict(got, f, num));
   }
 
   // ---- Summary: [label, value] lines, shown here and by « node outils/mesure.mjs --lire ».
