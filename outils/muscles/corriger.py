@@ -10,7 +10,7 @@ Méthode. La surface d'un muscle suit des nœuds (un tous les 2 à 6 mm) : chaqu
 et d'orientation proches. À chaque tour, les points entrés dans un os ou dans un voisin reçoivent une cible juste dehors (deux muscles se partagent le
 chemin), une attache décollée est tirée vers son relief, et un système linéaire trouve le champ le plus lisse qui y répond. Les points déjà
 posés contre l'os sont retenus. Muscles et os du modèle sont symétriques : le calcul se fait à gauche et vaut pour les deux côtés."""
-import argparse, glob, json, os, sys, time
+import argparse, functools, glob, json, os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import corps
 import numpy as np
@@ -21,6 +21,7 @@ from corps import AUTRES, ICI, MU, ROOT, Corps, normales, poids, souder
 import regles as RG
 
 DEP = os.path.join(ICI, 'deplacements'); MIROIR = np.array([-1, 1, 1.])
+FILS = 2
 MARGE_OS, MARGE_MU = .0002, .0002  # on vise juste dehors : ces muscles se touchent dans le corps
 
 class Piece:
@@ -41,7 +42,8 @@ class Piece:
         s.K = np.hstack([np.round(s.S[L] * 1e4) / 1e4, np.round(n * 100) / 100]); s.Wv = poids(s.V, N, s.K, s.h); s.W = (s.B @ s.Wv).tocsr(); K = len(s.K); s.D = np.zeros((K, 3)); s.U = np.zeros((len(s.S), 3))
         R = np.hstack([s.K[:, :3], s.K[:, 3:] * corps.POIDS_N]); P = cKDTree(R).query_pairs(s.h * .75, output_type='ndarray'); g = np.exp(-(np.linalg.norm(R[P[:, 0]] - R[P[:, 1]], axis=1) / s.pas) ** 2 / 2) if len(P) else np.zeros(0)
         M = coo_matrix((g, (P[:, 0], P[:, 1])), (K, K)); M = M + M.T; d = np.asarray(M.sum(1)).ravel(); Lp = diags(d) - M; Ln = diags(1 / np.maximum(d, 1e-6)) @ Lp
-        l = c.get('lisse', 1.) * lisse; s.reg = (.25 * l * Lp + 12 * l * (Ln.T @ Ln) + .004 * identity(K)).tocsc(); s.actif = np.zeros(len(s.S)); s.but = np.zeros((len(s.S), 3)); s.fixe = np.zeros(len(s.S))
+        s.raide = (.25 * Lp + 12 * (Ln.T @ Ln)).tocsc(), .004 * identity(K).tocsc(); s.lisser(c.get('lisse', 1.) * lisse); s.actif = np.zeros(len(s.S)); s.but = np.zeros((len(s.S), 3)); s.fixe = np.zeros(len(s.S))
+    def lisser(s, l): s.l = l; s.reg = (s.raide[0] * l + s.raide[1]).tocsc()
     def X(s): return s.S + s.U
     def resoudre(s, w, T):
         """w : poids des points, T : déplacement voulu"""
@@ -75,7 +77,7 @@ class Voisin:
         return (np.array([-hi[0], *lo[1:]]), np.array([-lo[0], *hi[1:]])) if s.m else (lo, hi)
 
 class Calcul:
-    def __init__(s, d, J, noms, fichier=None, dire=print):
+    def __init__(s, d, J, noms, fichier=None, dire=functools.partial(print, flush=True)):
         s.dire = dire; depl = json.load(open(fichier or ROOT + '/data/muscles.json', encoding='utf8')) if os.path.exists(fichier or ROOT + '/data/muscles.json') else {}
         s.G = G = Corps(d, depl); s.G0 = Corps.__new__(Corps); s.G0.__dict__.update({**G.__dict__, 'ch': {}, 'pt': {}, 'kd': {}, 'm': {k: [v[0], G.brut.get(k, v[1]), v[2]] for k, v in G.m.items()}}); s.C = RG.Contexte(G, 'l'); s.J = J; s.noms = noms; s.P = {}
         for n in noms:
@@ -134,9 +136,10 @@ class Calcul:
             if d[j] > .008 and not o.get('tire'): continue
             if d[j] > D * .6: m = np.linalg.norm(X - X[j], axis=1) < max(.004, p.pas); L.append((m, (Q[k[j]] - X[j]) * (1 - D * .3 / d[j])))
         return L
-    def lancer(s, tours=16):
-        O = {n: s.ordres(n, p) for n, p in s.P.items()}
-        for n, p in s.P.items(): s.bords(n, p)
+    def lancer(s, tours=16, seuls=None):
+        """seuls : ces muscles repartent de zéro, les autres restant où ils sont"""
+        ici = {n: p for n, p in s.P.items() if seuls is None or n in seuls}; O = {n: s.ordres(n, p) for n, p in ici.items()}
+        for n, p in ici.items(): s.bords(n, p); p.actif[:] = 0; p.D[:] = 0; p.U[:] = 0
         def un(n):
             """les cibles d'un muscle, les autres étant là où le tour précédent les a laissés, puis son nouveau champ"""
             p = s.P[n]; X = p.X(); U = p.U; c = np.zeros_like(X); w = np.zeros(len(X)); mx = 0
@@ -151,7 +154,7 @@ class Calcul:
             for m, u, q in O[n]: r = q > 0; T[r] = u[r] + np.where(w[r, None] > 0, c[r], 0); wt[r] = np.maximum(wt[r], q[r] * 2)
             return n, p.resoudre(wt, T), mx
         for t in range(tours):
-            with ThreadPoolExecutor(2) as Q: L = list(Q.map(un, s.P))
+            with ThreadPoolExecutor(FILS) as Q: L = list(Q.map(un, ici))
             for n, D, mx in L: p = s.P[n]; p.D = D; p.U = p.W @ D
             profs = {n: mx * 1e3 for n, _, mx in L}; pire = max(profs.values()) / 1e3
             if t % 5 == 4 or t == tours - 1: s.dire('tour %d : entrée maximale %.1f mm ; %s' % (t + 1, pire * 1e3, ', '.join('%s %.1f' % x for x in sorted(profs.items(), key=lambda x: -x[1])[:4])))
@@ -185,7 +188,7 @@ def reunir():
     ecrire(ROOT + '/data/muscles.json', J); return J
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('dossier', nargs='?'); p.add_argument('region', nargs='?'); p.add_argument('--muscle'); p.add_argument('--tours', type=int, default=16); p.add_argument('--sec', action='store_true', help='ne rien écrire'); p.add_argument('--reunir', action='store_true'); p.add_argument('--suivre', action='store_true', help='gaines et bourses, après les régions'); o = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument('dossier', nargs='?'); p.add_argument('region', nargs='?'); p.add_argument('--muscle'); p.add_argument('--tours', type=int, default=16); p.add_argument('--sec', action='store_true', help='ne rien écrire'); p.add_argument('--reunir', action='store_true'); p.add_argument('--fils', type=int, default=2); p.add_argument('--suivre', action='store_true', help='gaines et bourses, après les régions'); o = p.parse_args(); FILS = o.fils; print = functools.partial(print, flush=True)
     if o.reunir: print(len(reunir()), 'muscles déplacés dans data/muscles.json'); sys.exit()
     if o.suivre: suivre(o.dossier); sys.exit()
     corps.creneau(); t = time.time(); T = RG.charger(); RS = sorted({v['region'] for v in T.values()}) if o.region == 'tout' else o.region.split(','); J = {k: v for k, v in T.items() if v['region'] in RS}
@@ -193,18 +196,19 @@ if __name__ == '__main__':
     # sans le fichier de la région (nouvelle copie du dépôt), ses déplacements se lisent dans data/muscles.json
     ancien = {r: json.load(open(f'{DEP}/{r}.json', encoding='utf8')) if os.path.exists(f'{DEP}/{r}.json') else {k: v for k, v in deja.items() if k in J and J[k]['region'] == r} for r in RS}
     q = [x.strip().lower() for x in o.muscle.split(';')] if o.muscle else None; noms = [k for k in J if not J[k].get('fige') and (q is None or any(x in k.lower() for x in q))]
-    essai = 0
-    while True:
-        C = Calcul(o.dossier, {**T}, noms); C.lancer(o.tours); R = C.resultat(); mal = []
-        # une surface plissée est refaite avec un champ plus lisse
-        import audit
-        for n in noms:
+    import audit
+    C = Calcul(o.dossier, {**T}, noms); C.lancer(o.tours); voir = noms
+    for essai in range(4):
+        R = C.resultat(); mal = []
+        for n in voir:
             i = C.C.id(n); C.G.poser(i, {n: R[n]} if R[n] else None)
             if R[n]:
                 a, b = audit.surface(C.G, i)
-                if a > 2 or b > .2: mal.append(n); T[n]['_lisse'] = T[n].get('_lisse', 1.) * 3; print('  pli : %s, %.1f %% tourné, %.2f %% retourné' % (n, a, b))
+                if a > 2 or b > .2: mal.append(n); print('  pli : %s, %.1f %% tourné, %.2f %% retourné' % (n, a, b))
         if not mal or essai == 3: break
-        essai += 1
+        # une surface plissée est refaite avec un champ plus lisse, ses voisins restant en place
+        for n in mal: C.P[n].lisser(C.P[n].l * 3)
+        C.lancer(max(o.tours // 2, 6), mal); voir = mal
     if not o.sec:
         for r in RS:
             A = {k: v for k, v in ancien[r].items() if k in J and k not in noms and not J[k].get('fige')}; A.update({n: R[n] for n in noms if R[n] and J[n]['region'] == r}); ecrire(f'{DEP}/{r}.json', A)
