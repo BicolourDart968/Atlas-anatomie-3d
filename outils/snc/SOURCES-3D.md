@@ -11,6 +11,16 @@ Aucune forme n'a été ouverte : tout jugement sur la qualité des surfaces est 
 
 ---
 
+## 0. Réellement utilisées
+
+| Source | Fichier et taille | Licence | Sert à |
+|---|---|---|---|
+| Allen 3D 2020 | `annotation_full.nii.gz`, 1,8 Mo | CC BY 4.0 | ventricules, noyaux gris, thalamus |
+| Neudorfer 2020 | étiquettes 0,25 mm, 4,4 Mo | CC BY 4.0 | hypothalamus, noyau subthalamique, zona incerta |
+| CIT168 | `det.nii.gz`, 0,05 Mo | CC BY 4.0 | noyau rouge, substance noire |
+| HCP1065 (Yeh 2022) | cartes de probabilité, 17 Mo | CC BY-SA 4.0 | trajet et largeur des faisceaux |
+| Edlow 2019, OpenNeuro ds002179 | volume MNI à 0,5 mm, 74 Mo | CC0 | arbre de vie, noyau denté, contrôle du tronc et des noyaux |
+
 ## 1. À retenir
 
 1. **Une source couvre l'essentiel et sa licence convient : Allen Human Reference Atlas 3D 2020.** 141 structures, dessinées par Song-Lin Ding sur le modèle ICBM 2009b symétrique, voxel de 0,5 mm, 1,1 Mo, **CC BY 4.0 depuis le 1er septembre 2022**. Elle contient accumbens, claustrum, noyaux de l'amygdale, noyaux du thalamus, GPe, GPi, NST, zona incerta, olive, pédoncules cérébelleux, gyri, insula, ventricules.

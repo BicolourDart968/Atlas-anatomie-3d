@@ -8,20 +8,28 @@ voisines, `coupe.py` dessine des coupes.
 ```
 ORIGINE=1 node outils/hors-os/extraire.mjs DOSSIER "" detaille nervous,arteries,veins,visceral,skeletal,reference   # le modèle sans nos formes
 python -X utf8 outils/snc/recaler.py DOSSIER      # 3,5 min, une fois : amène les atlas publiés sur ce cerveau (DOSSIER/recalage.npz)
+python -X utf8 outils/snc/projeter_hcp.py DOSSIER      # 15 s, une fois : cartes des faisceaux (DOSSIER/hcp.npz)
+python -X utf8 outils/snc/recaler_cervelet.py DOSSIER  # 20 s, une fois : arbre de vie et noyau denté (DOSSIER/cervelet.npz)
 python -X utf8 outils/snc/generer.py DOSSIER      # data/snc.json, data/snc-vaisseaux.json, fin de data/index.json
 python -X utf8 outils/snc/voisins.py DOSSIER
 node outils/modeles.mjs && node outils/precalcul.mjs
 ```
 
-Sources à placer soi-même dans `DOSSIER/sources` (CC BY 4.0, liens et tailles dans `SOURCES-3D.md`) : `allen/annotation_full.nii.gz` et
-`neudorfer/labels_0.25.nii.gz`. Elles servent à `regions/profonds.py` : ventricules, noyaux gris, thalamus, hypothalamus, subthalamus.
+Sources à placer soi-même dans `DOSSIER/sources` (liens, tailles et licences dans `SOURCES-3D.md`) :
+- `allen/annotation_full.nii.gz`, `neudorfer/labels_0.25.nii.gz` et `cit168/det.nii.gz` (CC BY 4.0), pour `regions/profonds.py` : ventricules,
+  noyaux gris, thalamus, hypothalamus, subthalamus, noyau rouge, substance noire ;
+- `hcp1065/prob.zip` (CC BY-SA 4.0), pour les faisceaux : `faisceau` de `formes.py` suit la carte de probabilité autour d'un tracé guide, règle la
+  largeur et l'épaisseur du volume sur elle, et l'écarte des ventricules et des noyaux ;
+- `edlow/mni_500um.nii.gz` (CC0), pour le cervelet et pour contrôler le tronc en image.
+
+`generer.py` garde la préparation des champs dans `DOSSIER/prepares.pkl` ; elle est refaite (2 min) dès que `formes.py`, `profonds.py` ou le recalage change.
 
 Tronc cérébral (`regions/tronc.py`) : l'enveloppe du modèle (mésencéphale, pont, moelle allongée) ne bouge pas, car les nerfs crâniens et les
 vaisseaux sont posés dessus ; tout l'intérieur est redessiné. `SOL` donne le plancher médian (aqueduc, 4e ventricule, canal central) selon la
 hauteur : les colonnes de noyaux sont placées par leur distance à lui. Pour essayer une seule région : `generer.py DOSSIER tronc`.
 
-Cervelet (`regions/cervelet.py`) : la surface des lobules du modèle ne bouge pas (tente et vaisseaux posés dessus) ; l'intérieur est repartagé sans
-chevauchement, les folia creusés, la substance blanche ramifiée dans les lobules (`ecorce` : épaisseur du gris). Les branches sont DANS les
+Cervelet (`regions/cervelet.py`) : l'enveloppe du modèle ne bouge pas (tente et vaisseaux posés dessus). La substance blanche et le noyau denté
+viennent de l'IRM d'Edlow, recalée d'enveloppe à enveloppe ; les lobules se partagent l'écorce par vote des plus proches ; les folia de surface sont dessinés. Les branches sont DANS les
 lobules : `cutDraw` d'`app.js` peint donc les lobules d'abord.
 
 Compléments (`regions/complements.py`) : les structures absentes du modèle qui se posent d'après d'autres. Construits en second, ils lisent les

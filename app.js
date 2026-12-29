@@ -6205,7 +6205,10 @@ function studySheet(t) {
 var SNC_FROM = {
   allen: "Forme tirée de l'atlas Allen Human Reference Atlas 3D 2020 (cerveau humain annoté à la main), ajustée à ce cerveau.",
   neudorfer: "Forme tirée de l'atlas de Neudorfer et collègues, 2020 (IRM de 990 sujets), ajustée à ce cerveau.",
-  cit168: "Place tirée de l'atlas CIT168 de Pauli et collègues, 2018 (IRM de 168 sujets), forme redessinée d'après ses dimensions publiées.",
+  cit168: "Forme tirée de l'atlas CIT168 de Pauli et collègues, 2018 (IRM de 168 sujets), ajustée à ce cerveau.",
+  hcp: "Trajet et largeur tirés de l'atlas HCP1065 de Yeh, 2022 (IRM de diffusion de 1065 sujets), ajustés à ce cerveau ; les stries sont dessinées.",
+  irm: "Forme tirée ou contrôlée sur l'IRM d'un cerveau entier à 7 T (Edlow et collègues, 2019), ajustée à ce cerveau.",
+  cervelet: "Surface du modèle ; limite avec la substance blanche tirée de l'IRM à 7 T d'Edlow et collègues, 2019. Les plis fins de la surface sont dessinés.",
   modele: "Forme du modèle, retouchée d'après le cours.",
   cours: "Forme redessinée d'après le cours, à sa place et avec ses rapports.",
 };
