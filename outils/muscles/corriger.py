@@ -29,7 +29,7 @@ class Piece:
     """un muscle à déformer (en x positif) : points de contrôle S = B V, déplacement W D"""
     def __init__(s, G, i, f, lisse=1.):
         s.i = i; s.f = f; s.V = G.brut[i]; s.F = G.m[i][2]; c = f.get('corrige', {}); A = np.linalg.norm(np.cross(s.V[s.F[:, 1]] - s.V[s.F[:, 0]], s.V[s.F[:, 2]] - s.V[s.F[:, 0]]), axis=1) / 2
-        s.pas = c.get('pas', float(np.clip(np.sqrt(A.sum()) / 14 * 1e3, 1.5, 6))) / 1e3; s.h = round(2.6 * s.pas * 1e3, 1) / 1e3; N = normales(s.V, s.F)
+        s.pas = c.get('pas', float(np.clip(np.sqrt(A.sum()) / 14 * 1e3, 1.5, 6))) / 1e3; s.h = round(c.get('portee', 2.6) * s.pas * 1e3, 1) / 1e3; N = normales(s.V, s.F)
         # points de contrôle : sommets, puis triangles recoupés tous les 2 mm
         t = np.where(A > 4e-6)[0]; k = np.minimum(np.ceil(A[t] / 4e-6).astype(int), 400); j = np.repeat(t, k); m = np.arange(len(j)) - np.repeat(np.cumsum(k) - k, k); r1 = np.sqrt((m + .5) / np.repeat(k, k)); r2 = m * .6180339887 % 1; b = np.stack([1 - r1, r1 * (1 - r2), r1 * r2], 1)
         w, n = souder(s.V); un = np.unique(w, return_index=True)[1]; un = un[np.isin(un, s.F) | True]; I = np.concatenate([np.arange(len(un)), np.repeat(np.arange(len(j)) + len(un), 3)]); J = np.concatenate([un, s.F[j].ravel()]); s.B = csr_matrix((np.concatenate([np.ones(len(un)), b.ravel()]), (I, J)), (len(un) + len(j), len(s.V)))

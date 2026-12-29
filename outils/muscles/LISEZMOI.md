@@ -12,6 +12,8 @@ python outils/muscles/decrire.py DOSSIER "Humerus"                              
 python outils/muscles/audit.py DOSSIER --region jambe-pied [--muscle Soleus] [--cote l] [--tout] [--sans]    # --sans : avant correction
 python outils/muscles/corriger.py DOSSIER jambe-pied [--muscle "Soleus;Plantaris"]                           # écrit data/muscles.json
 python outils/muscles/voir.py DOSSIER --montre "Soleus muscle;Fibula;Tibia" --vues av,ar,g --coupe 300 --nom essai    # avant | après
+python outils/muscles/deplaces.py DOSSIER            # deplaces.json : muscles déplacés de plus de 1 mm
+python outils/muscles/voisins.py DOSSIER --md outils/muscles/voisins.md    # nerfs et vaisseaux gênés ou libérés
 node outils/precalcul.mjs && node outils/versions.mjs                                                        # à la fin, une seule fois
 ```
 
@@ -82,7 +84,7 @@ Directions : `ant` `post` `sup` `inf` `lat` `med`, sommes (`ant+med`) ou `[x, y,
 
 ## Correction
 
-`corrige` règle le correcteur, sans toucher à la mesure : `lisse` (1 ; plus grand = plus raide), `cede` (1 ; 0 = ne cède pas à ses voisins, 3 = cède
+`corrige` règle le correcteur, sans toucher à la mesure : `lisse` (1 ; plus grand = plus raide), `portee` (2.6 ; portée d'un nœud, en nombre de `pas` ; 5 à 6 pour un déplacement de plusieurs centimètres, sinon la surface plisse), `cede` (1 ; 0 = ne cède pas à ses voisins, 3 = cède
 beaucoup), `libre` (voisins que le calcul ignore), `pas` (mm entre nœuds), `ordres` :
 
 - `{"t": "etire", "sur": "Humerus", "de": 0.27, "a": 0.36, "fixe": 0.7}` : la partie du muscle à 0,27 de l'os va à 0,36, ce qui est au-delà de 0,7 ne bouge pas ;
