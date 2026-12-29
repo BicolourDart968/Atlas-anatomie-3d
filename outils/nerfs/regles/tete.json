@@ -1693,7 +1693,8 @@
   ],
   "calibre_raison": "le nerf frontal puis supra-orbitaire s'effile jusqu'au front"
  },
- "Maxillary nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
+ "Maxillary nerve": {
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [
    {
     "a": "Trigeminal nerve (V)",
@@ -2003,10 +2004,17 @@
    }
   ],
   "calibre": [
-   2.4,
    2.2,
-   2.0,
-   1.9
+   2.2,
+   2.1,
+   2.1,
+   2,
+   2,
+   2,
+   1.8,
+   1.6,
+   1.3,
+   1.1
   ],
   "calibre_raison": "le foramen rond du modèle ne laisse que 2 mm (réel : 3 à 4 mm) ; le nerf s'effile après le foramen infra-orbitaire",
   "limites": {
