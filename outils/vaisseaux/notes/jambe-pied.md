@@ -1,56 +1,58 @@
 # jambe-pied : état au 28 décembre 2026 (43 vaisseaux, 43 fiches)
 
-Coordonnées en mm (x, y, z), côté gauche. « Regardé » = coupes du modèle d'origine ; **aucune image du résultat corrigé n'a encore été regardée**.
+Coordonnées en mm (x, y, z), x > 0 des deux côtés. Les deux côtés sont calculés, mesurés et regardés en image (genou av/ar/g/d, jambe entière,
+plante, dos du pied). « Regardé » veut dire : image du résultat corrigé.
 
-## Scores
-- Avant (`--formes --sans`, deux côtés, nerfs pas encore corrigés dans la géométrie) : 607/850 règles, 0/86 conforme (0/43 par côté). À refaire.
-- Après, gauche seule, 2 passes : 1010/1069 règles, 12/43 conformes, 59 écarts, aucune `limites`. Les règles propres comptent : pas comparable au « avant ».
-- **Droite : jamais calculée.** Os, muscles et vaisseaux sont symétriques à 2 mm près (sauf 5 mm au ligament collatéral tibial) ; les nerfs non : jusqu'à
-  16 mm (cutanés dorsaux du pied, fibulaire superficiel), 11 (sural), 5 (plantaire médial, saphène), 4 (tibial). Des `xyz_r` ou `seul` seront sans doute nécessaires.
+## Scores (mêmes fiches, celles d'aujourd'hui, avant et après)
+| côté | avant (`--sans`) | après | conformes |
+|---|---|---|---|
+| gauche | 705/1134 | 1092/1137 | 0/43 -> 20/43 |
+| droite | 715/1136 | 1082/1139 | 0/43 -> 19/43 |
 
-## Tient à l'audit (gauche)
-Ordre poplité et veine accolée (sauf 1 repère), tibiale antérieure par-dessus puis devant la membrane, tibiales postérieures dans la loge
-profonde et derrière la malléole, fibulaires hors de l'os, grande saphène sous-cutanée, crosse de la petite saphène, pédieuse, tarsienne latérale.
-Digitales réattribuées : dans le modèle les deux rameaux d'un espace vont au même orteil ; ils vont maintenant au bord latéral de l'orteil n et
-au bord médial de l'orteil n+1. Artères et veines dorsales n'ont que 8 morceaux : le bord médial du 5e orteil leur manque dans le modèle.
+Restent sans explication 42 écarts à gauche, 54 à droite. Bouts libres : 11 vaisseaux avant, aucun après.
 
-## Défauts restants
-- Veines tibiales antérieures : zigzag de 86° en (108, 342, -25). Les `passe` de y 366 à 335 se contredisent : en ôter, garder la veine médiale à l'artère.
-- Artère poplitée : coude 60° en (82, 506, -30). Hypothèse : le premier `passe` de l'articulaire supéro-latérale (84, 504, -30.4), trop près de sa naissance, tire
-  le tronc. Bout bas à 1,6 mm de l'axe du tronc tibio-fibulaire. Veine poplitée : un repère à 4,4 mm.
-- Articulaires supéro-latérale : 1 point à 0,6 mm dans le fémur ; inféro-latérale : coude 81° en (112, 445, -50) ; inféro-médiale : 5 points à 1,8 mm
-  dans le tendon du semi-membraneux et 1 dans le tibia, coude 55° en (37, 418, -40) : ce tendon touche l'os, pas de place entre les deux.
-- Supéro-médiale : bout libre en (55, 463, 4) ; raccord à 1,9 mm en (62, 450, 12) ; 84 % sous le fascia au lieu de 85.
-- Anastomose patellaire : flottait 5 à 10 mm devant le fascia. Coude 121° en (73, 426, 7) ; bout libre en (95, 422, 9), l'anneau est une boucle et la
-  soudure de (98, 421, 10) n'est pas tenue ; raccords de 0,7 et 1,7 mm vers (59, 462, 8) et (113, 482, 1).
-- Veines géniculaires : 18/221 points dans des muscles (plantaire 4,1 mm, droit fémoral, court biceps), 79 % sous le fascia au lieu de 85, coude 99° en
-  (106, 409, -7), 4 repères supéro-médiaux manqués de 3,3 à 4,6 mm (tendon du grand adducteur et poplitée se gênent).
-- Arcades plantaires, artère et veine : 5 et 4 points dans les 3e, 4e et 5e métatarsiens (1,1 mm au plus), coudes 52° en (91, 41, 22) et 51° en (72, 32, 15). Couloir
-  entre l'adducteur et les métatarsiens : 1 à 3 mm vers (103, 34, 14) et (100, 39, 21).
-- Plantaire latérale : 5 points à 1,3 mm dans le carré plantaire (muscles jointifs). Plantaires médiales, veines : 2 points à 1,5 mm dans l'abducteur de l'hallux.
-- Petite saphène, rameaux calcanéens fibulaires, dorsale du 5e orteil : frôlent le nerf sural (-0,3, -0,7, 0,3 mm ; règle `loin` à 0,4).
-- Métatarsiennes dorsales, veines : 5/122 points dans rétinaculum fibulaire et tendon extenseur. Arc veineux dorsal : 2 points à 1,5 mm dans le même rétinaculum.
-- Proper plantar digital : coude 84° en (105, 19, 124), une pointe du 2e orteil. Pointes dorsales et plantaires trop proches en (98, 15, 130) et (148, 11, 94).
-- Raccords : tronc tibio-fibulaire / fibulaire 1,1 mm ; rameau perforant de la fibulaire (95, 177, -41) 1,0 ; perforante plantaire (101, 26, 6) 1,8 ;
-  rayons un peu trop gros aux bifurcations du pied (0,8 contre 0,7) et en (62, 40, -31).
-- Croisements au pied : intercapitulaires en (115, 32, 57) et (105, 26, 9) ; métatarsiennes plantaires en (103, 27, 5).
-- Écarts d'un point : cunéiforme latéral (arquée), 3e et 4e métatarsiens, phalanges du 3e orteil ; branche du nerf plantaire médial (veines digitales).
+## Corrigé dans cette session
+- Côté droit calculé pour la première fois. Il suit les mêmes fiches, avec des tracés de départ propres (`depart_r`) là où les nerfs diffèrent.
+- Veines tibiales antérieures : plus de zigzag. Artère poplitée : le coude en (82, 506, -30) a disparu avec le nouveau départ de la supéro-latérale.
+- Articulaires supéro-latérale, inféro-latérale, inféro-médiale et supéro-médiale : tracé posé à la main puis relâché contre os, muscles et nerfs.
+- Cercle de la rotule fermé (il restait ouvert de 4 mm) ; veines géniculaires raccordées entre elles.
+- Arcades plantaires, artère et veine : sorties des métatarsiens. Les métatarsiennes plantaires, qui dépassaient l'arcade, y naissent maintenant.
+- Digitales plantaires et dorsales du 2e et du 3e orteil : elles changeaient de bord ou se croisaient ; chacune suit son bord.
+- Veines métatarsiennes dorsales : sans vagues ; les cinq intercapitulaires hautes sont rattachées à elles.
 
-## Essais ratés
-- Calibre donné à un vaisseau en morceaux séparés : tous sauf un ont f = 0,5, donc le calibre du milieu. Laisser le calibre du modèle.
-- Supéro-médiale avec la poplitée en première origine : le correcteur prend le rameau né de la fémorale et le déplace de 64 mm. Fémorale d'abord, poplitée ensuite.
-- Demander un bord médial du 5e orteil aux digitales dorsales : prend la branche latérale et étire les métatarsiennes de 42 mm.
-- Arcade plantaire en y 37 à 41 pour z 13 à 17 : dans les métatarsiens de 3 mm.
-- Attribuer un bout précis : `origine` avec `a` (os proche) et `pres` ; chaque bout ne sert qu'une fois, dans l'ordre de la liste.
+## Restent, et pourquoi
+- Artère inféro-médiale : 2 points (3 à droite) à 1,5 mm dans gracile et semi-membraneux. Ces tendons touchent le tibia. Un trajet relâché coupe
+  encore de 1,3 à 1,7 mm ; plus bas, il entre dans le gastrocnémien. En `limites`.
+- Artère supéro-médiale : un repère manqué de 3,2 mm à gauche, trois de 3,2 à 4,6 à droite, où elle ondule un peu au-dessus du condyle ; à droite 72 %
+  sous le fascia au lieu de 85. Raccords à l'anastomose à 2 mm des axes : bouts épais sur un vaisseau fin, non visible à l'échelle regardée.
+- Veines géniculaires : 12 et 16 points dans des muscles (court biceps 3,3 mm), 4 et 9 repères manqués de 3 à 5 mm, 77 et 66 % sous le fascia. C'est le
+  vaisseau le moins bon de la région : l'artère du même nom occupe la place, et le vaste latéral à droite.
+- Veine poplitée : un repère à 4,4 mm, des deux côtés. Petite saphène et rameaux calcanéens fibulaires : frôlent le nerf sural (1,2 mm au plus).
+- Plantaire latérale : 4 points à 1,5 mm dans le carré plantaire, muscles jointifs. Abducteur de l'hallux et veines plantaires médiales : de même.
+- Arcades plantaires : la règle `pli` compte encore 53° ; c'est la courbure de l'arcade, régulière en image.
+- Raccord poplitée / tronc tibio-fibulaire : 0,9 mm à gauche, 1,8 à droite ; tronc / fibulaire 1,0.
+- Croisements de 2 à 4 points : intercapitulaires et métatarsiennes plantaires vers (105, 26, 10) ; supéro-latérale et veine poplitée (83, 506, -31).
+- Os : un point à 0,2 mm au plus (fémur, cunéiforme latéral, phalange du 3e orteil).
+- `origine` des veines géniculaires et, à droite, du cercle de la rotule : en `limites`. Le bout est bien posé ; fondu dans sa propre ligne, l'audit ne
+  le compte plus comme un bout et mesure le suivant.
+
+## Autres régions
+- Refaire `bassin-cuisse` déplace la fémorale et change 1 ou 2 règles ici (raccords de la supéro-médiale) : calculer `bassin-cuisse`, puis `jambe-pied`.
+- Aucun croisement avec un vaisseau d'une autre région.
+
+## À savoir pour la suite
+- `depart` : garder les deux extrémités du tube **d'origine** (celles du modèle). Sinon les vaisseaux qui y sont attachés se détachent : essai sur les
+  veines d'orteil, 6 intercapitulaires dans le vide et une veine tirée de 30 mm.
+- Une veine métatarsienne redressée demande de reposer ses intercapitulaires (`origine` avec `pres`).
+- Calibre donné à un vaisseau en morceaux séparés : tous prennent le calibre du milieu. Laisser celui du modèle.
+- Digitales dorsales : il manque dans le modèle le bord médial du 5e orteil ; le demander étire les métatarsiennes de 42 mm.
 
 ## Défauts d'outil
-- `passe` ne tire que le nœud le plus proche, sans choisir le morceau ; hors du composant de l'origine, `soi` vaut 0,5 partout.
-- Une boucle dans un même vaisseau (anastomose patellaire) n'est soudée qu'en arbre : le dernier contact s'ouvre.
-- Un `passe` proche d'une naissance semble déformer le tronc (attache réciproque) ; non prouvé.
+- `passe` tire le nœud le plus proche, sans choisir la branche. Cas : le repère de l'anneau rotulien en (96.5, 417.5, 8.5) était tenu par un bout libre
+  à 4 mm de l'autre ; il a fallu l'écrire en `origine` avec `par`.
+- `audit.py`, règle `origine` avec `par` : un bout soudé à sa propre ligne n'est plus dans `L.bouts` ; faux écart de 20 à 48 mm.
+- Une boucle dans un même vaisseau n'est soudée qu'en arbre.
 
 ## Noms douteux
-- « Middle genicular artery » : ses rameaux entrent dans les deux chefs du gastrocnémien ; ce sont des artères surales. Fiche écrite ainsi, nom gardé.
+- « Middle genicular artery » : ses rameaux entrent dans les deux chefs du gastrocnémien ; ce sont des artères surales. Nom gardé.
 - « Superior medial genicular artery » contient l'artère descendante du genou, née de la fémorale en (63, 562, -10), dans le vaste médial.
-
-## Suite
-Regarder les images (av, ar, pied dessus et dessous), corriger la gauche dans l'ordre ci-dessus, puis calculer et regarder la droite.
