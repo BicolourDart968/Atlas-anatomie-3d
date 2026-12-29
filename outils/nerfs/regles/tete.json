@@ -356,7 +356,8 @@
    }
   ]
  },
- "Oculomotor nerve (III)": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
+ "Oculomotor nerve (III)": {
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [
    {
     "a": "Nucleus of oculomotor nerve",
@@ -580,7 +581,7 @@
        "xyz": [
         0,
         0,
-        27
+        25
        ]
       },
       "vers": "post"
@@ -865,7 +866,21 @@
   ],
   "detache": [
    "Maxillary nerve"
-  ]
+  ],
+  "calibre": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1.7,
+   1.6,
+   1.4,
+   1.3,
+   1.2
+  ],
+  "calibre_raison": "la branche supérieure, mesurée après la fissure orbitaire, est plus fine que le tronc"
  },
  "Trochlear nerve (IV)": {
   "fin": [
