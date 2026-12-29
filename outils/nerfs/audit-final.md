@@ -2,7 +2,7 @@
 
 29 décembre 2026, qualité Détaillée. Remplace l'audit du recalcul fait dans le cloud (`git show 0d1994e:outils/nerfs/audit-final.md`).
 
-**4773 règles tenues sur 5345 ; 51 échecs expliqués par une limite du modèle, 521 non expliqués.** Un échec n'est pas toujours une erreur visible :
+**4775 règles tenues sur 5345 ; 51 échecs expliqués par une limite du modèle, 519 non expliqués.** Un échec n'est pas toujours une erreur visible :
 la relecture indépendante estime qu'environ 210 sont négligeables (moins de 1,5 mm dans un voisin, point manqué de moins de 3 mm). À l'inverse, une règle
 tenue ne prouve pas que le trajet est juste : le nerf radial était du mauvais côté du musculo-cutané sans que l'audit le voie, parce que les règles l'imposaient.
 
@@ -13,20 +13,20 @@ Le nerf vague est calé sur la veine jugulaire interne corrigée de la branche `
 | Région | Côté | Règles tenues | Nerfs conformes | Échecs expliqués | Échecs sans explication |
 |---|---|---|---|---|---|
 | `tete` | gauche | 389/441 | 7/25 | 10 | 42 |
-| `tete` | droite | 380/443 | 7/25 | 10 | 53 |
+| `tete` | droite | 379/443 | 7/25 | 10 | 54 |
 | `cou-tronc` | gauche | 220/262 | 6/15 | 7 | 35 |
 | `cou-tronc` | droite | 229/279 | 3/15 | 7 | 43 |
 | `cou-tronc-ganglions` | gauche | 25/25 | 1/1 | 0 | 0 |
 | `cou-tronc-ganglions` | droite | 25/25 | 1/1 | 0 | 0 |
 | `ms-haut` | gauche | 500/559 | 11/33 | 3 | 56 |
 | `ms-haut` | droite | 499/559 | 9/33 | 3 | 57 |
-| `ms-bas` | gauche | 459/474 | 16/22 | 4 | 11 |
+| `ms-bas` | gauche | 458/474 | 15/22 | 4 | 12 |
 | `ms-bas` | droite | 447/474 | 12/22 | 4 | 23 |
 | `mi-haut` | gauche | 442/509 | 6/28 | 1 | 66 |
 | `mi-haut` | droite | 434/509 | 5/28 | 1 | 74 |
-| `mi-bas` | gauche | 367/393 | 9/19 | 0 | 26 |
-| `mi-bas` | droite | 357/393 | 5/19 | 1 | 35 |
-| **Total** | | 4773/5345 | 98/286 | 51 | 521 |
+| `mi-bas` | gauche | 369/393 | 9/19 | 0 | 24 |
+| `mi-bas` | droite | 359/393 | 6/19 | 1 | 33 |
+| **Total** | | 4775/5345 | 98/286 | 51 | 519 |
 
 ## Échecs, par nerf
 
@@ -42,7 +42,7 @@ Le nerf vague est calé sur la veine jugulaire interne corrigée de la branche `
 - **Maxillary nerve** (gauche) : `vaisseau` n'entre dans aucun vaisseau — 1/39 points ; Angular vein.l (1) ; *(limite)* `pli` sans coude ni zigzag — coude de 53° en (29, 1566, 70), sinuosité 0.63 ; `calibre` épaisseur demandée (± 15 %) — 1.7 à 2.8 mm, voulu [2.4, 2.2, 2.0, 1.9] ; `passe` traverse le foramen rond — 1.8 mm ; `cote` descend sous le releveur de la lèvre supérieure — 60 % (il faut 70), mm de -1.8 à 0.7, n=5 ; `passe` ses rameaux labiaux partent du bouquet infra-orbitaire — aucun point dans la fenêtre
 - **Meningeal branch of maxillary nerve** (gauche) : *(limite)* `pli` sans coude ni zigzag — coude de 67° en (74, 1647, -7), sinuosité 0.74 ; `longe` accompagne l'artère temporale superficielle — 88 % (il faut 90), mm de 0.3 à 24.4, n=9
 - **Posterior division of mandibular nerve** (gauche) : `os` n'entre dans aucun os — 1/10 points ; Mandible (1, 0.2 mm)
-- **Inferior alveolar nerve** (gauche) : *(limite)* `pli` sans coude ni zigzag — coude de 105° en (20, 1507, 59), sinuosité 0.54 ; `calibre` épaisseur demandée (± 15 %) — 1.4 à 1.9 mm, voulu 1.9
+- **Inferior alveolar nerve** (gauche) : *(limite)* `pli` sans coude ni zigzag — coude de 71° en (2, 1502, 70), sinuosité 0.76 ; `calibre` épaisseur demandée (± 15 %) — 1.5 à 1.9 mm, voulu 1.9
 - **Mental nerve** (gauche) : `os` n'entre dans aucun os — 1/15 points ; Lower second premolar.l (1, 0.1 mm) ; `vaisseau` n'entre dans aucun vaisseau — 1/15 points ; Inferior labial veins.l (1) ; `pli` sans coude ni zigzag — coude de 52° en (22, 1513, 69), sinuosité 0.64
 - **Chorda tympani** (gauche) : `pli` sans coude ni zigzag — coude de 55° en (26, 1565, 7), sinuosité 0.79
 - **Abducens nerve (VI)** (gauche) : `os` n'entre dans aucun os — 2/21 points ; Occipital bone (2, 0.3 mm) ; `vaisseau` n'entre dans aucun vaisseau — 2/21 points ; Inferior petrosal sinus.l (1), Anterior inferior cerebellar artery.l (1)
@@ -61,7 +61,7 @@ Le nerf vague est calé sur la veine jugulaire interne corrigée de la branche `
 - **Maxillary nerve** (droite) : `vaisseau` n'entre dans aucun vaisseau — 1/39 points ; Angular vein.r (1) ; *(limite)* `pli` sans coude ni zigzag — coude de 78° en (-29, 1566, 71), sinuosité 0.62 ; `calibre` épaisseur demandée (± 15 %) — 1.7 à 2.8 mm, voulu [2.4, 2.2, 2.0, 1.9] ; `cote` descend sous le releveur de la lèvre supérieure — 50 % (il faut 70), mm de -1.9 à 0.6, n=4 ; `passe` ses rameaux labiaux partent du bouquet infra-orbitaire — aucun point dans la fenêtre
 - **Meningeal branch of maxillary nerve** (droite) : `continu` d'un seul tenant, chaque morceau attaché — 2 morceau(x), 1 sans attache ; *(limite)* `pli` sans coude ni zigzag — coude de 53° en (-39, 1559, 7), sinuosité 0.74 ; `cote` contourne le col de la mandibule en arrière et en dedans — 60 % (il faut 70), mm de -0.8 à 3.8, n=5 ; `longe` accompagne l'artère temporale superficielle — 88 % (il faut 90), mm de 1.0 à 23.3, n=9
 - **Posterior division of mandibular nerve** (droite) : `os` n'entre dans aucun os — 1/10 points ; Mandible (1, 0.6 mm) ; `cote` en dehors du ligament sphéno-mandibulaire — 50 % (il faut 60), mm de -0.0 à 1.0, n=4
-- **Inferior alveolar nerve** (droite) : *(limite)* `pli` sans coude ni zigzag — coude de 109° en (-21, 1507, 59), sinuosité 0.56 ; `calibre` épaisseur demandée (± 15 %) — 1.4 à 1.9 mm, voulu 1.9 ; `passe` canal mandibulaire : dans la branche — 1.5 mm
+- **Inferior alveolar nerve** (droite) : `vaisseau` n'entre dans aucun vaisseau — 1/78 points ; Inferior labial artery.r (1) ; *(limite)* `pli` sans coude ni zigzag — coude de 67° en (-3, 1502, 70), sinuosité 0.75 ; `calibre` épaisseur demandée (± 15 %) — 1.4 à 1.9 mm, voulu 1.9 ; `cote` sous les racines des molaires — 85 % (il faut 90), mm de 1.2 à 9.5, n=7
 - **Mental nerve** (droite) : `os` n'entre dans aucun os — 1/15 points ; Lower second premolar.r (1, 0.2 mm) ; `vaisseau` n'entre dans aucun vaisseau — 1/15 points ; Inferior labial veins.r (1) ; `pli` sans coude ni zigzag — coude de 61° en (-22, 1513, 70), sinuosité 0.63
 - **Nerve to mylohyoid muscle** (droite) : `os` n'entre dans aucun os — 1/21 points ; Mandible (1, 0.0 mm) ; `cote` en dedans de la mandibule — 85 % (il faut 90), mm de 0.0 à 1.9, n=7 ; `cote` au-dessus et en dedans de la glande submandibulaire — 33 % (il faut 70), mm de -1.8 à 0.8, n=3
 - **Chorda tympani** (droite) : `pli` sans coude ni zigzag — coude de 56° en (-26, 1565, 7), sinuosité 0.79 ; `cote` en dedans et en arrière de l'artère méningée moyenne et de l'épine du sphénoïde — 50 % (il faut 60), mm de 2.4 à 5.8, n=4
@@ -112,7 +112,7 @@ Le nerf vague est calé sur la veine jugulaire interne corrigée de la branche `
 - **Medial brachial cutaneous nerve** (gauche) : `nerf` ne se confond avec aucun autre nerf — 2/42 points ; Ulnar nerve.l (1), Medial antebrachial cutaneous nerve.l (1) ; `cote` en dedans de la veine axillaire (entre l'artère et la veine, c'est la place du cutané médial de l'avant-bras) — 20 % (il faut 90), mm de 2.1 à 2.4, n=5
 - **Posterior antebrachial cutaneous nerve** (gauche) : `muscle` ne traverse aucun muscle non déclaré — 3/55 points ; Extensor carpi radialis longus.l (3, 1.6 mm) ; `cote` derrière le septum intermusculaire latéral — 66 % (il faut 90), mm de 1.0 à 3.8, n=6
 - **Muscular branches of radial nerve** (gauche) : `pli` sans coude ni zigzag — coude de 61° en (246, 1125, -49), sinuosité 0.79
-- **Lateral cord of brachial plexus** (gauche) : `suite` se prolonge par : Musculocutaneous nerve — écart 0.5 mm, diamètres 4.0 et 2.6 mm ; `cote` se divise sur le côté latéral de l'artère — 33 % (il faut 90), mm de -0.5 à 1.1, n=3
+- **Lateral cord of brachial plexus** (gauche) : `suite` se prolonge par : Musculocutaneous nerve — écart 2.0 mm, diamètres 3.8 et 2.6 mm ; `cote` se divise sur le côté latéral de l'artère — 0 % (il faut 90), mm de 1.0 à 1.7, n=3
 - **Posterior cord of brachial plexus** (gauche) : `cote` longe l'artère axillaire par l'arrière — 66 % (il faut 90), mm de 1.3 à 7.8, n=3
 - **Anterior division of middle trunk of brachial plexus** (gauche) : `muscle` ne traverse aucun muscle non déclaré — 2/9 points ; Omohyoid muscle.l (2, 1.4 mm)
 - **Middle trunk of brachial plexus** (gauche) : `muscle` ne traverse aucun muscle non déclaré — 2/9 points ; Omohyoid muscle.l (2, 1.4 mm)
@@ -134,7 +134,7 @@ Le nerf vague est calé sur la veine jugulaire interne corrigée de la branche `
 - **Medial brachial cutaneous nerve** (droite) : `nerf` ne se confond avec aucun autre nerf — 2/42 points ; Ulnar nerve.r (1), Medial antebrachial cutaneous nerve.r (1) ; `cote` en dedans de la veine axillaire (entre l'artère et la veine, c'est la place du cutané médial de l'avant-bras) — 20 % (il faut 90), mm de 2.2 à 2.7, n=5
 - **Posterior antebrachial cutaneous nerve** (droite) : `os` n'entre dans aucun os — 3/59 points ; Humerus.r (3, 1.0 mm) ; `muscle` ne traverse aucun muscle non déclaré — 6/59 points ; Extensor carpi radialis longus.r (4, 1.5 mm), Extensor carpi radialis brevis.r (2, 1.2 mm) ; `cote` à la face postéro-latérale du coude — 85 % (il faut 90), mm de -1.5 à 8.9, n=7
 - **Muscular branches of radial nerve** (droite) : `pli` sans coude ni zigzag — coude de 63° en (-245, 1125, -50), sinuosité 0.78
-- **Lateral cord of brachial plexus** (droite) : `suite` se prolonge par : Musculocutaneous nerve — écart 1.0 mm, diamètres 3.7 et 2.5 mm ; `cote` se divise sur le côté latéral de l'artère — 75 % (il faut 90), mm de -0.5 à 2.4, n=4
+- **Lateral cord of brachial plexus** (droite) : `suite` se prolonge par : Musculocutaneous nerve — écart 1.7 mm, diamètres 3.9 et 2.5 mm ; `cote` se divise sur le côté latéral de l'artère — 33 % (il faut 90), mm de 1.4 à 2.1, n=3
 - **Anterior division of superior trunk of brachial plexus** (droite) : `cote` arrive derrière la clavicule — 75 % (il faut 90), mm de -1.9 à 5.0, n=4
 - **Anterior division of middle trunk of brachial plexus** (droite) : `muscle` ne traverse aucun muscle non déclaré — 2/9 points ; Serratus anterior muscle.r (1, 1.9 mm), Omohyoid muscle.r (1, 1.4 mm)
 - **Anterior division of inferior trunk of brachial plexus** (droite) : `cote` arrive derrière la clavicule — 66 % (il faut 90), mm de -0.7 à 1.5, n=3
@@ -160,6 +160,7 @@ Le nerf vague est calé sur la veine jugulaire interne corrigée de la branche `
 - **Superficial branch of ulnar nerve** (gauche) : `os` n'entre dans aucun os — 1/10 points ; Pisiform bone.l (1, 0.5 mm)
 - **Deep branch of ulnar nerve** (gauche) : `os` n'entre dans aucun os — 1/15 points ; Capitate bone.l (1, 0.1 mm) ; `vaisseau` n'entre dans aucun vaisseau — 2/15 points ; Superficial venous palmar arch.l (2) ; *(limite)* `pli` sans coude ni zigzag — coude de 61° en (249, 838, 34), sinuosité 0.72 ; `cote` naît au bord latéral du pisiforme — 50 % (il faut 90), mm de 0.8 à 2.6, n=2
 - **Common palmar digital branches of ulnar nerve** (gauche) : *(limite)* `calibre` épaisseur demandée (± 15 %) — 1.6 à 2.4 mm, voulu 1.7
+- **Medial antebrachial cutaneous nerve** (gauche) : `nerf` ne se confond avec aucun autre nerf — 2/60 points ; Medial cord of brachial plexus.l (2)
 - **Anterior interosseous nerve of forearm** (droite) : `muscle` ne traverse aucun muscle non déclaré — 4/35 points ; Flexor digitorum profundus.r (2, 2.0 mm), Deep head of pronator teres.r (2, 2.2 mm) ; `nerf` ne se confond avec aucun autre nerf — 3/35 points ; Median nerve.r (3) ; *(limite)* `longe` accompagne l'artère interosseuse antérieure — 82 % (il faut 90), mm de 0.7 à 6.9, n=17
 - **Posterior interosseous nerve of forearm** (droite) : *(limite)* `longe` avec l'artère interosseuse postérieure — 69 % (il faut 90), mm de 3.5 à 8.9, n=23
 - **Superficial branch of radial nerve** (droite) : `vaisseau` n'entre dans aucun vaisseau — 1/98 points ; Radial recurrent artery.r (1)
@@ -223,19 +224,19 @@ Le nerf vague est calé sur la veine jugulaire interne corrigée de la branche `
 ### `mi-bas`
 
 - **Tibial nerve** (gauche) : `cote` au bas de la fosse, passé au côté médial de l'artère poplitée, en arrière d'elle — 66 % (il faut 90), mm de -2.2 à 1.2, n=3 ; `passe` en avant du soléaire, en arrière de l'artère tibiale postérieure — 5.0 mm ; `passe` passe sous l'arcade du soléaire, entre elle et les vaisseaux — 3.7 mm ; `sous` sous le rétinaculum des fléchisseurs — 66 % (il faut 90), mm de 7.0 à 11.0, n=3
-- **Dorsal digital branches of deep fibular nerve** (gauche) : `pli` sans coude ni zigzag — coude de 172° en (93, 16, 119), sinuosité 0.14 ; `cote` jusqu'au bord latéral de la phalange distale de l'hallux — 87 % (il faut 90), mm de 3.1 à 5.9, n=8
+- **Dorsal digital branches of deep fibular nerve** (gauche) : `cote` rameau du bord latéral de l'hallux — aucun point dans la fenêtre (n=0)
 - **Superficial fibular nerve** (gauche) : `sur` en surface du rétinaculum des extenseurs — 80 % (il faut 90), mm de 3.0 à 7.0, n=5
 - **Medial dorsal cutaneous nerve of foot** (gauche) : `passe` en surface du rétinaculum des extenseurs — 3.9 mm ; `passe` sur le dos du premier métatarsien — 3.1 mm
 - **Intermediate dorsal cutaneous nerve of foot** (gauche) : `muscle` ne traverse aucun muscle non déclaré — 2/44 points ; Inferior fibular retinaculum.l (2, 1.0 mm) ; `hors` sous-cutané sur le dos du pied — 92 % (il faut 97), mm de -2.4 à 3.8, n=14 ; `sur` en surface du rétinaculum des extenseurs — 69 % (il faut 90), mm de 3.0 à 13.0, n=13
 - **Dorsal digital branches of superficial fibular nerve** (gauche) : `hors` sous-cutané sur le dos du pied — 95 % (il faut 97), mm de -1.8 à 2.5, n=20 ; `cote` bord médial du quatrième orteil — 66 % (il faut 90), mm de 5.1 à 6.4, n=3 ; `cote` bord latéral du quatrième orteil — 88 % (il faut 90), mm de 0.7 à 5.0, n=9
 - **Medial plantar nerve** (gauche) : `muscle` ne traverse aucun muscle non déclaré — 2/27 points ; Flexor hallucis longus.l (2, 1.3 mm) ; `pli` sans coude ni zigzag — coude de 47° en (71, 40, -4), sinuosité 0.77 ; `calibre` épaisseur demandée (± 15 %) — 2.1 à 2.6 mm, voulu 2.6 ; `cote` contourne le calcanéus par son côté médial, sous le sustentaculum tali — 60 % (il faut 90), mm de -0.7 à 3.3, n=5 ; `hors` ne traverse pas les fléchisseurs de l'hallux — 95 % (il faut 97), mm de -1.1 à 7.1, n=21 ; `cote` latéral à l'artère plantaire médiale — 75 % (il faut 90), mm de 1.2 à 8.7, n=8
 - **Lateral plantar nerve** (gauche) : `hors` en surface du tendon du long fléchisseur des orteils — 96 % (il faut 97), mm de -1.3 à 4.4, n=25
-- **Common plantar digital branches of lateral plantar nerve** (gauche) : `origine` naît de : Lateral plantar nerve — bout à 5.2 mm de la limite ; `pli` sans coude ni zigzag — coude de 132° en (98, 26, 10), sinuosité 0.32 ; `passe` rameau du troisième espace : vers l'avant — 3.0 mm
+- **Common plantar digital branches of lateral plantar nerve** (gauche) : `muscle` ne traverse aucun muscle non déclaré — 18/45 points ; Plantar aponeurosis.l (17, 2.9 mm), Transverse head of adductor hallucis.l (1, 1.0 mm) ; `sous` rameau commun du quatrième espace sous l'aponévrose plantaire — 43 % (il faut 90), mm de 0.0 à 5.0, n=30
 - **Proper plantar digital branches of medial plantar nerve** (gauche) : `vaisseau` n'entre dans aucun vaisseau — 1/69 points ; Plantar digital veins.l (1)
 - **Tibial nerve** (droite) : `nerf` ne se confond avec aucun autre nerf — 2/57 points ; Medial sural cutaneous nerve.r (2) ; `passe` débouche sous le soléaire, en arrière de l'artère — 4.1 mm ; `passe` passe sous l'arcade du soléaire, entre elle et les vaisseaux — 3.5 mm
 - **Common fibular nerve** (droite) : `nerf` ne se confond avec aucun autre nerf — 6/39 points ; Medial sural cutaneous nerve.r (4), Tibial nerve.r (2)
 - **Deep fibular nerve** (droite) : `nerf` ne se confond avec aucun autre nerf — 2/93 points ; Superficial fibular nerve.r (2) ; `sous` passe d'abord sous le long fibulaire — 33 % (il faut 60), mm de 0.0 à 1.0, n=3 ; `passe` sur le premier métatarsien, en surface du premier interosseux dorsal — 2.2 mm
-- **Dorsal digital branches of deep fibular nerve** (droite) : `pli` sans coude ni zigzag — coude de 52° en (-83, 28, 91), sinuosité 0.84 ; `cote` jusqu'au bord latéral de la phalange distale de l'hallux — 87 % (il faut 90), mm de 2.0 à 6.8, n=8
+- **Dorsal digital branches of deep fibular nerve** (droite) : `cote` rameau du bord latéral de l'hallux — aucun point dans la fenêtre (n=0)
 - **Superficial fibular nerve** (droite) : `sur` en surface du rétinaculum des extenseurs — 83 % (il faut 90), mm de 2.0 à 3.0, n=6
 - **Intermediate dorsal cutaneous nerve of foot** (droite) : `muscle` ne traverse aucun muscle non déclaré — 2/47 points ; Tendon of extensor digitorum longus.r (2, 1.6 mm) ; `vaisseau` n'entre dans aucun vaisseau — 1/47 points ; Dorsal metatarsal arteries.r (1) ; `pli` sans coude ni zigzag — coude de 66° en (-112, 42, 5), sinuosité 0.79 ; `hors` sous-cutané sur le dos du pied — 92 % (il faut 97), mm de -1.9 à 3.1, n=14 ; `sur` en surface du rétinaculum des extenseurs — 69 % (il faut 90), mm de 1.0 à 9.0, n=13 ; `passe` rameau médial : sur le dos latéral du pied, vers le troisième espace — 3.7 mm ; `passe` rameau latéral : vers le quatrième espace — 3.1 mm ; `hors` ne traverse ni le court extenseur des orteils ni les tendons — 95 % (il faut 97), mm de -1.6 à 9.9, n=47 ; `sur` en surface du court extenseur des orteils, sur le dos latéral du pied — 80 % (il faut 90), mm de 1.0 à 3.0, n=10
 - **Dorsal digital branches of superficial fibular nerve** (droite) : `hors` sous-cutané sur le dos du pied — 95 % (il faut 97), mm de -5.0 à 2.7, n=22 ; `cote` bord latéral du quatrième orteil — 88 % (il faut 90), mm de 0.7 à 5.8, n=9
@@ -244,5 +245,4 @@ Le nerf vague est calé sur la veine jugulaire interne corrigée de la branche `
 - **Medial plantar nerve** (droite) : `muscle` ne traverse aucun muscle non déclaré — 3/27 points ; Lateral head of flexor hallucis brevis.r (2, 1.8 mm), Flexor hallucis longus.r (1, 2.0 mm) ; `pli` sans coude ni zigzag — coude de 57° en (-67, 38, 1), sinuosité 0.82 ; `hors` ne traverse pas les fléchisseurs de l'hallux — 95 % (il faut 97), mm de -2.0 à 8.7, n=21 ; `entre` entre l'abducteur de l'hallux et le court fléchisseur des orteils — 66 % (il faut 80), mm de 0.3 à 7.1, n=6
 - **Lateral plantar nerve** (droite) : `vaisseau` n'entre dans aucun vaisseau — 1/26 points ; Posterior tibial artery.r (1) ; `hors` en surface du carré plantaire et du long fléchisseur de l'hallux — 96 % (il faut 97), mm de -1.2 à 6.8, n=26
 - **Common plantar digital branches of medial plantar nerve** (droite) : `sur` du côté plantaire des métatarsiens et des muscles profonds — 80 % (il faut 90), mm de 0.0 à 18.0, n=31 ; `cote` sur la face plantaire du ligament métatarsien transverse profond — 75 % (il faut 90), mm de -0.4 à 1.9, n=4
-- **Common plantar digital branches of lateral plantar nerve** (droite) : `passe` rameau du troisième espace : vers l'avant — 3.5 mm
 - **Proper plantar digital branches of medial plantar nerve** (droite) : `vaisseau` n'entre dans aucun vaisseau — 1/71 points ; Medial plantar veins.r (1) ; *(limite)* `pli` sans coude ni zigzag — coude de 81° en (-81, 5, 119), sinuosité 0.52
