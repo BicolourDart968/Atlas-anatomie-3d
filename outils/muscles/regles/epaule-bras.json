@@ -235,13 +235,14 @@
   "volume_src": "de mémoire : ordre de grandeur, resserré après relecture",
   "nom_src": "les parenthèses signalent une partie inconstante",
   "regles": [
-   {"t": "sur", "avec": "External abdominal oblique muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant de l'oblique externe"},
+   {"t": "sur", "avec": "External abdominal oblique muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant de l'oblique externe", "limite": "le bout naît derrière l'oblique dans le modèle ; le pousser davantage le replie en sabot, un coin reste donc dessous"},
    {"t": "sous", "avec": "Sternocostal head of pectoralis major muscle", "k": "ant", "ou": [["Humerus", 0.1, 0.34], {"pres": "Humerus", "d": 60}], "src": "Gray, de mémoire", "txt": "remonte derrière le chef sternocostal : fibres les plus basses, attache la plus haute et la plus profonde"},
    {"t": "sur", "avec": "Long head of biceps brachii", "k": "ant", "ou": [["Humerus", 0.12, 0.29], {"pres": "Humerus", "d": 25}], "src": "fiche", "txt": "comme tout le tendon du grand pectoral, passe en avant du tendon du long biceps"},
    {"t": "sur", "avec": "Short head of biceps brachii", "k": "ant", "ou": ["Humerus", 0.12, 0.34], "src": "Gray, de mémoire", "txt": "croise en avant le court biceps"},
    {"t": "cote", "avec": "Sternocostal head of pectoralis major muscle", "k": "inf", "axe": "lat", "ou": [{"dela": {"xyz": [130, 0, 0]}, "vers": "med"}], "src": "fiche", "txt": "longe le bord inférieur du chef sternocostal"}
   ],
-  "corrige": {"pas": 4, "ordres": [{"t": "pousse", "ou": [{"pres": "External abdominal oblique muscle", "d": 3}, {"dela": {"xyz": [100, 1255, 0]}, "vers": "inf"}], "mm": [1.5, 0, 4]}, {"t": "pousse", "ou": [{"pres": "Long head of biceps brachii", "d": 4}], "mm": [3, 0, 1.5]}, {"t": "pousse", "ou": [{"dela": {"xyz": [100, 1205, 0]}, "vers": "inf"}], "mm": [1.5, 0, 9]}]}
+  "corrige": {"pas": 4, "ordres": [{"t": "pousse", "ou": [{"pres": "Long head of biceps brachii", "d": 4}], "mm": [3, 0, 1.5]}, {"t": "champ", "ou": [{"dela": {"xyz": [100, 1245, 0]}, "vers": "inf"}], "pts": [[50, 1245, 120, 0.0, 0, 0.0], [110, 1245, 95, 0.0, 0, 0.0], [50, 1230, 120, 0.52, 0, 1.41], [110, 1230, 95, 0.52, 0, 1.41], [50, 1215, 120, 1.12, 0, 3.01], [110, 1215, 95, 1.12, 0, 3.01], [50, 1200, 120, 1.75, 0, 4.7], [110, 1200, 95, 1.75, 0, 4.7], [50, 1183, 120, 2.45, 0, 6.58], [110, 1183, 95, 2.45, 0, 6.58]]}], "lisse": 2},
+  "limites": {"muscle": "le bout naît derrière l'oblique dans le modèle ; le pousser davantage le replie en sabot, un coin reste donc dessous"}
  },
  "Pectoralis minor muscle": {
   "nom": {"fr": "Muscle petit pectoral", "la": "Musculus pectoralis minor"},
