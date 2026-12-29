@@ -399,7 +399,7 @@
     {"t": "passe", "d": 4, "par": {"xyz": [35.5, 1465, -14]}, "toutes": true, "poids": 12, "src": "A Gray", "txt": "ses racines supérieures traversent le scalène moyen"},
     {"t": "cote", "avec": ["Superior trunk of brachial plexus", "Middle trunk of brachial plexus"], "k": "post+med", "d": 40, "ou": [{"dela": {"xyz": [0, 1461, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 1424, 0]}, "vers": "sup"}], "toutes": true, "src": "A Gray", "txt": "descend derrière les troncs du plexus"},
     {"t": "cote", "avec": ["Axillary artery", "Left subclavian artery", "Right subclavian artery"], "k": "post+med", "d": 45, "ou": {"niv": "Axillary artery"}, "toutes": true, "poids": 5, "src": "A Gray", "txt": "passe derrière l'artère axillaire"},
-    {"t": "longe", "avec": "Serratus anterior", "d": 4, "ou": {"niv": "Serratus anterior", "m": 0}, "toutes": true, "min": 0.8, "src": "S p.306 / R p.23", "txt": "court sur le muscle dentelé antérieur"},
+    {"t": "longe", "avec": "Serratus anterior", "d": 1.6, "ou": {"niv": "Serratus anterior", "m": 0}, "toutes": true, "min": 0.85, "src": "S p.306 / R p.23", "txt": "court sur le muscle dentelé antérieur"},
     {"t": "cote", "avec": "Serratus anterior", "k": "lat", "d": 6, "ou": ["Humerus", 0.15, 0.7], "poids": 4, "toutes": true, "src": "S p.306", "txt": "à sa face superficielle, sur la paroi latérale du thorax"}
   ]
 },

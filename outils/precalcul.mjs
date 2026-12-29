@@ -25,8 +25,8 @@ export const SET = 105;
 const PAS = 1e-5, SETS = 9 * 9;
 
 // ---- Ce dont dépend la géométrie.
-const FICHIERS = ["calculs.js", "moteur.js", "outils/moteur.c", "ajouts.js", "data/index.json", "data/ajouts.json", "data/trajets.json", "data/hors-os.json", "data/nerfs.json", "data/muscles.json", "data/vaisseaux-detaille.json", "data/vaisseaux-fluide.json"];
-const FONCTIONS = ["bodyZone", "chunkSpec", "chunksMake", "chunkPlace", "chunkFinish", "addedMake", "addedBuild", "fasciaBuild", "buildProceduralFascias", "p3Join", "p2Open", "p1Done", "p1Apo", "p4All",
+const FICHIERS = ["calculs.js", "moteur.js", "outils/moteur.c", "ajouts.js", "data/index.json", "data/ajouts.json", "data/trajets.json", "data/hors-os.json", "data/nerfs.json", "data/tubes.json", "data/muscles.json", "data/vaisseaux-detaille.json", "data/vaisseaux-fluide.json"];
+const FONCTIONS = ["bodyZone", "chunkSpec", "chunksMake", "chunkPlace", "chunkFinish", "addedMake", "addedBuild", "fasciaBuild", "buildProceduralFascias", "p3Join", "tubesAll", "p2Open", "p1Done", "p1Apo", "p4All",
   "applyPhase1AnatomicalFixes", "applyPhase2FasciaFixes", "p8All", "fixPump", "fixRun", "partRefs", "tendonRounds", "coursesLoad",
   "applyTendonWeights", "loadFixMuscles", "p1Part", "CS"];
 // Et le texte de ces constantes, jusqu'à la fin de leur ligne (FIV : de leur accolade).
@@ -274,7 +274,7 @@ async function relever(chromium, qualite) {
           if (apres.slice(0, 3).some((x, k) => x.length !== avant[k].length || x.some((v, j) => v !== avant[k][j]))) throw new Error(`${s.id} : la couche ${couche} est corrigée, à ajouter à COUCHES et à READY (app.js)`);
           continue;
         }
-        tetes.push([s.id, s.i, couche, !!s.p2g, avant.map((x) => x.length), apres.map((x) => x.length)]);
+        tetes.push([s.id, s.i, couche, !!(s.p2g || s.tube), avant.map((x) => x.length), apres.map((x) => x.length)]);
         blobs.push(...avant, ...apres);
       }
       await fetch("/releve", { method: "POST", body: new Blob(blobs) });
