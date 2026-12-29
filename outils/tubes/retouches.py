@@ -10,8 +10,11 @@ from scipy.ndimage import gaussian_filter1d
 from scipy.interpolate import PchipInterpolator
 
 # rayon médian voulu (mm) : les faisceaux plus gros que leurs branches, les branches cutanées et pectorales nettement plus fines
-RAYONS = {'Superior trunk of brachial plexus': 2.6, 'Middle trunk of brachial plexus': 2.4, 'Inferior trunk of brachial plexus': 2.5,
-  'Ulnar nerve': 1.75, 'Medial antebrachial cutaneous nerve': .72, 'Medial brachial cutaneous nerve': .45, 'Lateral pectoral nerve': .65, 'Medial pectoral nerve': .55}
+RAYONS = {'Superior trunk of brachial plexus': 2.3, 'Middle trunk of brachial plexus': 2.15, 'Inferior trunk of brachial plexus': 2.6,
+  'Ulnar nerve': 1.75, 'Medial antebrachial cutaneous nerve': .72, 'Medial brachial cutaneous nerve': .45, 'Lateral pectoral nerve': .5, 'Medial pectoral nerve': .5}
+# rayon (mm) selon la hauteur y, du haut vers le bas ; proportions relevées sur des coupes réelles (Visible Human, un seul corps)
+PROFILS = {'Musculocutaneous nerve': ([1392, 1383, 1350, 1300, 1240, 1180, 1096], [1.4, 1.35, 1.15, 1, .9, .8, .72]),
+  'Lateral antebrachial cutaneous nerve': ([1096, 1000, 940, 900, 878], [.72, .62, .52, .42, .22]), 'Axillary nerve': ([1391, 1380, 1350], [1.15, 1.1, 1.05])}
 UNION = 275  # hauteur où le sural médial et la branche communicante forment le nerf sural : le milieu du mollet
 
 def lire(t, g): q = np.array(t, float).reshape(-1, 4); q[:, 0] *= g; return q
@@ -55,15 +58,24 @@ def cuisse(J, c, g):
 
 def plexus(J, c, g):
     """les faisceaux finissent là où leurs branches se séparent, sans bout qui dépasse"""
-    J['Lateral cord of brachial plexus.' + c] = [ecrire(souple([[105, 1402.7, -14.8, 1.5], [111, 1399.7, -14.7, 2.1], [114, 1398.2, -15.1, 2.2], [117, 1396.5, -15.1, 2.25], [122, 1392.7, -14.2, 2.25], [126, 1388.7, -13, 1.9]], 2), g)]
+    J['Lateral cord of brachial plexus.' + c] = [ecrire(souple([[105, 1402.7, -14.8, 1.5], [111, 1399.7, -15.1, 2.6], [114, 1398.2, -15.6, 2.65], [117, 1396.5, -15.6, 2.65], [122, 1392.7, -14.6, 2.6], [126, 1388.7, -13.2, 2.2]], 2), g)]
     for n in ('superior', 'middle'):  # leurs divisions antérieures finissent dans son axe
         n = f'Anterior division of {n} trunk of brachial plexus.{c}'; q = lire(J[n][0], g); q = q[np.argsort(q[:, 0])]; q = q[q[:, 0] < 101]
         J[n] = [ecrire(np.vstack([q[:-1], souple([q[-1], [106.5, 1402, -14.7, 1.7], [111, 1399.7, -14.7, 1.7], [114, 1398.2, -15.1, 1.4]], 2)]), g)]
-    J['Medial cord of brachial plexus.' + c] = [ecrire(souple([[98.3, 1402.3, -10.4, 1.4], [102, 1398.9, -9, 2], [107.5, 1394, -7.3, 2.2], [109, 1392.2, -7.3, 2.2], [113, 1387.5, -7.5, 2.3], [117, 1382.4, -7.8, 1.8]], 2), g),
+    J['Medial cord of brachial plexus.' + c] = [ecrire(souple([[98.3, 1402.3, -10.4, 1.4], [102, 1398.9, -9, 2.2], [107.5, 1394, -7.3, 2.5], [109, 1392.2, -7.3, 2.5], [113, 1387.5, -7.5, 2.5], [117, 1382.4, -7.8, 2]], 2), g),
       ecrire(souple([[114.2, 1386, -7.5, 1.45], [119, 1380.6, -7.4, 1.45], [126, 1374, -7.2, 1.45], [133, 1365.5, -7.3, 1.45], [138.5, 1358.6, -7.6, 1.45], [141.4, 1354.2, -7.9, 1.45], [143.3, 1349.3, -8.1, 1.4], [144.7, 1344.6, -8.4, 1.2]], 3), g)]
-    J['Posterior cord of brachial plexus.' + c] = [ecrire(souple([[103.3, 1400.6, -22.7, 1.9], [107.5, 1396.2, -21.6, 2.2], [111.5, 1391.8, -20.9, 2.4], [115, 1388, -20.8, 2.2], [116.6, 1386.2, -20.8, 1.7]], 2), g)]
+    J['Posterior cord of brachial plexus.' + c] = [ecrire(souple([[103.3, 1400.6, -22.7, 1.9], [107.5, 1396.2, -21.6, 2.4], [111.5, 1391.8, -20.9, 2.4], [115, 1388, -20.8, 2.35], [116.6, 1386.2, -20.8, 1.9]], 2), g)]
     for n, y, D in (('Radial nerve', 1381, [[112.5, 1390.7, -20.8, 1.9], [117, 1385.6, -20.8, 2.1]]), ('Axillary nerve', 1380, [[112.5, 1390.7, -20.9, 1.5], [118.6, 1386.2, -22.3, 1.5]]), ('Musculocutaneous nerve', 1378, [[122.4, 1392.3, -13.8, 1.5], [126.4, 1388.4, -14.1, 1.5], [130.6, 1383.8, -14.2, 1.45]]), ('Median nerve', 1378, [[122.4, 1392.2, -13.2, 1.5], [126.4, 1387.8, -11.3, 1.5], [129.6, 1383.2, -9.8, 1.5]])):
         k = max(range(len(J[n + '.' + c])), key=lambda k: long(J[n + '.' + c][k])); q = descend(lire(J[n + '.' + c][k], g)); q = q[q[:, 1] < y]; q[:, 3] = np.where((q[:, 1] > 1355) & (n[0] == 'M'), np.minimum(q[:, 3], 1.55), q[:, 3]); J[n + '.' + c][k] = ecrire(np.vstack([souple(D + [q[0]], 2), q[1:]]), g)
+
+def calibres(J, c):
+    for n, (y, r) in PROFILS.items():
+        T = [lire(t, 1) for t in J[n + '.' + c]]
+        for t in T: t[:, 3] = np.interp(-t[:, 1], -np.array(y, float), r)
+        J[n + '.' + c] = [ecrire(t, 1) for t in T]
+    T = [lire(t, 1) for t in J['Ulnar nerve.' + c]]  # il quitte le faisceau à son calibre, sans s'amincir
+    for t in T: t[:, 3] = np.where(t[:, 1] > 1335, np.maximum(t[:, 3], 1.6), t[:, 3])
+    J['Ulnar nerve.' + c] = [ecrire(t, 1) for t in T]
 
 def retoucher(J, B):
     for c, g in (('l', 1), ('r', -1)):
@@ -72,6 +84,7 @@ def retoucher(J, B):
             T = [lire(t, 1) for t in J[n + '.' + c]]; f = r / np.median(np.concatenate([t[:, 3] for t in T]))
             for t in T: t[:, 3] = np.maximum(t[:, 3] * f, .22)
             J[n + '.' + c] = [ecrire(t, 1) for t in T]
+        calibres(J, c)
     return J
 
 def sauver(J, f):
