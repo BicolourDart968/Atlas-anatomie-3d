@@ -4,10 +4,10 @@ Parti de 55541b3. Géométrie extraite avant et après (`?avant-nerfs`, Détaill
 
 | Région | gauche avant → après | droite avant → après |
 |---|---|---|
-| mi-haut (509 règles) | 457 → 465 | 451 → 466 |
-| mi-bas (393 règles) | 373 → 373 | 360 → 364 |
+| mi-haut (509 règles) | 457 → 465 → 465 | 451 → 466 → 469 |
+| mi-bas (393 règles) | 373 → 373 → 373 | 360 → 364 → 364 |
 
-35 règles gagnées, 8 perdues (plus bas). Quatre gains viennent d'une règle corrigée et non d'un nerf déplacé : racine L2 et rein, à gauche et à droite.
+Troisième chiffre : après le redessin du haut du sciatique (dernière reprise, à partir de 1ee910e). Avant elle, 35 règles gagnées, 8 perdues (plus bas). Quatre gains viennent d'une règle corrigée et non d'un nerf déplacé : racine L2 et rein, à gauche et à droite.
 
 « Au mm » : même règle, ligne centrale relue tous les millimètres. L'audit ne lit que les nœuds (environ 9 mm) : une règle à 2 ou 5 points y bascule dès que les nœuds glissent.
 
@@ -20,6 +20,9 @@ Parti de 55541b3. Géométrie extraite avant et après (`?avant-nerfs`, Détaill
 - **Rameaux cruraux médiaux** (l, r). Vrai défaut : la grande saphène les traversait. Ils passent derrière elle, par l'ouverture du fascia lata, puis devant le long adducteur au lieu d'y entrer.
 - **Saphène** (l, r). Vrai défaut : dans le semi-tendineux (2,2 mm à droite, 1,7 à gauche) et contre le tibia à droite. Il descend à la surface médiale du tendon.
 - **Ilio-inguinal** (r). Sortie du canal ramenée de 1,5 mm en dedans, comme à gauche.
+
+- **Haut du sciatique** (`P3_NERFS`, un tube pour les deux côtés, y 927 à 745). Vrai défaut : le tronc sortait à moitié dans le piriforme, S2 et S3 le rejoignaient après la sortie et S3 perçait le bord du muscle. Les racines convergent devant le piriforme (S3 rejoint à y 890), le tronc passe sous son bord inférieur puis derrière les jumeaux, l'obturateur interne et le carré fémoral. Diamètre 5 à 6 mm devant le muscle, 7 à la sortie, 9 à partir de y 840. Dans le piriforme : 4,4 / 4,6 → 2,8 / 3,0 mm ; dans l'os coxal : 1,6 / 1,4 → 0,4 / 0 mm. Derrière les jumeaux et le carré fémoral 68 / 66 → 76 / 74 % au mm ; sous le long biceps 88 / 85 → 100 % ; calibre tenu. Raccord avec le tibial et le fibulaire commun gardé (l, r).
+- **Voisins qui suivent le sciatique** (l, r). Glutéal inférieur : naît du tronc à y 893, en suit le bord interne, ne le touche plus à droite. Cutané postérieur de la cuisse : 4 mm au plus, plus aucun point de contact à droite. Pudendal, glutéal supérieur et nerf du carré fémoral n'ont pas bougé.
 
 ## Règles corrigées (seuils inchangés)
 
@@ -37,17 +40,20 @@ Parti de 55541b3. Géométrie extraite avant et après (`?avant-nerfs`, Détaill
 - Tibial, arcade du soléaire (l, 3,7 mm), malléole (r) et côté du fibulaire commun (r) : tenues au mm, avant comme après (1,5 mm, 96 %, 92 %). Échantillonnage.
 - Rameaux cruraux devant le pectiné (l) : 84 → 93 % au mm. Échantillonnage.
 - Sciatique sous le long biceps : 87 / 86 → 88 / 85 % au mm, déjà sous le seuil avant. Sous le piriforme (r) : 76 → 81 % au mm.
-- Glutéal inférieur contre le sciatique (r) : aucun des deux n'a bougé à cet endroit ; seuls les nœuds du sciatique ont changé.
+- Reprise du sciatique, sous le piriforme (l) : 2 nœuds seulement ; 75 → 81 % au mm. Glutéal inférieur, même règle (l) : 92 / 91 → 83 / 82 % au mm, vraie perte : le sciatique, mieux placé, le serre contre le bord du muscle (1 mm dedans).
+- Nerf du piriforme contre le sciatique (r) : 1 → 2 points, à sa naissance.
 
 ## Reste faux
 
-- Sciatique : devant le piriforme (69 / 71 %), derrière les jumeaux et le carré fémoral (68 / 66 %), calibre des racines. Pas repris : le haut du nerf serait à redessiner.
+- Sciatique, au foramen infra-piriforme : la place manque. En dehors de x = 56 le piriforme touche le jumeau supérieur, à x = 48 il reste 2 mm, et plus en dedans passent les vaisseaux glutéaux inférieurs. Un nerf de 7 mm y entre de 3 mm dans le piriforme et de 2,5 mm dans le jumeau supérieur. Écarter les deux muscles serait la seule correction.
+- Sciatique, derrière le carré fémoral : 4 à 9 mm d'écart de y 820 à 800. Le jumeau inférieur dépasse en arrière ; plaquer le nerf dessous faisait un coude (rayon 23 mm au lieu de 38).
+- Sciatique, devant le piriforme (69 / 71 → 58 / 66 % au mm, seuil 90) : il y est partout (0,6 à 6 mm devant), mais les premiers points sont à plus des 8 mm permis. Seuil laissé.
+- Veines glutéales inférieures : 1 mm dans le glutéal inférieur, 0,7 mm dans le cutané postérieur (l). Veine pudendale interne : 0,7 mm dans le sciatique (l).
+- Nerf du carré fémoral en avant du sciatique : 83 / 81 → 72 / 75 % au mm, déjà sous le seuil ; il n'a pas bougé, l'écart a grandi.
 - Fémoral, gouttière psoas-iliaque (63 / 62 %, seuil 80) : au-dessus de y = 955, l'iliaque du modèle est à plus de 8 mm du psoas. Sous le sartorius (88 / 83 %) : le bord du muscle ne couvre plus le nerf sous y = 712.
 - Rameaux cruraux médiaux : la pièce s'arrête à la cuisse, 318 mm au-dessus du tibia ; c'est le cutané médial de la cuisse, mal nommé dans le modèle.
 - Saphène : maillage froissé à la naissance du rameau du mollet, déjà dans le modèle d'origine, plus visible maintenant que le nerf est hors du muscle.
 - Ilio-inguinal sous l'aponévrose de l'oblique externe (62 / 75 %) : lame fine et repliée au bord du ligament ; 81 / 93 % avec un rayon à 0,2 mm.
 - Hors lot : l'artère tibiale antérieure traverse le rétinaculum supérieur des extenseurs, des deux côtés.
 
-À faire à la réunion : `data/calculs`, `envers.json` et `versions.json` ne sont pas refaits. `smoke.mjs` n'a pas été lancé.
-
-Images (avant, après) dans `images/` : `membre-inf-sciatique-droit`, `-tibial-gauche`, `-femoral-gauche`, `-rameaux-cutanes-droits`, `-saphene-droit`.
+À faire à la réunion : `data/calculs`, `envers.json` et `versions.json` ne sont pas refaits. `smoke.mjs` n'a pas été lancé. Images (avant, après) dans `images/` : `membre-inf-sciatique-bassin-gauche`, `-sciatique-bassin-droit`, `-sciatique-droit`, `-tibial-gauche`, `-femoral-gauche`, `-rameaux-cutanes-droits`, `-saphene-droit`.
