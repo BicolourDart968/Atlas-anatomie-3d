@@ -1828,13 +1828,27 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
         }),
   GZ = (i) => (
     (i.onBeforeCompile = (t) => {
-      t.fragmentShader = t.fragmentShader.replace(
-        "#include <normal_fragment_maps>",
-        `#include <normal_fragment_maps>
-  diffuseColor.rgb *= mix(0.6, 1.0, smoothstep(0.0, 0.65, abs(dot(normal, normalize(vViewPosition)))));`,
-      );
+      t.vertexShader = t.vertexShader
+        .replace("#include <common>", "#include <common>\nvarying float vGloss;")
+        .replace("#include <fog_vertex>", "#include <fog_vertex>\nvGloss = float(vx.y >> 24) / 255.0;");
+      // vGloss (nerves and vessels): a tighter, brighter light, and edges that let some light through instead of going dark.
+      t.fragmentShader = t.fragmentShader
+        .replace("#include <common>", "#include <common>\nvarying float vGloss;")
+        .replace(
+          "#include <normal_fragment_maps>",
+          `#include <normal_fragment_maps>
+  float facing = abs(dot(normal, normalize(vViewPosition)));
+  diffuseColor.rgb *= mix(mix(0.6, 0.86, vGloss), 1.0, smoothstep(0.0, 0.65, facing));`,
+        )
+        .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n  roughnessFactor = mix(roughnessFactor, 0.3, vGloss);")
+        .replace(
+          "#include <lights_phong_fragment>",
+          `#include <lights_phong_fragment>
+  material.specularShininess = mix(material.specularShininess, 70.0, vGloss);
+  material.specularColor = mix(material.specularColor, vec3(0.16), vGloss);`,
+        );
     }),
-    (i.customProgramCacheKey = () => "gz2"),
+    (i.customProgramCacheKey = () => "gz3"),
     // The side of each draw, see Back faces. Double if the program has to be made: it is made for both sides.
     (i.onBeforeRender = (r, s, c, g, o, group) => {
       i.side = backFront.has(o) && !(group && group.materialIndex) && r.properties.get(i).__version === i.version ? FrontSide : DoubleSide;
@@ -3161,6 +3175,26 @@ var floats = (a) =>
   a.array instanceof Float32Array && !a.isInterleavedBufferAttribute
     ? a.array
     : Float32Array.from({ length: a.count * 3 }, (_, k) => a.getComponent((k / 3) | 0, k % 3));
+// ---- Nerve colours and gloss. Spinal nerves are told apart by what they are: the plexuses (roots, trunks, divisions, cords) amber, the nerves
+// that go to muscles gold, the purely cutaneous ones pale yellow. The model gave them seven close yellows, with no meaning. Nerves, arteries and
+// veins are glossier than the rest of the plain material: chunkFinish says so in the last byte of vx, which that material leaves unused.
+var NERVE_TINTS = { plexus: [190, 84, 8], mixed: [226, 150, 18], skin: [252, 226, 66] },
+  NERVE_PLEXUS = /(trunk|cord|roots|division of \w+ trunk) of brachial plexus|^(Anterior|Posterior) root of spinal/i,
+  NERVE_SKIN = /\bcutaneous|sural|saphenous|supraclavicular nerve|great auricular|lesser occipital|digital branches|superficial branch of radial|dorsal branch of ulnar|palmar branch|transverse cervical/i,
+  nerveKinds = new Map();
+function nerveTint(st) {
+  if (layers[st.sys].key !== "nervous") return null;
+  let name = names[st.n][0];
+  if (!nerveKinds.has(name)) {
+    let path = st.grp < 0 ? [] : groupPath(st.grp).map((g) => names[atlasIndex.groups[g][0]][0]);
+    nerveKinds.set(name, path.includes("Spinal nerves") ? (NERVE_PLEXUS.test(name) ? "plexus" : NERVE_SKIN.test(name) ? "skin" : "mixed") : null);
+  }
+  let kind = nerveKinds.get(name);
+  if (!kind) return null;
+  let [r, g, b] = NERVE_TINTS[kind];
+  return { r, g, b, amp: 0, fb: 0 };
+}
+var isGlossy = (st) => /^(arteries|veins)$/.test(layers[st.sys].key) || (layers[st.sys].key === "nervous" && /nerve|plexus|trunk|branch|chorda/i.test(names[st.n][0]));
 function chunkSpec(i) {
   let t = layers[i[0].st.sys],
     muscle = t.key === "muscular" || i[0].st.id === "Linea alba",
@@ -3175,7 +3209,7 @@ function chunkSpec(i) {
       patch: patchOf(st, 7),
       parts: parts.map((T) => {
         let { position, normal, _relief: U } = T.packed ? {} : T.geometry.attributes,
-          { r, g, b, amp, fb } = FBR.test(st.id) && !FBX.test(st.id) ? FIV : CS(T.material, muscle);
+          { r, g, b, amp, fb } = nerveTint(st) || (FBR.test(st.id) && !FBX.test(st.id) ? FIV : CS(T.material, muscle));
         return {
           ...(T.packed ? { packed: T.packed } : { position: floats(position), normal: floats(normal), index: T.geometry.index.array }),
           matrix: Float64Array.from(T.matrixWorld.elements),
@@ -3214,6 +3248,7 @@ function chunkFinish(i, { pos: r, place, vx, full, index: l, ranges, boxes }) {
     let b = boxes[k];
     if (b) v.box = new Box3(new Vector3(b[0], b[1], b[2]), new Vector3(b[3], b[4], b[5]));
     f.union(v.box);
+    if (isGlossy(v)) for (let o = 2 * v.v0 + 1, end = 2 * v.v1; o < end; o += 2) vx[o] |= 0xff000000;
   });
   let g = new BufferGeometry();
   g.setAttribute("place", new BufferAttribute(place, 4));
@@ -8926,6 +8961,7 @@ async function main() {
     QUALITY: quality,
     renderer: renderer,
     CHUNKS: chunks,
+    glossy: isGlossy,
     S: structures,
     SYS: layers,
     select: selectStructure,
