@@ -2426,6 +2426,15 @@ function p3Join(st, g) {
   });
   me.updateMatrixWorld();
   c.structs.splice(c.structs.indexOf(st), 1);
+  // Its old triangles stay in the shared index: flattened, or a chunk drawn whole (showView) would show the old course beside the new one, and
+  // no click would answer on it.
+  for (let w of c.views) {
+    if (!w) continue;
+    let [a, b] = w === c.views[0] ? [st.i0, st.i1] : w.ranges.get(st) || [0, 0];
+    w.all.fill(w.all[a], a, b);
+    w.attr.needsUpdate = true;
+  }
+  if (c.farOrder) c.farOrder = c.farOrder.filter((s) => s !== st);
   c.sig = -1;
   c.dirty = true;
   sy.meshes.splice(sy.meshes.indexOf(st.meshes[0]), 1);
