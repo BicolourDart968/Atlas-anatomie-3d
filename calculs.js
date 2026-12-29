@@ -1951,7 +1951,94 @@ export var p2Fix = [
       );
     },
   })),
+  // 9. Fascia lata over the femoral triangle: in the model the femoral vessels and the pectineus come through it. Its front is lifted over
+  // them. Last of the list: the saphenous opening (p2Hiatus) is cut in the lifted sheet.
+  {
+    id: "Fascia lata",
+    r: 4e-4,
+    refs: ["Femoral artery", "Femoral vein", "Pectineus muscle", "Great saphenous vein"],
+    run: p2Lift,
+  },
 ];
+// Lift of a sheet over the first three parts of R, forward only, and never in front of the last one where nothing under it asks. The need is read around each vertex as well as on it (the edges of the sheet are 6 mm
+// long, longer than a vessel is wide), spread over 32 mm, then smoothed without going back under the need.
+function p2Lift(T, R) {
+  let L = Object.values(R),
+    over = L.pop(),
+    rays = p1C("front", L, p1Front, P1_ZF),
+    roof = p1C("front", [over], p1Front, P1_ZF),
+    P = T.pos,
+    n = T.v1 - T.v0,
+    margin = 1e-3,
+    reach = 0.032,
+    y0 = 1 / 0,
+    y1 = -1 / 0,
+    at = [],
+    under = [],
+    need = new Float32Array(n),
+    room = new Float32Array(n).fill(1);
+  for (let p of L.slice(0, 2))
+    for (let i = p.v0; i < p.v1; i++) {
+      y0 = Math.min(y0, p.pos[i * 3 + 1]);
+      y1 = Math.max(y1, p.pos[i * 3 + 1]);
+    }
+  let around = [[0, 0]];
+  for (let k = 0; k < 8; k++) around.push([0.003 * Math.cos((k * Math.PI) / 4), 0.003 * Math.sin((k * Math.PI) / 4)]);
+  for (let k = 0; k < n; k++) {
+    let i = (T.v0 + k) * 3,
+      x = P[i],
+      y = P[i + 1],
+      z = P[i + 2];
+    if (y < y0 - reach || y > y1 + reach) continue;
+    for (let [a, b] of around) {
+      let H = roof(x + a, y + b, z);
+      if (H.length && H[0][0] > z) room[k] = Math.min(room[k], Math.max(0, H[0][0] - 5e-4 - z));
+      let I = rays(x + a, y + b, z);
+      if (!I.length) continue;
+      // The sheet goes all around the thigh: only its front, near the front of these parts.
+      let d = I[I.length - 1][1] + margin - z;
+      if (d > need[k] && d < 0.02) need[k] = d;
+    }
+    if (need[k]) at.push(k);
+    if (room[k] < 1) under.push(k);
+  }
+  let move = new Float32Array(n),
+    near = [];
+  for (let k = 0; k < n; k++) {
+    let i = (T.v0 + k) * 3;
+    for (let j of at) {
+      let o = (T.v0 + j) * 3,
+        d = Math.hypot(P[i] - P[o], P[i + 1] - P[o + 1], P[i + 2] - P[o + 2]) / reach;
+      if (d < 1) move[k] = Math.max(move[k], need[j] * (1 - d * d * (3 - 2 * d)));
+    }
+    if (move[k]) near.push(k);
+  }
+  // The room under that part opens gently on both sides of it (1 mm in 3).
+  let limit = room.slice();
+  for (let k of near)
+    for (let j of under) {
+      let i = (T.v0 + k) * 3,
+        o = (T.v0 + j) * 3;
+      limit[k] = Math.min(limit[k], room[j] + Math.hypot(P[i] - P[o], P[i + 1] - P[o + 1], P[i + 2] - P[o + 2]) / 3);
+    }
+  for (let pass = 0; pass < 12; pass++) {
+    let next = near.map((k) => {
+      let i = (T.v0 + k) * 3,
+        s = 0,
+        w = 0;
+      for (let q of near) {
+        let o = (T.v0 + q) * 3,
+          d = ((P[i] - P[o]) ** 2 + (P[i + 1] - P[o + 1]) ** 2 + (P[i + 2] - P[o + 2]) ** 2) / 0.009 ** 2;
+        if (d < 1) ((s += (1 - d) * move[q]), (w += 1 - d));
+      }
+      return Math.max(need[k], Math.min(limit[k], s / w));
+    });
+    near.forEach((k, j) => (move[k] = next[j]));
+  }
+  let max = 0;
+  for (let k of near) ((P[(T.v0 + k) * 3 + 2] += move[k]), (max = Math.max(max, move[k])));
+  return { tot: near.length, bad: 0, max };
+}
 // Procedural fascias (course: data/ syntheses). Each generator takes the loaded parts it is built on and returns {pos, idx} in world space
 // (hiatus: also cut, the fascia lata triangles to open). Built from the real surfaces; no fixed coordinates.
 // Vertex normals of a part (area-weighted, outward from its signed volume).
@@ -2306,7 +2393,7 @@ export var p2Gen = [
   {
     id: "Cribriform fascia",
     cuts: "Fascia lata",
-    refs: ["Fascia lata", "Great saphenous vein", "Femoral vein"],
+    refs: ["Fascia lata", "Great saphenous vein", "Femoral vein", "Femoral artery"], // the artery: waits for the lift of the fascia lata
     opt: ["Anterior cutaneous branches of femoral nerve"],
     gen: p2Hiatus,
   },
