@@ -10,17 +10,18 @@ Champs : distance signée (négative dedans) des structures du modèle, sur une 
 import sys,os,json,base64,struct
 import numpy as np
 sys.path.insert(0,os.path.dirname(__file__))
+import formes
 from formes import *
-from regions import lenticulaire,thalamus,diencephale,limbique,faisceaux,cervelet_tronc,vaisseaux
+from regions import lenticulaire,profonds,diencephale,limbique,faisceaux,cervelet_tronc,vaisseaux
 
 # L'ordre fixe les numéros des structures dans data/index.json : une nouvelle région s'ajoute à la fin.
-REGIONS=[lenticulaire,thalamus,diencephale,limbique,faisceaux,cervelet_tronc,vaisseaux]
+REGIONS=[lenticulaire,profonds,diencephale,limbique,faisceaux,cervelet_tronc,vaisseaux]
 
 GROUPES=[('Cerebral tracts','Faisceaux de la substance blanche','Fasciculi cerebri','Telencephalon'),('Internal capsule','Capsule interne','Capsula interna','Cerebral tracts'),('Thalamic nuclei','Noyaux du thalamus','Nuclei thalami','Diencephalon'),
     ('Hypothalamic nuclei','Noyaux de l\'hypothalamus','Nuclei hypothalami','Diencephalon'),('Subthalamus','Subthalamus (région sous-thalamique)','Subthalamus','Diencephalon'),('Cerebellar nuclei','Noyaux du cervelet','Nuclei cerebelli','Cerebellum'),
     ('Deep cerebral arteries','Artères profondes du cerveau','Arteriae centrales cerebri','Systemic arteries'),('Deep cerebral veins','Veines profondes du cerveau','Venae profundae cerebri','Cranial veins'),('Lentiform nucleus','Noyau lenticulaire','Nucleus lentiformis','Corpus striatum')]
 REPERES=[(*n.split('|'),s,p) for s,L in {
-    'Third ventricle':[('Interventricular foramen|Foramen interventriculaire (de Monro)|Foramen interventriculare',(2.5,31,10.5)),('Supraoptic recess|Récessus supra-optique|Recessus supraopticus',(0,14.5,14.6)),('Infundibular recess|Récessus infundibulaire|Recessus infundibularis',(0,10.5,12.6)),
+    'Third ventricle':[('Supraoptic recess|Récessus supra-optique|Recessus supraopticus',(0,14.5,14.6)),('Infundibular recess|Récessus infundibulaire|Recessus infundibularis',(0,10.5,12.6)),
         ('Pineal recess|Récessus pinéal|Recessus pinealis',(0,20.4,-20.5)),('Suprapineal recess|Récessus suprapinéal|Recessus suprapinealis',(0,23,-21)),('Hypothalamic sulcus|Sillon hypothalamique (de Monro)|Sulcus hypothalamicus',(1.6,22.5,3)),('Tela choroidea of third ventricle|Toile choroïdienne du 3e ventricule|Tela choroidea ventriculi tertii',(0,32.5,-4)),('Triangular recess of third ventricle|Vulve du 3e ventricule (triangle de Schwalbe)|Recessus triangularis',(0,27.5,14))],
     'Lateral ventricle':[('Frontal horn of lateral ventricle|Corne frontale du ventricule latéral|Cornu frontale ventriculi lateralis',(8,38,30)),('Body of lateral ventricle|Corps du ventricule latéral|Pars centralis ventriculi lateralis',(8,43,2)),('Atrium of lateral ventricle|Carrefour (trigone) du ventricule latéral|Atrium ventriculi lateralis',(23,26,-33)),
         ('Occipital horn of lateral ventricle|Corne occipitale du ventricule latéral|Cornu occipitale ventriculi lateralis',(19,19,-57)),('Temporal horn of lateral ventricle|Corne temporale du ventricule latéral|Cornu temporale ventriculi lateralis',(33,12,-6)),('Calcar avis|Ergot de Morand (calcar avis)|Calcar avis',(17,17,-50)),('Collateral eminence|Éminence collatérale (éperon de Merkel)|Eminentia collateralis',(33,8,-14))],
@@ -64,7 +65,7 @@ REPRIS={'External segment of globus pallidus':1170,'Internal segment of globus p
 def index():
     """Ajoute noms, groupes, structures et repères à la fin de data/index.json (les anciens numéros ne bougent pas) ; relançable."""
     f='data/index.json';d=json.load(open(f,encoding='utf8'));k=d.get('snc') or dict(names=len(d['names']),groups=len(d['groups']),structs=len(d['structs']),landmarks=len(d['landmarks']))
-    for a,n in k.items(): del d[a][n:]
+    for a in ('names','groups','structs','landmarks'): del d[a][k[a]:]
     d['snc']=k;nm={n[0]:i for i,n in reversed(list(enumerate(d['names'])))};sy=[s['key'] for s in d['systems']];fi='../data/snc.glb','../data/snc-vaisseaux.glb'
     def nom(*n):
         if n[0] not in nm: nm[n[0]]=len(d['names']);d['names'].append(list(n))
@@ -72,10 +73,17 @@ def index():
     gr=lambda en:max((i for i,g in enumerate(d['groups']) if d['names'][g[0]][0]==en),key=lambda i:(profondeur(d,i),-i))
     for en,fr,la,pa in GROUPES: d['groups'].append([nom(en,fr,la),gr(pa)])
     d['files']=[x for x in d['files'] if x not in fi]+list(fi);n0=len(d['files'])-2
+    anciens=k.get('replaced',{});modele=lambda s:anciens[s[0]][1] if s[0] in anciens else s[5]
+    for s in d['structs']: s[5]=modele(s)
+    k['sources']=profonds.SOURCES;k['replaced']={};repris=[n+j for n in REPRIS.values() for j in (0,1)];place={s[0]:i for i,s in enumerate(d['structs']) if i not in repris}
     for s in S:
-        v=s[4]!='nervous';a=nom(*s[:3])
+        v=s[4]!='nervous';a=nom(*s[:3]) if s[0]+('.l' if s[6] else '') not in place else 0
+        vieux=[(x,i) for x in ('','.l','.r') for i in [place.get(s[0]+x)] if i is not None]
+        if vieux: # une forme du modèle remplacée : même place dans l'index, autre fichier ; app.js laisse l'ancien maillage (snc.replaced)
+            for x,i in vieux: k['replaced'][s[0]+x]=[n0+v,modele(d['structs'][i])];d['structs'][i][5]=n0+v
+            continue
         if s[0] in REPRIS:
-            for k,(x,c) in enumerate((('.l',1),('.r',2))): d['structs'][REPRIS[s[0]]+k]=[s[0]+x,a,c,sy.index(s[4]),gr(s[3]),n0+v]
+            for j,(x,c) in enumerate((('.l',1),('.r',2))): d['structs'][REPRIS[s[0]]+j]=[s[0]+x,a,c,sy.index(s[4]),gr(s[3]),n0+v]
             continue
         for x,c in ((('.l',1),('.r',2)) if s[6] else (('',0),)): d['structs'].append([s[0]+x,a,c,sy.index(s[4]),gr(s[3]),n0+v])
     # Le noyau lenticulaire réunit le putamen et les deux segments du globe pâle ; le noyau caudé reste seul dans le corps strié.
@@ -94,10 +102,14 @@ def profondeur(d,i):
     n=0
     while i>=0: i=d['groups'][i][1];n+=1
     return n
+def region(i):
+    """Les structures d'une région, dans un processus à part."""
+    global K
+    if 'K' not in globals(): c=champs();profonds.preparer(c);K=Contexte(c);K.c=c
+    formes.S.clear();REGIONS[i].construire(K);return [(*s[:-2],*reduire(*s[-2:],int(120+.9*aire(*s[-2:])))) if len(s[-1])>4000 else s for s in formes.S]
 if __name__=='__main__':
-    k=Contexte(champs())
-    for r in REGIONS: r.construire(k)
-    S=[(*s[:-2],*reduire(*s[-2:],int(120+.9*aire(*s[-2:])))) if len(s[-1])>4000 else s for s in S]
+    champs()
+    with ProcessPoolExecutor(3) as ex: S=[s for L in ex.map(region,range(len(REGIONS))) for s in L]
     for s in S:
         V,F=s[-2:];v=(np.einsum('ij,ij->i',V[F[:,0]],np.cross(V[F[:,1]],V[F[:,2]]))).sum()/6;assert v>0,s[0]
         print('%-44s %5d tri %8.0f mm3  %s %s'%(s[0],len(F),v,V.min(0).round().astype(int),V.max(0).round().astype(int)))

@@ -11,7 +11,7 @@
   {"t": "oeil", "src": "S p.76", "txt": "la corne temporale s'arrête à environ 2 cm en arrière du pôle temporal"},
   {"t": "loin", "avec": "Transverse frontopolar gyrus and sulcus*", "d": 20, "src": "S p.76", "txt": "la corne frontale s'arrête à environ 3 cm du pôle frontal"},
   {"t": "contact", "avec": "groupe:Occipital lobe", "d": 10, "ou": {"axe": "ap", "soi": [0, 0.1]}, "src": "S p.76", "txt": "la corne occipitale arrive à moins de 1 cm du cortex occipital"},
-  {"t": "relie", "avec": ["Third ventricle", "Corpus callosum"], "src": "S p.38", "txt": "communique avec le troisième ventricule par le foramen interventriculaire, sans trou dans la chaîne"},
+  {"t": "relie", "avec": ["Interventricular foramen", "Corpus callosum"], "src": "S p.38", "txt": "communique avec le troisième ventricule par le foramen interventriculaire, sans trou dans la chaîne"},
   {"t": "croise", "vrai": false, "src": "S p.58", "txt": "les deux ventricules latéraux sont séparés par le septum pellucidum : aucun ne passe la ligne médiane"},
   {"t": "oeil", "src": "S p.76", "txt": "cinq parties reconnaissables : corne frontale sans plexus, corps, carrefour triangulaire, corne temporale au plancher bombé par l'hippocampe, corne occipitale la plus petite et la plus variable"}
  ]},
@@ -25,7 +25,7 @@
   {"t": "cote", "avec": "Anterior commissure", "k": "post", "src": "S p.65", "txt": "la commissure antérieure est dans la paroi antérieure"},
   {"t": "cote", "avec": "Pineal gland", "k": "ant", "src": "S p.65", "txt": "l'épiphyse est en arrière"},
   {"t": "cote", "avec": "Mamillary body", "k": "sup", "src": "S p.66", "txt": "les corps mamillaires sont dans le plancher"},
-  {"t": "relie", "avec": ["Aqueduct of midbrain", "Lateral ventricle"], "src": "S p.66", "txt": "communique en arrière avec l'aqueduc, en haut et en avant avec les ventricules latéraux"},
+  {"t": "relie", "avec": ["Aqueduct of midbrain", "Interventricular foramen", "@Interventricular foramen"], "src": "S p.66", "txt": "communique en arrière avec l'aqueduc, en haut et en avant avec les ventricules latéraux"},
   {"t": "oeil", "src": "S p.65", "txt": "quatre récessus visibles de profil : supra-optique, infundibulaire, pinéal, suprapinéal"}
  ]},
  "Interventricular foramen": {"fr": "Foramen interventriculaire (de Monro)", "la": "Foramen interventriculare", "forme": "Petit canal pair, court, oblique en dedans et en bas, qui unit la corne frontale/corps du ventricule latéral au haut et à l'avant du troisième ventricule ; vu de dedans, croissant derrière la colonne du fornix.", "dans": ["Lateral ventricle", "Third ventricle"], "morceaux": 1, "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Le modèle n'a qu'un repère ponctuel. Petit raccord à sculpter entre les deux cavités ; indispensable pour montrer la circulation du LCR."}, "regles": [
@@ -77,7 +77,7 @@
   {"t": "cote", "avec": ["Nodule of vermis", "Uvula of vermis", "Lingula of cerebellum", "Central lobule"], "k": "ant", "src": "S p.126", "txt": "le vermis est en arrière, au-delà du toit"},
   {"t": "cote", "avec": "Superior cerebellar peduncle", "k": "med", "ou": {"axe": "si", "soi": [0.6, 1]}, "src": "S p.126", "txt": "entre les pédoncules cérébelleux supérieurs dans sa moitié haute"},
   {"t": "cote", "avec": ["Superior colliculus", "Inferior colliculus"], "k": "inf", "src": "S p.126", "txt": "sous la lame tectale"},
-  {"t": "relie", "avec": ["Aqueduct of midbrain", "Central canal"], "src": "S p.126", "txt": "communique en haut avec l'aqueduc, en bas avec le canal central"},
+  {"t": "relie", "avec": ["Aqueduct of midbrain", "Central canal'"], "src": "S p.126", "txt": "communique en haut avec l'aqueduc, en bas avec le canal central"},
   {"t": "oeil", "src": "S p.126", "txt": "le toit montre dans l'ordre : lame tectale, voile médullaire supérieur, fastigium, voile médullaire inférieur, toile choroïdienne, obex"},
   {"t": "cote", "avec": ["Pons"], "k": "post", "src": "S p.104", "txt": "derrière le pont"},
   {"t": "cote", "avec": "groupe:Cerebellum", "k": "ant", "min": 0.8, "src": "S p.124", "txt": "devant le cervelet"},

@@ -5,12 +5,14 @@ import numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from scipy.ndimage import distance_transform_edt as edt,map_coordinates,gaussian_filter
 from scipy.sparse import coo_matrix,diags
+from scipy.sparse.csgraph import connected_components
 sys.path.insert(0,os.path.join(os.path.dirname(__file__),'..','hors-os'))
 from hors_os import Geo,par
 D=sys.argv[1] if len(sys.argv)>1 else ''
 G=Geo(D) if D else None
 T0=time.time();H=.7;LO=np.array([-5.6,-45,-80.]);HI=np.array([58.,70,62]);N=np.ceil((HI-LO)/H).astype(int)+1
 CHAMPS=['Thalamus.l','Caudate nucleus.l','Putamen.l','Globus pallidus.l','Third ventricle','Lateral ventricle.l','Corpus callosum','Fornix.l','Red nucleus.l','Base of peduncle.l','Midbrain.l','Hippocampus.l','White matter of telencephalon.l','Stria terminalis.l','Pons.l','Medulla oblongata.l','Optic tract.l','Amygdaloid body.l']
+AUTRES=['Aqueduct of midbrain','Optic chiasm.l','Mamillary body.l','Olfactory sulcus.l','Choroid plexus.l'] # lus par une seule région
 def mesh(i): return G.V(i)*1000-np.array([0,1600,0]),G.F(i)
 def voxel(i):
     V,F=mesh(i);m=sum(par(V,F,LO,H,N,a) for a in range(3))>=2
@@ -77,6 +79,10 @@ def reduire(V,F,cible):
         if not ok.any(): break
         M=np.arange(len(V));M[b[ok]]=a[ok];V=V.copy();V[a[ok]]=x[ok];Q[a[ok]]=q[ok];F=M[F];F=F[(F[:,0]!=F[:,1])&(F[:,1]!=F[:,2])&(F[:,2]!=F[:,0])]
     u,i=np.unique(F,return_inverse=True);return V[u],i.reshape(-1,3)
+def grand(M,n=1):
+    """Les n plus gros morceaux d'une surface : les miettes de voxels partent."""
+    V,F=M;_,l=connected_components(coo_matrix((np.ones(len(F)*2),(np.r_[F[:,0],F[:,1]],np.r_[F[:,1],F[:,2]])),(len(V),)*2),False)
+    b=np.isin(l[F[:,0]],np.argsort(-np.bincount(l[F[:,0]]))[:n]);u,i=np.unique(F[b],return_inverse=True);return V[u],i.reshape(-1,3)
 def aire(V,F): return np.linalg.norm(np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]),axis=1).sum()/2
 def repere(P,v=None):
     T=np.gradient(P,axis=0);T/=np.linalg.norm(T,axis=1,keepdims=True);n=np.array(v if v is not None else [0,1,0] if abs(T[0,1])<.8 else [1,0,0],float);A=[]
@@ -129,9 +135,10 @@ class Contexte:
         T,C,P,Gp,V3,VL,CC,FX,NR,PC,ME,HI_,W,ST,PO,MO,OT,AM=(c[i] for i in CHAMPS)
         x,y,z=(lambda p:p[...,0]),(lambda p:p[...,1]),(lambda p:p[...,2])
         L=Champ(np.minimum(P.a,Gp.a));Ly=Champ(np.gradient(L.a,H,axis=1));Tx=Champ(np.gradient(T.a,H,axis=0));Vx=Champ(np.gradient(VL.a,H,axis=0));M=lambda p:np.minimum(T(p)-1.5,C(p));box=([2,9,-28],[40,48,38])
-        k.__dict__.update({a:b for a,b in locals().items() if a not in('k','c')})
+        k.__dict__.update({a:b for a,b in locals().items() if a!='k'})
 def champs():
-    f=os.path.join(D,'snc.npz')
-    if not os.path.exists(f):
-        with ProcessPoolExecutor(3) as ex: np.savez(f,**dict(zip(CHAMPS,ex.map(voxel,CHAMPS))))
-    Z=np.load(f);return {k:Champ(Z[k]) for k in CHAMPS}
+    f=os.path.join(D,'snc.npz');Z=dict(np.load(f)) if os.path.exists(f) else {};L=[k for k in CHAMPS+AUTRES if k not in Z]
+    if L:
+        with ProcessPoolExecutor(3) as ex: Z.update(zip(L,ex.map(voxel,L)))
+        np.savez(f,**Z)
+    return {k:Champ(Z[k]) for k in CHAMPS+AUTRES}

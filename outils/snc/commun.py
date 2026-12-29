@@ -11,13 +11,11 @@ def glb(f):
         p = j['meshes'][d['mesh']]['primitives'][0]; o[d['name']] = acc(p['attributes']['POSITION'], '<i2', 4)[:, :3] * np.array(d['scale']) + np.array(d.get('translation', [0, 0, 0])), acc(p['indices'], '<u2', 1).reshape(-1, 3).astype(int)
     return o
 def lire(dossier):
+    """Géométrie extraite, où les formes de data/snc*.json remplacent celles de l'extraction : pas besoin d'extraire à chaque essai."""
     a = sys.argv; sys.argv = [a[0], dossier]
     from hors_os import Geo
-    sys.argv = a; g = Geo(dossier); M = glb('data/snc.json')
-    for c in 'lr':
-        vieux = g.m.pop(f'Globus pallidus.{c}', None); n = f'External segment of globus pallidus.{c}'
-        if vieux:
-            V, F = M.get(n) or M[n[:-2] + '.l']; V = V.copy()
-            if n not in M: V[:, 0] *= -1; F = F[:, ::-1]
-            g.m[n] = ({**vieux[0], 'id': n}, V.astype(float), F)
+    sys.argv = a; g = Geo(dossier); X = json.load(open('data/index.json', encoding='utf8')); num = {s[0]: s for s in X['structs']}
+    g.m = {i: v for i, v in g.m.items() if i in num}
+    for f, cle in (('data/snc.json', 'nervous'), ('data/snc-vaisseaux.json', None)):
+        for n, (V, F) in glb(f).items(): g.m[n] = ({'id': n, 'sys': cle or X['systems'][num[n][3]]['key'], 'side': num[n][2]}, V.astype(float), F[:, ::-1] if n.endswith('.r') else F)
     return g
