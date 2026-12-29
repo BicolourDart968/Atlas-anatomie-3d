@@ -1992,7 +1992,7 @@ function p2Lift(T, R) {
     if (y < y0 - reach || y > y1 + reach) continue;
     for (let [a, b] of around) {
       let H = roof(x + a, y + b, z);
-      if (H.length && H[0][0] > z) room[k] = Math.min(room[k], Math.max(0, H[0][0] - 5e-4 - z));
+      if (H.length && H[0][0] > z) room[k] = 0;
       let I = rays(x + a, y + b, z);
       if (!I.length) continue;
       // The sheet goes all around the thigh: only its front, near the front of these parts.
@@ -2013,13 +2013,15 @@ function p2Lift(T, R) {
     }
     if (move[k]) near.push(k);
   }
-  // The room under that part opens gently on both sides of it (1 mm in 3).
+  // The sheet stays where it is under that part (the great saphenous vein) and towards the midline, where the skin is close; it rises gently
+  // on the other side (1 mm in 3).
   let limit = room.slice();
   for (let k of near)
     for (let j of under) {
       let i = (T.v0 + k) * 3,
-        o = (T.v0 + j) * 3;
-      limit[k] = Math.min(limit[k], room[j] + Math.hypot(P[i] - P[o], P[i + 1] - P[o + 1], P[i + 2] - P[o + 2]) / 3);
+        o = (T.v0 + j) * 3,
+        inner = Math.abs(P[i]) < Math.abs(P[o]) && Math.abs(P[i + 1] - P[o + 1]) < 0.006;
+      limit[k] = Math.min(limit[k], inner ? 0 : Math.hypot(P[i] - P[o], P[i + 1] - P[o + 1], P[i + 2] - P[o + 2]) / 3);
     }
   for (let pass = 0; pass < 12; pass++) {
     let next = near.map((k) => {
