@@ -14,6 +14,7 @@
     {"t": "longe", "avec": "Medial cord of brachial plexus", "d": 1.5, "ou": ["Humerus", 0.15, 0.185], "src": "S p.307-308 / S2 p.532", "txt": "reçoit la racine médiale, venue du faisceau médial, à la pointe du M"},
     {"t": "cote", "avec": ["Axillary artery", "Brachial artery"], "k": "ant+lat", "d": 7, "ou": ["Humerus", 0.15, 0.22], "poids": 10, "src": "S p.307 / S2 p.532", "txt": "part de la pointe du M, devant puis en dehors de l'artère"},
     {"t": "cote", "avec": "Brachial artery", "k": "lat+ant", "d": 4, "ou": ["Humerus", 0.2, 0.42], "poids": 2, "src": "S2 p.532", "txt": "latéral à l'artère brachiale au tiers supérieur du bras"},
+    {"t": "cote", "avec": "Brachial artery", "k": "lat+ant", "d": 4, "cos": 0.8, "ou": ["Humerus", 0.25, 0.42], "poids": 2, "src": "S2 p.532", "txt": "en dehors de l'artère brachiale avant de la croiser, pas seulement devant elle"},
     {"t": "cote", "avec": "Brachial artery", "k": "ant", "d": 4, "ou": ["Humerus", 0.46, 0.56], "src": "S2 p.532 / S2 p.542 (face antérieure)", "txt": "croise l'artère brachiale par devant au milieu du bras"},
     {"t": "cote", "avec": "Brachial artery", "k": "med", "d": 7, "ou": ["Humerus", 0.64, 0.97], "poids": 5, "src": "S2 p.532 / S2 p.537", "txt": "médial à l'artère brachiale, de la moitié inférieure du bras au pli du coude"},
     {"t": "cote", "avec": "Humerus", "k": "med+ant", "d": 32, "ou": ["Humerus", 0.3, 0.85], "src": "S p.308", "txt": "du côté médial de la loge antérieure du bras"},
