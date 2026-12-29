@@ -17,6 +17,7 @@ python outils/vaisseaux/image.py DOSSIER x.png --montre "Azygos vein;Thoracic ao
 #   thorax abdomen bassin-cuisse jambe-pied cerveau tete-cou ms-haut ms-bas thorax abdomen bassin-cuisse jambe-pied
 python outils/vaisseaux/retoucher.py DOSSIER                                     # une fois, après tout calcul de la cuisse, du genou ou du thorax
 python outils/vaisseaux/retoucher.py DOSSIER --traces                            # ensuite : grande saphène posée sur sa ligne écrite (TRACES)
+python outils/vaisseaux/retoucher.py DOSSIER --fourche                           # et la fourche des carotides (FOURCHE)
 # assembler depuis deux extractions SANS la couche fascia (sinon les veines superficielles sont déjà déplacées par p2Fix, et finissent à côté) :
 node outils/hors-os/extraire.mjs DOSSIER_NU "?avant-vaisseaux" detaille skeletal,muscular,nervous,arteries,veins,heart,joints,visceral,lymphoid
 node outils/hors-os/extraire.mjs DOSSIER_FLUIDE "?avant-vaisseaux" fluide (mêmes couches, sans fascia)
