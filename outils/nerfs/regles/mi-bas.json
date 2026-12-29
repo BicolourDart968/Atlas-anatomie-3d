@@ -195,11 +195,12 @@
   "origine": [{"a": "Tibial nerve", "src": "R p.7"}],
   "fin": [{"a": "Sural nerve", "src": "R p.8"}],
   "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [80.5, 409, -92.5]}, "poids": 20, "src": "A Gray", "txt": "dans le sillon des deux chefs, au bord de la petite veine saphène"},
     {"t": "passe", "d": 3, "par": {"xyz": [78.5, 420, -90.3]}, "poids": 20, "src": "A Gray", "txt": "dans le sillon des deux chefs, au bord de la petite veine saphène"},
-    {"t": "cote", "avec": "Tibial nerve", "k": "post", "d": 16, "ou": {"soi": [0.15, 0.75]}, "src": "A Gray", "txt": "naît du nerf tibial dans la fosse poplitée et le recouvre en arrière"},
-    {"t": "sur", "avec": ["Lateral head of gastrocnemius", "Medial head of gastrocnemius"], "k": "post", "ou": {"soi": [0.6, 1]}, "src": "A Gray", "txt": "superficiel aux deux chefs du gastrocnémien"},
-    {"t": "longe", "avec": ["Lateral head of gastrocnemius"], "d": 13, "ou": {"soi": [0.7, 1]}, "poids": 10, "src": "A Gray", "txt": "dans le sillon entre les deux chefs"},
-    {"t": "longe", "avec": "Small saphenous vein", "d": 7, "ou": {"soi": [0.62, 1]}, "poids": 4, "src": "S p.418", "txt": "rejoint la petite veine saphène"}
+    {"t": "cote", "avec": "Tibial nerve", "k": "post", "d": 16, "ou": {"dela": {"xyz": [0, 450, 0]}, "vers": "sup"}, "src": "A Gray", "txt": "naît du nerf tibial dans la fosse poplitée et le recouvre en arrière"},
+    {"t": "sur", "avec": ["Lateral head of gastrocnemius", "Medial head of gastrocnemius"], "k": "post", "ou": {"dela": {"xyz": [0, 462, 0]}, "vers": "inf"}, "src": "A Gray", "txt": "superficiel aux deux chefs du gastrocnémien"},
+    {"t": "longe", "avec": ["Lateral head of gastrocnemius"], "d": 13, "ou": {"dela": {"xyz": [0, 450, 0]}, "vers": "inf"}, "poids": 10, "src": "A Gray", "txt": "dans le sillon entre les deux chefs"},
+    {"t": "longe", "avec": "Small saphenous vein", "d": 7, "ou": {"dela": {"xyz": [0, 460, 0]}, "vers": "inf"}, "poids": 4, "src": "S p.418", "txt": "rejoint la petite veine saphène"}
   ]
 },
 "Lateral sural cutaneous nerve": {
@@ -211,20 +212,19 @@
   ]
 },
 "Sural communicating branch of common fibular nerve": {
-  "origine": [{"a": "Common fibular nerve", "src": "R p.8"}, {"a": "Sural nerve", "src": "R p.8"}],
+  "origine": [{"a": "Common fibular nerve", "src": "R p.8"}],
   "fin": [{"a": "Sural nerve", "src": "R p.8"}],
   "regles": [
-    {"t": "sur", "avec": "Lateral head of gastrocnemius", "k": "post+lat", "ou": {"soi": [0.15, 1]}, "poids": 12, "src": "A Gray", "txt": "croise en surface le chef latéral du gastrocnémien"},
-    {"t": "longe", "avec": "Lateral head of gastrocnemius", "d": 5, "ou": {"soi": [0.1, 1]}, "src": "A Gray", "txt": "contre le chef latéral, sous le fascia"}
+    {"t": "sur", "avec": "Lateral head of gastrocnemius", "k": "post+lat", "ou": {"dela": {"xyz": [0, 465, 0]}, "vers": "inf"}, "poids": 12, "src": "A Gray", "txt": "croise en surface le chef latéral du gastrocnémien"},
+    {"t": "longe", "avec": "Lateral head of gastrocnemius", "d": 5, "ou": {"dela": {"xyz": [0, 465, 0]}, "vers": "inf"}, "src": "A Gray", "txt": "contre le chef latéral, sous le fascia"}
   ]
 },
 "Sural nerve": {
-  "origine": [{"a": "Medial sural cutaneous nerve", "src": "R p.8"}],
+  "origine": [{"a": "Medial sural cutaneous nerve", "src": "R p.8"}, {"a": "Sural communicating branch of common fibular nerve", "src": "R p.8"}],
   "regles": [
-    {"t": "passe", "d": 3, "par": {"xyz": [80.5, 409, -92.5]}, "poids": 20, "src": "A Gray", "txt": "dans le sillon des deux chefs, au bord de la petite veine saphène"},
+    {"t": "passe", "d": 5, "par": {"xyz": [78.5, 275, -100.4]}, "src": "R p.8 / A Gray", "txt": "naît au milieu du mollet, à l'union du sural médial et de la branche communicante"},
     {"t": "longe", "avec": "Small saphenous vein", "d": 7, "ou": ["Fibula", 0.0, 0.95], "src": "S p.418", "txt": "accompagne la petite veine saphène jusqu'à la cheville"},
     {"t": "sur", "avec": ["Lateral head of gastrocnemius", "Medial head of gastrocnemius"], "k": "post", "ou": ["Tibia", 0.05, 0.5], "src": "S2 p.646", "txt": "dans le sillon des deux chefs du gastrocnémien, en surface"},
-    {"t": "longe", "avec": "Lateral head of gastrocnemius", "d": 13, "ou": ["Tibia", 0.03, 0.15], "poids": 10, "src": "A Gray", "txt": "naît dans le sillon entre les deux chefs"},
     {"t": "sur", "avec": "Soleus muscle", "k": "post", "ou": ["Tibia", 0.3, 0.7], "src": "A Gray", "txt": "en arrière du soléaire"},
     {"t": "cote", "avec": "Calcaneal tendon", "k": "lat", "d": 16, "ou": ["Tibia", 0.68, 0.95], "poids": 5, "src": "A Gray", "txt": "longe le bord latéral du tendon calcanéen"},
     {"t": "hors", "avec": "Crural fascia", "ou": ["Tibia", 0.5, 0.97], "poids": 7, "src": "A Gray", "txt": "sous-cutané à partir du milieu du mollet"},

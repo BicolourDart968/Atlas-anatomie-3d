@@ -1828,13 +1828,27 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
         }),
   GZ = (i) => (
     (i.onBeforeCompile = (t) => {
-      t.fragmentShader = t.fragmentShader.replace(
-        "#include <normal_fragment_maps>",
-        `#include <normal_fragment_maps>
-  diffuseColor.rgb *= mix(0.6, 1.0, smoothstep(0.0, 0.65, abs(dot(normal, normalize(vViewPosition)))));`,
-      );
+      t.vertexShader = t.vertexShader
+        .replace("#include <common>", "#include <common>\nvarying float vGloss;")
+        .replace("#include <fog_vertex>", "#include <fog_vertex>\nvGloss = float(vx.y >> 24) / 255.0;");
+      // vGloss (nerves and vessels): a tighter, brighter light, and edges that let some light through instead of going dark.
+      t.fragmentShader = t.fragmentShader
+        .replace("#include <common>", "#include <common>\nvarying float vGloss;")
+        .replace(
+          "#include <normal_fragment_maps>",
+          `#include <normal_fragment_maps>
+  float facing = abs(dot(normal, normalize(vViewPosition)));
+  diffuseColor.rgb *= mix(mix(0.6, 0.86, vGloss), 1.0, smoothstep(0.0, 0.65, facing));`,
+        )
+        .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n  roughnessFactor = mix(roughnessFactor, 0.3, vGloss);")
+        .replace(
+          "#include <lights_phong_fragment>",
+          `#include <lights_phong_fragment>
+  material.specularShininess = mix(material.specularShininess, 70.0, vGloss);
+  material.specularColor = mix(material.specularColor, vec3(0.16), vGloss);`,
+        );
     }),
-    (i.customProgramCacheKey = () => "gz2"),
+    (i.customProgramCacheKey = () => "gz3"),
     // The side of each draw, see Back faces. Double if the program has to be made: it is made for both sides.
     (i.onBeforeRender = (r, s, c, g, o, group) => {
       i.side = backFront.has(o) && !(group && group.materialIndex) && r.properties.get(i).__version === i.version ? FrontSide : DoubleSide;
@@ -2426,6 +2440,15 @@ function p3Join(st, g) {
   });
   me.updateMatrixWorld();
   c.structs.splice(c.structs.indexOf(st), 1);
+  // Its old triangles stay in the shared index: flattened, or a chunk drawn whole (showView) would show the old course beside the new one, and
+  // no click would answer on it.
+  for (let w of c.views) {
+    if (!w) continue;
+    let [a, b] = w === c.views[0] ? [st.i0, st.i1] : w.ranges.get(st) || [0, 0];
+    w.all.fill(w.all[a], a, b);
+    w.attr.needsUpdate = true;
+  }
+  if (c.farOrder) c.farOrder = c.farOrder.filter((s) => s !== st);
   c.sig = -1;
   c.dirty = true;
   sy.meshes.splice(sy.meshes.indexOf(st.meshes[0]), 1);
@@ -2457,11 +2480,15 @@ function p3Join(st, g) {
 // data/muscles.json (outils/muscles) moves the muscles, by a smooth field over their surface: { id: { h, n } }, see muscleMove in calculs.js; a
 // key with no side holds for both. The fixes of the nerves and vessels were set on the muscles as they were: they go on reading them so
 // (st.still), whatever comes first; only the fascias read the moved ones. ?avant-muscles in the URL loads without it.
+// data/tubes.json (outils/tubes) is the very last: the peripheral nerves made anew, as smooth tubes along the courses above, joined to each
+// other: { id: [tube, ...] }, a tube being flat [x,y,z,radius,...] in millimetres. ?avant-tubes in the URL loads without it.
 var P4 = null,
   P5 = {},
   P6 = {},
   P7 = {},
-  P8 = {};
+  P8 = {},
+  P9 = {},
+  buildTubes;
 // One structure at once, for outils/trajets.js.
 function p4Move(st, N, sg) {
   moteur.followNodes(st.chunk.pos, st.v0, st.v1, N, sg);
@@ -2504,7 +2531,21 @@ function p4All() {
       let S = (k) => structById.get(k + "." + sd) || structById.get(k);
       applyPhase2FasciaFixes(sd, S, (k) => p1Part(S(k)));
     }
+  if (!p1Q.length) tubesAll();
   fixStart();
+}
+// The nerves of data/tubes.json take the place of their mesh.
+function tubesAll() {
+  for (let id in P9) {
+    let st = structById.get(id);
+    if (!st || !st.chunk || st.tube || layers[st.sys].ready) continue;
+    st.tube = true;
+    let formes = P9[id].map((t) => ({ tube: Array.from({ length: t.length / 4 }, (_, k) => t.slice(k * 4, k * 4 + 4)), rond: 1 })),
+      { pos, idx } = buildTubes({ formes }, 0, isLite);
+    p3Join(st, { pos, idx, rep: 1 });
+    st.p4 = st.chunk;
+    p1Log.push({ id, tubes: formes.length });
+  }
 }
 // The muscles of data/muscles.json, a few at a time.
 function p8All() {
@@ -2545,9 +2586,11 @@ function coursesLoad() {
       ...(sans("os|nerfs") ? [] : ["nerfs"]),
       ...(sans("os|vaisseaux") ? [] : ["vaisseaux-" + (isLite ? "fluide" : "detaille")]),
       ...(sans("os|muscles") ? [] : ["muscles"]),
+      ...(sans("os|nerfs|tubes") ? [] : ["tubes"]),
     ].map((f) => fetch("data/" + f + ".json").then((r) => (r.ok ? r.json().then((j) => [f.replace(/-(fluide|detaille)$/, ""), j]) : Promise.reject(new Error(f + " " + r.status))))),
   )
-    .then((L) => {
+    .then(async (L) => {
+      buildTubes = (await import("./ajouts.js")).buildMesh;
       let J = Object.fromEntries(L),
         nodes = (j = {}) => {
           for (let k in j) j[k] = Float32Array.from(j[k], (v) => v / 1e4);
@@ -2559,6 +2602,7 @@ function coursesLoad() {
       for (let k in P7) P7[k] = new Int16Array(Uint8Array.from(atob(P7[k]), (c) => c.charCodeAt(0)).buffer);
       P8 = J.muscles || {};
       for (let k in P8) P8[k] = { h: P8[k].h / 1e3, n: Float32Array.from(P8[k].n, (v, i) => v / [1e4, 100, 1e5][Math.floor((i % 9) / 3)]) };
+      P9 = J.tubes || {};
       P4 = nodes(J.trajets);
     })
     .catch((e) => {
@@ -3131,6 +3175,26 @@ var floats = (a) =>
   a.array instanceof Float32Array && !a.isInterleavedBufferAttribute
     ? a.array
     : Float32Array.from({ length: a.count * 3 }, (_, k) => a.getComponent((k / 3) | 0, k % 3));
+// ---- Nerve colours and gloss. Spinal nerves are told apart by what they are: the plexuses (roots, trunks, divisions, cords) amber, the nerves
+// that go to muscles gold, the purely cutaneous ones pale yellow. The model gave them seven close yellows, with no meaning. Nerves, arteries and
+// veins are glossier than the rest of the plain material: chunkFinish says so in the last byte of vx, which that material leaves unused.
+var NERVE_TINTS = { plexus: [190, 84, 8], mixed: [226, 150, 18], skin: [252, 226, 66] },
+  NERVE_PLEXUS = /(trunk|cord|roots|division of \w+ trunk) of brachial plexus|^(Anterior|Posterior) root of spinal/i,
+  NERVE_SKIN = /\bcutaneous|sural|saphenous|supraclavicular nerve|great auricular|lesser occipital|digital branches|superficial branch of radial|dorsal branch of ulnar|palmar branch|transverse cervical/i,
+  nerveKinds = new Map();
+function nerveTint(st) {
+  if (layers[st.sys].key !== "nervous") return null;
+  let name = names[st.n][0];
+  if (!nerveKinds.has(name)) {
+    let path = st.grp < 0 ? [] : groupPath(st.grp).map((g) => names[atlasIndex.groups[g][0]][0]);
+    nerveKinds.set(name, path.includes("Spinal nerves") ? (NERVE_PLEXUS.test(name) ? "plexus" : NERVE_SKIN.test(name) ? "skin" : "mixed") : null);
+  }
+  let kind = nerveKinds.get(name);
+  if (!kind) return null;
+  let [r, g, b] = NERVE_TINTS[kind];
+  return { r, g, b, amp: 0, fb: 0 };
+}
+var isGlossy = (st) => /^(arteries|veins)$/.test(layers[st.sys].key) || (layers[st.sys].key === "nervous" && /nerve|plexus|trunk|branch|chorda/i.test(names[st.n][0]));
 function chunkSpec(i) {
   let t = layers[i[0].st.sys],
     muscle = t.key === "muscular" || i[0].st.id === "Linea alba",
@@ -3145,7 +3209,7 @@ function chunkSpec(i) {
       patch: patchOf(st, 7),
       parts: parts.map((T) => {
         let { position, normal, _relief: U } = T.packed ? {} : T.geometry.attributes,
-          { r, g, b, amp, fb } = FBR.test(st.id) && !FBX.test(st.id) ? FIV : CS(T.material, muscle);
+          { r, g, b, amp, fb } = nerveTint(st) || (FBR.test(st.id) && !FBX.test(st.id) ? FIV : CS(T.material, muscle));
         return {
           ...(T.packed ? { packed: T.packed } : { position: floats(position), normal: floats(normal), index: T.geometry.index.array }),
           matrix: Float64Array.from(T.matrixWorld.elements),
@@ -3184,6 +3248,7 @@ function chunkFinish(i, { pos: r, place, vx, full, index: l, ranges, boxes }) {
     let b = boxes[k];
     if (b) v.box = new Box3(new Vector3(b[0], b[1], b[2]), new Vector3(b[3], b[4], b[5]));
     f.union(v.box);
+    if (isGlossy(v)) for (let o = 2 * v.v0 + 1, end = 2 * v.v1; o < end; o += 2) vx[o] |= 0xff000000;
   });
   let g = new BufferGeometry();
   g.setAttribute("place", new BufferAttribute(place, 4));
@@ -3423,7 +3488,7 @@ function bvRun(d) {
 // of the fixes below, nor the layers they read. Without it (missing file), or with ?calcul in the URL, everything is computed as before:
 // this is how the tool makes the files (?calcul=releve keeps what each structure was before the fixes, in st.raw).
 var READY = /^(muscular|nervous|arteries|veins|fascia|lymphoid)$/,
-  COMPUTE = /[?&](calcul|brut|avant-os|avant-nerfs|avant-vaisseaux|avant-muscles|ajouts)(=|&|$)/.test(location.search),
+  COMPUTE = /[?&](calcul|brut|avant-os|avant-nerfs|avant-vaisseaux|avant-muscles|avant-tubes|ajouts)(=|&|$)/.test(location.search),
   RECORD = /[?&]calcul=releve(&|$)/.test(location.search),
   patchOf = (st, what) => {
     let p = layers[st.sys].ready && layers[st.sys].ready.get(st.i);
@@ -8916,6 +8981,7 @@ async function main() {
     QUALITY: quality,
     renderer: renderer,
     CHUNKS: chunks,
+    glossy: isGlossy,
     S: structures,
     SYS: layers,
     select: selectStructure,
