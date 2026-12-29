@@ -1161,30 +1161,30 @@
   {"t": "passe", "par": {"xyz": [17.4, 1209.6, 104.9]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "l"},
   {"t": "passe", "par": {"xyz": [17.2, 1190.2, 102.7]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "l"},
   {"t": "passe", "par": {"xyz": [18.1, 1170.8, 100.9]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "l"},
-  {"t": "passe", "par": {"xyz": [19.2, 1151.5, 98.5]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "l"},
-  {"t": "passe", "par": {"xyz": [21.2, 1132.5, 94.6]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "l"},
-  {"t": "passe", "par": {"xyz": [21.4, 1113.2, 92.0]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "l"},
-  {"t": "passe", "par": {"xyz": [9.1, 1097.6, 97.0]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "rameau qui descend derrière le muscle droit", "seul": "l"},
-  {"t": "passe", "par": {"xyz": [11.1, 1107.7, 95.5]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "rameau qui descend derrière le muscle droit", "seul": "l"},
-  {"t": "passe", "par": {"xyz": [16.1, 1116.9, 94.5]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "rameau qui descend derrière le muscle droit", "seul": "l"},
+  {"t": "passe", "par": {"xyz": [18.7, 1151.5, 99.0]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "l"},
+  {"t": "passe", "par": {"xyz": [21.1, 1132.5, 95.0]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "l"},
+  {"t": "passe", "par": {"xyz": [21.4, 1113.2, 91.2]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "l"},
+  {"t": "passe", "par": {"xyz": [9.1, 1097.6, 96.7]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "rameau qui descend derrière le muscle droit", "seul": "l"},
+  {"t": "passe", "par": {"xyz": [11.1, 1107.7, 95.2]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "rameau qui descend derrière le muscle droit", "seul": "l"},
+  {"t": "passe", "par": {"xyz": [16.1, 1116.9, 93.9]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "rameau qui descend derrière le muscle droit", "seul": "l"},
   {"t": "passe", "par": {"xyz": [15.6, 1228.2, 99.7]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "r"},
   {"t": "passe", "par": {"xyz": [17.4, 1209.6, 104.9]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "r"},
   {"t": "passe", "par": {"xyz": [17.2, 1190.2, 102.7]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "r"},
   {"t": "passe", "par": {"xyz": [18.1, 1170.8, 100.9]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "r"},
-  {"t": "passe", "par": {"xyz": [19.2, 1151.5, 98.5]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "r"},
-  {"t": "passe", "par": {"xyz": [21.2, 1132.5, 94.6]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "r"},
-  {"t": "passe", "par": {"xyz": [21.4, 1113.2, 92.0]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "r"},
-  {"t": "passe", "par": {"xyz": [9.1, 1097.6, 97.0]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "rameau qui descend derrière le muscle droit", "seul": "r"},
-  {"t": "passe", "par": {"xyz": [11.1, 1107.7, 95.5]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "rameau qui descend derrière le muscle droit", "seul": "r"},
-  {"t": "passe", "par": {"xyz": [16.1, 1116.9, 94.5]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "rameau qui descend derrière le muscle droit", "seul": "r"}
+  {"t": "passe", "par": {"xyz": [18.7, 1151.5, 99.0]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "r"},
+  {"t": "passe", "par": {"xyz": [21.1, 1132.5, 95.0]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "r"},
+  {"t": "passe", "par": {"xyz": [21.4, 1113.2, 91.2]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "descend droit derrière le muscle droit", "seul": "r"},
+  {"t": "passe", "par": {"xyz": [9.1, 1097.6, 96.7]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "rameau qui descend derrière le muscle droit", "seul": "r"},
+  {"t": "passe", "par": {"xyz": [11.1, 1107.7, 95.2]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "rameau qui descend derrière le muscle droit", "seul": "r"},
+  {"t": "passe", "par": {"xyz": [16.1, 1116.9, 93.9]}, "d": 4, "poids": 10, "toutes": true, "src": "A Gray", "txt": "rameau qui descend derrière le muscle droit", "seul": "r"}
  ],
  "depart_l": [
-  {"pres": [18.3, 1169.7, 102.4], "par": [[19.0, 1247.0, 98.0], [17.2, 1239.7, 99.0], [15.8, 1232.0, 99.2], [15.7, 1224.3, 100.7], [16.7, 1217.0, 103.4], [17.4, 1209.4, 104.9], [17.4, 1201.6, 104.5], [17.2, 1193.9, 103.3], [17.2, 1186.1, 102.2], [17.6, 1178.3, 101.5], [18.2, 1170.6, 100.9], [18.7, 1162.8, 100.2], [19.1, 1155.0, 99.1], [19.5, 1147.4, 97.7], [20.3, 1139.7, 96.0], [21.2, 1132.1, 94.5], [21.3, 1124.4, 93.3], [21.2, 1116.6, 92.3], [22.0, 1108.9, 91.6], [23.4, 1101.2, 91.4], [24.9, 1093.5, 91.8]]},
-  {"pres": [11.4, 1109.2, 95.3], "par": [[9.4, 1087.6, 97.8], [9.0, 1095.9, 97.2], [9.9, 1104.0, 96.1], [12.9, 1111.7, 94.8], [17.3, 1118.7, 94.5], [21.3, 1125.7, 93.5]]}
+  {"pres": [18.3, 1169.7, 102.4], "par": [[19.0, 1247.0, 98.0], [17.2, 1239.7, 99.0], [15.8, 1232.0, 99.2], [15.7, 1224.3, 100.7], [16.7, 1217.0, 103.4], [17.4, 1209.4, 104.9], [17.4, 1201.6, 104.5], [17.2, 1193.9, 103.3], [17.2, 1186.1, 102.2], [17.6, 1178.3, 101.5], [18.2, 1170.6, 100.9], [18.7, 1162.8, 100.2], [18.8, 1155.0, 99.4], [19.0, 1147.4, 98.4], [20.1, 1139.7, 96.7], [21.1, 1132.1, 94.9], [21.3, 1124.4, 93.1], [21.2, 1116.6, 91.6], [22.0, 1108.9, 90.7], [23.4, 1101.2, 90.7], [24.9, 1093.5, 91.3]]},
+  {"pres": [11.4, 1109.2, 94.9], "par": [[9.4, 1087.6, 97.8], [9.0, 1095.9, 96.9], [9.9, 1104.0, 95.9], [12.9, 1111.7, 94.3], [17.3, 1118.7, 93.9], [21.3, 1125.7, 93.4]]}
  ],
  "depart_r": [
-  {"pres": [18.3, 1169.7, 102.4], "par": [[19.0, 1247.0, 98.0], [17.2, 1239.7, 99.0], [15.8, 1232.0, 99.2], [15.7, 1224.3, 100.7], [16.7, 1217.0, 103.4], [17.4, 1209.4, 104.9], [17.4, 1201.6, 104.5], [17.2, 1193.9, 103.3], [17.2, 1186.1, 102.2], [17.6, 1178.3, 101.5], [18.2, 1170.6, 100.9], [18.7, 1162.8, 100.2], [19.1, 1155.0, 99.1], [19.5, 1147.4, 97.7], [20.3, 1139.7, 96.0], [21.2, 1132.1, 94.5], [21.3, 1124.4, 93.3], [21.2, 1116.6, 92.3], [22.0, 1108.9, 91.6], [23.4, 1101.2, 91.4], [24.9, 1093.5, 91.8]]},
-  {"pres": [11.4, 1109.2, 95.3], "par": [[9.4, 1087.6, 97.8], [9.0, 1095.9, 97.2], [9.9, 1104.0, 96.1], [12.9, 1111.7, 94.8], [17.3, 1118.7, 94.5], [21.3, 1125.7, 93.5]]}
+  {"pres": [18.3, 1169.7, 102.4], "par": [[19.0, 1247.0, 98.0], [17.2, 1239.7, 99.0], [15.8, 1232.0, 99.2], [15.7, 1224.3, 100.7], [16.7, 1217.0, 103.4], [17.4, 1209.4, 104.9], [17.4, 1201.6, 104.5], [17.2, 1193.9, 103.3], [17.2, 1186.1, 102.2], [17.6, 1178.3, 101.5], [18.2, 1170.6, 100.9], [18.7, 1162.8, 100.2], [18.8, 1155.0, 99.4], [19.0, 1147.4, 98.4], [20.1, 1139.7, 96.7], [21.1, 1132.1, 94.9], [21.3, 1124.4, 93.1], [21.2, 1116.6, 91.6], [22.0, 1108.9, 90.7], [23.4, 1101.2, 90.7], [24.9, 1093.5, 91.3]]},
+  {"pres": [11.4, 1109.2, 94.9], "par": [[9.4, 1087.6, 97.8], [9.0, 1095.9, 96.9], [9.9, 1104.0, 95.9], [12.9, 1111.7, 94.3], [17.3, 1118.7, 93.9], [21.3, 1125.7, 93.4]]}
  ]
 },
 "Superior epigastric veins": {

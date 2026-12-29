@@ -15,8 +15,11 @@ python outils/vaisseaux/refaire.py DOSSIER thorax [--vaisseau "Azygos vein;Hemi-
 python outils/vaisseaux/image.py DOSSIER x.png --montre "Azygos vein;Thoracic aorta;skeletal" --vif "Azygos vein" --vues av,g --avant
 # à la fin, une seule fois, les huit régions recalculées dans cet ordre (deux tours pour les quatre premières) :
 #   thorax abdomen bassin-cuisse jambe-pied cerveau tete-cou ms-haut ms-bas thorax abdomen bassin-cuisse jambe-pied
-node outils/hors-os/extraire.mjs DOSSIER_FLUIDE "?avant-vaisseaux" fluide (mêmes couches)
-python outils/vaisseaux/refaire.py DOSSIER --assembler DOSSIER_FLUIDE             # data/vaisseaux-detaille.json et -fluide.json
+python outils/vaisseaux/retoucher.py DOSSIER                                     # une fois, après tout calcul de la cuisse, du genou ou du thorax
+# assembler depuis deux extractions SANS la couche fascia (sinon les veines superficielles sont déjà déplacées par p2Fix, et finissent à côté) :
+node outils/hors-os/extraire.mjs DOSSIER_NU "?avant-vaisseaux" detaille skeletal,muscular,nervous,arteries,veins,heart,joints,visceral,lymphoid
+node outils/hors-os/extraire.mjs DOSSIER_FLUIDE "?avant-vaisseaux" fluide (mêmes couches, sans fascia)
+python outils/vaisseaux/refaire.py DOSSIER_NU --assembler DOSSIER_FLUIDE          # data/vaisseaux-detaille.json et -fluide.json
 node outils/precalcul.mjs && node outils/versions.mjs
 ```
 
