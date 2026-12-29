@@ -1,0 +1,4374 @@
+{
+ "_": "Cou et tronc. Règles communes aux deux côtés (le correcteur calcule à gauche et reporte en miroir) ; les rapports propres à un côté (arc aortique, artère subclavière, atrium...) sont mesurés à part.",
+ "Vagus nerve (X)": {"limites_l": {"pli": "coude vrai : les radicelles sortent du bulbe vers le dehors, puis le nerf plonge dans le foramen jugulaire"},
+  "limites_r": {"muscle": "le diaphragme du modèle n'a pas d'orifice : 26 % des sommets de l'oesophage y sont eux-mêmes à plus de 1 mm entre y 1200 et 1240, et le nerf suit l'oesophage", "pli": "coude vrai : les radicelles sortent du bulbe vers le dehors, puis le nerf plonge dans le foramen jugulaire"},
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
+  "origine": [
+   {
+    "par": {
+     "xyz": [
+      3.7,
+      1574.1,
+      -14.6
+     ]
+    },
+    "d": 4,
+    "src": "S p.339"
+   },
+   {
+    "a": "Medulla oblongata",
+    "d": 3,
+    "src": "S p.339"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Oesophagus",
+    "d": 3,
+    "src": "S p.485"
+   }
+  ],
+  "calibre": [
+   0.8,
+   2.8,
+   2.8,
+   2.7,
+   2.6,
+   2.6,
+   2.5,
+   2.5,
+   2.4,
+   2.4,
+   2.4,
+   2.4,
+   2.3,
+   2.3,
+   2.2,
+   2.2,
+   2.2,
+   2.1,
+   2.1,
+   2,
+   2
+  ],
+  "note": "calibre : valeurs communes (2,8 à 2 mm), sauf les radicelles à la sortie du bulbe, fines, que 2,8 mm transformait en grappe ; trachée : au-dessus du manubrium le nerf est encore dans la gaine carotidienne ; à gauche la carotide commune puis l'arc aortique l'en séparent (A Gray) : la règle ne vaut qu'à droite ; hiatus : jusqu'au passage sur la face postérieure de l'estomac",
+  "calibre_r": [
+   0.8,
+   2.8,
+   2.8,
+   2.7,
+   2.7,
+   2.6,
+   2.6,
+   2.5,
+   2.5,
+   2.4,
+   2.4,
+   2.3,
+   2.3,
+   2.2,
+   2.1,
+   2,
+   1.8,
+   1.6,
+   1.4,
+   1.2,
+   1.1
+  ],
+  "libre_r": [
+   "Thoracic aorta"
+  ],
+  "regles": [
+   {
+    "t": "entre",
+    "avec": [
+     "Temporal bone",
+     "Occipital bone"
+    ],
+    "d": 10,
+    "poids": 0.5,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1564,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1572,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "pres": "Temporal bone",
+      "d": 10
+     }
+    ],
+    "src": "S p.339",
+    "txt": "traverse le foramen jugulaire, entre l'os temporal et l'os occipital"
+   },
+   {
+    "t": "entre",
+    "avec": [
+     [
+      "Internal carotid artery",
+      "Left common carotid artery",
+      "Right common carotid artery"
+     ],
+     "Internal jugular vein"
+    ],
+    "d": 9,
+    "poids": 3,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1432,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1476,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.441",
+    "txt": "dans la gaine carotidienne, entre l'artère carotide (en dedans) et la veine jugulaire interne (en dehors)"
+   },
+   {
+    "t": "longe",
+    "avec": [
+     "Internal carotid artery",
+     "Left common carotid artery",
+     "Right common carotid artery"
+    ],
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1476,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1555,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.441",
+    "txt": "reste dans la gaine carotidienne, contre la carotide interne"
+   },
+   {
+    "t": "longe",
+    "avec": "Internal jugular vein",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1476,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1550,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.441",
+    "txt": "reste dans la gaine carotidienne, contre la veine jugulaire interne"
+   },
+   {
+    "t": "entre",
+    "avec": [
+     [
+      "Internal carotid artery",
+      "Left common carotid artery",
+      "Right common carotid artery"
+     ],
+     "Internal jugular vein"
+    ],
+    "d": 9,
+    "poids": 0,
+    "limite": "de y 1484 à 1530 la veine jugulaire interne du modèle passe en avant et en dedans de la carotide interne (x 28, contre 33), des deux côtés : aucun trajet n'est entre les deux vaisseaux et derrière la veine",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1476,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1555,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.441",
+    "txt": "au-dessus de la bifurcation, entre la carotide interne (en dedans) et la veine jugulaire interne (en dehors)"
+   },
+   {
+    "t": "cote",
+    "avec": "Internal jugular vein",
+    "k": "post",
+    "d": 10,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1432,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1522,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.470",
+    "txt": "en arrière de la veine jugulaire interne dans la gaine carotidienne"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Left common carotid artery",
+     "Right common carotid artery"
+    ],
+    "k": "lat",
+    "d": 9,
+    "poids": 10,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1428,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1462,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.441",
+    "txt": "en dehors de l'artère carotide commune"
+   },
+   {
+    "t": "cote",
+    "avec": "Right subclavian artery",
+    "k": "ant",
+    "d": 10,
+    "ou": [
+     {
+      "pres": "Right subclavian artery",
+      "d": 10
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1405,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1425,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en avant de l'artère subclavière à l'entrée du thorax",
+    "seul": "r",
+    "limite": "à son origine la subclavière du modèle est un renflement de 5 mm de rayon (axe x 20, z 10) : le nerf passe devant l'artère (z 11, elle va de z 10 à -2), mais ce renflement, à côté de lui, est ce qu'il a de plus proche"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Left brachiocephalic vein",
+     "Right brachiocephalic vein",
+     "Internal jugular vein"
+    ],
+    "k": "post",
+    "d": 16,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1405,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1425,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en arrière de la veine brachiocéphalique et de la jonction jugulo-subclavière"
+   },
+   {
+    "t": "cote",
+    "avec": "Trachea",
+    "k": "lat",
+    "d": 15,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1372,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "bord": [
+        "Manubrium of sternum",
+        "sup"
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dehors de la trachée à l'étage supérieur du médiastin",
+    "seul": "r"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Left main bronchus",
+     "Right main bronchus"
+    ],
+    "k": "post",
+    "d": 10,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1349,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1356,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.459",
+    "txt": "en arrière de la bronche principale, donc du hile du poumon"
+   },
+   {
+    "t": "longe",
+    "avec": "Oesophagus",
+    "d": 9,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1215,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1349,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.459",
+    "txt": "rejoint l'oesophage derrière le hile, et le suit"
+   },
+   {
+    "t": "entre",
+    "avec": [
+     "Left common carotid artery",
+     "Left subclavian artery"
+    ],
+    "k": "ant",
+    "d": 9,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1398,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1414,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "txt": "gauche : descend entre la carotide commune et la subclavière gauches",
+    "src": "A Gray",
+    "poids": 2,
+    "seul": "l"
+   },
+   {
+    "t": "cote",
+    "avec": "Aortic arch",
+    "k": "lat",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1364,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1388,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "txt": "gauche : croise la face latérale de l'arc aortique",
+    "src": "S p.381",
+    "poids": 12,
+    "seul": "l"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "Aortic arch"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1355,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1400,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "txt": "gauche : sans entrer dans l'arc aortique",
+    "src": "S p.381",
+    "poids": 12,
+    "seul": "l"
+   },
+   {"t": "cote", "avec": "Phrenic nerve", "k": "post", "d": 30, "ou": [{"dela": {"xyz": [0, 1364, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 1392, 0]}, "vers": "inf"}], "txt": "gauche : en arrière du phrénique sur l'arc aortique", "src": "A Gray", "seul": "l"},
+   {
+    "t": "hors",
+    "avec": [
+     "Trachea"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1345,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1400,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "txt": "droite : sans entrer dans la trachée",
+    "src": "A Gray",
+    "poids": 5,
+    "seul": "r"
+   },
+   {
+    "t": "cote",
+    "avec": "Right subclavian artery",
+    "k": "ant",
+    "d": 9,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1408,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1424,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "pres": "Right subclavian artery",
+      "d": 9
+     }
+    ],
+    "txt": "droite : croise la face antérieure de l'artère subclavière droite",
+    "src": "A Gray",
+    "poids": 12,
+    "seul": "r",
+    "limite": "à son origine la subclavière du modèle est un renflement de 5 mm de rayon (axe x 20, z 10) : le nerf passe devant l'artère (z 11, elle va de z 10 à -2), mais ce renflement, à côté de lui, est ce qu'il a de plus proche"
+   },
+   {
+    "t": "cote",
+    "avec": "Trachea",
+    "k": "lat",
+    "d": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1366,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1400,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "txt": "droite : descend contre la face droite de la trachée",
+    "src": "A Gray",
+    "poids": 2,
+    "seul": "r"
+   },
+   {
+    "t": "cote",
+    "avec": "Azygos vein",
+    "k": "med",
+    "d": 10,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1352,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1368,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "txt": "droite : en dedans de la crosse de la veine azygos",
+    "src": "A Gray",
+    "poids": 0,
+    "seul": "r",
+    "limite": "de y 1352 à 1368 la crosse azygos du modèle (x 6 à 15) est enfoncée dans la trachée et la bronche droite (x jusqu'à 14 et 17) : pas de place en dedans d'elle"
+   },
+   {
+    "t": "cote",
+    "avec": "Oesophagus",
+    "k": "post+lat",
+    "d": 9,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1222,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1345,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "txt": "droite : suit la face postérieure et droite de l'oesophage",
+    "src": "S p.460",
+    "poids": 12,
+    "cos": 0.2,
+    "seul": "r"
+   },
+   {
+    "t": "cote",
+    "avec": "Oesophagus",
+    "k": "post",
+    "d": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1207,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1222,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        -15,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     }
+    ],
+    "txt": "droite : passe derrière l'oesophage dans son hiatus (tronc vagal postérieur)",
+    "src": "A Gray",
+    "poids": 2,
+    "cos": 0.2,
+    "seul": "r"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      6,
+      1335,
+      -36
+     ]
+    },
+    "d": 6,
+    "poids": 12,
+    "src": "S p.460",
+    "txt": "droite : face postérieure et droite de l'oesophage, y 1335",
+    "seul": "r"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      6,
+      1318,
+      -36
+     ]
+    },
+    "d": 6,
+    "poids": 12,
+    "src": "S p.460",
+    "txt": "droite : face postérieure et droite de l'oesophage, y 1318",
+    "seul": "r"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      6,
+      1302,
+      -34
+     ]
+    },
+    "d": 6,
+    "poids": 12,
+    "src": "S p.460",
+    "txt": "droite : face postérieure et droite de l'oesophage, y 1302",
+    "seul": "r"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      7,
+      1288,
+      -30
+     ]
+    },
+    "d": 6,
+    "poids": 12,
+    "src": "S p.460",
+    "txt": "droite : face postérieure et droite de l'oesophage, y 1288",
+    "seul": "r"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      7,
+      1274,
+      -25
+     ]
+    },
+    "d": 6,
+    "poids": 12,
+    "src": "S p.460",
+    "txt": "droite : face postérieure et droite de l'oesophage, y 1274",
+    "seul": "r"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      7,
+      1262,
+      -20
+     ]
+    },
+    "d": 6,
+    "poids": 12,
+    "src": "S p.460",
+    "txt": "droite : face postérieure et droite de l'oesophage, y 1262",
+    "seul": "r"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      15,
+      1392,
+      -5
+     ]
+    },
+    "d": 6,
+    "poids": 12,
+    "src": "A Gray",
+    "txt": "droite : contre la face droite de la trachée, y 1392",
+    "seul": "r"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      16,
+      1380,
+      -11
+     ]
+    },
+    "d": 6,
+    "poids": 12,
+    "src": "A Gray",
+    "txt": "droite : contre la face droite de la trachée, y 1380",
+    "seul": "r"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      15,
+      1370,
+      -18
+     ]
+    },
+    "d": 6,
+    "poids": 12,
+    "src": "A Gray",
+    "txt": "droite : contourne en dehors la bifurcation, y 1370",
+    "seul": "r"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      10,
+      1352,
+      -26
+     ]
+    },
+    "d": 6,
+    "poids": 12,
+    "src": "A Gray",
+    "txt": "droite : derrière la bronche principale droite, y 1352",
+    "seul": "r"
+   },
+   {
+    "t": "longe",
+    "avec": "Stomach",
+    "d": 5,
+    "seul": "r",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        -26,
+        0,
+        0
+       ]
+      },
+      "vers": "med"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "droite : le tronc vagal postérieur donne ses rameaux gastriques contre la face postérieure de l'estomac"
+   }
+  ]
+ },
+ "Superior laryngeal nerve": {
+  "origine": [
+   {
+    "a": "Vagus nerve (X)",
+    "src": "S p.441"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Laryngopharynx",
+    "d": 2,
+    "src": "S p.471"
+   },
+   {
+    "a": "Oblique part of cricothyroid muscle",
+    "d": 2,
+    "src": "A Gray"
+   }
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Internal carotid artery",
+    "k": "med+post",
+    "d": 9,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1512,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1556,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "descend en arrière puis en dedans de l'artère carotide interne"
+   },
+   {
+    "t": "cote",
+    "avec": "External carotid artery",
+    "k": "med",
+    "d": 16,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1505,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1530,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dedans de l'artère carotide externe"
+   },
+   {
+    "t": "longe",
+    "avec": [
+     "Superior pharyngeal constrictor",
+     "Middle pharyngeal constrictor",
+     "Inferior pharyngeal constrictor",
+     "Stylopharyngeus muscle",
+     "Longus capitis muscle"
+    ],
+    "d": 6,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1495,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1545,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "appliqué contre la paroi latérale du pharynx"
+   },
+   {
+    "t": "cote",
+    "avec": "Hyoid bone",
+    "k": "post+inf",
+    "d": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1492,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1506,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Rouvière",
+    "txt": "passe en arrière et au-dessous de la grande corne de l'os hyoïde"
+   },
+   {
+    "t": "longe",
+    "avec": [
+     "Quadrangular membrane",
+     "Lateral thyrohyoid ligament",
+     "Median thyrohyoid ligament",
+     "Thyrohyoid muscle",
+     "Laryngopharynx"
+    ],
+    "d": 5,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1497,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "pres": "Laryngopharynx",
+      "d": 4
+     }
+    ],
+    "toutes": true,
+    "src": "S p.441",
+    "txt": "le rameau interne perce la membrane thyro-hyoïdienne, sous le muscle thyro-hyoïdien"
+   },
+   {
+    "t": "longe",
+    "avec": "Inferior pharyngeal constrictor",
+    "d": 5,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1464,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1488,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "toutes": true,
+    "src": "A Gray",
+    "txt": "le rameau externe suit la face latérale du constricteur inférieur"
+   },
+   {
+    "t": "cote",
+    "avec": "Superior thyroid artery",
+    "k": "post+med",
+    "d": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1476,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1490,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "toutes": true,
+    "src": "A Gray",
+    "txt": "le rameau externe reste en dedans et en arrière de l'artère thyroïdienne supérieure"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "Thyroid cartilage",
+     "Inferior pharyngeal constrictor"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1464,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1488,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "toutes": true,
+    "src": "A Gray",
+    "txt": "le rameau externe reste en dehors du cartilage thyroïde et du constricteur"
+   }
+  ]
+ },
+ "Recurrent laryngeal nerve": {
+  "origine": [
+   {
+    "a": "Vagus nerve (X)",
+    "src": "S p.441"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Lateral crico-arytenoid muscle",
+    "d": 3,
+    "src": "A Gray"
+   }
+  ],
+  "traverse": [
+   "Inferior pharyngeal constrictor"
+  ],
+  "pli": 130,
+  "limites": {
+   "pli": "boucle vraie sous l'arc aortique ou l'artère subclavière : le contrôle de sinuosité (0,8 sur 30 mm) ne se règle pas par nerf"
+  },
+  "regles": [
+   {
+    "t": "cote",
+    "avec": [
+     "Aortic arch",
+     "Right subclavian artery"
+    ],
+    "k": "inf",
+    "d": 8,
+    "min": 0.25,
+    "ou": [
+     {
+      "pres": [
+       "Aortic arch",
+       "Right subclavian artery"
+      ],
+      "d": 8
+     }
+    ],
+    "src": "A Gray",
+    "txt": "fait sa boucle sous l'artère : arc aortique à gauche, artère subclavière à droite"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Aortic arch",
+     "Right subclavian artery"
+    ],
+    "k": "post+med",
+    "d": 12,
+    "min": 0.3,
+    "ou": [
+     {
+      "pres": [
+       "Aortic arch",
+       "Right subclavian artery"
+      ],
+      "d": 12
+     }
+    ],
+    "src": "A Gray",
+    "txt": "puis remonte derrière et en dedans de l'artère qu'il a contournée"
+   },
+   {
+    "t": "longe",
+    "avec": "Trachea",
+    "d": 5,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1430,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1462,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.441",
+    "txt": "remonte dans le sillon entre la trachée et l'oesophage : contre la trachée"
+   },
+   {
+    "t": "longe",
+    "avec": "Oesophagus",
+    "d": 5,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1430,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1462,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.441",
+    "txt": "remonte dans le sillon entre la trachée et l'oesophage : contre l'oesophage"
+   },
+   {
+    "t": "longe",
+    "avec": "Lateral crico-arytenoid muscle",
+    "d": 1.4,
+    "poids": 5,
+    "ou": {
+     "soi": [
+      0.96,
+      1
+     ]
+    },
+    "src": "A Gray",
+    "txt": "finit au contact des muscles intrinsèques du larynx"
+   },
+   {
+    "t": "cote",
+    "avec": "Thyroid gland",
+    "k": "post+med",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1456,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1466,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en arrière et en dedans du lobe de la thyroïde"
+   },
+   {
+    "t": "cote",
+    "avec": "Thyroid cartilage",
+    "k": "med",
+    "d": 5,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1464,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1475,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "entre dans le larynx derrière l'articulation crico-thyroïdienne, en dedans de la corne inférieure"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "Aortic arch"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1345,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1400,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "txt": "gauche : sans entrer dans l'arc aortique",
+    "src": "A Gray",
+    "poids": 12,
+    "seul": "l"
+   },
+   {
+    "t": "cote",
+    "avec": "Ligamentum arteriosum",
+    "k": "post+lat",
+    "d": 8,
+    "ou": [
+     {
+      "pres": "Ligamentum arteriosum",
+      "d": 8
+     }
+    ],
+    "txt": "gauche : contourne l'arc derrière le ligament artériel",
+    "src": "A Gray",
+    "min": 0.4,
+    "seul": "l"
+   },
+   {
+    "t": "cote",
+    "avec": "Aortic arch",
+    "k": "inf",
+    "d": 6,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1340,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1366,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "txt": "gauche : passe sous l'arc aortique",
+    "src": "A Gray",
+    "min": 0.6,
+    "poids": 4,
+    "seul": "l"
+   },
+   {
+    "t": "cote",
+    "avec": "Aortic arch",
+    "k": "med+post",
+    "d": 9,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1374,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1396,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        16,
+        0,
+        0
+       ]
+      },
+      "vers": "med"
+     }
+    ],
+    "txt": "gauche : remonte en dedans de l'arc, contre la trachée",
+    "src": "A Gray",
+    "poids": 3,
+    "seul": "l"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "Right subclavian artery",
+     "Right common carotid artery",
+     "Brachiocephalic trunk"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1395,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1440,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "txt": "droite : sans entrer dans les artères",
+    "src": "A Gray",
+    "poids": 4,
+    "seul": "r"
+   },
+   {
+    "t": "cote",
+    "avec": "Right subclavian artery",
+    "k": "inf",
+    "d": 7,
+    "ou": [
+     {
+      "pres": "Right subclavian artery",
+      "d": 7
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1413,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "txt": "droite : passe sous l'artère subclavière droite",
+    "src": "A Gray",
+    "min": 0.6,
+    "poids": 4,
+    "seul": "r"
+   },
+   {
+    "t": "cote",
+    "avec": "Right subclavian artery",
+    "k": "post+med",
+    "d": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1413,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1424,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        20,
+        0,
+        0
+       ]
+      },
+      "vers": "med"
+     }
+    ],
+    "txt": "droite : remonte derrière et en dedans de l'artère subclavière",
+    "src": "A Gray",
+    "poids": 2,
+    "seul": "r"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      19,
+      1406,
+      8
+     ]
+    },
+    "d": 6,
+    "poids": 12,
+    "src": "A Gray",
+    "txt": "droite : sous l'artère subclavière, y 1406",
+    "seul": "r"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      15,
+      1412,
+      -4
+     ]
+    },
+    "d": 6,
+    "poids": 12,
+    "src": "A Gray",
+    "txt": "droite : derrière l'artère subclavière, y 1412",
+    "seul": "r"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      12,
+      1428,
+      -7
+     ]
+    },
+    "d": 6,
+    "poids": 12,
+    "src": "A Gray",
+    "txt": "droite : gagne le sillon trachéo-oesophagien, y 1428",
+    "seul": "r"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      11,
+      1443,
+      -2
+     ]
+    },
+    "d": 6,
+    "poids": 12,
+    "src": "A Gray",
+    "txt": "droite : dans le sillon trachéo-oesophagien, y 1443",
+    "seul": "r"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "Trachea"
+    ],
+    "poids": 5,
+    "src": "A Gray",
+    "txt": "droite : sans entrer dans la trachée",
+    "seul": "r",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1400,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1460,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ]
+   }
+  ],
+  "origine_r": [
+   {
+    "a": "Vagus nerve (X)",
+    "pres": {
+     "xyz": [
+      20,
+      1409,
+      18
+     ]
+    },
+    "src": "S p.441"
+   }
+  ]
+ },
+ "Accessory nerve (XI)": {
+  "origine": [
+   {
+    "par": {
+     "xyz": [
+      3.7,
+      1569.4,
+      -16.3
+     ]
+    },
+    "d": 4,
+    "src": "R p.35"
+   },
+   {
+    "a": "Medulla oblongata",
+    "d": 3,
+    "src": "R p.35"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Sternocleidomastoid muscle",
+    "d": 2,
+    "src": "R p.35"
+   },
+   {
+    "a": "Ascending part of trapezius muscle",
+    "d": 3,
+    "src": "R p.35"
+   },
+   {
+    "a": "Descending part of trapezius muscle",
+    "d": 3,
+    "src": "R p.35"
+   }
+  ],
+  "pli": 80,
+  "limites": {
+   "pli": "virage vrai : la racine spinale monte par le foramen magnum puis tourne vers le foramen jugulaire ; le contrôle de sinuosité (0,8 sur 30 mm) ne se règle pas par nerf"
+  },
+  "regles": [
+   {
+    "t": "entre",
+    "avec": [
+     "Temporal bone",
+     "Occipital bone"
+    ],
+    "d": 10,
+    "poids": 0.5,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1562,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "pres": "Temporal bone",
+      "d": 10
+     }
+    ],
+    "toutes": true,
+    "src": "R p.35",
+    "txt": "traverse le foramen jugulaire avec le IX et le X"
+   },
+   {
+    "t": "cote",
+    "avec": "Internal jugular vein",
+    "k": "lat",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1536,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1556,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "pres": "Internal jugular vein",
+      "d": 10
+     }
+    ],
+    "toutes": true,
+    "src": "A Gray",
+    "txt": "croise la face latérale de la veine jugulaire interne"
+   },
+   {
+    "t": "cote",
+    "avec": "Posterior belly of digastric muscle",
+    "k": "med",
+    "d": 8,
+    "poids": 4,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1541,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1552,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "pres": "Posterior belly of digastric muscle",
+      "d": 8
+     }
+    ],
+    "toutes": true,
+    "src": "A Gray",
+    "txt": "en dedans du ventre postérieur du digastrique, jusqu'à son bord inférieur"
+   },
+   {
+    "t": "cote",
+    "avec": "Sternocleidomastoid muscle",
+    "k": "med+post",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1516,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1530,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "toutes": true,
+    "src": "R p.35",
+    "txt": "aborde la face profonde du sterno-cléido-mastoïdien"
+   },
+   {
+    "t": "cote",
+    "avec": "Levator scapulae",
+    "k": "lat+post",
+    "d": 6,
+    "ou": [
+     {
+      "pres": "Levator scapulae",
+      "d": 10
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1455,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1510,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -16
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "toutes": true,
+    "src": "A Gray",
+    "txt": "traverse le triangle postérieur sur la face superficielle de l'élévateur de la scapula"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Ascending part of trapezius muscle",
+     "Transverse part of trapezius muscle",
+     "Descending part of trapezius muscle"
+    ],
+    "k": "ant",
+    "d": 10,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1295,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1400,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -30
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "toutes": true,
+    "src": "R p.35",
+    "txt": "sous le trapèze : contre sa face profonde, antérieure"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Ascending part of trapezius muscle",
+     "Transverse part of trapezius muscle",
+     "Descending part of trapezius muscle"
+    ],
+    "k": "ant+med",
+    "d": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1400,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1470,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -30
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "toutes": true,
+    "src": "R p.35",
+    "txt": "aborde le trapèze par sa face profonde, en avant et en dedans de son bord antérieur"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "Ascending part of trapezius muscle",
+     "Transverse part of trapezius muscle",
+     "Descending part of trapezius muscle"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1295,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1500,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "toutes": true,
+    "src": "A Gray",
+    "txt": "reste à la face profonde du trapèze"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Rhomboid major muscle",
+     "Rhomboid minor muscle"
+    ],
+    "k": "post",
+    "d": 10,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1300,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1400,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "toutes": true,
+    "src": "A Gray",
+    "txt": "en arrière des rhomboïdes, entre eux et le trapèze"
+   }
+  ]
+ },
+ "Greater occipital nerve": {
+  "origine": [
+   {
+    "a": [
+     "Anterior root of spinal nerve",
+     "Posterior root of spinal nerve",
+     "Spinal ganglion"
+    ],
+    "src": "S p.302"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Epicranial aponeurosis",
+    "d": 4,
+    "src": "R p.37"
+   }
+  ],
+  "traverse": [
+   "Spinalis capitis muscle",
+   "Ascending part of trapezius muscle"
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Atlas (C1)",
+    "k": "inf",
+    "d": 16,
+    "ou": {
+     "soi": [
+      0,
+      0.05
+     ]
+    },
+    "src": "R p.37",
+    "txt": "émerge sous l'arc postérieur de l'atlas"
+   },
+   {
+    "t": "cote",
+    "avec": "Axis (C2)",
+    "k": "sup+lat",
+    "d": 16,
+    "ou": {
+     "soi": [
+      0,
+      0.05
+     ]
+    },
+    "src": "R p.37",
+    "txt": "et au-dessus de l'arc de l'axis"
+   },
+   {
+    "t": "cote",
+    "avec": "Obliquus inferior capitis muscle",
+    "k": "inf",
+    "d": 5,
+    "poids": 8,
+    "ou": {
+     "soi": [
+      0.04,
+      0.12
+     ]
+    },
+    "src": "R p.37",
+    "txt": "contourne le bord inférieur de l'oblique inférieur de la tête"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Obliquus inferior capitis muscle",
+     "Rectus posterior major capitis muscle"
+    ],
+    "k": "post",
+    "d": 10,
+    "poids": 5,
+    "ou": {
+     "soi": [
+      0.14,
+      0.28
+     ]
+    },
+    "src": "A Gray",
+    "txt": "monte sur la face postérieure de l'oblique inférieur et du grand droit postérieur"
+   },
+   {
+    "t": "dans",
+    "avec": "Spinalis capitis muscle",
+    "ou": {
+     "soi": [
+      0.08,
+      0.5
+     ]
+    },
+    "src": "S p.302",
+    "txt": "traverse les muscles profonds de la nuque (semi-épineux de la tête, nommé ici épineux de la tête)"
+   },
+   {
+    "t": "dans",
+    "avec": "Ascending part of trapezius muscle",
+    "min": 0.05,
+    "ou": {
+     "soi": [
+      0.25,
+      0.55
+     ]
+    },
+    "src": "R p.37",
+    "txt": "traverse le trapèze près de son insertion occipitale"
+   },
+   {
+    "t": "cote",
+    "avec": "Occipital bone",
+    "k": "post",
+    "d": 9,
+    "ou": {
+     "soi": [
+      0.5,
+      0.8
+     ]
+    },
+    "src": "R p.37",
+    "txt": "devient sous-cutané sur l'écaille de l'os occipital"
+   },
+   {
+    "t": "cote",
+    "avec": "Occipital artery",
+    "k": "med",
+    "d": 30,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1610,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1650,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dedans de l'artère occipitale"
+   },
+   {
+    "t": "longe",
+    "avec": "Epicranial aponeurosis",
+    "d": 8,
+    "ou": {
+     "soi": [
+      0.75,
+      1
+     ]
+    },
+    "src": "R p.37",
+    "txt": "monte vers le vertex dans le tissu sous-cutané"
+   }
+  ]
+ },
+ "Lesser occipital nerve": {
+  "origine": [
+   {
+    "a": [
+     "Anterior root of spinal nerve",
+     "Spinal ganglion"
+    ],
+    "src": "S p.303"
+   }
+  ],
+  "fin": [
+   {
+    "a": [
+     "Occipitalis muscle",
+     "Temporoparietalis muscle"
+    ],
+    "d": 4,
+    "src": "R p.37"
+   }
+  ],
+  "pli": 100,
+  "limites": {
+   "pli": "crochet vrai autour du nerf accessoire et du bord postérieur du muscle : le contrôle de sinuosité (0,8 sur 30 mm) ne se règle pas par nerf"
+  },
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Sternocleidomastoid muscle",
+    "k": "med+post",
+    "d": 14,
+    "ou": {
+     "soi": [
+      0.12,
+      0.32
+     ]
+    },
+    "src": "S p.303",
+    "txt": "passe en dedans du sterno-cléido-mastoïdien pour gagner son bord postérieur"
+   },
+   {
+    "t": "cote",
+    "avec": "Sternocleidomastoid muscle",
+    "k": "post",
+    "d": 5,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1530,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1582,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -14
+       ]
+      },
+      "vers": "post"
+     },
+     {
+      "dela": {
+       "xyz": [
+        40,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     }
+    ],
+    "src": "R p.37",
+    "txt": "monte le long du bord postérieur du sterno-cléido-mastoïdien"
+   },
+   {
+    "t": "cote",
+    "avec": "Accessory nerve (XI)",
+    "k": "inf+lat",
+    "d": 8,
+    "poids": 3,
+    "min": 0.4,
+    "ou": [
+     {
+      "pres": "Accessory nerve (XI)",
+      "d": 8
+     }
+    ],
+    "src": "A Gray",
+    "txt": "contourne le nerf accessoire par-dessous"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Splenius capitis muscle",
+     "Levator scapulae"
+    ],
+    "k": "lat",
+    "d": 16,
+    "poids": 0.3,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1530,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1566,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        40,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "superficiel, en dehors du splénius et de l'élévateur de la scapula"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Occipital bone",
+     "Temporal bone"
+    ],
+    "k": "lat+post",
+    "d": 9,
+    "ou": {
+     "soi": [
+      0.8,
+      1
+     ]
+    },
+    "src": "S p.303",
+    "txt": "se ramifie sur la région mastoïdienne, en arrière du pavillon"
+   },
+   {
+    "t": "longe",
+    "avec": [
+     "Occipitalis muscle",
+     "Temporoparietalis muscle"
+    ],
+    "d": 4,
+    "ou": {
+     "soi": [
+      0.93,
+      1
+     ]
+    },
+    "src": "R p.37",
+    "txt": "finit contre le muscle occipital, sous la peau"
+   },
+   {
+    "t": "cote",
+    "avec": "Greater occipital nerve",
+    "k": "lat",
+    "d": 60,
+    "ou": {
+     "soi": [
+      0.7,
+      1
+     ]
+    },
+    "src": "R p.37",
+    "txt": "dans la continuité latérale du nerf grand occipital"
+   }
+  ]
+ },
+ "Great auricular nerve": {
+  "origine": [
+   {
+    "a": [
+     "Anterior root of spinal nerve"
+    ],
+    "src": "S p.303"
+   },
+   {
+    "a": "Parotid gland",
+    "d": 3,
+    "src": "A Gray"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Parotid gland",
+    "d": 2,
+    "src": "A Gray"
+   },
+   {
+    "a": [
+     "Temporoparietalis muscle",
+     "Temporal bone"
+    ],
+    "d": 4,
+    "src": "S p.303"
+   }
+  ],
+  "pli": 100,
+  "limites": {
+   "pli": "demi-tour vrai autour du bord postérieur du sterno-cléido-mastoïdien : le contrôle de sinuosité (0,8 sur 30 mm) ne se règle pas par nerf"
+  },
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Sternocleidomastoid muscle",
+    "k": "med+post",
+    "d": 14,
+    "poids": 0.4,
+    "ou": {
+     "soi": [
+      0.08,
+      0.2
+     ]
+    },
+    "src": "S p.304",
+    "txt": "passe en dedans du muscle pour gagner le point nerveux, au milieu de son bord postérieur"
+   },
+   {
+    "t": "frac",
+    "de": {
+     "bord": [
+      "Sternocleidomastoid muscle",
+      "sup"
+     ]
+    },
+    "a": {
+     "bord": [
+      "Sternocleidomastoid muscle",
+      "inf"
+     ]
+    },
+    "k": "inf",
+    "f": [
+     0.35,
+     0.6
+    ],
+    "ou": {
+     "soi": [
+      0.16,
+      0.3
+     ]
+    },
+    "src": "S p.304",
+    "txt": "émerge au milieu du bord postérieur du sterno-cléido-mastoïdien"
+   },
+   {
+    "t": "cote",
+    "avec": "Sternocleidomastoid muscle",
+    "k": "lat",
+    "d": 4,
+    "poids": 2,
+    "ou": {
+     "soi": [
+      0.4,
+      0.78
+     ]
+    },
+    "src": "S p.303",
+    "txt": "croise en diagonale la face latérale du sterno-cléido-mastoïdien"
+   },
+   {
+    "t": "cote",
+    "avec": "Sternocleidomastoid muscle",
+    "k": "post+lat",
+    "d": 6,
+    "ou": {
+     "soi": [
+      0.26,
+      0.4
+     ]
+    },
+    "src": "S p.303",
+    "txt": "contourne le bord postérieur du muscle"
+   },
+   {
+    "t": "cote",
+    "avec": "External jugular vein",
+    "k": "post",
+    "d": 10,
+    "ou": [
+     {
+      "soi": [
+       0.4,
+       0.6
+      ]
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en arrière de la veine jugulaire externe, parallèle à elle"
+   },
+   {
+    "t": "longe",
+    "avec": "Parotid gland",
+    "d": 3,
+    "poids": 2,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1552,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        12
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "toutes": true,
+    "src": "A Gray",
+    "txt": "le rameau antérieur gagne la face superficielle de la parotide"
+   },
+   {
+    "t": "cote",
+    "avec": "Temporal bone",
+    "k": "lat",
+    "d": 10,
+    "ou": {
+     "soi": [
+      0.78,
+      1
+     ]
+    },
+    "src": "S p.303",
+    "txt": "le rameau postérieur monte sur la mastoïde vers le pavillon"
+   }
+  ]
+ },
+ "Transverse cervical nerve": {
+  "origine": [
+   {
+    "a": [
+     "Great auricular nerve",
+     "Anterior root of spinal nerve"
+    ],
+    "src": "S p.303"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Platysma",
+    "d": 1,
+    "src": "A Gray"
+   }
+  ],
+  "traverse": [
+   "Platysma"
+  ],
+  "pli": 80,
+  "limites": {
+   "pli": "contourne vraiment le bord postérieur du muscle puis se divise en T : le contrôle de sinuosité (0,8 sur 30 mm) ne se règle pas par nerf"
+  },
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Sternocleidomastoid muscle",
+    "k": "post",
+    "d": 8,
+    "ou": {
+     "soi": [
+      0.03,
+      0.24
+     ]
+    },
+    "src": "S p.303",
+    "txt": "contourne le bord postérieur du sterno-cléido-mastoïdien en son milieu"
+   },
+   {
+    "t": "cote",
+    "avec": "External jugular vein",
+    "k": "med",
+    "d": 6,
+    "poids": 3,
+    "ou": [
+     {
+      "pres": "External jugular vein",
+      "d": 6
+     }
+    ],
+    "src": "A Gray",
+    "txt": "passe en dedans de la veine jugulaire externe"
+   },
+   {
+    "t": "cote",
+    "avec": "Sternocleidomastoid muscle",
+    "k": "lat+ant",
+    "d": 4,
+    "poids": 3,
+    "ou": {
+     "soi": [
+      0.3,
+      0.63
+     ]
+    },
+    "src": "S p.303",
+    "txt": "croise d'arrière en avant la face latérale du sterno-cléido-mastoïdien"
+   },
+   {
+    "t": "longe",
+    "avec": "Platysma",
+    "d": 5,
+    "ou": {
+     "soi": [
+      0.35,
+      1
+     ]
+    },
+    "src": "A Gray",
+    "txt": "sous le platysma, puis à travers lui"
+   },
+   {
+    "t": "frac",
+    "de": {
+     "bord": [
+      "Sternocleidomastoid muscle",
+      "sup"
+     ]
+    },
+    "a": {
+     "bord": [
+      "Sternocleidomastoid muscle",
+      "inf"
+     ]
+    },
+    "k": "inf",
+    "f": [
+     0.4,
+     0.7
+    ],
+    "ou": {
+     "soi": [
+      0.05,
+      0.63
+     ]
+    },
+    "src": "A Gray",
+    "txt": "reste à mi-hauteur du cou jusqu'au bord antérieur du muscle"
+   }
+  ]
+ },
+ "Supraclavicular nerves": {
+  "origine": [
+   {
+    "a": [
+     "Roots of brachial plexus",
+     "Anterior root of spinal nerve"
+    ],
+    "src": "S p.304"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Clavicle",
+    "d": 3,
+    "src": "S p.304"
+   }
+  ],
+  "traverse": [
+   "Platysma"
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Sternocleidomastoid muscle",
+    "k": "post",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1470,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1488,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "toutes": true,
+    "src": "S p.304",
+    "txt": "émerge au bord postérieur du sterno-cléido-mastoïdien, au point nerveux",
+    "limite": "entre y 1470 et 1488 le nerf est encore profond (x 24 à 42), sous le muscle et devant le scalène moyen ; il se dégage en arrière du sterno-cléido-mastoïdien vers y 1466, à 7 mm de son bord : le muscle du modèle est étroit à cette hauteur"
+   },
+   {
+    "t": "longe",
+    "avec": "Platysma",
+    "d": 5,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1425,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1462,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        110,
+        0,
+        0
+       ]
+      },
+      "vers": "med"
+     }
+    ],
+    "toutes": true,
+    "src": "A Gray",
+    "txt": "descend dans la région latérale du cou à la face profonde du platysma"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Scalenus medius muscle",
+     "Scalenus posterior muscle",
+     "Scalenus anterior muscle"
+    ],
+    "k": "lat+ant",
+    "d": 14,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1445,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1485,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        56,
+        0,
+        0
+       ]
+      },
+      "vers": "med"
+     }
+    ],
+    "toutes": true,
+    "src": "A Gray",
+    "txt": "superficiel aux scalènes"
+   },
+   {
+    "t": "cote",
+    "avec": "Clavicle",
+    "k": "sup+ant",
+    "d": 6,
+    "min": 0.7,
+    "toutes": true,
+    "ou": [
+     {
+      "pres": "Clavicle",
+      "d": 6
+     },
+     {
+      "dela": {
+       "xyz": [
+        110,
+        0,
+        0
+       ]
+      },
+      "vers": "med"
+     }
+    ],
+    "src": "S p.304",
+    "txt": "croise la face supérieure puis antérieure de la clavicule"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Clavicle",
+     "Transverse part of trapezius muscle"
+    ],
+    "k": "sup",
+    "d": 9,
+    "min": 0.8,
+    "toutes": true,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        110,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     }
+    ],
+    "src": "S p.304",
+    "txt": "le nerf latéral croise le trapèze et gagne l'acromion, sous la peau"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Clavicular head of pectoralis major muscle"
+    ],
+    "k": "ant+sup",
+    "d": 14,
+    "toutes": true,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1406,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        110,
+        0,
+        0
+       ]
+      },
+      "vers": "med"
+     }
+    ],
+    "src": "S p.304",
+    "txt": "les nerfs médial et intermédiaire finissent sous la peau devant le grand pectoral"
+   }
+  ]
+ },
+ "Phrenic nerve": {
+  "origine": [
+   {
+    "par": {
+     "xyz": [
+      27,
+      1497.5,
+      -7.2
+     ]
+    },
+    "d": 4,
+    "src": "S p.303"
+   },
+   {
+    "a": "Roots of brachial plexus",
+    "src": "S p.303"
+   },
+   {
+    "a": "Anterior root of spinal nerve",
+    "d": 2,
+    "src": "S p.303"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Diaphragm",
+    "d": 3,
+    "src": "S p.176"
+   }
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Scalenus anterior muscle",
+    "k": "ant",
+    "poids": 5,
+    "d": 4,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1434,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1462,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.303",
+    "txt": "descend sur la face antérieure du scalène antérieur"
+   },
+   {
+    "t": "cote",
+    "avec": "Internal jugular vein",
+    "k": "post+lat",
+    "d": 16,
+    "poids": 0.3,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1434,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1496,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en arrière et en dehors de la veine jugulaire interne",
+    "limite": "au-dessus de y 1478 la jugulaire interne du modèle (x 36 à 38) est 6 à 10 mm en dehors du scalène antérieur (x 24 à 30), sur lequel le nerf se forme : il ne peut y être qu'en dedans d'elle ; il passe derrière elle entre y 1480 et 1470, puis en dehors"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Left subclavian artery",
+     "Right subclavian artery"
+    ],
+    "k": "ant",
+    "d": 11,
+    "poids": 0.5,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1415,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1428,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "pres": [
+       "Left subclavian artery",
+       "Right subclavian artery"
+      ],
+      "d": 11
+     }
+    ],
+    "src": "S p.387",
+    "txt": "croise la face antérieure de l'artère subclavière"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Left subclavian vein",
+     "Right subclavian vein",
+     "Left brachiocephalic vein",
+     "Right brachiocephalic vein"
+    ],
+    "k": "post",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1410,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1422,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "passe en arrière de la veine subclavière, entre elle et l'artère"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Left main bronchus",
+     "Right main bronchus",
+     "Left superior pulmonary vein",
+     "Right superior pulmonary vein"
+    ],
+    "k": "ant",
+    "d": 48,
+    "poids": 0.3,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1335,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1358,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.458",
+    "txt": "en avant de la racine du poumon"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "Aortic arch",
+     "Pulmonary trunk",
+     "Bifurcation of pulmonary trunk"
+    ],
+    "poids": 6,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1320,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1400,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.381",
+    "txt": "passe devant et en dehors de l'arc aortique et du tronc pulmonaire, sans y entrer"
+   },
+   {
+    "t": "longe",
+    "avec": [
+     "Aortic arch",
+     "Left atrium",
+     "Left ventricle",
+     "Right atrium",
+     "Superior vena cava",
+     "Right brachiocephalic vein",
+     "Left brachiocephalic vein",
+     "Pulmonary trunk"
+    ],
+    "d": 6,
+    "poids": 0.3,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1240,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1406,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.349",
+    "txt": "descend entre la plèvre médiastinale et le péricarde, contre le coeur"
+   }
+  ]
+ },
+ "Intercostal nerves": {
+  "origine": [
+   {
+    "a": [
+     "Anterior root of spinal nerve",
+     "Spinal ganglion",
+     "Sympathetic nerves"
+    ],
+    "src": "S p.315"
+   }
+  ],
+  "limites": {
+   "continu": "chaque nerf touche bien son ganglion spinal ou sa racine, que le moteur ne compte pas parmi les nerfs"
+  },
+  "regles": [
+   {
+    "t": "cote",
+    "avec": [
+     "First rib",
+     "Second rib",
+     "Third rib",
+     "Fourth rib",
+     "Fifth rib",
+     "Sixth rib",
+     "Seventh rib",
+     "Eighth rib",
+     "Ninth rib",
+     "Tenth rib",
+     "Eleventh rib",
+     "Twelfth rib"
+    ],
+    "k": "inf",
+    "d": 7,
+    "poids": 3,
+    "toutes": true,
+    "ou": [
+     {
+      "pres": [
+       "First rib",
+       "Second rib",
+       "Third rib",
+       "Fourth rib",
+       "Fifth rib",
+       "Sixth rib",
+       "Seventh rib",
+       "Eighth rib",
+       "Ninth rib",
+       "Tenth rib",
+       "Eleventh rib",
+       "Twelfth rib"
+      ],
+      "d": 12
+     },
+     {
+      "dela": {
+       "xyz": [
+        60,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1140,
+        0
+       ]
+      },
+      "vers": "sup"
+     }
+    ],
+    "src": "S p.19",
+    "txt": "sous la côte : dans le sillon costal, le long de son bord inférieur"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Posterior intercostal arteries",
+     "First posterior intercostal artery",
+     "Second posterior intercostal artery",
+     "Subcostal artery"
+    ],
+    "k": "inf",
+    "d": 8,
+    "poids": 4,
+    "toutes": true,
+    "ou": [
+     {
+      "pres": [
+       "Posterior intercostal arteries",
+       "First posterior intercostal artery",
+       "Second posterior intercostal artery",
+       "Subcostal artery"
+      ],
+      "d": 8
+     },
+     {
+      "dela": {
+       "xyz": [
+        60,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1140,
+        0
+       ]
+      },
+      "vers": "sup"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "au-dessous de l'artère intercostale postérieure (ordre veine, artère, nerf)"
+   },
+   {
+    "t": "entre",
+    "avec": [
+     "Internal intercostal muscles",
+     "Innermost intercostal muscles"
+    ],
+    "d": 4,
+    "poids": 3,
+    "toutes": true,
+    "ou": [
+     {
+      "pres": "Innermost intercostal muscles",
+      "d": 5
+     }
+    ],
+    "src": "S p.315",
+    "txt": "entre l'intercostal interne et l'intercostal intime"
+   },
+   {
+    "t": "entre",
+    "avec": [
+     "Internal abdominal oblique muscle",
+     "Transversus abdominis muscle"
+    ],
+    "d": 8,
+    "toutes": true,
+    "ou": [
+     {
+      "pres": "Transversus abdominis muscle",
+      "d": 8
+     },
+     {
+      "pres": "Internal abdominal oblique muscle",
+      "d": 8
+     }
+    ],
+    "src": "S p.316",
+    "txt": "les six derniers se prolongent entre l'oblique interne et le transverse de l'abdomen"
+   }
+  ]
+ },
+ "Sympathetic trunk": {
+  "origine": [
+   {
+    "par": {
+     "xyz": [
+      22,
+      1510,
+      -2
+     ]
+    },
+    "d": 14,
+    "src": "A Gray"
+   }
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": [
+     "Internal carotid artery",
+     "Left common carotid artery",
+     "Right common carotid artery"
+    ],
+    "k": "post+med",
+    "d": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1452,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1503,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "au cou, en arrière de la gaine carotidienne"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Longus capitis muscle",
+     "Longus colli muscle"
+    ],
+    "k": "ant",
+    "d": 5,
+    "poids": 3,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1452,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1503,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "devant les muscles longs de la tête et du cou",
+    "limite": "le chef latéral du long du cou est invisible au champ de distance entre y 1453 et 1462 (6,4 mm mesurés, 1,9 mm jusqu'au maillage) : le nerf est bien juste devant lui ; ailleurs au-dessus de y 1492 il longe le bord latéral du long de la tête, seule place derrière la carotide"
+   },
+   {
+    "t": "cote",
+    "avec": "Inferior pharyngeal constrictor",
+    "k": "lat+post",
+    "d": 12,
+    "poids": 6,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1466,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1500,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dehors et en arrière du pharynx"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "First rib",
+     "Vertebra T1"
+    ],
+    "k": "ant+lat",
+    "d": 14,
+    "poids": 3,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1418,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1434,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "le ganglion stellaire est devant le col de la première côte et C7-T1"
+   },
+   {
+    "t": "cote",
+    "avec": "Second rib",
+    "k": "ant",
+    "d": 6,
+    "poids": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1422,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1428,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "devant la tête de la côte 2"
+   },
+   {
+    "t": "cote",
+    "avec": "Third rib",
+    "k": "ant",
+    "d": 6,
+    "poids": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1404,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1412,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "devant la tête de la côte 3"
+   },
+   {
+    "t": "cote",
+    "avec": "Fourth rib",
+    "k": "ant",
+    "d": 6,
+    "poids": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1379,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1390,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "devant la tête de la côte 4"
+   },
+   {
+    "t": "cote",
+    "avec": "Fifth rib",
+    "k": "ant",
+    "d": 6,
+    "poids": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1356,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1364,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "devant la tête de la côte 5"
+   },
+   {
+    "t": "cote",
+    "avec": "Sixth rib",
+    "k": "ant",
+    "d": 6,
+    "poids": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1330,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1342,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "devant la tête de la côte 6"
+   },
+   {
+    "t": "cote",
+    "avec": "Seventh rib",
+    "k": "ant",
+    "d": 6,
+    "poids": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1303,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1313,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "devant la tête de la côte 7"
+   },
+   {
+    "t": "cote",
+    "avec": "Eighth rib",
+    "k": "ant",
+    "d": 6,
+    "poids": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1275,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1284,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "devant la tête de la côte 8"
+   },
+   {
+    "t": "cote",
+    "avec": "Ninth rib",
+    "k": "ant",
+    "d": 6,
+    "poids": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1245,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1256,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "devant la tête de la côte 9"
+   },
+   {
+    "t": "cote",
+    "avec": "Tenth rib",
+    "k": "ant",
+    "d": 6,
+    "poids": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1214,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1226,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "devant la tête de la côte 10"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Vertebra T1",
+     "Vertebra T2",
+     "Vertebra T3",
+     "Vertebra T4",
+     "Vertebra T5",
+     "Vertebra T6",
+     "Vertebra T7",
+     "Vertebra T8",
+     "Vertebra T9",
+     "Vertebra T10",
+     "Vertebra T11",
+     "Vertebra T12"
+    ],
+    "k": "lat",
+    "d": 14,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1140,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1410,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.458",
+    "txt": "de part et d'autre de la colonne thoracique"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Posterior intercostal arteries",
+     "First posterior intercostal artery",
+     "Second posterior intercostal artery",
+     "Subcostal artery"
+    ],
+    "k": "ant",
+    "d": 8,
+    "min": 0.7,
+    "poids": 0,
+    "limite": "les artères intercostales du modèle coupent tout droit de l'aorte à l'espace intercostal, 5 à 8 mm devant la colonne et les têtes costales, au lieu d'épouser le corps vertébral derrière la chaîne",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1205,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1385,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "pres": [
+       "Posterior intercostal arteries",
+       "First posterior intercostal artery",
+       "Second posterior intercostal artery",
+       "Subcostal artery"
+      ],
+      "d": 5
+     }
+    ],
+    "src": "A Gray",
+    "txt": "croise la face antérieure des vaisseaux intercostaux postérieurs"
+   }
+  ]
+ },
+ "Sympathetic nerves": {
+  "origine": [
+   {
+    "a": "Sympathetic trunk",
+    "src": "S p.345"
+   }
+  ],
+  "traverse": [
+   "Longus colli muscle",
+   "Longus capitis muscle"
+  ],
+  "regles": [
+   {
+    "t": "longe",
+    "avec": "Sympathetic trunk",
+    "d": 36,
+    "toutes": true,
+    "src": "S p.345",
+    "txt": "rameaux communicants : courts, entre la chaîne et le nerf spinal"
+   },
+   {
+    "t": "cote",
+    "avec": "Sympathetic trunk",
+    "k": "post",
+    "d": 36,
+    "min": 0.7,
+    "toutes": true,
+    "ou": [
+     {
+      "pres": "Sympathetic trunk",
+      "d": 36
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1140,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1430,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en arrière de la chaîne, vers le foramen intervertébral"
+   }
+  ]
+ },
+ "Greater splanchnic nerve": {
+  "origine": [
+   {
+    "par": {
+     "xyz": [
+      16.3,
+      1346.3,
+      -55.5
+     ]
+    },
+    "d": 4,
+    "src": "A Gray"
+   },
+   {
+    "a": [
+     "Sympathetic trunk",
+     "Sympathetic nerves"
+    ],
+    "src": "S p.459"
+   },
+   {
+    "a": "Coeliac ganglion",
+    "d": 3,
+    "src": "A Gray"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Coeliac ganglion",
+    "d": 2,
+    "src": "A Gray"
+   }
+  ],
+  "traverse": [
+   "Diaphragm"
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": [
+     "Vertebra T1",
+     "Vertebra T2",
+     "Vertebra T3",
+     "Vertebra T4",
+     "Vertebra T5",
+     "Vertebra T6",
+     "Vertebra T7",
+     "Vertebra T8",
+     "Vertebra T9",
+     "Vertebra T10",
+     "Vertebra T11",
+     "Vertebra T12"
+    ],
+    "k": "lat",
+    "d": 9,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1180,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1340,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "descend en avant et en dedans sur la face latérale des corps vertébraux T6 à T11"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Sympathetic trunk"
+    ],
+    "k": "ant+med",
+    "d": 28,
+    "poids": 6,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1180,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1318,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en avant et en dedans de la chaîne sympathique"
+   },
+   {
+    "t": "dans",
+    "avec": "Diaphragm",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1140,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1182,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.176",
+    "txt": "traverse le pilier du diaphragme"
+   },
+   {
+    "t": "cote",
+    "avec": "Abdominal aorta",
+    "k": "lat",
+    "d": 25,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1140,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1160,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "gagne le ganglion coeliaque, en dehors de l'aorte"
+   }
+  ]
+ },
+ "Lesser splanchnic nerve": {
+  "origine": [
+   {
+    "par": {
+     "xyz": [
+      19.2,
+      1200.2,
+      -51.1
+     ]
+    },
+    "d": 4,
+    "src": "A Gray"
+   },
+   {
+    "a": [
+     "Sympathetic trunk",
+     "Sympathetic nerves"
+    ],
+    "src": "S p.460"
+   },
+   {
+    "a": "Coeliac ganglion",
+    "d": 3,
+    "src": "A Gray"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Coeliac ganglion",
+    "d": 3,
+    "src": "A Gray"
+   }
+  ],
+  "traverse": [
+   "Diaphragm"
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": [
+     "Vertebra T1",
+     "Vertebra T2",
+     "Vertebra T3",
+     "Vertebra T4",
+     "Vertebra T5",
+     "Vertebra T6",
+     "Vertebra T7",
+     "Vertebra T8",
+     "Vertebra T9",
+     "Vertebra T10",
+     "Vertebra T11",
+     "Vertebra T12"
+    ],
+    "k": "lat",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1165,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1200,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "descend sur la face latérale des corps vertébraux T10 à T12"
+   },
+   {
+    "t": "cote",
+    "avec": "Greater splanchnic nerve",
+    "k": "post+lat",
+    "d": 16,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1150,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1195,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dehors et en arrière du nerf grand splanchnique"
+   },
+   {
+    "t": "dans",
+    "avec": "Diaphragm",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1140,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1182,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.176",
+    "txt": "traverse le pilier du diaphragme"
+   },
+   {
+    "t": "cote",
+    "avec": "Abdominal aorta",
+    "k": "lat",
+    "d": 25,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1140,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1160,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "gagne la partie basse du ganglion coeliaque, en dehors de l'aorte"
+   }
+  ]
+ }
+}

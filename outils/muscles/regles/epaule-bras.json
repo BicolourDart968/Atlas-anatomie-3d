@@ -1,0 +1,677 @@
+{
+ "_note": "Épaule et bras. Sources : fiche (data/fiches, data/facts.json), Renard (dossier de TP), Gray de mémoire. Repères de zone mesurés sur les os : le sillon intertuberculaire est lu le long de [1, 0.24, 0] (oblique en bas et en dehors), le sillon du nerf radial en travers de [0.878, 0.48, 0], l'épine de la scapula le long de [0.308, 0, -0.951], son bord latéral le long de [0.925, -0.38, 0].",
+ "Ascending part of trapezius muscle": {
+  "nom": {"en": "Descending part of trapezius muscle", "fr": "Partie descendante du trapèze", "la": "Pars descendens musculi trapezii"},
+  "origine": [
+   {"a": "Occipital bone", "zone": [["pres", {"xyz": [22.7, 1568.4, -82]}, 25], ["face", "post+inf", 80]], "src": "fiche", "txt": "tiers médial de la ligne nuchale supérieure et protubérance occipitale externe"},
+   {"a": "Nuchal ligament", "src": "fiche", "txt": "ligament nuchal"}
+  ],
+  "fin": [
+   {"a": "Clavicle", "zone": [["f", 0.66, 1], ["face", "post", 90]], "src": "fiche", "txt": "bord postérieur du tiers latéral de la clavicule"}
+  ],
+  "nom_src": "identifiant croisé dans le modèle ; vérifié sur la géométrie : les fibres vont de l'occipital à la clavicule",
+  "regles": [
+   {"t": "bout", "vers": "sup", "a": "Occipital bone", "zone": [["pres", {"xyz": [22.7, 1568.4, -82]}, 25]], "d": 5, "src": "fiche", "txt": "monte jusqu'à la ligne nuchale supérieure"},
+   {"t": "sur", "avec": "Splenius capitis muscle", "k": "post", "src": "Gray, de mémoire", "txt": "superficiel au splénius de la tête"},
+   {"t": "sur", "avec": "Spinalis capitis muscle", "k": "post", "src": "Gray, de mémoire", "txt": "superficiel au semi-épineux de la tête (identifiant « Spinalis capitis »)"},
+   {"t": "sur", "avec": "Levator scapulae", "k": "post+lat", "src": "fiche", "txt": "recouvre l'élévateur de la scapula"},
+   {"t": "sur", "avec": "Rhomboid minor muscle", "k": "post", "src": "fiche", "txt": "recouvre le petit rhomboïde"},
+   {"t": "cote", "avec": "Transverse part of trapezius muscle", "k": "sup+ant", "axe": "lat", "src": "fiche", "txt": "au-dessus de la partie transverse, et en avant d'elle vers la clavicule"},
+   {"t": "cote", "avec": "Sternocleidomastoid muscle", "k": "post", "ou": [{"dela": {"centre": "Vertebra C6"}, "vers": "sup"}], "src": "fiche", "txt": "en arrière du sterno-cléido-mastoïdien, dont le sépare le triangle cervical postérieur"}
+  ],
+  "corrige": {"libre": ["Transverse part of trapezius muscle"]}
+ },
+ "Transverse part of trapezius muscle": {
+  "nom": {"en": "Transverse part of trapezius muscle", "fr": "Partie transverse du trapèze", "la": "Pars transversa musculi trapezii"},
+  "origine": [
+   {"a": "Vertebra C7", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de C7 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T1", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T1 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T2", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T2 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T3", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T3 (par le ligament supra-épineux, d'où 3 mm)"}
+  ],
+  "fin": [
+   {"a": "Scapula", "zone": [["f", 0, 0.12], ["lat", 0.08, 0.3], ["ant", 0.2, 0.75], ["face", "med+sup", 80]], "src": "Renard", "txt": "bord médial de l'acromion"},
+   {"a": "Scapula", "zone": [["f", 0, 0.3], ["Scapula", 0, 0.2, [0.308, 0, -0.951]], ["face", "sup+post", 80]], "src": "fiche", "txt": "lèvre supérieure de l'épine de la scapula"}
+  ],
+  "regles": [
+   {"t": "sur", "avec": "Rhomboid major muscle", "k": "post", "src": "fiche", "txt": "recouvre le grand rhomboïde"},
+   {"t": "sur", "avec": "Rhomboid minor muscle", "k": "post", "src": "fiche", "txt": "recouvre le petit rhomboïde"},
+   {"t": "sur", "avec": "Supraspinatus muscle", "k": "post+sup", "src": "Gray, de mémoire", "txt": "recouvre le supra-épineux"},
+   {"t": "cote", "avec": "Descending part of trapezius muscle", "k": "sup", "axe": "lat", "src": "fiche", "txt": "au-dessus de la partie ascendante"},
+   {"t": "cote", "avec": "Scapular spinal part of deltoid muscle", "k": "sup", "axe": "lat", "src": "Gray, de mémoire", "txt": "au-dessus du deltoïde épineux, de l'autre côté de l'épine de la scapula"}
+  ],
+  "fige": "seul défaut : son bord entre un peu dans la clavicule ; corrigé, il flotte au-dessus de l'acromion",
+  "limites": {"os": "son bord entre dans la clavicule ; soulevé, il flotte au-dessus de l'acromion", "muscle": "les nappes du modèle se superposent au lieu de se toucher bord à bord"}
+ },
+ "Descending part of trapezius muscle": {
+  "nom": {"en": "Ascending part of trapezius muscle", "fr": "Partie ascendante du trapèze", "la": "Pars ascendens musculi trapezii"},
+  "origine": [
+   {"a": "Vertebra T4", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T4 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T5", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T5 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T6", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T6 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T7", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T7 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T8", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T8 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T9", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T9 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T10", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T10 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T11", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T11 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T12", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T12 (par le ligament supra-épineux, d'où 3 mm)"}
+  ],
+  "fin": [
+   {"a": "Scapula", "zone": [["pres", "Deltoid tubercle", 25], ["face", "post", 90]], "src": "fiche", "txt": "extrémité médiale de l'épine de la scapula"}
+  ],
+  "nom_src": "identifiant croisé dans le modèle ; vérifié sur la géométrie : les fibres montent de T4-T12 à l'épine de la scapula",
+  "regles": [
+   {"t": "bout", "vers": "inf", "a": "Vertebra T12", "zone": [["post", 0, 0.25]], "d": 6, "src": "fiche", "txt": "descend jusqu'au processus épineux de T12"},
+   {"t": "sur", "avec": "Latissimus dorsi muscle", "k": "post", "src": "fiche", "txt": "recouvre en partie le grand dorsal"},
+   {"t": "sur", "avec": "Rhomboid major muscle", "k": "post", "src": "fiche", "txt": "recouvre en partie le grand rhomboïde"},
+   {"t": "sur", "avec": "Longissimus thoracis muscle", "k": "post", "src": "Gray, de mémoire", "txt": "superficiel aux muscles érecteurs du rachis"},
+   {"t": "cote", "avec": "Transverse part of trapezius muscle", "k": "inf", "axe": "lat", "src": "fiche", "txt": "au-dessous de la partie transverse"},
+   {"t": "sur", "avec": "Infraspinatus muscle", "k": "post", "src": "Gray, de mémoire", "txt": "son bord latéral recouvre l'angle médial de l'infra-épineux"}
+  ],
+  "corrige": {"ordres": [{"t": "vers", "ou": [{"pres": "Vertebra T11", "d": 6}], "a": "Vertebra T11", "zone": [["post", 0, 0.25]], "d": 2, "ensemble": true}, {"t": "pousse", "ou": [{"pres": "Transverse part of trapezius muscle", "d": 4}, {"dela": {"xyz": [45, 1390, 0]}, "vers": "med"}], "mm": [0, 0, 1.2]}], "libre": ["Transverse part of trapezius muscle"]},
+  "limites": {"muscle": "les nappes du modèle se superposent au lieu de se toucher bord à bord"}
+ },
+ "Latissimus dorsi muscle": {
+  "nom": {"fr": "Muscle grand dorsal", "la": "Musculus latissimus dorsi"},
+  "origine": [
+   {"a": "Vertebra T7", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T7 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T8", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T8 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T9", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T9 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T10", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T10 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T11", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T11 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T12", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T12 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Posterior layer of thoracolumbar fascia", "src": "fiche", "txt": "fascia thoraco-lombaire (processus épineux lombaux et crête sacrale)"},
+   {"a": "Hip bone", "zone": [["sup", 0, 0.18], ["ant", 0.55, 1], ["face", "sup", 60]], "src": "Renard", "txt": "partie postérieure de la crête iliaque"},
+   {"a": "Ninth rib", "zone": [["face", "lat+post", 90]], "src": "fiche", "txt": "face externe de la 9e côte"},
+   {"a": "Tenth rib", "zone": [["face", "lat+post", 90]], "src": "fiche", "txt": "face externe de la 10e côte"},
+   {"a": "Eleventh rib", "zone": [["face", "lat+post", 90]], "src": "fiche", "txt": "face externe de la 11e côte"},
+   {"a": "Twelfth rib", "zone": [["face", "lat+post", 90]], "src": "fiche", "txt": "face externe de la 12e côte"},
+   {"a": "Scapula", "zone": [["pres", "Inferior angle of scapula", 25], ["face", "post", 90]], "src": "fiche", "txt": "angle inférieur de la scapula"}
+  ],
+  "fin": [
+   {"a": "Humerus", "zone": [["f", 0.1, 0.33], ["Humerus", 0.225, 0.33, [1, 0.24, 0]], ["face", "ant", 70]], "src": "fiche", "txt": "fond du sillon intertuberculaire de l'humérus", "limite": "tendon trop court dans le modèle ; tiré, il se déchire sur le grand rond"}
+  ],
+  "fusion": ["External abdominal oblique muscle"],
+  "fusion_src": "ses faisceaux costaux s'engrènent avec les digitations de l'oblique externe (Gray, de mémoire)",
+  "volume": [150, 500],
+  "volume_src": "de mémoire : ordre de grandeur mesuré à l'IRM, environ 260 cm³ chez l'homme jeune",
+  "regles": [
+   {"t": "sous", "avec": "Descending part of trapezius muscle", "k": "post", "src": "fiche", "txt": "sa partie haute passe sous le trapèze ascendant"},
+   {"t": "sur", "avec": "Serratus posterior inferior muscle", "k": "post", "src": "Gray, de mémoire", "txt": "recouvre le dentelé postérieur inférieur"},
+   {"t": "sur", "avec": "Serratus anterior muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "recouvre la partie basse du dentelé antérieur"},
+   {"t": "sur", "avec": "Iliocostalis lumborum muscle", "k": "post", "src": "Gray, de mémoire", "txt": "recouvre l'ilio-costal des lombes"},
+   {"t": "sur", "avec": "Scapula", "k": "post", "ou": ["Scapula", 0.8, 1], "src": "Gray, de mémoire", "txt": "applique l'angle inférieur de la scapula contre le thorax : il passe derrière lui"},
+   {"t": "sur", "avec": "Teres major muscle", "k": "ant", "ou": [["Humerus", 0.2, 0.29], {"pres": "Humerus", "d": 12}], "src": "fiche", "txt": "son tendon passe en avant de celui du grand rond", "limite": "dans le modèle, le grand rond est pris dans un repli du grand dorsal ; séparer les deux tendons arrache celui du grand dorsal de l'os ou fait percer le grand rond"},
+   {"t": "sous", "avec": "Long head of biceps brachii", "k": "ant", "ou": [["Humerus", 0.1, 0.33], {"pres": "Humerus", "d": 12}], "src": "fiche", "txt": "son tendon se fixe en arrière du tendon du long biceps, au fond du sillon"},
+   {"t": "etendue", "sur": "Humerus", "debut": [0.12, 0.24], "src": "Gray, de mémoire", "txt": "son tendon se fixe entre le tubercule mineur et le tiers moyen de l'humérus : pas au-dessus du col chirurgical"}
+  ],
+  "corrige": {"cede": 0.6, "lisse": 3, "libre": ["Teres major muscle"], "ordres": [{"t": "pousse", "ou": [["Humerus", 0.31, 0.45], {"pres": "Coracobrachialis muscle", "d": 4}], "mm": [-4, 0, -4]}, {"t": "pousse", "ou": [["Humerus", 0.1, 0.28], {"dela": {"xyz": [150, 1300, -45]}, "vers": "lat"}], "mm": [0, 0, 0]}]}
+ },
+ "Levator scapulae": {
+  "nom": {"fr": "Muscle élévateur de la scapula", "la": "Musculus levator scapulae"},
+  "origine": [
+   {"a": "Atlas (C1)", "zone": [["lat", 0, 0.15]], "src": "fiche", "txt": "processus transverse de C1"},
+   {"a": "Axis (C2)", "zone": [["lat", 0, 0.15]], "src": "fiche", "txt": "processus transverse de C2"},
+   {"a": "Vertebra C3", "zone": [["lat", 0, 0.15]], "src": "fiche", "txt": "processus transverse de C3"},
+   {"a": "Vertebra C4", "zone": [["lat", 0, 0.15]], "src": "fiche", "txt": "processus transverse de C4"}
+  ],
+  "fin": [
+   {"a": "Scapula", "zone": [["pres", "Superior angle of scapula", 15]], "src": "fiche", "txt": "angle supérieur de la scapula"},
+   {"a": "Scapula", "zone": [["f", 0.05, 0.28], ["med", 0, 0.1]], "src": "fiche", "txt": "bord médial au-dessus de l'épine"}
+  ],
+  "volume": [10, 60],
+  "volume_src": "de mémoire : petit muscle du cou, une trentaine de cm³",
+  "nom_src": "nomenclature latine : « Musculus levator scapulae »",
+  "regles": [
+   {"t": "etendue", "sur": "Scapula", "fin": [0.12, 0.3], "src": "fiche", "txt": "s'arrête à la racine de l'épine de la scapula"},
+   {"t": "sous", "avec": "Ascending part of trapezius muscle", "k": "post+lat", "src": "fiche", "txt": "couvert par le trapèze"},
+   {"t": "sous", "avec": "Sternocleidomastoid muscle", "k": "lat", "ou": [{"dela": {"centre": "Vertebra C3"}, "vers": "sup"}], "src": "fiche", "txt": "couvert en haut par le sterno-cléido-mastoïdien"},
+   {"t": "cote", "avec": "Scalenus medius muscle", "k": "post", "src": "Gray, de mémoire", "txt": "en arrière du scalène moyen"},
+   {"t": "cote", "avec": "Rhomboid minor muscle", "k": "sup", "axe": "lat", "src": "fiche", "txt": "au-dessus du petit rhomboïde"},
+   {"t": "longe", "avec": "Splenius colli muscle", "d": 4, "ou": [{"dela": {"centre": "Vertebra C5"}, "vers": "sup"}], "src": "Gray, de mémoire", "txt": "se place contre le splénius du cou, qui naît des mêmes processus transverses"}
+  ]
+ },
+ "Rhomboid minor muscle": {
+  "nom": {"fr": "Muscle petit rhomboïde", "la": "Musculus rhomboideus minor"},
+  "origine": [
+   {"a": "Nuchal ligament", "src": "fiche", "txt": "partie basse du ligament nuchal"},
+   {"a": "Vertebra C7", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de C7 (commun à toutes les sources ; l'autre niveau est C6 ou T1 selon elles)"}
+  ],
+  "fin": [
+   {"a": "Scapula", "zone": [["f", 0.18, 0.33], ["med", 0, 0.1]], "src": "fiche", "txt": "bord médial de la scapula à la racine de l'épine"}
+  ],
+  "regles": [
+   {"t": "etendue", "sur": "Scapula", "fin": [0.2, 0.36], "src": "fiche", "txt": "s'attache à hauteur de la racine de l'épine, pas plus bas"},
+   {"t": "sous", "avec": "Transverse part of trapezius muscle", "k": "post", "src": "fiche", "txt": "sous le trapèze transverse"},
+   {"t": "cote", "avec": "Rhomboid major muscle", "k": "sup", "axe": "lat", "src": "fiche", "txt": "au-dessus du grand rhomboïde"},
+   {"t": "sur", "avec": "Serratus posterior superior muscle", "k": "post", "src": "Gray, de mémoire", "txt": "recouvre le dentelé postérieur supérieur"},
+   {"t": "cote", "avec": "Levator scapulae", "k": "inf", "axe": "lat", "src": "fiche", "txt": "son attache scapulaire est sous celle de l'élévateur de la scapula"}
+  ]
+ },
+ "Rhomboid major muscle": {
+  "nom": {"fr": "Muscle grand rhomboïde", "la": "Musculus rhomboideus major"},
+  "origine": [
+   {"a": "Vertebra T1", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T1 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T2", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T2 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T3", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T3 (par le ligament supra-épineux, d'où 3 mm)"},
+   {"a": "Vertebra T4", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T4 (par le ligament supra-épineux, d'où 3 mm)"}
+  ],
+  "fin": [
+   {"a": "Scapula", "zone": [["f", 0.3, 0.95], ["Scapula", 0, 0.06, [-1, -0.05, 0]]], "src": "fiche", "txt": "bord médial de la scapula, sous l'épine"}
+  ],
+  "regles": [
+   {"t": "insere", "a": "Scapula", "zone": [["f", 0.3, 0.95], ["Scapula", 0, 0.06, [-1, -0.05, 0]]], "min": 0.6, "src": "Gray, de mémoire", "txt": "s'étend sur le bord médial, de l'épine à l'angle inférieur"},
+   {"t": "etendue", "sur": "Scapula", "fin": [0.8, 1.02], "src": "Gray, de mémoire", "txt": "finit à l'angle inférieur de la scapula"},
+   {"t": "sous", "avec": "Transverse part of trapezius muscle", "k": "post", "src": "fiche", "txt": "recouvert par le trapèze transverse"},
+   {"t": "sous", "avec": "Descending part of trapezius muscle", "k": "post", "src": "fiche", "txt": "recouvert par le trapèze ascendant"},
+   {"t": "cote", "avec": "Rhomboid minor muscle", "k": "inf", "axe": "lat", "src": "fiche", "txt": "sous le petit rhomboïde"},
+   {"t": "sur", "avec": "Serratus posterior superior muscle", "k": "post", "src": "Gray, de mémoire", "txt": "recouvre le dentelé postérieur supérieur"}
+  ]
+ },
+ "Clavicular head of pectoralis major muscle": {
+  "nom": {"fr": "Chef claviculaire du grand pectoral", "la": "Pars clavicularis musculi pectoralis majoris"},
+  "origine": [
+   {"a": "Clavicle", "zone": [["f", 0, 0.55], ["face", "ant", 90]], "src": "Gray, de mémoire", "txt": "face antérieure de la moitié médiale de la clavicule (deux tiers médiaux pour Renard)"}
+  ],
+  "fin": [
+   {"a": "Humerus", "zone": [["f", 0.1, 0.35], ["Humerus", 0.13, 0.235, [1, 0.24, 0]], ["face", "ant+lat", 80]], "src": "fiche", "txt": "lèvre latérale du sillon intertuberculaire (crête du tubercule majeur)"}
+  ],
+  "fusion": [{"avec": "Sternocostal head of pectoralis major muscle", "ou": [{"pres": "Humerus", "d": 25}]}, {"avec": "(Abdominal part of pectoralis major muscle)", "ou": [{"pres": "Humerus", "d": 25}]}],
+  "fusion_src": "les trois parties du grand pectoral n'ont en commun que leur tendon, près de l'humérus",
+  "volume": [25, 130],
+  "volume_src": "de mémoire : environ un quart du grand pectoral (290 cm³ en moyenne à l'IRM)",
+  "regles": [
+   {"t": "sur", "avec": "Subclavius muscle", "k": "ant", "src": "fiche", "txt": "recouvre le subclavier"},
+   {"t": "sur", "avec": "Pectoralis minor muscle", "k": "ant", "src": "fiche", "txt": "recouvre le petit pectoral"},
+   {"t": "cote", "avec": "Clavicular part of deltoid muscle", "k": "med", "src": "fiche", "txt": "en dedans du deltoïde claviculaire (sillon delto-pectoral)"},
+   {"t": "cote", "avec": "Sternocostal head of pectoralis major muscle", "k": "sup", "axe": "lat", "ou": [{"dela": {"xyz": [130, 0, 0]}, "vers": "med"}], "src": "fiche", "txt": "au-dessus du chef sternocostal"},
+   {"t": "sur", "avec": "Sternocostal head of pectoralis major muscle", "k": "ant", "ou": [["Humerus", 0.12, 0.34], {"pres": "Humerus", "d": 25}], "src": "Gray, de mémoire", "txt": "forme la lame antérieure du tendon, en avant du chef sternocostal"},
+   {"t": "sur", "avec": "Long head of biceps brachii", "k": "ant", "ou": [["Humerus", 0.12, 0.29], {"pres": "Humerus", "d": 25}], "src": "fiche", "txt": "son tendon passe en avant du tendon du long biceps"},
+   {"t": "sur", "avec": "Short head of biceps brachii", "k": "ant", "ou": ["Humerus", 0.12, 0.34], "src": "Gray, de mémoire", "txt": "son tendon croise en avant le court biceps"}
+  ],
+  "corrige": {"cede": 1}
+ },
+ "Sternocostal head of pectoralis major muscle": {
+  "nom": {"fr": "Chef sternocostal du grand pectoral", "la": "Pars sternocostalis musculi pectoralis majoris"},
+  "origine": [
+   {"a": "Manubrium of sternum", "zone": [["face", "ant", 80]], "src": "fiche", "txt": "face antérieure du manubrium"},
+   {"a": "Body of sternum", "zone": [["face", "ant", 80]], "src": "fiche", "txt": "face antérieure du corps du sternum"},
+   {"a": "Costal cartilage of first rib", "zone": [["face", "ant", 90]], "src": "fiche", "txt": "1er cartilage costal"},
+   {"a": "Costal cartilage of second rib", "zone": [["face", "ant", 90]], "src": "fiche", "txt": "2e cartilage costal"},
+   {"a": "Costal cartilage of third rib", "zone": [["face", "ant", 90]], "src": "fiche", "txt": "3e cartilage costal"},
+   {"a": "Costal cartilage of fourth rib", "zone": [["face", "ant", 90]], "src": "fiche", "txt": "4e cartilage costal"},
+   {"a": "Costal cartilage of fifth rib", "zone": [["face", "ant", 90]], "src": "fiche", "txt": "5e cartilage costal"},
+   {"a": "Costal cartilage of sixth rib", "zone": [["face", "ant", 90]], "src": "fiche", "txt": "6e cartilage costal"}
+  ],
+  "fin": [
+   {"a": "Humerus", "zone": [["f", 0.1, 0.35], ["Humerus", 0.13, 0.235, [1, 0.24, 0]], ["face", "ant+lat", 80]], "src": "fiche", "txt": "lèvre latérale du sillon intertuberculaire (crête du tubercule majeur)"}
+  ],
+  "fusion": [{"avec": "Clavicular head of pectoralis major muscle", "ou": [{"pres": "Humerus", "d": 25}]}, {"avec": "(Abdominal part of pectoralis major muscle)", "ou": [{"pres": "Humerus", "d": 25}]}],
+  "fusion_src": "les trois parties du grand pectoral n'ont en commun que leur tendon, près de l'humérus",
+  "volume": [100, 350],
+  "volume_src": "de mémoire : la plus grande part du grand pectoral (290 cm³ en moyenne à l'IRM)",
+  "regles": [
+   {"t": "sur", "avec": "Pectoralis minor muscle", "k": "ant", "src": "fiche", "txt": "recouvre le petit pectoral"},
+   {"t": "sur", "avec": "External intercostal muscles", "k": "ant+lat", "src": "Gray, de mémoire", "txt": "en avant des côtes et des intercostaux"},
+   {"t": "cote", "avec": "Clavicular head of pectoralis major muscle", "k": "inf", "axe": "lat", "ou": [{"dela": {"xyz": [130, 0, 0]}, "vers": "med"}], "src": "fiche", "txt": "sous le chef claviculaire"},
+   {"t": "sous", "avec": "Clavicular head of pectoralis major muscle", "k": "ant", "ou": [["Humerus", 0.12, 0.34], {"pres": "Humerus", "d": 25}], "src": "Gray, de mémoire", "txt": "forme la lame postérieure du tendon en U, derrière le chef claviculaire"},
+   {"t": "sur", "avec": "Long head of biceps brachii", "k": "ant", "ou": [["Humerus", 0.12, 0.29], {"pres": "Humerus", "d": 25}], "src": "fiche", "txt": "son tendon passe en avant du tendon du long biceps"},
+   {"t": "sur", "avec": "Short head of biceps brachii", "k": "ant", "ou": ["Humerus", 0.12, 0.34], "src": "Gray, de mémoire", "txt": "son tendon croise en avant le court biceps"},
+   {"t": "sur", "avec": "Coracobrachialis muscle", "k": "ant", "ou": ["Humerus", 0.12, 0.34], "src": "Gray, de mémoire", "txt": "son tendon croise en avant le coraco-brachial"}
+  ],
+  "limites": {"volume": "muscle trop épais dans le modèle ; on ne change pas les volumes"}
+ },
+ "(Abdominal part of pectoralis major muscle)": {
+  "nom": {"fr": "(Partie abdominale du grand pectoral)", "la": "(Pars abdominalis musculi pectoralis majoris)"},
+  "origine": [
+   {"a": "Rectus sheath", "src": "fiche", "txt": "lame antérieure de la gaine du muscle droit de l'abdomen"}
+  ],
+  "fin": [
+   {"a": "Humerus", "zone": [["f", 0.1, 0.35], ["Humerus", 0.13, 0.235, [1, 0.24, 0]], ["face", "ant+lat", 80]], "src": "fiche", "txt": "tendon commun du grand pectoral, lèvre latérale du sillon intertuberculaire"}
+  ],
+  "fusion": [{"avec": "Clavicular head of pectoralis major muscle", "ou": [{"pres": "Humerus", "d": 25}]}, {"avec": "Sternocostal head of pectoralis major muscle", "ou": [{"pres": "Humerus", "d": 25}]}],
+  "fusion_src": "les trois parties du grand pectoral n'ont en commun que leur tendon, près de l'humérus",
+  "volume": [5, 40],
+  "volume_src": "de mémoire : ordre de grandeur, resserré après relecture",
+  "nom_src": "les parenthèses signalent une partie inconstante",
+  "regles": [
+   {"t": "sur", "avec": "External abdominal oblique muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant de l'oblique externe", "limite": "le bout naît derrière l'oblique dans le modèle ; le pousser davantage le replie en sabot, un coin reste donc dessous"},
+   {"t": "sous", "avec": "Sternocostal head of pectoralis major muscle", "k": "ant", "ou": [["Humerus", 0.1, 0.34], {"pres": "Humerus", "d": 60}], "src": "Gray, de mémoire", "txt": "remonte derrière le chef sternocostal : fibres les plus basses, attache la plus haute et la plus profonde"},
+   {"t": "sur", "avec": "Long head of biceps brachii", "k": "ant", "ou": [["Humerus", 0.12, 0.29], {"pres": "Humerus", "d": 25}], "src": "fiche", "txt": "comme tout le tendon du grand pectoral, passe en avant du tendon du long biceps"},
+   {"t": "sur", "avec": "Short head of biceps brachii", "k": "ant", "ou": ["Humerus", 0.12, 0.34], "src": "Gray, de mémoire", "txt": "croise en avant le court biceps"},
+   {"t": "cote", "avec": "Sternocostal head of pectoralis major muscle", "k": "inf", "axe": "lat", "ou": [{"dela": {"xyz": [130, 0, 0]}, "vers": "med"}], "src": "fiche", "txt": "longe le bord inférieur du chef sternocostal"}
+  ],
+  "corrige": {"pas": 4, "ordres": [{"t": "pousse", "ou": [{"pres": "Long head of biceps brachii", "d": 4}], "mm": [3, 0, 1.5]}, {"t": "champ", "ou": [{"dela": {"xyz": [100, 1245, 0]}, "vers": "inf"}], "pts": [[50, 1245, 120, 0.0, 0, 0.0], [110, 1245, 95, 0.0, 0, 0.0], [50, 1230, 120, 0.52, 0, 1.41], [110, 1230, 95, 0.52, 0, 1.41], [50, 1215, 120, 1.12, 0, 3.01], [110, 1215, 95, 1.12, 0, 3.01], [50, 1200, 120, 1.75, 0, 4.7], [110, 1200, 95, 1.75, 0, 4.7], [50, 1183, 120, 2.45, 0, 6.58], [110, 1183, 95, 2.45, 0, 6.58]]}], "lisse": 2},
+  "limites": {"muscle": "le bout naît derrière l'oblique dans le modèle ; le pousser davantage le replie en sabot, un coin reste donc dessous"}
+ },
+ "Pectoralis minor muscle": {
+  "nom": {"fr": "Muscle petit pectoral", "la": "Musculus pectoralis minor"},
+  "origine": [
+   {"a": "Third rib", "zone": [["f", 0.45, 1], ["face", "ant+lat", 90]], "src": "fiche", "txt": "face antérieure de la 3e côte"},
+   {"a": "Fourth rib", "zone": [["f", 0.45, 1], ["face", "ant+lat", 90]], "src": "fiche", "txt": "face antérieure de la 4e côte"},
+   {"a": "Fifth rib", "zone": [["f", 0.45, 1], ["face", "ant+lat", 90]], "src": "fiche", "txt": "face antérieure de la 5e côte"}
+  ],
+  "fin": [
+   {"a": "Scapula", "zone": [["f", 0, 0.2], ["ant", 0, 0.17]], "src": "fiche", "txt": "bord médial et face supérieure du processus coracoïde"}
+  ],
+  "fusion": [{"avec": "Coracobrachialis muscle", "ou": ["Humerus", -0.2, 0.2]}, {"avec": "Short head of biceps brachii", "ou": ["Humerus", -0.2, 0.2]}],
+  "fusion_src": "attaches jointives sur la pointe du processus coracoïde (Gray, de mémoire)",
+  "volume": [15, 90],
+  "volume_src": "de mémoire : petit triangle sous le grand pectoral, une quarantaine de cm³",
+  "regles": [
+   {"t": "sous", "avec": "Sternocostal head of pectoralis major muscle", "k": "ant", "src": "fiche", "txt": "sous le chef sternocostal du grand pectoral"},
+   {"t": "sous", "avec": "Clavicular head of pectoralis major muscle", "k": "ant", "src": "fiche", "txt": "sous le chef claviculaire du grand pectoral"},
+   {"t": "sur", "avec": "Axillary artery", "k": "ant", "src": "fiche", "txt": "en avant de l'artère axillaire"},
+   {"t": "sur", "avec": "Axillary vein", "k": "ant", "src": "fiche", "txt": "en avant de la veine axillaire"},
+   {"t": "sur", "avec": "Serratus anterior muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant du dentelé antérieur et de la paroi costale"},
+   {"t": "bout", "vers": "sup", "a": "Scapula", "zone": [["f", 0, 0.2], ["ant", 0, 0.17]], "d": 5, "src": "fiche", "txt": "monte jusqu'au processus coracoïde"}
+  ]
+ },
+ "Subclavius muscle": {
+  "nom": {"fr": "Muscle subclavier", "la": "Musculus subclavius"},
+  "origine": [
+   {"a": "Costal cartilage of first rib", "src": "fiche", "txt": "1er cartilage costal"},
+   {"a": "First rib", "zone": [["f", 0.6, 1]], "src": "fiche", "txt": "1re côte, à la jonction avec son cartilage"}
+  ],
+  "fin": [
+   {"a": "Clavicle", "zone": [["f", 0.3, 0.7], ["face", "inf", 80]], "src": "fiche", "txt": "gouttière de la face inférieure du tiers moyen de la clavicule"}
+  ],
+  "volume": [1.5, 12],
+  "volume_src": "de mémoire : très petit muscle, environ 5 cm³",
+  "regles": [
+   {"t": "sous", "avec": "Clavicle", "k": "sup", "src": "fiche", "txt": "sous la clavicule"},
+   {"t": "sous", "avec": "Clavicular head of pectoralis major muscle", "k": "ant", "src": "fiche", "txt": "sous le chef claviculaire du grand pectoral"},
+   {"t": "sur", "avec": "Axillary artery", "k": "ant+sup", "src": "fiche", "txt": "en avant de l'artère axillaire et de la fin de l'artère subclavière"},
+   {"t": "sur", "avec": "First rib", "k": "sup+ant", "src": "Gray, de mémoire", "txt": "au-dessus et en avant de la 1re côte"},
+   {"t": "etendue", "sur": "Clavicle", "debut": [-0.1, 0.2], "fin": [0.5, 0.72], "src": "fiche", "txt": "va du 1er cartilage costal au tiers moyen de la clavicule"}
+  ],
+  "corrige": {"cede": 0.7}
+ },
+ "Serratus anterior muscle": {
+  "nom": {"fr": "Muscle dentelé antérieur", "la": "Musculus serratus anterior"},
+  "origine": [
+   {"a": "First rib", "zone": [["f", 0.3, 1], ["face", "lat", 90]], "src": "fiche", "txt": "digitation de la 1re côte, face externe"},
+   {"a": "Second rib", "zone": [["f", 0.3, 1], ["face", "lat", 90]], "src": "fiche", "txt": "digitation de la 2e côte, face externe"},
+   {"a": "Third rib", "zone": [["f", 0.3, 1], ["face", "lat", 90]], "src": "fiche", "txt": "digitation de la 3e côte, face externe"},
+   {"a": "Fourth rib", "zone": [["f", 0.3, 1], ["face", "lat", 90]], "src": "fiche", "txt": "digitation de la 4e côte, face externe"},
+   {"a": "Fifth rib", "zone": [["f", 0.3, 1], ["face", "lat", 90]], "src": "fiche", "txt": "digitation de la 5e côte, face externe"},
+   {"a": "Sixth rib", "zone": [["f", 0.3, 1], ["face", "lat", 90]], "src": "fiche", "txt": "digitation de la 6e côte, face externe"},
+   {"a": "Seventh rib", "zone": [["f", 0.3, 1], ["face", "lat", 90]], "src": "fiche", "txt": "digitation de la 7e côte, face externe"},
+   {"a": "Eighth rib", "zone": [["f", 0.3, 1], ["face", "lat", 90]], "src": "fiche", "txt": "digitation de la 8e côte, face externe"},
+   {"a": "Ninth rib", "zone": [["f", 0.3, 1], ["face", "lat", 90]], "src": "fiche", "txt": "digitation de la 9e côte, face externe"}
+  ],
+  "fin": [
+   {"a": "Scapula", "zone": [["f", 0.05, 1], ["med", 0, 0.12], ["face", "ant", 80]], "src": "fiche", "txt": "face costale du bord médial de la scapula"}
+  ],
+  "fusion": ["External abdominal oblique muscle"],
+  "fusion_src": "digitations engrenées avec celles de l'oblique externe, de la 5e à la 9e côte (Gray, de mémoire)",
+  "regles": [
+   {"t": "insere", "a": "Scapula", "zone": [["f", 0.05, 1], ["med", 0, 0.12], ["face", "ant", 80]], "min": 0.6, "src": "fiche", "txt": "s'attache sur toute la longueur du bord médial, de l'angle supérieur à l'angle inférieur"},
+   {"t": "sous", "avec": "Subscapularis muscle", "k": "post", "src": "fiche", "txt": "entre le thorax et le subscapulaire : en dedans et en avant de celui-ci"},
+   {"t": "sur", "avec": "Fifth rib", "k": "lat", "src": "fiche", "txt": "plaqué contre les côtes : en dehors de la 5e"},
+   {"t": "sur", "avec": "Seventh rib", "k": "lat", "src": "fiche", "txt": "plaqué contre les côtes : en dehors de la 7e"},
+   {"t": "sur", "avec": "External intercostal muscles", "k": "lat", "src": "Gray, de mémoire", "txt": "en dehors des intercostaux externes"},
+   {"t": "sous", "avec": "Latissimus dorsi muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "le grand dorsal croise sa partie basse"},
+   {"t": "sous", "avec": "Pectoralis minor muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "ses digitations hautes passent sous le petit pectoral"},
+   {"t": "passe", "par": {"os": "Long thoracic nerve"}, "d": 4, "src": "Renard", "txt": "le nerf thoracique long descend sur sa face superficielle"}
+  ],
+  "corrige": {"cede": 1.8, "pas": 4, "ordres": [{"t": "pousse", "ou": [{"pres": "Subscapularis muscle", "d": 2.5}, {"dela": {"xyz": [100, 1290, 0]}, "vers": "sup"}], "mm": [-2, 0, 2.5]}]}
+ },
+ "Clavicular part of deltoid muscle": {
+  "nom": {"fr": "Partie claviculaire du deltoïde", "la": "Pars clavicularis musculi deltoidei"},
+  "origine": [
+   {"a": "Clavicle", "zone": [["f", 0.64, 1], ["face", "ant", 90]], "src": "fiche", "txt": "bord antérieur du tiers latéral de la clavicule"}
+  ],
+  "fin": [
+   {"a": "Humerus", "zone": [["f", 0.33, 0.52], ["lat", 0.3, 0.45], ["face", "lat", 70]], "src": "fiche", "txt": "tubérosité deltoïdienne de l'humérus"}
+  ],
+  "fusion": [{"avec": "Acromial part of deltoid muscle", "ou": ["Humerus", 0.3, 0.6]}],
+  "fusion_src": "les trois parties du deltoïde ont un seul tendon, à la tubérosité deltoïdienne",
+  "volume": [35, 160],
+  "volume_src": "de mémoire : un quart à un tiers du deltoïde (environ 380 cm³ à l'IRM)",
+  "regles": [
+   {"t": "etendue", "sur": "Humerus", "fin": [0.38, 0.55], "src": "fiche", "txt": "finit à la tubérosité deltoïdienne, vers le milieu de l'humérus"},
+   {"t": "cote", "avec": "Clavicular head of pectoralis major muscle", "k": "lat", "src": "fiche", "txt": "en dehors du grand pectoral (sillon delto-pectoral)"},
+   {"t": "sur", "avec": "Long head of biceps brachii", "k": "ant", "ou": ["Humerus", 0, 0.25], "src": "Gray, de mémoire", "txt": "recouvre le tendon du long biceps et le sillon intertuberculaire"},
+   {"t": "sur", "avec": "Short head of biceps brachii", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant du processus coracoïde et du court biceps"},
+   {"t": "sur", "avec": "Subscapularis muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant du subscapulaire"},
+   {"t": "cote", "avec": "Acromial part of deltoid muscle", "k": "ant", "src": "fiche", "txt": "en avant de la partie acromiale"}
+  ],
+  "fige": "seul défaut : son origine entre dans la clavicule ; corrigée, elle fait une bosse sur l'articulation acromio-claviculaire",
+  "limites": {"os": "son origine est enfouie dans la clavicule et l'acromion ; l'en sortir fait une bosse"}
+ },
+ "Acromial part of deltoid muscle": {
+  "nom": {"fr": "Partie acromiale du deltoïde", "la": "Pars acromialis musculi deltoidei"},
+  "origine": [
+   {"a": "Scapula", "zone": [["f", 0, 0.14], ["lat", 0, 0.13]], "src": "fiche", "txt": "bord latéral de l'acromion"}
+  ],
+  "fin": [
+   {"a": "Humerus", "zone": [["f", 0.33, 0.52], ["lat", 0.3, 0.45], ["face", "lat", 70]], "src": "fiche", "txt": "tubérosité deltoïdienne de l'humérus"}
+  ],
+  "fusion": [{"avec": "Clavicular part of deltoid muscle", "ou": ["Humerus", 0.3, 0.6]}, {"avec": "Scapular spinal part of deltoid muscle", "ou": ["Humerus", 0.3, 0.6]}],
+  "fusion_src": "les trois parties du deltoïde ont un seul tendon, à la tubérosité deltoïdienne",
+  "volume": [70, 260],
+  "volume_src": "de mémoire : la plus grosse part du deltoïde (environ 380 cm³ à l'IRM)",
+  "regles": [
+   {"t": "etendue", "sur": "Humerus", "fin": [0.38, 0.55], "src": "fiche", "txt": "finit à la tubérosité deltoïdienne, vers le milieu de l'humérus"},
+   {"t": "sur", "avec": "Humerus", "k": "lat", "src": "fiche", "txt": "recouvre le tubercule majeur"},
+   {"t": "sur", "avec": "Supraspinatus muscle", "k": "lat+sup", "src": "fiche", "txt": "recouvre le tendon du supra-épineux"},
+   {"t": "sur", "avec": "Infraspinatus muscle", "k": "lat", "src": "fiche", "txt": "recouvre le tendon de l'infra-épineux"},
+   {"t": "sur", "avec": "Teres minor muscle", "k": "lat", "src": "fiche", "txt": "recouvre le tendon du petit rond"},
+   {"t": "cote", "avec": "Clavicular part of deltoid muscle", "k": "post", "src": "fiche", "txt": "en arrière de la partie claviculaire"},
+   {"t": "cote", "avec": "Scapular spinal part of deltoid muscle", "k": "ant", "src": "fiche", "txt": "en avant de la partie épineuse"}
+  ],
+  "corrige": {"cede": 1.8, "ordres": [{"t": "pousse", "ou": [{"pres": "Clavicular part of deltoid muscle", "d": 1}], "mm": [0, 0, 0]}]}
+ },
+ "Scapular spinal part of deltoid muscle": {
+  "nom": {"fr": "Partie scapulaire épineuse du deltoïde", "la": "Pars spinalis scapularis musculi deltoidei"},
+  "origine": [
+   {"a": "Scapula", "zone": [["f", 0, 0.3], ["Scapula", 0, 0.2, [0.308, 0, -0.951]], ["face", "inf+post", 80]], "src": "Renard", "txt": "lèvre inférieure de l'épine de la scapula"}
+  ],
+  "fin": [
+   {"a": "Humerus", "zone": [["f", 0.33, 0.52], ["lat", 0.3, 0.45], ["face", "lat", 70]], "src": "fiche", "txt": "tubérosité deltoïdienne de l'humérus"}
+  ],
+  "fusion": [{"avec": "Acromial part of deltoid muscle", "ou": ["Humerus", 0.3, 0.6]}],
+  "fusion_src": "les trois parties du deltoïde ont un seul tendon, à la tubérosité deltoïdienne",
+  "volume": [40, 180],
+  "volume_src": "de mémoire : un quart à un tiers du deltoïde (environ 380 cm³ à l'IRM)",
+  "regles": [
+   {"t": "etendue", "sur": "Humerus", "fin": [0.38, 0.55], "src": "fiche", "txt": "finit à la tubérosité deltoïdienne, vers le milieu de l'humérus"},
+   {"t": "sur", "avec": "Infraspinatus muscle", "k": "post", "src": "fiche", "txt": "recouvre en partie l'infra-épineux"},
+   {"t": "sur", "avec": "Teres minor muscle", "k": "post", "src": "fiche", "txt": "recouvre en partie le petit rond"},
+   {"t": "sur", "avec": "Long head of triceps brachii", "k": "post", "src": "Gray, de mémoire", "txt": "recouvre le haut du chef long du triceps"},
+   {"t": "sur", "avec": "Lateral head of triceps brachii", "k": "lat+post", "ou": ["Humerus", 0.1, 0.36], "src": "Gray, de mémoire", "txt": "recouvre le haut du chef latéral du triceps"},
+   {"t": "cote", "avec": "Acromial part of deltoid muscle", "k": "post", "src": "fiche", "txt": "en arrière de la partie acromiale"},
+   {"t": "cote", "avec": "Transverse part of trapezius muscle", "k": "inf", "axe": "lat", "src": "fiche", "txt": "au-dessous de l'attache du trapèze transverse sur l'épine"}
+  ],
+  "corrige": {"cede": 1.7},
+  "limites": {"volume": "muscle un peu trop épais dans le modèle ; on ne change pas les volumes"}
+ },
+ "Supraspinatus muscle": {
+  "nom": {"fr": "Muscle supra-épineux", "la": "Musculus supraspinatus"},
+  "origine": [
+   {"a": "Scapula", "zone": [["f", 0, 0.3], ["med", 0.03, 0.5], ["ant", 0.45, 0.9], ["Scapula", 0.17, 1, [0.308, 0, -0.951]], ["face", "sup+post", 75]], "src": "fiche", "txt": "fosse supra-épineuse"}
+  ],
+  "fin": [
+   {"a": "Humerus", "zone": [["f", 0, 0.06], ["med", 0.35, 0.5], ["ant", 0.1, 0.7], ["face", "sup+lat", 70]], "src": "fiche", "txt": "facette supérieure du tubercule majeur"}
+  ],
+  "fusion": [{"avec": "Infraspinatus muscle", "ou": [{"pres": "Humerus", "d": 15}]}],
+  "fusion_src": "les tendons de la coiffe se confondent près de leur attache (Gray, de mémoire)",
+  "volume": [20, 95],
+  "volume_src": "de mémoire : environ 50 cm³ à l'IRM",
+  "regles": [
+   {"t": "insere", "a": "Scapula", "zone": [["f", 0, 0.3], ["med", 0.03, 0.5], ["ant", 0.45, 0.9], ["Scapula", 0.17, 1, [0.308, 0, -0.951]], ["face", "sup+post", 75]], "min": 0.6, "src": "fiche", "txt": "remplit la fosse supra-épineuse"},
+   {"t": "bout", "vers": "lat", "a": "Humerus", "zone": [["f", 0, 0.06], ["med", 0.35, 0.5], ["ant", 0.1, 0.7], ["face", "sup+lat", 70]], "d": 4, "src": "fiche", "txt": "finit sur la facette supérieure du tubercule majeur"},
+   {"t": "sous", "avec": "Scapula", "k": "sup", "ou": [{"dela": {"xyz": [157, 0, 0]}, "vers": "lat"}], "src": "fiche", "txt": "passe sous l'acromion"},
+   {"t": "sous", "avec": "Coraco-acromial ligament", "k": "sup", "src": "fiche", "txt": "passe sous le ligament coraco-acromial"},
+   {"t": "sous", "avec": "Clavicle", "k": "sup", "src": "fiche", "txt": "passe sous l'articulation acromio-claviculaire"},
+   {"t": "sur", "avec": "Humerus", "k": "sup", "src": "fiche", "txt": "passe au-dessus de l'articulation de l'épaule et de la tête humérale"},
+   {"t": "sous", "avec": "Transverse part of trapezius muscle", "k": "post+sup", "src": "Gray, de mémoire", "txt": "recouvert par le trapèze transverse"},
+   {"t": "cote", "avec": "Infraspinatus muscle", "k": "sup", "axe": "lat", "src": "fiche", "txt": "au-dessus de l'infra-épineux, dont le sépare l'épine"},
+   {"t": "sous", "avec": "Acromial part of deltoid muscle", "k": "lat+sup", "src": "fiche", "txt": "son tendon est couvert par le deltoïde"}
+  ],
+  "corrige": {"cede": 1.1},
+  "limites": {"muscle": "passage trop étroit dans le modèle entre la tête humérale et le deltoïde"}
+ },
+ "Infraspinatus muscle": {
+  "nom": {"fr": "Muscle infra-épineux", "la": "Musculus infraspinatus"},
+  "origine": [
+   {"a": "Scapula", "zone": [["f", 0.3, 0.85], ["med", 0, 0.6], ["face", "post", 60]], "src": "fiche", "txt": "fosse infra-épineuse"}
+  ],
+  "fin": [
+   {"a": "Humerus", "zone": [["f", 0.02, 0.09], ["med", 0.3, 0.5], ["ant", 0.5, 0.95], ["face", "post+lat", 75]], "src": "fiche", "txt": "facette moyenne du tubercule majeur"}
+  ],
+  "fusion": [{"avec": "Supraspinatus muscle", "ou": [{"pres": "Humerus", "d": 15}]}, {"avec": "Teres minor muscle", "ou": [{"pres": "Humerus", "d": 15}]}],
+  "fusion_src": "les tendons de la coiffe se confondent près de leur attache (Gray, de mémoire)",
+  "volume": [55, 220],
+  "volume_src": "de mémoire : environ 120 cm³ à l'IRM",
+  "regles": [
+   {"t": "insere", "a": "Scapula", "zone": [["f", 0.3, 0.85], ["med", 0, 0.6], ["face", "post", 60]], "min": 0.6, "src": "fiche", "txt": "remplit la fosse infra-épineuse"},
+   {"t": "bout", "vers": "lat", "a": "Humerus", "zone": [["f", 0.02, 0.09], ["med", 0.3, 0.5], ["ant", 0.5, 0.95], ["face", "post+lat", 75]], "d": 4, "src": "fiche", "txt": "finit sur la facette moyenne du tubercule majeur"},
+   {"t": "cote", "avec": "Supraspinatus muscle", "k": "inf", "axe": "lat", "src": "fiche", "txt": "au-dessous du supra-épineux"},
+   {"t": "cote", "avec": "Teres minor muscle", "k": "sup", "axe": "lat", "src": "fiche", "txt": "au-dessus du petit rond"},
+   {"t": "sur", "avec": "Humerus", "k": "post", "src": "fiche", "txt": "passe en arrière de l'articulation de l'épaule"},
+   {"t": "sous", "avec": "Scapular spinal part of deltoid muscle", "k": "post", "src": "fiche", "txt": "couvert en partie par le deltoïde épineux"},
+   {"t": "sur", "avec": "Subscapularis muscle", "k": "post", "src": "Gray, de mémoire", "txt": "séparé du subscapulaire par la scapula"}
+  ],
+  "corrige": {"cede": 0.6, "ordres": [{"t": "pousse", "ou": [{"pres": "Supraspinatus muscle", "d": 5}], "mm": [0, -1.5, -0.5]}]}
+ },
+ "Teres minor muscle": {
+  "nom": {"fr": "Muscle petit rond", "la": "Musculus teres minor"},
+  "origine": [
+   {"a": "Scapula", "zone": [["f", 0.33, 0.75], ["face", "post", 80], ["Scapula", 0.02, 0.2, [0.925, -0.38, 0]]], "src": "fiche", "txt": "partie haute du bord latéral de la scapula, face postérieure"}
+  ],
+  "fin": [
+   {"a": "Humerus", "zone": [["f", 0.06, 0.15], ["med", 0.2, 0.5], ["ant", 0.6, 1], ["face", "post", 75]], "src": "fiche", "txt": "facette inférieure du tubercule majeur"}
+  ],
+  "fusion": [{"avec": "Infraspinatus muscle", "ou": [{"pres": "Humerus", "d": 15}]}],
+  "fusion_src": "les tendons de la coiffe se confondent près de leur attache (Gray, de mémoire)",
+  "volume": [10, 60],
+  "volume_src": "de mémoire : environ 28 cm³ à l'IRM",
+  "regles": [
+   {"t": "etendue", "sur": "Scapula", "fin": [0.55, 0.78], "src": "Gray, de mémoire", "txt": "naît des deux tiers supérieurs du bord latéral : au-dessus de l'origine du grand rond"},
+   {"t": "bout", "vers": "lat", "a": "Humerus", "zone": [["f", 0.06, 0.15], ["med", 0.2, 0.5], ["ant", 0.6, 1], ["face", "post", 75]], "d": 4, "src": "fiche", "txt": "finit sur la facette inférieure du tubercule majeur", "limite": "son bout est posé sur le tubercule majeur, quelques millimètres en avant de la facette"},
+   {"t": "cote", "avec": "Infraspinatus muscle", "k": "inf", "axe": "lat", "src": "fiche", "txt": "au-dessous de l'infra-épineux"},
+   {"t": "cote", "avec": "Teres major muscle", "k": "sup", "axe": "lat", "src": "fiche", "txt": "au-dessus du grand rond (espaces axillaires)"},
+   {"t": "sur", "avec": "Long head of triceps brachii", "k": "post", "src": "fiche", "txt": "le chef long du triceps passe devant lui"},
+   {"t": "cote", "avec": "Axillary nerve", "k": "sup+post", "axe": "lat", "ou": [{"dela": {"xyz": [152, 0, 0]}, "vers": "lat"}], "src": "Gray, de mémoire", "txt": "limite supérieure de l'espace axillaire latéral : au-dessus du nerf axillaire"},
+   {"t": "loin", "avec": "Teres major muscle", "d": 6, "axe": "lat", "ou": [{"dela": {"xyz": [155, 0, 0]}, "vers": "lat"}], "src": "fiche", "txt": "l'espace axillaire latéral reste ouvert entre les deux ronds"}
+  ],
+  "fige": "posé sur le tubercule majeur ; son bout ne dépasse la facette que de quelques millimètres vers l'avant, rien à gagner"
+ },
+ "Teres major muscle": {
+  "nom": {"fr": "Muscle grand rond", "la": "Musculus teres major"},
+  "origine": [
+   {"a": "Scapula", "zone": [["f", 0.7, 1], ["face", "post", 80], ["Scapula", 0, 0.25, [0.925, -0.38, 0]]], "src": "fiche", "txt": "face postérieure de l'angle inférieur et bas du bord latéral"}
+  ],
+  "fin": [
+   {"a": "Humerus", "zone": [["f", 0.12, 0.35], ["Humerus", 0.3, 0.45, [1, 0.24, 0]], ["face", "ant+med", 80]], "src": "fiche", "txt": "lèvre médiale du sillon intertuberculaire (crête du tubercule mineur)"}
+  ],
+  "volume": [15, 70],
+  "volume_src": "de mémoire : ordre de grandeur, resserré après relecture",
+  "regles": [
+   {"t": "etendue", "sur": "Scapula", "fin": [0.9, 1.05], "src": "Gray, de mémoire", "txt": "naît du tiers inférieur du bord latéral"},
+   {"t": "bout", "vers": "lat", "a": "Humerus", "zone": [["f", 0.12, 0.35], ["Humerus", 0.3, 0.45, [1, 0.24, 0]], ["face", "ant+med", 80]], "d": 4, "src": "fiche", "txt": "finit sur la crête du tubercule mineur"},
+   {"t": "sous", "avec": "Long head of triceps brachii", "k": "post", "src": "fiche", "txt": "passe en avant du chef long du triceps"},
+   {"t": "sous", "avec": "Latissimus dorsi muscle", "k": "ant", "ou": [["Humerus", 0.2, 0.29], {"pres": "Humerus", "d": 12}], "src": "fiche", "txt": "son tendon est juste derrière celui du grand dorsal", "limite": "dans le modèle, le grand rond est pris dans un repli du grand dorsal ; séparer les deux tendons arrache celui du grand dorsal de l'os ou fait percer le grand rond"},
+   {"t": "cote", "avec": "Teres minor muscle", "k": "inf", "axe": "lat", "src": "fiche", "txt": "au-dessous du petit rond"},
+   {"t": "cote", "avec": "Subscapularis muscle", "k": "inf", "axe": "lat", "src": "Gray, de mémoire", "txt": "au-dessous du subscapulaire"},
+   {"t": "sous", "avec": "Coracobrachialis muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "le coraco-brachial passe devant son tendon"},
+   {"t": "cote", "avec": "Axillary nerve", "k": "inf", "axe": "lat", "ou": [{"dela": {"xyz": [152, 0, 0]}, "vers": "lat"}], "src": "Gray, de mémoire", "txt": "limite inférieure de l'espace axillaire latéral : au-dessous du nerf axillaire"}
+  ],
+  "fige": "trois corrections essayées, toutes pires à l'image : il perce en avant du grand dorsal ou son origine se crante",
+  "limites": {"os": "son bout est enfoui dans l'humérus ; l'en sortir le fait passer devant le grand dorsal", "muscle": "dans le modèle, le grand rond est pris dans un repli du grand dorsal ; séparer les deux tendons arrache celui du grand dorsal de l'os ou fait percer le grand rond", "volume": "muscle trop mince dans le modèle ; on ne le gonfle pas"}
+ },
+ "Subscapularis muscle": {
+  "nom": {"fr": "Muscle subscapulaire", "la": "Musculus subscapularis"},
+  "origine": [
+   {"a": "Scapula", "zone": [["f", 0.15, 0.9], ["med", 0.03, 0.65], ["ant", 0.45, 1], ["face", "ant", 70]], "src": "fiche", "txt": "fosse subscapulaire"}
+  ],
+  "fin": [
+   {"a": "Humerus", "zone": [["pres", "Lesser tubercle", 13], ["face", "ant+med", 80]], "src": "fiche", "txt": "tubercule mineur de l'humérus"}
+  ],
+  "volume": [70, 300],
+  "volume_src": "de mémoire : le plus gros muscle de la coiffe, environ 160 cm³ à l'IRM",
+  "regles": [
+   {"t": "insere", "a": "Scapula", "zone": [["f", 0.15, 0.9], ["med", 0.03, 0.65], ["ant", 0.45, 1], ["face", "ant", 70]], "min": 0.6, "src": "fiche", "txt": "tapisse la fosse subscapulaire"},
+   {"t": "bout", "vers": "lat", "a": "Humerus", "zone": [["pres", "Lesser tubercle", 13], ["face", "ant+med", 80]], "d": 5, "src": "fiche", "txt": "son tendon finit sur le tubercule mineur"},
+   {"t": "sur", "avec": "Humerus", "k": "ant", "src": "fiche", "txt": "croise en avant l'articulation de l'épaule"},
+   {"t": "sous", "avec": "Short head of biceps brachii", "k": "ant", "src": "Gray, de mémoire", "txt": "le court biceps et le coraco-brachial passent devant lui"},
+   {"t": "sous", "avec": "Coracobrachialis muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "le coraco-brachial passe devant lui"},
+   {"t": "sur", "avec": "Serratus anterior muscle", "k": "post", "src": "fiche", "txt": "en arrière du dentelé antérieur, contre la scapula"},
+   {"t": "loin", "avec": "Fifth rib", "d": 2, "src": "Gray, de mémoire", "txt": "le dentelé antérieur le sépare partout des côtes", "limite": "moins de 5 mm entre la scapula et le thorax par endroits : pas la place des deux muscles"},
+   {"t": "loin", "avec": "External intercostal muscles", "d": 2, "src": "Gray, de mémoire", "txt": "le dentelé antérieur le sépare partout de la paroi thoracique", "limite": "moins de 5 mm entre la scapula et le thorax par endroits : pas la place des deux muscles"},
+   {"t": "cote", "avec": "Teres major muscle", "k": "sup", "axe": "lat", "src": "Gray, de mémoire", "txt": "au-dessus du grand rond"},
+   {"t": "sous", "avec": "Clavicular part of deltoid muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "couvert en avant par le deltoïde claviculaire"}
+  ],
+  "corrige": {"cede": 0.2},
+  "limites": {"volume": "muscle trop mince dans le modèle, faute de place entre la scapula et le thorax"}
+ },
+ "Coracobrachialis muscle": {
+  "nom": {"fr": "Muscle coracobrachial", "la": "Musculus coracobrachialis"},
+  "origine": [
+   {"a": "Scapula", "zone": [["pres", "Coracoid process", 12]], "src": "fiche", "txt": "sommet du processus coracoïde, avec le court biceps"}
+  ],
+  "fin": [
+   {"a": "Humerus", "zone": [["f", 0.4, 0.62], ["face", "med", 70]], "src": "fiche", "txt": "face médiale de l'humérus, à mi-diaphyse"}
+  ],
+  "fusion": [{"avec": "Short head of biceps brachii", "ou": ["Humerus", -0.2, 0.2]}, {"avec": "Pectoralis minor muscle", "ou": ["Humerus", -0.2, 0.2]}],
+  "fusion_src": "tendon d'origine commun avec le court biceps, attache jointive du petit pectoral : au coracoïde seulement",
+  "volume": [10, 65],
+  "volume_src": "de mémoire : environ 25 cm³ à l'IRM",
+  "regles": [
+   {"t": "etendue", "sur": "Humerus", "fin": [0.45, 0.64], "src": "fiche", "txt": "finit vers le milieu de l'humérus"},
+   {"t": "sur", "avec": "Subscapularis muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "croise en avant le tendon du subscapulaire"},
+   {"t": "sur", "avec": "Latissimus dorsi muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "croise en avant le tendon du grand dorsal"},
+   {"t": "sur", "avec": "Teres major muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "croise en avant le tendon du grand rond"},
+   {"t": "cote", "avec": "Short head of biceps brachii", "k": "med", "ou": ["Humerus", 0.06, 0.3], "src": "fiche", "txt": "en dedans du court biceps, à la racine du bras"},
+   {"t": "sous", "avec": "Short head of biceps brachii", "k": "ant", "ou": ["Humerus", 0.3, 0.62], "src": "fiche", "txt": "plus bas, en profondeur du court biceps"},
+   {"t": "cote", "avec": "Brachialis muscle", "k": "med", "src": "Gray, de mémoire", "txt": "en dedans du brachial, au niveau de son attache"},
+   {"t": "cote", "avec": "Medial head of triceps brachii", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant du chef médial du triceps"},
+   {"t": "passe", "par": {"os": "Musculocutaneous nerve"}, "d": 2, "src": "fiche", "txt": "traversé par le nerf musculo-cutané"}
+  ],
+  "corrige": {"cede": 1, "ordres": [{"t": "pousse", "ou": [["Humerus", 0.22, 0.38], {"pres": "Latissimus dorsi muscle", "d": 3}], "mm": [1, 0, 3.3]}]},
+  "limites": {"muscle": "il reste 3 mm dans le bord du grand dorsal, dont le repli autour du grand rond n'a pas pu être défait"}
+ },
+ "Long head of biceps brachii": {
+  "nom": {"fr": "Chef long du biceps brachial", "la": "Caput longum musculi bicipitis brachii"},
+  "origine": [
+   {"a": "Scapula", "zone": [["pres", {"xyz": [147, 1394, -38]}, 9]], "src": "fiche", "txt": "tubercule supraglénoïdal, au sommet de la glène"}
+  ],
+  "fin": [
+   {"a": "Radius", "zone": [["pres", "Radial tuberosity", 12]], "src": "fiche", "txt": "tubérosité du radius"}
+  ],
+  "fusion": [{"avec": "Short head of biceps brachii", "ou": ["Humerus", 0.6, 1.4]}],
+  "fusion_src": "les deux chefs du biceps s'unissent en bas en un ventre et un tendon communs",
+  "volume": [35, 140],
+  "volume_src": "de mémoire : environ la moitié du biceps (145 cm³ à l'IRM)",
+  "regles": [
+   {"t": "passe", "par": {"os": "Humerus", "zone": [["f", 0, 0.03], ["face", "sup", 60]]}, "d": 4, "src": "fiche", "txt": "son tendon passe sur la tête de l'humérus"},
+   {"t": "passe", "par": {"os": "Humerus", "zone": [["f", 0.05, 0.09], ["Humerus", 0.23, 0.31, [1, 0.24, 0]], ["face", "ant", 70]]}, "d": 2, "src": "fiche", "txt": "s'engage dans le haut du sillon intertuberculaire"},
+   {"t": "passe", "par": {"os": "Humerus", "zone": [["f", 0.12, 0.18], ["Humerus", 0.23, 0.31, [1, 0.24, 0]], ["face", "ant", 70]]}, "d": 2, "src": "fiche", "txt": "descend dans le sillon, sous les tubercules"},
+   {"t": "sous", "avec": "Transverse humeral ligament", "k": "ant", "src": "Gray, de mémoire", "txt": "maintenu dans le sillon par le ligament transverse de l'humérus"},
+   {"t": "sous", "avec": "Clavicular part of deltoid muscle", "k": "ant", "ou": ["Humerus", 0, 0.25], "src": "Gray, de mémoire", "txt": "couvert par le deltoïde dans le sillon"},
+   {"t": "sous", "avec": "Clavicular head of pectoralis major muscle", "k": "ant", "ou": ["Humerus", 0.12, 0.29], "src": "fiche", "txt": "le tendon du grand pectoral passe devant lui"},
+   {"t": "cote", "avec": "Short head of biceps brachii", "k": "lat", "src": "fiche", "txt": "en dehors du chef court"},
+   {"t": "sur", "avec": "Brachialis muscle", "k": "ant", "src": "fiche", "txt": "en avant du brachial"},
+   {"t": "sous", "avec": "Coracohumeral ligament", "k": "sup", "src": "Gray, de mémoire", "txt": "son tendon passe sous le ligament coraco-huméral, entre le supra-épineux et le subscapulaire", "limite": "le ligament du modèle est trop étroit pour couvrir le tendon"}
+  ],
+  "manque": "aponévrose bicipitale absente de l'index : son trajet vers le fascia de l'avant-bras n'est ni montré ni contrôlé",
+  "fige": "sain hors ligament coraco-huméral ; déplacé, il sort du ligament transverse"
+ },
+ "Short head of biceps brachii": {
+  "nom": {"fr": "Chef court du biceps brachial", "la": "Caput breve musculi bicipitis brachii"},
+  "origine": [
+   {"a": "Scapula", "zone": [["pres", "Coracoid process", 12]], "src": "fiche", "txt": "sommet du processus coracoïde, avec le coraco-brachial"}
+  ],
+  "fin": [
+   {"a": "Long head of biceps brachii", "zone": [["Radius", -0.6, 0.1]], "src": "fiche", "txt": "tendon commun avec le chef long, jusqu'à la tubérosité du radius (dans le modèle le tendon commun est rattaché au chef long)"}
+  ],
+  "fusion": [{"avec": "Long head of biceps brachii", "ou": ["Humerus", 0.6, 1.4]}, {"avec": "Coracobrachialis muscle", "ou": ["Humerus", -0.2, 0.2]}, {"avec": "Pectoralis minor muscle", "ou": ["Humerus", -0.2, 0.2]}],
+  "fusion_src": "ventre et tendon communs avec le chef long en bas ; tendon d'origine commun avec le coraco-brachial et attache jointive du petit pectoral, au coracoïde seulement",
+  "volume": [35, 140],
+  "volume_src": "de mémoire : environ la moitié du biceps (145 cm³ à l'IRM)",
+  "regles": [
+   {"t": "cote", "avec": "Long head of biceps brachii", "k": "med", "src": "fiche", "txt": "en dedans du chef long"},
+   {"t": "sur", "avec": "Brachialis muscle", "k": "ant", "src": "fiche", "txt": "en avant du brachial"},
+   {"t": "sur", "avec": "Subscapularis muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "croise en avant le tendon du subscapulaire"},
+   {"t": "sur", "avec": "Latissimus dorsi muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "croise en avant le tendon du grand dorsal"},
+   {"t": "cote", "avec": "Coracobrachialis muscle", "k": "lat", "ou": ["Humerus", 0.06, 0.3], "src": "fiche", "txt": "en dehors du coraco-brachial, à la racine du bras"},
+   {"t": "sur", "avec": "Coracobrachialis muscle", "k": "ant", "ou": ["Humerus", 0.3, 0.62], "src": "fiche", "txt": "plus bas, en avant du coraco-brachial"},
+   {"t": "sous", "avec": "Sternocostal head of pectoralis major muscle", "k": "ant", "ou": ["Humerus", 0.12, 0.34], "src": "Gray, de mémoire", "txt": "le grand pectoral passe devant lui"},
+   {"t": "etendue", "sur": "Humerus", "fin": [0.82, 1.1], "src": "Gray, de mémoire", "txt": "descend jusqu'au tendon commun, juste au-dessus du coude"}
+  ],
+  "manque": "aponévrose bicipitale absente de l'index : son trajet vers le fascia de l'avant-bras n'est ni montré ni contrôlé",
+  "corrige": {"ordres": [{"t": "pousse", "ou": [["Humerus", 0.2, 0.42], {"pres": "Coracobrachialis muscle", "d": 4}], "mm": [0.5, 0, 4]}]}
+ },
+ "Brachialis muscle": {
+  "nom": {"fr": "Muscle brachial", "la": "Musculus brachialis"},
+  "origine": [
+   {"a": "Humerus", "zone": [["f", 0.42, 0.95], ["face", "ant", 80]], "src": "fiche", "txt": "moitié distale de la face antérieure de l'humérus"}
+  ],
+  "fin": [
+   {"a": "Ulna", "zone": [["f", 0.1, 0.24], ["face", "ant", 70]], "src": "fiche", "txt": "tubérosité de l'ulna"},
+   {"a": "Ulna", "zone": [["pres", "Coronoid process of ulna", 10]], "src": "fiche", "txt": "processus coronoïde de l'ulna"}
+  ],
+  "volume": [60, 270],
+  "volume_src": "de mémoire : environ 145 cm³ à l'IRM",
+  "regles": [
+   {"t": "insere", "a": "Humerus", "zone": [["f", 0.5, 0.85], ["face", "ant", 60]], "min": 0.7, "src": "fiche", "txt": "s'attache sur la moitié distale de la face antérieure"},
+   {"t": "etendue", "sur": "Humerus", "debut": [0.36, 0.52], "src": "Renard", "txt": "commence sous la tubérosité deltoïdienne, dont il encadre la pointe"},
+   {"t": "sous", "avec": "Long head of biceps brachii", "k": "ant", "src": "fiche", "txt": "couvert par le chef long du biceps"},
+   {"t": "sous", "avec": "Short head of biceps brachii", "k": "ant", "src": "fiche", "txt": "couvert par le chef court du biceps"},
+   {"t": "cote", "avec": "Brachioradialis muscle", "k": "med", "src": "fiche", "txt": "en dedans du brachio-radial"},
+   {"t": "cote", "avec": "Medial head of triceps brachii", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant du chef médial du triceps"},
+   {"t": "sur", "avec": "Humerus", "k": "ant", "ou": ["Humerus", 0.9, 1], "src": "fiche", "txt": "croise l'avant du coude"},
+   {"t": "longe", "avec": "Radial nerve", "d": 2, "ou": ["Humerus", 0.75, 0.92], "src": "fiche", "txt": "le nerf radial descend entre lui et le brachio-radial : contre son bord latéral"}
+  ],
+  "fige": "sain, rien à corriger"
+ },
+ "Long head of triceps brachii": {
+  "nom": {"fr": "Chef long du triceps brachial", "la": "Caput longum musculi tricipitis brachii"},
+  "origine": [
+   {"a": "Scapula", "zone": [["pres", {"xyz": [147, 1352, -48]}, 12]], "src": "fiche", "txt": "tubercule infraglénoïdal de la scapula"}
+  ],
+  "fin": [
+   {"a": "Ulna", "zone": [["f", 0, 0.08], ["ant", 0.55, 1]], "src": "fiche", "txt": "olécrane"}
+  ],
+  "fusion": [{"avec": "Lateral head of triceps brachii", "ou": ["Humerus", 0.75, 1.1]}, {"avec": "Medial head of triceps brachii", "ou": ["Humerus", 0.75, 1.1]}],
+  "fusion_src": "les trois chefs du triceps ne s'unissent qu'au tendon commun, au quart inférieur du bras",
+  "volume": [60, 260],
+  "volume_src": "de mémoire : un tiers à la moitié du triceps (environ 370 cm³ à l'IRM)",
+  "regles": [
+   {"t": "bout", "vers": "sup", "a": "Scapula", "zone": [["pres", {"xyz": [147, 1352, -48]}, 12]], "d": 4, "src": "fiche", "txt": "monte jusqu'au tubercule infraglénoïdal"},
+   {"t": "sous", "avec": "Teres minor muscle", "k": "post", "src": "fiche", "txt": "passe devant le petit rond"},
+   {"t": "sur", "avec": "Teres major muscle", "k": "post", "src": "fiche", "txt": "passe derrière le grand rond"},
+   {"t": "cote", "avec": "Lateral head of triceps brachii", "k": "med", "src": "Gray, de mémoire", "txt": "en dedans du chef latéral"},
+   {"t": "sur", "avec": "Medial head of triceps brachii", "k": "post", "src": "fiche", "txt": "recouvre le chef médial"},
+   {"t": "cote", "avec": "Humerus", "k": "med+post", "ou": ["Humerus", 0.15, 0.35], "src": "Gray, de mémoire", "txt": "limite médiale de l'espace axillaire latéral : en dedans de l'humérus"}
+  ]
+ },
+ "Lateral head of triceps brachii": {
+  "nom": {"fr": "Chef latéral du triceps brachial", "la": "Caput laterale musculi tricipitis brachii"},
+  "origine": [
+   {"a": "Humerus", "zone": [["f", 0.12, 0.42], ["face", "post+lat", 80], ["Humerus", 0, 0.4, [0.878, 0.48, 0]]], "src": "fiche", "txt": "face postérieure de l'humérus, au-dessus et en dehors du sillon du nerf radial"}
+  ],
+  "fin": [
+   {"a": "Ulna", "zone": [["f", 0, 0.08], ["ant", 0.55, 1]], "src": "fiche", "txt": "olécrane"}
+  ],
+  "fusion": [{"avec": "Long head of triceps brachii", "ou": ["Humerus", 0.75, 1.1]}, {"avec": "Medial head of triceps brachii", "ou": ["Humerus", 0.75, 1.1]}],
+  "fusion_src": "les trois chefs du triceps ne s'unissent qu'au tendon commun, au quart inférieur du bras",
+  "volume": [50, 220],
+  "volume_src": "de mémoire : environ un tiers du triceps (370 cm³ à l'IRM)",
+  "regles": [
+   {"t": "etendue", "sur": "Humerus", "debut": [0.1, 0.24], "src": "Gray, de mémoire", "txt": "naît sous la facette du petit rond, au-dessus du sillon"},
+   {"t": "sur", "avec": "Radial nerve", "k": "post+lat", "ou": ["Humerus", 0.38, 0.62], "src": "fiche", "txt": "recouvre le nerf radial dans son sillon"},
+   {"t": "loin", "avec": "Humerus", "d": 2, "ou": [["Humerus", 0.38, 0.6], {"pres": "Radial nerve", "d": 1.5}], "src": "fiche", "txt": "laisse au nerf radial et à l'artère profonde du bras leur place contre l'os : décollé de l'humérus au droit du nerf"},
+   {"t": "sur", "avec": "Medial head of triceps brachii", "k": "post", "src": "fiche", "txt": "recouvre une partie du chef médial"},
+   {"t": "cote", "avec": "Long head of triceps brachii", "k": "lat", "src": "Gray, de mémoire", "txt": "en dehors du chef long"},
+   {"t": "cote", "avec": "Brachialis muscle", "k": "post", "src": "Renard", "txt": "en arrière du brachial, dont le sépare le septum intermusculaire latéral"}
+  ],
+  "corrige": {"ordres": [{"t": "pousse", "ou": [["Humerus", 0.37, 0.62], {"pres": "Radial nerve", "d": 3}], "mm": [1.5, 0, -3.5]}, {"t": "pousse", "ou": [{"dela": {"xyz": [230, 1112, -50]}, "vers": "inf"}], "mm": [1.5, 0, -2.5]}]}
+ },
+ "Medial head of triceps brachii": {
+  "nom": {"fr": "Chef médial du triceps brachial", "la": "Caput mediale musculi tricipitis brachii"},
+  "origine": [
+   {"a": "Humerus", "zone": [["f", 0.45, 0.9], ["face", "post", 70], ["Humerus", 0.42, 1, [0.878, 0.48, 0]]], "src": "fiche", "txt": "face postérieure de l'humérus, au-dessous du sillon du nerf radial"}
+  ],
+  "fin": [
+   {"a": "Ulna", "zone": [["f", 0, 0.08], ["ant", 0.55, 1]], "src": "fiche", "txt": "olécrane"}
+  ],
+  "fusion": [{"avec": "Long head of triceps brachii", "ou": ["Humerus", 0.75, 1.1]}, {"avec": "Lateral head of triceps brachii", "ou": ["Humerus", 0.75, 1.1]}],
+  "fusion_src": "les trois chefs du triceps ne s'unissent qu'au tendon commun, au quart inférieur du bras",
+  "volume": [30, 160],
+  "volume_src": "de mémoire : le plus petit des trois chefs du triceps (370 cm³ à l'IRM)",
+  "nom_src": "nomenclature : « Caput mediale musculi tricipitis brachii » ; le nom latin de l'atlas répète « caput »",
+  "regles": [
+   {"t": "etendue", "sur": "Humerus", "k": [0.878, 0.48, 0], "debut": [0.4, 0.52], "src": "fiche pour la règle ; le repère (0,41) est la place du nerf radial de l'atlas, corrigé à part, faute de sillon marqué sur l'os", "txt": "commence sous le sillon du nerf radial (part comptée en travers du sillon, qui est oblique : le nerf est à 0,41)"},
+   {"t": "etendue", "sur": "Humerus", "debut": [0.33, 0.48], "src": "Gray, de mémoire", "txt": "commence sous l'attache du grand rond, au tiers supérieur de l'humérus"},
+   {"t": "insere", "a": "Humerus", "zone": [["f", 0.6, 0.86], ["face", "post", 60]], "min": 0.7, "src": "Gray, de mémoire", "txt": "s'attache sur toute la face postérieure sous le sillon, d'un bord à l'autre"},
+   {"t": "sous", "avec": "Long head of triceps brachii", "k": "post", "src": "fiche", "txt": "recouvert par le chef long"},
+   {"t": "sous", "avec": "Lateral head of triceps brachii", "k": "post", "src": "fiche", "txt": "recouvert par le chef latéral"},
+   {"t": "sur", "avec": "Humerus", "k": "post", "src": "fiche", "txt": "en arrière de l'humérus"},
+   {"t": "cote", "avec": "Brachialis muscle", "k": "post", "src": "Renard", "txt": "en arrière du brachial, dont le sépare le septum intermusculaire médial"}
+  ],
+  "corrige": {"cede": 0.5, "ordres": [{"t": "etire", "sur": "Humerus", "k": [-0.2, 0.97, 0.1], "de": 0.27, "a": 0.418, "fixe": 0.72}, {"t": "etire", "sur": "Humerus", "de": 0.99, "a": 0.935, "fixe": 0.8}]}
+ }
+}

@@ -1,0 +1,5674 @@
+{
+ "_": "Nerfs crâniens. Les repères xyz sont les trous et sillons relevés sur les coupes du modèle (os et tronc cérébral), en mm, côté gauche.",
+ "Olfactory nerve (I)": {
+  "traverse": [
+   "Ethmoid bone"
+  ],
+  "fin": [
+   {
+    "a": "Ethmoid bone",
+    "src": "S p.332"
+   }
+  ],
+  "regles": [
+   {
+    "t": "longe",
+    "avec": "Ethmoid bone",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        50
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "d": 9,
+    "src": "S p.332",
+    "txt": "le bulbe repose sur la lame criblée"
+   },
+   {
+    "t": "cote",
+    "avec": "Olfactory sulcus",
+    "k": "inf",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        28
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        50
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray ; S2 p.48",
+    "txt": "le tractus chemine sous le lobe frontal, dans le sillon olfactif"
+   },
+   {
+    "t": "cote",
+    "avec": "Optic nerve (II)",
+    "k": "sup",
+    "d": 16,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        24
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        34
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "passe au-dessus du nerf optique et du chiasma"
+   },
+   {
+    "t": "dans",
+    "avec": "Ethmoid bone",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        55
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "toutes": true,
+    "src": "S p.332",
+    "txt": "ses filets traversent la lame criblée"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      15,
+      1610,
+      23
+     ]
+    },
+    "d": 6,
+    "src": "A Gray ; S2 p.56",
+    "txt": "se divise en stries médiale et latérale devant l'espace perforé antérieur",
+    "toutes": true,
+    "poids": 12
+   }
+  ],
+  "limites": {
+   "pli": "mesure prolongée dans un filet olfactif, qui descend à angle droit du bulbe"
+  }
+ },
+ "Optic nerve (II)": {
+  "origine": [
+   {
+    "a": "Optic chiasm",
+    "src": "S p.332"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Sclera",
+    "src": "S2 p.205"
+   }
+  ],
+  "traverse": [
+   "Central retinal artery"
+  ],
+  "regles": [
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      13.2,
+      1602.5,
+      32
+     ]
+    },
+    "d": 2.5,
+    "src": "S p.332",
+    "txt": "passe dans le canal optique, entre les racines de la petite aile du sphénoïde",
+    "poids": 12
+   },
+   {
+    "t": "hors",
+    "avec": "Sphenoid bone",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        22
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        40
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "S p.332",
+    "txt": "reste dans la lumière du canal optique"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      16,
+      1600.5,
+      36.5
+     ]
+    },
+    "d": 3,
+    "src": "A Gray",
+    "txt": "entre dans le cône par l'anneau tendineux commun",
+    "poids": 12
+   },
+   {
+    "t": "cote",
+    "avec": "Ophthalmic artery",
+    "k": "sup+med",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        24
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        33
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "S2 p.221",
+    "txt": "l'artère ophtalmique est sous puis en dehors du nerf dans le canal",
+    "min": 0.6
+   },
+   {
+    "t": "cote",
+    "avec": "Superior rectus muscle",
+    "k": "inf",
+    "d": 16,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        40
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        54
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "dans l'axe du cône musculaire, sous le droit supérieur"
+   },
+   {
+    "t": "cote",
+    "avec": "Medial rectus muscle",
+    "k": "lat",
+    "d": 16,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        40
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        54
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dehors du droit médial"
+   },
+   {
+    "t": "cote",
+    "avec": "Lateral rectus muscle",
+    "k": "med",
+    "d": 18,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        40
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        54
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dedans du droit latéral"
+   },
+   {
+    "t": "cote",
+    "avec": "Internal carotid artery",
+    "k": "med+sup",
+    "d": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        20
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        27
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "S p.332 ; S2 p.36",
+    "txt": "en dedans et au-dessus de la carotide interne, devant l'hypophyse",
+    "min": 0.7
+   }
+  ]
+ },
+ "Oculomotor nerve (III)": {
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
+  "origine": [
+   {
+    "a": "Nucleus of oculomotor nerve",
+    "d": 3,
+    "src": "S p.333"
+   },
+   {
+    "a": "Inferior oblique muscle",
+    "src": "A Gray",
+    "pres": {
+     "xyz": [
+      36.3,
+      1580,
+      58.3
+     ]
+    },
+    "d": 3
+   },
+   {
+    "a": "Inferior rectus muscle",
+    "pres": {
+     "xyz": [
+      27.6,
+      1580.4,
+      51
+     ]
+    },
+    "d": 3,
+    "src": "A Gray"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Levator palpebrae superioris",
+    "src": "A Gray"
+   },
+   {
+    "a": "Superior rectus muscle",
+    "src": "A Gray"
+   },
+   {
+    "a": "Inferior rectus muscle",
+    "d": 3,
+    "src": "A Gray"
+   },
+   {
+    "a": "Inferior oblique muscle",
+    "src": "A Gray"
+   }
+  ],
+  "regles": [
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      2.3,
+      1604.3,
+      5.5
+     ]
+    },
+    "d": 2.5,
+    "src": "S p.332",
+    "txt": "émerge dans la fosse interpédonculaire, au bord médial du pédoncule cérébral",
+    "poids": 25
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "Base of peduncle",
+     "Midbrain"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        8.5
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        20
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "S p.332",
+    "txt": "libre devant le pédoncule après son émergence",
+    "poids": 25
+   },
+   {
+    "t": "cote",
+    "avec": "Posterior cerebral artery",
+    "k": "inf",
+    "d": 10,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        4
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        13
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "passe sous l'artère cérébrale postérieure",
+    "min": 0.6
+   },
+   {
+    "t": "cote",
+    "avec": "Superior cerebellar artery",
+    "k": "sup",
+    "d": 14,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        6
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        12
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "passe au-dessus de l'artère cérébelleuse supérieure"
+   },
+   {
+    "t": "cote",
+    "avec": "Posterior communicating artery",
+    "k": "inf+lat",
+    "d": 7,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        11
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        19
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "longe l'artère communicante postérieure, en dessous et en dehors"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      15.7,
+      1599.7,
+      23
+     ]
+    },
+    "d": 2,
+    "src": "A Gray ; S2 p.31",
+    "txt": "paroi latérale du sinus caverneux, sous le processus clinoïde antérieur",
+    "poids": 12
+   },
+   {
+    "t": "cote",
+    "avec": "Internal carotid artery",
+    "k": "lat",
+    "d": 7,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        18
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        25
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "S2 p.31",
+    "txt": "en dehors de la carotide interne dans le sinus caverneux",
+    "poids": 6
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      17.3,
+      1600.3,
+      32
+     ]
+    },
+    "d": 2.5,
+    "src": "S p.333",
+    "txt": "traverse la fissure orbitaire supérieure",
+    "poids": 12
+   },
+   {
+    "t": "longe",
+    "avec": "Common tendinous ring",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        30
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        37
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "d": 3,
+    "src": "A Gray",
+    "txt": "entre dans l'orbite par l'anneau tendineux commun"
+   },
+   {
+    "t": "cote",
+    "avec": "Optic nerve (II)",
+    "k": "lat",
+    "d": 7,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        31
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        39
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dehors du nerf optique au sommet de l'orbite",
+    "toutes": true,
+    "min": 0.7,
+    "poids": 5
+   },
+   {
+    "t": "sous",
+    "avec": "Levator palpebrae superioris",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        42
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1597,
+        0
+       ]
+      },
+      "vers": "sup"
+     }
+    ],
+    "k": "sup",
+    "toutes": true,
+    "min": 0.8,
+    "d": 10,
+    "src": "A Gray",
+    "txt": "la branche supérieure finit sous le releveur de la paupière"
+   },
+   {
+    "t": "cote",
+    "avec": "Inferior rectus muscle",
+    "k": "lat",
+    "d": 9,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        41
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        53
+       ]
+      },
+      "vers": "post"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1594,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "la branche de l'oblique inférieur longe le bord latéral du droit inférieur",
+    "toutes": true,
+    "min": 0.8,
+    "cos": 0.4
+   },
+   {
+    "t": "longe",
+    "avec": "Inferior oblique muscle",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        54
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1590,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "toutes": true,
+    "d": 5,
+    "src": "A Gray",
+    "txt": "aborde l'oblique inférieur par son bord postérieur"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      5.5,
+      1602.7,
+      8.4
+     ]
+    },
+    "d": 1.5,
+    "src": "A Gray",
+    "txt": "s'engage sous l'origine de l'artère cérébrale postérieure, au-dessus du pont",
+    "poids": 25
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      23.5,
+      1605.3,
+      61
+     ]
+    },
+    "d": 4,
+    "src": "A Gray",
+    "txt": "la branche supérieure suit la face profonde du releveur",
+    "toutes": true,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        58
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1597,
+        0
+       ]
+      },
+      "vers": "sup"
+     }
+    ],
+    "poids": 12
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      26,
+      1605.6,
+      67
+     ]
+    },
+    "d": 4,
+    "src": "A Gray",
+    "txt": "la branche supérieure s'épuise dans le releveur",
+    "toutes": true,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        65
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1597,
+        0
+       ]
+      },
+      "vers": "sup"
+     }
+    ],
+    "poids": 12
+   }
+  ],
+  "traverse": [
+   "Cavernous sinus"
+  ],
+  "detache": [
+   "Maxillary nerve"
+  ],
+  "calibre": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1.7,
+   1.6,
+   1.4,
+   1.3,
+   1.2
+  ],
+  "calibre_raison": "la branche supérieure, mesurée après la fissure orbitaire, est plus fine que le tronc"
+ },
+ "Trochlear nerve (IV)": {
+  "fin": [
+   {
+    "a": "Superior oblique muscle",
+    "src": "S p.334"
+   }
+  ],
+  "pli": 95,
+  "regles": [
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      2.5,
+      1601,
+      -20.5
+     ]
+    },
+    "d": 3,
+    "src": "S p.334",
+    "txt": "émerge à la face postérieure du mésencéphale, sous le colliculus inférieur",
+    "poids": 40
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "Midbrain",
+     "Pons",
+     "Base of peduncle"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        6,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        12
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "min": 0.9,
+    "src": "S p.334",
+    "txt": "contourne le tronc cérébral sans le traverser",
+    "poids": 12
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      13,
+      1602.8,
+      -14
+     ]
+    },
+    "d": 3,
+    "src": "S p.332, 334",
+    "txt": "contourne le pédoncule cérébral : face latérale",
+    "poids": 40
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      18.6,
+      1601.3,
+      -4
+     ]
+    },
+    "d": 3,
+    "src": "A Gray ; S2 p.31",
+    "txt": "dans le sillon ponto-pédonculaire, au bord libre de la tente",
+    "poids": 40
+   },
+   {
+    "t": "cote",
+    "avec": "Superior cerebellar artery",
+    "k": "sup",
+    "d": 9,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        4
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "entre l'artère cérébrale postérieure et l'artère cérébelleuse supérieure",
+    "min": 0.7
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      14.5,
+      1600,
+      12
+     ]
+    },
+    "d": 2.5,
+    "src": "S2 p.31",
+    "txt": "entre dans la paroi latérale du sinus caverneux",
+    "poids": 40
+   },
+   {
+    "t": "cote",
+    "avec": "Oculomotor nerve (III)",
+    "k": "inf",
+    "d": 7,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        16
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        24
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray ; S2 p.31",
+    "txt": "sous le nerf oculomoteur dans la paroi du sinus caverneux"
+   },
+   {
+    "t": "cote",
+    "avec": "Ophthalmic nerve",
+    "k": "sup",
+    "d": 7,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        13
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        24
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "au-dessus du nerf ophtalmique dans la paroi du sinus caverneux"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      18.3,
+      1602.3,
+      31.5
+     ]
+    },
+    "d": 2,
+    "src": "S p.334 ; A Gray",
+    "txt": "traverse la fissure orbitaire supérieure en dehors de l'anneau tendineux",
+    "poids": 40
+   },
+   {
+    "t": "sur",
+    "avec": "Levator palpebrae superioris",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        34
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        43
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "k": "sup",
+    "min": 0.6,
+    "src": "A Gray",
+    "txt": "croise le releveur par-dessus, sous le toit de l'orbite",
+    "poids": 10
+   },
+   {
+    "t": "cote",
+    "avec": "Ophthalmic nerve",
+    "k": "med",
+    "d": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        37
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        48
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dedans du nerf frontal dans l'orbite"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      16,
+      1605.5,
+      47
+     ]
+    },
+    "d": 2.5,
+    "src": "A Gray",
+    "txt": "aborde l'oblique supérieur par sa face supérieure, au tiers postérieur",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        42
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "poids": 40
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      16.8,
+      1601,
+      3.5
+     ]
+    },
+    "d": 2.5,
+    "src": "A Gray",
+    "txt": "longe le bord libre de la tente du cervelet vers le sinus caverneux",
+    "poids": 40
+   }
+  ],
+  "traverse": [
+   "Cavernous sinus"
+  ],
+  "limites": {
+   "pli": "fait réellement demi-tour derrière le mésencéphale pour venir en avant"
+  }
+ },
+ "Trigeminal nerve (V)": {
+  "origine": [
+   {
+    "a": "Sensory root of trigeminal nerve",
+    "src": "S p.335"
+   }
+  ],
+  "fin": [
+   {
+    "a": [
+     "Posterior division of mandibular nerve",
+     "Anterior division of mandibular nerve"
+    ],
+    "src": "S p.336"
+   }
+  ],
+  "pli": 80,
+  "regles": [
+   {
+    "t": "dans",
+    "avec": [
+     "Pons",
+     "Middle cerebellar peduncle"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -6
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "min": 0.9,
+    "src": "S p.335",
+    "txt": "chemine dans le pont depuis ses noyaux"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      17.7,
+      1589.8,
+      -2.6
+     ]
+    },
+    "d": 2.5,
+    "src": "S p.280, 335",
+    "txt": "émerge à la face antéro-latérale du pont, à la limite du pédoncule cérébelleux moyen",
+    "poids": 15
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "Pons",
+     "Superior cerebellar artery"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -1
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "src": "S p.335",
+    "txt": "libre dans la citerne après son émergence",
+    "poids": 15,
+    "par": {
+     "xyz": [
+      17.7,
+      1589.8,
+      -2.6
+     ]
+    }
+   },
+   {
+    "t": "cote",
+    "avec": "Superior petrosal sinus",
+    "k": "inf",
+    "d": 7,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -1
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        3.5
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "passe sous le sinus pétreux supérieur, au-dessus du bord du rocher",
+    "min": 0.6,
+    "limite": "le sinus pétreux supérieur du modèle longe le côté latéral du nerf, au même niveau que lui"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      18.5,
+      1588.6,
+      7.3
+     ]
+    },
+    "d": 2,
+    "src": "S p.334 ; S2 p.31, 102",
+    "txt": "ganglion trigéminal dans la fossette trigéminale, à l'apex du rocher",
+    "poids": 15
+   },
+   {
+    "t": "sur",
+    "avec": "Temporal bone",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        0
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        8
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "k": "sup",
+    "min": 0.4,
+    "d": 14,
+    "src": "S p.334",
+    "txt": "repose sur la face supérieure du rocher"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      22.7,
+      1582,
+      12.3
+     ]
+    },
+    "d": 2,
+    "src": "S p.336 ; S2 p.155",
+    "txt": "la racine V3 descend par le foramen ovale",
+    "poids": 12
+   },
+   {
+    "t": "hors",
+    "avec": "Sphenoid bone",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1576,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1590,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.336",
+    "txt": "reste dans la lumière du foramen ovale",
+    "par": {
+     "xyz": [
+      22.7,
+      1582,
+      12.3
+     ]
+    }
+   },
+   {
+    "t": "cote",
+    "avec": "Middle meningeal artery",
+    "k": "ant+med",
+    "d": 9,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1577,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1584,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en avant et en dedans de l'artère méningée moyenne (foramen épineux)"
+   }
+  ],
+  "traverse": [
+   "Cavernous sinus",
+   "Superior petrosal sinus"
+  ],
+  "limites": {
+   "pli": "angle réel au ganglion : la partie V3 du maillage descend presque à la verticale vers le foramen ovale"
+  }
+ },
+ "Motor root of trigeminal nerve": {
+  "origine": [
+   {
+    "a": "Trigeminal nerve (V)",
+    "src": "S p.335"
+   }
+  ],
+  "regles": [
+   {
+    "t": "longe",
+    "avec": "Trigeminal nerve (V)",
+    "toutes": true,
+    "d": 2,
+    "src": "S2 p.31",
+    "txt": "la petite racine motrice longe la racine sensitive"
+   },
+   {
+    "t": "cote",
+    "avec": "Trigeminal nerve (V)",
+    "k": "med+inf",
+    "d": 3,
+    "src": "S2 p.29, 31",
+    "txt": "à son côté inféro-médial",
+    "min": 0.5
+   }
+  ]
+ },
+ "Sensory root of trigeminal nerve": {"fige": "la correction le dégrade : trajet très court entre le tronc cérébral et l'os", 
+  "regles": [
+   {
+    "t": "dans",
+    "avec": [
+     "Pons",
+     "Medulla oblongata",
+     "Midbrain"
+    ],
+    "toutes": true,
+    "min": 0.95,
+    "src": "S p.335",
+    "txt": "colonne sensitive du trijumeau : occupe toute la hauteur du tronc cérébral"
+   },
+   {
+    "t": "hors",
+    "avec": "Fourth ventricle",
+    "toutes": true,
+    "src": "A Gray",
+    "txt": "dans le tegmentum, sans entrer dans le 4e ventricule"
+   }
+  ]
+ },
+ "Ophthalmic nerve": {
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
+  "origine": [
+   {
+    "a": "Trigeminal nerve (V)",
+    "pres": {
+     "xyz": [
+      18,
+      1589,
+      7.5
+     ]
+    },
+    "src": "S p.334"
+   }
+  ],
+  "traverse": [
+   "Frontalis muscle",
+   "Orbital part of orbicularis oculi",
+   "Corrugator supercilii",
+   "Cavernous sinus"
+  ],
+  "pli": 65,
+  "regles": [
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      16.8,
+      1595.6,
+      18
+     ]
+    },
+    "d": 2.5,
+    "src": "S2 p.31",
+    "txt": "paroi latérale du sinus caverneux",
+    "poids": 12
+   },
+   {
+    "t": "hors",
+    "avec": "Pons",
+    "min": 1,
+    "src": "S p.334",
+    "txt": "ne traverse pas le pont : naît du ganglion"
+   },
+   {
+    "t": "cote",
+    "avec": "Maxillary nerve",
+    "k": "sup",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        12
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        26
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "S2 p.31",
+    "txt": "au-dessus du nerf maxillaire"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      18.9,
+      1599.6,
+      29.5
+     ]
+    },
+    "d": 2.5,
+    "src": "S p.335",
+    "txt": "entre dans l'orbite par la fissure orbitaire supérieure",
+    "poids": 12
+   },
+   {
+    "t": "sur",
+    "avec": "Levator palpebrae superioris",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        42
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        70
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "k": "sup",
+    "d": 12,
+    "src": "A Gray",
+    "txt": "nerf frontal : chemine sur le releveur de la paupière"
+   },
+   {
+    "t": "sous",
+    "avec": "Frontal bone",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        48
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        74
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "k": "sup",
+    "src": "A Gray",
+    "txt": "sous le toit de l'orbite"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      27,
+      1614.5,
+      81
+     ]
+    },
+    "d": 3,
+    "src": "A Gray",
+    "txt": "passe par l'incisure supra-orbitaire",
+    "poids": 12
+   },
+   {
+    "t": "sur",
+    "avec": "Frontal bone",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1620,
+        0
+       ]
+      },
+      "vers": "sup"
+     }
+    ],
+    "k": "ant",
+    "src": "S p.335",
+    "txt": "monte sur l'écaille du frontal",
+    "toutes": true
+   }
+  ],
+  "limites": {
+   "pli": "coude réel : le nerf supra-orbitaire contourne le bord de l'orbite et remonte sur le front"
+  },
+  "calibre": [
+   2.2,
+   2.2,
+   2.1,
+   2,
+   2,
+   1.9,
+   1.8,
+   1.7,
+   1.5,
+   1.2,
+   1
+  ],
+  "calibre_raison": "le nerf frontal puis supra-orbitaire s'effile jusqu'au front"
+ },
+ "Maxillary nerve": {
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
+  "origine": [
+   {
+    "a": "Trigeminal nerve (V)",
+    "pres": {
+     "xyz": [
+      18,
+      1589,
+      7.5
+     ]
+    },
+    "src": "S p.334"
+   }
+  ],
+  "fin": [
+   {
+    "a": [
+     "Levator anguli oris",
+     "Orbicularis oris muscle"
+    ],
+    "d": 4,
+    "src": "S p.335"
+   }
+  ],
+  "traverse": [
+   "Maxilla",
+   "Levator labii superioris",
+   "Levator nasolabialis",
+   "Cavernous sinus"
+  ],
+  "pli": 70,
+  "regles": [
+   {
+    "t": "hors",
+    "avec": "Pons",
+    "min": 1,
+    "src": "S p.334",
+    "txt": "ne traverse pas le pont : naît du ganglion"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      17.2,
+      1590.5,
+      18
+     ]
+    },
+    "d": 2.5,
+    "src": "A Gray",
+    "txt": "bord inférieur de la paroi latérale du sinus caverneux",
+    "poids": 12
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      16.4,
+      1591.7,
+      29.5
+     ]
+    },
+    "d": 1.5,
+    "src": "S p.335 ; S2 p.31",
+    "txt": "traverse le foramen rond",
+    "poids": 20
+   },
+   {
+    "t": "hors",
+    "avec": "Sphenoid bone",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        10
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        36
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "S p.335",
+    "txt": "reste dans la lumière du foramen rond",
+    "poids": 20,
+    "par": {
+     "xyz": [
+      16.4,
+      1591.7,
+      29.5
+     ]
+    }
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      18.5,
+      1584.5,
+      38.3
+     ]
+    },
+    "d": 3,
+    "src": "A Gray",
+    "txt": "traverse la fosse ptérygo-palatine, entre le sphénoïde et la maxillaire",
+    "poids": 12
+   },
+   {
+    "t": "longe",
+    "avec": "Maxilla",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        44
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        56
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "d": 3,
+    "src": "S2 p.215",
+    "txt": "gagne le sillon infra-orbitaire par la fissure orbitaire inférieure"
+   },
+   {
+    "t": "cote",
+    "avec": "Inferior rectus muscle",
+    "k": "inf",
+    "d": 13,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        46
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        60
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "S2 p.215",
+    "txt": "sous le droit inférieur, dans le plancher de l'orbite",
+    "min": 0.7
+   },
+   {
+    "t": "longe",
+    "avec": "Maxilla",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        56
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        68
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "d": 1,
+    "src": "S2 p.215",
+    "txt": "canal infra-orbitaire"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      28,
+      1567.5,
+      71
+     ]
+    },
+    "d": 2.5,
+    "src": "S2 p.215",
+    "txt": "sort par le foramen infra-orbitaire",
+    "poids": 12
+   },
+   {
+    "t": "cote",
+    "avec": "Levator labii superioris",
+    "k": "post+inf",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1555,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1567,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        70
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "descend sous le releveur de la lèvre supérieure",
+    "min": 0.7
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      28,
+      1557,
+      72.5
+     ]
+    },
+    "d": 2,
+    "src": "S2 p.215",
+    "txt": "ses rameaux labiaux partent du bouquet infra-orbitaire",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        29,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1552,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1559,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "toutes": true,
+    "poids": 4
+   }
+  ],
+  "calibre": [
+   2.2,
+   2.2,
+   2.1,
+   2.1,
+   2,
+   2,
+   2,
+   1.8,
+   1.6,
+   1.3,
+   1.1
+  ],
+  "calibre_raison": "le foramen rond du modèle ne laisse que 2 mm (réel : 3 à 4 mm) ; le nerf s'effile après le foramen infra-orbitaire",
+  "limites": {
+   "pli": "coude réel au foramen infra-orbitaire : les rameaux labiaux descendent presque à angle droit"
+  }
+ },
+ "Meningeal branch of maxillary nerve": {
+  "_": "Nom du modèle trompeur : le maillage est le nerf auriculo-temporal (V3) ; ses règles sont celles de ce nerf.",
+  "origine": [
+   {
+    "a": [
+     "Posterior division of mandibular nerve",
+     "Trigeminal nerve (V)",
+     "Anterior division of mandibular nerve"
+    ],
+    "src": "S p.336"
+   }
+  ],
+  "traverse": [
+   "Temporoparietalis muscle"
+  ],
+  "pli": 65,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Middle meningeal artery",
+    "k": "ant+inf",
+    "d": 7,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        25,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     },
+     {
+      "dela": {
+       "xyz": [
+        34,
+        0,
+        0
+       ]
+      },
+      "vers": "med"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "naît sous le foramen ovale et passe contre l'artère méningée moyenne",
+    "min": 0.6
+   },
+   {
+    "t": "cote",
+    "avec": "Mandible",
+    "k": "post+med",
+    "d": 9,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        35,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     },
+     {
+      "dela": {
+       "xyz": [
+        47,
+        0,
+        0
+       ]
+      },
+      "vers": "med"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1568,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S2 p.153",
+    "txt": "contourne le col de la mandibule en arrière et en dedans",
+    "min": 0.7,
+    "poids": 5
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "External carotid artery",
+     "Superficial temporal artery"
+    ],
+    "src": "A Gray",
+    "txt": "passe entre le col et les vaisseaux sans les traverser"
+   },
+   {
+    "t": "cote",
+    "avec": "Temporal bone",
+    "k": "lat",
+    "d": 18,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1585,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1625,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S p.336",
+    "txt": "monte devant l'oreille, en dehors de la racine du zygoma"
+   },
+   {
+    "t": "longe",
+    "avec": "Superficial temporal artery",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1575,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1605,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        50,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     }
+    ],
+    "d": 12,
+    "src": "A Gray",
+    "txt": "accompagne l'artère temporale superficielle",
+    "poids": 4
+   },
+   {
+    "t": "sur",
+    "avec": "Temporalis muscle",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1605,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1655,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "k": "lat",
+    "src": "S2 p.143",
+    "txt": "région temporale : superficiel au muscle temporal"
+   }
+  ],
+  "limites": {
+   "pli": "mesure prolongée dans un rameau temporal qui part en arrière, à angle droit du tronc"
+  }
+ },
+ "Anterior division of mandibular nerve": {
+  "origine": [
+   {
+    "a": "Trigeminal nerve (V)",
+    "src": "S2 p.155"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Buccal nerve",
+    "src": "S2 p.153"
+   }
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": [
+     "Superior head of lateral pterygoid muscle",
+     "Inferior head of lateral pterygoid muscle"
+    ],
+    "k": "med+post",
+    "d": 9,
+    "src": "S2 p.153",
+    "txt": "en dedans du ptérygoïdien latéral, avant de passer entre ses deux chefs",
+    "min": 0.7
+   },
+   {
+    "t": "cote",
+    "avec": "Middle meningeal artery",
+    "k": "ant",
+    "d": 16,
+    "src": "A Gray",
+    "txt": "en avant de l'artère méningée moyenne"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      23.5,
+      1576.5,
+      15
+     ]
+    },
+    "d": 3,
+    "src": "S p.336 ; S2 p.155",
+    "txt": "naît juste sous le foramen ovale",
+    "poids": 12
+   }
+  ]
+ },
+ "Posterior division of mandibular nerve": {
+  "origine": [
+   {
+    "a": "Trigeminal nerve (V)",
+    "src": "S2 p.155"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Inferior alveolar nerve",
+    "src": "S2 p.153"
+   }
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Inferior head of lateral pterygoid muscle",
+    "k": "med+post",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1559,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1572,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S2 p.153",
+    "txt": "descend à la face profonde du ptérygoïdien latéral",
+    "min": 0.7
+   },
+   {
+    "t": "entre",
+    "avec": [
+     "Medial pterygoid muscle",
+     "Mandible"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1545,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1558,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "d": 13,
+    "src": "S2 p.153",
+    "txt": "sous le ptérygoïdien latéral : entre le ptérygoïdien médial et la branche de la mandibule"
+   },
+   {
+    "t": "cote",
+    "avec": "Sphenomandibular ligament",
+    "k": "lat",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1547,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1558,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dehors du ligament sphéno-mandibulaire",
+    "min": 0.6,
+    "poids": 15
+   },
+   {
+    "t": "longe",
+    "avec": "Inferior alveolar artery",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1546,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1556,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "d": 7,
+    "src": "A Gray",
+    "txt": "accompagné de l'artère alvéolaire inférieure"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      23.5,
+      1576.5,
+      15
+     ]
+    },
+    "d": 3,
+    "src": "S p.336 ; S2 p.155",
+    "txt": "naît juste sous le foramen ovale",
+    "poids": 12
+   },
+   {"t": "cote", "avec": ["Superior head of lateral pterygoid muscle", "Medial pterygoid muscle"], "k": "post", "d": 14, "ou": [{"dela": {"xyz": [0, 1566, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 1574, 0]}, "vers": "inf"}], "src": "A Gray", "txt": "sort derrière le ptérygoïdien latéral", "min": 0.6, "cos": 0.3}
+  ]
+ },
+ "Buccal nerve": {
+  "origine": [
+   {
+    "a": "Anterior division of mandibular nerve",
+    "src": "S2 p.153"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Bucinator",
+    "src": "S2 p.153"
+   }
+  ],
+  "regles": [
+   {
+    "t": "longe",
+    "avec": [
+     "Superior head of lateral pterygoid muscle",
+     "Inferior head of lateral pterygoid muscle"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1558,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1569,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "d": 4,
+    "src": "S2 p.153, 155",
+    "txt": "sort entre les deux chefs du ptérygoïdien latéral"
+   },
+   {
+    "t": "cote",
+    "avec": "Mandible",
+    "k": "med",
+    "d": 14,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1541,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1558,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dedans de la branche de la mandibule et du tendon du temporal"
+   },
+   {
+    "t": "cote",
+    "avec": "Medial pterygoid muscle",
+    "k": "ant+lat",
+    "d": 9,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1541,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1556,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "devant le ptérygoïdien médial",
+    "min": 0.8
+   },
+   {
+    "t": "cote",
+    "avec": "Bucinator",
+    "k": "lat",
+    "d": 6,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        46
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "src": "S2 p.153",
+    "txt": "finit à la face externe du buccinateur",
+    "toutes": true,
+    "min": 0.8,
+    "poids": 20
+   }
+  ]
+ },
+ "Lingual nerve": {
+  "origine": [
+   {
+    "a": "Posterior division of mandibular nerve",
+    "src": "S2 p.153"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Tongue",
+    "src": "S2 p.253"
+   }
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": [
+     "Inferior head of lateral pterygoid muscle",
+     "Superior head of lateral pterygoid muscle"
+    ],
+    "k": "med+post",
+    "d": 9,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1559,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1568,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S2 p.153",
+    "txt": "à la face profonde du ptérygoïdien latéral",
+    "min": 0.7
+   },
+   {
+    "t": "entre",
+    "avec": [
+     "Medial pterygoid muscle",
+     "Mandible"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1538,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1556,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "d": 14,
+    "src": "S2 p.153, 155",
+    "txt": "entre le ptérygoïdien médial et la branche de la mandibule"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Posterior division of mandibular nerve",
+     "Inferior alveolar nerve"
+    ],
+    "k": "ant+med",
+    "d": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1537,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1556,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S2 p.153",
+    "txt": "en avant et en dedans du nerf alvéolaire inférieur"
+   },
+   {
+    "t": "cote",
+    "avec": "Mandible",
+    "k": "med",
+    "d": 10,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1520,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1537,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "longe la face interne de la mandibule près de la troisième molaire"
+   },
+   {
+    "t": "sous",
+    "avec": "Mylohyoid muscle",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        38
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "k": "inf",
+    "min": 0.6,
+    "src": "A Gray",
+    "txt": "au-dessus du mylo-hyoïdien (plancher de la bouche)"
+   },
+   {
+    "t": "cote",
+    "avec": "Hyoglossus muscle",
+    "k": "lat+sup",
+    "d": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        38
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        56
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dehors puis au-dessus de l'hyoglosse",
+    "min": 0.7
+   },
+   {
+    "t": "cote",
+    "avec": "Hypoglossal nerve (XII)",
+    "k": "sup",
+    "d": 22,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        38
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        54
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "au-dessus du nerf hypoglosse"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      33.6,
+      1545,
+      27
+     ]
+    },
+    "d": 2.5,
+    "src": "A Gray",
+    "txt": "dans l'interstice ptérygo-mandibulaire, 5 à 8 mm en avant de l'épine de Spix",
+    "poids": 12
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      30.5,
+      1536.5,
+      33
+     ]
+    },
+    "d": 3,
+    "src": "A Gray",
+    "txt": "contourne le bord antérieur du ptérygoïdien médial, sous la troisième molaire",
+    "poids": 12
+   }
+  ]
+ },
+ "Inferior alveolar nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
+  "origine": [
+   {
+    "a": "Posterior division of mandibular nerve",
+    "src": "S2 p.153"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Mental nerve",
+    "src": "S2 p.153"
+   },
+   {
+    "a": "Lower medial incisor",
+    "src": "S2 p.153"
+   },
+   {
+    "a": "Lower lateral incisor",
+    "src": "S2 p.153"
+   },
+   {
+    "a": "Lower canine",
+    "src": "S2 p.153"
+   },
+   {
+    "a": "Lower first premolar",
+    "src": "S2 p.153"
+   },
+   {
+    "a": "Lower second premolar",
+    "src": "S2 p.153"
+   },
+   {
+    "a": "Lower first molar tooth",
+    "src": "S2 p.153"
+   },
+   {
+    "a": "Lower second molar tooth",
+    "src": "S2 p.153"
+   }
+  ],
+  "traverse": [
+   "Mandible",
+   "Lower medial incisor",
+   "Lower lateral incisor",
+   "Lower canine",
+   "Lower first premolar",
+   "Lower second premolar",
+   "Lower first molar tooth",
+   "Lower second molar tooth"
+  ],
+  "pli": 70,
+  "regles": [
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      36.4,
+      1536,
+      25.5
+     ]
+    },
+    "d": 2.5,
+    "src": "S2 p.153",
+    "txt": "entre dans le foramen mandibulaire, sous l'épine de Spix",
+    "poids": 25
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      36.3,
+      1530,
+      29
+     ]
+    },
+    "d": 1.5,
+    "src": "S2 p.155",
+    "txt": "canal mandibulaire : dans la branche",
+    "poids": 25
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      34.5,
+      1525,
+      34
+     ]
+    },
+    "d": 1.5,
+    "src": "S2 p.155",
+    "txt": "canal mandibulaire : à l'angle",
+    "poids": 25
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      28.6,
+      1515,
+      46
+     ]
+    },
+    "d": 1.5,
+    "src": "S2 p.155",
+    "txt": "canal mandibulaire : sous les molaires",
+    "poids": 25
+   },
+   {
+    "t": "longe",
+    "avec": "Mandible",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        24
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "d": 1.5,
+    "src": "S2 p.153, 155",
+    "txt": "dans l'os jusqu'à la symphyse"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Lower first molar tooth",
+     "Lower second molar tooth"
+    ],
+    "k": "inf",
+    "d": 14,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        41
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        62
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "S2 p.153",
+    "txt": "sous les racines des molaires",
+    "cos": 0.4,
+    "poids": 6
+   },
+   {
+    "t": "longe",
+    "avec": "Inferior alveolar artery",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        20
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        62
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "d": 5,
+    "src": "A Gray",
+    "txt": "avec l'artère alvéolaire inférieure"
+   },
+   {
+    "t": "hors",
+    "avec": "Mandible",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        26
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        48
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "min": 0.85,
+    "src": "S2 p.155",
+    "txt": "reste dans la lumière du canal mandibulaire creusé dans l'os"
+   }
+  ],
+  "limites": {
+   "pli": "mesure prolongée dans un rameau dentaire, qui monte à angle droit dans l'incisive"
+  },
+  "calibre_raison": "tronc et rameaux dentaires sont dans le même maillage : le calibre du tronc (1,9 mm) gonflait aussi les rameaux dentaires"
+ },
+ "Mental nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
+  "origine": [
+   {
+    "a": "Inferior alveolar nerve",
+    "src": "S2 p.153"
+   }
+  ],
+  "traverse": [
+   "Mandible"
+  ],
+  "regles": [
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      21.3,
+      1511.5,
+      69
+     ]
+    },
+    "d": 3,
+    "src": "S2 p.153, 258",
+    "txt": "sort par le foramen mentonnier, à l'aplomb des prémolaires",
+    "poids": 12
+   },
+   {
+    "t": "cote",
+    "avec": "Mandible",
+    "k": "lat+ant",
+    "d": 5,
+    "src": "S2 p.153",
+    "txt": "s'épanouit à la face externe du corps de la mandibule",
+    "toutes": true,
+    "min": 0.6
+   },
+   {
+    "t": "sous",
+    "avec": "Depressor labii inferioris",
+    "k": "ant",
+    "toutes": true,
+    "min": 0.5,
+    "src": "A Gray",
+    "txt": "sous l'abaisseur de la lèvre inférieure"
+   }
+  ]
+ },
+ "Nerve to mylohyoid muscle": {
+  "origine": [
+   {
+    "a": [
+     "Inferior alveolar nerve",
+     "Posterior division of mandibular nerve"
+    ],
+    "src": "S2 p.153, 155"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Mylohyoid muscle",
+    "src": "S2 p.153"
+   },
+   {
+    "a": "Anterior belly of digastric muscle",
+    "d": 3,
+    "src": "A Gray"
+   }
+  ],
+  "regles": [
+   {
+    "t": "longe",
+    "avec": "Mandible",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1522,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1541,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "d": 4,
+    "src": "A Gray",
+    "txt": "dans le sillon mylo-hyoïdien, contre la face interne de la mandibule"
+   },
+   {
+    "t": "cote",
+    "avec": "Mandible",
+    "k": "med",
+    "d": 5,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1522,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1541,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S2 p.153",
+    "txt": "en dedans de la mandibule",
+    "poids": 4
+   },
+   {
+    "t": "sous",
+    "avec": "Mylohyoid muscle",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1512,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "k": "sup+med",
+    "min": 0.8,
+    "toutes": true,
+    "src": "A Gray",
+    "txt": "à la face inférieure (superficielle) du mylo-hyoïdien"
+   },
+   {
+    "t": "cote",
+    "avec": "Submandibular gland",
+    "k": "med+sup",
+    "d": 9,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1506,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1516,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "au-dessus et en dedans de la glande submandibulaire",
+    "min": 0.7,
+    "poids": 10
+   },
+   {
+    "t": "cote",
+    "avec": "Mandible",
+    "k": "med+inf",
+    "d": 16,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1505,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1523,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "suit la ligne mylo-hyoïdienne vers l'avant"
+   }
+  ]
+ },
+ "Chorda tympani": {
+  "origine": [
+   {
+    "a": "Facial nerve (VII)",
+    "pres": {
+     "xyz": [
+      48,
+      1582,
+      -4
+     ]
+    },
+    "src": "S2 p.235"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Lingual nerve",
+    "src": "S2 p.155, 235"
+   }
+  ],
+  "traverse": [
+   "Temporal bone",
+   "Malleus",
+   "Incus"
+  ],
+  "pli": 65,
+  "regles": [
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      47,
+      1581.5,
+      -3
+     ]
+    },
+    "d": 2.5,
+    "src": "S2 p.232, 234",
+    "txt": "traverse la caisse du tympan, entre le marteau et l'enclume",
+    "poids": 12
+   },
+   {
+    "t": "cote",
+    "avec": "Tympanic membrane",
+    "k": "med+sup",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        42,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     }
+    ],
+    "src": "S2 p.155, 232",
+    "txt": "à la face interne de la membrane du tympan",
+    "min": 0.6
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      38.5,
+      1575,
+      1.5
+     ]
+    },
+    "d": 3,
+    "src": "A Gray",
+    "txt": "sort du crâne par la fissure pétro-tympanique",
+    "poids": 12
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "Cochlea",
+     "Vestibule"
+    ],
+    "src": "A Gray",
+    "txt": "en dehors du labyrinthe"
+   },
+   {
+    "t": "cote",
+    "avec": "Middle meningeal artery",
+    "k": "post+med",
+    "d": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1560,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1571,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dedans et en arrière de l'artère méningée moyenne et de l'épine du sphénoïde",
+    "min": 0.6
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      29.8,
+      1557.5,
+      16.5
+     ]
+    },
+    "d": 2.5,
+    "src": "S2 p.155, 235",
+    "txt": "rejoint le bord postérieur du nerf lingual",
+    "poids": 12
+   }
+  ]
+ },
+ "Abducens nerve (VI)": {
+  "fin": [
+   {
+    "a": "Lateral rectus muscle",
+    "src": "S p.334"
+   }
+  ],
+  "pli": 70,
+  "regles": [
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      4,
+      1575.6,
+      -5
+     ]
+    },
+    "d": 2.5,
+    "src": "S p.334, 280",
+    "txt": "émerge dans le sillon ponto-médullaire, au-dessus de la pyramide",
+    "poids": 40
+   },
+   {
+    "t": "hors",
+    "avec": "Pons",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -4
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "monte devant le pont, entre lui et le clivus",
+    "poids": 1.5,
+    "limite": "le pont du modèle touche le clivus : pas d'espace pré-pontique pour le nerf"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Occipital bone",
+     "Sphenoid bone"
+    ],
+    "k": "sup+post",
+    "d": 6,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -2
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        4
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray ; S2 p.31",
+    "txt": "monte contre le clivus"
+   },
+   {
+    "t": "cote",
+    "avec": "Trigeminal nerve (V)",
+    "k": "med",
+    "d": 16,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        3
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        9
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "S2 p.31",
+    "txt": "en dedans du trijumeau à l'apex du rocher"
+   },
+   {
+    "t": "cote",
+    "avec": "Internal carotid artery",
+    "k": "lat",
+    "d": 6,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        18
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        26
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "S2 p.31",
+    "txt": "dans le sinus caverneux, en dehors de la carotide interne",
+    "poids": 6
+   },
+   {
+    "t": "cote",
+    "avec": "Ophthalmic nerve",
+    "k": "med+inf",
+    "d": 9,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        13
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        26
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dedans et au-dessous du nerf ophtalmique"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      17,
+      1597.3,
+      32
+     ]
+    },
+    "d": 2.5,
+    "src": "S p.334",
+    "txt": "traverse la fissure orbitaire supérieure, dans l'anneau tendineux",
+    "poids": 40
+   },
+   {
+    "t": "cote",
+    "avec": "Lateral rectus muscle",
+    "k": "med",
+    "d": 7,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        39
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "src": "S p.334",
+    "txt": "aborde la face médiale du droit latéral",
+    "toutes": true,
+    "min": 0.7
+   },
+   {
+    "t": "cote",
+    "avec": "Optic nerve (II)",
+    "k": "lat",
+    "d": 14,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        36
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        45
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dehors du nerf optique"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      9.8,
+      1583.5,
+      2.6
+     ]
+    },
+    "d": 2.5,
+    "src": "A Gray ; S2 p.31",
+    "txt": "monte entre le pont et le clivus vers l'apex du rocher (canal de Dorello)",
+    "poids": 40
+   }
+  ],
+  "traverse": [
+   "Cavernous sinus"
+  ],
+  "origine": [
+   {
+    "a": "Nucleus of abducens nerve",
+    "d": 3,
+    "src": "S p.334"
+   }
+  ]
+ },
+ "Facial nerve (VII)": {
+  "traverse": [
+   "Temporal bone",
+   "Platysma",
+   "Risorius muscle",
+   "Zygomaticus major muscle",
+   "Zygomaticus minor muscle",
+   "Orbital part of orbicularis oculi",
+   "Orbicularis oris muscle",
+   "Levator labii superioris",
+   "Temporoparietalis muscle",
+   "Frontalis muscle",
+   "Depressor anguli oris"
+  ],
+  "pli": 80,
+  "regles": [
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      14.5,
+      1579,
+      -13
+     ]
+    },
+    "d": 3,
+    "src": "S p.280 ; S2 p.129",
+    "txt": "émerge dans le sillon ponto-médullaire, à l'angle ponto-cérébelleux",
+    "toutes": true,
+    "poids": 6
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Vestibulocochlear nerve (VIII)",
+     "Vestibular nerve",
+     "Cochlear nerve"
+    ],
+    "k": "ant+sup",
+    "d": 6,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        19,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     },
+     {
+      "dela": {
+       "xyz": [
+        26,
+        0,
+        0
+       ]
+      },
+      "vers": "med"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        10
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "S2 p.129",
+    "txt": "en avant et au-dessus du nerf VIII",
+    "toutes": true,
+    "min": 0.7
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      24,
+      1583,
+      -3
+     ]
+    },
+    "d": 2.5,
+    "src": "S p.337",
+    "txt": "entre dans le méat acoustique interne",
+    "toutes": true,
+    "poids": 6
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Cochlear nerve",
+     "Vestibular nerve"
+    ],
+    "k": "sup",
+    "d": 5,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        24,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     },
+     {
+      "dela": {
+       "xyz": [
+        34,
+        0,
+        0
+       ]
+      },
+      "vers": "med"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1570,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        5
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray ; S2 p.99",
+    "txt": "quadrant antéro-supérieur du méat acoustique interne",
+    "toutes": true
+   },
+   {
+    "t": "dans",
+    "avec": "Temporal bone",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        23,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     },
+     {
+      "dela": {
+       "xyz": [
+        51,
+        0,
+        0
+       ]
+      },
+      "vers": "med"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1562,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -14
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        1
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "toutes": true,
+    "min": 0.4,
+    "src": "S p.337 ; S2 p.239",
+    "txt": "chemine dans le canal facial, à travers le rocher"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      48.3,
+      1561.5,
+      -9
+     ]
+    },
+    "d": 2,
+    "src": "S2 p.144",
+    "txt": "sort par le foramen stylo-mastoïdien",
+    "toutes": true,
+    "poids": 6
+   },
+   {
+    "t": "cote",
+    "avec": "Posterior belly of digastric muscle",
+    "k": "ant+sup",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1553,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1562,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -10
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -3
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "S2 p.144",
+    "txt": "en avant du ventre postérieur du digastrique",
+    "toutes": true,
+    "min": 0.7
+   },
+   {
+    "t": "dans",
+    "avec": "Parotid gland",
+    "ou": {
+     "pres": "Parotid gland",
+     "d": 3
+    },
+    "toutes": true,
+    "min": 0.25,
+    "src": "S p.337 ; S2 p.143",
+    "txt": "s'enfonce dans la glande parotide et s'y divise"
+   },
+   {
+    "t": "cote",
+    "avec": "External carotid artery",
+    "k": "lat+ant",
+    "d": 14,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1535,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1560,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "pres": "External carotid artery",
+      "d": 11
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        0
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "src": "S2 p.143",
+    "txt": "en dehors de la carotide externe dans la parotide",
+    "toutes": true,
+    "poids": 6
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Retromandibular vein",
+     "Superficial temporal veins",
+     "External jugular vein"
+    ],
+    "k": "lat",
+    "d": 16,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1535,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1560,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "pres": "Parotid gland",
+      "d": 4
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        0
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        12
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dehors de la veine rétromandibulaire (dans le modèle, son trajet vertical porte le nom des veines temporale superficielle et jugulaire externe)",
+    "toutes": true,
+    "min": 0.8
+   },
+   {
+    "t": "sur",
+    "avec": [
+     "Superficial part of masseter",
+     "Deep part of masseter"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1515,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1570,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        18
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        50
+       ]
+      },
+      "vers": "post"
+     },
+     {
+      "pres": [
+       "Superficial part of masseter",
+       "Deep part of masseter"
+      ],
+      "d": 6
+     }
+    ],
+    "k": "lat",
+    "toutes": true,
+    "src": "A Gray ; S p.337",
+    "txt": "ses branches passent en dehors du masséter",
+    "poids": 4
+   },
+   {
+    "t": "cote",
+    "avec": "Mandible",
+    "k": "lat",
+    "d": 16,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1505,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1518,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        35
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        60
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "S p.337",
+    "txt": "la branche mandibulaire longe le bas de la mandibule en dehors",
+    "toutes": true
+   },
+   {
+    "t": "sur",
+    "avec": [
+     "Zygomatic bone",
+     "Temporal bone"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1575,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1592,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        20
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        60
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "k": "lat",
+    "toutes": true,
+    "min": 0.8,
+    "src": "S2 p.10",
+    "txt": "les branches temporales croisent l'arcade zygomatique en dehors",
+    "poids": 4
+   },
+   {
+    "t": "sur",
+    "avec": [
+     "Maxilla",
+     "Zygomatic bone"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        60
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1550,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1580,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "k": "ant+lat",
+    "toutes": true,
+    "min": 0.8,
+    "d": 30,
+    "src": "S p.337",
+    "txt": "rameaux zygomatiques et buccaux : devant la maxillaire et le zygomatique"
+   },
+   {
+    "t": "dans",
+    "avec": [
+     "Parotid gland"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1545,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1566,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -6
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        16
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "traverse la glande parotide, où il se divise"
+   },
+   {
+    "t": "cote",
+    "avec": "Bucinator",
+    "k": "lat+ant",
+    "d": 20,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1530,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1552,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        50
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "toutes": true,
+    "min": 0.8,
+    "src": "A Gray",
+    "txt": "le rameau buccal passe en dehors du buccinateur, la boule graisseuse entre les deux"
+   }
+  ],
+  "origine": [
+   {
+    "a": "Motor nucleus of facial nerve",
+    "d": 3,
+    "src": "S p.336"
+   }
+  ],
+  "limites": {
+   "pli": "genou et coude du canal facial, puis division en V dans la parotide : tournants réels"
+  },
+  "calibre": [
+   1.5,
+   1.5,
+   1.5,
+   1.5,
+   1.5,
+   1.5,
+   0.9,
+   0.9,
+   0.9,
+   0.9
+  ]
+ },
+ "Vestibulocochlear nerve (VIII)": {"fige": "la correction le dégrade : trajet très court entre le tronc cérébral et l'os", 
+  "origine": [
+   {
+    "a": "Posterior cochlear nucleus",
+    "d": 2,
+    "src": "S p.337"
+   },
+   {
+    "a": "Anterior cochlear nucleus",
+    "d": 2,
+    "src": "S p.337"
+   },
+   {
+    "a": "Medulla oblongata",
+    "pres": {
+     "xyz": [
+      10.2,
+      1577.4,
+      -14.5
+     ]
+    },
+    "d": 2,
+    "src": "S p.280"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Cochlear nerve",
+    "src": "S p.337"
+   },
+   {
+    "a": "Vestibular nerve",
+    "src": "S p.337"
+   }
+  ],
+  "pli": 75,
+  "regles": [
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      14.5,
+      1577.8,
+      -14
+     ]
+    },
+    "d": 3,
+    "src": "S p.280",
+    "txt": "émerge dans le sillon ponto-médullaire, en dehors du facial",
+    "poids": 12
+   },
+   {
+    "t": "cote",
+    "avec": "Facial nerve (VII)",
+    "k": "post+inf",
+    "d": 5,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        15.5,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     }
+    ],
+    "src": "S2 p.129",
+    "txt": "en arrière et au-dessous du facial",
+    "min": 0.7
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      20.5,
+      1581.8,
+      -6.5
+     ]
+    },
+    "d": 3,
+    "src": "S p.337",
+    "txt": "gagne le méat acoustique interne",
+    "poids": 12
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "Temporal bone",
+     "Middle cerebellar peduncle"
+    ],
+    "src": "S2 p.129",
+    "txt": "libre dans l'angle ponto-cérébelleux"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      9.8,
+      1577.5,
+      -14.5
+     ]
+    },
+    "d": 1.5,
+    "src": "A Gray",
+    "txt": "ses deux racines (vestibulaire et cochléaire) se rejoignent",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        9.7,
+        0,
+        0
+       ]
+      },
+      "vers": "med"
+     }
+    ],
+    "toutes": true,
+    "poids": 12
+   }
+  ]
+ },
+ "Cochlear nerve": {"fige": "la correction le dégrade : trajet très court entre le tronc cérébral et l'os", 
+  "origine": [
+   {
+    "a": "Vestibulocochlear nerve (VIII)",
+    "src": "S p.337"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Cochlea",
+    "src": "S p.337"
+   }
+  ],
+  "traverse": [
+   "Temporal bone"
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Vestibular nerve",
+    "k": "ant",
+    "d": 5,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        24,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     }
+    ],
+    "src": "A Gray ; S2 p.99",
+    "txt": "en avant du nerf vestibulaire (quadrant antéro-inférieur)"
+   },
+   {
+    "t": "cote",
+    "avec": "Facial nerve (VII)",
+    "k": "inf",
+    "d": 5,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        24,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     },
+     {
+      "dela": {
+       "xyz": [
+        34,
+        0,
+        0
+       ]
+      },
+      "vers": "med"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "sous le nerf facial"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      24,
+      1580.5,
+      -2
+     ]
+    },
+    "d": 2.5,
+    "src": "S p.337",
+    "txt": "entre dans le méat acoustique interne",
+    "poids": 12
+   },
+   {
+    "t": "longe",
+    "avec": "Temporal bone",
+    "d": 4,
+    "src": "S p.337",
+    "txt": "dans le méat, creusé dans le rocher"
+   }
+  ]
+ },
+ "Vestibular nerve": {"fige": "la correction le dégrade : trajet très court entre le tronc cérébral et l'os", 
+  "origine": [
+   {
+    "a": "Vestibulocochlear nerve (VIII)",
+    "src": "S p.337"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Vestibule",
+    "src": "S p.337"
+   }
+  ],
+  "traverse": [
+   "Temporal bone"
+  ],
+  "pli": 180,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Cochlear nerve",
+    "k": "post",
+    "d": 5,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        24,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     },
+     {
+      "dela": {
+       "xyz": [
+        35,
+        0,
+        0
+       ]
+      },
+      "vers": "med"
+     }
+    ],
+    "src": "A Gray ; S2 p.99",
+    "txt": "en arrière du nerf cochléaire"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      24,
+      1580.5,
+      -3.3
+     ]
+    },
+    "d": 2.5,
+    "src": "S p.337",
+    "txt": "entre dans le méat acoustique interne",
+    "poids": 12
+   },
+   {
+    "t": "longe",
+    "avec": "Temporal bone",
+    "d": 4,
+    "src": "S p.337",
+    "txt": "dans le méat, creusé dans le rocher"
+   },
+   {
+    "t": "longe",
+    "avec": "Vestibule",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        36,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
+     }
+    ],
+    "d": 3,
+    "toutes": true,
+    "src": "S p.337",
+    "txt": "se ramifie sur le vestibule"
+   }
+  ],
+  "limites": {
+   "pli": "mesure prolongée dans un rameau ampullaire, qui repart en arrière"
+  }
+ },
+ "Glossopharyngeal nerve (IX)": {
+  "origine": [
+   {
+    "a": "Medulla oblongata",
+    "src": "S p.338"
+   },
+   {
+    "a": [
+     "Left common carotid artery",
+     "Right common carotid artery"
+    ],
+    "pres": {
+     "xyz": [
+      34.6,
+      1490,
+      -4.8
+     ]
+    },
+    "d": 8,
+    "src": "S p.338"
+   },
+   {
+    "a": "Tongue",
+    "pres": {
+     "xyz": [
+      14.5,
+      1524.5,
+      36.5
+     ]
+    },
+    "d": 2,
+    "src": "S p.338"
+   }
+  ],
+  "fin": [
+   {
+    "a": "Tongue",
+    "src": "S p.338"
+   },
+   {
+    "a": [
+     "Internal carotid artery",
+     "External carotid artery"
+    ],
+    "src": "A Gray"
+   },
+   {
+    "a": "Stylopharyngeus muscle",
+    "src": "A Gray"
+   }
+  ],
+  "traverse": [
+   "Superior pharyngeal constrictor",
+   "Middle pharyngeal constrictor"
+  ],
+  "pli": 80,
+  "regles": [
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      30,
+      1567,
+      -13
+     ]
+    },
+    "d": 3.5,
+    "src": "S p.338 ; S2 p.100",
+    "txt": "sort du crâne par le foramen jugulaire",
+    "poids": 60
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "Temporal bone",
+     "Occipital bone"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1555,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1575,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "min": 1,
+    "src": "S p.338",
+    "txt": "reste dans la lumière du foramen jugulaire"
+   },
+   {
+    "t": "cote",
+    "avec": "Internal carotid artery",
+    "k": "post+lat",
+    "d": 14,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1545,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1562,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S2 p.278",
+    "txt": "d'abord en arrière et en dehors de la carotide interne, contre la jugulaire"
+   },
+   {
+    "t": "cote",
+    "avec": "External carotid artery",
+    "k": "med",
+    "d": 14,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1541,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1558,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -3
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        9
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "passe entre les carotides interne et externe",
+    "toutes": true,
+    "min": 0.7,
+    "poids": 12
+   },
+   {
+    "t": "longe",
+    "avec": [
+     "Internal carotid artery",
+     "External carotid artery",
+     "Left common carotid artery",
+     "Right common carotid artery"
+    ],
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1525,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "d": 4,
+    "toutes": true,
+    "min": 0.7,
+    "src": "A Gray",
+    "txt": "rameau du sinus carotidien : contre la carotide interne"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      31.8,
+      1546.8,
+      2.2
+     ]
+    },
+    "d": 4,
+    "src": "A Gray",
+    "txt": "donne le rameau du sinus carotidien et se dirige en avant",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1540,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -1
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "poids": 60
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      31,
+      1546.4,
+      4.8
+     ]
+    },
+    "d": 2.5,
+    "src": "A Gray ; S2 p.267",
+    "txt": "passe entre les carotides interne et externe, en dedans du stylo-hyoïdien",
+    "toutes": true,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        3
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "poids": 60
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      32,
+      1538,
+      8.2
+     ]
+    },
+    "d": 2.5,
+    "src": "A Gray ; S2 p.267",
+    "txt": "contourne le bord latéral du stylo-pharyngien",
+    "toutes": true,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        5
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "poids": 60,
+    "limite": "la carotide externe du modèle est encastrée dans le bord latéral du stylo-pharyngien (y 1535 à 1547) : le nerf le contourne par sa face antérieure, seul passage libre entre les deux carotides"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      27.6,
+      1533,
+      13.6
+     ]
+    },
+    "d": 3,
+    "src": "S2 p.267",
+    "txt": "entre le stylo-pharyngien et le stylo-hyoïdien",
+    "toutes": true,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        9
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "poids": 60
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      21,
+      1527,
+      23
+     ]
+    },
+    "d": 3.5,
+    "src": "S2 p.267",
+    "txt": "sous le styloglosse, contre le constricteur",
+    "toutes": true,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        14
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "poids": 60
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      14.5,
+      1524.5,
+      36.5
+     ]
+    },
+    "d": 3,
+    "src": "S p.338 ; S2 p.263",
+    "txt": "finit au tiers postérieur de la langue, en dedans de l'hyoglosse",
+    "toutes": true,
+    "poids": 60
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      30.4,
+      1557,
+      -3.4
+     ]
+    },
+    "d": 3,
+    "src": "S2 p.278",
+    "txt": "descend entre la jugulaire interne et la carotide interne",
+    "ou": {
+     "soi": [
+      0.3,
+      0.4
+     ]
+    },
+    "poids": 60
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      34.2,
+      1525,
+      -1.9
+     ]
+    },
+    "d": 3,
+    "src": "A Gray",
+    "txt": "rameau du sinus carotidien : descend le long de la carotide interne",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -1
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "toutes": true,
+    "poids": 60
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      34.8,
+      1506,
+      -4.6
+     ]
+    },
+    "d": 3,
+    "src": "A Gray",
+    "txt": "rameau du sinus carotidien : gagne la bifurcation",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -1
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "toutes": true,
+    "poids": 60
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      30.6,
+      1548.5,
+      0.3
+     ]
+    },
+    "d": 3,
+    "src": "S2 p.278",
+    "txt": "passe en avant de la jugulaire interne, en dehors de la carotide interne",
+    "ou": [
+     {
+      "soi": [
+       0.39,
+       0.47
+      ]
+     }
+    ],
+    "poids": 60
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      34.8,
+      1497.5,
+      -5.2
+     ]
+    },
+    "d": 3,
+    "src": "A Gray",
+    "txt": "rameau du sinus carotidien : au contact du bulbe carotidien",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -1
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "toutes": true,
+    "poids": 60
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      34.8,
+      1514.5,
+      -3.2
+     ]
+    },
+    "d": 3,
+    "src": "A Gray",
+    "txt": "rameau du sinus carotidien : en arrière de la carotide interne",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        -1
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "toutes": true,
+    "poids": 60
+   }
+  ]
+ },
+ "Hypoglossal nerve (XII)": {
+  "origine": [
+   {
+    "a": "Medulla oblongata",
+    "src": "S p.340"
+   }
+  ],
+  "fin": [
+   {
+    "a": [
+     "Tongue",
+     "Genioglossus muscle"
+    ],
+    "src": "S p.340"
+   }
+  ],
+  "traverse": [
+   "Occipital bone"
+  ],
+  "pli": 80,
+  "regles": [
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      11,
+      1566,
+      -12
+     ]
+    },
+    "d": 3,
+    "src": "S p.340",
+    "txt": "émerge par le sillon pré-olivaire",
+    "poids": 40
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      17,
+      1558.5,
+      -14
+     ]
+    },
+    "d": 2.5,
+    "src": "S p.340 ; S2 p.29",
+    "txt": "traverse le canal de l'hypoglosse, au-dessus du condyle occipital (canal absent du maillage)",
+    "poids": 40
+   },
+   {
+    "t": "cote",
+    "avec": "Internal carotid artery",
+    "k": "post",
+    "d": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1546,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1556,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S2 p.278",
+    "txt": "sort en dedans puis passe derrière la carotide interne",
+    "min": 0.8,
+    "poids": 5
+   },
+   {
+    "t": "cote",
+    "avec": "Vagus nerve (X)",
+    "k": "post+lat",
+    "d": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1540,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1553,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "S2 p.278",
+    "txt": "croise la face postérieure du nerf vague",
+    "min": 0.6
+   },
+   {
+    "t": "cote",
+    "avec": "Internal carotid artery",
+    "k": "lat+post",
+    "d": 9,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1520,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1538,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        4
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "S2 p.143, 278",
+    "txt": "descend en dehors de la carotide interne"
+   },
+   {
+    "t": "hors",
+    "avec": "Atlas (C1)",
+    "min": 1,
+    "src": "A Gray",
+    "txt": "ne traverse pas l'atlas"
+   },
+   {
+    "t": "cote",
+    "avec": "External carotid artery",
+    "k": "lat+ant",
+    "d": 8,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        3.8
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        12.5
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray ; S2 p.143",
+    "txt": "croise la face latérale de la carotide externe",
+    "poids": 2.5
+   },
+   {
+    "t": "cote",
+    "avec": "Lingual artery",
+    "k": "lat",
+    "d": 12,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        14
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        30
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "passe en dehors et au-dessus de l'artère linguale",
+    "min": 0.6
+   },
+   {
+    "t": "cote",
+    "avec": "Posterior belly of digastric muscle",
+    "k": "inf+lat+post",
+    "d": 14,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        6
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        14
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "S2 p.278",
+    "txt": "passe sous le ventre postérieur du digastrique",
+    "min": 0.6
+   },
+   {
+    "t": "cote",
+    "avec": "Hyoid bone",
+    "k": "sup",
+    "d": 16,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        20
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        34
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "au-dessus de la grande corne de l'os hyoïde"
+   },
+   {
+    "t": "cote",
+    "avec": "Hyoglossus muscle",
+    "k": "lat",
+    "d": 7,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        36
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        52
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "sur la face latérale de l'hyoglosse"
+   },
+   {
+    "t": "cote",
+    "avec": "Mylohyoid muscle",
+    "k": "med+sup",
+    "d": 10,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        40
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        54
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dedans du mylo-hyoïdien"
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      28.5,
+      1551.5,
+      -5.5
+     ]
+    },
+    "d": 3,
+    "src": "S2 p.278",
+    "txt": "passe derrière la carotide interne et le nerf vague",
+    "poids": 40
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      34.8,
+      1531,
+      -3
+     ]
+    },
+    "d": 3,
+    "src": "S2 p.278",
+    "txt": "descend en arrière et en dehors de la carotide interne",
+    "poids": 40
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      38,
+      1519.5,
+      3.5
+     ]
+    },
+    "d": 2.5,
+    "src": "A Gray ; S2 p.143",
+    "txt": "croise en dehors les carotides interne puis externe",
+    "poids": 40
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      32,
+      1511.5,
+      12
+     ]
+    },
+    "d": 3,
+    "src": "S2 p.278",
+    "txt": "émerge sous le bord inférieur du digastrique, dans le triangle carotidien",
+    "poids": 40
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      23,
+      1508,
+      20
+     ]
+    },
+    "d": 3,
+    "src": "A Gray",
+    "txt": "au-dessus de la grande corne de l'os hyoïde",
+    "poids": 40
+   },
+   {
+    "t": "passe",
+    "par": {
+     "xyz": [
+      15.8,
+      1510.5,
+      34
+     ]
+    },
+    "d": 3,
+    "src": "S2 p.274, 278",
+    "txt": "gagne la face latérale de l'hyoglosse, au-dessus du tendon intermédiaire du digastrique",
+    "poids": 40
+   },
+   {
+    "t": "cote",
+    "avec": "Lingual nerve",
+    "k": "inf",
+    "d": 24,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        38
+       ]
+      },
+      "vers": "ant"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        54
+       ]
+      },
+      "vers": "post"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "ses rameaux restent sous le nerf lingual",
+    "toutes": true,
+    "min": 0.8
+   }
+  ],
+  "limites": {
+   "pli": "crochet réel autour des carotides",
+   "muscle": "les carotides du modèle sont elles-mêmes dans le bord du sterno-cléido-mastoïdien : un nerf en dehors d'elles y passe forcément"
+  }
+ }
+}

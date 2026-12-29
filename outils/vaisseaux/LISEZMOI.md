@@ -1,0 +1,61 @@
+# Règles strictes des trajets d'artères et de veines
+
+Même méthode que les nerfs (`outils/nerfs/LISEZMOI.md`, à lire d'abord : types de règles, repères, fenêtres `ou`, champs des fiches), et même
+code. Chaque vaisseau a une fiche dans `regles/<région>.json` ; l'audit mesure ses règles, le correcteur replace sa ligne centrale puis
+**refait son tube à neuf** : sections rondes, rayon régulier, bouts arrondis, chaque branche entrant dans son tronc.
+
+Régions : `tete-cou` (hors du crâne), `cerveau` (intracrâniens, orbite), `thorax`, `abdomen`, `bassin-cuisse`, `jambe-pied`, `ms-haut` (subclaviers
+exclus, axillaires au coude), `ms-bas` (avant-bras, main).
+
+```
+node outils/hors-os/extraire.mjs DOSSIER "?avant-vaisseaux" detaille skeletal,muscular,nervous,arteries,veins,heart,joints,visceral,fascia,lymphoid
+python outils/vaisseaux/mesurer.py DOSSIER --region thorax --cote lr [--vaisseau "Azygos vein"] [--tout] [--resume] [--sans]
+python outils/vaisseaux/mesurer.py DOSSIER --formes --vaisseau "Azygos vein"      # sans fiche : seulement les défauts de forme et de contact
+python outils/vaisseaux/refaire.py DOSSIER thorax [--vaisseau "Azygos vein;Hemi-azygos vein"]   # écrit deplacements/thorax.npz
+python outils/vaisseaux/image.py DOSSIER x.png --montre "Azygos vein;Thoracic aorta;skeletal" --vif "Azygos vein" --vues av,g --avant
+# à la fin, une seule fois, les huit régions recalculées dans cet ordre (deux tours pour les quatre premières) :
+#   thorax abdomen bassin-cuisse jambe-pied cerveau tete-cou ms-haut ms-bas thorax abdomen bassin-cuisse jambe-pied
+python outils/vaisseaux/retoucher.py DOSSIER                                     # une fois, après tout calcul de la cuisse, du genou ou du thorax
+python outils/vaisseaux/retoucher.py DOSSIER --traces                            # ensuite : grande saphène posée sur sa ligne écrite (TRACES)
+python outils/vaisseaux/retoucher.py DOSSIER --fourche                           # et la fourche des carotides (FOURCHE)
+# assembler depuis deux extractions SANS la couche fascia (sinon les veines superficielles sont déjà déplacées par p2Fix, et finissent à côté) :
+node outils/hors-os/extraire.mjs DOSSIER_NU "?avant-vaisseaux" detaille skeletal,muscular,nervous,arteries,veins,heart,joints,visceral,lymphoid
+node outils/hors-os/extraire.mjs DOSSIER_FLUIDE "?avant-vaisseaux" fluide (mêmes couches, sans fascia)
+python outils/vaisseaux/refaire.py DOSSIER_NU --assembler DOSSIER_FLUIDE          # data/vaisseaux-detaille.json et -fluide.json
+node outils/precalcul.mjs && node outils/versions.mjs
+```
+
+## Ce qui est exigé de tous, sans l'écrire
+
+| Règle | |
+|---|---|
+| `continu` | chaque morceau attaché à un vaisseau de même nature |
+| `raccord` | chaque bout est dans l'axe de son tronc et n'est pas plus gros que lui |
+| `bouts` | aucun bout dans le vide : il rejoint un vaisseau ou une structure de `fin` ; `"libres": n` en admet n (rameaux qui s'épuisent dans un muscle, la peau, un organe) |
+| `ecrase`, `regulier` | sections rondes ; ni étranglement ni renflement |
+| `os` | hors des os **et des cartilages costaux** |
+| `muscle` | 3 % des points au plus à plus de 1 mm dans un muscle non déclaré |
+| `croise` | la ligne centrale n'entre dans aucun autre vaisseau, sauf près de leur jonction |
+| `vaisseau` | n'entre dans aucun **nerf** (nom hérité des nerfs) |
+| `pli` | coude de 50° au plus sur 16 mm, sinon `"pli": 80` avec une vraie raison anatomique |
+| `couvert` | les règles propres décrivent 80 % du tronc (pas exigé avec `"mineur": true`) |
+
+## Ce qui change dans une fiche
+
+- `origine` : **côté cœur** pour les artères comme pour les veines. Une veine se décrit depuis le vaisseau où elle se jette (`"a": "Axillary vein"`).
+  Une liste veut dire « l'un d'eux ». Le cœur et ses cavités sont permis.
+- `calibre` : diamètre en mm, ou liste du début à la fin. Sans lui, le rayon du modèle, lissé. `rayon_min` : 0,3 mm par défaut.
+- `mineur` : petit vaisseau (réseau, rameau cutané, digital) : `origine`, `fin` et une ou deux règles suffisent.
+- Structure impaire : résolue avec la gauche. `lat` = vers la **gauche** du corps, `med` = vers la droite, x réel (négatif à droite).
+- `traverse`, `detache`, `fige`, `limites`, `pli`, `libre`, champs `_l` / `_r`, `seul` : comme pour les nerfs.
+- `depart` : `[{"pres": [x, y, z], "par": [[x, y, z], …]}]` : le tube le plus proche de `pres` part de la courbe `par` (bouts compris) au lieu de sa place dans le
+  modèle. Pour un vaisseau du mauvais côté d'un os, qu'il devrait sinon traverser pendant le calcul. Les règles font le reste ; `depart_r` pour la droite, x > 0 des deux côtés.
+- La gauche et la ligne médiane sont résolues d'abord, la droite ensuite.
+
+## Trois choses à savoir
+
+- Le modèle a des tubes dont l'ordre des anneaux est juste même quand ils sont écrasés : tout se refait. Une forme qui reste laide vient
+  donc de la **ligne** : ajouter des `passe` (repères `xyz`) et baisser le nombre de points contradictoires.
+- Un vaisseau peut porter le nom d'un autre dans le modèle (la « veine intercostale supérieure droite » contient toutes les intercostales
+  droites). Le signaler, ne pas le renommer.
+- Ne jamais desserrer un seuil. Un écart qui vient du modèle va dans `limites`, avec la raison.

@@ -1,0 +1,690 @@
+{
+"Anterior division of internal iliac artery": {
+  "origine": [{"a": "Internal iliac artery", "src": "A Gray"}],
+  "fin": [{"a": "Inferior gluteal artery", "src": "A Gray"}, {"a": "Internal pudendal artery", "src": "A Gray"}],
+  "mineur": true,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [32, 933, -14]}, "poids": 8, "ou": {"soi": [0.211, 0.811]}, "src": "A Gray", "txt": "descend en avant du piriforme, vers l'épine ischiatique"},
+    {"t": "cote", "avec": ["Sacrum", "Piriformis muscle"], "k": "ant", "d": 60, "cos": 0.3, "poids": 0.2, "src": "A Gray", "txt": "en avant du sacrum et du piriforme"}
+  ]
+},
+"Appendicular artery": {
+  "origine": [{"a": "Ileal branch of ileocolic artery", "src": "A Gray"}],
+  "fin": [{"a": ["Vermiform appendix", "Meso-appendix"], "d": 5, "src": "A Gray"}],
+  "mineur": true,
+  "detache": ["Internal iliac artery.r"],
+  "pli": 80,
+  "libres": 4,
+  "limites": {"croise": "l'appendice du modèle, qu'elle suit, descend lui-même à travers les vaisseaux iliaques droits"},
+  "regles": [
+    {"t": "longe", "avec": ["Vermiform appendix", "Meso-appendix"], "ou": {"soi": [0.5, 1]}, "d": 8, "toutes": true, "src": "A Gray", "txt": "longe l'appendice dans son méso"},
+    {"t": "hors", "avec": "Psoas major.r", "src": "A Gray", "txt": "en avant du psoas"}
+  ]
+},
+"Common iliac artery": {
+  "origine": [{"a": "Abdominal aorta", "src": "S p.521"}],
+  "fin": [{"a": "External iliac artery", "src": "A Gray"}, {"a": "Internal iliac artery", "src": "A Gray"}],
+  "calibre": [14.5, 12, 11.2, 10.6],
+  "libre": ["External iliac artery"],
+  "origine_l": [{"a": "Abdominal aorta", "src": "S p.521", "pres": {"xyz": [6.5, 1018, 29.5]}}],
+  "origine_r": [{"a": "Abdominal aorta", "src": "S p.521", "pres": {"xyz": [-6.5, 1018, 29.5]}}],
+  "depart_r": [{"pres": [-15, 1003, 28], "par": [[-6.5, 1018, 29.5], [-2, 1015, 35], [3, 1011.5, 37.5], [8, 1007.3, 38.8], [13.2, 1002, 37.2], [18.8, 996, 32.6], [24.3, 989.5, 25.8], [29, 982, 14]]}],
+  "depart_l": [{"pres": [16, 1006, 23], "par": [[6.5, 1018, 29.5], [10, 1013, 27.5], [15, 1004, 22], [20, 995, 17], [25, 987.5, 13.5], [29, 981.5, 11]]}],
+  "regles": [
+    {"t": "cote", "avec": ["Vertebra L4", "Intervertebral disc L4-L5", "Vertebra L5"], "k": "ant", "d": 30, "ou": {"soi": [0, 1]}, "cos": 0.35, "src": "A Gray", "txt": "en avant de L4, du disque L4-L5 et de L5"},
+    {"t": "cote", "avec": "Psoas major", "k": "med", "d": 25, "ou": {"soi": [0.35, 1]}, "cos": 0.35, "src": "A Gray", "txt": "médiale au grand psoas"},
+    {"t": "cote", "avec": "Common iliac vein", "k": "ant", "d": 12, "ou": {"soi": [0.2, 0.75]}, "cos": 0.35, "seul": "r", "src": "A Gray", "txt": "à droite, croise en avant de la fin de la veine iliaque commune et reste devant elle"},
+    {"t": "cote", "avec": "Common iliac vein", "k": "lat", "d": 25, "ou": {"soi": [0.45, 1]}, "seul": "l", "src": "A Gray", "txt": "à gauche, latérale à la veine iliaque commune"},
+    {"t": "passe", "d": 3, "par": {"xyz": [-2, 1015, 35]}, "poids": 45, "seul": "r", "src": "A Gray", "txt": "passe en pont en avant de la veine iliaque commune gauche, puis de la droite"},
+    {"t": "passe", "d": 3, "par": {"xyz": [3, 1011.5, 37.5]}, "poids": 45, "seul": "r", "src": "A Gray", "txt": "passe en pont en avant de la veine iliaque commune gauche, puis de la droite"},
+    {"t": "passe", "d": 3, "par": {"xyz": [8, 1007.3, 38.8]}, "poids": 45, "seul": "r", "src": "A Gray", "txt": "passe en pont en avant de la veine iliaque commune gauche, puis de la droite"},
+    {"t": "passe", "d": 3, "par": {"xyz": [13.2, 1002, 37.2]}, "poids": 45, "seul": "r", "src": "A Gray", "txt": "passe en pont en avant de la veine iliaque commune gauche, puis de la droite"},
+    {"t": "passe", "d": 3, "par": {"xyz": [18.8, 996, 32.6]}, "poids": 45, "seul": "r", "src": "A Gray", "txt": "passe en pont en avant de la veine iliaque commune gauche, puis de la droite"},
+    {"t": "passe", "d": 3, "par": {"xyz": [24.3, 989.5, 25.8]}, "poids": 45, "seul": "r", "src": "A Gray", "txt": "passe en pont en avant de la veine iliaque commune gauche, puis de la droite"}
+  ]
+},
+"Common iliac vein": {
+  "origine": [{"a": "Inferior vena cava (abdominal part)", "src": "A Gray"}],
+  "fin": [{"a": "External iliac vein", "src": "A Gray"}, {"a": "Internal iliac vein", "src": "A Gray"}],
+  "calibre_l": [15, 12.8, 12.2],
+  "calibre_r": [16, 13.6, 12.5],
+  "libre_l": ["Common iliac artery.r"],
+  "origine_l": [{"a": "Inferior vena cava (abdominal part)", "src": "A Gray", "pres": {"xyz": [-11, 1005, 21]}}],
+  "origine_r": [{"a": "Inferior vena cava (abdominal part)", "src": "A Gray", "pres": {"xyz": [11, 1005, 21]}}],
+  "depart_l": [{"pres": [4, 1006, 24], "par": [[-11, 1005, 21], [-6, 1002, 23.5], [0, 998, 23], [6.5, 992.5, 20.5], [12, 987, 16.5], [18, 981, 12]]}],
+  "depart_r": [{"pres": [13, 1001, 18], "par": [[11, 1005, 21], [12.5, 996, 17.5], [14.2, 988, 13.6], [18, 981, 12]]}],
+  "regles": [
+    {"t": "cote", "avec": ["Vertebra L4", "Intervertebral disc L4-L5", "Vertebra L5"], "k": "ant", "d": 20, "ou": {"soi": [0, 1]}, "cos": 0.35, "src": "A Gray", "txt": "contre la face antérieure de L4-L5"},
+    {"t": "cote", "avec": "Common iliac artery", "k": "med", "d": 30, "ou": {"soi": [0.4, 1]}, "cos": 0.35, "seul": "l", "src": "A Gray", "txt": "à gauche, médiale à l'artère iliaque commune gauche"},
+    {"t": "cote", "avec": "Common iliac artery", "k": "post", "d": 12, "ou": {"soi": [0.2, 0.75]}, "cos": 0.35, "seul": "r", "src": "A Gray", "txt": "à droite, en arrière de l'artère iliaque commune"},
+    {"t": "passe", "d": 3, "par": {"xyz": [-6, 1002, 23.5]}, "poids": 60, "seul": "l", "src": "A Gray", "txt": "passe en arrière de l'artère iliaque commune droite, contre L4-L5, avant de rejoindre la veine cave"},
+    {"t": "passe", "d": 3, "par": {"xyz": [0, 998, 23]}, "poids": 60, "seul": "l", "src": "A Gray", "txt": "passe en arrière de l'artère iliaque commune droite, contre L4-L5, avant de rejoindre la veine cave"},
+    {"t": "passe", "d": 3, "par": {"xyz": [6.5, 992.5, 20.5]}, "poids": 60, "seul": "l", "src": "A Gray", "txt": "passe en arrière de l'artère iliaque commune droite, contre L4-L5, avant de rejoindre la veine cave"},
+    {"t": "passe", "d": 3, "par": {"xyz": [12, 987, 16.5]}, "poids": 60, "seul": "l", "src": "A Gray", "txt": "passe en arrière de l'artère iliaque commune droite, contre L4-L5, avant de rejoindre la veine cave"},
+    {"t": "passe", "d": 3, "par": {"xyz": [12.5, 996, 17.5]}, "poids": 60, "seul": "r", "src": "A Gray", "txt": "presque verticale, dans l'axe de la veine cave, en arrière de l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [14.2, 988, 13.6]}, "poids": 60, "seul": "r", "src": "A Gray", "txt": "presque verticale, dans l'axe de la veine cave, en arrière de l'artère"}
+  ]
+},
+"Deep artery of penis": {
+  "origine": [{"a": "Dorsal artery of penis", "src": "A Gray"}],
+  "fin": [{"a": "Corpus cavernosum of penis", "src": "S p.521"}],
+  "mineur": true,
+  "traverse": ["Bulbospongiosus muscle", "Ischiocavernosus muscle"],
+  "regles": [
+    {"t": "dans", "avec": "Corpus cavernosum of penis", "min": 0.6, "src": "S p.521", "txt": "chemine dans le corps caverneux"}
+  ]
+},
+"Deep circumflex iliac artery": {
+  "origine": [{"a": "External iliac artery", "pres": {"xyz": [51.5, 898, 31]}, "src": "S p.521"}],
+  "fin": [{"a": ["Iliacus branch of iliolumbar artery", "Hip bone"], "d": 4, "src": "S p.521"}],
+  "traverse": ["Transversus abdominis muscle"],
+  "calibre": [2.4, 1.4],
+  "regles": [
+    {"t": "cote", "avec": "Inguinal ligament", "k": "post+sup", "d": 22, "ou": {"soi": [0.15, 0.75]}, "cos": 0.3, "src": "A Gray", "txt": "monte en arrière du ligament inguinal vers l'épine iliaque antéro-supérieure"},
+    {"t": "longe", "avec": ["Iliacus muscle", "Psoas major"], "ou": {"soi": [0.15, 1]}, "d": 8, "src": "S p.521", "txt": "dans l'angle du muscle iliaque et des muscles plats"}
+  ]
+},
+"Deep dorsal vein of penis": {
+  "origine": [{"a": "Internal pudendal vein", "src": "A Gray"}],
+  "fin": [{"a": ["Corpus cavernosum of penis", "Glans penis"], "d": 4, "src": "A Gray"}],
+  "mineur": true,
+  "pli": 90,
+  "regles": [
+    {"t": "longe", "avec": "Corpus cavernosum of penis", "ou": {"dela": {"xyz": [0, 0, 60]}, "vers": "ant"}, "d": 3, "poids": 0.05, "src": "S p.543", "txt": "médiane, sur le dos des corps caverneux"},
+    {"t": "frac", "ou": {"dela": {"xyz": [0, 0, 60]}, "vers": "ant"}, "de": {"xyz": [-4, 800, 80]}, "a": {"xyz": [4, 800, 80]}, "f": [0.2, 0.8], "poids": 0.05, "src": "S p.543", "txt": "sur la ligne médiane"}
+  ]
+},
+"Deep external pudendal artery": {
+  "origine": [{"a": "Femoral artery", "pres": {"xyz": [64.9, 835, 51.2]}, "src": "R p.17"}],
+  "fin": [],
+  "mineur": true,
+  "libres": 1,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [57.7, 833, 46.7]}, "poids": 20, "src": "A Gray", "txt": "passe en arrière de la veine fémorale, sur le pectiné"},
+    {"t": "passe", "d": 3, "par": {"xyz": [48.8, 829.5, 47.2]}, "poids": 20, "src": "A Gray", "txt": "passe en arrière de la veine fémorale, sur le pectiné"},
+    {"t": "passe", "d": 3, "par": {"xyz": [41, 827, 49.3]}, "poids": 20, "src": "A Gray", "txt": "passe en arrière de la veine fémorale, sur le pectiné"}
+  ]
+},
+"Deep femoral artery": {"origine": [{"a": "Femoral artery", "src": "S p.633"}], "fin": [{"a": ["Adductor magnus", "Short head of biceps femoris"], "src": "S p.633"}], "traverse": ["Adductor magnus", "Short head of biceps femoris"], "calibre": [5.8, 5.4, 4.6, 3.4, 2.4, 1.4], "detache": ["Superficial epigastric artery"], "pli": 80, "depart": [{"pres": [91.2, 719, -1.8], "par": [[55.1, 848, 46.1], [68.8, 843, 43.5], [76.5, 836, 36], [83.5, 824, 28], [87.0, 808, 19.5], [91.1, 790, 11.5], [91.4, 770, 9.5], [91.0, 750, 7.3], [89.2, 725, 2.8], [87.8, 700, -0.6], [82.8, 670, -2.5], [80.5, 640, -4.8], [80, 617, -8], [82.5, 603, -12.5], [86.5, 595, -19], [92, 591, -27]]}], "limites": {"muscle": "les muscles du modèle se touchent ou se recouvrent le long de ce trajet : aucun passage libre entre eux, au mieux 1,7 mm dans l'un d'eux"}, "regles": [
+    {"t": "cote", "avec": "Femoral artery", "k": "post+lat", "d": 30, "ou": ["Femur", 0.092, 0.251], "cos": 0.4, "src": "A Gray", "txt": "naît à la face postéro-latérale de l'artère fémorale et s'enfonce"},
+    {"t": "cote", "avec": "Pectineus muscle", "k": "lat+ant", "d": 12, "ou": ["Femur", 0.108, 0.24], "cos": 0.3, "src": "A Gray", "txt": "longe le bord latéral du pectiné"},
+    {"t": "cote", "avec": "Femur", "k": "med+ant", "d": 12, "ou": ["Femur", 0.273, 0.426], "cos": 0.4, "src": "A Gray", "txt": "contre la face médiale du fémur"},
+    {"t": "sous", "avec": ["Adductor longus", "Vastus medialis muscle", "Pectineus muscle"], "ou": ["Femur", 0.284, 0.536], "k": "ant", "src": "S p.637", "txt": "en arrière du long adducteur, entre les muscles adducteurs"},
+    {"t": "cote", "avec": "Adductor magnus", "k": "ant", "d": 10, "ou": ["Femur", 0.426, 0.598], "cos": 0.4, "src": "S p.637", "txt": "sur la face antérieure du grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [68.8, 843, 43.5]}, "poids": 35, "ou": {"soi": [0.009, 0.089]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [76.5, 836, 36]}, "poids": 35, "ou": {"soi": [0.053, 0.133]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [83.5, 824, 28]}, "poids": 35, "ou": {"soi": [0.108, 0.188]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [87.0, 808, 19.5]}, "poids": 35, "ou": {"soi": [0.17, 0.25]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [91.1, 790, 11.5]}, "poids": 35, "ou": {"soi": [0.236, 0.316]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [91.4, 770, 9.5]}, "poids": 35, "ou": {"soi": [0.306, 0.386]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [91.0, 750, 7.3]}, "poids": 35, "ou": {"soi": [0.375, 0.455]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [89.2, 725, 2.8]}, "poids": 35, "ou": {"soi": [0.461, 0.541]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [87.8, 700, -0.6]}, "poids": 35, "ou": {"soi": [0.548, 0.628]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [82.8, 670, -2.5]}, "poids": 35, "ou": {"soi": [0.652, 0.732]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [80.5, 640, -4.8]}, "poids": 35, "ou": {"soi": [0.755, 0.835]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [80, 617, -8]}, "poids": 35, "ou": {"soi": [0.835, 0.915]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [82.5, 603, -12.5]}, "poids": 35, "ou": {"soi": [0.886, 0.966]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [86.5, 595, -19]}, "poids": 35, "ou": {"soi": [0.924, 1]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"}
+  ]},
+"Deep femoral vein": {"origine": [{"a": "Femoral vein", "src": "A Gray"}], "fin": [{"a": ["Adductor magnus"], "d": 4, "src": "S p.637"}], "calibre": [5.6, 5.2, 4.6, 3.6, 2.8, 2.2], "depart": [{"pres": [87.8, 720, 24.5], "par": [[46.8, 841, 55.4], [55.6, 836, 49.3], [66.1, 830, 41.6], [75, 822, 34.5], [81.0, 809, 28.6], [83.3, 792, 24.2], [83.1, 772, 20.0], [83.1, 750, 15.2], [81.6, 725, 10.2], [79.5, 700, 4.2], [77.2, 670, 0.6], [76.4, 640, -2.1], [75.3, 617, -4.5], [74.5, 597, -7]]}], "limites": {"muscle": "les muscles du modèle se touchent ou se recouvrent le long de ce trajet : aucun passage libre entre eux, au mieux 1,7 mm dans l'un d'eux"}, "regles": [
+    {"t": "cote", "avec": "Deep femoral artery", "k": "ant+med", "d": 10, "ou": ["Femur", 0.152, 0.598], "cos": 0.35, "src": "A Gray", "txt": "satellite de l'artère profonde de la cuisse, en avant et en dedans d'elle"},
+    {"t": "cote", "avec": "Femoral artery", "k": "post", "d": 22, "ou": ["Femur", 0.105, 0.185], "cos": 0.3, "src": "A Gray", "txt": "passe en arrière de l'artère fémorale"},
+    {"t": "sous", "avec": ["Adductor longus", "Vastus medialis muscle"], "ou": ["Femur", 0.327, 0.558], "k": "ant", "src": "S p.637", "txt": "en arrière du long adducteur"},
+    {"t": "cote", "avec": "Adductor magnus", "k": "ant", "d": 12, "ou": ["Femur", 0.426, 0.598], "cos": 0.4, "src": "S p.637", "txt": "sur la face antérieure du grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [55.6, 836, 49.3]}, "poids": 35, "ou": {"soi": [0.005, 0.085]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [66.1, 830, 41.6]}, "poids": 35, "ou": {"soi": [0.053, 0.133]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [75, 822, 34.5]}, "poids": 35, "ou": {"soi": [0.103, 0.183]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [81.0, 809, 28.6]}, "poids": 35, "ou": {"soi": [0.161, 0.241]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [83.3, 792, 24.2]}, "poids": 35, "ou": {"soi": [0.228, 0.308]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [83.1, 772, 20.0]}, "poids": 35, "ou": {"soi": [0.304, 0.384]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [83.1, 750, 15.2]}, "poids": 35, "ou": {"soi": [0.387, 0.467]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [81.6, 725, 10.2]}, "poids": 35, "ou": {"soi": [0.481, 0.561]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [79.5, 700, 4.2]}, "poids": 35, "ou": {"soi": [0.575, 0.655]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [77.2, 670, 0.6]}, "poids": 35, "ou": {"soi": [0.687, 0.767]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [76.4, 640, -2.1]}, "poids": 35, "ou": {"soi": [0.799, 0.879]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [75.3, 617, -4.5]}, "poids": 35, "ou": {"soi": [0.885, 0.965]}, "src": "S p.637", "txt": "trajet régulier avec les vaisseaux profonds, en arrière du long adducteur"}
+  ]},
+"Descending branch of lateral circumflex femoral artery": {
+  "origine": [{"a": "Lateral circumflex femoral artery", "pres": {"xyz": [97, 823, 12]}, "src": "A Gray"}],
+  "fin": [{"a": "Patellar anastomosis", "src": "A Gray"}],
+  "detache": ["Deep femoral artery"],
+  "traverse": ["Vastus lateralis muscle"],
+  "calibre": [2.6, 2.2, 1.8],
+  "depart": [{"pres": [125, 703, 5], "par": [[97, 823, 12], [103, 812, 5.5], [110, 797, 6.8], [116, 779, 10.3], [122, 755, 17], [126.3, 730, 21.8], [127.7, 700, 27.3], [127, 680, 31.5], [124.8, 660, 34.6], [121, 620, 35.2], [115.5, 580, 33], [110, 545, 28.6], [108, 527, 20], [111, 512, 5], [114, 501, -5]]}],
+  "regles": [
+    {"t": "sous", "avec": "Rectus femoris muscle", "ou": ["Femur", 0.158, 0.712], "k": "ant", "src": "S p.637", "txt": "descend en arrière du droit fémoral"},
+    {"t": "cote", "avec": "Vastus intermedius muscle", "k": "ant+lat", "d": 6, "ou": ["Femur", 0.207, 0.745], "cos": 0.3, "src": "A Gray", "txt": "en avant du vaste intermédiaire"},
+    {"t": "cote", "avec": "Vastus lateralis muscle", "k": "med+ant", "d": 12, "ou": ["Femur", 0.229, 0.712], "cos": 0.3, "src": "A Gray", "txt": "le long du bord antérieur du vaste latéral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [103, 812, 5.5]}, "poids": 20, "ou": {"soi": [0.01, 0.07]}, "src": "A Gray", "txt": "dans l'interstice du droit fémoral, du vaste latéral et du vaste intermédiaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [110, 797, 6.8]}, "poids": 20, "ou": {"soi": [0.06, 0.12]}, "src": "A Gray", "txt": "dans l'interstice du droit fémoral, du vaste latéral et du vaste intermédiaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [116, 779, 10.3]}, "poids": 20, "ou": {"soi": [0.115, 0.175]}, "src": "A Gray", "txt": "dans l'interstice du droit fémoral, du vaste latéral et du vaste intermédiaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [122, 755, 17]}, "poids": 20, "ou": {"soi": [0.19, 0.25]}, "src": "A Gray", "txt": "dans l'interstice du droit fémoral, du vaste latéral et du vaste intermédiaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [126.3, 730, 21.8]}, "poids": 20, "ou": {"soi": [0.265, 0.325]}, "src": "A Gray", "txt": "dans l'interstice du droit fémoral, du vaste latéral et du vaste intermédiaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [127.7, 700, 27.3]}, "poids": 20, "ou": {"soi": [0.352, 0.412]}, "src": "A Gray", "txt": "dans l'interstice du droit fémoral, du vaste latéral et du vaste intermédiaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [127, 680, 31.5]}, "poids": 20, "ou": {"soi": [0.412, 0.472]}, "src": "A Gray", "txt": "dans l'interstice du droit fémoral, du vaste latéral et du vaste intermédiaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [124.8, 660, 34.6]}, "poids": 20, "ou": {"soi": [0.47, 0.53]}, "src": "A Gray", "txt": "dans l'interstice du droit fémoral, du vaste latéral et du vaste intermédiaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [121, 620, 35.2]}, "poids": 20, "ou": {"soi": [0.586, 0.646]}, "src": "A Gray", "txt": "dans l'interstice du droit fémoral, du vaste latéral et du vaste intermédiaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [115.5, 580, 33]}, "poids": 20, "ou": {"soi": [0.704, 0.764]}, "src": "A Gray", "txt": "dans l'interstice du droit fémoral, du vaste latéral et du vaste intermédiaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [110, 545, 28.6]}, "poids": 20, "ou": {"soi": [0.805, 0.865]}, "src": "A Gray", "txt": "dans l'interstice du droit fémoral, du vaste latéral et du vaste intermédiaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [108, 527, 20]}, "poids": 20, "ou": {"soi": [0.863, 0.923]}, "src": "A Gray", "txt": "dans l'interstice du droit fémoral, du vaste latéral et du vaste intermédiaire"},
+    {"t": "passe", "d": 3, "par": {"xyz": [111, 512, 5]}, "poids": 20, "ou": {"soi": [0.927, 0.987]}, "src": "A Gray", "txt": "dans l'interstice du droit fémoral, du vaste latéral et du vaste intermédiaire"}
+  ]
+},
+"Dorsal artery of penis": {
+  "origine": [{"a": "Internal pudendal artery", "src": "S p.521"}],
+  "fin": [{"a": ["Corpus cavernosum of penis", "Glans penis"], "d": 4, "src": "S p.521"}],
+  "mineur": true,
+  "pli": 90,
+  "traverse": ["Bulbospongiosus muscle"],
+  "regles": [
+    {"t": "cote", "avec": "Corpus cavernosum of penis", "k": "sup+ant+lat", "d": 8, "ou": {"dela": {"xyz": [0, 0, 60]}, "vers": "ant"}, "cos": -0.3, "poids": 0.05, "src": "S p.543", "txt": "sur le dos du corps caverneux, de part et d'autre de la veine dorsale profonde"},
+    {"t": "cote", "avec": "Deep dorsal vein of penis", "k": "lat", "d": 14, "ou": {"dela": {"xyz": [0, 0, 60]}, "vers": "ant"}, "cos": 0.4, "poids": 0.05, "src": "A Gray", "txt": "latérale à la veine dorsale profonde"}
+  ]
+},
+"External iliac artery": {
+  "origine": [{"a": "Common iliac artery", "src": "S p.521"}],
+  "fin": [{"a": "Femoral artery", "src": "S p.626"}],
+  "calibre": [10.8, 9.4],
+  "depart_r": [{"pres": [46.4, 942.4, 1.1], "par": [[49.8, 896.8, 27.6], [49.9, 898.7, 25.8], [50.0, 905.1, 19.8], [49.0, 914.0, 13.0], [47.1, 923.6, 7.8], [44.9, 933.0, 5.4], [41.0, 941.5, 6.6], [36.4, 949.4, 9.2], [32.1, 958.1, 12.0], [29.4, 967.3, 13.7], [27.7, 976.4, 14.8], [26.1, 983.5, 15.8], [25.1, 985.9, 16.6], [25.1, 985.9, 16.6]]}],
+  "regles": [
+    {"t": "cote", "avec": "Psoas major", "k": "med+ant", "d": 12, "ou": {"soi": [0.1, 1]}, "cos": 0.4, "src": "A Gray", "txt": "longe le bord médial du grand psoas"},
+    {"t": "hors", "avec": "Psoas major", "src": "A Gray", "txt": "jamais dans le psoas"},
+    {"t": "cote", "avec": "External iliac vein", "k": "lat", "d": 16, "ou": {"soi": [0.5, 1]}, "cos": 0.45, "src": "A Gray", "txt": "latérale à la veine iliaque externe"}
+  ],
+  "libre_r": ["Appendicular artery"],
+  "limites": {"croise": "l'appendice du modèle descend à travers les vaisseaux iliaques droits et son artère le suit"}
+},
+"External iliac vein": {
+  "origine": [{"a": "Common iliac vein", "src": "A Gray"}],
+  "fin": [{"a": "Femoral vein", "src": "A Gray"}],
+  "calibre": [11.8, 10.6],
+  "regles": [
+    {"t": "cote", "avec": ["External iliac artery", "Femoral artery"], "k": "med", "d": 20, "ou": {"soi": [0.35, 1]}, "cos": 0.45, "src": "A Gray", "txt": "médiale à l'artère iliaque externe"},
+    {"t": "cote", "avec": "Psoas major", "k": "med", "d": 30, "ou": {"soi": [0, 1]}, "cos": 0.3, "src": "A Gray", "txt": "en dedans du psoas"},
+    {"t": "cote", "avec": "Hip bone", "k": "sup+med", "d": 30, "ou": {"soi": [0.4, 1]}, "cos": 0.1, "src": "A Gray", "txt": "au-dessus du détroit supérieur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [39, 910, 14.5]}, "poids": 50, "src": "A Gray", "txt": "passe sous le ligament inguinal, contre la face médiale de l'artère, sans changer de direction"},
+    {"t": "passe", "d": 3, "par": {"xyz": [39.8, 900, 23.5]}, "poids": 50, "src": "A Gray", "txt": "passe sous le ligament inguinal, contre la face médiale de l'artère, sans changer de direction"},
+    {"t": "passe", "d": 3, "par": {"xyz": [40.2, 891, 32.5]}, "poids": 50, "src": "A Gray", "txt": "passe sous le ligament inguinal, contre la face médiale de l'artère, sans changer de direction"}
+  ]
+},
+"External pudendal veins": {
+  "origine": [{"a": "Great saphenous vein", "src": "A Gray"}],
+  "fin": [{"a": "Superficial dorsal veins of penis", "src": "A Gray"}],
+  "mineur": true,
+  "libres": 1,
+  "pli": 90,
+  "regles": [
+    {"t": "cote", "avec": "Pectineus muscle", "k": "ant", "d": 12, "ou": {"soi": [0, 0.28]}, "cos": 0.2, "src": "A Gray", "txt": "en avant du pectiné, vers la grande veine saphène"}
+  ]
+},
+"Femoral artery": {"origine": [{"a": "External iliac artery", "src": "S p.626"}], "fin": [{"a": "Popliteal artery", "src": "R p.17"}], "traverse": ["Adductor magnus"], "calibre": [9.4, 8.4], "depart": [{"pres": [69.6, 740, 33.6], "par": [[53.4, 895.0, 30.2], [49.5, 888, 35], [51.5, 874, 43], [58.6, 849, 49.1], [65.6, 822, 49.2], [68.5, 793, 44.4], [69.8, 764, 37.5], [69.5, 735, 38.0], [63.2, 706, 35.8], [59.5, 677, 32.9], [55.1, 649, 25.1], [52.5, 621, 14.0], [52.3, 592, 3.8], [56.5, 570, -7], [64.7, 556.6, -10.8]]}], "regles": [
+    {"t": "cote", "avec": "Femoral vein", "k": "lat", "d": 16, "ou": ["Femur", 0.02, 0.196], "cos": 0.5, "src": "R p.16", "txt": "latérale à la veine fémorale dans le triangle fémoral"},
+    {"t": "cote", "avec": "Femoral nerve", "k": "med", "d": 30, "ou": ["Femur", 0.031, 0.152], "cos": 0.5, "src": "R p.16", "txt": "médiale au nerf fémoral"},
+    {"t": "passe", "d": 5, "par": {"xyz": [49.5, 878, 43]}, "poids": 20, "src": "S p.626", "txt": "passe sous le ligament inguinal, à mi-distance de l'épine iliaque et du pubis"},
+    {"t": "cote", "avec": ["Pectineus muscle", "Psoas major"], "k": "ant", "d": 16, "ou": ["Femur", 0.048, 0.185], "cos": 0.45, "src": "R p.16", "txt": "sur le plancher du triangle : ilio-psoas et pectiné"},
+    {"t": "sous", "avec": "Sartorius muscle", "ou": ["Femur", 0.295, 0.514], "k": "ant+med", "min": 0.8, "src": "S p.626", "txt": "recouverte par le sartorius à partir du sommet du triangle"},
+    {"t": "entre", "avec": [["Vastus medialis muscle"], ["Adductor longus", "Adductor magnus"]], "ou": ["Femur", 0.426, 0.642], "d": 9, "min": 0.8, "src": "S p.637", "txt": "canal des adducteurs : entre le vaste médial et les adducteurs"},
+    {"t": "hors", "avec": ["Adductor longus", "Adductor brevis", "Pectineus muscle"], "src": "A Gray", "txt": "en avant des adducteurs"},
+    {"t": "hors", "avec": "Adductor magnus", "ou": ["Femur", 0.0, 0.657], "src": "S p.633", "txt": "ne passe le grand adducteur qu'à son hiatus"},
+    {"t": "passe", "d": 4, "par": {"xyz": [58.5, 568, -7.5]}, "poids": 20, "src": "S p.633", "txt": "traverse le hiatus du grand adducteur"},
+    {"t": "passe", "d": 4, "par": {"xyz": [49.5, 888, 35]}, "poids": 12, "ou": {"soi": [0, 0.066]}, "src": "A Gray", "txt": "trajet régulier du ligament inguinal au hiatus, sans ondulation"},
+    {"t": "passe", "d": 4, "par": {"xyz": [51.5, 874, 43]}, "poids": 12, "ou": {"soi": [0.031, 0.111]}, "src": "A Gray", "txt": "trajet régulier du ligament inguinal au hiatus, sans ondulation"},
+    {"t": "passe", "d": 4, "par": {"xyz": [58.6, 849, 49.1]}, "poids": 12, "ou": {"soi": [0.106, 0.186]}, "src": "A Gray", "txt": "trajet régulier du ligament inguinal au hiatus, sans ondulation"},
+    {"t": "passe", "d": 4, "par": {"xyz": [65.6, 822, 49.2]}, "poids": 12, "ou": {"soi": [0.183, 0.263]}, "src": "A Gray", "txt": "trajet régulier du ligament inguinal au hiatus, sans ondulation"},
+    {"t": "passe", "d": 4, "par": {"xyz": [68.5, 793, 44.4]}, "poids": 12, "ou": {"soi": [0.265, 0.345]}, "src": "A Gray", "txt": "trajet régulier du ligament inguinal au hiatus, sans ondulation"},
+    {"t": "passe", "d": 4, "par": {"xyz": [69.8, 764, 37.5]}, "poids": 12, "ou": {"soi": [0.347, 0.427]}, "src": "A Gray", "txt": "trajet régulier du ligament inguinal au hiatus, sans ondulation"},
+    {"t": "passe", "d": 4, "par": {"xyz": [69.5, 735, 38.0]}, "poids": 12, "ou": {"soi": [0.429, 0.509]}, "src": "A Gray", "txt": "trajet régulier du ligament inguinal au hiatus, sans ondulation"},
+    {"t": "passe", "d": 4, "par": {"xyz": [63.2, 706, 35.8]}, "poids": 12, "ou": {"soi": [0.51, 0.59]}, "src": "A Gray", "txt": "trajet régulier du ligament inguinal au hiatus, sans ondulation"},
+    {"t": "passe", "d": 4, "par": {"xyz": [59.5, 677, 32.9]}, "poids": 12, "ou": {"soi": [0.593, 0.673]}, "src": "A Gray", "txt": "trajet régulier du ligament inguinal au hiatus, sans ondulation"},
+    {"t": "passe", "d": 4, "par": {"xyz": [55.1, 649, 25.1]}, "poids": 12, "ou": {"soi": [0.674, 0.754]}, "src": "A Gray", "txt": "trajet régulier du ligament inguinal au hiatus, sans ondulation"},
+    {"t": "passe", "d": 4, "par": {"xyz": [52.5, 621, 14.0]}, "poids": 12, "ou": {"soi": [0.759, 0.839]}, "src": "A Gray", "txt": "trajet régulier du ligament inguinal au hiatus, sans ondulation"},
+    {"t": "passe", "d": 4, "par": {"xyz": [52.3, 592, 3.8]}, "poids": 12, "ou": {"soi": [0.846, 0.926]}, "src": "A Gray", "txt": "trajet régulier du ligament inguinal au hiatus, sans ondulation"},
+    {"t": "passe", "d": 4, "par": {"xyz": [56.5, 570, -7]}, "poids": 12, "ou": {"soi": [0.915, 0.995]}, "src": "A Gray", "txt": "trajet régulier du ligament inguinal au hiatus, sans ondulation"}
+  ]},
+"Femoral vein": {"origine": [{"a": "External iliac vein", "src": "A Gray"}], "fin": [{"a": "Popliteal vein", "src": "A Gray"}], "traverse": ["Adductor magnus"], "calibre": [10.6, 9.2], "depart": [{"pres": [62.7, 734.1, 30.8], "par": [[40.2, 884, 39], [42.5, 871, 43.5], [48.5, 853, 47.5], [52.5, 832, 51.5], [56.0, 804, 49.0], [57.8, 777, 42.0], [59.6, 755, 35.7], [63.8, 735, 29.1], [67.8, 713, 24.7], [70.6, 690, 23.7], [70.6, 665, 22.4], [66.8, 640, 17.8], [62.5, 617, 8.5], [62, 593, -3], [65.5, 581, -11.9], [69.4, 570.9, -19.6]]}], "regles": [
+    {"t": "cote", "avec": "Femoral artery", "k": "med", "d": 16, "ou": ["Femur", 0.02, 0.196], "cos": 0.5, "src": "S p.626", "txt": "médiale à l'artère fémorale dans le triangle"},
+    {"t": "cote", "avec": "Femoral artery", "k": "post", "d": 13, "ou": ["Femur", 0.352, 0.404], "cos": 0.45, "src": "S p.626", "txt": "croise la face profonde de l'artère au sommet du triangle"},
+    {"t": "cote", "avec": "Femoral artery", "k": "lat", "d": 16, "ou": ["Femur", 0.466, 0.657], "cos": 0.45, "src": "S p.626", "txt": "latérale à l'artère à la sortie du canal"},
+    {"t": "cote", "avec": "Pectineus muscle", "k": "ant", "d": 14, "ou": ["Femur", 0.048, 0.185], "cos": 0.45, "src": "R p.16", "txt": "sur le pectiné"},
+    {"t": "hors", "avec": "Adductor magnus", "ou": ["Femur", 0.0, 0.657], "src": "S p.633", "txt": "ne passe le grand adducteur qu'à son hiatus"},
+    {"t": "entre", "avec": [["Vastus medialis muscle"], ["Adductor longus", "Adductor magnus"]], "ou": ["Femur", 0.459, 0.642], "d": 9, "src": "S p.637", "txt": "dans le canal des adducteurs"},
+    {"t": "passe", "d": 3, "par": {"xyz": [40.6, 881, 40]}, "poids": 50, "src": "A Gray", "txt": "passe sous le ligament inguinal, contre la face médiale de l'artère, sans changer de direction"},
+    {"t": "passe", "d": 3, "par": {"xyz": [42.5, 871, 43.5]}, "poids": 50, "src": "A Gray", "txt": "passe sous le ligament inguinal, contre la face médiale de l'artère, sans changer de direction"},
+    {"t": "passe", "d": 4, "par": {"xyz": [42.5, 871, 43.5]}, "poids": 20, "ou": {"soi": [0.002, 0.082]}, "src": "A Gray", "txt": "trajet régulier, de la face médiale à la face postérieure puis latérale de l'artère"},
+    {"t": "passe", "d": 4, "par": {"xyz": [48.5, 853, 47.5]}, "poids": 20, "ou": {"soi": [0.06, 0.14]}, "src": "A Gray", "txt": "trajet régulier, de la face médiale à la face postérieure puis latérale de l'artère"},
+    {"t": "passe", "d": 4, "par": {"xyz": [52.5, 832, 51.5]}, "poids": 20, "ou": {"soi": [0.126, 0.206]}, "src": "A Gray", "txt": "trajet régulier, de la face médiale à la face postérieure puis latérale de l'artère"},
+    {"t": "passe", "d": 4, "par": {"xyz": [56.0, 804, 49.0]}, "poids": 20, "ou": {"soi": [0.211, 0.291]}, "src": "A Gray", "txt": "trajet régulier, de la face médiale à la face postérieure puis latérale de l'artère"},
+    {"t": "passe", "d": 4, "par": {"xyz": [57.8, 777, 42.0]}, "poids": 20, "ou": {"soi": [0.295, 0.375]}, "src": "A Gray", "txt": "trajet régulier, de la face médiale à la face postérieure puis latérale de l'artère"},
+    {"t": "passe", "d": 4, "par": {"xyz": [59.6, 755, 35.7]}, "poids": 20, "ou": {"soi": [0.365, 0.445]}, "src": "A Gray", "txt": "trajet régulier, de la face médiale à la face postérieure puis latérale de l'artère"},
+    {"t": "passe", "d": 4, "par": {"xyz": [63.8, 735, 29.1]}, "poids": 20, "ou": {"soi": [0.427, 0.507]}, "src": "A Gray", "txt": "trajet régulier, de la face médiale à la face postérieure puis latérale de l'artère"},
+    {"t": "passe", "d": 4, "par": {"xyz": [67.8, 713, 24.7]}, "poids": 20, "ou": {"soi": [0.495, 0.575]}, "src": "A Gray", "txt": "trajet régulier, de la face médiale à la face postérieure puis latérale de l'artère"},
+    {"t": "passe", "d": 4, "par": {"xyz": [70.6, 690, 23.7]}, "poids": 20, "ou": {"soi": [0.564, 0.644]}, "src": "A Gray", "txt": "trajet régulier, de la face médiale à la face postérieure puis latérale de l'artère"},
+    {"t": "passe", "d": 4, "par": {"xyz": [70.6, 665, 22.4]}, "poids": 20, "ou": {"soi": [0.64, 0.72]}, "src": "A Gray", "txt": "trajet régulier, de la face médiale à la face postérieure puis latérale de l'artère"},
+    {"t": "passe", "d": 4, "par": {"xyz": [66.8, 640, 17.8]}, "poids": 20, "ou": {"soi": [0.718, 0.798]}, "src": "A Gray", "txt": "trajet régulier, de la face médiale à la face postérieure puis latérale de l'artère"},
+    {"t": "passe", "d": 4, "par": {"xyz": [62.5, 617, 8.5]}, "poids": 20, "ou": {"soi": [0.794, 0.874]}, "src": "A Gray", "txt": "trajet régulier, de la face médiale à la face postérieure puis latérale de l'artère"},
+    {"t": "passe", "d": 4, "par": {"xyz": [62, 593, -3]}, "poids": 20, "ou": {"soi": [0.874, 0.954]}, "src": "A Gray", "txt": "trajet régulier, de la face médiale à la face postérieure puis latérale de l'artère"},
+    {"t": "passe", "d": 4, "par": {"xyz": [65.5, 581, -11.9]}, "poids": 20, "ou": {"soi": [0.92, 1]}, "src": "A Gray", "txt": "trajet régulier, de la face médiale à la face postérieure puis latérale de l'artère"}
+  ]},
+"Inferior epigastric artery": {
+  "origine": [{"a": "External iliac artery", "pres": {"xyz": [51, 899, 30]}, "src": "R p.15"}],
+  "fin": [{"a": "Superior epigastric artery", "src": "R p.15"}],
+  "pli": 80,
+  "traverse": ["Rectus abdominis muscle"],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [48.5, 902, 37.5]}, "poids": 20, "src": "A Gray", "txt": "naît juste au-dessus du ligament inguinal, monte en avant et en dedans"},
+    {"t": "passe", "d": 3, "par": {"xyz": [45.5, 908, 46.5]}, "poids": 20, "src": "A Gray", "txt": "naît juste au-dessus du ligament inguinal, monte en avant et en dedans"},
+    {"t": "passe", "d": 3, "par": {"xyz": [42.5, 918, 55]}, "poids": 20, "src": "A Gray", "txt": "naît juste au-dessus du ligament inguinal, monte en avant et en dedans"},
+    {"t": "passe", "d": 3, "par": {"xyz": [39, 931, 61.5]}, "poids": 20, "src": "A Gray", "txt": "naît juste au-dessus du ligament inguinal, monte en avant et en dedans"},
+    {"t": "cote", "avec": "Rectus abdominis muscle", "k": "post", "d": 10, "ou": {"soi": [0.3, 0.85]}, "cos": 0.45, "src": "R p.15", "txt": "en arrière du muscle droit de l'abdomen, dans sa gaine"}
+  ]
+},
+"Inferior epigastric vein": {
+  "origine": [{"a": "External iliac vein", "pres": {"xyz": [43, 900, 33]}, "src": "A Gray"}],
+  "fin": [{"a": "Superior epigastric veins", "src": "A Gray"}],
+  "pli": 80,
+  "traverse": ["Rectus abdominis muscle"],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [41.5, 903.5, 40.5]}, "poids": 20, "src": "A Gray", "txt": "en dedans de l'artère, monte en avant et en dedans"},
+    {"t": "passe", "d": 3, "par": {"xyz": [39.5, 910, 49]}, "poids": 20, "src": "A Gray", "txt": "en dedans de l'artère, monte en avant et en dedans"},
+    {"t": "passe", "d": 3, "par": {"xyz": [36.5, 920, 57.5]}, "poids": 20, "src": "A Gray", "txt": "en dedans de l'artère, monte en avant et en dedans"},
+    {"t": "passe", "d": 3, "par": {"xyz": [33.5, 933, 62]}, "poids": 20, "src": "A Gray", "txt": "en dedans de l'artère, monte en avant et en dedans"},
+    {"t": "cote", "avec": "Rectus abdominis muscle", "k": "post", "d": 10, "ou": {"soi": [0.3, 0.85]}, "cos": 0.45, "src": "R p.15", "txt": "en arrière du muscle droit de l'abdomen"},
+    {"t": "cote", "avec": "Inferior epigastric artery", "k": "med", "d": 14, "ou": {"soi": [0.1, 0.5]}, "cos": 0.3, "src": "A Gray", "txt": "satellite de l'artère"}
+  ]
+},
+"Inferior gluteal artery": {
+  "origine": [{"a": "Anterior division of internal iliac artery", "src": "S p.521", "pres": {"xyz": [32.2, 928.5, -16]}}],
+  "fin": [{"a": ["Gluteus maximus muscle", "Inferior gemellus muscle", "Superior gemellus muscle", "Obturator internus"], "d": 6, "src": "A Gray"}],
+  "libres": 3,
+  "pli": 80,
+  "calibre": [3.9, 2.6, 1.8, 1],
+  "regles": [
+    {"t": "cote", "avec": "Piriformis muscle", "k": "ant+inf", "d": 25, "ou": {"soi": [0.1, 0.55]}, "cos": 0.3, "src": "R p.5", "txt": "en avant puis au-dessous du piriforme"},
+    {"t": "cote", "avec": "Sciatic nerve", "k": "med", "d": 20, "ou": ["Femur", 0.04, 0.079], "cos": 0.5, "src": "S p.634", "txt": "médiale au nerf sciatique dans la fesse"},
+    {"t": "cote", "avec": ["Obturator internus", "Superior gemellus muscle", "Inferior gemellus muscle"], "k": "post", "d": 10, "ou": ["Femur", 0.048, 0.119], "cos": 0.4, "src": "A Gray", "txt": "sur les pelvi-trochantériens"},
+    {"t": "passe", "d": 3, "par": {"xyz": [33.5, 908, -23.5]}, "poids": 8, "src": "R p.5", "txt": "quitte le bassin par la grande échancrure sciatique, sous le piriforme"},
+    {"t": "passe", "d": 3, "par": {"xyz": [37.5, 897, -30]}, "poids": 8, "src": "R p.5", "txt": "quitte le bassin par la grande échancrure sciatique, sous le piriforme"},
+    {"t": "passe", "d": 3, "par": {"xyz": [41, 888, -37.5]}, "poids": 8, "src": "R p.5", "txt": "quitte le bassin par la grande échancrure sciatique, sous le piriforme"},
+    {"t": "passe", "d": 3, "par": {"xyz": [43.3, 881, -46]}, "poids": 8, "src": "R p.5", "txt": "quitte le bassin par la grande échancrure sciatique, sous le piriforme"},
+    {"t": "passe", "d": 3, "par": {"xyz": [46, 873.5, -55]}, "poids": 8, "src": "R p.5", "txt": "quitte le bassin par la grande échancrure sciatique, sous le piriforme"}
+  ]
+},
+"Inferior gluteal veins": {
+  "origine": [{"a": "Internal iliac vein", "src": "R p.5"}],
+  "fin": [{"a": ["Gluteus maximus muscle", "Inferior gemellus muscle", "Superior gemellus muscle", "Obturator internus"], "d": 6, "src": "A Gray"}],
+  "libres": 3,
+  "pli": 80,
+  "calibre": [4.9, 3.2, 2, 1],
+  "libre": ["Anterior division of internal iliac artery", "Obturator artery", "Internal pudendal artery"],
+  "depart": [{"pres": [27.4, 934.1, -16.2], "par": [[26, 941, -14], [27.5, 936, -16], [29.5, 931, -17.3]]}],
+  "regles": [
+    {"t": "cote", "avec": "Piriformis muscle", "k": "ant+inf", "d": 25, "ou": {"soi": [0.1, 0.5]}, "cos": 0.3, "src": "R p.5", "txt": "en avant puis au-dessous du piriforme"},
+    {"t": "cote", "avec": "Sciatic nerve", "k": "med", "d": 24, "ou": ["Femur", 0.04, 0.079], "cos": 0.5, "src": "S p.634", "txt": "médiale au nerf sciatique dans la fesse"},
+    {"t": "passe", "d": 3, "par": {"xyz": [26.3, 934, -17]}, "poids": 20, "src": "R p.5", "txt": "quittent le bassin par la grande échancrure sciatique, sous le piriforme"},
+    {"t": "passe", "d": 3, "par": {"xyz": [27, 922, -21.8]}, "poids": 20, "src": "R p.5", "txt": "quittent le bassin par la grande échancrure sciatique, sous le piriforme"},
+    {"t": "passe", "d": 3, "par": {"xyz": [28.5, 912, -25.5]}, "poids": 20, "src": "R p.5", "txt": "quittent le bassin par la grande échancrure sciatique, sous le piriforme"},
+    {"t": "passe", "d": 3, "par": {"xyz": [33, 900, -35.5]}, "poids": 20, "src": "R p.5", "txt": "quittent le bassin par la grande échancrure sciatique, sous le piriforme"},
+    {"t": "passe", "d": 3, "par": {"xyz": [36.8, 890, -45.5]}, "poids": 20, "src": "R p.5", "txt": "quittent le bassin par la grande échancrure sciatique, sous le piriforme"},
+    {"t": "passe", "d": 3, "par": {"xyz": [41.3, 882, -49.2]}, "poids": 20, "src": "R p.5", "txt": "quittent le bassin par la grande échancrure sciatique, sous le piriforme"},
+    {"t": "passe", "d": 3, "par": {"xyz": [43.8, 877, -54.5]}, "poids": 20, "src": "R p.5", "txt": "quittent le bassin par la grande échancrure sciatique, sous le piriforme"},
+    {"t": "passe", "d": 3, "par": {"xyz": [45.8, 871, -59.3]}, "poids": 20, "src": "R p.5", "txt": "quittent le bassin par la grande échancrure sciatique, sous le piriforme"},
+    {"t": "cote", "avec": ["Obturator internus", "Superior gemellus muscle", "Inferior gemellus muscle", "Semimembranosus muscle", "Long head of biceps femoris"], "k": "post", "d": 12, "ou": ["Femur", 0.048, 0.174], "cos": 0.3, "src": "A Gray", "txt": "sur les pelvi-trochantériens, sous le grand fessier"}
+  ]
+},
+"Internal iliac artery": {
+  "origine": [{"a": "Common iliac artery", "src": "S p.521"}],
+  "fin": [{"a": "Posterior division of internal iliac artery", "src": "A Gray"}, {"a": "Anterior division of internal iliac artery", "src": "A Gray"}],
+  "calibre": [9, 5.7],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [30.8, 970, 5]}, "poids": 6, "ou": {"soi": [0.206, 0.406]}, "src": "A Gray", "txt": "descend en avant de l'aile du sacrum et de l'articulation sacro-iliaque"},
+    {"t": "passe", "d": 3, "par": {"xyz": [31.8, 957, -2]}, "poids": 6, "ou": {"soi": [0.52, 0.72]}, "src": "A Gray", "txt": "descend en avant de l'aile du sacrum et de l'articulation sacro-iliaque"},
+    {"t": "cote", "avec": ["Sacrum", "Intervertebral disc L5-S1"], "k": "ant", "d": 45, "ou": {"soi": [0.2, 1]}, "cos": 0.2, "poids": 0.2, "src": "A Gray", "txt": "en avant de l'aile du sacrum"},
+    {"t": "hors", "avec": "Psoas major", "src": "A Gray", "txt": "médiale au psoas"},
+    {"t": "cote", "avec": "Internal iliac vein", "k": "ant+lat", "d": 12, "ou": {"soi": [0.3, 1]}, "cos": 0.25, "poids": 0.6, "src": "A Gray", "txt": "en avant et en dehors de sa veine"}
+  ]
+},
+"Internal iliac vein": {
+  "origine": [{"a": "Common iliac vein", "src": "A Gray"}],
+  "fin": [{"a": "Inferior gluteal veins", "src": "A Gray"}, {"a": "Superior gluteal veins", "src": "A Gray"}],
+  "calibre": [10, 5.4],
+  "regles": [
+    {"t": "cote", "avec": ["Sacrum", "Intervertebral disc L5-S1"], "k": "ant", "d": 45, "ou": {"soi": [0.2, 1]}, "cos": 0.2, "poids": 0.2, "src": "A Gray", "txt": "en avant de l'articulation sacro-iliaque"},
+    {"t": "passe", "d": 3, "par": {"xyz": [23, 971, 4]}, "poids": 6, "ou": {"soi": [0.188, 0.388]}, "src": "A Gray", "txt": "descend en dedans du psoas"},
+    {"t": "passe", "d": 3, "par": {"xyz": [26, 959, -4]}, "poids": 6, "ou": {"soi": [0.497, 0.697]}, "src": "A Gray", "txt": "descend en dedans du psoas"},
+    {"t": "cote", "avec": "Internal iliac artery", "k": "post+med", "d": 12, "ou": {"soi": [0.3, 1]}, "cos": 0.25, "poids": 0.6, "src": "A Gray", "txt": "en arrière et en dedans de l'artère iliaque interne"}
+  ]
+},
+"Internal pudendal artery": {
+  "origine": [{"a": "Anterior division of internal iliac artery", "src": "S p.521", "pres": {"xyz": [32.1, 929, -15.8]}}],
+  "fin": [{"a": "Dorsal artery of penis", "src": "S p.521"}],
+  "calibre": [3.8, 2.8, 2.2, 1.6],
+  "regles": [
+    {"t": "cote", "avec": "Piriformis muscle", "k": "ant+inf+med", "d": 30, "ou": {"soi": [0.02, 0.4]}, "cos": 0.2, "src": "A Gray", "txt": "en avant du piriforme"},
+    {"t": "passe", "d": 3, "par": {"xyz": [43.2, 870, -54]}, "poids": 12, "src": "S p.521", "txt": "croise la face postérieure de l'épine ischiatique et du ligament sacro-épineux"},
+    {"t": "cote", "avec": "Sacrospinous ligament", "k": "post+lat", "d": 10, "ou": ["Femur", 0.029, 0.042], "cos": 0.2, "src": "S p.521", "txt": "en arrière du ligament sacro-épineux"},
+    {"t": "cote", "avec": "Hip bone", "k": "med", "d": 16, "ou": ["Femur", 0.075, 0.149], "cos": 0.35, "src": "R p.5", "txt": "contre la face médiale de l'ischium, dans le canal pudendal"},
+    {"t": "cote", "avec": "Pudendal nerve", "k": "lat", "d": 16, "ou": ["Femur", 0.035, 0.079], "cos": 0.4, "src": "A Gray", "txt": "latérale au nerf pudendal sur l'épine"}
+  ]
+},
+"Internal pudendal vein": {
+  "origine": [{"a": ["Inferior gluteal veins", "Internal iliac vein"], "src": "A Gray"}],
+  "fin": [{"a": "Deep dorsal vein of penis", "src": "A Gray"}],
+  "calibre": [2.8, 2.2, 1.7],
+  "regles": [
+    {"t": "longe", "avec": "Internal pudendal artery", "ou": {"soi": [0.05, 0.5]}, "d": 6, "src": "S p.521", "txt": "satellite de l'artère pudendale interne"},
+    {"t": "passe", "d": 3, "par": {"xyz": [45.8, 870, -55.6]}, "poids": 12, "src": "S p.521", "txt": "croise la face postérieure de l'épine ischiatique"},
+    {"t": "cote", "avec": "Hip bone", "k": "med", "d": 16, "ou": ["Femur", 0.075, 0.149], "cos": 0.35, "src": "R p.5", "txt": "contre la face médiale de l'ischium, dans le canal pudendal"},
+    {"t": "longe", "avec": "Hip bone", "ou": {"soi": [0.45, 0.95]}, "d": 9, "src": "A Gray", "txt": "suit la branche ischio-pubienne, contre l'os"}
+  ]
+},
+"Lateral circumflex femoral artery": {
+  "origine": [{"a": "Deep femoral artery", "pres": {"xyz": [83, 830, 27]}, "src": "S p.620"}],
+  "fin": [{"a": ["Gluteus medius muscle", "Vastus lateralis muscle"], "d": 6, "src": "A Gray"}],
+  "traverse": ["Vastus lateralis muscle"],
+  "detache": ["Medial circumflex femoral artery"],
+  "pli": 80,
+  "libres": 2,
+  "regles": [
+    {"t": "cote", "avec": ["Iliacus muscle", "Femur"], "k": "ant+lat", "d": 12, "ou": {"soi": [0, 0.6]}, "cos": 0.2, "src": "A Gray", "txt": "en avant de l'ilio-psoas et du col du fémur"},
+    {"t": "sous", "avec": "Rectus femoris muscle", "ou": {"soi": [0.2, 0.6]}, "k": "ant", "min": 0.7, "src": "A Gray", "txt": "sous le droit fémoral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [89.3, 827.5, 22.8]}, "poids": 20, "src": "A Gray", "txt": "glisse entre l'iliaque et le droit fémoral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [94, 824.5, 16.5]}, "poids": 20, "src": "A Gray", "txt": "glisse entre l'iliaque et le droit fémoral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [98.3, 822.5, 10]}, "poids": 20, "src": "A Gray", "txt": "glisse entre l'iliaque et le droit fémoral"},
+    {"t": "longe", "avec": ["Vastus lateralis muscle", "Femur"], "ou": {"soi": [0.4, 1]}, "d": 9, "src": "A Gray", "txt": "contourne le fémur sous le grand trochanter, avec le vaste latéral"}
+  ]
+},
+"Lateral circumflex femoral veins": {
+  "origine": [{"a": "Deep femoral vein", "pres": {"xyz": [58.9, 835, 45.0]}, "src": "A Gray"}],
+  "fin": [{"a": ["Gluteus medius muscle", "Vastus lateralis muscle"], "d": 6, "src": "A Gray"}],
+  "traverse": ["Vastus lateralis muscle"],
+  "detache": ["Superficial epigastric vein", "Femoral vein"],
+  "pli": 80,
+  "libres": 2,
+  "regles": [
+    {"t": "longe", "avec": "Lateral circumflex femoral artery", "ou": {"soi": [0.25, 1]}, "d": 9, "src": "A Gray", "txt": "satellite de l'artère circonflexe latérale"},
+    {"t": "sous", "avec": "Rectus femoris muscle", "ou": {"soi": [0.35, 0.65]}, "k": "ant", "min": 0.6, "src": "A Gray", "txt": "sous le droit fémoral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [66.6, 836.8, 42.5]}, "poids": 20, "ou": {"soi": [0, 0.115]}, "src": "A Gray", "txt": "glisse entre l'iliaque et le droit fémoral, au-dessus de l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [75, 835, 38]}, "poids": 20, "ou": {"soi": [0.063, 0.183]}, "src": "A Gray", "txt": "glisse entre l'iliaque et le droit fémoral, au-dessus de l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [83, 831.5, 33]}, "poids": 20, "ou": {"soi": [0.139, 0.259]}, "src": "A Gray", "txt": "glisse entre l'iliaque et le droit fémoral, au-dessus de l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [90, 832, 26]}, "poids": 20, "ou": {"soi": [0.213, 0.333]}, "src": "A Gray", "txt": "glisse entre l'iliaque et le droit fémoral, au-dessus de l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [94.5, 830.5, 18]}, "poids": 20, "ou": {"soi": [0.282, 0.402]}, "src": "A Gray", "txt": "glisse entre l'iliaque et le droit fémoral, au-dessus de l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [98, 829, 11.5]}, "poids": 20, "ou": {"soi": [0.339, 0.459]}, "src": "A Gray", "txt": "glisse entre l'iliaque et le droit fémoral, au-dessus de l'artère"}
+  ]
+},
+"Lateral sacral veins": {
+  "origine": [{"a": ["Superior gluteal veins", "Internal iliac vein"], "src": "A Gray"}],
+  "fin": [{"a": "Sacrum", "d": 8, "src": "A Gray"}],
+  "mineur": true,
+  "libres": 1,
+  "regles": [
+    {"t": "cote", "avec": "Sacrum", "k": "ant+inf", "d": 12, "ou": {"soi": [0.3, 1]}, "cos": 0.4, "src": "A Gray", "txt": "descendent sur la face antérieure du sacrum"},
+    {"t": "cote", "avec": ["Median sacral artery"], "k": "lat", "d": 25, "ou": {"soi": [0.4, 1]}, "cos": 0.4, "src": "A Gray", "txt": "en dehors de l'artère sacrale médiane"}
+  ]
+},
+"Medial circumflex femoral artery": {
+  "origine": [{"a": "Deep femoral artery", "pres": {"xyz": [80.5, 833.5, 30]}, "src": "S p.620"}],
+  "fin": [{"a": ["Femur", "Obturator externus", "Superior gemellus muscle"], "d": 5, "src": "A Gray"}],
+  "detache": ["Lateral circumflex femoral artery"],
+  "pli": 80,
+  "calibre": [2.6, 2, 1],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [73.5, 829, 26.5]}, "poids": 20, "ou": {"soi": [0.005, 0.125]}, "src": "S p.624", "txt": "entre le psoas et le pectiné, puis sous l'obturateur externe, entre lui et le carré fémoral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [65, 825, 24]}, "poids": 20, "ou": {"soi": [0.075, 0.195]}, "src": "S p.624", "txt": "entre le psoas et le pectiné, puis sous l'obturateur externe, entre lui et le carré fémoral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [59.5, 820, 13]}, "poids": 20, "ou": {"soi": [0.171, 0.291]}, "src": "S p.624", "txt": "entre le psoas et le pectiné, puis sous l'obturateur externe, entre lui et le carré fémoral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [62, 815.5, 0]}, "poids": 20, "ou": {"soi": [0.271, 0.391]}, "src": "S p.624", "txt": "entre le psoas et le pectiné, puis sous l'obturateur externe, entre lui et le carré fémoral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [70, 812, -14]}, "poids": 20, "ou": {"soi": [0.39, 0.51]}, "src": "S p.624", "txt": "entre le psoas et le pectiné, puis sous l'obturateur externe, entre lui et le carré fémoral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [79, 814.5, -25]}, "poids": 20, "ou": {"soi": [0.494, 0.614]}, "src": "S p.624", "txt": "entre le psoas et le pectiné, puis sous l'obturateur externe, entre lui et le carré fémoral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [89, 823, -28]}, "poids": 20, "ou": {"soi": [0.591, 0.711]}, "src": "S p.624", "txt": "entre le psoas et le pectiné, puis sous l'obturateur externe, entre lui et le carré fémoral"},
+    {"t": "passe", "d": 3, "par": {"xyz": [99, 838, -26.5]}, "poids": 20, "ou": {"soi": [0.721, 0.841]}, "src": "S p.624", "txt": "entre le psoas et le pectiné, puis sous l'obturateur externe, entre lui et le carré fémoral"},
+    {"t": "cote", "avec": "Psoas major", "k": "med+ant", "d": 12, "ou": {"soi": [0.05, 0.28]}, "cos": 0.2, "src": "A Gray", "txt": "contourne le psoas par le dedans"},
+    {"t": "cote", "avec": "Obturator externus", "k": "post+inf", "d": 14, "ou": {"soi": [0.45, 0.72]}, "cos": 0.2, "src": "S p.624", "txt": "sous l'obturateur externe"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105, 865, -11]}, "poids": 30, "src": "A Gray", "txt": "rejoint la fosse trochantérique", "seul": "r"}
+  ]
+},
+"Medial circumflex femoral veins": {
+  "origine": [{"a": "Deep femoral vein", "pres": {"xyz": [70, 828.5, 39.2]}, "src": "A Gray"}],
+  "fin": [{"a": ["Femur", "Obturator externus", "Superior gemellus muscle"], "d": 5, "src": "A Gray"}],
+  "detache": ["Femoral vein"],
+  "pli": 100,
+  "calibre": [2.6, 2, 1],
+  "libres": 1,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [73, 829.5, 34.5]}, "poids": 20, "ou": {"soi": [0, 0.111]}, "src": "S p.624", "txt": "avec l'artère, entre le psoas et le pectiné, puis sous l'obturateur externe"},
+    {"t": "passe", "d": 3, "par": {"xyz": [73.8, 827, 30.5]}, "poids": 20, "ou": {"soi": [0.03, 0.15]}, "src": "S p.624", "txt": "avec l'artère, entre le psoas et le pectiné, puis sous l'obturateur externe"},
+    {"t": "passe", "d": 3, "par": {"xyz": [69, 823, 26.8]}, "poids": 20, "ou": {"soi": [0.078, 0.198]}, "src": "S p.624", "txt": "avec l'artère, entre le psoas et le pectiné, puis sous l'obturateur externe"},
+    {"t": "passe", "d": 3, "par": {"xyz": [64.5, 820, 22.5]}, "poids": 20, "ou": {"soi": [0.115, 0.235]}, "src": "S p.624", "txt": "avec l'artère, entre le psoas et le pectiné, puis sous l'obturateur externe"},
+    {"t": "passe", "d": 3, "par": {"xyz": [57.5, 816.5, 12]}, "poids": 20, "ou": {"soi": [0.216, 0.336]}, "src": "S p.624", "txt": "avec l'artère, entre le psoas et le pectiné, puis sous l'obturateur externe"},
+    {"t": "passe", "d": 3, "par": {"xyz": [59.5, 812, -1]}, "poids": 20, "ou": {"soi": [0.306, 0.426]}, "src": "S p.624", "txt": "avec l'artère, entre le psoas et le pectiné, puis sous l'obturateur externe"},
+    {"t": "passe", "d": 3, "par": {"xyz": [69, 808.5, -15]}, "poids": 20, "ou": {"soi": [0.417, 0.537]}, "src": "S p.624", "txt": "avec l'artère, entre le psoas et le pectiné, puis sous l'obturateur externe"},
+    {"t": "passe", "d": 3, "par": {"xyz": [79.5, 811, -26.5]}, "poids": 20, "ou": {"soi": [0.519, 0.639]}, "src": "S p.624", "txt": "avec l'artère, entre le psoas et le pectiné, puis sous l'obturateur externe"},
+    {"t": "passe", "d": 3, "par": {"xyz": [90, 820, -29.3]}, "poids": 20, "ou": {"soi": [0.61, 0.73]}, "src": "S p.624", "txt": "avec l'artère, entre le psoas et le pectiné, puis sous l'obturateur externe"},
+    {"t": "longe", "avec": "Medial circumflex femoral artery", "ou": {"soi": [0.2, 1]}, "d": 8, "src": "A Gray", "txt": "satellite de l'artère circonflexe médiale"}
+  ],
+  "limites": {"pli": "contourne le fémur du triangle fémoral à la fosse trochantérique : trajet en demi-cercle, comme l'artère"}
+},
+"Median sacral artery": {
+  "origine": [{"a": "Abdominal aorta", "pres": {"xyz": [4, 1031, 30]}, "src": "S p.521"}],
+  "fin": [{"a": ["Coccyx", "Sacrum"], "d": 8, "src": "A Gray"}],
+  "calibre": [1.8, 0.8],
+  "libre": ["Common iliac vein", "Common iliac vein.r"],
+  "regles": [
+    {"t": "cote", "avec": ["Vertebra L4", "Intervertebral disc L4-L5", "Vertebra L5", "Intervertebral disc L5-S1"], "k": "ant", "d": 8, "ou": {"soi": [0.05, 0.45]}, "cos": 0.7, "src": "A Gray", "txt": "descend sur la face antérieure de L4 et L5"},
+    {"t": "cote", "avec": ["Common iliac vein", "Common iliac vein.r"], "k": "post", "d": 12, "ou": {"soi": [0.06, 0.2]}, "cos": 0.1, "src": "A Gray", "txt": "passe en arrière de la veine iliaque commune gauche"},
+    {"t": "cote", "avec": "Sacrum", "k": "ant+inf", "d": 10, "ou": {"soi": [0.45, 1]}, "cos": 0.4, "src": "S p.521", "txt": "puis sur la ligne médiane de la face antérieure du sacrum"},
+    {"t": "passe", "d": 3, "par": {"xyz": [1.5, 1019, 19.6]}, "poids": 20, "src": "A Gray", "txt": "entre L4 et la veine iliaque commune gauche"},
+    {"t": "passe", "d": 3, "par": {"xyz": [1.5, 1008, 17.4]}, "poids": 20, "src": "A Gray", "txt": "entre L4 et la veine iliaque commune gauche"},
+    {"t": "longe", "avec": ["Sacrum", "Coccyx"], "ou": {"soi": [0.9, 1]}, "d": 3, "src": "A Gray", "txt": "s'épuise devant le coccyx"},
+    {"t": "passe", "d": 3, "par": {"xyz": [0.5, 996, 13]}, "poids": 40, "src": "A Gray", "txt": "descend devant L5, derrière la veine iliaque commune gauche"}
+  ]
+},
+"Obturator artery": {
+  "origine": [{"a": "Anterior division of internal iliac artery", "pres": {"xyz": [32, 934, -13]}, "src": "S p.521"}],
+  "fin": [{"a": "Obturator externus", "src": "S p.521"}],
+  "detache": ["Inferior gluteal artery", "Internal pudendal artery"],
+  "calibre": [2.4, 1.4],
+  "traverse": ["Obturator externus"],
+  "pli": 80,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [38.5, 923, -16.5]}, "poids": 20, "ou": {"soi": [0.066, 0.186]}, "src": "S p.620", "txt": "longe la paroi latérale du bassin sous le nerf obturateur, jusqu'au canal obturateur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [45, 908, -13]}, "poids": 20, "ou": {"soi": [0.224, 0.344]}, "src": "S p.620", "txt": "longe la paroi latérale du bassin sous le nerf obturateur, jusqu'au canal obturateur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [47.8, 893, -9]}, "poids": 20, "ou": {"soi": [0.374, 0.494]}, "src": "S p.620", "txt": "longe la paroi latérale du bassin sous le nerf obturateur, jusqu'au canal obturateur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [44.3, 880, -6]}, "poids": 20, "ou": {"soi": [0.505, 0.625]}, "src": "S p.620", "txt": "longe la paroi latérale du bassin sous le nerf obturateur, jusqu'au canal obturateur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [40.5, 869, -1]}, "poids": 20, "ou": {"soi": [0.625, 0.745]}, "src": "S p.620", "txt": "longe la paroi latérale du bassin sous le nerf obturateur, jusqu'au canal obturateur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [39.5, 859, 8.5]}, "poids": 20, "ou": {"soi": [0.756, 0.876]}, "src": "S p.620", "txt": "longe la paroi latérale du bassin sous le nerf obturateur, jusqu'au canal obturateur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [39, 850, 13.8]}, "poids": 20, "ou": {"soi": [0.856, 0.976]}, "src": "S p.620", "txt": "longe la paroi latérale du bassin sous le nerf obturateur, jusqu'au canal obturateur"},
+    {"t": "cote", "avec": "Obturator nerve", "k": "post+inf", "d": 16, "ou": {"soi": [0.2, 0.8]}, "cos": 0.2, "src": "A Gray", "txt": "au-dessous et en arrière du nerf obturateur"},
+    {"t": "cote", "avec": "Obturator internus", "k": "med+sup", "d": 20, "ou": ["Femur", 0.0, 0.057], "cos": 0.2, "src": "A Gray", "txt": "médiale à l'obturateur interne"}
+  ]
+},
+"Perforating femoral arteries": {
+  "origine": [{"a": "Deep femoral artery", "src": "R p.7"}],
+  "fin": [{"a": ["Short head of biceps femoris", "Vastus lateralis muscle", "Gluteus maximus muscle", "Long head of biceps femoris"], "d": 4, "src": "R p.7"}],
+  "traverse": ["Adductor magnus", "Adductor brevis", "(Adductor minimus)", "Short head of biceps femoris", "Vastus lateralis muscle", "Gluteus maximus muscle"],
+  "calibre": [3, 1.8],
+  "pli": 80,
+  "depart": [{"pres": [109, 790, 10], "par": [[93.8, 783, 8.2], [91.5, 782, -3], [92.5, 775, -14], [96, 770, -21], [100, 767, -25.5], [104, 764, -26.5], [110, 761, -26.5], [116, 759, -26], [122, 757, -24.5]]}, {"pres": [108, 737, 9], "par": [[91.5, 741, 4.3], [90.9, 738, -5.2], [91.5, 736, -14], [96, 734, -18.5], [100, 732, -21.5], [104, 731, -22.5], [110, 729, -22], [116, 728, -21.5], [121, 727, -20.5]]}, {"pres": [99, 673, 12], "par": [[83.0, 672.5, -2.5], [83.8, 671, -10.6], [87.9, 669, -14.7], [92, 667, -19], [96, 666, -22], [100, 665, -22.5], [104, 664, -21.5], [108, 663, -18]]}, {"pres": [99, 614, 14], "par": [[79.4, 617.5, -6], [80.5, 615, -13], [84.5, 613, -19.5], [88.5, 612, -24], [93, 611, -25], [98, 610, -24.5], [103, 609, -21.5], [107, 608, -16]]}],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [91.5, 782, -3]}, "poids": 20, "ou": [{"dela": {"xyz": [94.8, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 749, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 810, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [92.5, 775, -14]}, "poids": 20, "ou": [{"dela": {"xyz": [94.8, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 749, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 810, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [96, 770, -21]}, "poids": 20, "ou": [{"dela": {"xyz": [94.2, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [98.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 749, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 810, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [100, 767, -25.5]}, "poids": 20, "ou": [{"dela": {"xyz": [98.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [102.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 749, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 810, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [104, 764, -26.5]}, "poids": 20, "ou": [{"dela": {"xyz": [102.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [107.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 749, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 810, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [110, 761, -26.5]}, "poids": 20, "ou": [{"dela": {"xyz": [107.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [113.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 749, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 810, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [116, 759, -26]}, "poids": 20, "ou": [{"dela": {"xyz": [113.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [119.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 749, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 810, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [122, 757, -24.5]}, "poids": 20, "ou": [{"dela": {"xyz": [119.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [0, 749, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 810, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [90.9, 738, -5.2]}, "poids": 20, "ou": [{"dela": {"xyz": [94.2, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 700, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 749, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [91.5, 736, -14]}, "poids": 20, "ou": [{"dela": {"xyz": [94.2, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 700, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 749, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [96, 734, -18.5]}, "poids": 20, "ou": [{"dela": {"xyz": [93.8, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [98.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 700, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 749, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [100, 732, -21.5]}, "poids": 20, "ou": [{"dela": {"xyz": [98.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [102.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 700, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 749, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [104, 731, -22.5]}, "poids": 20, "ou": [{"dela": {"xyz": [102.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [107.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 700, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 749, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [110, 729, -22]}, "poids": 20, "ou": [{"dela": {"xyz": [107.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [113.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 700, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 749, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [116, 728, -21.5]}, "poids": 20, "ou": [{"dela": {"xyz": [113.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [118.5, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 700, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 749, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [121, 727, -20.5]}, "poids": 20, "ou": [{"dela": {"xyz": [118.5, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [0, 700, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 749, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [83.8, 671, -10.6]}, "poids": 20, "ou": [{"dela": {"xyz": [86.5, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 645, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 700, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [87.9, 669, -14.7]}, "poids": 20, "ou": [{"dela": {"xyz": [86.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [90.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 645, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 700, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [92, 667, -19]}, "poids": 20, "ou": [{"dela": {"xyz": [90.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [94.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 645, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 700, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [96, 666, -22]}, "poids": 20, "ou": [{"dela": {"xyz": [94.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [98.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 645, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 700, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [100, 665, -22.5]}, "poids": 20, "ou": [{"dela": {"xyz": [98.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [102.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 645, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 700, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [104, 664, -21.5]}, "poids": 20, "ou": [{"dela": {"xyz": [102.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [106.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 645, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 700, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [108, 663, -18]}, "poids": 20, "ou": [{"dela": {"xyz": [106.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [0, 645, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 700, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [80.5, 615, -13]}, "poids": 20, "ou": [{"dela": {"xyz": [83.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 590, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 645, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [84.5, 613, -19.5]}, "poids": 20, "ou": [{"dela": {"xyz": [82.5, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [86.5, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 590, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 645, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [88.5, 612, -24]}, "poids": 20, "ou": [{"dela": {"xyz": [86.5, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [90.8, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 590, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 645, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [93, 611, -25]}, "poids": 20, "ou": [{"dela": {"xyz": [90.8, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [95.5, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 590, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 645, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [98, 610, -24.5]}, "poids": 20, "ou": [{"dela": {"xyz": [95.5, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [100.5, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 590, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 645, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [103, 609, -21.5]}, "poids": 20, "ou": [{"dela": {"xyz": [100.5, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [105.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 590, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 645, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "passe", "d": 3, "par": {"xyz": [107, 608, -16]}, "poids": 20, "ou": [{"dela": {"xyz": [105.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [0, 590, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 645, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "passe contre le fémur, à travers les arcades du grand adducteur, vers la loge postérieure"},
+    {"t": "dans", "avec": ["Adductor magnus"], "min": 0.05, "toutes": true, "src": "S p.633", "txt": "traverse les arcades du grand adducteur"},
+    {"t": "longe", "avec": "Femur", "ou": {"dela": {"xyz": [0, 0, -10]}, "vers": "post"}, "d": 6, "toutes": true, "src": "R p.7", "txt": "passe près du fémur, en arrière de lui"}
+  ]
+},
+"Perforating veins": {
+  "origine": [{"a": "Deep femoral vein", "src": "A Gray"}],
+  "fin": [{"a": ["Short head of biceps femoris", "Vastus lateralis muscle", "Gluteus maximus muscle", "Long head of biceps femoris"], "d": 4, "src": "A Gray"}],
+  "traverse": ["Adductor magnus", "Adductor brevis", "(Adductor minimus)", "Short head of biceps femoris", "Vastus lateralis muscle", "Gluteus maximus muscle"],
+  "calibre": [2.4, 1.6],
+  "pli": 80,
+  "depart": [{"pres": [100, 783, 16], "par": [[85.4, 776, 21.5], [88.3, 774, 6.2], [90, 767, -7], [91.5, 763, -16], [96, 760, -20.5], [100, 758, -23.5], [105, 756, -25], [110, 754, -25], [116, 752, -23.5], [121, 750, -23]]}, {"pres": [103, 727, 17], "par": [[81.2, 729, 11.6], [83.0, 727, 3.9], [87.9, 725, -7.9], [91.5, 723, -15.5], [96, 721, -19], [100, 720, -21.5], [105, 719, -22], [110, 718, -22], [116, 717, -20.5]]}, {"pres": [91, 671, 22], "par": [[76.7, 670, 0.2], [79.0, 668, -6.8], [83.9, 665, -13.1], [88, 663.5, -17], [92, 662, -20.5], [96, 661, -22.5], [101, 660, -23.5], [106, 659, -21]]}, {"pres": [86, 621, 19], "par": [[75.2, 620, -3.8], [77, 617, -10], [80, 612, -15], [84, 608, -20.5], [88, 605, -25], [93, 603, -26], [98, 602, -25], [103, 601, -22]]}],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [88.3, 774, 6.2]}, "poids": 30, "ou": [{"dela": {"xyz": [94.2, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 800, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [90, 767, -7]}, "poids": 30, "ou": [{"dela": {"xyz": [94.2, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 800, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [91.5, 763, -16]}, "poids": 30, "ou": [{"dela": {"xyz": [94.2, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 800, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [96, 760, -20.5]}, "poids": 30, "ou": [{"dela": {"xyz": [93.8, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [98.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 800, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [100, 758, -23.5]}, "poids": 30, "ou": [{"dela": {"xyz": [98.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [102.5, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 800, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105, 756, -25]}, "poids": 30, "ou": [{"dela": {"xyz": [102.5, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [107.5, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 800, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [110, 754, -25]}, "poids": 30, "ou": [{"dela": {"xyz": [107.5, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [113.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 800, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [116, 752, -23.5]}, "poids": 30, "ou": [{"dela": {"xyz": [113.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [118.5, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 800, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [121, 750, -23]}, "poids": 30, "ou": [{"dela": {"xyz": [118.5, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 800, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [83.0, 727, 3.9]}, "poids": 30, "ou": [{"dela": {"xyz": [90.2, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 695, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [87.9, 725, -7.9]}, "poids": 30, "ou": [{"dela": {"xyz": [90.2, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 695, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [91.5, 723, -15.5]}, "poids": 30, "ou": [{"dela": {"xyz": [89.8, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [93.8, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 695, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [96, 721, -19]}, "poids": 30, "ou": [{"dela": {"xyz": [93.8, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [98.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 695, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [100, 720, -21.5]}, "poids": 30, "ou": [{"dela": {"xyz": [98.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [102.5, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 695, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [105, 719, -22]}, "poids": 30, "ou": [{"dela": {"xyz": [102.5, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [107.5, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 695, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [110, 718, -22]}, "poids": 30, "ou": [{"dela": {"xyz": [107.5, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [113.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 695, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [116, 717, -20.5]}, "poids": 30, "ou": [{"dela": {"xyz": [113.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [0, 695, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 740, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [79.0, 668, -6.8]}, "poids": 30, "ou": [{"dela": {"xyz": [82.5, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 642, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 695, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [83.9, 665, -13.1]}, "poids": 30, "ou": [{"dela": {"xyz": [82.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [86.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 642, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 695, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [88, 663.5, -17]}, "poids": 30, "ou": [{"dela": {"xyz": [86.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [90.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 642, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 695, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [92, 662, -20.5]}, "poids": 30, "ou": [{"dela": {"xyz": [90.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [94.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 642, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 695, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [96, 661, -22.5]}, "poids": 30, "ou": [{"dela": {"xyz": [94.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [98.5, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 642, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 695, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [101, 660, -23.5]}, "poids": 30, "ou": [{"dela": {"xyz": [98.5, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [103.5, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 642, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 695, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [106, 659, -21]}, "poids": 30, "ou": [{"dela": {"xyz": [103.5, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [0, 642, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 695, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [77, 617, -10]}, "poids": 30, "ou": [{"dela": {"xyz": [79.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 585, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 642, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [80, 612, -15]}, "poids": 30, "ou": [{"dela": {"xyz": [78.5, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [82.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 585, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 642, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [84, 608, -20.5]}, "poids": 30, "ou": [{"dela": {"xyz": [82.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [86.0, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 585, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 642, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [88, 605, -25]}, "poids": 30, "ou": [{"dela": {"xyz": [86.0, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [90.5, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 585, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 642, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [93, 603, -26]}, "poids": 30, "ou": [{"dela": {"xyz": [90.5, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [95.5, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 585, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 642, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [98, 602, -25]}, "poids": 30, "ou": [{"dela": {"xyz": [95.5, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [100.5, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [0, 585, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 642, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "passe", "d": 3, "par": {"xyz": [103, 601, -22]}, "poids": 30, "ou": [{"dela": {"xyz": [100.5, 0, 0]}, "vers": "lat"}, {"dela": {"xyz": [0, 585, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 642, 0]}, "vers": "inf"}], "toutes": true, "src": "R p.7", "txt": "satellites des artères perforantes, à travers le grand adducteur"},
+    {"t": "dans", "avec": ["Adductor magnus"], "min": 0.05, "toutes": true, "src": "S p.633", "txt": "traverse les arcades du grand adducteur"},
+    {"t": "longe", "avec": "Femur", "ou": {"dela": {"xyz": [0, 0, -10]}, "vers": "post"}, "d": 6, "toutes": true, "src": "R p.7", "txt": "passe près du fémur, en arrière de lui"}
+  ],
+  "limites": {"muscle": "la première veine perforante du modèle naît au-dessus du bord inférieur du pectiné et en traverse l'insertion sur 3 mm"}
+},
+"Posterior division of internal iliac artery": {
+  "origine": [{"a": "Internal iliac artery", "src": "S p.521"}],
+  "fin": [{"a": "Superior gluteal artery", "src": "S p.521"}],
+  "mineur": true,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [32, 938.5, -13.5]}, "poids": 8, "ou": {"soi": [0.2, 0.8]}, "src": "S p.521", "txt": "se dirige en arrière, vers la partie supérieure de la grande échancrure sciatique"}
+  ]
+},
+"Superficial circumflex iliac artery": {
+  "origine": [{"a": "Femoral artery", "pres": {"xyz": [52, 863, 48]}, "src": "R p.14"}],
+  "fin": [{"par": {"xyz": [119, 949, 62]}, "d": 10, "src": "R p.14"}],
+  "mineur": true,
+  "regles": [
+    {"t": "cote", "avec": "Inguinal ligament", "k": "ant+inf", "d": 22, "ou": {"soi": [0.2, 1]}, "cos": 0.3, "src": "R p.14", "txt": "longe le ligament inguinal vers l'épine iliaque antéro-supérieure"}
+  ]
+},
+"Superficial circumflex iliac vein": {
+  "origine": [{"a": "Femoral vein", "src": "R p.14"}],
+  "fin": [{"par": {"xyz": [119, 945, 63]}, "d": 10, "src": "R p.14"}],
+  "mineur": true,
+  "regles": [
+    {"t": "cote", "avec": "Inguinal ligament", "k": "ant+inf", "d": 22, "ou": {"soi": [0.3, 1]}, "cos": 0.3, "src": "R p.14", "txt": "longe le ligament inguinal vers l'épine iliaque antéro-supérieure"}
+  ]
+},
+"Superficial dorsal veins of penis": {
+  "origine": [{"a": "External pudendal veins", "src": "A Gray"}],
+  "fin": [{"a": ["Glans penis", "Corpus cavernosum of penis"], "d": 5, "src": "A Gray"}],
+  "mineur": true,
+  "regles": [
+    {"t": "longe", "avec": "Corpus cavernosum of penis", "ou": {"dela": {"xyz": [0, 0, 60]}, "vers": "ant"}, "d": 14, "poids": 0.05, "src": "A Gray", "txt": "médiane, sous la peau du dos du pénis"}
+  ]
+},
+"Superficial epigastric artery": {
+  "origine": [{"a": "Femoral artery", "pres": {"xyz": [53, 856, 50]}, "src": "R p.14"}],
+  "fin": [],
+  "mineur": true,
+  "libres": 2,
+  "detache": ["Deep femoral artery"],
+  "regles": [
+    {"t": "passe", "d": 6, "par": {"xyz": [48, 874, 63.5]}, "poids": 20, "src": "R p.14", "txt": "croise le ligament inguinal en avant"},
+    {"t": "cote", "avec": "External abdominal oblique muscle", "k": "ant", "d": 14, "ou": {"soi": [0.2, 1]}, "cos": 0.4, "toutes": true, "src": "R p.14", "txt": "monte sous la peau, en avant de l'oblique externe"}
+  ]
+},
+"Superficial epigastric vein": {
+  "origine": [{"a": "Femoral vein", "pres": {"xyz": [42, 858, 51.5]}, "src": "R p.16"}],
+  "fin": [],
+  "mineur": true,
+  "libres": 4,
+  "detache": ["Lateral circumflex femoral veins"],
+  "pli": 80,
+  "regles": [
+    {"t": "passe", "d": 6, "par": {"xyz": [41, 874, 65.5]}, "poids": 20, "src": "R p.16", "txt": "croise le ligament inguinal en avant"},
+    {"t": "cote", "avec": "External abdominal oblique muscle", "k": "ant", "d": 14, "ou": {"soi": [0.2, 1]}, "cos": 0.4, "toutes": true, "src": "R p.16", "txt": "sous la peau de la paroi abdominale, en avant de l'oblique externe"}
+  ]
+},
+"Superficial external pudendal artery": {
+  "origine": [{"a": "Femoral artery", "pres": {"xyz": [53, 856, 50]}, "src": "R p.17"}],
+  "fin": [{"a": "Dorsal artery of penis", "src": "A Gray"}],
+  "mineur": true,
+  "libres": 1,
+  "pli": 80,
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [51.5, 857, 58.5]}, "poids": 20, "src": "A Gray", "txt": "passe en avant de la veine fémorale, au-dessus de la crosse de la grande veine saphène"},
+    {"t": "passe", "d": 3, "par": {"xyz": [45.5, 858, 61.5]}, "poids": 20, "src": "A Gray", "txt": "passe en avant de la veine fémorale, au-dessus de la crosse de la grande veine saphène"},
+    {"t": "passe", "d": 3, "par": {"xyz": [38, 857.5, 62]}, "poids": 20, "src": "A Gray", "txt": "passe en avant de la veine fémorale, au-dessus de la crosse de la grande veine saphène"},
+    {"t": "passe", "d": 3, "par": {"xyz": [31, 851, 60]}, "poids": 20, "src": "A Gray", "txt": "passe en avant de la veine fémorale, au-dessus de la crosse de la grande veine saphène"},
+    {"t": "passe", "d": 3, "par": {"xyz": [26, 841, 56]}, "poids": 20, "src": "A Gray", "txt": "passe en avant de la veine fémorale, au-dessus de la crosse de la grande veine saphène"}
+  ]
+},
+"Superior gluteal artery": {
+  "origine": [{"a": "Posterior division of internal iliac artery", "src": "S p.521"}],
+  "fin": [{"a": ["Gluteus medius muscle", "Gluteus minimus muscle", "Gluteus maximus muscle", "Piriformis muscle"], "d": 4, "src": "A Gray"}],
+  "traverse": ["Gluteus medius muscle"],
+  "pli": 120,
+  "libres": 3,
+  "calibre": [4.6, 3.4, 2, 1],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [38.5, 922, -31]}, "poids": 20, "src": "R p.5", "txt": "sort par la grande échancrure sciatique, au-dessus du piriforme, contre l'os"},
+    {"t": "passe", "d": 3, "par": {"xyz": [46.5, 915.5, -34.8]}, "poids": 20, "src": "R p.5", "txt": "sort par la grande échancrure sciatique, au-dessus du piriforme, contre l'os"},
+    {"t": "passe", "d": 3, "par": {"xyz": [54.5, 913, -35.6]}, "poids": 20, "src": "R p.5", "txt": "sort par la grande échancrure sciatique, au-dessus du piriforme, contre l'os"},
+    {"t": "passe", "d": 3, "par": {"xyz": [60, 912.6, -38.3]}, "poids": 20, "src": "R p.5", "txt": "sort par la grande échancrure sciatique, au-dessus du piriforme, contre l'os"},
+    {"t": "passe", "d": 3, "par": {"xyz": [62.5, 913.3, -44]}, "poids": 20, "src": "R p.5", "txt": "sort par la grande échancrure sciatique, au-dessus du piriforme, contre l'os"},
+    {"t": "cote", "avec": "Piriformis muscle", "k": "sup+ant", "d": 10, "ou": {"pres": "Piriformis muscle", "d": 4}, "cos": 0.2, "min": 0.7, "src": "R p.5", "txt": "au-dessus du piriforme"},
+    {"t": "longe", "avec": ["Gluteus medius muscle", "Gluteus minimus muscle", "Gluteus maximus muscle"], "ou": {"soi": [0.55, 1]}, "d": 9, "src": "S p.624", "txt": "se ramifie entre les fessiers"}
+  ],
+  "limites": {"pli": "se réfléchit sur le bord supérieur de la grande échancrure sciatique et s'y divise : l'angle mesuré est celui de la division"}
+},
+"Superior gluteal veins": {
+  "origine": [{"a": "Internal iliac vein", "src": "R p.5"}],
+  "fin": [{"a": ["Gluteus medius muscle", "Gluteus minimus muscle", "Gluteus maximus muscle", "Piriformis muscle"], "d": 4, "src": "A Gray"}],
+  "traverse": ["Gluteus medius muscle"],
+  "pli": 120,
+  "libres": 3,
+  "calibre": [4.8, 3.6, 2, 1],
+  "libre": ["Posterior division of internal iliac artery"],
+  "regles": [
+    {"t": "passe", "d": 3, "par": {"xyz": [36, 919, -33.3]}, "poids": 20, "src": "R p.5", "txt": "sort par la grande échancrure sciatique, au-dessus du piriforme, avec l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [45, 914, -37]}, "poids": 20, "src": "R p.5", "txt": "sort par la grande échancrure sciatique, au-dessus du piriforme, avec l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [53.5, 913, -37.4]}, "poids": 20, "src": "R p.5", "txt": "sort par la grande échancrure sciatique, au-dessus du piriforme, avec l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [58.5, 912.6, -40.5]}, "poids": 20, "src": "R p.5", "txt": "sort par la grande échancrure sciatique, au-dessus du piriforme, avec l'artère"},
+    {"t": "passe", "d": 3, "par": {"xyz": [60.5, 912.8, -46]}, "poids": 20, "src": "R p.5", "txt": "sort par la grande échancrure sciatique, au-dessus du piriforme, avec l'artère"},
+    {"t": "longe", "avec": ["Gluteus medius muscle", "Gluteus minimus muscle", "Gluteus maximus muscle"], "ou": {"soi": [0.55, 1]}, "d": 9, "src": "S p.624", "txt": "se ramifie entre les fessiers"}
+  ],
+  "limites": {"pli": "se réfléchit sur le bord supérieur de la grande échancrure sciatique et s'y divise : l'angle mesuré est celui de la division"}
+}
+}

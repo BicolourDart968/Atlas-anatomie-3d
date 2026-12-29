@@ -1,0 +1,529 @@
+{
+"_": "Avant-bras et main. Sources : R p. et S p. = numéro de la page du fichier du cours (Renard, synthèse), A = anatomie classique. `libre` : nerfs dont la position est en cours de reprise ailleurs ; le vaisseau n'est pas dévié pour eux, l'audit compte quand même les contacts.",
+"(Ulnar recurrent artery)": {
+ "origine": [{"a": "Ulnar artery", "pres": {"xyz": [227, 1057, -22]}, "src": "R p.29"}, {"a": "Superior ulnar collateral artery", "src": "R p.28"}],
+ "mineur": true,
+ "calibre": 1.4,
+ "regles": [
+  {"t": "sous", "avec": "Humero-ulnar head of flexor digitorum superficialis", "k": "ant", "d": 30, "ou": {"soi": [0.25, 0.8]}, "src": "A Gray", "txt": "remonte sous le fléchisseur superficiel des doigts"},
+  {"t": "passe", "d": 2, "par": {"xyz": [221.5, 1057, -22.6]}, "poids": 20, "src": "S p.579", "txt": "entre fléchisseurs superficiel et profond, vers l'arrière de l'épicondyle médial avec le nerf ulnaire"},
+  {"t": "passe", "d": 2, "par": {"xyz": [214, 1060, -27.4]}, "poids": 20, "src": "S p.579", "txt": "entre fléchisseurs superficiel et profond, vers l'arrière de l'épicondyle médial avec le nerf ulnaire"},
+  {"t": "passe", "d": 2, "par": {"xyz": [207.5, 1063, -31.2]}, "poids": 20, "src": "S p.579", "txt": "entre fléchisseurs superficiel et profond, vers l'arrière de l'épicondyle médial avec le nerf ulnaire"},
+  {"t": "passe", "d": 2, "par": {"xyz": [201, 1066, -33]}, "poids": 20, "src": "S p.579", "txt": "entre fléchisseurs superficiel et profond, vers l'arrière de l'épicondyle médial avec le nerf ulnaire"}
+ ]
+},
+"Anterior interosseous artery": {
+ "origine": [{"a": "Common interosseous artery", "src": "R p.29"}, {"a": "Posterior interosseous artery", "pres": {"xyz": [251.8, 911.0, -4.0]}, "src": "S p.593"}],
+ "fin": [{"a": ["Palmar carpal branch of radial artery", "Pronator quadratus"], "src": "R p.29"}],
+ "calibre": [1.6, 1.5, 1.3, 1.1],
+ "regles": [
+  {"t": "cote", "avec": "Interosseous membrane of forearm", "k": "ant", "d": 4, "cos": 0.4, "ou": ["Radius", 0.25, 0.9], "src": "R p.29", "txt": "en avant de la membrane interosseuse"},
+  {"t": "entre", "avec": [["Flexor digitorum profundus"], ["Flexor pollicis longus", "Interosseous membrane of forearm", "Radius"]], "d": 9, "ou": ["Radius", 0.35, 0.6], "src": "A Gray", "txt": "entre le fléchisseur profond des doigts et le long fléchisseur du pouce", "limite": "dans le modèle, le fléchisseur profond touche la membrane interosseuse entre y 990 et y 950 : pas de place pour l'artère, qui y entre de 1 à 3 mm"},
+  {"t": "sous", "avec": "Pronator quadratus", "k": "ant", "ou": ["Radius", 0.77, 0.9], "src": "S p.593", "txt": "passe derrière le carré pronateur"},
+  {"t": "passe", "par": {"xyz": [239.1, 1021.5, -22.9]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "sur la membrane interosseuse, dans la fente entre fléchisseur profond et long fléchisseur du pouce"},
+  {"t": "passe", "par": {"xyz": [241.0, 1009.9, -20.3]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "sur la membrane interosseuse, dans la fente entre fléchisseur profond et long fléchisseur du pouce"},
+  {"t": "passe", "par": {"xyz": [241.9, 998.5, -16.8]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "sur la membrane interosseuse, dans la fente entre fléchisseur profond et long fléchisseur du pouce"},
+  {"t": "passe", "par": {"xyz": [243.9, 987.2, -13.3]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "sur la membrane interosseuse, dans la fente entre fléchisseur profond et long fléchisseur du pouce"},
+  {"t": "passe", "par": {"xyz": [247.9, 975.8, -10.3]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "sur la membrane interosseuse, dans la fente entre fléchisseur profond et long fléchisseur du pouce"},
+  {"t": "passe", "par": {"xyz": [250.1, 964.3, -7.7]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "sur la membrane interosseuse, dans la fente entre fléchisseur profond et long fléchisseur du pouce", "limite": "points vers y 964 et y 884 : l'artère y passe à 2,7 mm au plus pour 2,5 demandés, le fléchisseur profond étant collé à la membrane"},
+  {"t": "passe", "par": {"xyz": [250.6, 952.5, -5.9]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "sur la membrane interosseuse, dans la fente entre fléchisseur profond et long fléchisseur du pouce"},
+  {"t": "passe", "par": {"xyz": [250.5, 940.7, -4.1]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "sur la membrane interosseuse, dans la fente entre fléchisseur profond et long fléchisseur du pouce"},
+  {"t": "passe", "par": {"xyz": [249.9, 929.1, -1.1]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "sur la membrane interosseuse, dans la fente entre fléchisseur profond et long fléchisseur du pouce"},
+  {"t": "passe", "par": {"xyz": [249.1, 917.1, 2.3]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "sur la membrane interosseuse, dans la fente entre fléchisseur profond et long fléchisseur du pouce"},
+  {"t": "passe", "par": {"xyz": [248.8, 905.5, 5.5]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "sur la membrane interosseuse, dans la fente entre fléchisseur profond et long fléchisseur du pouce"},
+  {"t": "passe", "par": {"xyz": [249.2, 894.3, 9.6]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "sur la membrane interosseuse, dans la fente entre fléchisseur profond et long fléchisseur du pouce"},
+  {"t": "passe", "par": {"xyz": [250.4, 884.0, 15.5]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "sur la membrane interosseuse, dans la fente entre fléchisseur profond et long fléchisseur du pouce", "limite": "points vers y 964 et y 884 : l'artère y passe à 2,7 mm au plus pour 2,5 demandés, le fléchisseur profond étant collé à la membrane"},
+  {"t": "passe", "par": {"xyz": [250.7, 925.9, -2.6]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "sa branche perforante traverse la membrane et rejoint l'interosseuse postérieure"},
+  {"t": "passe", "par": {"xyz": [251.2, 918.4, -3.3]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "sa branche perforante traverse la membrane et rejoint l'interosseuse postérieure"}
+ ],
+ "depart": [
+  {"pres": [250.6, 954.7, -7.5], "par": [[236.0, 1033.0, -22.5], [238.2, 1025.3, -23.1], [239.9, 1017.5, -22.2], [241.1, 1009.7, -20.3], [241.7, 1002.0, -17.9], [242.3, 994.4, -15.6], [244.1, 986.9, -13.2], [246.7, 979.5, -11.2], [249.0, 972.0, -9.4], [250.1, 964.2, -7.7], [250.5, 956.3, -6.4], [250.6, 948.3, -5.4], [250.5, 940.3, -4.0], [250.1, 932.5, -2.1], [249.6, 924.8, 0.1], [249.1, 917.0, 2.3], [248.8, 909.2, 4.4], [248.8, 901.5, 6.8], [249.2, 894.0, 9.7], [249.9, 887.0, 13.5], [250.9, 880.6, 18.3], [252.0, 875.0, 24.0]]},
+  {"pres": [250.3, 914.1, -1.7], "par": [[250.2, 933.3, -2.3], [250.4, 930.1, -2.4], [250.6, 926.9, -2.6], [250.8, 923.7, -2.8], [251.1, 920.6, -3.1], [251.3, 917.4, -3.4], [251.6, 914.2, -3.7], [251.8, 911.0, -4.0]]}
+ ],
+ "limites": {"muscle": "dans le modèle, le fléchisseur profond touche la membrane interosseuse entre y 990 et y 950 : pas de place pour l'artère, qui y entre de 1 à 3 mm", "os": "dans le modèle, le fléchisseur profond touche la membrane interosseuse entre y 990 et y 950 : pas de place pour l'artère, qui y entre de 1 à 3 mm"}
+},
+"Common interosseous artery": {
+ "origine": [{"a": "Ulnar artery", "src": "R p.29"}],
+ "fin": [{"a": ["Anterior interosseous artery", "Posterior interosseous artery"], "src": "R p.29"}],
+ "mineur": true,
+ "calibre": 2,
+ "detache": ["Posterior interosseous artery", "Anterior interosseous artery", "Recurrent interosseous artery"],
+ "regles": [
+  {"t": "cote", "avec": "Radius", "k": "med+ant", "d": 8, "cos": 0.4, "src": "A Gray", "txt": "naît en dedans du radius, sous sa tubérosité", "limite": "tronc de 1 cm, 5 points : les un ou deux derniers, au partage en interosseuses, sont déjà derrière le bord du radius"}
+ ]
+},
+"Common palmar digital arteries": {
+ "origine": [{"a": "Superficial palmar arch", "src": "R p.32"}],
+ "mineur": true,
+ "calibre": 1.5,
+ "regles": [
+  {"t": "cote", "avec": ["Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"], "k": "ant", "d": 20, "cos": 0.2, "toutes": true, "src": "S p.603", "txt": "en avant des métacarpiens et des lombricaux"},
+  {"t": "passe", "d": 2, "par": {"xyz": [249.8, 801, 42.8]}, "poids": 20, "toutes": true, "src": "S p.603", "txt": "sous l'aponévrose palmaire, entre les tendons des quatrième et cinquième doigts"},
+  {"t": "passe", "d": 2, "par": {"xyz": [247.8, 791, 46]}, "poids": 20, "toutes": true, "src": "S p.603", "txt": "sous l'aponévrose palmaire, entre les tendons des quatrième et cinquième doigts", "limite": "à droite, juste au seuil de 2 mm"},
+  {"t": "passe", "par": {"xyz": [284.4, 810.4, 40.6]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "de l'arcade au bord radial de l'index"},
+  {"t": "passe", "par": {"xyz": [291.0, 799.8, 41.5]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "de l'arcade au bord radial de l'index"},
+  {"t": "passe", "par": {"xyz": [296.8, 788.8, 41.9]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "de l'arcade au bord radial de l'index"}
+ ],
+ "depart": [
+  {"pres": [290.7, 801.7, 42.5], "par": [[277.1, 820.4, 39.5], [280.1, 816.4, 40.0], [283.0, 812.4, 40.4], [285.8, 808.3, 40.8], [288.4, 804.1, 41.2], [291.0, 799.8, 41.5], [293.4, 795.4, 41.7], [295.7, 791.0, 41.9], [297.9, 786.5, 41.9], [300.2, 782.0, 41.8], [302.4, 777.6, 41.7]]}
+ ],
+ "limites": {"muscle": "le long palmaire du modèle contient l'aponévrose palmaire, sous laquelle passent ces artères"}
+},
+"Deep palmar arch": {
+ "origine": [{"a": "Radial artery", "src": "R p.28"}, {"a": "Superficial palmar arch", "pres": {"xyz": [255.5, 855, 28]}, "src": "S p.606"}],
+ "calibre": [2.1, 1.8, 1.6, 1.3],
+ "pli": 85,
+ "traverse": ["Opponens digiti minimi muscle of hand", "Flexor digiti minimi of hand", "Abductor digiti minimi of hand", "Oblique head of adductor pollicis", "Dorsal interossei muscles of hand"],
+ "regles": [
+  {"t": "entre", "avec": [["First metacarpal bone", "Trapezium bone"], ["Second metacarpal bone", "Trapezoid bone"]], "d": 9, "ou": {"soi": [0.06, 0.2]}, "src": "S p.606", "txt": "plonge entre les bases des deux premiers métacarpiens (chefs du premier interosseux dorsal)", "limite": "la règle lit 4 à 11 points et un ou deux la manquent, de moins de 2 mm (le premier au passage entre les métacarpiens, deux au milieu, vers x 266 à 274) ; l'arcade est bien entre os et tendons à l'image"},
+  {"t": "cote", "avec": "Flexor digitorum profundus", "k": "post", "d": 9, "cos": 0.3, "ou": {"soi": [0.35, 0.65]}, "src": "S p.600", "txt": "en arrière des tendons fléchisseurs", "limite": "la règle lit 4 à 11 points et un ou deux la manquent, de moins de 2 mm (le premier au passage entre les métacarpiens, deux au milieu, vers x 266 à 274) ; l'arcade est bien entre os et tendons à l'image"},
+  {"t": "cote", "avec": ["Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"], "k": "ant", "d": 6, "cos": 0.4, "ou": {"soi": [0.25, 0.68]}, "src": "S p.607", "txt": "en avant des bases des métacarpiens", "limite": "la règle lit 4 à 11 points et un ou deux la manquent, de moins de 2 mm (le premier au passage entre les métacarpiens, deux au milieu, vers x 266 à 274) ; l'arcade est bien entre os et tendons à l'image"},
+  {"t": "passe", "d": 2, "par": {"xyz": [288.4, 840.5, 18.6]}, "poids": 40, "ou": {"soi": [0.023, 0.123]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [288, 836.5, 23]}, "poids": 40, "ou": {"soi": [0.106, 0.206]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [284.5, 835.5, 27]}, "poids": 40, "ou": {"soi": [0.182, 0.282]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [279, 835.4, 29.6]}, "poids": 40, "ou": {"soi": [0.259, 0.359]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [273, 834.6, 30.2]}, "poids": 40, "ou": {"soi": [0.333, 0.433]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [266.5, 832, 28.8]}, "poids": 40, "ou": {"soi": [0.406, 0.506]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [260.5, 829.5, 28.2]}, "poids": 40, "ou": {"soi": [0.492, 0.592]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [255, 828.7, 29]}, "poids": 40, "ou": {"soi": [0.566, 0.666]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [250.8, 831.5, 31]}, "poids": 40, "ou": {"soi": [0.642, 0.742]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [249, 838, 32]}, "poids": 40, "ou": {"soi": [0.72, 0.82]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [249.2, 845, 33.4]}, "poids": 40, "ou": {"soi": [0.827, 0.927]}, "src": "S p.607", "txt": "sur les bases des métacarpiens, derrière les tendons, puis en dedans de l'hamulus à travers la loge hypothénar"}
+ ],
+ "limites": {"pli": "une arcade est en U : la règle demande une ligne presque droite sur 30 mm (corde sur arc 0,8), qu'aucune arcade ne tient ; la courbe elle-même est lisse", "os": "à gauche, 1 point effleure la base du deuxième métacarpien (0,2 mm), entre lequel et le premier l'arcade passe"}
+},
+"Deep venous palmar arch": {
+ "origine": [{"a": "Ulnar veins", "src": "A Gray"}, {"a": "Radial veins", "src": "A Gray"}],
+ "calibre": 1.4,
+ "pli": 85,
+ "traverse": ["Opponens digiti minimi muscle of hand", "Flexor digiti minimi of hand", "Abductor digiti minimi of hand", "Oblique head of adductor pollicis", "Dorsal interossei muscles of hand"],
+ "regles": [
+  {"t": "longe", "avec": ["Deep palmar arch", "Radial artery"], "d": 5, "min": 0.85, "src": "S p.611", "txt": "accompagne l'arcade artérielle profonde et la fin de l'artère radiale"},
+  {"t": "cote", "avec": ["Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"], "k": "ant", "d": 7, "cos": 0.3, "ou": {"soi": [0.35, 0.7]}, "src": "S p.607", "txt": "en avant des métacarpiens"},
+  {"t": "passe", "d": 2, "par": {"xyz": [274, 831.5, 30]}, "poids": 20, "src": "A Gray", "txt": "juste au-delà de l'arcade artérielle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [266.5, 828.5, 28]}, "poids": 20, "src": "A Gray", "txt": "juste au-delà de l'arcade artérielle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [260.5, 826, 27.4]}, "poids": 20, "src": "A Gray", "txt": "juste au-delà de l'arcade artérielle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [254, 825, 28.6]}, "poids": 20, "src": "A Gray", "txt": "juste au-delà de l'arcade artérielle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [248.3, 829.5, 32]}, "poids": 20, "src": "A Gray", "txt": "juste au-delà de l'arcade artérielle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [289.6, 850, 18]}, "poids": 20, "src": "A Gray", "txt": "dans la tabatière avec l'artère radiale"},
+  {"t": "passe", "d": 2, "par": {"xyz": [290, 840, 17.8]}, "poids": 20, "src": "A Gray", "txt": "dans la tabatière avec l'artère radiale"},
+  {"t": "passe", "d": 2, "par": {"xyz": [289.6, 833.5, 23.5]}, "poids": 20, "src": "A Gray", "txt": "dans la tabatière avec l'artère radiale"}
+ ],
+ "limites": {"pli": "une arcade est en U : la règle demande une ligne presque droite sur 30 mm (corde sur arc 0,8), qu'aucune arcade ne tient ; la courbe elle-même est lisse"}
+},
+"Dorsal carpal anastomosis": {
+ "origine": [{"a": "Radial artery", "src": "R p.44"}],
+ "fin": [{"a": "Dorsal carpal branch of ulnar artery", "src": "S p.595"}],
+ "mineur": true,
+ "calibre": 1.4,
+ "regles": [
+  {"t": "cote", "avec": ["Capitate bone", "Trapezoid bone", "Third metacarpal bone", "Second metacarpal bone"], "k": "post", "d": 6, "src": "S p.598", "txt": "sur la face dorsale du carpe", "limite": "règle portant sur 6 à 10 points : un ou deux points, au bout radial du vaisseau, la font échouer"},
+  {"t": "passe", "d": 2, "par": {"xyz": [281, 842.6, 12.6]}, "poids": 25, "ou": {"soi": [0.142, 0.342]}, "src": "S p.598", "txt": "arcade sur le dos du carpe"},
+  {"t": "passe", "d": 2, "par": {"xyz": [275, 840.6, 9.4]}, "poids": 25, "ou": {"soi": [0.406, 0.606]}, "src": "S p.598", "txt": "arcade sur le dos du carpe"},
+  {"t": "passe", "d": 2, "par": {"xyz": [268, 839, 8.4]}, "poids": 25, "ou": {"soi": [0.676, 0.876]}, "src": "S p.598", "txt": "arcade sur le dos du carpe"}
+ ]
+},
+"Dorsal carpal branch of ulnar artery": {
+ "origine": [{"a": "Ulnar artery", "src": "S p.595"}, {"a": "Dorsal carpal anastomosis", "src": "S p.595"}],
+ "calibre": 1.4,
+ "pli": 80,
+ "regles": [
+  {"t": "cote", "avec": ["Triquetrum bone", "Hamate bone", "Lunate bone", "Capitate bone"], "k": "med+post", "d": 8, "cos": 0, "ou": {"soi": [0.2, 0.6]}, "src": "A Gray", "txt": "contourne le bord ulnaire du carpe"},
+  {"t": "cote", "avec": ["Hamate bone", "Capitate bone", "Fourth metacarpal bone"], "k": "post", "d": 6, "ou": {"soi": [0.62, 1]}, "src": "S p.598", "txt": "sur le dos du carpe, sous les extenseurs"},
+  {"t": "sous", "avec": "Humeral head of flexor carpi ulnaris", "k": "ant", "d": 15, "ou": {"soi": [0.08, 0.25]}, "min": 0.6, "src": "A Gray", "txt": "sous le fléchisseur ulnaire du carpe", "limite": "règle portant sur 3 points : les deux premiers, à la naissance, ne sont pas encore passés sous le tendon"},
+  {"t": "passe", "d": 2, "par": {"xyz": [245.4, 861, 24]}, "poids": 25, "ou": {"soi": [0.072, 0.212]}, "src": "A Gray", "txt": "naît contre le pisiforme, passe derrière le tendon du fléchisseur ulnaire, contourne le bord ulnaire du carpe et gagne son dos"},
+  {"t": "passe", "d": 2, "par": {"xyz": [241.8, 856.5, 20.8]}, "poids": 25, "ou": {"soi": [0.201, 0.341]}, "src": "A Gray", "txt": "naît contre le pisiforme, passe derrière le tendon du fléchisseur ulnaire, contourne le bord ulnaire du carpe et gagne son dos"},
+  {"t": "passe", "d": 2, "par": {"xyz": [239.4, 851, 18]}, "poids": 25, "ou": {"soi": [0.33, 0.47]}, "src": "A Gray", "txt": "naît contre le pisiforme, passe derrière le tendon du fléchisseur ulnaire, contourne le bord ulnaire du carpe et gagne son dos"},
+  {"t": "passe", "d": 2, "par": {"xyz": [240.4, 845.5, 14.8]}, "poids": 25, "ou": {"soi": [0.455, 0.595]}, "src": "A Gray", "txt": "naît contre le pisiforme, passe derrière le tendon du fléchisseur ulnaire, contourne le bord ulnaire du carpe et gagne son dos"},
+  {"t": "passe", "d": 2, "par": {"xyz": [245.4, 841.5, 11.8]}, "poids": 25, "ou": {"soi": [0.593, 0.733]}, "src": "A Gray", "txt": "naît contre le pisiforme, passe derrière le tendon du fléchisseur ulnaire, contourne le bord ulnaire du carpe et gagne son dos"},
+  {"t": "passe", "d": 2, "par": {"xyz": [253, 839.6, 10]}, "poids": 25, "ou": {"soi": [0.75, 0.89]}, "src": "A Gray", "txt": "naît contre le pisiforme, passe derrière le tendon du fléchisseur ulnaire, contourne le bord ulnaire du carpe et gagne son dos"}
+ ],
+ "limites": {"vaisseau": "à droite, 1 point au contact du nerf ulnaire, d'où il se dégage"}
+},
+"Dorsal digital arteries of hand": {
+ "origine": [{"a": "Dorsal metacarpal arteries", "src": "R p.29"}],
+ "mineur": true,
+ "libres": 8,
+ "regles": [
+  {"t": "longe", "avec": ["Proximal phalanx of first finger of hand", "Distal phalanx of first finger of hand", "Proximal phalanx of second finger of hand", "Middle phalanx of second finger of hand", "Distal phalanx of second finger of hand", "Proximal phalanx of third finger of hand", "Middle phalanx of third finger of hand", "Distal phalanx of third finger of hand", "Proximal phalanx of fourth finger of hand", "Middle phalanx of fourth finger of hand", "Distal phalanx of fourth finger of hand", "Proximal phalanx of fifth finger of hand", "Middle phalanx of fifth finger of hand", "Distal phalanx of fifth finger of hand", "First metacarpal bone", "Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone", "Dorsal interossei muscles of hand"], "d": 8, "toutes": true, "src": "S p.607", "txt": "de chaque côté des doigts, contre les phalanges"}
+ ],
+ "limites": {"os": "2 points effleurent la phalange de l'index (0,2 mm)", "raccord": "les bouts des artères dorsale et palmaire se touchent à la pulpe sans être soudés dans le modèle"}
+},
+"Dorsal digital veins of hand": {
+ "origine": [{"a": "Dorsal venous network of hand", "src": "A Gray"}],
+ "mineur": true,
+ "libres": 9,
+ "regles": [
+  {"t": "longe", "avec": ["Proximal phalanx of first finger of hand", "Distal phalanx of first finger of hand", "Proximal phalanx of second finger of hand", "Middle phalanx of second finger of hand", "Distal phalanx of second finger of hand", "Proximal phalanx of third finger of hand", "Middle phalanx of third finger of hand", "Distal phalanx of third finger of hand", "Proximal phalanx of fourth finger of hand", "Middle phalanx of fourth finger of hand", "Distal phalanx of fourth finger of hand", "Proximal phalanx of fifth finger of hand", "Middle phalanx of fifth finger of hand", "Distal phalanx of fifth finger of hand", "First metacarpal bone", "Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone", "Dorsal interossei muscles of hand", "Trapezium bone"], "d": 9, "toutes": true, "src": "A Gray", "txt": "de chaque côté des doigts, contre les phalanges"}
+ ],
+ "limites": {"raccord": "les bouts des réseaux dorsal et palmaire se touchent à la pulpe des doigts sans être soudés dans le modèle"}
+},
+"Dorsal metacarpal arteries": {
+ "origine": [{"a": "Dorsal carpal anastomosis", "src": "R p.29"}],
+ "mineur": true,
+ "calibre": 1.3,
+ "regles": [
+  {"t": "cote", "avec": ["Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"], "k": "post", "d": 9, "cos": 0, "toutes": true, "src": "S p.611", "txt": "sur les interosseux dorsaux, en arrière des métacarpiens"},
+  {"t": "longe", "avec": ["Dorsal interossei muscles of hand", "Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"], "d": 5, "toutes": true, "src": "S p.611", "txt": "dans les espaces intermétacarpiens"},
+  {"t": "passe", "d": 2, "par": {"xyz": [262.4, 829, 10]}, "poids": 20, "toutes": true, "src": "R p.29", "txt": "naissent de l'arcade sur la rangée distale du carpe"},
+  {"t": "passe", "d": 2, "par": {"xyz": [250.6, 829, 12.6]}, "poids": 20, "toutes": true, "src": "R p.29", "txt": "naissent de l'arcade sur la rangée distale du carpe"},
+  {"t": "passe", "d": 2, "par": {"xyz": [275, 831, 10.6]}, "poids": 20, "toutes": true, "src": "R p.29", "txt": "naissent de l'arcade sur la rangée distale du carpe"}
+ ],
+ "limites": {"raccord": "la première se termine contre l'artère dorsale du pouce et de l'index, à 2,4 mm de son axe ; déclarer cette jonction détache les autres métacarpiennes (défaut d'outil décrit dans la note)"}
+},
+"Dorsal venous network of hand": {
+ "origine": [{"a": "Basilic vein", "src": "R p.42"}, {"a": "Cephalic vein", "src": "R p.42"}],
+ "mineur": true,
+ "calibre": [2.6, 2.2, 2.6],
+ "pli": 80,
+ "regles": [
+  {"t": "cote", "avec": ["Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone", "Hamate bone", "Trapezoid bone"], "k": "post", "d": 12, "cos": 0.4, "src": "S p.611", "txt": "sous la peau, en arrière des métacarpiens"},
+  {"t": "cote", "avec": ["Extensor digitorum", "Extensor indicis", "Extensor digiti minimi"], "k": "post", "d": 12, "cos": 0, "ou": {"pres": ["Extensor digitorum", "Extensor indicis", "Extensor digiti minimi"], "d": 5}, "src": "S p.611", "txt": "en arrière des tendons extenseurs, jamais en avant d'eux", "limite": "les deux bouts gagnent les bords de la main, où il n'y a plus de tendon devant eux"}
+ ],
+ "limites": {"vaisseau": "le rameau dorsal du nerf ulnaire du modèle passe dans l'épaisseur de la veine (2 points)"}
+},
+"Median cubital vein": {
+ "origine": [
+  {"a": "Basilic vein", "src": "S p.587"},
+  {"a": "Cephalic vein", "src": "S p.587"},
+  {"a": "Median antebrachial vein", "src": "S p.587"}
+ ],
+ "regles": [
+  {"t": "loin", "avec": "Antebrachial fascia", "d": 0.7, "ou": {"dela": {"xyz": [222, 1098, 0]}, "vers": "inf"}, "toutes": true, "src": "S p.587", "txt": "superficielle : en dehors du fascia antébrachial", "limite": "à droite, deux points sur 26 (y 1021 et 1016) sont à 0,6 mm du fascia au lieu de 0,7"},
+  {"t": "cote", "avec": "Brachial artery", "k": "ant", "d": 8, "ou": {"pres": "Brachial artery", "d": 5}, "toutes": true, "src": "A Gray", "txt": "croise l'artère brachiale en avant, séparée d'elle par l'expansion du biceps"},
+  {"t": "passe", "d": 1.5, "par": {"xyz": [220, 1107, -6.5]}, "poids": 20, "toutes": true, "src": "A Gray", "txt": "en avant des vaisseaux brachiaux"}
+ ],
+ "limites": {"pli": "l'angle est celui du confluent avec la veine médiane de l'avant-bras, pas un coude de la veine"}
+},
+"Palmar carpal branch of radial artery": {
+ "origine": [{"a": "Radial artery", "src": "S p.591"}, {"a": "Ulnar artery", "src": "S p.591"}],
+ "mineur": true,
+ "calibre": 1,
+ "regles": [
+  {"t": "cote", "avec": ["Pronator quadratus", "Radius"], "k": "ant", "d": 6, "cos": 0.3, "src": "S p.606", "txt": "transversal, en avant du carré pronateur et du radius"},
+  {"t": "cote", "avec": "Flexor digitorum profundus", "k": "post", "d": 9, "cos": 0.3, "ou": {"pres": "Flexor digitorum profundus", "d": 5}, "src": "A Gray", "txt": "en arrière des tendons fléchisseurs", "limite": "règle portant sur 7 points : au bout ulnaire elle rejoint l'artère, qui est en avant des tendons ; à gauche un point de plus manque l'angle, près de la radiale"},
+  {"t": "passe", "d": 2, "par": {"xyz": [256, 875, 24]}, "poids": 20, "src": "S p.606", "txt": "devant le bord distal du carré pronateur"},
+  {"t": "passe", "d": 2, "par": {"xyz": [263, 875, 24.2]}, "poids": 20, "src": "S p.606", "txt": "devant le bord distal du carré pronateur"}
+ ]
+},
+"Palmar digital veins": {
+ "origine": [{"a": "Superficial venous palmar arch", "src": "A Gray"}],
+ "mineur": true,
+ "libres": 9,
+ "regles": [
+  {"t": "longe", "avec": ["Proper palmar digital arteries", "Common palmar digital arteries", "Princeps pollicis artery", "Palmar metacarpal arteries", "Superficial palmar arch", "Dorsal digital arteries of hand"], "d": 8, "min": 0.85, "toutes": true, "src": "S p.611", "txt": "satellites des artères digitales palmaires"}
+ ],
+ "traverse": ["Abductor pollicis brevis", "Superficial head of flexor pollicis brevis", "Deep head of flexor pollicis brevis", "Opponens pollicis muscle", "Oblique head of adductor pollicis", "Transverse head of adductor pollicis", "Dorsal interossei muscles of hand"],
+ "limites": {"raccord": "les bouts des réseaux dorsal et palmaire se touchent à la pulpe des doigts sans être soudés dans le modèle", "vaisseau": "1 point au contact d'un nerf digital, son satellite"}
+},
+"Palmar metacarpal arteries": {
+ "origine": [
+  {"a": "Deep palmar arch", "src": "S p.606"},
+  {"a": "Common palmar digital arteries", "src": "S p.607"},
+  {"a": "Common palmar digital arteries", "src": "S p.607"},
+  {"a": "Common palmar digital arteries", "src": "S p.607"},
+  {"a": "Common palmar digital arteries", "src": "S p.607"}
+ ],
+ "mineur": true,
+ "calibre": 1.2,
+ "pli": 80,
+ "regles": [
+  {"t": "cote", "avec": ["Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"], "k": "ant", "d": 12, "cos": 0, "toutes": true, "src": "S p.606", "txt": "en avant des interosseux et des métacarpiens"},
+  {"t": "passe", "d": 2, "par": {"xyz": [262.8, 824, 28]}, "poids": 20, "toutes": true, "src": "S p.606", "txt": "sur la face palmaire des interosseux, jamais entre les métacarpiens"},
+  {"t": "passe", "d": 2, "par": {"xyz": [262.6, 816, 28.8]}, "poids": 20, "toutes": true, "src": "S p.606", "txt": "sur la face palmaire des interosseux, jamais entre les métacarpiens"},
+  {"t": "passe", "d": 2, "par": {"xyz": [263, 808, 30.2]}, "poids": 20, "toutes": true, "src": "S p.606", "txt": "sur la face palmaire des interosseux, jamais entre les métacarpiens"},
+  {"t": "passe", "d": 2, "par": {"xyz": [263, 801, 34]}, "poids": 20, "toutes": true, "src": "S p.606", "txt": "sur la face palmaire des interosseux, jamais entre les métacarpiens"},
+  {"t": "passe", "d": 2, "par": {"xyz": [252.3, 824, 28.6]}, "poids": 20, "toutes": true, "src": "S p.606", "txt": "même trajet dans le quatrième espace"},
+  {"t": "passe", "d": 2, "par": {"xyz": [250.3, 816, 30.5]}, "poids": 20, "toutes": true, "src": "S p.606", "txt": "même trajet dans le quatrième espace"},
+  {"t": "passe", "d": 2, "par": {"xyz": [250, 808, 33]}, "poids": 20, "toutes": true, "src": "S p.606", "txt": "même trajet dans le quatrième espace"}
+ ]
+},
+"Posterior interosseous artery": {
+ "origine": [{"a": "Common interosseous artery", "src": "R p.29"}, {"a": "Dorsal carpal branch of ulnar artery", "pres": {"xyz": [253, 837.6, 10]}, "src": "R p.29"}],
+ "calibre": [1.6, 1.4, 1.2, 1],
+ "pli": 80,
+ "traverse": ["Supinator"],
+ "regles": [
+  {"t": "cote", "avec": "Interosseous membrane of forearm", "k": "post", "d": 20, "cos": 0.4, "ou": ["Radius", 0.25, 0.93], "src": "R p.29", "txt": "en arrière de la membrane interosseuse"},
+  {"t": "entre", "avec": [["Extensor digiti minimi", "Humeral head of extensor carpi ulnaris", "Extensor digitorum"], ["Abductor pollicis longus", "Extensor pollicis longus", "Extensor pollicis brevis"]], "d": 7, "ou": ["Radius", 0.25, 0.6], "src": "A Gray", "txt": "entre le plan superficiel et le plan profond des extenseurs"},
+  {"t": "passe", "par": {"xyz": [240.8, 1021.6, -31.5]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+  {"t": "passe", "par": {"xyz": [241.8, 1008.4, -32.9]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+  {"t": "passe", "par": {"xyz": [242.4, 995.1, -30.3]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe", "limite": "un ou deux points entre les plans d'extenseurs (y 995 à 942) : l'artère y passe à 3,3 mm au plus pour 2,5 demandés"},
+  {"t": "passe", "par": {"xyz": [243.1, 981.3, -28.2]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+  {"t": "passe", "par": {"xyz": [243.1, 968.0, -26.5]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe", "limite": "un ou deux points entre les plans d'extenseurs (y 995 à 942) : l'artère y passe à 3,3 mm au plus pour 2,5 demandés"},
+  {"t": "passe", "par": {"xyz": [243.8, 954.8, -23.8]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+  {"t": "passe", "par": {"xyz": [245.5, 942.3, -19.1]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe", "limite": "un ou deux points entre les plans d'extenseurs (y 995 à 942) : l'artère y passe à 3,3 mm au plus pour 2,5 demandés"},
+  {"t": "passe", "par": {"xyz": [248.2, 929.8, -13.3]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+  {"t": "passe", "par": {"xyz": [250.8, 918.1, -7.1]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+  {"t": "passe", "par": {"xyz": [252.4, 906.0, -1.4]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+  {"t": "passe", "par": {"xyz": [253.7, 893.2, 2.5]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+  {"t": "passe", "par": {"xyz": [255.8, 880.1, 7.0]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+  {"t": "passe", "par": {"xyz": [255.7, 866.9, 9.1]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"},
+  {"t": "passe", "par": {"xyz": [255.6, 853.4, 9.1]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "entre la corde oblique et la membrane, puis entre les deux plans d'extenseurs, enfin derrière la membrane jusqu'au réseau dorsal du carpe"}
+ ],
+ "depart": [
+  {"pres": [245.0, 959.1, -11.0], "par": [[237.0, 1032.0, -24.0], [239.0, 1027.8, -27.8], [240.5, 1022.9, -30.9], [241.4, 1017.3, -32.7], [241.7, 1011.3, -33.1], [241.9, 1005.3, -32.4], [242.1, 999.5, -31.2], [242.5, 993.6, -30.0], [242.8, 987.7, -29.1], [243.1, 981.7, -28.3], [243.1, 975.7, -27.5], [243.1, 969.8, -26.8], [243.2, 963.9, -25.8], [243.5, 958.0, -24.6], [244.1, 952.2, -23.0], [244.8, 946.6, -20.9], [245.7, 941.1, -18.6], [246.8, 935.8, -16.2], [248.1, 930.5, -13.7], [249.3, 925.2, -11.0], [250.4, 920.0, -8.2], [251.4, 914.8, -5.3], [252.1, 909.4, -2.8], [252.5, 903.8, -0.7], [253.0, 898.1, 1.1], [253.8, 892.4, 2.7], [254.8, 886.7, 4.5], [255.7, 881.2, 6.6], [256.0, 875.4, 8.4], [255.8, 869.5, 9.1], [255.5, 863.5, 9.1], [255.5, 857.5, 9.0], [255.6, 851.5, 9.2], [255.1, 845.5, 9.3], [253.0, 839.9, 8.8]]}
+ ],
+ "limites": {"vaisseau": "1 point au contact du nerf qu'elle accompagne"}
+},
+"Princeps pollicis artery": {
+ "origine": [{"a": "Deep palmar arch", "src": "S p.606"}, {"a": "Proper palmar digital arteries", "pres": {"xyz": [322.8, 800.8, 62.5]}, "src": "A Gray"}],
+ "mineur": true,
+ "calibre": [1.9, 1.6, 1.3],
+ "traverse": ["Oblique head of adductor pollicis", "Dorsal interossei muscles of hand"],
+ "regles": [
+  {"t": "cote", "avec": ["First metacarpal bone", "Proximal phalanx of first finger of hand"], "k": "med", "d": 12, "cos": 0, "src": "A Gray", "txt": "le long du bord ulnaire du premier métacarpien"},
+  {"t": "longe", "avec": ["Oblique head of adductor pollicis", "Transverse head of adductor pollicis"], "d": 6, "ou": {"soi": [0.1, 0.6]}, "src": "A Gray", "txt": "contre l'adducteur du pouce"},
+  {"t": "passe", "par": {"xyz": [290.8, 831.2, 28.5]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "le long du premier métacarpien jusqu'à la base de la première phalange, où elle se divise"},
+  {"t": "passe", "par": {"xyz": [296.1, 824.9, 34.2]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "le long du premier métacarpien jusqu'à la base de la première phalange, où elle se divise"},
+  {"t": "passe", "par": {"xyz": [301.4, 817.9, 39.0]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "le long du premier métacarpien jusqu'à la base de la première phalange, où elle se divise"},
+  {"t": "passe", "par": {"xyz": [305.9, 810.3, 43.8]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "le long du premier métacarpien jusqu'à la base de la première phalange, où elle se divise"},
+  {"t": "passe", "par": {"xyz": [313.7, 801.9, 53.2]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "rameau du bord radial, en avant de la base de la phalange"},
+  {"t": "passe", "par": {"xyz": [318.3, 801.3, 57.8]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "rameau du bord radial, en avant de la base de la phalange", "limite": "le rameau passe à 2,8 mm au plus pour 2,5 demandés"}
+ ],
+ "depart": [
+  {"pres": [298.4, 823.6, 33.2], "par": [[286.7, 836.8, 22.0], [288.7, 833.9, 25.5], [291.0, 831.0, 28.7], [293.5, 827.9, 31.7], [296.2, 824.7, 34.3], [298.9, 821.3, 36.8], [301.5, 817.7, 39.1], [303.9, 814.0, 41.5], [305.9, 810.2, 43.9], [307.8, 806.4, 46.4], [309.5, 802.5, 49.0]]},
+  {"pres": [317.8, 800.6, 55.2], "par": [[309.5, 802.5, 49.0], [312.2, 802.1, 51.7], [314.9, 801.7, 54.4], [317.5, 801.4, 57.0], [320.2, 801.1, 59.8], [322.8, 800.8, 62.5]]}
+ ]
+},
+"Proper palmar digital arteries": {
+ "origine": [
+  {"a": "Princeps pollicis artery", "pres": {"xyz": [309.5, 802.5, 49.0]}, "src": "A Gray"},
+  {"a": "Radial artery", "pres": {"xyz": [280.4, 861.9, 21.3]}, "src": "A Gray"},
+  {"a": "Common palmar digital arteries", "pres": {"xyz": [302.4, 777.5, 42.0]}, "src": "A Gray"}
+ ],
+ "mineur": true,
+ "libres": 10,
+ "regles": [
+  {"t": "cote", "avec": ["Proximal phalanx of first finger of hand", "Distal phalanx of first finger of hand", "Proximal phalanx of second finger of hand", "Middle phalanx of second finger of hand", "Distal phalanx of second finger of hand", "Proximal phalanx of third finger of hand", "Middle phalanx of third finger of hand", "Distal phalanx of third finger of hand", "Proximal phalanx of fourth finger of hand", "Middle phalanx of fourth finger of hand", "Distal phalanx of fourth finger of hand", "Proximal phalanx of fifth finger of hand", "Middle phalanx of fifth finger of hand", "Distal phalanx of fifth finger of hand", "Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"], "k": "ant+sup", "d": 16, "cos": 0, "toutes": true, "src": "S p.607", "txt": "sur les côtés des doigts, du côté palmaire des phalanges", "ou": {"dela": {"xyz": [280, 824, 45]}, "vers": "inf"}},
+  {"t": "longe", "avec": ["Proximal phalanx of first finger of hand", "Distal phalanx of first finger of hand", "Proximal phalanx of second finger of hand", "Middle phalanx of second finger of hand", "Distal phalanx of second finger of hand", "Proximal phalanx of third finger of hand", "Middle phalanx of third finger of hand", "Distal phalanx of third finger of hand", "Proximal phalanx of fourth finger of hand", "Middle phalanx of fourth finger of hand", "Distal phalanx of fourth finger of hand", "Proximal phalanx of fifth finger of hand", "Middle phalanx of fifth finger of hand", "Distal phalanx of fifth finger of hand"], "d": 9, "ou": {"pres": ["Proximal phalanx of first finger of hand", "Distal phalanx of first finger of hand", "Proximal phalanx of second finger of hand", "Middle phalanx of second finger of hand", "Distal phalanx of second finger of hand", "Proximal phalanx of third finger of hand", "Middle phalanx of third finger of hand", "Distal phalanx of third finger of hand", "Proximal phalanx of fourth finger of hand", "Middle phalanx of fourth finger of hand", "Distal phalanx of fourth finger of hand", "Proximal phalanx of fifth finger of hand", "Middle phalanx of fifth finger of hand", "Distal phalanx of fifth finger of hand"], "d": 9}, "toutes": true, "src": "S p.606", "txt": "le long des phalanges, jusqu'à la pulpe"},
+  {"t": "passe", "par": {"xyz": [315.1, 792.9, 56.6]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "artère du bord ulnaire du pouce, au-delà de la division de l'artère principale"},
+  {"t": "passe", "par": {"xyz": [321.0, 783.0, 63.7]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "artère du bord ulnaire du pouce, au-delà de la division de l'artère principale"},
+  {"t": "passe", "par": {"xyz": [288.0, 854.7, 26.1]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "artère du bord radial du pouce, le long du premier métacarpien"},
+  {"t": "passe", "par": {"xyz": [295.4, 847.6, 31.3]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "artère du bord radial du pouce, le long du premier métacarpien"},
+  {"t": "passe", "par": {"xyz": [302.3, 840.5, 37.1]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "artère du bord radial du pouce, le long du premier métacarpien"},
+  {"t": "passe", "par": {"xyz": [308.8, 832.8, 43.5]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "artère du bord radial du pouce, le long du premier métacarpien"},
+  {"t": "passe", "par": {"xyz": [314.0, 824.8, 49.8]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "artère du bord radial du pouce, le long du premier métacarpien"},
+  {"t": "passe", "par": {"xyz": [318.2, 815.9, 55.7]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "artère du bord radial du pouce, le long du premier métacarpien"},
+  {"t": "passe", "par": {"xyz": [321.8, 805.9, 61.4]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "artère du bord radial du pouce, le long du premier métacarpien"},
+  {"t": "passe", "par": {"xyz": [324.9, 796.0, 66.3]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "artère du bord radial du pouce, le long du premier métacarpien"},
+  {"t": "passe", "par": {"xyz": [328.2, 786.0, 70.9]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "artère du bord radial du pouce, le long du premier métacarpien"},
+  {"t": "passe", "par": {"xyz": [308.5, 759.6, 46.3]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "artère du bord radial de l'index"},
+  {"t": "passe", "par": {"xyz": [313.6, 743.2, 55.3]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "artère du bord radial de l'index"},
+  {"t": "passe", "par": {"xyz": [317.8, 729.7, 68.5]}, "d": 2.5, "poids": 30, "toutes": true, "src": "A Gray", "txt": "artère du bord radial de l'index"}
+ ],
+ "traverse": ["Abductor pollicis brevis", "Superficial head of flexor pollicis brevis", "Deep head of flexor pollicis brevis", "Opponens pollicis muscle", "Oblique head of adductor pollicis", "Transverse head of adductor pollicis", "Dorsal interossei muscles of hand", "Palmar aponeurosis", "Dorsal fascia of hand"],
+ "depart": [
+  {"pres": [309.2, 802.6, 48.4], "par": [[309.5, 802.5, 49.0], [311.2, 799.6, 51.3], [312.8, 796.7, 53.6], [314.5, 793.8, 55.9], [316.3, 790.9, 58.1], [318.0, 788.0, 60.2], [319.8, 785.0, 62.3], [321.6, 782.0, 64.4], [323.4, 779.0, 66.5], [325.2, 776.0, 68.5], [327.0, 773.0, 70.5]]},
+  {"pres": [315.0, 826.5, 49.7], "par": [[280.4, 861.9, 21.3], [283.8, 858.7, 23.4], [287.1, 855.6, 25.5], [290.4, 852.4, 27.7], [293.6, 849.3, 30.0], [296.8, 846.2, 32.4], [299.9, 843.1, 34.9], [302.9, 840.0, 37.6], [305.7, 836.7, 40.3], [308.4, 833.4, 43.0], [310.8, 830.0, 45.8], [313.1, 826.4, 48.6], [315.1, 822.7, 51.3], [317.0, 818.8, 53.9], [318.7, 814.7, 56.4], [320.2, 810.6, 58.9], [321.7, 806.3, 61.2], [323.0, 802.0, 63.4], [324.4, 797.6, 65.5], [325.8, 793.2, 67.6], [327.3, 788.8, 69.6], [328.8, 784.4, 71.6], [330.3, 780.0, 73.6], [331.9, 775.6, 75.5]]},
+  {"pres": [313.8, 742.8, 55.0], "par": [[302.4, 777.5, 42.0], [304.0, 773.0, 42.8], [305.5, 768.4, 43.8], [307.0, 763.9, 44.9], [308.5, 759.5, 46.4], [309.9, 755.1, 48.1], [311.2, 750.9, 50.2], [312.5, 746.9, 52.7], [313.7, 743.0, 55.4], [314.8, 739.4, 58.5], [315.9, 735.9, 61.7], [316.9, 732.6, 65.2], [317.9, 729.4, 68.8], [318.8, 726.4, 72.5], [319.7, 723.4, 76.3], [320.5, 720.6, 80.2], [321.4, 717.7, 84.1]]}
+ ],
+ "limites": {"raccord": "les bouts des réseaux dorsal et palmaire se touchent à la pulpe des doigts sans être soudés dans le modèle"}
+},
+"Radial artery": {
+ "origine": [{"a": "Brachial artery", "src": "R p.28"}],
+ "fin": [{"a": "Deep palmar arch", "src": "R p.28"}],
+ "calibre": [3.4, 2.8, 2.5, 2.2],
+ "regles": [
+  {"t": "cote", "avec": "Brachioradialis muscle", "k": "med+ant", "d": 9, "cos": 0.3, "ou": ["Radius", 0.1, 0.55], "src": "R p.28", "txt": "médiale au brachio-radial, dans le sillon entre lui et le plan antérieur"},
+  {"t": "cote", "avec": "Superficial head of pronator teres", "k": "ant", "d": 8, "ou": ["Radius", 0.05, 0.3], "src": "R p.28", "txt": "passe en avant du rond pronateur"},
+  {"t": "cote", "avec": "Flexor carpi radialis", "k": "lat", "d": 16, "ou": ["Radius", 0.45, 0.92], "src": "S p.589", "txt": "en dehors du fléchisseur radial du carpe jusqu'au poignet (gouttière du pouls)"},
+  {"t": "cote", "avec": "Radius", "k": "ant", "d": 20, "ou": ["Radius", 0.2, 0.9], "src": "S p.581", "txt": "en avant du radius dans l'avant-bras"},
+  {"t": "cote", "avec": ["Abductor pollicis longus", "Extensor pollicis brevis"], "k": "med", "d": 8, "cos": 0.3, "ou": {"niv": "Scaphoid bone"}, "src": "S p.598", "txt": "médiale au tendon du long abducteur du pouce, qui la croise : fond de la tabatière", "limite": "règle portant sur 6 à 10 points : un ou deux points, au bout radial du vaisseau, la font échouer"},
+  {"t": "longe", "avec": ["Scaphoid bone", "Trapezium bone"], "d": 6, "ou": {"niv": "Scaphoid bone"}, "src": "R p.44", "txt": "sur le scaphoïde et le trapèze, dans la tabatière anatomique"},
+  {"t": "passe", "d": 4, "par": {"xyz": [286, 846, 16]}, "src": "S p.606", "txt": "gagne la face dorsale à la base du premier espace"},
+  {"t": "passe", "d": 3, "par": {"xyz": [228, 1080, -4.5]}, "poids": 20, "src": "R p.28", "txt": "sillon entre rond pronateur et brachio-radial, sous le bord médial de ce muscle"},
+  {"t": "passe", "d": 3, "par": {"xyz": [231.5, 1072, -2.8]}, "poids": 20, "src": "R p.28", "txt": "sillon entre rond pronateur et brachio-radial, sous le bord médial de ce muscle"},
+  {"t": "passe", "d": 3, "par": {"xyz": [236.5, 1060, -0.2]}, "poids": 20, "src": "R p.28", "txt": "sillon entre rond pronateur et brachio-radial, sous le bord médial de ce muscle"},
+  {"t": "passe", "d": 3, "par": {"xyz": [242.5, 1042, 2.6]}, "poids": 20, "src": "R p.28", "txt": "sillon entre rond pronateur et brachio-radial, sous le bord médial de ce muscle"},
+  {"t": "passe", "d": 3, "par": {"xyz": [247, 1030, 2.4]}, "poids": 20, "src": "R p.28", "txt": "sillon entre rond pronateur et brachio-radial, sous le bord médial de ce muscle"},
+  {"t": "passe", "d": 3, "par": {"xyz": [252.5, 1010, 2.5]}, "poids": 20, "src": "R p.28", "txt": "sillon entre rond pronateur et brachio-radial, sous le bord médial de ce muscle"},
+  {"t": "passe", "d": 3, "par": {"xyz": [255.5, 1000, 2.4]}, "poids": 20, "src": "R p.28", "txt": "sillon entre rond pronateur et brachio-radial, sous le bord médial de ce muscle"},
+  {"t": "passe", "d": 3, "par": {"xyz": [258, 985, 4.8]}, "poids": 20, "src": "R p.28", "txt": "sillon entre rond pronateur et brachio-radial, sous le bord médial de ce muscle"},
+  {"t": "passe", "d": 3, "par": {"xyz": [260.7, 960, 7.5]}, "poids": 20, "src": "A Gray", "txt": "sur le fléchisseur superficiel des doigts puis le long fléchisseur du pouce"},
+  {"t": "passe", "d": 3, "par": {"xyz": [263, 945, 10]}, "poids": 20, "src": "A Gray", "txt": "sur le fléchisseur superficiel des doigts puis le long fléchisseur du pouce"},
+  {"t": "passe", "d": 3, "par": {"xyz": [264, 930, 12]}, "poids": 20, "src": "A Gray", "txt": "sur le fléchisseur superficiel des doigts puis le long fléchisseur du pouce"}
+ ]
+},
+"Radial recurrent artery": {
+ "origine": [{"a": "Radial artery", "src": "R p.28"}, {"a": "Radial collateral artery", "src": "R p.28"}],
+ "mineur": true,
+ "calibre": 1.7,
+ "regles": [
+  {"t": "cote", "avec": "Brachioradialis muscle", "k": "med+post", "d": 9, "cos": 0.3, "src": "S p.586", "txt": "remonte en dedans et en arrière du brachio-radial", "limite": "le vaisseau remonte à travers le pli du coude jusqu'à la collatérale radiale : ses deux premiers points quittent l'artère radiale et ses deux derniers rejoignent la collatérale, sur 10 en tout"},
+  {"t": "cote", "avec": ["Radius", "Supinator"], "k": "ant", "d": 16, "cos": 0.2, "src": "A Gray", "txt": "en avant de la tête du radius et du supinateur", "limite": "le vaisseau remonte à travers le pli du coude jusqu'à la collatérale radiale : ses deux premiers points quittent l'artère radiale et ses deux derniers rejoignent la collatérale, sur 10 en tout"}
+ ]
+},
+"Radial veins": {
+ "origine": [{"a": "Brachial veins", "pres": {"xyz": [232, 1085, -9.5]}, "src": "A Gray"}, {"a": "Dorsal digital veins of hand", "src": "A Gray"}],
+ "calibre": [3, 2.4, 2, 1.6],
+ "detache": ["Ulnar veins"],
+ "regles": [
+  {"t": "longe", "avec": "Radial artery", "d": 3.5, "ou": ["Radius", 0.04, 1], "src": "S p.586", "txt": "satellite de l'artère radiale"},
+  {"t": "loin", "avec": "Radial artery", "d": 0, "ou": ["Radius", 0.04, 0.93], "src": "A Gray", "txt": "accolée à l'artère sans s'y confondre"},
+  {"t": "cote", "avec": "Radius", "k": "ant", "d": 20, "cos": 0.4, "ou": ["Radius", 0.15, 0.9], "src": "S p.596", "txt": "en avant du radius"},
+  {"t": "passe", "par": {"xyz": [235.2, 1071.4, -1.4]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+  {"t": "passe", "par": {"xyz": [239.9, 1054.8, 2.5]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+  {"t": "passe", "par": {"xyz": [246.8, 1038.4, 0.7]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+  {"t": "passe", "par": {"xyz": [251.2, 1021.0, 0.3]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+  {"t": "passe", "par": {"xyz": [256.0, 1003.1, 0.5]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+  {"t": "passe", "par": {"xyz": [259.8, 985.6, 2.0]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+  {"t": "passe", "par": {"xyz": [262.2, 967.9, 3.8]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+  {"t": "passe", "par": {"xyz": [263.8, 950.1, 6.2]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+  {"t": "passe", "par": {"xyz": [265.8, 931.9, 9.1]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+  {"t": "passe", "par": {"xyz": [267.5, 914.3, 12.1]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon", "limite": "2,7 mm au plus pour 2,5 demandés"},
+  {"t": "passe", "par": {"xyz": [268.8, 896.7, 15.8]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"},
+  {"t": "passe", "par": {"xyz": [271.9, 879.9, 21.1]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère, dans le même sillon"}
+ ],
+ "depart": [
+  {"pres": [263.0, 971.7, 2.4], "par": [[231.0, 1086.0, -11.0], [232.9, 1079.6, -6.5], [234.8, 1072.9, -2.3], [236.8, 1065.8, 1.1], [238.9, 1058.1, 2.6], [241.4, 1050.5, 1.5], [244.7, 1043.2, 0.5], [247.6, 1035.7, 0.9], [249.6, 1027.8, 0.7], [251.5, 1019.9, 0.2], [253.6, 1012.1, 0.2], [255.7, 1004.2, 0.5], [257.6, 996.4, 1.0], [259.3, 988.5, 1.7], [260.6, 980.5, 2.5], [261.7, 972.5, 3.3], [262.6, 964.5, 4.2], [263.3, 956.5, 5.2], [264.0, 948.5, 6.4], [264.8, 940.5, 7.7], [265.7, 932.5, 9.0], [266.6, 924.6, 10.3], [267.3, 916.6, 11.7], [267.9, 908.6, 13.2], [268.5, 900.7, 14.9], [269.2, 892.9, 16.8], [270.4, 885.2, 19.1], [272.7, 878.0, 22.0], [276.4, 871.6, 25.4], [281.0, 866.0, 29.0]]}
+ ]
+},
+"Recurrent interosseous artery": {
+ "origine": [{"a": "Posterior interosseous artery", "pres": {"xyz": [241.0, 1020.2, -32.0]}, "src": "R p.29"}, {"a": "Middle collateral artery", "src": "R p.28"}],
+ "calibre": 1.6,
+ "traverse": ["Supinator"],
+ "pli": 80,
+ "detache": ["Common interosseous artery", "Anterior interosseous artery", "Ulnar artery"],
+ "regles": [
+  {"t": "cote", "avec": "Supinator", "k": "post", "d": 16, "cos": 0.3, "ou": ["Radius", 0.02, 0.2], "src": "A Gray", "txt": "en arrière du supinateur, dans la loge postérieure"},
+  {"t": "sous", "avec": "Anconeus muscle", "k": "post", "d": 16, "ou": {"dela": {"xyz": [232, 1072, -49]}, "vers": "sup"}, "src": "R p.29", "txt": "passe sous l'anconé", "limite": "le bout haut dépasse le bord de l'anconé pour rejoindre la collatérale moyenne"},
+  {"t": "passe", "par": {"xyz": [239.2, 1033.5, -37.2]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "remonte entre le supinateur et l'anconé"},
+  {"t": "passe", "par": {"xyz": [237.5, 1047.2, -41.6]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "remonte entre le supinateur et l'anconé"},
+  {"t": "passe", "par": {"xyz": [236.7, 1061.5, -46.0]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "remonte entre le supinateur et l'anconé"},
+  {"t": "passe", "par": {"xyz": [236.8, 1075.6, -49.2]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "remonte entre le supinateur et l'anconé"},
+  {"t": "passe", "par": {"xyz": [235.8, 1090.5, -50.5]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "remonte entre le supinateur et l'anconé"},
+  {"t": "passe", "par": {"xyz": [234.6, 1104.9, -50.7]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "remonte entre le supinateur et l'anconé"}
+ ],
+ "depart": [
+  {"pres": [239.5, 1066.0, -47.9], "par": [[241.0, 1020.2, -32.0], [240.3, 1025.7, -34.4], [239.5, 1031.3, -36.5], [238.7, 1037.0, -38.4], [238.0, 1042.7, -40.2], [237.4, 1048.5, -42.0], [237.0, 1054.2, -43.8], [236.8, 1060.0, -45.6], [236.8, 1065.8, -47.2], [236.8, 1071.7, -48.5], [236.8, 1077.7, -49.5], [236.4, 1083.7, -50.2], [235.9, 1089.7, -50.5], [235.4, 1095.7, -50.6], [234.9, 1101.7, -50.6], [234.3, 1107.7, -51.0], [233.2, 1113.4, -52.7], [231.5, 1118.2, -56.0]]}
+ ],
+ "limites": {"os": "1 point effleure l'épicondyle (0,3 mm), au raccord avec la collatérale moyenne", "vaisseau": "elle croise le nerf interosseux postérieur à sa naissance"}
+},
+"Superficial palmar arch": {
+ "origine": [{"a": "Ulnar artery", "src": "R p.32"}, {"a": "Radial artery", "src": "S p.591"}],
+ "calibre": [2.2, 2, 1.7, 1.4],
+ "pli": 80,
+ "traverse": ["Abductor pollicis brevis", "Superficial head of flexor pollicis brevis", "Deep head of flexor pollicis brevis", "Opponens pollicis muscle"],
+ "regles": [
+  {"t": "cote", "avec": ["Humero-ulnar head of flexor digitorum superficialis", "Flexor digitorum profundus"], "k": "ant", "d": 9, "cos": 0.3, "ou": {"dela": {"xyz": [260, 826, 38]}, "vers": "inf"}, "src": "S p.600", "txt": "en avant des tendons fléchisseurs"},
+  {"t": "sous", "avec": ["Palmaris longus muscle", "Palmar aponeurosis"], "k": "ant", "d": 14, "ou": {"dela": {"xyz": [260, 832, 38]}, "vers": "inf"}, "src": "S p.603", "txt": "sous l'aponévrose palmaire moyenne"},
+  {"t": "cote", "avec": ["Second metacarpal bone", "Third metacarpal bone", "Fourth metacarpal bone", "Fifth metacarpal bone"], "k": "ant", "d": 22, "cos": 0.4, "ou": {"dela": {"xyz": [260, 832, 38]}, "vers": "inf"}, "src": "S p.607", "txt": "en avant des métacarpiens"},
+  {"t": "cote", "avec": ["Hamate bone", "Pisiform bone"], "k": "lat+ant", "d": 9, "cos": 0.3, "ou": {"soi": [0, 0.2]}, "src": "S p.590", "txt": "en avant de l'hamatum et latérale au pisiforme, à la sortie du canal ulnaire", "limite": "les deux ou trois premiers points, à l'entrée du canal (y 864 à 859), sont encore au-dessus de l'hamatum, à hauteur du pisiforme"},
+  {"t": "passe", "d": 2, "par": {"xyz": [248.6, 857, 33]}, "poids": 25, "ou": {"soi": [0.025, 0.095]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [249.6, 850, 35]}, "poids": 25, "ou": {"soi": [0.075, 0.145]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [250.6, 843, 36.8]}, "poids": 25, "ou": {"soi": [0.125, 0.195]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [251.4, 836, 38.6]}, "poids": 25, "ou": {"soi": [0.174, 0.244]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [251.2, 827, 39]}, "poids": 25, "ou": {"soi": [0.235, 0.305]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [251.8, 818, 39]}, "poids": 25, "ou": {"soi": [0.297, 0.367]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [255, 811, 39]}, "poids": 25, "ou": {"soi": [0.349, 0.419]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [260.5, 807.8, 39]}, "poids": 25, "ou": {"soi": [0.392, 0.462]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [267, 807.6, 39.2]}, "poids": 25, "ou": {"soi": [0.437, 0.507]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [273, 810.5, 39.2]}, "poids": 25, "ou": {"soi": [0.482, 0.552]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [276.4, 816, 39.2]}, "poids": 25, "ou": {"soi": [0.526, 0.596]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [276.6, 823, 39]}, "poids": 25, "ou": {"soi": [0.574, 0.644]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [275, 830, 38.6]}, "poids": 25, "ou": {"soi": [0.623, 0.693]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [273.8, 836, 38]}, "poids": 25, "ou": {"soi": [0.665, 0.735]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [273.6, 843, 37.8]}, "poids": 25, "ou": {"soi": [0.712, 0.782]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [274.6, 850, 37.2]}, "poids": 25, "ou": {"soi": [0.76, 0.83]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [275.8, 858, 33.8]}, "poids": 25, "ou": {"soi": [0.82, 0.89]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"},
+  {"t": "passe", "d": 2, "par": {"xyz": [276.6, 866, 29]}, "poids": 25, "ou": {"soi": [0.884, 0.954]}, "src": "S p.603", "txt": "sort du canal ulnaire, arcade convexe vers les doigts sous l'aponévrose, puis rameau palmaire superficiel de la radiale à travers le thénar"}
+ ],
+ "limites": {"pli": "une arcade est en U : la règle demande une ligne presque droite sur 30 mm (corde sur arc 0,8), qu'aucune arcade ne tient ; la courbe elle-même est lisse"}
+},
+"Superficial venous palmar arch": {
+ "origine": [{"a": "Median antebrachial vein", "pres": {"xyz": [270.5, 871, 30]}, "src": "A Gray"}, {"a": "Median antebrachial vein", "pres": {"xyz": [256.5, 869, 31]}, "src": "A Gray"}],
+ "calibre": 1.7,
+ "pli": 80,
+ "traverse": ["Superficial head of flexor pollicis brevis", "Deep head of flexor pollicis brevis"],
+ "regles": [
+  {"t": "longe", "avec": "Superficial palmar arch", "d": 5, "min": 0.8, "src": "S p.611", "txt": "accompagne l'arcade artérielle superficielle"},
+  {"t": "cote", "avec": ["Humero-ulnar head of flexor digitorum superficialis", "Flexor digitorum profundus"], "k": "ant", "d": 9, "cos": 0.3, "ou": {"dela": {"xyz": [260, 826, 38]}, "vers": "inf"}, "src": "S p.600", "txt": "en avant des tendons fléchisseurs"},
+  {"t": "sous", "avec": ["Palmaris longus muscle", "Palmar aponeurosis"], "k": "ant", "d": 14, "ou": {"dela": {"xyz": [260, 826, 38]}, "vers": "inf"}, "src": "A Gray", "txt": "sous l'aponévrose palmaire"},
+  {"t": "passe", "d": 2, "par": {"xyz": [271.6, 858, 35.8]}, "poids": 25, "ou": {"soi": [0.075, 0.145]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [269.8, 851, 38]}, "poids": 25, "ou": {"soi": [0.133, 0.203]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [269.4, 845, 37.6]}, "poids": 25, "ou": {"soi": [0.179, 0.249]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [270, 838, 37.2]}, "poids": 25, "ou": {"soi": [0.233, 0.303]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [271.6, 830, 38.2]}, "poids": 25, "ou": {"soi": [0.297, 0.367]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [272.8, 822, 38.6]}, "poids": 25, "ou": {"soi": [0.359, 0.429]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [270.6, 815, 38.8]}, "poids": 25, "ou": {"soi": [0.415, 0.485]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [265.5, 812, 38.8]}, "poids": 25, "ou": {"soi": [0.461, 0.531]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [260, 812.6, 38.8]}, "poids": 25, "ou": {"soi": [0.504, 0.574]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [256.4, 816.5, 38.6]}, "poids": 25, "ou": {"soi": [0.544, 0.614]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [255.2, 823, 37.9]}, "poids": 25, "ou": {"soi": [0.596, 0.666]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [255.2, 831, 37.4]}, "poids": 25, "ou": {"soi": [0.657, 0.727]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle", "limite": "à droite, 0,2 mm au-delà du seuil"},
+  {"t": "passe", "d": 2, "par": {"xyz": [254.8, 838, 37.2]}, "poids": 25, "ou": {"soi": [0.711, 0.781]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [253.4, 845, 38]}, "poids": 25, "ou": {"soi": [0.766, 0.836]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [252.6, 851, 36.8]}, "poids": 25, "ou": {"soi": [0.814, 0.884]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"},
+  {"t": "passe", "d": 2, "par": {"xyz": [252.6, 859, 34.8]}, "poids": 25, "ou": {"soi": [0.877, 0.947]}, "src": "A Gray", "txt": "accompagne l'arcade artérielle superficielle, juste en dedans d'elle"}
+ ],
+ "limites": {"pli": "une arcade est en U : la règle demande une ligne presque droite sur 30 mm (corde sur arc 0,8), qu'aucune arcade ne tient ; la courbe elle-même est lisse", "muscle": "à droite, elle entre dans deux tendons superficiels en 2 points, de 1,9 mm au plus", "vaisseau": "un rameau du nerf médian du modèle passe contre elle (1 ou 2 points)"}
+},
+"Ulnar artery": {
+ "origine": [{"a": "Brachial artery", "src": "R p.29"}],
+ "fin": [{"a": "Superficial palmar arch", "src": "R p.32"}],
+ "calibre": [3.8, 3.2, 2.9, 2.6],
+ "regles": [
+  {"t": "sous", "avec": ["Superficial head of pronator teres", "Deep head of pronator teres"], "k": "ant", "ou": {"niv": "Quadrate ligament", "m": -6}, "src": "R p.29", "txt": "passe sous le rond pronateur"},
+  {"t": "sous", "avec": ["Humero-ulnar head of flexor digitorum superficialis", "Radial head of flexor digitorum superficialis"], "k": "ant", "ou": ["Ulna", 0.3, 0.5], "src": "S p.589", "txt": "passe sous l'arcade du fléchisseur superficiel des doigts", "limite": "deux ou trois points sur 16 sont aux deux bords de l'arcade, et non sous elle (y 1032 et 1003)"},
+  {"t": "sur", "avec": "Flexor digitorum profundus", "k": "ant", "ou": ["Ulna", 0.35, 0.5], "src": "R p.29", "txt": "sur le fléchisseur profond des doigts"},
+  {"t": "cote", "avec": "Humeral head of flexor carpi ulnaris", "k": "lat", "d": 9, "cos": 0.3, "ou": ["Ulna", 0.52, 0.97], "src": "R p.29", "txt": "latérale au fléchisseur ulnaire du carpe jusqu'au poignet"},
+  {"t": "cote", "avec": "Pronator quadratus", "k": "ant", "d": 6, "cos": 0.4, "ou": ["Ulna", 0.76, 0.92], "src": "S p.591", "txt": "devant le carré pronateur"},
+  {"t": "cote", "avec": "Pisiform bone", "k": "lat", "d": 8, "cos": 0.3, "ou": {"dela": {"xyz": [248, 858, 33]}, "vers": "inf"}, "src": "R p.29", "txt": "latérale au pisiforme : canal ulnaire (Guyon)", "limite": "l'artère du modèle s'arrête à l'entrée du canal ; c'est le début de Superficial palmar arch qui le traverse, et sa fiche le contrôle"},
+  {"t": "sous", "avec": "Flexor retinaculum of wrist", "k": "ant", "d": 14, "ou": {"dela": {"xyz": [247, 868, 30]}, "vers": "inf"}, "src": "S p.590", "txt": "sous le ligament carpien palmaire, plafond du canal ulnaire"},
+  {"t": "cote", "avec": ["Flexor digitorum profundus", "Humero-ulnar head of flexor digitorum superficialis"], "k": "med", "d": 8, "cos": 0.3, "ou": {"dela": {"xyz": [247, 872, 30]}, "vers": "inf"}, "src": "S p.590", "txt": "médiale aux tendons fléchisseurs : hors du canal carpien"},
+  {"t": "passe", "par": {"xyz": [226.5, 1080.1, -15.7]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+  {"t": "passe", "par": {"xyz": [227.3, 1067.3, -20.9]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+  {"t": "passe", "par": {"xyz": [228.6, 1053.1, -18.8]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+  {"t": "passe", "par": {"xyz": [232.3, 1040.9, -13.2]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+  {"t": "passe", "par": {"xyz": [234.2, 1028.2, -7.7]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire", "limite": "point vers y 1028 : l'artère y passe à 3 mm au plus pour 2,5 demandés"},
+  {"t": "passe", "par": {"xyz": [234.2, 1014.5, -3.0]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+  {"t": "passe", "par": {"xyz": [229.0, 1002.3, 1.2]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+  {"t": "passe", "par": {"xyz": [224.2, 989.3, 0.6]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+  {"t": "passe", "par": {"xyz": [221.9, 975.2, -0.7]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+  {"t": "passe", "par": {"xyz": [221.5, 961.5, -2.3]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+  {"t": "passe", "par": {"xyz": [224.8, 948.6, 1.7]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+  {"t": "passe", "par": {"xyz": [229.6, 935.6, 6.2]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+  {"t": "passe", "par": {"xyz": [233.8, 922.9, 10.3]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+  {"t": "passe", "par": {"xyz": [237.7, 910.1, 14.1]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+  {"t": "passe", "par": {"xyz": [241.5, 896.5, 17.4]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+  {"t": "passe", "par": {"xyz": [244.5, 883.4, 21.2]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"},
+  {"t": "passe", "par": {"xyz": [246.6, 870.6, 26.6]}, "d": 2.5, "poids": 40, "toutes": true, "src": "A Gray", "txt": "sous le rond pronateur et l'arcade du fléchisseur superficiel, puis entre fléchisseur ulnaire et tendons jusqu'au canal ulnaire"}
+ ],
+ "depart": [
+  {"pres": [222.2, 980.3, -1.0], "par": [[225.5, 1092.7, -9.7], [226.1, 1087.1, -12.0], [226.4, 1081.7, -14.7], [226.8, 1076.4, -17.7], [227.2, 1070.9, -20.2], [227.3, 1064.9, -21.1], [227.6, 1058.9, -20.4], [228.6, 1053.1, -18.8], [230.2, 1047.7, -16.5], [231.9, 1042.5, -14.0], [233.2, 1037.2, -11.4], [234.0, 1031.6, -9.0], [234.3, 1026.0, -6.8], [234.4, 1020.2, -4.9], [234.2, 1014.5, -3.0], [232.5, 1009.0, -1.0], [229.8, 1004.0, 0.9], [227.2, 998.5, 1.6], [224.9, 993.0, 1.0], [224.0, 987.0, 0.5], [223.4, 981.0, 0.0], [221.9, 975.2, -0.7], [220.6, 969.3, -1.5], [221.2, 963.4, -2.5], [222.3, 957.5, -1.4], [223.7, 951.9, 0.5], [225.5, 946.5, 2.4], [227.5, 941.1, 4.3], [229.6, 935.6, 6.2], [231.5, 930.2, 8.0], [233.3, 924.6, 9.7], [235.0, 919.1, 11.5], [236.7, 913.5, 13.2], [238.4, 907.9, 14.7], [240.0, 902.2, 16.1], [241.5, 896.5, 17.4], [243.0, 890.8, 18.9], [244.2, 885.1, 20.6], [245.2, 879.5, 22.7], [246.1, 874.0, 25.1], [246.9, 868.5, 27.6], [247.8, 863.0, 30.0]]}
+ ],
+ "limites": {"vaisseau": "le nerf cutané latéral de l'avant-bras du modèle descend jusqu'à l'artère à sa naissance (y 1089)"}
+},
+"Ulnar veins": {
+ "origine": [{"a": "Brachial veins", "pres": {"xyz": [231, 1084, -10]}, "src": "A Gray"}, {"a": "Superficial venous palmar arch", "pres": {"xyz": [260, 850, 27]}, "src": "A Gray"}],
+ "calibre": [3, 2.6, 2.2, 1.6],
+ "detache": ["Radial veins", "Median antebrachial vein"],
+ "regles": [
+  {"t": "longe", "avec": "Ulnar artery", "d": 3.5, "ou": ["Ulna", 0.15, 1], "src": "S p.611", "txt": "satellite de l'artère ulnaire"},
+  {"t": "loin", "avec": "Ulnar artery", "d": 0, "ou": ["Ulna", 0.15, 0.97], "src": "A Gray", "txt": "accolée à l'artère sans s'y confondre", "limite": "la veine recouvre l'artère de 0,7 mm au plus, vers y 950 des deux côtés, et à droite aussi vers y 1018 et y 863 ; les muscles laissent un passage libre à chaque coupe, mais il change de côté de l'une à l'autre"},
+  {"t": "sous", "avec": ["Humero-ulnar head of flexor digitorum superficialis", "Radial head of flexor digitorum superficialis"], "k": "ant", "ou": ["Ulna", 0.3, 0.5], "src": "A Gray", "txt": "sous le fléchisseur superficiel des doigts"},
+  {"t": "hors", "avec": "Flexor digitorum profundus", "src": "A Gray", "txt": "en avant du fléchisseur profond des doigts, pas dans son épaisseur"},
+  {"t": "passe", "par": {"xyz": [229.0, 1071.3, -15.1]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+  {"t": "passe", "par": {"xyz": [230.1, 1058.4, -20.1]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+  {"t": "passe", "par": {"xyz": [232.8, 1044.8, -19.0]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+  {"t": "passe", "par": {"xyz": [236.6, 1032.2, -14.2]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+  {"t": "passe", "par": {"xyz": [237.4, 1020.0, -7.7]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+  {"t": "passe", "par": {"xyz": [236.2, 1007.8, -1.0]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+  {"t": "passe", "par": {"xyz": [231.2, 995.1, 1.6]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+  {"t": "passe", "par": {"xyz": [226.2, 982.4, 3.1]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+  {"t": "passe", "par": {"xyz": [225.1, 968.0, 1.8]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+  {"t": "passe", "par": {"xyz": [225.3, 954.1, 2.8]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+  {"t": "passe", "par": {"xyz": [224.9, 941.4, 8.4]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+  {"t": "passe", "par": {"xyz": [228.6, 928.7, 12.8]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+  {"t": "passe", "par": {"xyz": [233.4, 916.3, 17.1]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+  {"t": "passe", "par": {"xyz": [237.9, 903.4, 20.2]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+  {"t": "passe", "par": {"xyz": [242.1, 890.5, 23.2]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+  {"t": "passe", "par": {"xyz": [246.6, 877.9, 27.5]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"},
+  {"t": "passe", "par": {"xyz": [250.4, 865.2, 31.7]}, "d": 2.5, "poids": 55, "toutes": true, "src": "A Gray", "txt": "en dehors de l'artère ulnaire, dans le même interstice"}
+ ],
+ "depart": [
+  {"pres": [233.2, 950.2, -2.3], "par": [[231.2, 1084.6, -11.6], [230.0, 1078.8, -12.9], [229.1, 1073.1, -14.4], [229.0, 1067.6, -16.8], [229.6, 1062.1, -19.3], [230.4, 1056.3, -20.4], [231.5, 1050.4, -20.1], [232.8, 1044.6, -18.9], [234.5, 1039.2, -17.1], [236.2, 1033.8, -14.9], [237.3, 1028.5, -12.5], [237.6, 1023.1, -9.7], [237.2, 1018.0, -6.5], [236.8, 1013.0, -3.3], [236.1, 1007.5, -0.9], [234.5, 1001.9, 0.6], [231.9, 996.5, 1.3], [229.1, 991.4, 2.5], [226.8, 985.9, 3.2], [226.0, 979.9, 2.9], [225.6, 974.0, 2.3], [225.1, 968.0, 1.8], [225.0, 962.0, 1.9], [225.3, 956.0, 2.6], [225.1, 950.1, 3.8], [224.7, 944.8, 6.5], [225.2, 939.5, 9.2], [226.7, 934.0, 11.2], [228.6, 928.6, 12.9], [230.7, 923.3, 14.7], [232.8, 917.9, 16.6], [234.8, 912.5, 18.2], [236.7, 906.9, 19.5], [238.6, 901.3, 20.6], [240.4, 895.7, 21.8], [242.2, 890.2, 23.3], [244.1, 884.7, 25.0], [246.1, 879.4, 27.0], [248.0, 874.0, 28.9], [249.6, 868.5, 30.7], [250.9, 862.9, 32.4], [251.9, 857.2, 34.1], [252.7, 851.5, 35.9]]}
+ ]
+}
+}
