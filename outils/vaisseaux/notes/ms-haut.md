@@ -58,3 +58,6 @@ Aucun vaisseau déformé pour eux. Contacts en `limites`, à lever côté nerf :
 - « Lateral thoracic vein » contient sous y 1238 le tracé de la thoraco-épigastrique (62 points confondus) et trois rameaux de paroi.
 - « Thoracodorsal vein » est tout devant (z +6 à +22), sur le trajet d'une thoracique ; le second morceau de « Subscapular vein » suit le vrai trajet thoracodorsal.
 - « Brachial artery » commence en (136, 1365, -13), bien au-dessus du bord inférieur du grand rond (y 1309 environ).
+
+## Reprise à la réunion des régions (29 décembre 2026)
+Cervicale transverse superficielle : l'épingle à cheveux est ôtée, l'artère descend seulement, le long du bord médial de la scapula. Regardée à gauche ; la région passe de 9 à 15 vaisseaux conformes sur 60.
