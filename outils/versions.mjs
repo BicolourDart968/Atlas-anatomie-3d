@@ -20,7 +20,7 @@ function compute() {
     if (f.endsWith(".js")) b = b.filter((c) => c !== 13);
     files[f] = [b.length, crypto.createHash("sha256").update(b).digest("hex").slice(0, 16)];
   }
-  // reliefs.json ne sert qu'aux outils ; trajets.json et hors-os.json, qu'à eux et si data/calculs manque.
+  // reliefs.json ne sert qu'aux outils ; trajets, hors-os, nerfs, muscles et vaisseaux-*.json, qu'à eux et si data/calculs manque.
   for (const f of list("data")) if (f.endsWith(".json") && !["data/versions.json", "data/reliefs.json", "data/trajets.json", "data/hors-os.json", "data/nerfs.json", "data/muscles.json", "data/vaisseaux-detaille.json", "data/vaisseaux-fluide.json"].includes(f)) data[f] = fs.statSync(path.join(ROOT, f)).size;
   return { files, data };
 }

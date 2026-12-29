@@ -3,7 +3,8 @@
 // pour chaque structure, l'écart entre le modèle assemblé et le résultat, arrondi à PAS mètre.
 //   node outils/precalcul.mjs            refait les fichiers des deux qualités, puis data/versions.json (environ une minute)
 //   node outils/precalcul.mjs --check    échoue si une source de la géométrie a changé depuis (smoke.mjs le vérifie aussi)
-// À relancer après tout changement de calculs.js, moteur.c, moteur.js, ajouts.js, des modèles, de data/index.json, ajouts.json, trajets.json, hors-os.json
+// À relancer après tout changement de calculs.js, moteur.c, moteur.js, ajouts.js, des modèles, de data/index.json, ajouts.json, trajets.json, hors-os.json,
+// nerfs.json, muscles.json, vaisseaux-*.json
 // ou des fonctions d'app.js listées dans FONCTIONS et CONSTANTES. Contrôle : geometrie.mjs, avec CALCUL=1 (calculé) et sans (fichiers), puis --compare.
 //
 // Format : « ATC1 », longueur de l'en-tête (u32), en-tête JSON {step, used, list, source}, modèles de départ (un octet chacun, 105 par
@@ -26,7 +27,7 @@ const PAS = 1e-5, SETS = 9 * 9;
 // ---- Ce dont dépend la géométrie.
 const FICHIERS = ["calculs.js", "moteur.js", "outils/moteur.c", "ajouts.js", "data/index.json", "data/ajouts.json", "data/trajets.json", "data/hors-os.json", "data/nerfs.json", "data/muscles.json", "data/vaisseaux-detaille.json", "data/vaisseaux-fluide.json"];
 const FONCTIONS = ["bodyZone", "chunkSpec", "chunksMake", "chunkPlace", "chunkFinish", "addedMake", "addedBuild", "fasciaBuild", "buildProceduralFascias", "p3Join", "p2Open", "p1Done", "p1Apo", "p4All",
-  "applyPhase1AnatomicalFixes", "applyPhase2FasciaFixes", "p8All", "fixPump", "fixRun", "partRefs", "tendonRounds",
+  "applyPhase1AnatomicalFixes", "applyPhase2FasciaFixes", "p8All", "fixPump", "fixRun", "partRefs", "tendonRounds", "coursesLoad",
   "applyTendonWeights", "loadFixMuscles", "p1Part", "CS"];
 // Et le texte de ces constantes, jusqu'à la fin de leur ligne (FIV : de leur accolade).
 const CONSTANTES = [/^  FBR = .*/m, /^  FBX = .*/m, /^  FIV = \{[^}]*\}/m, /^var P1_APO = .*/m];
