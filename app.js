@@ -6330,6 +6330,8 @@ async function studyCut(c) {
   await studyOpen(null);
   if (!brainSaved) return;
   cutOpen("xyz".indexOf(c.axe), c.axe === "y" ? 1.6 + c.v / 1e3 : c.v / 1e3);
+  // cadre: [height, radius] in mm, a closer view of the midline of a frontal section, too small on a phone when the whole brain is in view.
+  if (c.cadre && cut) flyTo(new Vector3(0, 1.6 + c.cadre[0] / 1e3, cut.v), c.cadre[1] / 1e3, new Vector3(0, 0.02, 1).normalize());
   updateChunks();
   let o = studyHead(`${c.fr} : ${c.titre}`, "Cours 7 · synthèse corrigée", "Coupes du cerveau");
   o.append(createEl("p", "", c.txt), createEl("p", "en", "Touchez la coupe pour nommer une structure ; faites glisser le curseur pour déplacer le plan."));
@@ -6443,7 +6445,9 @@ function cutDraw() {
     });
     if (area) fills.push({ s, spans, area });
   }
-  fills.sort((m, n) => n.area - m.area);
+  // The largest first, but what bridges the third ventricle goes over it, however small the ventricle is there.
+  let bridge = ({ s }) => /^(Anterior commissure|Posterior commissure|Interthalamic adhesion)$/.test(names[s.n][0]);
+  fills.sort((m, n) => bridge(m) - bridge(n) || n.area - m.area);
   fills.forEach(({ spans }, k) => {
     for (let j = 0; j < spans.length; j += 2) id.fill(k + 1, spans[j], spans[j + 1]);
   });
