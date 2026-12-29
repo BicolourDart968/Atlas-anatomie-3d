@@ -48,6 +48,9 @@
     ],
     "retenu": "nom usuel de S, numéro de Larsell entre parenthèses"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Central lobule": {
@@ -87,6 +90,9 @@
     "src": "S p.123",
     "txt": "continu avec l'aile"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Culmen": {
@@ -141,6 +147,9 @@
     "src": "S p.97",
     "txt": "sous la tente du cervelet"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Declive": {
@@ -187,6 +196,9 @@
     "src": "S p.123",
     "txt": "continu avec lui"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Folium of vermis": {
@@ -231,6 +243,9 @@
     "src": "S p.123",
     "txt": "continu avec lui"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Tuber of vermis": {
@@ -279,6 +294,9 @@
     ],
     "retenu": "pas de pièce séparée : le signaler dans la fiche du tuber"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Pyramis of vermis": {
@@ -325,6 +343,9 @@
     "src": "A Gray 1918 (20e éd.), p. 790",
     "txt": "la plus grosse saillie du vermis inférieur"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Uvula of vermis": {
@@ -372,6 +393,9 @@
     "src": "S p.122",
     "txt": "derrière le 4e ventricule"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Nodule of vermis": {
@@ -425,6 +449,9 @@
     "src": "S p.122",
     "txt": "uni au voile médullaire inférieur"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Wing of central lobule": {
@@ -458,6 +485,9 @@
     "src": "A Gray 1918 (20e éd.), p. 789",
     "txt": "devant le lobule quadrangulaire antérieur"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Anterior quadrangular lobule": {
@@ -506,6 +536,9 @@
     ],
     "retenu": "même sillon : fissure primaire"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Posterior quadrangular lobule": {
@@ -544,6 +577,9 @@
     "averifier": true,
     "txt": "13,5 ± 2,0 cm3 des deux côtés, 6,75 par côté"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Superior semilunar lobule": {
@@ -604,6 +640,9 @@
     ],
     "retenu": "valeurs à vérifier dans la source ; juger surtout le rapport entre lobules"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Inferior semilunar lobule": {
@@ -645,6 +684,9 @@
     "averifier": true,
     "txt": "19,9 ± 1,7 cm3 des deux côtés, 10 par côté"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Gracile lobule": {
@@ -691,6 +733,9 @@
     "averifier": true,
     "txt": "6,7 ± 0,9 cm3 des deux côtés, 3,35 par côté"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Biventral lobule": {
@@ -741,6 +786,9 @@
     "averifier": true,
     "txt": "environ 6 à 7 cm3 par côté"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Tonsil of cerebellum": {
@@ -804,6 +852,9 @@
     ],
     "retenu": "HIX ; placer la tonsille entre uvule et digastrique convient aux deux"
    }
+  ],
+  "dans": [
+   "White matter of cerebellum"
   ]
  },
  "Flocculus": {
