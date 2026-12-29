@@ -884,9 +884,10 @@
         "formes": [
           {
             "tube": [
-              [-6.5, 1357.3, -32.6],
-              [-7.8, 1353.1, -30.6],
-              [-9, 1348.7, -28.7],
+              [-9.6, 1358.9, -36.9],
+              [-8.4, 1356.0, -32.2],
+              [-8.0, 1352.9, -29.7],
+              [-9.2, 1348.7, -28.0],
               [-11.6, 1344.9, -27.7],
               [-14.4, 1341.1, -27],
               [-16.9, 1337, -26.7],
@@ -897,7 +898,7 @@
         ],
         "mesure": {
           "bouts": [["Posterior intercostal arteries", null]],
-          "rapports": [{"avec": ["Right main bronchus", "Intermediate bronchus"], "cote": "post", "max": 3, "de": 0.4, "part": 0.8}]
+          "rapports": [{"avec": ["Right main bronchus", "Intermediate bronchus"], "cote": "post", "max": 3, "de": 0.47, "part": 0.8}]
         }
       },
       "fiche": {
