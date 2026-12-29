@@ -32,7 +32,7 @@ def deux(M): return joindre([M,miroir(M)])
 FA,FM,FS=(.62,.70,.84),(.86,.72,.42),(.42,.62,.86) # voies : association, motrice, sensitive
 GM,GS,GV,GR=(.80,.24,.20),(.26,.46,.78),(.90,.62,.22),(.55,.40,.60) # noyaux moteurs, sensitifs, végétatifs, autres
 def construire(k):
-    ME,PO,MO,V4,AQ,OL=(Piece(q) for q in (['Midbrain.l','Base of peduncle.l'],['Pons.l'],['Medulla oblongata.l'],['Fourth ventricle'],['Aqueduct of midbrain'],['Olive.l']));x,y,z=k.x,k.y,k.z
+    ME,PO,MO,V4,AQ=(Piece(q) for q in (['Midbrain.l','Base of peduncle.l'],['Pons.l'],['Medulla oblongata.l'],['Fourth ventricle'],['Aqueduct of midbrain']));x,y,z=k.x,k.y,k.z
     TR=lambda p:np.min([ME(p),PO(p),MO(p)],0);ab=lambda p:np.abs(p)*[1,0,0]+p*[0,1,1]
     bloc=lambda f,lo,hi,h=.4,m=.25:grand(volume(lambda p:smax(f(p),TR(p)+m,.12-V4(ab(p)),.12-AQ(ab(p))),lo,hi,h,2))
     TM,TP,BU,VO='Grey matter of tegmentum of midbrain','Grey matter of pontine tegmentum','Brainstem','Tracts of brainstem'
@@ -42,9 +42,10 @@ def construire(k):
     pose('Base of peduncle','Base du pédoncule','Basis pedunculi','Cerebral peduncle',(.80,.279,.195),grand(volume(lambda p:smax(pc(p)-.1,.15-sn(p),.15-st(p)),[1,-2,-13],[22,22,13],.45,1),1))
     pose('Interpeduncular fossa','Fosse interpédonculaire','Fossa interpeduncularis','Midbrain',(.80,.279,.195),grand(volume(lambda p:smax(np.abs(ME(mil(p))-.35)-.33,x(p)-5.3,.05-x(p),.3-z(p),2.8-y(p),y(p)-13.6),[-.6,2,-1],[6.5,14.5,10],.33,1),1))
     pyr=np.array([(-21,3.3,-8.6,2.7,3.),(-25,3.45,-8.6,2.8,3.3),(-29,3.4,-9.9,2.8,3.4),(-34,3.2,-12.7,2.6,3.3),(-39,2.7,-17.4,2.2,2.5),(-43.6,2.1,-20.2,1.6,1.7)]);py=lambda p,c:np.interp(-y(p),-pyr[:,0],pyr[:,c])
-    pose('Pyramid of medulla oblongata','Pyramide de la moelle allongée','Pyramis medullae oblongatae',BU,(.88,.80,.62),grand(volume(lambda p:smax((np.hypot((x(p)-py(p,1))/py(p,3),(z(p)-py(p,2))/py(p,4))-1)*2.4,MO(p)+.4,.4-x(p),-43.8-y(p),np.minimum(2.3-x(p),py(p,2)-.35*py(p,4)-z(p))),[-.5,-45,-24],[8,-20,-3],.4,2),1))
-    ol=lambda p:OL(np.stack([12.3-(12.3-x(p))*1.42,y(p),z(p)],-1))/1.2
-    pose('Olive','Olive','Oliva',BU,(.80,.62,.40),grand(volume(lambda p:smax(ol(p),MO(p)+.45),[4,-38.5,-23],[14,-21.5,-9],.42,2),1))
+    pyra=lambda p:smax((np.hypot((x(p)-py(p,1))/py(p,3),(z(p)-py(p,2))/py(p,4))-1)*2.4,MO(p)+.4,.4-x(p),-43.8-y(p),np.minimum(2.3-x(p),py(p,2)-.35*py(p,4)-z(p)))
+    pose('Pyramid of medulla oblongata','Pyramide de la moelle allongée','Pyramis medullae oblongatae',BU,(.88,.80,.62),grand(volume(pyra,[-.5,-45,-24],[8,-20,-3],.4,2),1))
+    oc=np.array([8.5,-29.3,-14.8]);oe=ell(oc,(3.35,7.6,3.6),rot(0,27));ol=lambda p:smax(oe(p),.8-pyra(p),MO(p)+.6) # du bord de la pyramide à la saillie du modèle, comme sur l'IRM d'Edlow 2019
+    pose('Olive','Olive','Oliva',BU,(.80,.62,.40),grand(volume(lambda p:ol(p),[3,-39,-23],[14,-20,-7],.42,2),1))
     # -- Mésencéphale
     pose('Red nucleus','Noyau rouge','Nucleus ruber',TM,(.78,.22,.18),grand(volume(k.NR,[0,4,-7],[11,21,8],.45,1)))
     q0=lambda p:np.hypot(x(p),(z(p)-sol(y(p))+.9)*np.where(z(p)<sol(y(p))-.9,.82,1.))
@@ -79,11 +80,11 @@ def construire(k):
     il=[(3.2,-3.4,3.6),(6.8,-3.8,4),(10.6,-4.4,2.4),(2.,-6.8,1.2),(5.4,-6.9,-1.4),(9.2,-7.4,-.6),(12.6,-8.2,-2),(3.3,-10.4,2.4),(7.3,-10.2,2.6),(10.8,-11.2,.2),(2.2,-13.6,-.8),(5.9,-13.8,-3.),(9.2,-14.6,-2.4),(3.4,-17,-2.8),(7.2,-17.2,-3.2),(12.9,-5.4,1.),(13.6,-11.2,-3.4),(12.2,-14.2,-4.6)]
     pose('Pontine nuclei','Noyaux du pont','Nuclei pontis','Basilar part of pons',GR,joindre([boule(c,(1.55+.25*np.sin(3.*i),.75,1.05+.2*np.cos(2.*i)),rot(1,25*np.sin(5.*i)),.45) for i,c in enumerate(il)]))
     # -- Olive : ruban plissé, ouvert en dedans et en arrière ; olive supérieure et corps trapézoïde
-    vo=mesh('Olive.l')[0];co=vo.mean(0)+[1.2,0,0]
+    co=oc+[.5,0,.4]
     def oliv(p):
         q=p-co;a=np.arctan2(q[...,2],q[...,0]);s=q[...,1];d=ol(p)+1.05+.42*np.sin(9*a+.9*np.sin(s*1.1))+.2*np.sin(2.1*s+2*a)
-        return smax(np.abs(d)-.3,1.7-np.hypot(q[...,0]+2.1,q[...,2]+2.2),ol(p)+.2)
-    pose('Principal olivary nucleus','Noyau olivaire principal (olive bulbaire)','Nucleus olivaris principalis',BU,(.82,.50,.18),grand(volume(oliv,vo.min(0)-1,vo.max(0)+1,.27,1)))
+        return smax(np.abs(d)-.34,2.-np.hypot(q[...,0]+3.4,q[...,2]+2.4),ol(p)+.2)
+    pose('Principal olivary nucleus','Noyau olivaire principal (olive bulbaire)','Nucleus olivaris principalis',BU,(.82,.50,.18),grand(volume(oliv,oc-[5,8,6],oc+[5,8,6],.27,1)))
     pose('Superior olivary nucleus','Noyau olivaire supérieur','Nucleus olivaris superior',TP,GS,boule((6.3,-17.3,-8.6),(.95,1.75,1.)))
     pose('Trapezoid body','Corps trapézoïde','Corpus trapezoideum',VO,FS,joindre([deux(tube([(0,Y,-6.2-.2*i),(4,Y-.2,-6.5-.2*i),(7.6,Y-.8,-8.2-.2*i),(10,Y-2.2,-12.2),(11,-20.4,-17)],.42,6)) for i,Y in enumerate((-15.2,-16.6,-18.))]),0)
     # -- Bas du bulbe : relais des cordons postérieurs, croisements sensitif et moteur
