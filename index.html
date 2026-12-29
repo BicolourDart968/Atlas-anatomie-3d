@@ -347,9 +347,9 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 .keys dt { margin: 0; }
 .keys dd { margin: 0; color: var(--text-2); }
 #help .phead ~ p b { color: var(--text); font-weight: 600; }
-#quality { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 0 16px 4px; }
+#quality { flex: none; display: flex; gap: 12px; align-items: center; padding: 0 12px 10px 16px; }
 #quality > span { flex: 1; font-weight: 500; }
-#quality small { flex-basis: 100%; color: var(--text-2); font-size: 12.5px; }
+#quality button { min-height: 36px; }
 .setting { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 0 16px 4px; }
 .setting[hidden] { display: none; }
 .setting > :is(h3, small, progress) { flex-basis: 100%; }
@@ -748,6 +748,13 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
     <button class="btn sm" id="layerReset" title="Masquer toutes les couches sauf le squelette">Squelette seul</button>
     <button class="iconb" id="layersClose" aria-label="Replier le panneau des couches" title="Replier (C)"><svg class="ic"><use href="#i-close"/></svg></button>
   </div>
+  <div id="quality" title="Fluide : modèles allégés, conseillé sur téléphone. Le changement recharge la page et rouvre vos couches.">
+    <span>Qualité</span>
+    <div class="seg2" role="group" aria-label="Qualité d'affichage">
+      <button data-q="fluide" aria-pressed="false">Fluide</button>
+      <button data-q="detaille" aria-pressed="false">Détaillée</button>
+    </div>
+  </div>
   <div class="pscroll">
     <div id="layerList"></div>
   </div>
@@ -949,7 +956,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   </dl>
   <h3>Explorer</h3>
   <p><b>Fiche</b> : touchez une structure, puis glissez la fiche vers le haut pour la lire, vers le bas pour la fermer. De là, masquez la structure, isolez-la ou estompez le reste.</p>
-  <p><b>Couches</b> : touchez une couche pour l'afficher ; le demi-disque la rend transparente.</p>
+  <p><b>Couches</b> : touchez une couche pour l'afficher ; le demi-disque la rend transparente. « Fluide » allège les modèles (conseillé sur téléphone), « Détaillée » les montre en entier : en passant de l'une à l'autre, vos couches se rouvrent seules. Sur téléphone, évitez de les afficher toutes à la fois.</p>
   <p><b>Dissection</b> : chaque structure touchée est retirée, pour descendre plan par plan. « Annuler » la remet.</p>
   <p><b>Cerveau</b> : ne garde que l'encéphale, à faire tourner et disséquer. Un nouvel appui rend la vue d'avant.</p>
   <h3>Réviser</h3>
@@ -961,15 +968,6 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 <section id="settings" class="pop" hidden aria-label="Réglages">
   <div class="phead"><h2>Réglages et aide</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
   <button class="opt" id="btnHelp" data-pop="help" aria-expanded="false" aria-controls="help"><svg class="ic"><use href="#i-help"/></svg><span><b>Aide</b><small>Gestes, souris, raccourcis clavier et modes.</small></span></button>
-  <h3>Affichage</h3>
-  <div id="quality">
-    <span>Qualité</span>
-    <div class="seg2" role="group" aria-label="Qualité d'affichage">
-      <button data-q="fluide" aria-pressed="false">Fluide</button>
-      <button data-q="detaille" aria-pressed="false">Détaillée</button>
-    </div>
-    <small>Fluide : modèles allégés, conseillé sur téléphone. Le changement recharge la page. Sur téléphone, évitez d'afficher toutes les couches à la fois.</small>
-  </div>
   <div id="install" class="setting" hidden>
     <h3>Écran d'accueil</h3>
     <button class="btn" id="installGo">Ajouter à l'écran d'accueil</button>
