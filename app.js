@@ -2540,7 +2540,19 @@ function tubesAll() {
     let st = structById.get(id);
     if (!st || !st.chunk || st.tube || layers[st.sys].ready) continue;
     st.tube = true;
-    let formes = P9[id].map((t) => ({ tube: Array.from({ length: t.length / 4 }, (_, k) => t.slice(k * 4, k * 4 + 4)), rond: 1 })),
+    let formes = P9[id].map((t) =>
+        t.axe
+          ? // A flat nerve: the radius r becomes half-width r * k and half-thickness r / k, the width lying along w.
+            {
+              fuseau: Array.from({ length: t.axe.length / 4 }, (_, i) => {
+                let [x, y, z, r] = t.axe.slice(i * 4, i * 4 + 4),
+                  [k, ...w] = t.plat.slice(i * 4, i * 4 + 4);
+                return [x, y, z, r * k, r / k, ...w];
+              }),
+              rond: 1,
+            }
+          : { tube: Array.from({ length: t.length / 4 }, (_, k) => t.slice(k * 4, k * 4 + 4)), rond: 1 },
+      ),
       { pos, idx } = buildTubes({ formes }, 0, isLite);
     p3Join(st, { pos, idx, rep: 1 });
     st.p4 = st.chunk;

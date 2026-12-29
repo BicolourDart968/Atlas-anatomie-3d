@@ -202,6 +202,7 @@ def principal(dossier, sortie=ROOT + '/data/tubes.json'):
         r = np.maximum(r, .22); k = points(P, r); J.setdefault(c['id'], []).append([round(float(v), 2) for a in k for v in (*P[a], r[a])])
     for k, v in ganglions(L, B).items(): J[k] = v
     from retouches import retoucher; retoucher(J, B)
+    from coucher import tous; tous(J, B)
     with open(sortie, 'w', encoding='utf8', newline='\n') as f: f.write('{\n' + ',\n'.join(json.dumps(k) + ':' + json.dumps(v, separators=(',', ':')) for k, v in J.items()) + '\n}\n')
     print(len(J), 'nerfs', sum(map(len, J.values())), 'tubes', os.path.getsize(sortie) // 1024, 'Ko'); return L
 

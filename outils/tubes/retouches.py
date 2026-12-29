@@ -14,7 +14,7 @@ RAYONS = {'Superior trunk of brachial plexus': 2.6, 'Middle trunk of brachial pl
   'Ulnar nerve': 1.75, 'Medial antebrachial cutaneous nerve': .72, 'Medial brachial cutaneous nerve': .45, 'Lateral pectoral nerve': .65, 'Medial pectoral nerve': .55}
 UNION = 275  # hauteur où le sural médial et la branche communicante forment le nerf sural : le milieu du mollet
 
-def lire(t, g): q = np.array(t, float).reshape(-1, 4); q[:, 0] *= g; return q
+def lire(t, g): q = np.array(t['axe'] if isinstance(t, dict) else t, float).reshape(-1, 4); q[:, 0] *= g; return q
 def ecrire(q, g): q = q.copy(); q[:, 0] *= g; return [round(float(v), 2) for p in q for v in p]
 def descend(q): return q if q[0, 1] > q[-1, 1] else q[::-1]
 def souple(q, pas=4):
