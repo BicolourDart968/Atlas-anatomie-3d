@@ -6,6 +6,8 @@ try {
   const page = await atlas(browser, base, req, q, couches.split(","), { width: 900, height: 800 });
   await page.addStyleTag({ content: "body *:not(canvas):not(:has(canvas)) { visibility: hidden !important }" });
   await page.evaluate(() => { atlas.renderer.render = atlas.dessin; });
+  // CACHE="motif" (sur "couche:nom") : enlève des structures, comme le bouton Masquer (pour voir un plan profond) ; NERF="id" : le sélectionne
+  await page.evaluate(({ c, n }) => { if (c) { const r = new RegExp(c); for (const s of atlas.S) if (r.test(atlas.SYS[s.sys].key + ":" + s.id)) { atlas.select(s); document.querySelector("#aHide").click(); } } if (n) atlas.select(atlas.S.find((s) => s.id === n)); }, { c: process.env.CACHE, n: process.env.NERF });
   for (const cas of c.split(";")) for (const v of vues.split(",")) {
     const [az, el] = v.split(":").map(Number), C = cas.split(",").map((x) => x / 1e3);
     await page.evaluate(({ az, el, C, champ }) => { const cam = atlas.camera, a = az*Math.PI/180, e = el*Math.PI/180, u = [Math.sin(a)*Math.cos(e), Math.sin(e), Math.cos(a)*Math.cos(e)], D = champ/2e3/Math.tan(cam.fov*Math.PI/360);
