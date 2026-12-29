@@ -81,6 +81,9 @@ Les modèles 3D n'ont pas toutes les structures du cours. 59 ont été ajoutées
 - Nerfs récurrents : le nerf vague du modèle traverse l'arc de l'aorte à gauche et passe derrière l'artère subclavière à droite ; leur départ est adapté à ce défaut.
 - Grand occipital et nerfs cluniaux : le modèle n'a pas les rameaux dorsaux des nerfs spinaux ; ils partent des racines ou des ganglions.
 - Grand splanchnique : il entre de quelques millimètres dans le lobe inférieur du poumon, comme les vaisseaux intercostaux du modèle.
+- Veine poplitée : 7 mm au plus dans le grand adducteur, sous le hiatus. Veine fémorale : 4 mm au plus dans le long adducteur et le vaste médial.
+- Grande saphène, à la racine de la cuisse : 2,3 mm au plus hors de la peau, sur 2 à 3 cm ; la place manque entre la peau et le fascia lata.
+- Petits vaisseaux superficiels de l'aine (honteux externes, épigastrique superficielle) : en partie derrière le fascia lata.
 - Citerne du chyle : devant l'artère rénale droite, que le modèle plaque sur L1.
 - Artères bronchiques arrêtées avant le hile.
 - Récurrente radiale raccordée sous l'épicondyle latéral, parce que la collatérale radiale du modèle passe sous la capsule du coude.
@@ -169,7 +172,7 @@ Le rapport qui ne tient pas : la veine fémorale, écartée de l'artère fémora
 
 ### Règles strictes pour chaque nerf (décembre 2026)
 
-`outils/nerfs/` donne à chaque nerf périphérique une fiche de règles (origine, fin, voisins, niveau, épaisseur), l'audite des deux côtés et le corrige dans une troisième étape, `data/nerfs.json`. 4775 règles tenues sur 5345 ; liste des échecs dans `outils/nerfs/audit-final.md`.
+`outils/nerfs/` donne à chaque nerf périphérique une fiche de règles (origine, fin, voisins, niveau, épaisseur), l'audite des deux côtés et le corrige dans une troisième étape, `data/nerfs.json`. 4847 règles tenues sur 5346 ; liste des échecs dans `outils/nerfs/audit-final.md`.
 
 - **Redessinés en tubes** (`P3_NERFS` dans `calculs.js`), parce que le maillage d'origine était coupé, froissé ou au mauvais endroit : plexus brachial (racines, troncs, divisions, faisceaux, M du médian), musculo-cutané, radial, thoracique long, vague, sciatique, fémoral, ilio-hypogastrique, pudendal, périnéal, glutéal inférieur, clunéaux inférieurs, maxillaire, ophtalmique, oculomoteur, alvéolaire inférieur, mentonnier, cutané médial de l'avant-bras, rameaux digitaux du fibulaire profond et du plantaire latéral.
 - **Nerf radial en haut du bras** : il passait 2 à 9 mm en dehors du musculo-cutané, dans le coraco-brachial. Il descend maintenant derrière l'artère brachiale, puis devant le grand dorsal, avant de gagner le sillon.
