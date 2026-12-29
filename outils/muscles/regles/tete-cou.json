@@ -17,7 +17,9 @@
    {"t": "sous", "avec": "Platysma", "k": "inf", "src": "Gray, de mémoire", "txt": "recouvert par le platysma"},
    {"t": "sur", "avec": "Geniohyoid muscle", "k": "inf", "src": "Gray, de mémoire", "txt": "au-dessous du génio-hyoïdien, dont le mylo-hyoïdien le sépare"},
    {"t": "cote", "avec": "Hyoid bone", "k": "ant", "axe": "lat", "src": "Gray, de mémoire", "txt": "tendu en avant de l'os hyoïde, vers le menton"}
-  ]
+  ],
+  "corrige": {"lisse": 20, "ordres": [{"t": "pousse", "mm": [0, -1.5, 0]}]},
+  "limites": {"volume": "volume de la forme d'origine : une déformation qui garde la surface ne le change pas"}
  },
  "Intermediate tendon of digastric muscle": {
   "nom": "Tendon intermédiaire du muscle digastrique",
@@ -33,7 +35,8 @@
    {"t": "passe", "par": {"os": "Hyoid bone", "zone": [["pres", {"xyz": [14, 1500, 31]}, 8]]}, "d": 4, "src": "fiche", "txt": "retenu par une boucle fibreuse à la jonction du corps et de la grande corne de l'os hyoïde"},
    {"t": "passe", "par": {"os": "Stylohyoid muscle"}, "d": 1.5, "src": "fiche", "txt": "traverse le muscle stylo-hyoïdien près de sa terminaison"},
    {"t": "sur", "avec": "Hyoglossus muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "superficiel (latéral) à l'hyo-glosse"}
-  ]
+  ],
+  "fige": "trop mince : la correction plisse la surface"
  },
  "Posterior belly of digastric muscle": {
   "nom": "Ventre postérieur du muscle digastrique",
@@ -54,7 +57,8 @@
    {"t": "sur", "avec": "Internal carotid artery", "k": "lat", "src": "Gray, de mémoire", "txt": "croise en dehors les artères carotides"},
    {"t": "sur", "avec": "External carotid artery", "k": "lat", "limite": "c'est l'artère du modèle qui passe en dehors : à corriger avec les vaisseaux", "src": "Gray, de mémoire", "txt": "l'artère carotide externe passe en dedans de lui"},
    {"t": "sous", "avec": "Splenius capitis muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "naît en dedans des insertions mastoïdiennes du splénius"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Stylohyoid muscle": {
   "nom": "Muscle stylohyoïdien",
@@ -73,7 +77,8 @@
    {"t": "passe", "par": {"os": "Intermediate tendon of digastric muscle"}, "d": 1.5, "src": "fiche", "txt": "traversé par le tendon intermédiaire du digastrique"},
    {"t": "cote", "avec": "Stylopharyngeus muscle", "k": "lat", "cos": 0.3, "ou": {"dela": {"xyz": [0, 1525, 0]}, "vers": "sup"}, "src": "Gray, de mémoire", "txt": "latéral au stylo-pharyngien, au-dessus de l'angle de la mandibule"},
    {"t": "sur", "avec": "Internal carotid artery", "k": "lat", "src": "Gray, de mémoire", "txt": "latéral à l'artère carotide interne"}
-  ]
+  ],
+  "fige": "trop mince : la correction plisse la surface"
  },
  "Mylohyoid muscle": {
   "nom": "Muscle mylohyoïdien",
@@ -97,7 +102,8 @@
    {"t": "sur", "avec": "Hyoglossus muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "latéral à l'hyo-glosse, dont le séparent le conduit submandibulaire et le nerf hypoglosse"},
    {"t": "sous", "avec": "Sublingual gland", "k": "sup", "src": "Gray, de mémoire", "txt": "porte la glande sublinguale sur sa face supérieure"},
    {"t": "passe", "par": {"entre": [{"xyz": [0, 1503, 69]}, {"xyz": [0, 1499, 38]}, 0.5]}, "d": 5, "src": "fiche", "txt": "rejoint son homologue au raphé médian, entre la symphyse et l'os hyoïde"}
-  ]
+  ],
+  "fige": "lame mince qui perdait un quart de son volume ; ses voisins lui cèdent la place"
  },
  "Geniohyoid muscle": {
   "nom": "Muscle géniohyoïdien",
@@ -113,7 +119,9 @@
    {"t": "sur", "avec": "Mylohyoid muscle", "k": "sup", "src": "fiche", "txt": "au-dessus du mylo-hyoïdien"},
    {"t": "sous", "avec": "Genioglossus muscle", "k": "sup", "src": "fiche", "txt": "sous le génio-glosse"},
    {"t": "sur", "avec": "Anterior belly of digastric muscle", "k": "sup", "src": "Gray, de mémoire", "txt": "au-dessus du ventre antérieur du digastrique"}
-  ]
+  ],
+  "corrige": {"lisse": 3, "cede": 1, "ordres": [{"t": "pousse", "mm": [0, -2, 0]}]},
+  "limites": {"volume": "volume de la forme d'origine : une déformation qui garde la surface ne le change pas"}
  },
  "Genioglossus muscle": {
   "nom": "Muscle génioglosse",
@@ -131,14 +139,15 @@
    {"t": "sous", "avec": "Hyoglossus muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dedans de l'hyo-glosse"},
    {"t": "sur", "avec": "Mylohyoid muscle", "k": "sup", "src": "Gray, de mémoire", "txt": "au-dessus du mylo-hyoïdien"},
    {"t": "sous", "avec": "Lingual artery", "k": "lat", "src": "Gray, de mémoire", "txt": "l'artère linguale chemine sur sa face latérale, entre lui et l'hyo-glosse"}
-  ]
+  ],
+  "corrige": {"lisse": 1, "cede": 2, "ordres": [{"t": "pousse", "ou": [{"dela": {"xyz": [0, 1522, 0]}, "vers": "sup"}], "mm": [0, 0, 0], "poids": 3}, {"t": "pousse", "ou": [{"pres": "Geniohyoid muscle", "d": 2.5}], "mm": [0, 3.5, 0]}]}
  },
  "Hyoglossus muscle": {
   "nom": "Muscle hyoglosse",
   "origine": [
    {"a": "Hyoid bone", "zone": [["pres", {"xyz": [10, 1501, 33]}, 6]], "src": "fiche", "txt": "corps de l'os hyoïde"},
-   {"a": "Hyoid bone", "zone": [["pres", {"xyz": [17, 1503, 20]}, 6]], "src": "fiche", "txt": "moitié antérieure de la grande corne"},
-   {"a": "Hyoid bone", "zone": [["pres", {"xyz": [20.5, 1508, 10]}, 6]], "src": "Gray, de mémoire", "txt": "extrémité postérieure de la grande corne : il naît de toute sa longueur"}
+   {"a": "Hyoid bone", "zone": [["pres", {"xyz": [17, 1503, 20]}, 6]], "src": "fiche", "txt": "moitié antérieure de la grande corne", "limite": "le modèle n'a pas les fibres nées de la grande corne"},
+   {"a": "Hyoid bone", "zone": [["pres", {"xyz": [20.5, 1508, 10]}, 6]], "src": "Gray, de mémoire", "txt": "extrémité postérieure de la grande corne : il naît de toute sa longueur", "limite": "le modèle n'a pas les fibres nées de la grande corne"}
   ],
   "fin": [
    {"a": "Tongue", "zone": [["face", "lat", 70]], "src": "fiche", "txt": "bord latéral de la langue"}
@@ -153,10 +162,13 @@
    {"t": "sous", "avec": "Hypoglossal nerve (XII)", "k": "lat", "src": "fiche", "txt": "le nerf hypoglosse chemine sur sa face latérale"},
    {"t": "sur", "avec": "Lingual artery", "k": "lat", "src": "fiche", "txt": "l'artère linguale passe à sa face profonde"},
    {"t": "sous", "avec": "Submandibular gland", "k": "lat", "src": "Gray, de mémoire", "txt": "la glande submandibulaire repose sur sa face latérale"},
-   {"t": "insere", "a": "Hyoid bone", "zone": [["ant", 0.35, 0.95], ["face", "sup", 75]], "min": 0.4, "src": "Gray, de mémoire", "txt": "origine étalée sur toute la grande corne"}
-  ]
+   {"t": "insere", "a": "Hyoid bone", "zone": [["ant", 0.35, 0.95], ["face", "sup", 75]], "min": 0.4, "src": "Gray, de mémoire", "txt": "origine étalée sur toute la grande corne", "limite": "le modèle n'a pas les fibres nées de la grande corne"}
+  ],
+  "fige": "son origine sur la grande corne manque dans le modèle ; la correction le plisse",
+  "limites": {"volume": "volume de la forme d'origine : une déformation qui garde la surface ne le change pas"}
  },
  "Styloglossus muscle": {
+  "nom": "Muscle stylo-glosse",
   "origine": [
    {"a": "Temporal bone", "zone": [["pres", {"xyz": [39, 1551, 1]}, 5]], "src": "Gray, de mémoire", "txt": "processus styloïde, près de sa pointe"}
   ],
@@ -171,9 +183,11 @@
    {"t": "cote", "avec": "Stylohyoid muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant du stylo-hyoïdien : le plus antérieur des trois muscles styliens"},
    {"t": "sur", "avec": "Superior pharyngeal constrictor", "k": "lat", "src": "Gray, de mémoire", "txt": "latéral au constricteur supérieur"},
    {"t": "sous", "avec": "Medial pterygoid muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dedans du ptérygoïdien médial"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Palatoglossus muscle": {
+  "nom": "Muscle palato-glosse",
   "origine": [
    {"a": "Soft palate", "src": "Gray, de mémoire", "txt": "face inférieure de l'aponévrose palatine"}
   ],
@@ -186,12 +200,13 @@
    {"t": "cote", "avec": "Palatopharyngeus muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant du palato-pharyngien : la tonsille palatine est entre les deux arcs"},
    {"t": "sous", "avec": "Superior pharyngeal constrictor", "k": "lat", "src": "Gray, de mémoire", "txt": "en dedans du constricteur supérieur"},
    {"t": "sous", "avec": "Medial pterygoid muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dedans du ptérygoïdien médial"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Palatopharyngeus muscle": {
   "nom": "Muscle palatopharyngien",
   "origine": [
-   {"a": "Palatine bone", "zone": [["pres", {"xyz": [8, 1550, 40]}, 9]], "src": "fiche", "txt": "bord postérieur du palais osseux"},
+   {"a": "Palatine bone", "zone": [["pres", {"xyz": [8, 1550, 40]}, 9]], "src": "fiche", "txt": "bord postérieur du palais osseux", "limite": "faisceau osseux absent du modèle, qui s'arrête à l'aponévrose du voile"},
    {"a": "Soft palate", "src": "fiche", "txt": "aponévrose palatine"}
   ],
   "fin": [
@@ -206,9 +221,11 @@
    {"t": "sous", "avec": "Inferior pharyngeal constrictor", "k": "post", "src": "Gray, de mémoire", "txt": "en dedans (en avant) du constricteur inférieur"},
    {"t": "cote", "avec": "Palatoglossus muscle", "k": "post", "src": "fiche", "txt": "en arrière du palato-glosse, dont le sépare la loge de la tonsille"},
    {"t": "cote", "avec": "Stylopharyngeus muscle", "k": "med", "src": "Gray, de mémoire", "txt": "médial au stylo-pharyngien"}
-  ]
+  ],
+  "corrige": {}
  },
  "Levator veli palatini muscle": {
+  "nom": "Muscle élévateur du voile du palais",
   "origine": [
    {"a": "Temporal bone", "zone": [["pres", {"xyz": [18, 1573, 5]}, 8]], "src": "Gray, de mémoire", "txt": "face inférieure de la partie pétreuse, en avant du canal carotidien"}
   ],
@@ -221,9 +238,11 @@
    {"t": "cote", "avec": "Tensor veli palatini muscle", "k": "post", "cos": 0.3, "src": "Gray, de mémoire", "txt": "en arrière du tenseur"},
    {"t": "sous", "avec": "Superior pharyngeal constrictor", "k": "lat", "src": "Gray, de mémoire", "txt": "passe au-dessus puis en dedans du bord supérieur du constricteur supérieur"},
    {"t": "sous", "avec": "Medial pterygoid muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dedans du ptérygoïdien médial"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Tensor veli palatini muscle": {
+  "nom": "Muscle tenseur du voile du palais",
   "origine": [
    {"a": "Sphenoid bone", "zone": [["pres", {"xyz": [15.5, 1570, 24]}, 7]], "src": "Gray, de mémoire", "txt": "fosse scaphoïde, à la racine de la lame médiale du processus ptérygoïde"}
   ],
@@ -237,12 +256,13 @@
    {"t": "passe", "par": {"xyz": [15, 1551, 30]}, "d": 2.5, "src": "Gray, de mémoire", "txt": "le tendon se réfléchit sous l'hamulus ptérygoïdien"},
    {"t": "cote", "avec": "Levator veli palatini muscle", "k": "ant", "cos": 0.3, "src": "Gray, de mémoire", "txt": "en avant de l'élévateur"},
    {"t": "sous", "avec": "Medial pterygoid muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dedans du ptérygoïdien médial, contre la lame médiale"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Superior pharyngeal constrictor": {
   "nom": "Constricteur supérieur du pharynx",
   "origine": [
-   {"a": "Sphenoid bone", "zone": [["pres", {"xyz": [15, 1551, 30]}, 6]], "src": "fiche", "txt": "hamulus ptérygoïdien"},
+   {"a": "Sphenoid bone", "zone": [["pres", {"xyz": [15, 1551, 30]}, 6]], "src": "fiche", "txt": "hamulus ptérygoïdien", "limite": "le modèle s'arrête à 10 mm de l'hamulus"},
    {"a": "Mandible", "zone": [["pres", {"xyz": [31, 1533, 41]}, 7]], "src": "fiche", "txt": "extrémité postérieure de la ligne mylo-hyoïdienne"}
   ],
   "fin": [
@@ -254,13 +274,14 @@
   "volume": [1.5, 8],
   "volume_src": "de mémoire : lame mince",
   "regles": [
-   {"t": "passe", "par": {"entre": [{"xyz": [15, 1551, 30]}, {"xyz": [31, 1533, 41]}, 0.5]}, "d": 5, "src": "fiche", "txt": "naît du raphé ptérygo-mandibulaire, tendu de l'hamulus à la mandibule"},
+   {"t": "passe", "par": {"entre": [{"xyz": [15, 1551, 30]}, {"xyz": [31, 1533, 41]}, 0.5]}, "d": 5, "src": "fiche", "txt": "naît du raphé ptérygo-mandibulaire, tendu de l'hamulus à la mandibule", "limite": "le modèle s'arrête avant le raphé"},
    {"t": "sous", "avec": "Middle pharyngeal constrictor", "k": "post", "src": "fiche", "txt": "son bord inférieur est recouvert par le constricteur moyen"},
    {"t": "sous", "avec": "Medial pterygoid muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dedans du ptérygoïdien médial"},
    {"t": "sous", "avec": "Stylopharyngeus muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dedans du stylo-pharyngien, avant que celui-ci ne passe sous son bord inférieur"},
    {"t": "sur", "avec": "Palatopharyngeus muscle", "k": "post", "src": "Gray, de mémoire", "txt": "enveloppe en arrière le palato-pharyngien"},
    {"t": "sur", "avec": "Longus capitis muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant du long de la tête et de la lame prévertébrale"}
-  ]
+  ],
+  "fige": "l'écart (10 mm à l'hamulus) dépasse ce qu'une déformation peut combler"
  },
  "Middle pharyngeal constrictor": {
   "nom": "Constricteur moyen du pharynx",
@@ -284,7 +305,8 @@
    {"t": "sur", "avec": "Palatopharyngeus muscle", "k": "post", "ou": {"dela": {"xyz": [11, 0, 0]}, "vers": "med"}, "src": "Gray, de mémoire", "txt": "enveloppe en arrière le palato-pharyngien"},
    {"t": "sur", "avec": "Stylopharyngeus muscle", "k": "lat", "ou": {"niv": "Hyoid bone", "m": 0}, "src": "fiche", "txt": "le stylo-pharyngien passe à sa face profonde"},
    {"t": "sur", "avec": "Longus colli muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant des muscles prévertébraux"}
-  ]
+  ],
+  "corrige": {"lisse": 2, "cede": 3, "ordres": [{"t": "pousse", "ou": [{"pres": "Inferior pharyngeal constrictor", "d": 2.5}], "mm": [0, 0, 1.8]}]}
  },
  "Inferior pharyngeal constrictor": {
   "nom": "Constricteur inférieur du pharynx",
@@ -306,7 +328,8 @@
    {"t": "sur", "avec": "Longus colli muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant du long du cou"},
    {"t": "sur", "avec": "Posterior crico-arytenoid muscle", "k": "post", "src": "Gray, de mémoire", "txt": "en arrière du larynx et du crico-aryténoïdien postérieur"},
    {"t": "bout", "vers": "inf", "a": "Oesophagus", "d": 6, "src": "fiche", "txt": "son bord inférieur se continue avec l'œsophage"}
-  ]
+  ],
+  "corrige": {"lisse": 2, "cede": 0.5}
  },
  "Stylopharyngeus muscle": {
   "nom": "Muscle stylopharyngien",
@@ -327,7 +350,8 @@
    {"t": "cote", "avec": "Stylohyoid muscle", "k": "med", "cos": 0.3, "ou": {"dela": {"xyz": [0, 1525, 0]}, "vers": "sup"}, "src": "Gray, de mémoire", "txt": "le plus médial des trois muscles styliens, au-dessus de l'angle de la mandibule"},
    {"t": "passe", "par": {"os": "Glossopharyngeal nerve (IX)"}, "d": 3, "src": "fiche", "txt": "le nerf glosso-pharyngien contourne sa face latérale"},
    {"t": "sur", "avec": "Internal carotid artery", "k": "ant", "src": "Gray, de mémoire", "txt": "passe entre les carotides, en avant de l'interne"}
-  ]
+  ],
+  "corrige": {"lisse": 3, "ordres": [{"t": "pousse", "ou": [{"pres": "Middle pharyngeal constrictor", "d": 3}], "mm": [-1.5, 0, 0]}]}
  },
  "Straight part of cricothyroid muscle": {
   "nom": "Partie droite du muscle cricothyroïdien",
@@ -344,7 +368,8 @@
    {"t": "cote", "avec": "Oblique part of cricothyroid muscle", "k": "ant", "cos": 0.3, "src": "Gray, de mémoire", "txt": "en avant de la partie oblique"},
    {"t": "cote", "avec": "Lateral crico-arytenoid muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "hors du larynx, en avant du crico-aryténoïdien latéral"},
    {"t": "sous", "avec": "Sternohyoid muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "recouvert par les muscles infra-hyoïdiens"}
-  ]
+  ],
+  "corrige": {"lisse": 40, "ordres": [{"t": "pousse", "mm": [-1, -2, 7], "poids": 3}]}
  },
  "Oblique part of cricothyroid muscle": {
   "nom": "Partie oblique du muscle cricothyroïdien",
@@ -360,7 +385,8 @@
    {"t": "cote", "avec": "Straight part of cricothyroid muscle", "k": "lat", "cos": 0.3, "src": "Gray, de mémoire", "txt": "en dehors de la partie droite"},
    {"t": "longe", "avec": "Cricoid cartilage", "d": 2, "src": "Gray, de mémoire", "txt": "contre la face latérale du cricoïde"},
    {"t": "sous", "avec": "Sternothyroid muscle", "k": "ant+lat", "src": "Gray, de mémoire", "txt": "recouvert par le sterno-thyroïdien"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Lateral crico-arytenoid muscle": {
   "nom": {"fr": "Muscle crico-aryténoïdien latéral", "la": "Musculus cricoarytenoideus lateralis"},
@@ -376,7 +402,8 @@
    {"t": "cote", "avec": "Posterior crico-arytenoid muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant du crico-aryténoïdien postérieur"},
    {"t": "cote", "avec": "External part of thyro-arytenoid muscle", "k": "inf", "axe": "ant", "src": "Gray, de mémoire", "txt": "au-dessous du thyro-aryténoïdien"},
    {"t": "bout", "vers": "post", "a": "Arytenoid cartilage", "zone": [["pres", "Muscular process", 2.5]], "d": 2.5, "src": "fiche", "txt": "son bout postérieur s'arrête au processus musculaire, sans dépasser l'aryténoïde"}
-  ]
+  ],
+  "corrige": {"lisse": 12, "ordres": [{"t": "pousse", "mm": [0, -2, 6]}]}
  },
  "Posterior crico-arytenoid muscle": {
   "nom": "Muscle crico-aryténoïdien postérieur",
@@ -391,7 +418,8 @@
    {"t": "longe", "avec": "Cricoid cartilage", "d": 1.5, "axe": "lat", "src": "fiche", "txt": "plaqué contre la lame du cricoïde"},
    {"t": "sous", "avec": "Inferior pharyngeal constrictor", "k": "post", "src": "Gray, de mémoire", "txt": "en avant du constricteur inférieur et de la paroi du pharynx"},
    {"t": "bout", "vers": "sup", "a": "Arytenoid cartilage", "zone": [["pres", "Muscular process", 2.5]], "d": 2.5, "src": "fiche", "txt": "son bout supérieur est au processus musculaire de l'aryténoïde"}
-  ]
+  ],
+  "corrige": {"lisse": 12, "ordres": [{"t": "pousse", "mm": [1, -3, 7]}]}
  },
  "Transverse arytenoid muscle": {
   "nom": "Muscle aryténoïdien transverse",
@@ -407,7 +435,8 @@
    {"t": "sur", "avec": "Cricoid cartilage", "k": "sup", "src": "Gray, de mémoire", "txt": "au-dessus de la lame du cricoïde"},
    {"t": "sur", "avec": "Arytenoid cartilage.l", "k": "post", "src": "fiche", "txt": "en arrière de l'aryténoïde gauche"},
    {"t": "sur", "avec": "Arytenoid cartilage.r", "k": "post", "src": "fiche", "txt": "en arrière de l'aryténoïde droit"}
-  ]
+  ],
+  "fige": "aucun gain mesurable"
  },
  "Ary-epiglottic part of oblique arytenoid muscle": {
   "nom": "Partie ary-épiglottique du muscle aryténoïdien oblique",
@@ -423,7 +452,8 @@
    {"t": "passe", "par": {"entre": [{"repere": "Apex of arytenoid cartilage", "dans": "Arytenoid cartilage"}, {"bord": ["Epiglottis", "lat"]}, 0.5]}, "d": 3, "src": "fiche", "txt": "dans le pli ary-épiglottique, tendu du sommet de l'aryténoïde au bord de l'épiglotte"},
    {"t": "cote", "avec": "Thyro-epiglottic part of thyro-arytenoid muscle", "k": "post", "src": "Gray, de mémoire", "txt": "en arrière de la partie thyro-épiglottique"},
    {"t": "cote", "avec": "Epiglottis", "k": "post", "cos": 0.3, "src": "Gray, de mémoire", "txt": "monte en arrière de l'épiglotte, vers son bord latéral"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "External part of thyro-arytenoid muscle": {
   "nom": "Partie externe du muscle thyro-aryténoïdien",
@@ -439,9 +469,11 @@
    {"t": "cote", "avec": "Vocalis muscle", "k": "lat", "axe": "ant", "src": "fiche", "txt": "en dehors du muscle vocal"},
    {"t": "sous", "avec": "Thyrohyoid muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dedans de la lame du cartilage thyroïde, qui le sépare du thyro-hyoïdien"},
    {"t": "cote", "avec": "Vocal ligament", "k": "lat", "axe": "ant", "src": "Gray, de mémoire", "txt": "en dehors du ligament vocal"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Vocalis muscle": {
+  "nom": "Muscle vocal",
   "origine": [
    {"a": "Thyroid cartilage", "zone": [["pres", {"xyz": [0, 1474, 28]}, 5], ["face", "post", 80]], "src": "Gray, de mémoire", "txt": "face interne de l'angle du cartilage thyroïde"}
   ],
@@ -454,7 +486,8 @@
    {"t": "longe", "avec": "Vocal ligament", "d": 2, "axe": "ant", "src": "Gray, de mémoire", "txt": "longe le ligament vocal sur toute sa longueur"},
    {"t": "cote", "avec": "Vocal ligament", "k": "lat", "axe": "ant", "src": "Gray, de mémoire", "txt": "latéral au ligament vocal"},
    {"t": "cote", "avec": "External part of thyro-arytenoid muscle", "k": "med", "axe": "ant", "src": "Gray, de mémoire", "txt": "en dedans de la partie externe"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Thyro-epiglottic part of thyro-arytenoid muscle": {
   "nom": "Partie thyro-épiglottique du muscle thyro-aryténoïdien",
@@ -470,7 +503,8 @@
    {"t": "sur", "avec": "External part of thyro-arytenoid muscle", "k": "sup", "src": "fiche", "txt": "au-dessus de la partie externe"},
    {"t": "sous", "avec": "Thyrohyoid muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dedans de la lame du cartilage thyroïde, qui le sépare du thyro-hyoïdien"},
    {"t": "cote", "avec": "Vestibular ligament", "k": "sup", "axe": "ant", "src": "Gray, de mémoire", "txt": "au-dessus du ligament vestibulaire, dans la paroi du vestibule"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Sternohyoid muscle": {
   "nom": "Muscle sternohyoïdien",
@@ -489,7 +523,8 @@
    {"t": "cote", "avec": "Omohyoid muscle", "k": "med", "src": "fiche", "txt": "médial à l'omo-hyoïdien"},
    {"t": "sur", "avec": "Thyroid gland", "k": "ant", "src": "Gray, de mémoire", "txt": "devant la glande thyroïde"},
    {"t": "sous", "avec": "Sternocleidomastoid muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "son origine est couverte par le sterno-cléido-mastoïdien"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Sternothyroid muscle": {
   "nom": "Muscle sternothyroïdien",
@@ -506,7 +541,8 @@
    {"t": "sur", "avec": "Thyroid gland", "k": "ant", "src": "fiche", "txt": "recouvre en avant la glande thyroïde"},
    {"t": "sur", "avec": "Trachea", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant de la trachée"},
    {"t": "bout", "vers": "inf", "a": "Manubrium of sternum", "zone": [["sup", 0.1, 0.7], ["face", "post", 80]], "d": 5, "src": "Gray, de mémoire", "txt": "son origine descend plus bas que celle du sterno-hyoïdien, sur la face postérieure du manubrium"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Thyrohyoid muscle": {
   "nom": "Muscle thyrohyoïdien",
@@ -523,7 +559,8 @@
    {"t": "sous", "avec": "Omohyoid muscle", "k": "ant+lat", "src": "Gray, de mémoire", "txt": "recouvert par l'omo-hyoïdien"},
    {"t": "sur", "avec": "External part of thyro-arytenoid muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dehors de la lame du cartilage thyroïde, qui le sépare du thyro-aryténoïdien"},
    {"t": "passe", "par": {"os": "Superior laryngeal nerve"}, "d": 4, "src": "fiche", "txt": "recouvre la membrane thyro-hyoïdienne là où la traverse le nerf laryngé supérieur"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Omohyoid muscle": {
   "nom": "Muscle omohyoïdien",
@@ -538,11 +575,12 @@
   "regles": [
    {"t": "cote", "avec": "Sternohyoid muscle", "k": "lat", "src": "fiche", "txt": "latéral au sterno-hyoïdien"},
    {"t": "sous", "avec": "Sternocleidomastoid muscle", "k": "ant+lat", "src": "fiche", "txt": "croise le cou sous le sterno-cléido-mastoïdien"},
-   {"t": "sur", "avec": "Internal jugular vein", "k": "ant+lat", "src": "fiche", "txt": "son tendon intermédiaire passe devant la veine jugulaire interne"},
+   {"t": "sur", "avec": "Internal jugular vein", "k": "ant+lat", "src": "fiche", "txt": "son tendon intermédiaire passe devant la veine jugulaire interne", "limite": "la veine du modèle est trop en avant, elle entre aussi dans le sterno-cléido-mastoïdien : à voir avec les vaisseaux"},
    {"t": "sur", "avec": "Scalenus anterior muscle", "k": "ant+lat", "src": "Gray, de mémoire", "txt": "en avant du scalène antérieur"},
    {"t": "sous", "avec": "Platysma", "k": "ant+lat", "src": "Gray, de mémoire", "txt": "recouvert par le platysma"},
    {"t": "sur", "avec": "Thyrohyoid muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant du thyro-hyoïdien"}
-  ]
+  ],
+  "fige": "c'est la veine jugulaire interne du modèle qui passe trop en avant : à voir avec les vaisseaux"
  },
  "Sternocleidomastoid muscle": {
   "nom": "Muscle sternocléidomastoïdien",
@@ -566,7 +604,8 @@
    {"t": "sur", "avec": "Scalenus anterior muscle", "k": "ant+lat", "src": "Gray, de mémoire", "txt": "en avant des scalènes"},
    {"t": "sous", "avec": "External jugular vein", "k": "lat", "src": "fiche", "txt": "croisé en surface par la veine jugulaire externe"},
    {"t": "insere", "a": "Temporal bone", "zone": [["pres", "Mastoid process", 10], ["face", "lat", 70]], "min": 0.4, "src": "Gray, de mémoire", "txt": "s'étale sur la face latérale du processus mastoïde"}
-  ]
+  ],
+  "corrige": {"lisse": 3, "cede": 3, "ordres": [{"t": "pousse", "ou": [{"pres": "Splenius capitis muscle", "d": 3}], "mm": [1, 0, 0]}]}
  },
  "Longus capitis muscle": {
   "nom": "Muscle long de la tête",
@@ -586,7 +625,8 @@
    {"t": "sur", "avec": "Rectus anterior capitis muscle", "k": "ant", "src": "fiche", "txt": "en avant du droit antérieur de la tête"},
    {"t": "cote", "avec": "Scalenus anterior muscle", "k": "med", "cos": 0.3, "src": "fiche", "txt": "en dedans des scalènes"},
    {"t": "sous", "avec": "Superior pharyngeal constrictor", "k": "ant", "src": "Gray, de mémoire", "txt": "en arrière du pharynx"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Longus colli muscle": {
   "nom": "Muscle long du cou",
@@ -609,12 +649,13 @@
    {"t": "cote", "avec": "Scalenus anterior muscle", "k": "med", "cos": 0.3, "src": "fiche", "txt": "en dedans des scalènes"},
    {"t": "sous", "avec": "Inferior pharyngeal constrictor", "k": "ant", "src": "Gray, de mémoire", "txt": "en arrière du pharynx"},
    {"t": "longe", "avec": "Anterior longitudinal ligament", "d": 5, "src": "fiche", "txt": "contre les corps vertébraux, au bord du ligament longitudinal antérieur"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Scalenus anterior muscle": {
   "nom": "Muscle scalène antérieur",
   "origine": [
-   {"a": "Vertebra C3", "zone": [["pres", {"xyz": [22, 1506.5, -8]}, 4.5]], "src": "fiche", "txt": "tubercule antérieur du processus transverse de C3"},
+   {"a": "Vertebra C3", "zone": [["pres", {"xyz": [22, 1506.5, -8]}, 4.5]], "src": "fiche", "txt": "tubercule antérieur du processus transverse de C3", "limite": "chef de C3 absent du modèle"},
    {"a": "Vertebra C4", "zone": [["pres", {"xyz": [23, 1491, -8]}, 4.5]], "src": "fiche", "txt": "tubercule antérieur du processus transverse de C4"},
    {"a": "Vertebra C5", "zone": [["pres", {"xyz": [24, 1476, -9]}, 4.5]], "src": "fiche", "txt": "tubercule antérieur du processus transverse de C5"},
    {"a": "Vertebra C6", "zone": [["pres", {"xyz": [25.5, 1460, -10]}, 4.5]], "src": "fiche", "txt": "tubercule antérieur du processus transverse de C6"}
@@ -633,7 +674,8 @@
    {"t": "sur", "avec": "Right subclavian artery", "k": "ant", "seul": "r", "src": "fiche", "txt": "l'artère subclavière passe derrière lui"},
    {"t": "sur", "avec": "Roots of brachial plexus", "k": "ant", "src": "fiche", "txt": "le plexus brachial passe derrière lui"},
    {"t": "sous", "avec": "Sternocleidomastoid muscle", "k": "ant+lat", "src": "Gray, de mémoire", "txt": "en arrière du sterno-cléido-mastoïdien"}
-  ]
+  ],
+  "fige": "chef de C3 absent du modèle, le reste est sain"
  },
  "Scalenus medius muscle": {
   "nom": "Muscle scalène moyen",
@@ -657,12 +699,13 @@
    {"t": "sous", "avec": "Right subclavian artery", "k": "ant", "seul": "r", "src": "fiche", "txt": "l'artère subclavière passe devant lui"},
    {"t": "sous", "avec": "Roots of brachial plexus", "k": "ant", "src": "fiche", "txt": "le plexus brachial passe devant lui"},
    {"t": "cote", "avec": "Levator scapulae", "k": "ant", "cos": 0.3, "src": "Gray, de mémoire", "txt": "en avant de l'élévateur de la scapula"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Scalenus posterior muscle": {
   "nom": "Muscle scalène postérieur",
   "origine": [
-   {"a": "Vertebra C4", "zone": [["pres", {"xyz": [28, 1492, -11.5]}, 4.5]], "src": "fiche", "txt": "tubercule postérieur du processus transverse de C4"},
+   {"a": "Vertebra C4", "zone": [["pres", {"xyz": [28, 1492, -11.5]}, 4.5]], "src": "fiche", "txt": "tubercule postérieur du processus transverse de C4", "limite": "chef de C4 absent du modèle"},
    {"a": "Vertebra C5", "zone": [["pres", {"xyz": [29, 1475, -14]}, 4.5]], "src": "fiche", "txt": "tubercule postérieur du processus transverse de C5"},
    {"a": "Vertebra C6", "zone": [["pres", {"xyz": [29, 1463, -17]}, 4.5]], "src": "fiche", "txt": "tubercule postérieur du processus transverse de C6"}
   ],
@@ -674,7 +717,8 @@
   "regles": [
    {"t": "cote", "avec": "Scalenus medius muscle", "k": "post", "cos": 0.3, "src": "fiche", "txt": "en arrière du scalène moyen"},
    {"t": "sous", "avec": "Levator scapulae", "k": "post+lat", "src": "Gray, de mémoire", "txt": "en avant et en dedans de l'élévateur de la scapula"}
-  ]
+  ],
+  "fige": "chef de C4 absent du modèle, le reste est sain"
  },
  "Platysma": {
   "nom": "Platysma",
@@ -696,8 +740,9 @@
    {"t": "sur", "avec": "Superficial investing cervical fascia", "k": "lat", "src": "fiche", "txt": "en dehors du fascia cervical"},
    {"t": "sur", "avec": "External jugular vein", "k": "lat", "src": "Gray, de mémoire", "txt": "la veine jugulaire externe descend sous lui"},
    {"t": "sur", "avec": "Anterior belly of digastric muscle", "k": "inf", "src": "Gray, de mémoire", "txt": "recouvre la région submandibulaire"},
-   {"t": "bout", "vers": "inf", "a": "Clavicular head of pectoralis major muscle", "d": 4, "src": "Gray, de mémoire", "txt": "descend plus bas que la clavicule, jusque devant la 2e côte"}
-  ]
+   {"t": "bout", "vers": "inf", "a": "Clavicular head of pectoralis major muscle", "d": 4, "src": "Gray, de mémoire", "txt": "descend plus bas que la clavicule, jusque devant la 2e côte", "limite": "la partie thoracique du platysma manque dans le modèle"}
+  ],
+  "corrige": {"lisse": 2}
  },
  "Rectus anterior capitis muscle": {
   "nom": "Muscle droit antérieur de la tête",
@@ -712,7 +757,8 @@
   "regles": [
    {"t": "sous", "avec": "Longus capitis muscle", "k": "ant", "src": "fiche", "txt": "en arrière du long de la tête"},
    {"t": "cote", "avec": "Rectus lateralis capitis muscle", "k": "med", "src": "fiche", "txt": "en dedans du droit latéral"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Rectus lateralis capitis muscle": {
   "nom": "Muscle droit latéral de la tête",
@@ -729,7 +775,8 @@
    {"t": "sous", "avec": "Internal jugular vein", "k": "ant", "src": "fiche", "txt": "la veine jugulaire interne passe devant lui"},
    {"t": "sur", "avec": "Vertebral artery", "k": "ant", "src": "fiche", "txt": "l'artère vertébrale passe derrière lui"},
    {"t": "cote", "avec": "Obliquus superior capitis muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant de l'oblique supérieur"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Rectus posterior major capitis muscle": {
   "nom": "Muscle grand droit postérieur de la tête",
@@ -746,7 +793,8 @@
    {"t": "sous", "avec": "Spinalis capitis muscle", "k": "post", "src": "Gray, de mémoire", "txt": "en avant du semi-épineux de la tête (identifiant « Spinalis capitis »)"},
    {"t": "cote", "avec": "Obliquus superior capitis muscle", "k": "med", "cos": 0.3, "src": "Gray, de mémoire", "txt": "en dedans de l'oblique supérieur"},
    {"t": "cote", "avec": "Obliquus inferior capitis muscle", "k": "sup", "axe": "lat", "cos": 0.3, "src": "fiche", "txt": "au-dessus de l'oblique inférieur : bord supéro-médial du triangle suboccipital"}
-  ]
+  ],
+  "corrige": {"cede": 3, "ordres": [{"t": "pousse", "ou": [{"pres": "Spinalis capitis muscle", "d": 2}], "mm": [0, 0, 2]}]}
  },
  "Rectus posterior minor capitis muscle": {
   "nom": "Muscle petit droit postérieur de la tête",
@@ -762,7 +810,8 @@
    {"t": "cote", "avec": "Rectus posterior major capitis muscle", "k": "med", "src": "fiche", "txt": "en dedans du grand droit postérieur"},
    {"t": "sous", "avec": "Spinalis capitis muscle", "k": "post", "src": "fiche", "txt": "en avant du semi-épineux de la tête (identifiant « Spinalis capitis »)"},
    {"t": "sous", "avec": "Rectus posterior major capitis muscle", "k": "post", "src": "Gray, de mémoire", "txt": "en partie recouvert par le grand droit postérieur"}
-  ]
+  ],
+  "fige": "trop mince : la correction plisse la surface"
  },
  "Obliquus inferior capitis muscle": {
   "nom": "Muscle oblique inférieur de la tête",
@@ -779,7 +828,8 @@
    {"t": "sous", "avec": "Spinalis capitis muscle", "k": "post", "src": "Gray, de mémoire", "txt": "en avant du semi-épineux de la tête (identifiant « Spinalis capitis »)"},
    {"t": "sous", "avec": "Splenius capitis muscle", "k": "post", "src": "Gray, de mémoire", "txt": "en avant du splénius de la tête"},
    {"t": "passe", "par": {"os": "Greater occipital nerve"}, "d": 4, "src": "fiche", "txt": "le nerf grand occipital contourne son bord inférieur"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Obliquus superior capitis muscle": {
   "nom": "Muscle oblique supérieur de la tête",
@@ -796,7 +846,8 @@
    {"t": "sous", "avec": "Splenius capitis muscle", "k": "post+lat", "src": "Gray, de mémoire", "txt": "recouvert par le splénius de la tête"},
    {"t": "sous", "avec": "Longissimus capitis muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "recouvert par le longissimus de la tête"},
    {"t": "cote", "avec": "Obliquus inferior capitis muscle", "k": "sup", "axe": "ant", "cos": 0.3, "src": "Gray, de mémoire", "txt": "au-dessus de l'oblique inférieur"}
-  ]
+  ],
+  "fige": "trop mince : la correction plisse la surface"
  },
  "Superficial part of masseter": {
   "nom": "Partie superficielle du muscle masséter",
@@ -817,8 +868,10 @@
    {"t": "sous", "avec": "Risorius muscle", "k": "lat", "src": "fiche", "txt": "croisé en surface par le risorius"},
    {"t": "sous", "avec": "Parotid duct", "k": "lat", "src": "fiche", "txt": "croisé en surface par le conduit parotidien"},
    {"t": "sur", "avec": "Bucinator", "k": "lat", "src": "Gray, de mémoire", "txt": "en dehors du buccinateur"},
-   {"t": "insere", "a": "Mandible", "zone": [["ant", 0.5, 1], ["sup", 0.5, 0.8], ["face", "lat", 60]], "min": 0.5, "src": "fiche", "txt": "s'étale sur la moitié inférieure de la face latérale du ramus"}
-  ]
+   {"t": "insere", "a": "Mandible", "zone": [["ant", 0.5, 1], ["sup", 0.5, 0.8], ["face", "lat", 60]], "min": 0.5, "src": "fiche", "txt": "s'étale sur la moitié inférieure de la face latérale du ramus", "limite": "le modèle laisse libre l'angle de la mandibule"}
+  ],
+  "corrige": {},
+  "limites": {"volume": "volume de la forme d'origine : une déformation qui garde la surface ne le change pas"}
  },
  "Deep part of masseter": {
   "nom": "Partie profonde du muscle masséter",
@@ -837,7 +890,8 @@
    {"t": "sur", "avec": "Superior head of lateral pterygoid muscle", "k": "lat", "src": "fiche", "txt": "en dehors du ramus et de la fosse infratemporale"},
    {"t": "sur", "avec": "Temporalis muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dehors du tendon du temporal"},
    {"t": "sous", "avec": "Parotid gland", "k": "lat", "src": "fiche", "txt": "recouvert en arrière par la glande parotide"}
-  ]
+  ],
+  "corrige": {}
  },
  "Temporalis muscle": {
   "nom": "Muscle temporal",
@@ -862,7 +916,8 @@
    {"t": "sur", "avec": "Superior head of lateral pterygoid muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dehors du ptérygoïdien latéral"},
    {"t": "insere", "a": "Temporal bone", "zone": [["sup", 0, 0.4], ["face", "lat", 50]], "min": 0.7, "src": "fiche", "txt": "remplit la fosse temporale : écaille du temporal"},
    {"t": "insere", "a": "Mandible", "zone": [["pres", {"xyz": [41, 1562, 46]}, 8]], "min": 0.5, "src": "fiche", "txt": "enveloppe le processus coronoïde"}
-  ]
+  ],
+  "fige": "aucun gain mesurable"
  },
  "Temporoparietalis muscle": {
   "nom": "Muscle temporopariétal",
@@ -879,7 +934,9 @@
    {"t": "sur", "avec": "Superficial layer of temporal fascia", "k": "lat", "src": "Gray, de mémoire", "txt": "superficiel au fascia temporal"},
    {"t": "cote", "avec": "Occipitalis muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant du muscle occipital"},
    {"t": "cote", "avec": "Frontalis muscle", "k": "post", "src": "Gray, de mémoire", "txt": "en arrière du frontal"}
-  ]
+  ],
+  "fige": "épaisseur du modèle : une déformation ne la corrige pas",
+  "limites": {"volume": "volume de la forme d'origine : une déformation qui garde la surface ne le change pas"}
  },
  "Medial pterygoid muscle": {
   "nom": "Muscle ptérygoïdien médial",
@@ -899,7 +956,9 @@
    {"t": "sur", "avec": "Superior pharyngeal constrictor", "k": "lat", "src": "Gray, de mémoire", "txt": "en dehors du constricteur supérieur"},
    {"t": "sur", "avec": "Tensor veli palatini muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dehors du tenseur du voile"},
    {"t": "insere", "a": "Mandible", "zone": [["pres", {"xyz": [35.5, 1530, 17]}, 10], ["face", "med", 60]], "min": 0.4, "src": "fiche", "txt": "s'étale sur la face médiale de l'angle"}
-  ]
+  ],
+  "fige": "volume du modèle : aucun gain à déplacer",
+  "limites": {"volume": "volume de la forme d'origine : une déformation qui garde la surface ne le change pas"}
  },
  "Inferior head of lateral pterygoid muscle": {
   "nom": "Chef inférieur du muscle ptérygoïdien latéral",
@@ -918,7 +977,9 @@
    {"t": "sur", "avec": "Medial pterygoid muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dehors du ptérygoïdien médial"},
    {"t": "sous", "avec": "Deep part of masseter", "k": "lat", "src": "fiche", "txt": "en dedans du ramus, qui le sépare du masséter"},
    {"t": "insere", "a": "Sphenoid bone", "zone": [["pres", {"xyz": [26, 1566, 29]}, 10], ["face", "lat", 60]], "min": 0.5, "src": "fiche", "txt": "origine étalée sur la face latérale de la lame latérale"}
-  ]
+  ],
+  "fige": "trop mince : la correction plisse la surface",
+  "limites": {"volume": "volume de la forme d'origine : une déformation qui garde la surface ne le change pas"}
  },
  "Superior head of lateral pterygoid muscle": {
   "nom": "Chef supérieur du muscle ptérygoïdien latéral",
@@ -938,14 +999,15 @@
    {"t": "sous", "avec": "Temporalis muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dedans du tendon du temporal"},
    {"t": "sur", "avec": "Medial pterygoid muscle", "k": "sup", "src": "Gray, de mémoire", "txt": "au-dessus du ptérygoïdien médial"},
    {"t": "sous", "avec": "Deep part of masseter", "k": "lat", "src": "Gray, de mémoire", "txt": "en dedans du masséter et de l'arcade zygomatique"}
-  ]
+  ],
+  "fige": "trop mince : la correction plisse la surface"
  },
  "Bucinator": {
   "nom": "Muscle buccinateur",
   "origine": [
    {"a": "Mandible", "zone": [["pres", {"xyz": [31, 1525, 56]}, 9]], "src": "fiche", "txt": "processus alvéolaire de la mandibule, en regard des molaires"},
    {"a": "Maxilla", "zone": [["pres", {"xyz": [31, 1547, 57]}, 9]], "src": "fiche", "txt": "processus alvéolaire du maxillaire, en regard des molaires"},
-   {"a": "Superior pharyngeal constrictor", "src": "fiche", "txt": "raphé ptérygo-mandibulaire, qui l'unit au constricteur supérieur"}
+   {"a": "Superior pharyngeal constrictor", "src": "fiche", "txt": "raphé ptérygo-mandibulaire, qui l'unit au constricteur supérieur", "limite": "le modèle s'arrête avant le raphé"}
   ],
   "fin": [
    {"a": "Orbicularis oris muscle", "zone": [["pres", {"bord": ["Orbicularis oris muscle", "lat"]}, 10]], "src": "fiche", "txt": "modiolus et lèvres"}
@@ -955,12 +1017,13 @@
   "volume": [1, 7],
   "volume_src": "de mémoire : lame quadrilatère de 3 à 4 mm",
   "regles": [
-   {"t": "passe", "par": {"entre": [{"xyz": [15, 1551, 30]}, {"xyz": [31, 1533, 41]}, 0.5]}, "d": 5, "src": "fiche", "txt": "naît du raphé ptérygo-mandibulaire"},
+   {"t": "passe", "par": {"entre": [{"xyz": [15, 1551, 30]}, {"xyz": [31, 1533, 41]}, 0.5]}, "d": 5, "src": "fiche", "txt": "naît du raphé ptérygo-mandibulaire", "limite": "le modèle s'arrête à 12 mm du raphé"},
    {"t": "sous", "avec": "Superficial part of masseter", "k": "lat", "src": "Gray, de mémoire", "txt": "en dedans du masséter"},
    {"t": "sous", "avec": "Zygomaticus major muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dedans du grand zygomatique"},
    {"t": "sous", "avec": "Risorius muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dedans du risorius"},
    {"t": "passe", "par": {"bord": ["Parotid duct", "med"]}, "d": 3, "src": "fiche", "txt": "traversé par le conduit parotidien"}
-  ]
+  ],
+  "fige": "l'écart au raphé (12 mm) dépasse ce qu'une déformation peut combler"
  },
  "Orbicularis oris muscle": {
   "nom": "Muscle orbiculaire de la bouche",
@@ -982,7 +1045,8 @@
    {"t": "sur", "avec": "Lower medial incisor", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant des arcades dentaires"},
    {"t": "sur", "avec": "Depressor septi nasi", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant de l'abaisseur du septum"},
    {"t": "cote", "avec": "Bucinator", "k": "ant", "src": "fiche", "txt": "en avant du buccinateur"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Risorius muscle": {
   "nom": "Muscle risorius",
@@ -1001,7 +1065,8 @@
    {"t": "sur", "avec": "Bucinator", "k": "lat", "src": "Gray, de mémoire", "txt": "superficiel au buccinateur"},
    {"t": "cote", "avec": "Zygomaticus major muscle", "k": "inf", "axe": "ant", "src": "Gray, de mémoire", "txt": "au-dessous du grand zygomatique"},
    {"t": "etendue", "k": "sup", "sur": "Orbicularis oris muscle", "debut": [-0.1, 0.8], "fin": [0.2, 1.1], "src": "fiche", "txt": "presque horizontal : tient dans la hauteur de la bouche"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Zygomaticus major muscle": {
   "nom": "Muscle grand zygomatique",
@@ -1019,7 +1084,8 @@
    {"t": "cote", "avec": "Zygomaticus minor muscle", "k": "lat", "src": "fiche", "txt": "en dehors du petit zygomatique"},
    {"t": "sur", "avec": "Superficial part of masseter", "k": "lat", "src": "Gray, de mémoire", "txt": "superficiel au masséter"},
    {"t": "sur", "avec": "Bucinator", "k": "lat", "src": "Gray, de mémoire", "txt": "superficiel au buccinateur"}
-  ]
+  ],
+  "corrige": {"ordres": [{"t": "pousse", "ou": [{"pres": "Superficial part of masseter", "d": 3}], "mm": [1.9, 0, 0.8]}], "lisse": 3}
  },
  "Zygomaticus minor muscle": {
   "nom": "Muscle petit zygomatique",
@@ -1038,7 +1104,8 @@
    {"t": "cote", "avec": "Levator labii superioris", "k": "lat", "src": "fiche", "txt": "en dehors de l'élévateur de la lèvre supérieure"},
    {"t": "sur", "avec": "Levator anguli oris", "k": "ant", "src": "Gray, de mémoire", "txt": "superficiel à l'élévateur de l'angle"},
    {"t": "sous", "avec": "Orbital part of orbicularis oculi", "k": "ant", "src": "Gray, de mémoire", "txt": "son origine est couverte par l'orbiculaire de l'œil"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Levator labii superioris": {
   "nom": "Muscle élévateur de la lèvre supérieure",
@@ -1058,7 +1125,8 @@
    {"t": "cote", "avec": "Zygomaticus minor muscle", "k": "med", "src": "fiche", "txt": "en dedans du petit zygomatique"},
    {"t": "sous", "avec": "Orbital part of orbicularis oculi", "k": "ant", "src": "fiche", "txt": "couvert en haut par l'orbiculaire de l'œil"},
    {"t": "sur", "avec": "Infra-orbital artery", "k": "ant", "ou": {"dela": {"xyz": [25, 1570, 73]}, "vers": "inf"}, "src": "fiche", "txt": "recouvre le paquet vasculo-nerveux infra-orbitaire"}
-  ]
+  ],
+  "fige": "trop mince : la correction plisse la surface et le vide de son volume"
  },
  "Levator nasolabialis": {
   "nom": "Muscle élévateur nasolabial",
@@ -1076,7 +1144,8 @@
    {"t": "cote", "avec": "Levator labii superioris", "k": "med", "src": "fiche", "txt": "en dedans de l'élévateur de la lèvre supérieure"},
    {"t": "sur", "avec": "Nasalis muscle", "k": "ant+lat", "src": "Gray, de mémoire", "txt": "superficiel au muscle nasal"},
    {"t": "sur", "avec": "Maxilla", "k": "ant+lat", "src": "fiche", "txt": "sur le processus frontal du maxillaire"}
-  ]
+  ],
+  "fige": "trop mince : l'étirer jusqu'à la lèvre retourne son extrémité, trois réglages essayés"
  },
  "Levator anguli oris": {
   "nom": "Muscle élévateur de l'angle de la bouche",
@@ -1094,7 +1163,8 @@
    {"t": "sous", "avec": "Levator labii superioris", "k": "ant", "src": "fiche", "txt": "en profondeur de l'élévateur de la lèvre supérieure"},
    {"t": "sous", "avec": "Zygomaticus minor muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en profondeur du petit zygomatique"},
    {"t": "sur", "avec": "Maxilla", "k": "ant+lat", "src": "fiche", "txt": "sur la face antérieure du maxillaire"}
-  ]
+  ],
+  "fige": "trop mince : la correction plisse la surface (il manque 0,5 mm)"
  },
  "Depressor anguli oris": {
   "nom": "Muscle abaisseur de l'angle de la bouche",
@@ -1113,7 +1183,8 @@
    {"t": "sur", "avec": "Bucinator", "k": "lat", "src": "Gray, de mémoire", "txt": "superficiel au buccinateur"},
    {"t": "cote", "avec": "Mentalis muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dehors du mentonnier"},
    {"t": "sur", "avec": "Mandible", "k": "lat+ant", "src": "Gray, de mémoire", "txt": "sur la face externe de la mandibule"}
-  ]
+  ],
+  "corrige": {"cede": 2}
  },
  "Depressor labii inferioris": {
   "nom": "Muscle abaisseur de la lèvre inférieure",
@@ -1132,7 +1203,8 @@
    {"t": "cote", "avec": "Depressor anguli oris", "k": "med", "src": "fiche", "txt": "en dedans de l'abaisseur de l'angle"},
    {"t": "cote", "avec": "Mentalis muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dehors du mentonnier"},
    {"t": "sur", "avec": "Mandible", "k": "lat+ant", "src": "Gray, de mémoire", "txt": "sur la face externe de la mandibule"}
-  ]
+  ],
+  "corrige": {"cede": 0.5}
  },
  "Mentalis muscle": {
   "nom": "Muscle mentonnier",
@@ -1150,7 +1222,9 @@
    {"t": "cote", "avec": "Depressor labii inferioris", "k": "med", "src": "Gray, de mémoire", "txt": "en dedans de l'abaisseur de la lèvre inférieure"},
    {"t": "sur", "avec": "Mandible", "k": "ant", "src": "Gray, de mémoire", "txt": "devant la symphyse"},
    {"t": "sous", "avec": "Orbicularis oris muscle", "k": "sup", "src": "Gray, de mémoire", "txt": "au-dessous de l'orbiculaire de la bouche"}
-  ]
+  ],
+  "fige": "trop mince : la correction plisse la surface",
+  "limites": {"volume": "volume de la forme d'origine : une déformation qui garde la surface ne le change pas"}
  },
  "Depressor septi nasi": {
   "nom": "Muscle abaisseur du septum nasal",
@@ -1166,7 +1240,8 @@
    {"t": "sous", "avec": "Orbicularis oris muscle", "k": "ant", "src": "fiche", "txt": "profond dans la lèvre supérieure"},
    {"t": "sur", "avec": "Maxilla", "k": "ant", "src": "fiche", "txt": "contre le maxillaire"},
    {"t": "cote", "avec": "Levator nasolabialis", "k": "med", "src": "Gray, de mémoire", "txt": "en dedans de l'élévateur nasolabial"}
-  ]
+  ],
+  "fige": "trop mince : la correction plisse la surface"
  },
  "Nasalis muscle": {
   "nom": "Muscle nasal",
@@ -1183,7 +1258,8 @@
    {"t": "sous", "avec": "Levator nasolabialis", "k": "ant+lat", "src": "Gray, de mémoire", "txt": "en profondeur de l'élévateur nasolabial"},
    {"t": "sur", "avec": "Lateral process of nasal septal cartilage", "k": "ant+lat", "src": "fiche", "txt": "sur le côté et le dos du nez"},
    {"t": "cote", "avec": "Levator labii superioris", "k": "med", "cos": 0.3, "src": "Gray, de mémoire", "txt": "en dedans de l'élévateur de la lèvre supérieure"}
-  ]
+  ],
+  "fige": "aucun gain sans l'élévateur nasolabial, gardé tel quel"
  },
  "Procerus muscle": {
   "nom": "Muscle pyramidal du nez",
@@ -1199,7 +1275,8 @@
    {"t": "sur", "avec": "Frontal bone", "k": "ant", "src": "fiche", "txt": "devant la glabelle"},
    {"t": "cote", "avec": "Corrugator supercilii", "k": "med", "cos": 0.3, "src": "Gray, de mémoire", "txt": "en dedans du corrugateur"},
    {"t": "cote", "avec": "Orbital part of orbicularis oculi", "k": "med", "cos": 0.3, "src": "Gray, de mémoire", "txt": "en dedans de l'orbiculaire de l'œil"}
-  ]
+  ],
+  "corrige": {"lisse": 6, "libre": ["Frontalis muscle"], "ordres": [{"t": "pousse", "ou": [{"dela": {"xyz": [0, 1614, 0]}, "vers": "sup"}], "mm": [0.4, 0, 1.9]}]}
  },
  "Corrugator supercilii": {
   "nom": "Muscle corrugateur du sourcil",
@@ -1216,7 +1293,8 @@
    {"t": "sous", "avec": "Orbital part of orbicularis oculi", "k": "ant", "src": "fiche", "txt": "en profondeur de l'orbiculaire de l'œil"},
    {"t": "sur", "avec": "Frontal bone", "k": "ant", "src": "Gray, de mémoire", "txt": "contre l'os frontal"},
    {"t": "cote", "avec": "Procerus muscle", "k": "lat", "cos": 0.3, "src": "Gray, de mémoire", "txt": "en dehors du pyramidal du nez"}
-  ]
+  ],
+  "fige": "trop mince : la correction plisse la surface"
  },
  "Frontalis muscle": {
   "nom": "Muscle frontal",
@@ -1235,7 +1313,8 @@
    {"t": "sur", "avec": "Corrugator supercilii", "k": "ant", "src": "fiche", "txt": "superficiel au corrugateur"},
    {"t": "cote", "avec": "Temporalis muscle", "k": "ant", "cos": 0.3, "src": "Gray, de mémoire", "txt": "en avant du temporal"},
    {"t": "cote", "avec": "Epicranial aponeurosis", "k": "ant", "cos": 0.3, "src": "Gray, de mémoire", "txt": "en avant de l'aponévrose épicrânienne"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Occipitalis muscle": {
   "nom": "Muscle occipital",
@@ -1252,7 +1331,8 @@
    {"t": "sur", "avec": "Occipital bone", "k": "post", "src": "Gray, de mémoire", "txt": "appliqué sur l'écaille de l'occipital"},
    {"t": "cote", "avec": "Temporoparietalis muscle", "k": "post", "src": "Gray, de mémoire", "txt": "en arrière du temporo-pariétal"},
    {"t": "bout", "vers": "inf", "a": "Occipital bone", "zone": [["pres", {"xyz": [36, 1590.5, -83]}, 28], ["face", "post", 85]], "d": 3, "src": "fiche", "txt": "son bord inférieur est à la ligne nuchale suprême"}
-  ]
+  ],
+  "corrige": {"lisse": 2, "ordres": [{"t": "vers", "ou": [["pres", {"xyz": [59, 1589, -60]}, 9]], "a": "Temporal bone", "zone": [["post", 0, 0.25]], "d": 1, "ensemble": true}]}
  },
  "Orbital part of orbicularis oculi": {
   "nom": "Partie orbitaire du muscle orbiculaire de l'œil",
@@ -1274,7 +1354,8 @@
    {"t": "sur", "avec": "Zygomatic bone", "k": "ant+lat", "src": "fiche", "txt": "recouvre le bord latéral de l'orbite"},
    {"t": "sur", "avec": "Frontal bone", "k": "ant", "src": "fiche", "txt": "recouvre le bord supérieur de l'orbite"},
    {"t": "sur", "avec": "Zygomaticus minor muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "recouvre l'origine du petit zygomatique"}
-  ]
+  ],
+  "fige": "nappe mince, aucun gain sans le corrugateur et l'élévateur de la lèvre"
  },
  "Palpebral part of orbicularis oculi": {
   "nom": "Partie palpébrale du muscle orbiculaire de l'œil",
@@ -1294,7 +1375,8 @@
    {"t": "sur", "avec": "Inferior tarsus", "k": "ant", "src": "Gray, de mémoire", "txt": "devant le tarse inférieur"},
    {"t": "sur", "avec": "Sclera", "k": "ant", "src": "Gray, de mémoire", "txt": "devant le globe"},
    {"t": "sur", "avec": "Levator palpebrae superioris", "k": "ant", "ou": {"pres": "Superior tarsus", "d": 6}, "src": "Gray, de mémoire", "txt": "devant l'aponévrose de l'élévateur de la paupière"}
-  ]
+  ],
+  "fige": "nappe mince confondue avec les tarses : la correction aggrave leur ordre"
  },
  "Superior rectus muscle": {
   "nom": "Muscle droit supérieur de l'œil",
@@ -1311,7 +1393,8 @@
    {"t": "sur", "avec": "Superior oblique muscle", "k": "sup", "ou": {"pres": "Sclera", "d": 4}, "src": "fiche", "txt": "au-dessus du tendon de l'oblique supérieur"},
    {"t": "sur", "avec": "Sclera", "k": "sup", "src": "fiche", "txt": "au-dessus du globe"},
    {"t": "cote", "avec": "Optic nerve (II)", "k": "sup", "axe": "ant", "ou": {"dela": {"bord": ["Common tendinous ring", "ant"]}, "vers": "ant"}, "src": "Gray, de mémoire", "txt": "au-dessus du nerf optique, en avant de l'anneau tendineux"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Inferior rectus muscle": {
   "nom": "Muscle droit inférieur de l'œil",
@@ -1328,7 +1411,8 @@
    {"t": "sous", "avec": "Sclera", "k": "sup", "src": "fiche", "txt": "sous le globe"},
    {"t": "cote", "avec": "Optic nerve (II)", "k": "inf", "axe": "ant", "ou": {"dela": {"bord": ["Common tendinous ring", "ant"]}, "vers": "ant"}, "src": "Gray, de mémoire", "txt": "au-dessous du nerf optique, en avant de l'anneau tendineux"},
    {"t": "cote", "avec": "Lateral rectus muscle", "k": "med", "axe": "ant", "cos": 0.3, "src": "Gray, de mémoire", "txt": "en dedans du droit latéral"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Medial rectus muscle": {
   "nom": "Muscle droit médial de l'œil",
@@ -1344,7 +1428,8 @@
    {"t": "cote", "avec": "Sclera", "k": "med", "axe": "ant", "src": "fiche", "txt": "en dedans du globe"},
    {"t": "cote", "avec": "Optic nerve (II)", "k": "med", "axe": "ant", "ou": {"dela": {"bord": ["Common tendinous ring", "ant"]}, "vers": "ant"}, "src": "Gray, de mémoire", "txt": "en dedans du nerf optique, en avant de l'anneau tendineux"},
    {"t": "cote", "avec": "Superior oblique muscle", "k": "inf", "axe": "ant", "cos": 0.3, "src": "Gray, de mémoire", "txt": "au-dessous de l'oblique supérieur"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Lateral rectus muscle": {
   "nom": "Muscle droit latéral de l'œil",
@@ -1360,7 +1445,8 @@
    {"t": "cote", "avec": "Sclera", "k": "lat", "axe": "ant", "src": "fiche", "txt": "en dehors du globe"},
    {"t": "cote", "avec": "Optic nerve (II)", "k": "lat", "axe": "ant", "ou": {"dela": {"bord": ["Common tendinous ring", "ant"]}, "vers": "ant"}, "src": "Gray, de mémoire", "txt": "en dehors du nerf optique, en avant de l'anneau tendineux"},
    {"t": "sur", "avec": "Inferior oblique muscle", "k": "lat", "src": "fiche", "txt": "en dehors de l'oblique inférieur, qui s'insère entre lui et le globe"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Superior oblique muscle": {
   "nom": "Muscle oblique supérieur de l'œil",
@@ -1378,7 +1464,8 @@
    {"t": "sur", "avec": "Sclera", "k": "sup", "ou": {"pres": "Sclera", "d": 4}, "src": "Gray, de mémoire", "txt": "s'enroule sur le globe, à sa surface"},
    {"t": "cote", "avec": "Medial rectus muscle", "k": "sup", "axe": "ant", "cos": 0.3, "src": "Gray, de mémoire", "txt": "au-dessus du droit médial"},
    {"t": "loin", "avec": "Lateral rectus muscle", "d": 1, "ou": {"pres": "Sclera", "d": 4}, "src": "Gray, de mémoire", "txt": "s'insère sur la sclère sans atteindre le droit latéral"}
-  ]
+  ],
+  "fige": "aucun gain net, muscle fin"
  },
  "Inferior oblique muscle": {
   "nom": "Muscle oblique inférieur de l'œil",
@@ -1394,7 +1481,8 @@
    {"t": "sous", "avec": "Inferior rectus muscle", "k": "sup", "src": "fiche", "txt": "passe sous le droit inférieur"},
    {"t": "sous", "avec": "Lateral rectus muscle", "k": "lat", "src": "fiche", "txt": "contourne le globe en dedans du droit latéral"},
    {"t": "sous", "avec": "Sclera", "k": "sup", "src": "fiche", "txt": "sous le globe"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Levator palpebrae superioris": {
   "nom": "Muscle élévateur de la paupière supérieure",
@@ -1411,7 +1499,8 @@
    {"t": "sous", "avec": "Frontal bone", "k": "sup", "src": "fiche", "txt": "sous le toit de l'orbite"},
    {"t": "sous", "avec": "Orbital part of orbicularis oculi", "k": "ant", "src": "Gray, de mémoire", "txt": "en arrière de l'orbiculaire de l'œil"},
    {"t": "cote", "avec": "Superior oblique muscle", "k": "lat", "axe": "ant", "cos": 0.3, "ou": {"dela": {"xyz": [20, 1600, 50]}, "vers": "post"}, "src": "Gray, de mémoire", "txt": "en dehors de l'oblique supérieur"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Common tendinous ring": {
   "nom": "Anneau tendineux commun",
@@ -1423,7 +1512,8 @@
   "regles": [
    {"t": "passe", "par": {"os": "Optic nerve (II)"}, "d": 5, "src": "fiche", "txt": "entoure le nerf optique"},
    {"t": "passe", "par": {"os": "Abducens nerve (VI)"}, "d": 4, "src": "fiche", "txt": "traversé par le nerf abducens"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Trochlea of superior oblique muscle": {
   "nom": "Trochlée du muscle oblique supérieur",
@@ -1434,7 +1524,8 @@
   "autre": true,
   "regles": [
    {"t": "passe", "par": {"os": "Superior oblique muscle"}, "d": 1, "src": "fiche", "txt": "traversée par le tendon de l'oblique supérieur"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  },
  "Superior tarsus": {
   "nom": "Tarse supérieur",
@@ -1445,7 +1536,8 @@
    {"t": "sous", "avec": "Palpebral part of orbicularis oculi", "k": "ant", "src": "Gray, de mémoire", "txt": "en arrière de la partie palpébrale de l'orbiculaire"},
    {"t": "sur", "avec": "Cornea", "k": "ant", "src": "Gray, de mémoire", "txt": "devant le globe"},
    {"t": "passe", "par": {"os": "Levator palpebrae superioris"}, "d": 1, "src": "fiche", "txt": "reçoit l'élévateur de la paupière supérieure"}
-  ]
+  ],
+  "fige": "trop mince : la correction plisse la surface"
  },
  "Inferior tarsus": {
   "nom": "Tarse inférieur",
@@ -1456,7 +1548,8 @@
    {"t": "sous", "avec": "Palpebral part of orbicularis oculi", "k": "ant", "src": "Gray, de mémoire", "txt": "en arrière de la partie palpébrale de l'orbiculaire"},
    {"t": "sur", "avec": "Sclera", "k": "ant", "src": "Gray, de mémoire", "txt": "devant le globe"},
    {"t": "cote", "avec": "Superior tarsus", "k": "inf", "axe": "lat", "cos": 0.3, "src": "Gray, de mémoire", "txt": "au-dessous du tarse supérieur"}
-  ]
+  ],
+  "fige": "trop mince : la correction plisse la surface"
  },
  "Epicranial aponeurosis": {
   "nom": "Aponévrose épicrânienne",
@@ -1470,6 +1563,7 @@
   "regles": [
    {"t": "sur", "avec": "Parietal bone", "k": "sup", "src": "fiche", "txt": "coiffe la voûte du crâne"},
    {"t": "passe", "par": {"os": "Temporoparietalis muscle"}, "d": 2, "src": "Gray, de mémoire", "txt": "reçoit en dehors le temporo-pariétal"}
-  ]
+  ],
+  "fige": "sain, rien à corriger"
  }
 }
