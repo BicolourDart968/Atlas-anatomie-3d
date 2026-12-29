@@ -8,7 +8,7 @@ Lire d'abord `LISEZMOI.md`, puis les défauts de ton lot dans `audit-final.md`.
    python3 -m venv /tmp/venv && /tmp/venv/bin/pip install numpy==2.1.3 scipy==1.15.3
    node outils/hors-os/extraire.mjs /tmp/geo "?avant-nerfs" detaille skeletal,muscular,nervous,arteries,veins,joints,visceral,fascia
    ```
-   Toujours ces huit couches : avec moins, certains nerfs changent de place. Refaire l'extraction après chaque changement de `P3_NERFS` (`calculs.js`).
+   Toujours ces huit couches, dans cet ordre : sinon le thoracique long se place à 5 ou 6 mm de l'atlas affiché. Refaire l'extraction après chaque changement de `P3_NERFS` (`calculs.js`).
    Garder une copie de la première extraction et du premier audit : c'est la référence.
 2. **Vérifier avant de corriger.** Pour chaque défaut, regarder le nerf en image (`voir.py`) avec ses voisins, des deux côtés, sous deux angles au moins.
    Trois cas : vrai défaut (corriger), règle mal écrite ou mal mesurée (la corriger avec une source, et le dire), limite du modèle (`limite`, avec sa vraie raison).
