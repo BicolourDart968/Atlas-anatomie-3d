@@ -9,6 +9,9 @@ from geo import Geo, ROOT
 from scipy.ndimage import gaussian_filter1d
 from scipy.interpolate import PchipInterpolator
 
+# rayon médian voulu (mm) : les faisceaux plus gros que leurs branches, les branches cutanées et pectorales nettement plus fines
+RAYONS = {'Superior trunk of brachial plexus': 2.6, 'Middle trunk of brachial plexus': 2.4, 'Inferior trunk of brachial plexus': 2.5,
+  'Ulnar nerve': 1.75, 'Medial antebrachial cutaneous nerve': .72, 'Medial brachial cutaneous nerve': .45, 'Lateral pectoral nerve': .65, 'Medial pectoral nerve': .55}
 UNION = 275  # hauteur où le sural médial et la branche communicante forment le nerf sural : le milieu du mollet
 
 def lire(t, g): q = np.array(t, float).reshape(-1, 4); q[:, 0] *= g; return q
@@ -65,6 +68,10 @@ def plexus(J, c, g):
 def retoucher(J, B):
     for c, g in (('l', 1), ('r', -1)):
         jambe(J, B, c, g); cuisse(J, c, g); plexus(J, c, g)
+        for n, r in RAYONS.items():
+            T = [lire(t, 1) for t in J[n + '.' + c]]; f = r / np.median(np.concatenate([t[:, 3] for t in T]))
+            for t in T: t[:, 3] = np.maximum(t[:, 3] * f, .22)
+            J[n + '.' + c] = [ecrire(t, 1) for t in T]
     return J
 
 def sauver(J, f):
