@@ -1,6 +1,6 @@
 # Nerfs refaits en tubes
 
-`data/tubes.json` remplace, en tout dernier, le maillage de 278 nerfs périphériques (dont ceux de `data/ajouts.json` et les ganglions sympathiques) par des tubes lisses. Les corrections de trajet (`trajets`, `hors-os`, `nerfs`) déplaçaient les points des vieux maillages : le trajet était juste, la surface restait froissée, avec des raccords ouverts et des bouts coupés. Les tubes suivent la ligne centrale de ces trajets corrigés ; ils ne changent pas l'anatomie voulue par les règles de `outils/nerfs`.
+`data/tubes.json` remplace, en tout dernier, le maillage de 282 nerfs périphériques (dont ceux de `data/ajouts.json` et les ganglions sympathiques) par des tubes lisses. Les corrections de trajet (`trajets`, `hors-os`, `nerfs`) déplaçaient les points des vieux maillages : le trajet était juste, la surface restait froissée, avec des raccords ouverts et des bouts coupés. Les tubes suivent la ligne centrale de ces trajets corrigés ; ils ne changent pas l'anatomie voulue par les règles de `outils/nerfs`.
 
 ## Refaire les données
 
@@ -20,7 +20,16 @@
 - `ganglions` : renflements fusiformes enfilés sur la chaîne sympathique, à la place de ceux du modèle ;
 - un bout libre s'affine ; les miettes isolées de moins de 8 mm sont ôtées.
 
-Ne sont pas refaits : ganglions autres que sympathiques, racines et noyaux, et les faisceaux du plexus de `data/ajouts.json`.
+Ne sont pas refaits : ganglions autres que sympathiques, racines et noyaux.
+
+## Retouches à la main
+
+`retouches.py` repasse sur `data/tubes.json` là où la ligne centrale du modèle est fausse ; `generer.py` l'appelle à la fin, et on peut le lancer seul : `python outils/tubes/retouches.py <dossier>` (géométrie de `extraire.mjs`), puis `node outils/precalcul.mjs`. Les points sont écrits pour le côté gauche, le droit est leur miroir.
+
+- `jambe` : bifurcation du sciatique ; le sural médial naît du tibial, la branche communicante du fibulaire commun, et les deux forment le nerf sural au milieu du mollet (`UNION`). La branche communicante est posée sur le chef latéral du gastrocnémien ;
+- `cuisse` : le rameau cutané médial naît sur l'axe du nerf fémoral. Son identifiant dans le modèle (« Medial crural cutaneous branches of saphenous nerve ») est faux, son nom affiché est juste ;
+- `plexus` : les faisceaux finissent où leurs branches se séparent, sans bout qui dépasse. Leurs tubes d'`outils/ajouts/membres.json` ne servent plus que de secours ;
+- `RAYONS` : calibre médian voulu, pour que l'épaisseur suive la hiérarchie (faisceau, nerf, branche cutanée).
 
 ## Contrôler
 

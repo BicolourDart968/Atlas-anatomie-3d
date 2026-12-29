@@ -50,9 +50,21 @@ def cuisse(J, c, g):
     n = 'Medial crural cutaneous branches of saphenous nerve.' + c; q = descend(lire(J[n][0], g)); q = q[q[:, 1] < 855]
     q[:, 3] = np.maximum(.55 * np.clip((q[:, 1] - 745) / 40, .4, 1), .22); J[n] = [ecrire(np.vstack([souple([[71.7, 872, 42.6, .55], [70.4, 866.5, 45.1, .55], [67.3, 860, 48.8, .55], q[0]], 3), q[1:]]), g)]
 
+def plexus(J, c, g):
+    """les faisceaux finissent là où leurs branches se séparent, sans bout qui dépasse"""
+    J['Lateral cord of brachial plexus.' + c] = [ecrire(souple([[105, 1402.7, -14.8, 1.5], [111, 1399.7, -14.7, 2.1], [114, 1398.2, -15.1, 2.2], [117, 1396.5, -15.1, 2.25], [122, 1392.7, -14.2, 2.25], [126, 1388.7, -13, 1.9]], 2), g)]
+    for n in ('superior', 'middle'):  # leurs divisions antérieures finissent dans son axe
+        n = f'Anterior division of {n} trunk of brachial plexus.{c}'; q = lire(J[n][0], g); q = q[np.argsort(q[:, 0])]; q = q[q[:, 0] < 101]
+        J[n] = [ecrire(np.vstack([q[:-1], souple([q[-1], [106.5, 1402, -14.7, 1.7], [111, 1399.7, -14.7, 1.7], [114, 1398.2, -15.1, 1.4]], 2)]), g)]
+    J['Medial cord of brachial plexus.' + c] = [ecrire(souple([[98.3, 1402.3, -10.4, 1.4], [102, 1398.9, -9, 2], [107.5, 1394, -7.3, 2.2], [109, 1392.2, -7.3, 2.2], [113, 1387.5, -7.5, 2.3], [117, 1382.4, -7.8, 1.8]], 2), g),
+      ecrire(souple([[114.2, 1386, -7.5, 1.45], [119, 1380.6, -7.4, 1.45], [126, 1374, -7.2, 1.45], [133, 1365.5, -7.3, 1.45], [138.5, 1358.6, -7.6, 1.45], [141.4, 1354.2, -7.9, 1.45], [143.3, 1349.3, -8.1, 1.4], [144.7, 1344.6, -8.4, 1.2]], 3), g)]
+    J['Posterior cord of brachial plexus.' + c] = [ecrire(souple([[103.3, 1400.6, -22.7, 1.9], [107.5, 1396.2, -21.6, 2.2], [111.5, 1391.8, -20.9, 2.4], [115, 1388, -20.8, 2.2], [116.6, 1386.2, -20.8, 1.7]], 2), g)]
+    for n, y, D in (('Radial nerve', 1381, [[112.5, 1390.7, -20.8, 1.9], [117, 1385.6, -20.8, 2.1]]), ('Axillary nerve', 1380, [[112.5, 1390.7, -20.9, 1.5], [118.6, 1386.2, -22.3, 1.5]]), ('Musculocutaneous nerve', 1378, [[122.4, 1392.3, -13.8, 1.5], [126.4, 1388.4, -14.1, 1.5], [130.6, 1383.8, -14.2, 1.45]]), ('Median nerve', 1378, [[122.4, 1392.2, -13.2, 1.5], [126.4, 1387.8, -11.3, 1.5], [129.6, 1383.2, -9.8, 1.5]])):
+        k = max(range(len(J[n + '.' + c])), key=lambda k: long(J[n + '.' + c][k])); q = descend(lire(J[n + '.' + c][k], g)); q = q[q[:, 1] < y]; q[:, 3] = np.where((q[:, 1] > 1355) & (n[0] == 'M'), np.minimum(q[:, 3], 1.55), q[:, 3]); J[n + '.' + c][k] = ecrire(np.vstack([souple(D + [q[0]], 2), q[1:]]), g)
+
 def retoucher(J, B):
     for c, g in (('l', 1), ('r', -1)):
-        jambe(J, B, c, g); cuisse(J, c, g)
+        jambe(J, B, c, g); cuisse(J, c, g); plexus(J, c, g)
     return J
 
 def sauver(J, f):
