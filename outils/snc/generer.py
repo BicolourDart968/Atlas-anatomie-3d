@@ -15,10 +15,10 @@ import numpy as np
 sys.path.insert(0,os.path.dirname(__file__))
 import formes
 from formes import *
-from regions import lenticulaire,profonds,diencephale,limbique,faisceaux,cervelet_tronc,vaisseaux,tronc,cervelet
+from regions import lenticulaire,profonds,diencephale,limbique,faisceaux,cervelet_tronc,vaisseaux,tronc,cervelet,complements
 
 # L'ordre fixe les numéros des structures dans data/index.json : une nouvelle région s'ajoute à la fin.
-REGIONS=[lenticulaire,profonds,diencephale,limbique,faisceaux,cervelet_tronc,vaisseaux,tronc,cervelet]
+REGIONS=[lenticulaire,profonds,diencephale,limbique,faisceaux,cervelet_tronc,vaisseaux,tronc,cervelet,complements]
 
 GROUPES=[('Cerebral tracts','Faisceaux de la substance blanche','Fasciculi cerebri','Telencephalon'),('Internal capsule','Capsule interne','Capsula interna','Cerebral tracts'),('Thalamic nuclei','Noyaux du thalamus','Nuclei thalami','Diencephalon'),
     ('Hypothalamic nuclei','Noyaux de l\'hypothalamus','Nuclei hypothalami','Diencephalon'),('Subthalamus','Subthalamus (région sous-thalamique)','Subthalamus','Diencephalon'),('Cerebellar nuclei','Noyaux du cervelet','Nuclei cerebelli','Cerebellum'),
