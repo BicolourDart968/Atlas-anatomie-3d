@@ -1,0 +1,356 @@
+{
+ "Lateral ventricle": {"fr": "Ventricule latéral", "la": "Ventriculus lateralis", "forme": "Fer à cheval creux, concave en avant, enroulé autour du thalamus : corne frontale, corps, carrefour (atrium), corne temporale et petite corne occipitale effilée. Parois lisses ; empreintes du noyau caudé (dehors), du calcar avis et de l'hippocampe.", "dans": ["Choroid plexus"], "morceaux": 1, "conflits": [{"sujet": "longueur des cornes", "dits": ["S p.72 : corne temporale 4 cm, corne frontale 6 cm", "Anatomie classique : la corne temporale est souvent donnée comme la plus longue (A Gray, page non relue)"], "retenu": "S pour la construction ; à mesurer sur coupes"}, {"sujet": "position de la corne occipitale", "dits": ["S p.76 : moins de 1 cm du cortex occipital", "le modèle peut s'en écarter : corne très variable, parfois absente"], "retenu": "S"}], "regles": [
+  {"t": "volume", "min": 5000, "max": 14000, "src": "A Eur Radiol 2023, doi 10.1007/s00330-023-09632-x (résumé)", "txt": "environ 25 mL de LCR pour l'ensemble des ventricules, soit 7 à 12 mL par côté chez l'adulte jeune ou moyen ; bornes élargies", "averifier": true},
+  {"t": "cote", "avec": "Corpus callosum", "k": "inf", "min": 0.8, "ou": {"axe": "si", "soi": [0.6, 1]}, "src": "S p.76", "txt": "le corps calleux forme le toit du ventricule latéral (le rostre passe dessous en avant)"},
+  {"t": "cote", "avec": "Septum pellucidum", "k": "lat", "src": "S p.63", "txt": "la paroi médiale de la corne frontale est le septum pellucidum"},
+  {"t": "cote", "avec": "Caudate nucleus", "k": "med", "ou": {"axe": "si", "soi": [0.6, 1]}, "src": "S p.72", "txt": "le noyau caudé est sur le côté latéral du ventricule"},
+  {"t": "cote", "avec": "Thalamus", "k": "sup", "ou": {"axe": "si", "soi": [0.6, 1]}, "src": "S p.59", "txt": "le corps du ventricule passe au-dessus du thalamus"},
+  {"t": "cote", "avec": "Hippocampus", "k": "sup", "ou": {"axe": "si", "soi": [0, 0.35]}, "src": "S p.77", "txt": "l'hippocampe fait saillie dans le plancher de la corne temporale"},
+  {"t": "cote", "avec": "Amygdaloid body", "k": "post", "ou": {"axe": "si", "soi": [0, 0.35]}, "src": "S p.76", "txt": "le corps amygdaloïde est en avant du bout de la corne temporale"},
+  {"t": "cote", "avec": "Optic radiation", "k": "med", "ou": {"axe": "ap", "soi": [0, 0.35]}, "src": "S p.77", "txt": "les radiations optiques longent le côté latéral du carrefour et de la corne occipitale"},
+  {"t": "oeil", "src": "S p.76", "txt": "la corne temporale s'arrête à environ 2 cm en arrière du pôle temporal"},
+  {"t": "loin", "avec": "Transverse frontopolar gyrus and sulcus*", "d": 20, "src": "S p.76", "txt": "la corne frontale s'arrête à environ 3 cm du pôle frontal"},
+  {"t": "contact", "avec": "groupe:Occipital lobe", "d": 10, "ou": {"axe": "ap", "soi": [0, 0.1]}, "src": "S p.76", "txt": "la corne occipitale arrive à moins de 1 cm du cortex occipital"},
+  {"t": "relie", "avec": ["Third ventricle", "Corpus callosum"], "src": "S p.38", "txt": "communique avec le troisième ventricule par le foramen interventriculaire, sans trou dans la chaîne"},
+  {"t": "croise", "vrai": false, "src": "S p.58", "txt": "les deux ventricules latéraux sont séparés par le septum pellucidum : aucun ne passe la ligne médiane"},
+  {"t": "oeil", "src": "S p.76", "txt": "cinq parties reconnaissables : corne frontale sans plexus, corps, carrefour triangulaire, corne temporale au plancher bombé par l'hippocampe, corne occipitale la plus petite et la plus variable"}
+ ]},
+ "Third ventricle": {"fr": "Troisième ventricule", "la": "Ventriculus tertius", "forme": "Fente sagittale médiane, haute et très étroite, entre les deux thalamus et les deux hypothalamus ; bord antérieur et plancher découpés par les récessus, percée par l'adhérence interthalamique.", "dans": ["Interthalamic adhesion", "Choroid plexus of third ventricle"], "morceaux": 1, "regles": [
+  {"t": "volume", "min": 500, "max": 1500, "src": "A mémoire Univ. Sains Malaysia, core.ac.uk 154383085 (revue des mesures publiées, extrait)", "txt": "0,5 à 1,0 cm³ dans les séries publiées ; borne haute élargie", "averifier": true},
+  {"t": "taille", "axe": "lr", "min": 2, "max": 8, "src": "A Müller et al., BMJ Open 2013;3:e003582 (résumé)", "txt": "largeur 3,4 ± 0,8 mm chez des témoins ; toute la forme, récessus compris"},
+  {"t": "cote", "avec": "Thalamus", "k": "med", "src": "S p.59", "txt": "étroit, entre les deux thalamus"},
+  {"t": "cote", "avec": "Hypothalamus", "k": "med", "src": "S p.63", "txt": "sous le sillon hypothalamique, entre les deux hypothalamus"},
+  {"t": "cote", "avec": "Fornix", "k": "inf", "min": 0.8, "src": "S p.66", "txt": "le toit est sous le fornix et le corps calleux (les colonnes du fornix descendent devant)"},
+  {"t": "cote", "avec": "Lamina terminalis", "k": "post", "src": "S p.65", "txt": "la lame terminale ferme la paroi antérieure"},
+  {"t": "cote", "avec": "Anterior commissure", "k": "post", "src": "S p.65", "txt": "la commissure antérieure est dans la paroi antérieure"},
+  {"t": "cote", "avec": "Pineal gland", "k": "ant", "src": "S p.65", "txt": "l'épiphyse est en arrière"},
+  {"t": "cote", "avec": "Mamillary body", "k": "sup", "src": "S p.66", "txt": "les corps mamillaires sont dans le plancher"},
+  {"t": "relie", "avec": ["Aqueduct of midbrain", "Lateral ventricle"], "src": "S p.66", "txt": "communique en arrière avec l'aqueduc, en haut et en avant avec les ventricules latéraux"},
+  {"t": "oeil", "src": "S p.65", "txt": "quatre récessus visibles de profil : supra-optique, infundibulaire, pinéal, suprapinéal"}
+ ]},
+ "Interventricular foramen": {"fr": "Foramen interventriculaire (de Monro)", "la": "Foramen interventriculare", "forme": "Petit canal pair, court, oblique en dedans et en bas, qui unit la corne frontale/corps du ventricule latéral au haut et à l'avant du troisième ventricule ; vu de dedans, croissant derrière la colonne du fornix.", "dans": ["Lateral ventricle", "Third ventricle"], "morceaux": 1, "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Le modèle n'a qu'un repère ponctuel. Petit raccord à sculpter entre les deux cavités ; indispensable pour montrer la circulation du LCR."}, "regles": [
+  {"t": "relie", "avec": ["Lateral ventricle", "Third ventricle"], "d": 1, "src": "S p.38", "txt": "ouvre le ventricule latéral dans le troisième ventricule"},
+  {"t": "cote", "avec": "Fornix", "k": "post", "min": 0.7, "src": "S p.56", "txt": "entre la colonne du fornix en avant et le pôle antérieur du thalamus en arrière"},
+  {"t": "cote", "avec": "Thalamus", "k": "ant", "src": "S p.56", "txt": "en avant du pôle antérieur du thalamus"},
+  {"t": "taille", "axe": "petit", "min": 1.5, "max": 5, "src": "A étude IRM de 100 sujets normaux, repository.cam.ac.uk 301719 (résumé)", "txt": "diamètre le plus étroit 2,8 ± 1,2 mm"},
+  {"t": "taille", "axe": "grand", "min": 2, "max": 9, "src": "A étude IRM de 100 sujets normaux, repository.cam.ac.uk 301719 (résumé)", "txt": "profondeur 2,5 ± 0,2 mm ; ouverture moyenne 5,2 mm²"},
+  {"t": "contact", "avec": ["Choroid plexus", "Choroid plexus of third ventricle"], "d": 2, "src": "S p.76", "txt": "le plexus choroïde passe par le foramen"},
+  {"t": "contact", "avec": "Thalamostriate vein", "d": 5, "src": "S p.62", "txt": "la veine thalamo-striée se recourbe devant le thalamus à ce niveau"}
+ ]},
+ "Supraoptic recess": {"fr": "Récessus supra-optique", "la": "Recessus supraopticus", "forme": "Diverticule en angle aigu au-dessus du chiasma, sous la lame terminale.", "dans": ["Third ventricle"], "morceaux": 1, "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "Repère ponctuel seulement. À obtenir en sculptant le contour du troisième ventricule, puis à nommer comme partie."}, "regles": [
+  {"t": "cote", "avec": "Optic chiasm", "k": "sup", "src": "S p.65", "txt": "au-dessus du chiasma optique"},
+  {"t": "cote", "avec": "Lamina terminalis", "k": "post", "min": 0.7, "src": "S p.65", "txt": "derrière la lame terminale"},
+  {"t": "relie", "avec": ["Third ventricle"], "d": 1, "src": "S p.65", "txt": "prolonge le troisième ventricule en avant et en bas"}
+ ]},
+ "Infundibular recess": {"fr": "Récessus infundibulaire", "la": "Recessus infundibuli", "forme": "Entonnoir pointu qui descend dans la tige pituitaire.", "dans": ["Third ventricle"], "morceaux": 1, "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "Repère ponctuel seulement. À obtenir en sculptant le contour du troisième ventricule, puis à nommer comme partie."}, "regles": [
+  {"t": "cote", "avec": "Optic chiasm", "k": "post", "src": "S p.65", "txt": "derrière le chiasma"},
+  {"t": "cote", "avec": "Mamillary body", "k": "ant", "src": "S p.65", "txt": "devant les corps mamillaires"},
+  {"t": "cote", "avec": "Neurohypophysis", "k": "sup", "src": "S p.65", "txt": "au-dessus de la neurohypophyse"},
+  {"t": "relie", "avec": ["Third ventricle"], "d": 1, "src": "S p.65", "txt": "prolonge le plancher du troisième ventricule"}
+ ]},
+ "Pineal recess": {"fr": "Récessus pinéal", "la": "Recessus pinealis", "forme": "Petit diverticule postérieur qui pénètre la tige de l'épiphyse, entre commissure habénulaire et commissure postérieure.", "dans": ["Third ventricle"], "morceaux": 1, "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "Repère ponctuel seulement. À obtenir en sculptant le contour du troisième ventricule, puis à nommer comme partie."}, "regles": [
+  {"t": "cote", "avec": "Pineal gland", "k": "ant", "min": 0.7, "src": "S p.65", "txt": "devant l'épiphyse"},
+  {"t": "cote", "avec": "Posterior commissure", "k": "sup", "src": "S p.65", "txt": "au-dessus de la commissure postérieure"},
+  {"t": "cote", "avec": "Habenular commissure", "k": "inf", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "sous la commissure habénulaire", "averifier": true},
+  {"t": "relie", "avec": ["Third ventricle"], "d": 1, "src": "S p.65", "txt": "prolonge le troisième ventricule en arrière"}
+ ]},
+ "Suprapineal recess": {"fr": "Récessus suprapinéal", "la": "Recessus suprapinealis", "forme": "Diverticule postérieur plus grand, formé par le toit épithélial, au-dessus de l'épiphyse.", "dans": ["Third ventricle"], "morceaux": 1, "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "Repère ponctuel seulement. À obtenir en sculptant le contour du troisième ventricule, puis à nommer comme partie."}, "regles": [
+  {"t": "cote", "avec": "Pineal gland", "k": "sup", "src": "S p.65", "txt": "au-dessus de l'épiphyse"},
+  {"t": "cote", "avec": "Corpus callosum", "k": "inf", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "sous le splénium", "averifier": true},
+  {"t": "relie", "avec": ["Third ventricle"], "d": 1, "src": "S p.65", "txt": "prolonge le toit du troisième ventricule en arrière"}
+ ]},
+ "Aqueduct of midbrain": {"fr": "Aqueduc du mésencéphale (de Sylvius)", "la": "Aqueductus mesencephali", "forme": "Canal médian fin, légèrement concave en bas et en avant, avec deux rétrécissements ; du troisième au quatrième ventricule.", "dans": ["Midbrain", "groupe:Midbrain"], "morceaux": 1, "regles": [
+  {"t": "dans", "avec": "groupe:Midbrain", "min": 0.8, "src": "S p.127", "txt": "creusé dans le mésencéphale, sous la lame tectale"},
+  {"t": "cote", "avec": ["Superior colliculus", "Inferior colliculus"], "k": "ant", "src": "S p.127", "txt": "en avant de la lame tectale"},
+  {"t": "cote", "avec": ["Nucleus of oculomotor nerve", "Nucleus of trochlear nerve"], "k": "post", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "les noyaux des nerfs III et IV sont devant lui", "averifier": true},
+  {"t": "relie", "avec": ["Third ventricle", "Fourth ventricle"], "d": 1, "src": "S p.38", "txt": "unit le troisième au quatrième ventricule, sans interruption"},
+  {"t": "taille", "axe": "grand", "min": 12, "max": 20, "src": "A Indian J Neurosurg 2022;11(3):248-252 (résumé)", "txt": "longueur d'environ 15 mm (segment crânial 6,5 à 6,9, caudal 8,0 à 8,6)"},
+  {"t": "taille", "axe": "lr", "min": 0.6, "max": 3, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "1 à 2 mm de diamètre", "averifier": true},
+  {"t": "volume", "min": 26, "max": 100, "src": "A Keuken et al. 2017, Brain Struct Funct 222:2487, tableau 1", "txt": "49,5 ± 12 mm3 (jeunes) à 82,6 (âgés)"},
+  {"t": "taille", "axe": "si", "min": 11, "max": 20, "src": "A Gray 1918 (20e éd.), p. 806", "txt": "environ 15 mm de long"},
+  {"t": "contact", "avec": "Midbrain", "d": 1.5, "min": 0.3, "src": "S p.115", "txt": "creusé dans le mésencéphale"}
+ ]},
+ "Fourth ventricle": {"fr": "Quatrième ventricule", "la": "Ventriculus quartus", "forme": "Tente à base losangique : plancher plat (fosse rhomboïde) sur le pont et le bulbe, toit pointu en arrière (fastigium) entre les pédoncules cérébelleux ; deux cornes latérales qui contournent les pédoncules inférieurs.", "dans": ["Choroid plexus of fourth ventricle"], "morceaux": 1, "conflits": [{"sujet": "nom de la corne latérale du V4", "dits": ["S p.127 : « corne du ventricule latéral » (lapsus probable pour corne latérale du V4)", "Terminologia Anatomica : recessus lateralis ventriculi quarti"], "retenu": "récessus latéral du quatrième ventricule"}], "regles": [
+  {"t": "volume", "min": 480, "max": 2560, "src": "A Keuken et al. 2017, Brain Struct Funct 222:2487, tableau 1", "txt": "1515 ± 522 mm3 (jeunes)"},
+  {"t": "cote", "avec": "Pons", "k": "post", "src": "S p.126", "txt": "le pont forme la moitié haute du plancher"},
+  {"t": "cote", "avec": "Medulla oblongata", "k": "post", "min": 0.8, "src": "S p.126", "txt": "le bulbe forme la moitié basse du plancher"},
+  {"t": "cote", "avec": ["Nodule of vermis", "Uvula of vermis", "Lingula of cerebellum", "Central lobule"], "k": "ant", "src": "S p.126", "txt": "le vermis est en arrière, au-delà du toit"},
+  {"t": "cote", "avec": "Superior cerebellar peduncle", "k": "med", "ou": {"axe": "si", "soi": [0.6, 1]}, "src": "S p.126", "txt": "entre les pédoncules cérébelleux supérieurs dans sa moitié haute"},
+  {"t": "cote", "avec": ["Superior colliculus", "Inferior colliculus"], "k": "inf", "src": "S p.126", "txt": "sous la lame tectale"},
+  {"t": "relie", "avec": ["Aqueduct of midbrain", "Central canal"], "src": "S p.126", "txt": "communique en haut avec l'aqueduc, en bas avec le canal central"},
+  {"t": "oeil", "src": "S p.126", "txt": "le toit montre dans l'ordre : lame tectale, voile médullaire supérieur, fastigium, voile médullaire inférieur, toile choroïdienne, obex"},
+  {"t": "cote", "avec": ["Pons"], "k": "post", "src": "S p.104", "txt": "derrière le pont"},
+  {"t": "cote", "avec": "groupe:Cerebellum", "k": "ant", "min": 0.8, "src": "S p.124", "txt": "devant le cervelet"},
+  {"t": "taille", "axe": "lr", "min": 20, "max": 34, "src": "A largeur aux récessus latéraux, environ 28 mm", "averifier": true, "txt": "plus large à la jonction pont-bulbe"}
+ ]},
+ "Lateral recess of fourth ventricle": {"fr": "Récessus latéral du quatrième ventricule", "la": "Recessus lateralis ventriculi quarti", "forme": "Corne étroite et courbe qui part de l'angle latéral du V4, contourne le pédoncule cérébelleux inférieur et s'ouvre près du flocculus.", "dans": ["Fourth ventricle"], "morceaux": 1, "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "À sculpter en prolongeant les angles du V4 ; le passage entre le pédoncule inférieur et le flocculus doit être libre."}, "regles": [
+  {"t": "relie", "avec": ["Fourth ventricle", "Lateral aperture of fourth ventricle"], "d": 1, "src": "S p.127", "txt": "va de l'angle latéral du V4 au foramen de Luschka"},
+  {"t": "cote", "avec": "Inferior cerebellar peduncle", "k": "post", "min": 0.6, "src": "S p.127", "txt": "contourne le pédoncule cérébelleux inférieur par l'arrière"},
+  {"t": "cote", "avec": "Middle cerebellar peduncle", "k": "inf", "src": "S p.128", "txt": "sous le pédoncule cérébelleux moyen"},
+  {"t": "contact", "avec": "Flocculus", "d": 4, "ou": {"axe": "lr", "soi": [0.6, 1]}, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "se termine contre le flocculus", "averifier": true},
+  {"t": "croise", "vrai": false, "src": "S p.127", "txt": "un récessus de chaque côté"}
+ ]},
+ "Median aperture of fourth ventricle": {"fr": "Ouverture médiane du quatrième ventricule (foramen de Magendie)", "la": "Apertura mediana ventriculi quarti", "forme": "Orifice médian en losange ou en goutte dans le bas du toit du V4, juste au-dessus de l'obex.", "dans": ["Fourth ventricle"], "morceaux": 1, "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Repère ponctuel seulement. Un bord ouvert dans la toile suffit."}, "regles": [
+  {"t": "relie", "avec": ["Fourth ventricle", "Cisterna magna"], "d": 1, "src": "S p.38", "txt": "ouvre le V4 dans la grande citerne"},
+  {"t": "taille", "axe": "lr", "min": 4, "max": 9.4, "src": "A Ciołkowski et al., Median aperture of the fourth ventricle revisited, Folia Morphol 2011;70:84-90 (résumé)", "txt": "largeur maximale 6,5 ± 1,5 mm (4,0 à 9,4)"},
+  {"t": "cote", "avec": ["Nodule of vermis"], "k": "inf", "src": "S p.126", "txt": "sous le nodule et le voile médullaire inférieur"},
+  {"t": "cote", "avec": "Tonsil of cerebellum", "k": "med", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "entre les deux amygdales", "averifier": true},
+  {"t": "cote", "avec": "Medulla oblongata", "k": "post", "src": "S p.126", "txt": "derrière le bulbe"}
+ ]},
+ "Lateral aperture of fourth ventricle": {"fr": "Ouverture latérale du quatrième ventricule (foramen de Luschka)", "la": "Apertura lateralis ventriculi quarti", "forme": "Orifice au bout du récessus latéral, d'où sort une touffe de plexus choroïde.", "dans": ["Lateral recess of fourth ventricle", "Fourth ventricle"], "morceaux": 1, "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Repère ponctuel seulement."}, "conflits": [{"sujet": "existence", "dits": ["S p.127 : foramens « contestés dans leur existence »", "A Gray : présents des deux côtés chez la plupart des sujets (page non relue)"], "retenu": "présent : ouverture admise par l'anatomie moderne"}], "regles": [
+  {"t": "relie", "avec": ["Lateral recess of fourth ventricle", ["Pontocerebellar cistern"]], "d": 1, "src": "S p.127", "txt": "ouvre le récessus latéral dans la citerne ponto-cérébelleuse"},
+  {"t": "contact", "avec": "Flocculus", "d": 4, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "contre le flocculus", "averifier": true},
+  {"t": "contact", "avec": ["Glossopharyngeal nerve (IX)", "Vagus nerve (X)"], "d": 5, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "derrière les racines des nerfs IX et X", "averifier": true},
+  {"t": "cote", "avec": "Olive", "k": "lat", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "en dehors de l'olive", "averifier": true},
+  {"t": "taille", "axe": "grand", "min": 2, "max": 14, "src": "A étude anatomique de la corbeille de Bochdalek (extrait)", "txt": "touffe large de 6,6 mm (2 à 14), haute de 5,7 mm", "averifier": true}
+ ]},
+ "Septum pellucidum": {"fr": "Septum pellucidum", "la": "Septum pellucidum", "forme": "Mince cloison sagittale triangulaire tendue entre le corps calleux et le fornix : pointe en arrière, base en avant dans la concavité du genou. Deux lames accolées.", "dans": ["Septal nuclei"], "morceaux": 1, "regles": [
+  {"t": "taille", "axe": "lr", "min": 1, "max": 4, "src": "A Radiopaedia, article « Septum pellucidum / cavum » (extrait)", "txt": "épaisseur de 1,5 à 3 mm, les deux lames ensemble", "averifier": true},
+  {"t": "cote", "avec": "Corpus callosum", "k": "inf", "min": 0.7, "src": "S p.56", "txt": "sous le corps calleux (le rostre passe dessous en avant)"},
+  {"t": "cote", "avec": "Fornix", "k": "sup", "min": 0.8, "src": "S p.56", "txt": "au-dessus du fornix"},
+  {"t": "cote", "avec": "Lateral ventricle", "k": "med", "src": "S p.63", "txt": "entre les deux cornes frontales, dont il forme la paroi médiale"},
+  {"t": "relie", "avec": ["Corpus callosum", "Fornix"], "d": 1, "src": "S p.56", "txt": "tendu du corps calleux au fornix"},
+  {"t": "cote", "avec": "Anterior commissure", "k": "sup", "min": 0.8, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "au-dessus de la commissure antérieure", "averifier": true}
+ ]},
+ "Cavity of septum pellucidum": {"fr": "Cavité du septum pellucidum (cavum)", "la": "Cavum septi pellucidi", "forme": "Fente médiane virtuelle entre les deux lames du septum ; ne communique pas avec les ventricules.", "dans": ["Septum pellucidum"], "morceaux": 1, "absente": {"interet": 1, "difficulte": 1, "cours": true, "note": "Variante chez l'adulte : à décrire dans la fiche du septum plutôt qu'à modéliser."}, "conflits": [{"sujet": "« ventricule de la cloison »", "dits": ["S p.58 : « ventricule de la cloison »", "ce n'est pas un ventricule (A Gray, page non relue)"], "retenu": "cavité sans épendyme ni LCR ventriculaire"}], "regles": [
+  {"t": "dans", "avec": "Septum pellucidum", "src": "S p.58", "txt": "entre les deux lames du septum"},
+  {"t": "taille", "axe": "lr", "min": 0.2, "max": 5, "src": "A Radiopaedia, article « Septum pellucidum / cavum » (extrait)", "txt": "virtuelle chez l'adulte ; 2 à 5 mm quand elle persiste", "averifier": true},
+  {"t": "loin", "avec": ["Third ventricle"], "d": 1, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "ne communique pas avec le troisième ventricule", "averifier": true}
+ ]},
+ "Choroid plexus": {"fr": "Plexus choroïde du ventricule latéral", "la": "Plexus choroideus ventriculi lateralis", "forme": "Ruban frangé, rouge, en C, attaché à la fissure choroïdienne : du foramen de Monro au corps, renflé au carrefour (glomus), puis dans la corne temporale.", "dans": ["Lateral ventricle"], "morceaux": 1, "regles": [
+  {"t": "volume", "min": 700, "max": 2600, "src": "A Eisma et al., Fluids Barriers CNS 2024;21:21", "txt": "3,2 ± 1,4 cm³, les deux côtés réunis selon toute vraisemblance, soit environ 1,6 cm³ par côté", "averifier": true},
+  {"t": "dans", "avec": "Lateral ventricle", "min": 0.85, "src": "S p.76", "txt": "dans le ventricule latéral"},
+  {"t": "contact", "avec": "Thalamus", "d": 3, "src": "S p.60", "txt": "suit le sillon choroïdien, au bord du thalamus"},
+  {"t": "contact", "avec": "Fornix", "d": 3, "src": "S p.77", "txt": "attaché au bord du fornix et de la fimbria"},
+  {"t": "cote", "avec": "Fornix", "k": "lat", "min": 0.7, "ou": {"axe": "si", "soi": [0.6, 1]}, "src": "S p.77", "txt": "en dehors du fornix"},
+  {"t": "relie", "avec": ["Interventricular foramen", "Hippocampus"], "src": "S p.76", "txt": "du foramen de Monro à la corne temporale"},
+  {"t": "loin", "avec": ["Transverse frontopolar gyrus and sulcus*"], "d": 45, "src": "S p.76", "txt": "absent de la corne frontale"},
+  {"t": "loin", "avec": ["Occipital pole"], "d": 25, "src": "S p.76", "txt": "absent de la corne occipitale", "averifier": true},
+  {"t": "croise", "vrai": false, "src": "S p.76", "txt": "un plexus par ventricule latéral ; ne passe pas la ligne médiane"},
+  {"t": "oeil", "src": "S p.127", "txt": "surface frangée, renflement (glomus) au carrefour ; rien dans les cornes frontale et occipitale"}
+ ]},
+ "Choroid plexus of third ventricle": {"fr": "Plexus choroïde du troisième ventricule", "la": "Plexus choroideus ventriculi tertii", "forme": "Deux fines franges parallèles suspendues au toit du V3, de chaque côté du plan médian, continues en avant avec celles des ventricules latéraux.", "dans": ["Third ventricle", "Tela choroidea of third ventricle"], "morceaux": 1, "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Même matière que le plexus du ventricule latéral. Nourri par les artères choroïdiennes postéro-médiales (S p.127)."}, "regles": [
+  {"t": "dans", "avec": "Third ventricle", "min": 0.7, "src": "S p.66", "txt": "pend du toit du troisième ventricule"},
+  {"t": "cote", "avec": "Internal cerebral vein", "k": "inf", "min": 0.8, "src": "S p.63", "txt": "sous les veines cérébrales internes"},
+  {"t": "cote", "avec": "Fornix", "k": "inf", "src": "S p.66", "txt": "sous le fornix"},
+  {"t": "relie", "avec": ["Interventricular foramen", "Suprapineal recess"], "src": "S p.76", "txt": "du foramen de Monro au récessus suprapinéal"},
+  {"t": "taille", "axe": "lr", "min": 2, "max": 8, "src": "A déduit de la largeur du V3 (3,4 ± 0,8 mm)", "txt": "tient dans la largeur du troisième ventricule", "averifier": true}
+ ]},
+ "Choroid plexus of fourth ventricle": {"fr": "Plexus choroïde du quatrième ventricule", "la": "Plexus choroideus ventriculi quarti", "forme": "En forme de Π (ou de T double) : une barre transversale le long du voile médullaire inférieur, prolongée dans les deux récessus latéraux, et deux branches verticales jusqu'au foramen de Magendie.", "dans": ["Fourth ventricle", "Lateral recess of fourth ventricle"], "morceaux": 1, "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Décrit et dessiné p. 127. Nourri par l'artère choroïdienne inférieure, branche de l'artère cérébelleuse postéro-inférieure."}, "regles": [
+  {"t": "dans", "avec": ["Fourth ventricle", "Lateral recess of fourth ventricle"], "min": 0.7, "src": "S p.127", "txt": "contre la partie basse du toit du V4"},
+  {"t": "relie", "avec": ["Median aperture of fourth ventricle", "Lateral aperture of fourth ventricle"], "src": "S p.127", "txt": "branches verticales vers Magendie, barre transversale vers Luschka"},
+  {"t": "cote", "avec": ["Nodule of vermis"], "k": "inf", "src": "S p.127", "txt": "sous le nodule et le bord libre du voile médullaire inférieur"},
+  {"t": "cote", "avec": "Medulla oblongata", "k": "post", "min": 0.8, "src": "S p.126", "txt": "dans le toit, derrière le bulbe"},
+  {"t": "croise", "vrai": true, "src": "S p.127", "txt": "la barre transversale passe la ligne médiane"}
+ ]},
+ "Tela choroidea of third ventricle": {"fr": "Toile choroïdienne du troisième ventricule", "la": "Tela choroidea ventriculi tertii", "forme": "Feuillet pial triangulaire double, pointe aux foramens de Monro, base en arrière sous le splénium ; contient les deux veines cérébrales internes.", "dans": ["Third ventricle", "Internal cerebral vein"], "morceaux": 1, "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Feuillet fin et transparent ; utile pour comprendre la fissure transverse."}, "regles": [
+  {"t": "cote", "avec": "Third ventricle", "k": "sup", "src": "S p.66", "txt": "forme le toit du troisième ventricule"},
+  {"t": "cote", "avec": "Fornix", "k": "inf", "src": "S p.66", "txt": "sous le fornix"},
+  {"t": "contact", "avec": "Internal cerebral vein", "d": 1.5, "src": "S p.66", "txt": "les veines cérébrales internes courent entre ses deux feuillets"},
+  {"t": "contact", "avec": "Thalamus", "d": 2, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "s'attache à la face supérieure des thalamus", "averifier": true},
+  {"t": "relie", "avec": ["Interventricular foramen", "Pineal gland"], "d": 4, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "des foramens de Monro à l'épiphyse", "averifier": true},
+  {"t": "taille", "axe": "si", "min": 1, "max": 8, "src": "A lame mince", "txt": "feuillet mince, courbé avec le toit", "averifier": true}
+ ]},
+ "Tela choroidea of fourth ventricle": {"fr": "Toile choroïdienne du quatrième ventricule", "la": "Tela choroidea ventriculi quarti", "forme": "Feuillet pial triangulaire à base supérieure, tendu entre les pédoncules cérébelleux inférieurs, percé par le foramen de Magendie.", "dans": ["Fourth ventricle"], "morceaux": 1, "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Peut être faite avec le plexus du V4."}, "regles": [
+  {"t": "cote", "avec": "Fourth ventricle", "k": "post", "min": 0.8, "src": "S p.126", "txt": "ferme en arrière la moitié basse du V4"},
+  {"t": "cote", "avec": ["Uvula of vermis", "Tonsil of cerebellum"], "k": "ant", "src": "S p.126", "txt": "devant la luette et les amygdales"},
+  {"t": "cote", "avec": ["Nodule of vermis"], "k": "inf", "src": "S p.126", "txt": "sous le voile médullaire inférieur et le nodule"},
+  {"t": "contact", "avec": "Inferior cerebellar peduncle", "d": 3, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "attachée aux ténias, sur les pédoncules inférieurs", "averifier": true},
+  {"t": "croise", "vrai": true, "src": "S p.126", "txt": "médiane, symétrique"}
+ ]},
+ "Cisterna magna": {"fr": "Grande citerne (cérébello-médullaire postérieure)", "la": "Cisterna cerebellomedullaris posterior", "forme": "Large espace en coin entre la face inférieure du cervelet et la face dorsale du bulbe, au-dessus du foramen magnum.", "dans": [], "morceaux": 1, "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Volume de LCR transparent, à la demande (mode Cerveau) ; se construit par différence entre arachnoïde et surface du cerveau. Lieu de la ponction sous-occipitale."}, "regles": [
+  {"t": "cote", "avec": ["Tonsil of cerebellum", "Uvula of vermis"], "k": "inf", "min": 0.7, "src": "S p.39", "txt": "sous le cervelet et les amygdales"},
+  {"t": "cote", "avec": "Medulla oblongata", "k": "post", "src": "S p.120", "txt": "derrière le bulbe"},
+  {"t": "contact", "avec": "Occipital bone", "d": 5, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "contre l'écaille de l'occipital, dure-mère entre les deux", "averifier": true},
+  {"t": "relie", "avec": ["Median aperture of fourth ventricle"], "src": "S p.38", "txt": "reçoit le LCR du foramen de Magendie"},
+  {"t": "taille", "axe": "lr", "min": 20, "max": 45, "src": "A Flexikon DocCheck, « Cisterna cerebellomedullaris » (extrait)", "txt": "environ 3 cm en travers", "averifier": true},
+  {"t": "taille", "axe": "ap", "min": 8, "max": 25, "src": "A Flexikon DocCheck, « Cisterna cerebellomedullaris » (extrait)", "txt": "1,5 à 2 cm d'avant en arrière", "averifier": true},
+  {"t": "hors", "avec": ["groupe:Cerebrum", "groupe:Brainstem", "groupe:Cerebellum"], "max": 0.05, "src": "S p.38", "txt": "espace de LCR hors du parenchyme"}
+ ]},
+ "Pontocerebellar cistern": {"fr": "Citerne ponto-cérébelleuse", "la": "Cisterna pontocerebellaris", "forme": "Espace triangulaire de l'angle ponto-cérébelleux, entre le pont, le cervelet et le rocher.", "dans": [], "morceaux": 1, "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Volume de LCR transparent, à la demande (mode Cerveau) ; se construit par différence entre arachnoïde et surface du cerveau. Siège du schwannome vestibulaire."}, "regles": [
+  {"t": "cote", "avec": "Pons", "k": "lat", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "en dehors du pont", "averifier": true},
+  {"t": "cote", "avec": "Flocculus", "k": "ant", "min": 0.7, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "devant le flocculus", "averifier": true},
+  {"t": "cote", "avec": "Temporal bone", "k": "med", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "en dedans de la face postérieure du rocher", "averifier": true},
+  {"t": "contact", "avec": ["Vestibulocochlear nerve (VIII)", "Facial nerve (VII)"], "d": 1, "src": "S p.98", "txt": "traversée par le paquet acoustico-facial"},
+  {"t": "contact", "avec": "Trigeminal nerve (V)", "d": 1, "src": "S p.98", "txt": "traversée par le nerf trijumeau"},
+  {"t": "contact", "avec": "Anterior inferior cerebellar artery", "d": 1, "src": "A Rhoton, Cranial Anatomy and Surgical Approaches (Neurosurgery), page non relue", "txt": "contient l'artère cérébelleuse antéro-inférieure", "averifier": true},
+  {"t": "hors", "avec": ["groupe:Cerebrum", "groupe:Brainstem", "groupe:Cerebellum"], "max": 0.05, "src": "S p.38", "txt": "espace de LCR hors du parenchyme"}
+ ]},
+ "Interpeduncular cistern": {"fr": "Citerne interpédonculaire", "la": "Cisterna interpeduncularis", "forme": "Espace conique entre les deux pédoncules cérébraux, fermé en avant et en bas par la membrane de Liliequist.", "dans": [], "morceaux": 1, "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Volume de LCR transparent, à la demande (mode Cerveau) ; se construit par différence entre arachnoïde et surface du cerveau."}, "conflits": [{"sujet": "nom", "dits": ["S p.39 : « citerne basilaire » devant le mésencéphale", "Terminologia Anatomica : cisterna interpeduncularis"], "retenu": "citerne interpédonculaire"}], "regles": [
+  {"t": "cote", "avec": "Base of peduncle", "k": "med", "src": "S p.39", "txt": "entre les pédoncules cérébraux"},
+  {"t": "cote", "avec": "Midbrain", "k": "ant", "src": "S p.39", "txt": "devant le mésencéphale"},
+  {"t": "cote", "avec": "Mamillary body", "k": "inf", "min": 0.6, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "sous et derrière les corps mamillaires", "averifier": true},
+  {"t": "cote", "avec": "Pons", "k": "sup", "min": 0.7, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "au-dessus du pont", "averifier": true},
+  {"t": "contact", "avec": "Oculomotor nerve (III)", "d": 1, "src": "S p.103", "txt": "traversée par les nerfs III à leur sortie"},
+  {"t": "contact", "avec": "Basilar artery", "d": 1, "src": "S p.90", "txt": "contient la fin du tronc basilaire et l'origine des artères cérébrales postérieures"},
+  {"t": "hors", "avec": ["groupe:Cerebrum", "groupe:Brainstem", "groupe:Cerebellum"], "max": 0.05, "src": "S p.38", "txt": "espace de LCR hors du parenchyme"}
+ ]},
+ "Prepontine cistern": {"fr": "Citerne prépontique", "la": "Cisterna pontis", "forme": "Nappe entre la face antérieure du pont et le clivus.", "dans": [], "morceaux": 1, "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Volume de LCR transparent, à la demande (mode Cerveau) ; se construit par différence entre arachnoïde et surface du cerveau."}, "regles": [
+  {"t": "cote", "avec": "Pons", "k": "ant", "src": "S p.120", "txt": "devant le tronc cérébral"},
+  {"t": "contact", "avec": "Basilar artery", "d": 1, "src": "S p.120", "txt": "contient le tronc basilaire"},
+  {"t": "cote", "avec": "Basilar venous plexus", "k": "post", "min": 0.7, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "derrière le clivus et le plexus basilaire", "averifier": true},
+  {"t": "contact", "avec": "Abducens nerve (VI)", "d": 1, "src": "A Rhoton, Cranial Anatomy and Surgical Approaches (Neurosurgery), page non relue", "txt": "traversée par le nerf VI", "averifier": true},
+  {"t": "hors", "avec": ["groupe:Cerebrum", "groupe:Brainstem", "groupe:Cerebellum"], "max": 0.05, "src": "S p.38", "txt": "espace de LCR hors du parenchyme"}
+ ]},
+ "Chiasmatic cistern": {"fr": "Citerne chiasmatique", "la": "Cisterna chiasmatica", "forme": "Espace autour du chiasma et de la tige pituitaire, au-dessus du diaphragme de la selle.", "dans": [], "morceaux": 1, "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Volume de LCR transparent, à la demande (mode Cerveau) ; se construit par différence entre arachnoïde et surface du cerveau."}, "regles": [
+  {"t": "contact", "avec": "Optic chiasm", "d": 1.5, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "entoure le chiasma optique", "averifier": true},
+  {"t": "cote", "avec": "Adenohypophysis", "k": "sup", "src": "S p.30", "txt": "au-dessus du diaphragme de la selle et de l'hypophyse"},
+  {"t": "cote", "avec": "Hypothalamus", "k": "inf", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "sous l'hypothalamus", "averifier": true},
+  {"t": "cote", "avec": "Internal carotid artery", "k": "med", "min": 0.7, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "entre les deux carotides internes", "averifier": true},
+  {"t": "hors", "avec": ["groupe:Cerebrum", "groupe:Brainstem", "groupe:Cerebellum"], "max": 0.05, "src": "S p.38", "txt": "espace de LCR hors du parenchyme"}
+ ]},
+ "Ambient cistern": {"fr": "Citerne ambiante", "la": "Cisterna ambiens", "forme": "Croissant de LCR contre la face latérale du mésencéphale, de la citerne interpédonculaire à la citerne quadrigéminale.", "dans": [], "morceaux": 1, "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Volume de LCR transparent, à la demande (mode Cerveau) ; se construit par différence entre arachnoïde et surface du cerveau."}, "conflits": [{"sujet": "sens du mot « ambiante »", "dits": ["S p.39 et p.120 : la citerne ambiante est sous le corps calleux, derrière le mésencéphale, à l'ampoule de Galien", "usage international : ambiante sur les côtés du mésencéphale, quadrigéminale derrière la lame tectale (A Gray, page non relue)"], "retenu": "ambiante = latérale ; quadrigéminale = postérieure ; la fiche citera l'usage du cours"}], "regles": [
+  {"t": "cote", "avec": "Midbrain", "k": "lat", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "contourne la face latérale du mésencéphale", "averifier": true},
+  {"t": "cote", "avec": "Medial occipitotemporal gyrus (Parahippocampal*)", "k": "med", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "en dedans du gyrus parahippocampal", "averifier": true},
+  {"t": "relie", "avec": ["Interpeduncular cistern", "Quadrigeminal cistern"], "d": 1, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "unit les deux citernes", "averifier": true},
+  {"t": "contact", "avec": ["Posterior cerebral artery"], "d": 1, "src": "A Rhoton, Cranial Anatomy and Surgical Approaches (Neurosurgery), page non relue", "txt": "contient l'artère cérébrale postérieure", "averifier": true},
+  {"t": "contact", "avec": ["Basal vein"], "d": 1, "src": "S p.96", "txt": "contient la veine basale"},
+  {"t": "contact", "avec": ["Trochlear nerve (IV)"], "d": 1, "src": "S p.103", "txt": "contient le nerf IV"},
+  {"t": "hors", "avec": ["groupe:Cerebrum", "groupe:Brainstem", "groupe:Cerebellum"], "max": 0.05, "src": "S p.38", "txt": "espace de LCR hors du parenchyme"}
+ ]},
+ "Quadrigeminal cistern": {"fr": "Citerne quadrigéminale (de la grande veine cérébrale)", "la": "Cisterna quadrigeminalis", "forme": "Espace médian derrière la lame tectale, sous le splénium, au-dessus du vermis.", "dans": [], "morceaux": 1, "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Volume de LCR transparent, à la demande (mode Cerveau) ; se construit par différence entre arachnoïde et surface du cerveau. C'est la « citerne ambiante » du cours."}, "regles": [
+  {"t": "cote", "avec": ["Superior colliculus", "Inferior colliculus"], "k": "post", "src": "S p.39", "txt": "derrière la lame tectale"},
+  {"t": "cote", "avec": "Corpus callosum", "k": "inf", "src": "S p.39", "txt": "sous le splénium du corps calleux"},
+  {"t": "cote", "avec": ["Culmen", "Central lobule"], "k": "sup", "min": 0.7, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "au-dessus du vermis supérieur", "averifier": true},
+  {"t": "contact", "avec": "Great cerebral vein", "d": 1, "src": "S p.120", "txt": "contient la grande veine cérébrale"},
+  {"t": "contact", "avec": "Pineal gland", "d": 2, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "entoure l'épiphyse", "averifier": true},
+  {"t": "hors", "avec": ["groupe:Cerebrum", "groupe:Brainstem", "groupe:Cerebellum"], "max": 0.05, "src": "S p.38", "txt": "espace de LCR hors du parenchyme"}
+ ]},
+ "Cistern of lateral cerebral fossa": {"fr": "Citerne de la fosse latérale du cerveau (sylvienne)", "la": "Cisterna fossae lateralis cerebri", "forme": "Lame de LCR dans le sillon latéral, élargie devant l'insula.", "dans": [], "morceaux": 1, "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Volume de LCR transparent, à la demande (mode Cerveau) ; se construit par différence entre arachnoïde et surface du cerveau."}, "regles": [
+  {"t": "cote", "avec": "Insular lobe", "k": "lat", "src": "S p.39", "txt": "dans le sillon latéral, en dehors de l'insula"},
+  {"t": "cote", "avec": "Superior temporal gyrus (Lateral part)", "k": "sup", "min": 0.6, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "au-dessus du lobe temporal", "averifier": true},
+  {"t": "contact", "avec": ["Middle cerebral artery (M1-segment)", "Insular branches of middle cerebral artery (M2-segment)", "Insular branches of middle cerebral artery (M2)"], "d": 1, "src": "S p.93", "txt": "contient l'artère cérébrale moyenne"},
+  {"t": "hors", "avec": ["groupe:Cerebrum", "groupe:Brainstem", "groupe:Cerebellum"], "max": 0.05, "src": "S p.38", "txt": "espace de LCR hors du parenchyme"}
+ ]},
+ "Pericallosal cistern": {"fr": "Citerne péricalleuse", "la": "Cisterna pericallosa", "forme": "Bande médiane mince sur la convexité du corps calleux.", "dans": [], "morceaux": 1, "absente": {"interet": 1, "difficulte": 2, "cours": false, "note": "Volume de LCR transparent, à la demande (mode Cerveau) ; se construit par différence entre arachnoïde et surface du cerveau."}, "regles": [
+  {"t": "cote", "avec": "Corpus callosum", "k": "sup", "min": 0.8, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "au-dessus du corps calleux", "averifier": true},
+  {"t": "cote", "avec": "Falx cerebri", "k": "inf", "min": 0.7, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "sous le bord libre de la faux", "averifier": true},
+  {"t": "contact", "avec": "Pericallosal artery", "d": 1, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "contient l'artère péricalleuse", "averifier": true},
+  {"t": "hors", "avec": ["groupe:Cerebrum", "groupe:Brainstem", "groupe:Cerebellum"], "max": 0.05, "src": "S p.38", "txt": "espace de LCR hors du parenchyme"}
+ ]},
+ "Superior cerebellar cistern": {"fr": "Citerne cérébelleuse supérieure", "la": "Cisterna cerebellaris superior", "forme": "Nappe entre la tente et la face supérieure du cervelet.", "dans": [], "morceaux": 1, "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "Volume de LCR transparent, à la demande (mode Cerveau) ; se construit par différence entre arachnoïde et surface du cerveau. « Lac cérébelleux supérieur » du cours."}, "regles": [
+  {"t": "cote", "avec": ["Culmen", "Declive"], "k": "sup", "src": "S p.39", "txt": "au-dessus du cervelet"},
+  {"t": "cote", "avec": "Tentorium cerebelli", "k": "inf", "src": "S p.39", "txt": "sous la tente"},
+  {"t": "relie", "avec": ["Quadrigeminal cistern"], "d": 2, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "continue avec la citerne quadrigéminale", "averifier": true},
+  {"t": "hors", "avec": ["groupe:Cerebrum", "groupe:Brainstem", "groupe:Cerebellum"], "max": 0.05, "src": "S p.38", "txt": "espace de LCR hors du parenchyme"}
+ ]},
+ "Lumbar cistern": {"fr": "Citerne lombaire", "la": "Cisterna lumbalis", "forme": "Fond du sac dural, sous le cône médullaire, rempli de LCR et des racines de la queue de cheval.", "dans": ["Spinal dura", "Cauda equina"], "morceaux": 1, "absente": {"interet": 3, "difficulte": 2, "cours": false, "note": "Dépend d'un sac dural prolongé jusqu'à S2. Les synthèses de cours lues ne la décrivent pas."}, "regles": [
+  {"t": "cote", "avec": "White matter of spinal cord", "k": "inf", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "sous le cône médullaire", "averifier": true},
+  {"t": "dans", "avec": "Spinal dura", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "dans le sac dural", "averifier": true},
+  {"t": "contact", "avec": "Vertebra L4", "d": 12, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "en regard de L3 à L5 : lieu de la ponction lombaire", "averifier": true},
+  {"t": "relie", "avec": ["Vertebra L2", "Sacrum"], "d": 12, "src": "A SAJR 2010;14(3) (309 patients, résumé)", "txt": "du cône (L1-L2) à S2"}
+ ]},
+ "Liliequist membrane": {"fr": "Membrane de Liliequist", "la": "Membrana arachnoidea interpeduncularis", "forme": "Voile arachnoïdien transversal tendu du dos de la selle aux corps mamillaires et au bord du pont.", "dans": [], "morceaux": 1, "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "Dessinée p. 32. Repère de neurochirurgie : après les citernes."}, "regles": [
+  {"t": "cote", "avec": "Neurohypophysis", "k": "post", "src": "S p.32", "txt": "derrière la tige pituitaire et la loge hypophysaire"},
+  {"t": "cote", "avec": "Basilar artery", "k": "ant", "src": "S p.32", "txt": "devant le tronc basilaire"},
+  {"t": "relie", "avec": ["Sphenoid bone", "Mamillary body"], "d": 3, "src": "A Acta Neurochir 2020, doi 10.1007/s00701-020-04290-0 (résumé)", "txt": "du dos de la selle aux corps mamillaires", "averifier": true},
+  {"t": "entre", "avec": ["Oculomotor nerve (III)", "@Oculomotor nerve (III)"], "d": 15, "min": 0.5, "src": "A Rhoton, Cranial Anatomy and Surgical Approaches (Neurosurgery), page non relue", "txt": "tendue entre les deux nerfs oculomoteurs", "averifier": true},
+  {"t": "oeil", "src": "S p.39", "txt": "sépare les citernes de devant et de derrière"}
+ ]},
+ "Cranial dura mater": {"fr": "Dure-mère crânienne", "la": "Dura mater cranialis", "forme": "Enveloppe fibreuse continue, collée à la face interne du crâne, dédoublée autour des sinus veineux ; percée aux orifices des nerfs.", "dans": ["groupe:Dural venous sinuses", "Falx cerebri", "Tentorium cerebelli"], "morceaux": 1, "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Une moitié affichable (ou une fenêtre) pour ne pas cacher le cerveau. Se fait par décalage de la face interne du crâne."}, "regles": [
+  {"t": "contact", "avec": ["Frontal bone", "Parietal bone", "Temporal bone", "Occipital bone", "Sphenoid bone", "Ethmoid bone"], "d": 2, "min": 0.7, "src": "S p.18", "txt": "adhère à la face interne des os du crâne"},
+  {"t": "hors", "avec": ["Frontal bone", "Parietal bone", "Temporal bone", "Occipital bone", "Sphenoid bone", "Ethmoid bone"], "max": 0.05, "src": "S p.18", "txt": "ne pénètre pas dans l'os"},
+  {"t": "hors", "avec": ["groupe:Cerebrum", "groupe:Cerebellum", "groupe:Brainstem"], "max": 0.01, "src": "S p.20", "txt": "en dehors du cerveau"},
+  {"t": "relie", "avec": ["Falx cerebri", "Tentorium cerebelli", "Spinal dura"], "src": "S p.18", "txt": "donne la faux et la tente, et se poursuit par la dure-mère spinale au foramen magnum"},
+  {"t": "contact", "avec": "Superior sagittal sinus", "d": 1, "src": "S p.22", "txt": "contient les sinus veineux dans ses dédoublements"},
+  {"t": "oeil", "src": "S p.20", "txt": "ordre de la peau au cortex : os, dure-mère, arachnoïde, espace subarachnoïdien, pie-mère"}
+ ]},
+ "Falx cerebri": {"fr": "Faux du cerveau", "la": "Falx cerebri", "forme": "Cloison sagittale médiane en forme de faux, étroite en avant sur la crista galli, haute en arrière où elle s'attache à la tente ; bord libre concave au-dessus du corps calleux.", "dans": ["Superior sagittal sinus"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Corpus callosum", "k": "sup", "src": "S p.97", "txt": "son bord libre est au-dessus du corps calleux"},
+  {"t": "cote", "avec": ["Superior frontal gyrus", "Paracentral gyrus and sulcus*", "Precuneus"], "k": "med", "src": "S p.19", "txt": "dans la fissure longitudinale, entre les deux hémisphères"},
+  {"t": "relie", "avec": ["Ethmoid bone", "Tentorium cerebelli"], "src": "S p.18", "txt": "de la crista galli à la tente du cervelet"},
+  {"t": "contact", "avec": "Superior sagittal sinus", "d": 1.5, "src": "S p.18", "txt": "le sinus sagittal supérieur est dans son bord attaché"},
+  {"t": "contact", "avec": "Inferior sagittal sinus", "d": 1.5, "src": "S p.18", "txt": "le sinus sagittal inférieur est dans son bord libre"},
+  {"t": "contact", "avec": "Straight sinus", "d": 2, "src": "S p.118", "txt": "le sinus droit est à sa jonction avec la tente"},
+  {"t": "contact", "avec": ["Frontal bone", "Parietal bone"], "d": 6, "src": "S p.18", "txt": "bord convexe attaché à la voûte"},
+  {"t": "taille", "axe": "lr", "min": 0.5, "max": 12, "src": "A lame mince et sinus compris", "txt": "lame d'environ 1 mm, élargie au sinus sagittal", "averifier": true},
+  {"t": "oeil", "src": "A Staquet et al., 2020 (résumé, imagerie)", "txt": "hauteur moyenne 34,9 ± 3,9 mm, surface 56,5 ± 7,7 cm²", "averifier": true}
+ ]},
+ "Tentorium cerebelli": {"fr": "Tente du cervelet", "la": "Tentorium cerebelli", "forme": "Toit en tente entre lobes occipitaux et cervelet, plus haut au milieu que sur les bords ; bord libre en U ouvert en avant (incisure).", "dans": ["Falx cerebri"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": ["Superior semilunar lobule", "Posterior quadrangular lobule", "Anterior quadrangular lobule", "Culmen", "Declive"], "k": "sup", "src": "S p.18", "txt": "au-dessus du cervelet"},
+  {"t": "cote", "avec": ["Lingual gyrus", "Lateral occipitotemporal gyrus"], "k": "inf", "src": "S p.18", "txt": "sous les lobes occipitaux et temporaux"},
+  {"t": "contact", "avec": "Transverse sinus", "d": 2, "src": "S p.95", "txt": "le sinus transverse est dans son bord fixé"},
+  {"t": "contact", "avec": "Superior petrosal sinus", "d": 2, "src": "S p.98", "txt": "le sinus pétreux supérieur est dans son bord fixé au rocher"},
+  {"t": "relie", "avec": ["Temporal bone", "Occipital bone", "Sphenoid bone"], "src": "S p.30", "txt": "grande circonférence aux clinoïdes postérieures et au rocher, petite aux clinoïdes antérieures"},
+  {"t": "loin", "avec": "Midbrain", "d": 0.5, "src": "S p.119", "txt": "laisse passer le mésencéphale sans le toucher"},
+  {"t": "oeil", "src": "S p.31", "txt": "passe au-dessus du nerf trijumeau et de l'entrée du cavum trigéminal"},
+  {"t": "oeil", "src": "S p.30", "txt": "les deux circonférences se croisent en avant, en dehors de la selle"}
+ ]},
+ "Tentorial notch": {"fr": "Incisure tentorielle (foramen ovale de Pacchioni)", "la": "Incisura tentorii", "forme": "Ouverture ovale du bord libre de la tente, traversée par le mésencéphale.", "dans": ["groupe:Brainstem"], "morceaux": 1, "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Un vide : à montrer par un contour ou un repère, pas par un volume. Siège de l'engagement temporal."}, "conflits": [{"sujet": "longueur", "dits": ["A Adler & Milhorat 2002 : 57,7 ± 5,6 mm", "A Staquet 2020 : 96,9 ± 8 mm (autre définition, probablement jusqu'à la torcular)"], "retenu": "57,7 mm (100 autopsies, mesure directe)"}], "regles": [
+  {"t": "taille", "axe": "lr", "min": 24, "max": 36, "src": "A Adler & Milhorat, J Neurosurg 2002;96:1103-1112 (résumé, 100 autopsies)", "txt": "largeur maximale 29,6 ± 3 mm"},
+  {"t": "taille", "axe": "ap", "min": 46, "max": 70, "src": "A Adler & Milhorat, J Neurosurg 2002;96:1103-1112 (résumé, 100 autopsies)", "txt": "longueur 57,7 ± 5,6 mm"},
+  {"t": "relie", "avec": ["Tentorium cerebelli"], "d": 1, "src": "S p.18", "txt": "bordée par le bord libre de la tente"},
+  {"t": "dans", "avec": "Midbrain", "min": 0.2, "src": "S p.119", "txt": "occupée par le mésencéphale"},
+  {"t": "entre", "avec": ["Tentorium cerebelli", "@Tentorium cerebelli"], "d": 20, "min": 0.5, "src": "S p.119", "txt": "entre les deux moitiés de la tente"}
+ ]},
+ "Falx cerebelli": {"fr": "Faux du cervelet", "la": "Falx cerebelli", "forme": "Petite faucille sagittale sous la tente, sur la crête occipitale interne, dans l'incisure postérieure du cervelet.", "dans": ["Occipital sinus"], "morceaux": 1, "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Lame simple ; inconstante selon le cours (S p.119)."}, "regles": [
+  {"t": "cote", "avec": ["Inferior semilunar lobule", "Biventral lobule"], "k": "med", "src": "S p.119", "txt": "entre les deux hémisphères cérébelleux"},
+  {"t": "cote", "avec": "Tentorium cerebelli", "k": "inf", "src": "S p.118", "txt": "sous la tente"},
+  {"t": "contact", "avec": "Occipital bone", "d": 2, "min": 0.1, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "fixée à la crête occipitale interne", "averifier": true},
+  {"t": "contact", "avec": "Occipital sinus", "d": 1.5, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "le sinus occipital est dans son bord fixé", "averifier": true},
+  {"t": "taille", "axe": "grand", "min": 25, "max": 55, "src": "A D'Costa et al., Rom J Morphol Embryol 2009;50:107-110 ; Shoja et al., Folia Morphol 2007;66:148-151 (résumés)", "txt": "longueur de 38 à 50 mm sur des faux doubles, seules mesurées"},
+  {"t": "taille", "axe": "lr", "min": 0.4, "max": 5, "src": "A lame mince et sinus compris", "txt": "lame mince", "averifier": true},
+  {"t": "hors", "avec": ["groupe:Cerebellum"], "src": "S p.121", "txt": "dans l'incisure, sans entrer dans le cervelet"}
+ ]},
+ "Diaphragma sellae": {"fr": "Diaphragme de la selle", "la": "Diaphragma sellae", "forme": "Petite cloison horizontale quadrilatère qui ferme la selle turcique, percée d'un orifice pour la tige pituitaire.", "dans": ["Neurohypophysis"], "morceaux": 1, "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Lame percée ; simple, et très demandée au cours sur la loge hypophysaire."}, "regles": [
+  {"t": "cote", "avec": "Adenohypophysis", "k": "sup", "src": "S p.30", "txt": "au-dessus de l'hypophyse"},
+  {"t": "cote", "avec": "Optic chiasm", "k": "inf", "src": "S p.30", "txt": "sous le chiasma optique"},
+  {"t": "relie", "avec": ["Sphenoid bone"], "src": "S p.30", "txt": "du tubercule au dos de la selle"},
+  {"t": "cote", "avec": "Internal carotid artery", "k": "med", "min": 0.6, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "entre les deux carotides", "averifier": true},
+  {"t": "contact", "avec": ["Anterior intercavernous sinus", "Posterior intercavernous sinus"], "d": 1.5, "src": "S p.30", "txt": "contient les sinus intercaverneux (coronaires)"},
+  {"t": "taille", "axe": "lr", "min": 8, "max": 20, "src": "A largeur de la selle", "txt": "largeur de la selle turcique", "averifier": true},
+  {"t": "oeil", "src": "A Campero et al., Neurosurgery 2008 (résumé, 20 têtes)", "txt": "orifice moyen de 7,3 mm (3,4 à 10,7 d'avant en arrière, 2,8 à 14,1 en travers)"}
+ ]},
+ "Trigeminal cave": {"fr": "Cavum trigéminal (de Meckel)", "la": "Cavum trigeminale", "forme": "Poche durale aplatie sur le sommet du rocher, ouverte en arrière, qui contient la racine et le ganglion du trijumeau.", "dans": ["Trigeminal nerve (V)"], "morceaux": 1, "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Enveloppe fine autour du ganglion ; la transparence suffit."}, "conflits": [{"sujet": "rapport avec le sinus caverneux", "dits": ["S p.31 : cul-de-sac « sous » le sinus caverneux", "A Janjua 2008 : accolé à la paroi latérale et postérieure du sinus"], "retenu": "en arrière et en dehors"}], "regles": [
+  {"t": "contact", "avec": "Trigeminal nerve (V)", "d": 0.5, "src": "S p.31", "txt": "contient le ganglion et les racines du nerf V"},
+  {"t": "cote", "avec": "Superior petrosal sinus", "k": "inf", "min": 0.6, "src": "S p.31", "txt": "le sinus pétreux supérieur passe au-dessus de son entrée"},
+  {"t": "cote", "avec": "Cavernous sinus", "k": "lat", "min": 0.6, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "en dehors et en arrière du sinus caverneux", "averifier": true},
+  {"t": "contact", "avec": "Temporal bone", "d": 2, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "dans l'empreinte trigéminale du rocher", "averifier": true},
+  {"t": "taille", "axe": "grand", "min": 11, "max": 20, "src": "A Janjua et al., Neurosurg Focus 2008;25:E2 (résumé, 20 côtés)", "txt": "longueur médiale 16,7 mm, latérale 13,5 mm"},
+  {"t": "oeil", "src": "A Ciołkowski et al., Neurol Neurochir Pol 2006 (résumé, porus trigeminus)", "txt": "entrée (porus) large de 7,3 ± 1 mm, haute de 2,2 ± 0,4 mm"}
+ ]},
+ "Cranial arachnoid mater": {"fr": "Arachnoïde crânienne", "la": "Arachnoidea mater cranialis", "forme": "Voile translucide accolé à la dure-mère ; passe en pont au-dessus des sillons et des citernes.", "dans": [], "morceaux": 1, "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Une surface lisse et transparente, à la demande. Avec elle : espace subarachnoïdien et citernes."}, "regles": [
+  {"t": "contact", "avec": "Cranial dura mater", "d": 1.5, "min": 0.8, "src": "S p.22", "txt": "accolée à la dure-mère (espace subdural virtuel)"},
+  {"t": "hors", "avec": ["groupe:Cerebrum", "groupe:Cerebellum", "groupe:Brainstem"], "max": 0.01, "src": "S p.20", "txt": "ne descend pas dans les sillons"},
+  {"t": "loin", "avec": ["Central sulcus"], "d": 0, "src": "S p.20", "txt": "passe en pont au-dessus du sillon central"},
+  {"t": "oeil", "src": "S p.22", "txt": "l'espace entre elle et le cortex contient le LCR, les artères et les veines"}
+ ]},
+ "Cranial pia mater": {"fr": "Pie-mère crânienne", "la": "Pia mater cranialis", "forme": "Membrane très fine qui épouse le cortex jusqu'au fond des sillons et forme les toiles choroïdiennes.", "dans": [], "morceaux": 1, "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "Confondue à l'œil avec la surface du cortex : à dire dans la fiche plutôt qu'à modéliser (coût élevé en triangles)."}, "conflits": [{"sujet": "artères cérébrales", "dits": ["S p.22 : artères cérébrales sous la pie-mère", "A Gray : dans l'espace subarachnoïdien, puis gaine piale à l'entrée du cortex (page non relue)"], "retenu": "dans l'espace subarachnoïdien, sur la pie-mère"}], "regles": [
+  {"t": "contact", "avec": ["groupe:Cerebrum", "groupe:Cerebellum", "groupe:Brainstem"], "d": 0.8, "min": 0.9, "src": "S p.20", "txt": "collée au cortex"},
+  {"t": "contact", "avec": "Tela choroidea of third ventricle", "d": 1, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "se prolonge dans la fissure transverse", "averifier": true},
+  {"t": "oeil", "src": "S p.20", "txt": "se confond avec la surface du cerveau : suit chaque sillon"}
+ ]},
+ "Arachnoid granulations": {"fr": "Granulations arachnoïdiennes (de Pacchioni)", "la": "Granulationes arachnoideae", "forme": "Petits bourgeons blanchâtres en grappes, de chaque côté du sinus sagittal supérieur, qui font saillie dans sa lumière.", "dans": ["Superior sagittal sinus"], "morceaux": [10, 200], "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Grains le long du sinus : simple. Lieu de résorption du LCR."}, "regles": [
+  {"t": "contact", "avec": "Superior sagittal sinus", "d": 3, "min": 0.6, "src": "S p.22", "txt": "entrent dans le sinus sagittal supérieur et ses lacunes"},
+  {"t": "contact", "avec": ["Parietal bone", "Frontal bone"], "d": 4, "src": "S p.22", "txt": "marquent les fossettes granulaires de la voûte"},
+  {"t": "cote", "avec": ["Superior frontal gyrus", "Paracentral gyrus and sulcus*", "Precentral gyrus"], "k": "sup", "src": "S p.25", "txt": "au-dessus du bord supérieur des hémisphères"},
+  {"t": "oeil", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "grains de quelques millimètres, plus nombreux au vertex, avec l'âge", "averifier": true}
+ ]},
+ "Spinal dura": {"fr": "Dure-mère spinale", "la": "Dura mater spinalis", "forme": "Fourreau cylindrique continu, du foramen magnum à S2, séparé des vertèbres par la graisse épidurale ; manchons autour des racines ; fond en cul-de-sac.", "dans": ["groupe:Spinal cord", "Cauda equina"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": ["Occipital bone", "Atlas (C1)"], "d": 4, "src": "S p.18", "txt": "fixée au foramen magnum"},
+  {"t": "relie", "avec": ["Sacrum"], "d": 10, "src": "A SAJR 2010;14(3) (309 patients, résumé)", "txt": "le cul-de-sac finit en regard de S2 (de L5-S1 à S3 selon les sujets)"},
+  {"t": "dans", "avec": "White matter of spinal cord", "min": 0.05, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "contient la moelle", "averifier": true},
+  {"t": "hors", "avec": ["Vertebra L1", "Vertebra L2", "Vertebra L3", "Vertebra L4", "Vertebra L5"], "src": "S p.18", "txt": "quitte l'os : espace épidural graisseux entre elle et les vertèbres"},
+  {"t": "taille", "axe": "ap", "min": 10, "max": 90, "src": "A courbures du rachis comprises", "txt": "suit les courbures du canal", "averifier": true},
+  {"t": "oeil", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "tube continu, sans trou entre les étages", "averifier": true}
+ ]},
+ "Dural sac end": {"fr": "Cul-de-sac dural", "la": "Saccus durae matris spinalis, fundus", "forme": "Fond arrondi du sac dural dans le canal sacral, prolongé par le filum terminal externe.", "dans": ["Spinal dura"], "morceaux": 1, "absente": {"interet": 3, "difficulte": 1, "cours": false, "note": "À faire en prolongeant « Spinal dura » : partie nommée ou simple repère."}, "regles": [
+  {"t": "relie", "avec": ["Spinal dura"], "d": 1, "src": "A SAJR 2010;14(3) (309 patients, résumé)", "txt": "continu avec la dure-mère spinale"},
+  {"t": "dans", "avec": ["Sacrum"], "min": 0.01, "src": "A SAJR 2010;14(3) (309 patients, résumé)", "txt": "au tiers moyen de S2 en moyenne"},
+  {"t": "cote", "avec": "Vertebra L5", "k": "inf", "src": "A SAJR 2010;14(3) (309 patients, résumé)", "txt": "sous L5"}
+ ]},
+ "Spinal arachnoid mater": {"fr": "Arachnoïde spinale", "la": "Arachnoidea mater spinalis", "forme": "Manchon fin accolé à la face interne de la dure-mère, jusqu'à S2.", "dans": ["Spinal dura"], "morceaux": 1, "absente": {"interet": 2, "difficulte": 1, "cours": false, "note": "Surface décalée de la dure-mère ; à afficher en transparence."}, "regles": [
+  {"t": "contact", "avec": "Spinal dura", "d": 1.5, "min": 0.8, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "accolée à la dure-mère", "averifier": true},
+  {"t": "dans", "avec": "Spinal dura", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "dans le sac dural", "averifier": true},
+  {"t": "contact", "avec": "Cranial arachnoid mater", "d": 2, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "continue l'arachnoïde crânienne au foramen magnum", "averifier": true}
+ ]},
+ "Spinal pia mater": {"fr": "Pie-mère spinale", "la": "Pia mater spinalis", "forme": "Membrane collée à la moelle, avec les ligaments dentelés sur les côtés et le filum terminal en bas.", "dans": ["groupe:Spinal cord"], "morceaux": 1, "absente": {"interet": 2, "difficulte": 2, "cours": false, "note": "Seuls les ligaments dentelés méritent une forme."}, "regles": [
+  {"t": "contact", "avec": "White matter of spinal cord", "d": 0.8, "min": 0.8, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "collée à la moelle", "averifier": true},
+  {"t": "oeil", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "les ligaments dentelés (21 paires environ) vont à la dure-mère entre les racines antérieures et postérieures", "averifier": true}
+ ]},
+ "Subarachnoid space": {"fr": "Espace subarachnoïdien", "la": "Spatium subarachnoideum", "forme": "Espace entre arachnoïde et pie-mère, continu autour du cerveau et de la moelle, élargi dans les citernes.", "dans": [], "morceaux": 1, "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Se montre par ses citernes ; un volume complet cacherait tout."}, "conflits": [{"sujet": "volume du LCR", "dits": ["S p.38 : « 120-150 cl » dans une phrase, « 150 cc » dans une autre", "cL est une coquille pour mL ou cc"], "retenu": "120 à 150 mL"}], "regles": [
+  {"t": "oeil", "src": "S p.38", "txt": "120 à 150 mL de LCR en tout, ventricules compris"},
+  {"t": "oeil", "src": "A Eur Radiol 2023, doi 10.1007/s00330-023-09632-x (résumé)", "txt": "environ 125 mL hors des ventricules", "averifier": true},
+  {"t": "relie", "avec": ["Median aperture of fourth ventricle", "Lateral aperture of fourth ventricle"], "d": 1, "src": "S p.38", "txt": "reçoit le LCR du quatrième ventricule"}
+ ]}
+}

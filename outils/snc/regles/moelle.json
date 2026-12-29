@@ -1,0 +1,265 @@
+{
+ "White matter of spinal cord": {"fr": "Substance blanche de la moelle épinière", "la": "Substantia alba medullae spinalis", "forme": "Cylindre un peu aplati d'avant en arrière, élargi au renflement cervical (C5-C6) et au renflement lombaire (T11-T12), nettement plus étroit au thorax, effilé en cône ; fissure antérieure profonde, sillon postérieur peu marqué. Dans le modèle, ce maillage est l'enveloppe de toute la moelle.", "dans": ["groupe:Grey matter of spinal cord", "groupe:White matter of spinal cord", "Central canal", "Central canal'", "Spinal dura", "Medulla oblongata"], "morceaux": 1, "conflits": [{"sujet": "largeur de la moelle dorsale", "dits": ["A Frostell et al. 2016, Front Neurol 7:238, tableau 5 : 8,3 mm", "A Ko et al. 2004, Spinal Cord 42:35, résumé : diamètre le plus petit à T8 aussi"], "retenu": "Frostell ; le modèle garde 13 à 14 mm au thorax, soit une moelle sans rétrécissement"}, {"sujet": "fin de la moelle", "dits": ["A Saifuddin 1998 : tiers inférieur de L1 en moyenne", "A séries sur cadavre et enseignement courant (à relire) : L1-L2"], "retenu": "L1 à L1-L2"}, {"sujet": "longueur", "dits": ["A Gray 1918 (20e éd.), p. 749 : 45 cm", "A Ko 2004 : segments mesurés de C3 à S5 seulement"], "retenu": "Gray"}], "regles": [
+  {"t": "taille", "axe": "si", "min": 420, "max": 470, "src": "A Gray 1918 (20e éd.), p. 749", "txt": "environ 45 cm chez l'homme, 42 à 43 cm chez la femme"},
+  {"t": "taille", "axe": "lr", "min": 11.1, "max": 15.5, "ou": {"axe": "si", "niv": "Vertebra C5"}, "src": "A Frostell et al. 2016, Front Neurol 7:238, tableau 5", "txt": "largeur 13,3 ± 2,2 mm au segment C5, la plus grande de la moelle"},
+  {"t": "taille", "axe": "lr", "min": 6.2, "max": 11.4, "ou": {"axe": "si", "niv": "Vertebra T7"}, "src": "A Frostell et al. 2016, Front Neurol 7:238, tableau 5", "txt": "largeur 8,3 ± 2,1 mm au segment T8, la plus petite (en regard des vertèbres T6-T7)"},
+  {"t": "taille", "axe": "lr", "min": 7.9, "max": 10.9, "ou": {"axe": "si", "niv": "Vertebra T12"}, "src": "A Frostell et al. 2016, Front Neurol 7:238, tableau 5", "txt": "largeur 9,4 ± 1,5 mm au segment L3, renflement lombaire (en regard de T11-T12)"},
+  {"t": "volume", "min": 20000, "max": 38000, "src": "A Gray 1918 : masse d'environ 30 g", "averifier": true, "txt": "environ 30 g, donc près de 30 cm3 (maillage de toute la moelle)"},
+  {"t": "contact", "avec": ["Vertebra L1", "Vertebra L2"], "d": 25, "ou": {"axe": "si", "soi": [0, 0.05]}, "src": "A Saifuddin et al. 1998, Spine 23:1452, résumé", "txt": "la pointe du cône est en moyenne au tiers inférieur de L1 (extrêmes : milieu de T12, haut de L3)"},
+  {"t": "loin", "avec": "Vertebra L3", "d": 10, "ou": {"axe": "si", "soi": [0, 0.05]}, "src": "A Saifuddin et al. 1998, Spine 23:1452, résumé", "txt": "le cône s'arrête au-dessus de L3 chez presque tous ; le modèle doit viser L1-L2"},
+  {"t": "cote", "avec": "Medulla oblongata", "k": "inf", "src": "S p.119", "txt": "se continue avec la moelle allongée à hauteur du foramen magnum, à la jonction de l'occipital et de C1"},
+  {"t": "contact", "avec": "Medulla oblongata", "d": 1, "src": "S p.119", "txt": "continuité sans intervalle avec la moelle allongée"},
+  {"t": "dans", "avec": "Spinal dura", "min": 0.97, "src": "A Gray 1918 (20e éd.), p. 749", "txt": "entièrement dans le sac dural"},
+  {"t": "oeil", "src": "A Gray 1918 (20e éd.), p. 752-753", "txt": "fissure médiane antérieure d'environ 3 mm de profondeur ; sillon médian postérieur très superficiel ; sillon intermédiaire postérieur au cou et au haut du thorax"}
+ ]},
+ "Anterior horn of spinal cord": {"fr": "Corne antérieure de la moelle épinière", "la": "Cornu anterius medullae spinalis", "forme": "Colonne courte et massive, tournée en avant sans atteindre la surface ; large et étalée en dehors aux deux renflements, mince au thorax, fondue en une masse ovale dans le cône.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "conflits": [{"sujet": "noyaux moteurs", "dits": ["S p.110 : deux noyaux, médial et latéral", "A Gray 1918 (20e éd.), p. 756-757 : colonnes antéro-médiale, antéro-latérale, postéro-latérale, centrale…"], "retenu": "S pour la forme générale ; les groupes latéraux n'existent qu'aux renflements"}], "regles": [
+  {"t": "cote", "avec": "Posterior horn of spinal cord", "k": "ant", "src": "A Gray 1918 (20e éd.), p. 753", "txt": "en avant du plan frontal passant par le canal central"},
+  {"t": "cote", "avec": "Central canal", "k": "ant", "src": "A Gray 1918 (20e éd.), p. 753", "txt": "en avant du canal central"},
+  {"t": "taille", "axe": "lr", "min": 6, "max": 12, "ou": {"axe": "si", "niv": "Vertebra C5"}, "src": "A largeur des cornes au renflement cervical, à mesurer sur les coupes de Haines", "averifier": true, "txt": "cornes étalées en dehors au renflement cervical"},
+  {"t": "cote", "avec": "Central canal", "k": "lat", "src": "A Gray 1918 (20e éd.), p. 753", "txt": "en dehors du canal central, dont la sépare la commissure grise"},
+  {"t": "rapport", "avec": "Posterior horn of spinal cord", "min": 1, "max": 2.2, "src": "A Haines, coupes de la moelle", "averifier": true, "txt": "plus volumineuse que la corne postérieure"},
+  {"t": "dans", "avec": "White matter of spinal cord", "min": 0.95, "src": "S p.110", "txt": "substance grise au centre, entourée par la substance blanche"},
+  {"t": "oeil", "src": "A Gray 1918 (20e éd.), p. 754", "txt": "par niveau : cou, antérieure large et postérieure étroite ; thorax, les deux minces avec corne latérale ; lombes, les deux larges ; cône, deux masses ovales réunies"}
+ ]},
+ "Posterior horn of spinal cord": {"fr": "Corne postérieure de la moelle épinière", "la": "Cornu posterius medullae spinalis", "forme": "Lame longue et mince, oblique en arrière et en dehors, presque jusqu'au sillon postéro-latéral, coiffée par la substance gélatineuse.", "dans": ["White matter of spinal cord", "Nucleus proprius", "Spinal reticular process"], "morceaux": [1, 2], "regles": [
+  {"t": "cote", "avec": "Anterior horn of spinal cord", "k": "post", "src": "A Gray 1918 (20e éd.), p. 753", "txt": "en arrière de la corne antérieure"},
+  {"t": "cote", "avec": ["Gracile fasciculus", "Cuneate fasciculus"], "k": "lat", "src": "A Gray 1918 (20e éd.), p. 762-763", "txt": "borde en dehors le cordon postérieur"},
+  {"t": "cote", "avec": "Lateral corticospinal tract", "k": "med", "min": 0.8, "src": "S p.110", "txt": "le faisceau pyramidal croisé est à son côté latéral"},
+  {"t": "contact", "avec": "Posterolateral tract", "d": 1, "src": "A Gray 1918 (20e éd.), p. 753", "txt": "son sommet n'est séparé de la surface que par le tractus de Lissauer"},
+  {"t": "hors", "avec": "Anterior horn of spinal cord", "max": 0.05, "src": "A Gray 1918 (20e éd.), p. 753", "txt": "ne se confond pas avec la corne antérieure"},
+  {"t": "dans", "avec": "White matter of spinal cord", "min": 0.95, "src": "S p.110", "txt": "dans la moelle"}
+ ]},
+ "Nucleus of accessory nerve": {"fr": "Noyau du nerf accessoire (spinal)", "la": "Nucleus nervi accessorii", "forme": "Colonne mince de cellules motrices dans la partie latérale de la corne antérieure, de C1 à C5 ou C6.", "dans": ["White matter of spinal cord", "Anterior horn of spinal cord", "Medulla oblongata"], "morceaux": 1, "conflits": [{"sujet": "position", "dits": ["S p.101 : « noyau spinal » du XI", "Le modèle le place tout entier dans le bulbe, au-dessus de la moelle"], "retenu": "S : colonne cervicale"}], "regles": [
+  {"t": "dans", "avec": "Anterior horn of spinal cord", "min": 0.8, "src": "S p.110", "txt": "dans la corne antérieure de la moelle, d'où sort la racine spinale du XI"},
+  {"t": "taille", "axe": "si", "min": 50, "max": 95, "src": "A Gray 1918, nerf accessoire : racine spinale jusqu'à C5", "averifier": true, "txt": "hauteur des segments C1 à C5-C6"},
+  {"t": "cote", "avec": "Nucleus ambiguus", "k": "inf", "src": "S p.108", "txt": "au-dessous du noyau ambigu, dont le bas donne la racine médullaire du XI"},
+  {"t": "hors", "avec": "Medulla oblongata", "max": 0.25, "src": "S p.110", "txt": "noyau de la moelle cervicale haute, pas du bulbe"},
+  {"t": "relie", "avec": ["Accessory nerve (XI)"], "d": 8, "src": "S p.110", "txt": "ses fibres sortent entre les deux faisceaux spino-cérébelleux"}
+ ]},
+ "Intermediolateral nucleus": {"fr": "Noyau intermédiolatéral (corne latérale)", "la": "Nucleus intermediolateralis", "forme": "Pointe latérale de la substance grise, entre les deux cornes, seulement de T1 à L2 (et groupe sacral S2-S4).", "dans": ["White matter of spinal cord", "Lateral intermediate substance"], "morceaux": [1, 4], "conflits": [{"sujet": "étendue", "dits": ["A Bruce, cité par Gray 1918 (20e éd.), p. 756-757 : milieu de C8 au bas de L2 ou haut de L3", "A enseignement courant : T1-L2"], "retenu": "T1-L2 (C8-L3 au plus) ; le modèle la prolonge à tort du bulbe au cône"}], "regles": [
+  {"t": "taille", "axe": "si", "min": 200, "max": 310, "src": "A Frostell et al. 2016, Front Neurol 7:238, tableaux 3 et 5 (position des segments, recalculée)", "txt": "de T1 (24 % de la longueur) à L2 (87 %) : 60 à 65 % de la moelle, pas sa totalité"},
+  {"t": "cote", "avec": ["Anterior horn of spinal cord"], "k": "post", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 753-754", "txt": "en arrière de la corne antérieure"},
+  {"t": "cote", "avec": "Posterior horn of spinal cord", "k": "ant", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 753-754", "txt": "en avant de la corne postérieure"},
+  {"t": "cote", "avec": "Intermediomedial nucleus", "k": "lat", "src": "A Terminologia Anatomica / Terminologia Neuroanatomica", "averifier": true, "txt": "au bord latéral de la zone intermédiaire"},
+  {"t": "cote", "avec": "Central canal", "k": "lat", "src": "A Terminologia Anatomica / Terminologia Neuroanatomica", "averifier": true, "txt": "loin en dehors du canal central"}
+ ]},
+ "Intermediomedial nucleus": {"fr": "Noyau intermédiomédial", "la": "Nucleus intermediomedialis", "forme": "Colonne fine contre la commissure grise, de chaque côté du canal central.", "dans": ["White matter of spinal cord", "Lateral intermediate substance"], "morceaux": [1, 2], "regles": [
+  {"t": "cote", "avec": "Intermediolateral nucleus", "k": "med", "src": "A Terminologia Anatomica / Terminologia Neuroanatomica", "averifier": true, "txt": "en dedans du noyau intermédiolatéral"},
+  {"t": "cote", "avec": "Central canal", "k": "lat", "src": "A Terminologia Anatomica / Terminologia Neuroanatomica", "averifier": true, "txt": "de chaque côté du canal central"},
+  {"t": "contact", "avec": ["Lateral intermediate substance", "Anterior horn of spinal cord", "Posterior horn of spinal cord"], "d": 1.5, "src": "A Terminologia Anatomica / Terminologia Neuroanatomica", "averifier": true, "txt": "dans la zone intermédiaire de la substance grise"}
+ ]},
+ "Lateral intermediate substance": {"fr": "Substance intermédiaire latérale", "la": "Substantia intermedia lateralis", "forme": "Bande grise qui réunit les deux cornes, autour des noyaux intermédiaires.", "dans": ["White matter of spinal cord", "Intermediolateral nucleus", "Intermediomedial nucleus"], "morceaux": [1, 2], "regles": [
+  {"t": "cote", "avec": "Anterior horn of spinal cord", "k": "post", "min": 0.7, "src": "A Terminologia Anatomica / Terminologia Neuroanatomica", "averifier": true, "txt": "derrière la corne antérieure"},
+  {"t": "cote", "avec": "Posterior horn of spinal cord", "k": "ant", "min": 0.7, "src": "A Terminologia Anatomica / Terminologia Neuroanatomica", "averifier": true, "txt": "devant la corne postérieure"},
+  {"t": "contact", "avec": "Anterior horn of spinal cord", "d": 1, "src": "A Terminologia Anatomica / Terminologia Neuroanatomica", "averifier": true, "txt": "continue avec la corne antérieure"},
+  {"t": "contact", "avec": "Posterior horn of spinal cord", "d": 1, "src": "A Terminologia Anatomica / Terminologia Neuroanatomica", "averifier": true, "txt": "continue avec la corne postérieure"}
+ ]},
+ "Nucleus proprius": {"fr": "Noyau propre de la corne postérieure", "la": "Nucleus proprius", "forme": "Colonne au milieu de la corne postérieure, devant la substance gélatineuse (lames III et IV).", "dans": ["White matter of spinal cord", "Posterior horn of spinal cord"], "morceaux": [1, 2], "regles": [
+  {"t": "dans", "avec": "Posterior horn of spinal cord", "min": 0.8, "src": "S p.110", "txt": "dans la corne postérieure ; relais des fibres sensitives"},
+  {"t": "cote", "avec": "Posterolateral tract", "k": "ant", "min": 0.8, "src": "A Terminologia Anatomica / Terminologia Neuroanatomica", "averifier": true, "txt": "en avant de la substance gélatineuse et du tractus de Lissauer"}
+ ]},
+ "Spinal reticular process": {"fr": "Processus réticulaire spinal (formation réticulée spinale)", "la": "Processus reticularis spinalis", "forme": "Trame de fins prolongements gris entre les deux cornes, dans le cordon latéral, surtout au cou.", "dans": ["White matter of spinal cord", "Posterior horn of spinal cord", "Anterior horn of spinal cord"], "morceaux": [1, 2], "regles": [
+  {"t": "cote", "avec": "Posterior horn of spinal cord", "k": "lat", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 754", "txt": "en dehors du col de la corne postérieure"},
+  {"t": "cote", "avec": "Lateral corticospinal tract", "k": "med", "min": 0.7, "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "en dedans du faisceau corticospinal latéral"},
+  {"t": "oeil", "src": "A Gray 1918 (20e éd.), p. 754", "txt": "net dans la région cervicale, presque nul plus bas"}
+ ]},
+ "Central canal": {"fr": "Canal central (de l'épendyme)", "la": "Canalis centralis", "forme": "Canal filiforme de moins de 1 mm, sur la ligne médiane, sur toute la longueur de la moelle.", "dans": ["White matter of spinal cord", "Central canal'", "Lateral intermediate substance"], "morceaux": 1, "conflits": [{"sujet": "doublon", "dits": ["l'index contient « Central canal » et « Central canal' »", "un canal unique est attendu"], "retenu": "une seule structure"}], "regles": [
+  {"t": "oeil", "src": "S p.110", "txt": "fil continu, sans interruption, qui suit la courbure de la moelle"},
+  {"t": "contact", "avec": "Lateral intermediate substance", "d": 2, "min": 0.3, "src": "S p.110", "txt": "au milieu de la barre grise du H"},
+  {"t": "cote", "avec": ["Gracile fasciculus"], "k": "ant", "src": "A Gray 1918 (20e éd.), p. 754", "txt": "en avant des cordons postérieurs"},
+  {"t": "cote", "avec": "Anterior corticospinal tract", "k": "post", "src": "A Gray 1918 (20e éd.), p. 754", "txt": "en arrière de la fissure antérieure et des cordons antérieurs"},
+  {"t": "relie", "avec": ["Central canal'", "Fourth ventricle"], "d": 2, "src": "S p.110", "txt": "se dilate en haut pour donner le 4e ventricule"},
+  {"t": "oeil", "src": "A Gray 1918 (20e éd.), p. 754", "txt": "dans le tiers antérieur au cou et au thorax, au milieu au renflement lombaire, vers l'arrière dans le cône"},
+  {"t": "taille", "axe": "lr", "min": 0.05, "max": 1.5, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "moins de 1 mm, souvent oblitéré chez l'adulte", "averifier": true},
+  {"t": "dans", "avec": ["groupe:Spinal cord", "Medulla oblongata"], "src": "A Gray's Anatomy (Standring), page non relue", "txt": "au centre de la substance grise de la moelle", "averifier": true}
+ ]},
+ "Central canal'": {"fr": "Canal central (partie bulbaire)", "la": "Canalis centralis medullae oblongatae", "forme": "Prolongement du canal central dans la moitié fermée du bulbe ; il s'ouvre dans le 4e ventricule à l'obex.", "dans": ["Medulla oblongata", "White matter of spinal cord", "Central canal"], "morceaux": 1, "conflits": [{"sujet": "nom", "dits": ["Le modèle a deux pièces de même nom français « Canal central »"], "retenu": "les distinguer : moelle, bulbe"}], "regles": [
+  {"t": "contact", "avec": "Medulla oblongata", "d": 1.5, "min": 0.4, "src": "A Gray 1918 (20e éd.), p. 767", "txt": "creusé dans la moitié inférieure de la moelle allongée"},
+  {"t": "taille", "axe": "si", "min": 10, "max": 22, "src": "A Gray 1918 (20e éd.), p. 767", "txt": "le canal occupe la moitié inférieure du bulbe, long de 3 cm"},
+  {"t": "relie", "avec": ["Central canal", "Fourth ventricle"], "d": 1, "src": "S p.126", "txt": "réunit le canal de la moelle au 4e ventricule"},
+  {"t": "cote", "avec": "Fourth ventricle", "k": "inf", "src": "S p.126", "txt": "sous le 4e ventricule"}
+ ]},
+ "Gracile fasciculus": {"fr": "Faisceau gracile (de Goll)", "la": "Fasciculus gracilis", "forme": "Coin à base postérieure, contre le septum médian ; il grossit de bas en haut et occupe tout le cordon postérieur sous T6.", "dans": ["White matter of spinal cord"], "morceaux": 1, "conflits": [{"sujet": "croisement", "dits": ["Le maillage du modèle contient les deux côtés : la règle « ne croise pas » n'y est pas mesurable"], "retenu": "à juger après séparation gauche-droite"}], "regles": [
+  {"t": "cote", "avec": "Cuneate fasciculus", "k": "med", "src": "S p.105", "txt": "en dedans du faisceau cunéiforme"},
+  {"t": "cote", "avec": "Central canal", "k": "post", "src": "A Gray 1918 (20e éd.), p. 762-763", "txt": "en arrière du canal central"},
+  {"t": "cote", "avec": "Posterior horn of spinal cord", "k": "med", "src": "A Gray 1918 (20e éd.), p. 762-763", "txt": "en dedans de la corne postérieure"},
+  {"t": "taille", "axe": "si", "min": 400, "src": "S p.110", "txt": "sur toute la hauteur de la moelle"},
+  {"t": "relie", "avec": ["Gracile nucleus"], "d": 3, "src": "S p.105", "txt": "se termine sous le tubercule gracile"},
+  {"t": "oeil", "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "au cou, moins large que le cunéiforme"},
+  {"t": "oeil", "src": "S p.111", "txt": "reste du même côté : la décussation se fait dans le bulbe, après le relais"}
+ ]},
+ "Cuneate fasciculus": {"fr": "Faisceau cunéiforme (de Burdach)", "la": "Fasciculus cuneatus", "forme": "Triangle entre le faisceau gracile et la corne postérieure ; présent seulement au-dessus du segment T6.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "conflits": [{"sujet": "troisième faisceau", "dits": ["S p.105 et 110 : gracile, cunéiforme et cunéiforme accessoire dans le cordon postérieur", "A Gray 1918 (20e éd.), p. 762-763 : deux faisceaux ; le cunéiforme accessoire est un noyau du bulbe"], "retenu": "deux faisceaux dans la moelle, S pour les trois noyaux du bulbe"}, {"sujet": "limite inférieure", "dits": ["Le modèle s'arrête en regard de T1", "A enseignement courant : segment T6"], "retenu": "T6"}], "regles": [
+  {"t": "cote", "avec": "Gracile fasciculus", "k": "lat", "src": "S p.105", "txt": "en dehors du faisceau gracile"},
+  {"t": "cote", "avec": "Posterior horn of spinal cord", "k": "med", "src": "A Gray 1918 (20e éd.), p. 762-763", "txt": "en dedans de la corne postérieure"},
+  {"t": "taille", "axe": "si", "min": 170, "max": 240, "src": "A Frostell et al. 2016, Front Neurol 7:238, tableaux 3 et 5 (position des segments, recalculée)", "txt": "de T6 (46 à 52 % de la longueur) au bulbe : environ la moitié de la moelle"},
+  {"t": "contact", "avec": "Vertebra T4", "d": 25, "ou": {"axe": "si", "soi": [0, 0.1]}, "src": "A T6 en regard des vertèbres T4-T5, d'après la position des segments", "averifier": true, "txt": "descend jusqu'au segment T6, en regard de la vertèbre T4 ou T5"},
+  {"t": "relie", "avec": ["Cuneate nucleus"], "d": 3, "src": "S p.105", "txt": "se termine sous le tubercule cunéiforme"},
+  {"t": "oeil", "src": "A Gray 1918 (20e éd.), p. 764-765", "txt": "somatotopie : sacral en dedans, puis lombaire, thoracique, et cervical en dehors"}
+ ]},
+ "Posterior fasciculus proprius": {"fr": "Faisceau propre postérieur", "la": "Fasciculus proprius posterior", "forme": "Mince couche plaquée au fond du cordon postérieur, contre la substance grise.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "regles": [
+  {"t": "contact", "avec": "Posterior horn of spinal cord", "d": 1, "min": 0.2, "src": "A Terminologia Anatomica / Terminologia Neuroanatomica", "averifier": true, "txt": "au contact de la corne postérieure"},
+  {"t": "cote", "avec": "Gracile fasciculus", "k": "ant", "min": 0.7, "src": "A Terminologia Anatomica / Terminologia Neuroanatomica", "averifier": true, "txt": "devant le faisceau gracile, contre la commissure grise"}
+ ]},
+ "Posterolateral tract": {"fr": "Tractus postérolatéral (de Lissauer)", "la": "Tractus posterolateralis", "forme": "Petit cordon entre le sommet de la corne postérieure et la surface, à l'entrée des racines postérieures.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "conflits": [{"sujet": "latin", "dits": ["index : Fasciculus posterolateralis", "TA : Tractus posterolateralis (Fasciculus dorsolateralis dans des éditions anciennes)"], "retenu": "à vérifier"}], "regles": [
+  {"t": "cote", "avec": "Posterior horn of spinal cord", "k": "post", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 753", "txt": "entre le sommet de la corne postérieure et la surface"},
+  {"t": "contact", "avec": "Posterior horn of spinal cord", "d": 1, "src": "A Gray 1918 (20e éd.), p. 762-763", "txt": "au contact du sommet de la corne"},
+  {"t": "cote", "avec": "Cuneate fasciculus", "k": "lat", "min": 0.8, "src": "A Gray 1918 (20e éd.), p. 762-763", "txt": "en dehors du cordon postérieur"},
+  {"t": "cote", "avec": "Posterior spinocerebellar tract", "k": "med", "min": 0.6, "src": "A Gray 1918 (20e éd.), p. 760-761", "txt": "en dedans et en arrière du spinocérébelleux postérieur"}
+ ]},
+ "Lateral corticospinal tract": {"fr": "Faisceau corticospinal latéral (pyramidal croisé)", "la": "Tractus corticospinalis lateralis", "forme": "Aire ovale dans la partie postérieure du cordon latéral ; elle diminue de haut en bas jusqu'au bas de la moelle sacrée.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "regles": [
+  {"t": "cote", "avec": "Posterior horn of spinal cord", "k": "lat", "min": 0.8, "src": "S p.110", "txt": "au côté latéral de la corne postérieure"},
+  {"t": "cote", "avec": "Posterior spinocerebellar tract", "k": "med", "src": "A Gray 1918 (20e éd.), p. 760-761", "txt": "en dedans du spinocérébelleux postérieur"},
+  {"t": "cote", "avec": "Rubrospinal tract", "k": "post", "src": "A Gray 1918 (20e éd.), p. 760-761", "txt": "derrière le faisceau rubrospinal"},
+  {"t": "taille", "axe": "si", "min": 400, "src": "A Gray 1918 (20e éd.), p. 760-761", "txt": "sur toute la longueur de la moelle"},
+  {"t": "contact", "avec": "Pyramidal tract (cortex to medulla)", "d": 4, "src": "S p.109", "txt": "suit la pyramide opposée après la décussation"},
+  {"t": "rapport", "avec": "Anterior corticospinal tract", "min": 3, "max": 20, "src": "A Gray 1918 (20e éd.), p. 768-769", "txt": "les deux tiers des fibres ou plus croisent : bien plus gros que l'antérieur"},
+  {"t": "oeil", "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "somatotopie : cervical en dedans, puis thoracique, lombaire, et sacral en dehors"}
+ ]},
+ "Anterior corticospinal tract": {"fr": "Tractus corticospinal antérieur (pyramidal direct)", "la": "Tractus corticospinalis anterior", "forme": "Bande étroite contre la fissure médiane antérieure, qui s'épuise au milieu du thorax.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "conflits": [{"sujet": "étendue", "dits": ["A Gray 1918 (20e éd.), p. 758-759 : milieu du thorax", "Le modèle le prolonge jusqu'au cône"], "retenu": "milieu du thorax"}], "regles": [
+  {"t": "taille", "axe": "si", "min": 170, "max": 260, "src": "A Gray 1918 (20e éd.), p. 758-759", "txt": "se termine vers le milieu de la région thoracique"},
+  {"t": "cote", "avec": "Anterior horn of spinal cord", "k": "med", "src": "A Gray 1918 (20e éd.), p. 758-759", "txt": "contre la fissure antérieure, en dedans de la corne antérieure"},
+  {"t": "cote", "avec": "Central canal", "k": "ant", "src": "A Gray 1918 (20e éd.), p. 758-759", "txt": "en avant du canal central"},
+  {"t": "contact", "avec": "Pyramid of medulla oblongata", "d": 8, "src": "A Gray 1918 (20e éd.), p. 768-769", "txt": "continue la partie de la pyramide qui ne croise pas"}
+ ]},
+ "Anterior fasciculus proprius": {"fr": "Faisceau propre antérieur", "la": "Fasciculus proprius anterior", "forme": "Mince couche contre la corne antérieure, dans le cordon antérieur.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "regles": [
+  {"t": "contact", "avec": "Anterior horn of spinal cord", "d": 1, "min": 0.2, "src": "A Gray 1918 (20e éd.), p. 762-763", "txt": "au contact de la corne antérieure"},
+  {"t": "cote", "avec": ["Anterior corticospinal tract", "Tectospinal tract"], "k": "lat", "min": 0.6, "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "en dehors des faisceaux qui bordent la fissure"}
+ ]},
+ "Lateral fasciculus proprius": {"fr": "Faisceau propre latéral", "la": "Fasciculus proprius lateralis", "forme": "Mince couche contre le bord latéral de la substance grise.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "regles": [
+  {"t": "contact", "avec": ["Anterior horn of spinal cord", "Posterior horn of spinal cord"], "d": 1, "min": 0.2, "src": "A Gray 1918 (20e éd.), p. 762-763", "txt": "au contact de la substance grise"},
+  {"t": "cote", "avec": ["Anterior spinocerebellar tract", "Posterior spinocerebellar tract"], "k": "med", "src": "A Gray 1918 (20e éd.), p. 762-763", "txt": "en dedans des faisceaux spinocérébelleux"},
+  {"t": "contact", "avec": "Anterior fasciculus proprius", "d": 1, "src": "A Gray 1918 (20e éd.), p. 762-763", "txt": "se continue en avant avec le faisceau propre antérieur"}
+ ]},
+ "Tectospinal tract": {"fr": "Tractus tectospinal", "la": "Tractus tectospinalis", "forme": "Petit faisceau du cordon antérieur près de la fissure, dans la moelle cervicale seulement.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "conflits": [{"sujet": "étendue", "dits": ["S p.115 : « se termine sur la moelle », sans niveau", "A Nieuwenhuys (à relire) : cervicale", "Le modèle va jusqu'au cône"], "retenu": "cervicale"}], "regles": [
+  {"t": "cote", "avec": "Anterior horn of spinal cord", "k": "med", "min": 0.8, "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "en dedans de la corne antérieure, près de la fissure"},
+  {"t": "cote", "avec": "Central canal", "k": "ant", "src": "A Gray 1918 (20e éd.), p. 760-761", "txt": "dans le cordon antérieur"},
+  {"t": "taille", "axe": "si", "min": 70, "max": 130, "src": "A Nieuwenhuys et al., The Human Central Nervous System, 4e éd.", "averifier": true, "txt": "ne dépasse guère la moelle cervicale"},
+  {"t": "relie", "avec": ["Tectospinal tract of brainstem"], "d": 4, "src": "S p.115", "txt": "vient du tectum du côté opposé"}
+ ]},
+ "Medial reticulospinal tract": {"fr": "Tractus réticulospinal médial (pontique)", "la": "Tractus reticulospinalis medialis", "forme": "Bande du cordon antérieur, en dedans de la corne antérieure.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "regles": [
+  {"t": "cote", "avec": "Anterior horn of spinal cord", "k": "med", "min": 0.6, "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "en dedans et en avant de la corne antérieure"},
+  {"t": "cote", "avec": "Lateral reticulospinal tract", "k": "med", "min": 0.8, "src": "S p.112", "txt": "le médial est en dedans du latéral"}
+ ]},
+ "Lateral reticulospinal tract": {"fr": "Tractus réticulospinal latéral (bulbaire)", "la": "Tractus reticulospinalis lateralis", "forme": "Petit faisceau dans le cordon latéral, en dehors de la corne antérieure.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "regles": [
+  {"t": "cote", "avec": "Anterior horn of spinal cord", "k": "lat", "min": 0.7, "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "en dehors de la corne antérieure"},
+  {"t": "cote", "avec": "Lateral corticospinal tract", "k": "ant", "min": 0.8, "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "devant le corticospinal latéral"},
+  {"t": "cote", "avec": "Anterior spinocerebellar tract", "k": "med", "min": 0.8, "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "en dedans du spinocérébelleux antérieur"}
+ ]},
+ "Lateral vestibulospinal tract": {"fr": "Tractus vestibulospinal latéral", "la": "Tractus vestibulospinalis lateralis", "forme": "Lame près de la surface du cordon antérieur, sur toute la hauteur de la moelle.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "conflits": [{"sujet": "origine", "dits": ["Aucun prolongement dans le bulbe : le faisceau commence à la moelle"], "retenu": "à relier ou à signaler dans la fiche"}], "regles": [
+  {"t": "cote", "avec": "Anterior horn of spinal cord", "k": "ant", "min": 0.8, "src": "A Gray 1918 (20e éd.), p. 760-761", "txt": "à la périphérie du cordon antérieur, devant la corne antérieure"},
+  {"t": "cote", "avec": "Medial vestibulospinal tract", "k": "lat", "min": 0.8, "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "en dehors du médial"},
+  {"t": "taille", "axe": "si", "min": 380, "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "sur toute la longueur de la moelle"},
+  {"t": "relie", "avec": ["Vestibular nuclei"], "d": 60, "src": "A Gray 1918 (20e éd.), p. 760-761", "txt": "vient du noyau vestibulaire latéral (de Deiters)"}
+ ]},
+ "Medial vestibulospinal tract": {"fr": "Tractus vestibulospinal médial", "la": "Tractus vestibulospinalis medialis", "forme": "Petit faisceau contre la fissure antérieure ; prolonge le faisceau longitudinal médial, au cou.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "regles": [
+  {"t": "cote", "avec": "Lateral vestibulospinal tract", "k": "med", "min": 0.8, "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "en dedans du latéral"},
+  {"t": "cote", "avec": "Central canal", "k": "ant", "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "devant le canal central"},
+  {"t": "taille", "axe": "si", "min": 70, "max": 220, "src": "A Nieuwenhuys et al., The Human Central Nervous System, 4e éd.", "averifier": true, "txt": "moelle cervicale, au plus haut du thorax"},
+  {"t": "relie", "avec": ["Medial longitudinal fasciculus"], "d": 4, "src": "S p.117", "txt": "le faisceau longitudinal postérieur est lié aux noyaux vestibulaires"}
+ ]},
+ "Anterior spinothalamic tract": {"fr": "Tractus spinothalamique antérieur", "la": "Tractus spinothalamicus anterior", "forme": "Bande à la périphérie du cordon antérieur, devant la corne antérieure.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "regles": [
+  {"t": "cote", "avec": "Lateral spinothalamic tract", "k": "ant", "min": 0.8, "src": "A Gray 1918 (20e éd.), p. 762-763", "txt": "en avant du spinothalamique latéral"},
+  {"t": "cote", "avec": "Anterior horn of spinal cord", "k": "ant", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 760-761", "txt": "à la périphérie, devant la corne antérieure"}
+ ]},
+ "Lateral spinothalamic tract": {"fr": "Tractus spinothalamique latéral", "la": "Tractus spinothalamicus lateralis", "forme": "Bande en croissant dans la partie antérieure du cordon latéral, en dedans du spinocérébelleux antérieur.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "regles": [
+  {"t": "cote", "avec": "Anterior spinocerebellar tract", "k": "med", "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "en dedans du spinocérébelleux antérieur"},
+  {"t": "cote", "avec": "Lateral corticospinal tract", "k": "ant", "src": "S p.110", "txt": "en avant du faisceau pyramidal croisé"},
+  {"t": "cote", "avec": "Anterior horn of spinal cord", "k": "lat", "min": 0.7, "src": "S p.110", "txt": "en dehors de la corne antérieure"},
+  {"t": "relie", "avec": ["Spinal lemniscus"], "d": 3, "src": "S p.110", "txt": "monte jusqu'au thalamus par le lemnisque spinal (faisceau néospinothalamique)"},
+  {"t": "oeil", "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "somatotopie : sacral en dehors et en arrière, cervical en dedans et en avant"}
+ ]},
+ "Spinotectal tract": {"fr": "Tractus spinotectal", "la": "Tractus spinotectalis", "forme": "Mince faisceau contre le spinothalamique latéral.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "regles": [
+  {"t": "contact", "avec": "Lateral spinothalamic tract", "d": 1.5, "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "voisin du spinothalamique latéral"},
+  {"t": "cote", "avec": "Anterior spinocerebellar tract", "k": "med", "min": 0.8, "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "en dedans du spinocérébelleux antérieur"}
+ ]},
+ "Anterior spinocerebellar tract": {"fr": "Tractus spinocérébelleux antérieur (de Gowers)", "la": "Tractus spinocerebellaris anterior", "forme": "Virgule à la surface du cordon latéral, en avant du postérieur ; sa queue avance vers le cordon antérieur.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "regles": [
+  {"t": "cote", "avec": "Posterior spinocerebellar tract", "k": "ant", "src": "S p.110", "txt": "en avant du spinocérébelleux postérieur"},
+  {"t": "cote", "avec": ["Lateral spinothalamic tract"], "k": "lat", "src": "A Gray 1918 (20e éd.), p. 760-761", "txt": "à la surface, en dehors du spinothalamique"},
+  {"t": "taille", "axe": "si", "min": 350, "max": 420, "src": "A Gray 1918 (20e éd.), p. 762-763", "txt": "commence vers le segment L3"},
+  {"t": "relie", "avec": ["Anterior spinocerebellar tract of brainstem"], "d": 4, "src": "S p.112", "txt": "reste antérieur dans le bulbe, puis gagne le pédoncule cérébelleux supérieur"}
+ ]},
+ "Posterior spinocerebellar tract": {"fr": "Tractus spinocérébelleux postérieur (de Flechsig)", "la": "Tractus spinocerebellaris posterior", "forme": "Bande plate à la surface de la partie postérieure du cordon latéral.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "regles": [
+  {"t": "cote", "avec": "Lateral corticospinal tract", "k": "lat", "src": "A Gray 1918 (20e éd.), p. 760-761", "txt": "en dehors du corticospinal latéral"},
+  {"t": "cote", "avec": "Anterior spinocerebellar tract", "k": "post", "src": "S p.110", "txt": "en arrière du spinocérébelleux antérieur"},
+  {"t": "taille", "axe": "si", "min": 350, "max": 420, "src": "A Gray 1918 (20e éd.), p. 760-761", "txt": "commence vers L2-L3, pas dans le cône"},
+  {"t": "oeil", "src": "A Gray 1918 (20e éd.), p. 760-761", "txt": "ne dépasse pas en avant le plan transversal du canal central"},
+  {"t": "relie", "avec": ["Inferior cerebellar peduncle"], "d": 25, "src": "S p.112", "txt": "entre dans le cervelet par le pédoncule cérébelleux inférieur"}
+ ]},
+ "Rubrospinal tract": {"fr": "Faisceau rubrospinal (de Monakow)", "la": "Tractus rubrospinalis", "forme": "Aire triangulaire devant le corticospinal latéral ; chez l'homme, minuscule et limitée au haut du cou.", "dans": ["White matter of spinal cord"], "morceaux": [1, 2], "conflits": [{"sujet": "importance", "dits": ["S p.110 et 117 : voie extrapyramidale, sans dimension", "A Nieuwenhuys (à relire) : rudimentaire chez l'homme", "Le modèle : 1,06 cm3, moitié du corticospinal"], "retenu": "petit et cervical ; à signaler dans la fiche"}], "regles": [
+  {"t": "cote", "avec": "Lateral corticospinal tract", "k": "ant", "src": "A Gray 1918 (20e éd.), p. 760-761", "txt": "sur la face ventrale du corticospinal latéral"},
+  {"t": "cote", "avec": ["Anterior spinocerebellar tract", "Posterior spinocerebellar tract"], "k": "med", "min": 0.8, "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "en dedans des spinocérébelleux"},
+  {"t": "taille", "axe": "si", "min": 20, "max": 130, "src": "A Nieuwenhuys et al., The Human Central Nervous System, 4e éd.", "averifier": true, "txt": "chez l'homme, ne dépasse guère la moelle cervicale haute"},
+  {"t": "rapport", "avec": "Lateral corticospinal tract", "min": 0.01, "max": 0.25, "src": "A Nieuwenhuys et al., The Human Central Nervous System, 4e éd.", "averifier": true, "txt": "très petit chez l'homme"},
+  {"t": "relie", "avec": ["Rubrospinal tract of brainstem"], "d": 4, "src": "S p.117", "txt": "vient du noyau rouge opposé"}
+ ]},
+ "Cauda equina": {"fr": "Queue de cheval", "la": "Cauda equina", "forme": "Gerbe de racines lombaires, sacrées et coccygiennes qui descendent presque verticales autour du filum terminal.", "dans": ["White matter of spinal cord", "Spinal dura"], "morceaux": [1, 200], "regles": [
+  {"t": "contact", "avec": "White matter of spinal cord", "d": 3, "src": "A Gray 1918 (20e éd.), p. 750-751", "txt": "part du cône et du renflement lombaire"},
+  {"t": "cote", "avec": "Filum terminale internum", "k": "lat", "min": 0.6, "src": "A Gray 1918 (20e éd.), p. 879", "txt": "entoure le filum terminal, qui descend au milieu"},
+  {"t": "dans", "avec": "Spinal dura", "min": 0.4, "src": "A Gray 1918 (20e éd.), p. 879", "txt": "dans le sac dural jusqu'à S2"},
+  {"t": "oeil", "src": "A Gray 1918 (20e éd.), p. 750-751", "txt": "racines séparées, sans traverser les lames ni les corps vertébraux"}
+ ]},
+ "Anterior root of spinal nerve": {"fr": "Racine antérieure (motrice) du nerf spinal", "la": "Radix anterior nervi spinalis", "forme": "Filets qui sortent du sillon antéro-latéral et convergent vers le foramen intervertébral.", "dans": ["White matter of spinal cord", "Spinal dura"], "morceaux": [1, 200], "regles": [
+  {"t": "cote", "avec": "Posterior root of spinal nerve", "k": "ant", "min": 0.8, "src": "S p.110", "txt": "en avant de la racine postérieure"},
+  {"t": "contact", "avec": "White matter of spinal cord", "d": 1.5, "src": "S p.110", "txt": "sort de la moelle"},
+  {"t": "oeil", "src": "A Gray 1918 (20e éd.), p. 750", "txt": "obliquité croissante de haut en bas : horizontale au cou, verticale aux lombes"}
+ ]},
+ "Posterior root of spinal nerve": {"fr": "Racine postérieure (sensitive) du nerf spinal", "la": "Radix posterior nervi spinalis", "forme": "Filets qui entrent dans le sillon postéro-latéral, avec le ganglion spinal sur leur trajet.", "dans": ["White matter of spinal cord", "Spinal dura"], "morceaux": [1, 200], "regles": [
+  {"t": "cote", "avec": "Anterior root of spinal nerve", "k": "post", "min": 0.8, "src": "S p.110", "txt": "en arrière de la racine antérieure"},
+  {"t": "contact", "avec": "White matter of spinal cord", "d": 1.5, "src": "S p.110", "txt": "entre dans le sillon postéro-latéral"},
+  {"t": "oeil", "src": "A Terminologia Anatomica / Terminologia Neuroanatomica", "averifier": true, "txt": "ganglion spinal renflé dans le foramen intervertébral"}
+ ]},
+ "Filum terminale internum": {"fr": "Filum terminal interne", "la": "Filum terminale internum (pars pialis)", "forme": "Fil médian de 1 à 2 mm, de la pointe du cône au fond du sac dural, au milieu de la queue de cheval.", "absente": {"interet": 2, "difficulte": 1, "cours": false, "note": "Simple tube médian ; suit la correction de la fin de la moelle."}, "dans": ["Spinal dura"], "morceaux": 1, "regles": [
+  {"t": "taille", "axe": "si", "min": 130, "max": 175, "src": "A Buloz-Osorio et al. 2025, Front Neuroanat 19:1547165, résumé", "txt": "152,8 ± 22,0 mm (Gray p. 750 : environ 15 cm)"},
+  {"t": "relie", "avec": ["White matter of spinal cord", "Sacrum"], "d": 12, "src": "A Gray 1918 (20e éd.), p. 750", "txt": "de la pointe du cône au bas de S2"},
+  {"t": "dans", "avec": "Spinal dura", "min": 0.9, "src": "A Gray 1918 (20e éd.), p. 879", "txt": "dans le sac dural"},
+  {"t": "oeil", "src": "A Sharma et al. 2026, Cureus 18:e105233, résumé", "txt": "diamètre inférieur à 2 mm"}
+ ]},
+ "Filum terminale externum": {"fr": "Filum terminal externe", "la": "Filum terminale externum (pars duralis)", "forme": "Fil gainé de dure-mère, du fond du sac au dos du coccyx.", "absente": {"interet": 1, "difficulte": 1, "cours": false, "note": "Prolonge l'interne ; dans le canal sacral."}, "morceaux": 1, "conflits": [{"sujet": "longueur", "dits": ["A Buloz-Osorio et al. 2025, Front Neuroanat 19:1547165, résumé : 107 mm", "A Picart 2019, World Neurosurg 129:e464 : 88 mm"], "retenu": "Buloz-Osorio (38 sujets)"}], "regles": [
+  {"t": "taille", "axe": "si", "min": 85, "max": 125, "src": "A Buloz-Osorio et al. 2025, Front Neuroanat 19:1547165, résumé", "txt": "106,6 ± 12,2 mm"},
+  {"t": "relie", "avec": ["Filum terminale internum", "Coccyx"], "d": 4, "src": "A Gray 1918 (20e éd.), p. 750-751", "txt": "se fixe au dos du premier segment du coccyx"}
+ ]},
+ "Denticulate ligament": {"fr": "Ligament dentelé", "la": "Ligamentum denticulatum", "forme": "Lame frontale de pie-mère de chaque côté, avec 21 dents fixées à la dure-mère, entre racines antérieures et postérieures.", "absente": {"interet": 2, "difficulte": 2, "cours": false, "note": "Dents placées entre les émergences des racines existantes."}, "dans": ["White matter of spinal cord", "Spinal dura"], "morceaux": [1, 21], "regles": [
+  {"t": "entre", "avec": ["Anterior root of spinal nerve", "Posterior root of spinal nerve"], "d": 10, "min": 0.6, "src": "A Gray 1918 (20e éd.), p. 880", "txt": "entre les racines antérieures et postérieures"},
+  {"t": "relie", "avec": ["White matter of spinal cord", "Spinal dura"], "d": 1.5, "src": "A Gray 1918 (20e éd.), p. 880", "txt": "de la face latérale de la moelle à la dure-mère"},
+  {"t": "taille", "axe": "si", "min": 380, "max": 470, "src": "A Gray 1918 (20e éd.), p. 880", "txt": "première dent au foramen magnum, dernière près du bas de la moelle"},
+  {"t": "oeil", "src": "A Gray 1918 (20e éd.), p. 880", "txt": "21 dents de chaque côté"}
+ ]},
+ "Substantia gelatinosa": {"fr": "Substance gélatineuse (de Rolando)", "la": "Substantia gelatinosa", "forme": "Coiffe en V sur le sommet de la corne postérieure (lame II), sur toute la moelle.", "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Découper le sommet de la corne postérieure."}, "dans": ["White matter of spinal cord", "Posterior horn of spinal cord"], "morceaux": [1, 2], "regles": [
+  {"t": "contact", "avec": "Posterior horn of spinal cord", "d": 0.5, "min": 0.2, "src": "S p.110", "txt": "coiffe la corne postérieure"},
+  {"t": "cote", "avec": "Nucleus proprius", "k": "post", "min": 0.7, "src": "S p.110", "txt": "les fibres la traversent avant de rejoindre le noyau propre"},
+  {"t": "cote", "avec": "Posterolateral tract", "k": "ant", "min": 0.7, "src": "A Terminologia Anatomica / Terminologia Neuroanatomica", "averifier": true, "txt": "devant le tractus de Lissauer"},
+  {"t": "relie", "avec": ["Spinal nucleus of trigeminal nerve"], "d": 8, "src": "S p.109", "txt": "se continue en haut avec le noyau spinal du trijumeau"}
+ ]},
+ "Posterior thoracic nucleus": {"fr": "Noyau thoracique postérieur (colonne de Clarke)", "la": "Nucleus thoracicus posterior", "forme": "Colonne ovale dans la partie médiale de la base de la corne postérieure, de C8 à L3, plus grosse vers T10-L2.", "absente": {"interet": 2, "difficulte": 1, "cours": false, "note": "Origine du spinocérébelleux postérieur."}, "dans": ["White matter of spinal cord", "Posterior horn of spinal cord", "Lateral intermediate substance"], "morceaux": [1, 2], "regles": [
+  {"t": "dans", "avec": "Posterior horn of spinal cord", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 758-759", "txt": "dans la base de la corne postérieure"},
+  {"t": "cote", "avec": "Central canal", "k": "post", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 758-759", "txt": "en arrière du canal central"},
+  {"t": "taille", "axe": "si", "min": 240, "max": 320, "src": "A Gray 1918 (20e éd.), p. 758-759", "txt": "de C8-T1 à L2-L3"},
+  {"t": "cote", "avec": "Lateral corticospinal tract", "k": "med", "src": "A Haines, Neuroanatomy Atlas in Clinical Context, coupes du tronc et de la moelle", "averifier": true, "txt": "en dedans du corticospinal latéral"}
+ ]},
+ "Anterior grey commissure": {"fr": "Commissure grise", "la": "Commissura grisea", "forme": "Pont gris médian qui réunit les deux moitiés autour du canal central et fait la barre du H.", "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "Sans elle, la coupe ne montre pas un H."}, "dans": ["White matter of spinal cord", "Central canal", "Intermediomedial nucleus"], "morceaux": 1, "regles": [
+  {"t": "contact", "avec": "Central canal", "d": 1, "src": "S p.110", "txt": "entoure le canal central"},
+  {"t": "relie", "avec": ["Anterior horn of spinal cord", "Posterior horn of spinal cord"], "d": 1, "src": "S p.110", "txt": "réunit les deux moitiés de la substance grise"},
+  {"t": "croise", "vrai": true, "src": "A Gray 1918 (20e éd.), p. 753", "txt": "passe la ligne médiane"}
+ ]},
+ "Anterior white commissure": {"fr": "Commissure blanche antérieure", "la": "Commissura alba anterior", "forme": "Lame blanche transversale au fond de la fissure antérieure ; les fibres spinothalamiques y croisent.", "absente": {"interet": 3, "difficulte": 1, "cours": false, "note": "Lieu de croisement de la douleur et de la température (syringomyélie)."}, "dans": ["White matter of spinal cord"], "morceaux": 1, "regles": [
+  {"t": "entre", "avec": ["Anterior grey commissure", "Anterior corticospinal tract"], "d": 4, "min": 0.5, "src": "A Gray 1918 (20e éd.), p. 758", "txt": "entre la commissure grise et la fissure antérieure"},
+  {"t": "croise", "vrai": true, "src": "A Gray 1918 (20e éd.), p. 758", "txt": "ses fibres croisent la ligne médiane"}
+ ]},
+ "Anterior median fissure of spinal cord": {"fr": "Fissure médiane antérieure de la moelle", "la": "Fissura mediana anterior", "forme": "Fente médiane de 3 mm de profondeur sur toute la face antérieure.", "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "Relief à creuser dans l'enveloppe, pas une pièce."}, "dans": ["White matter of spinal cord"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Central canal", "k": "ant", "src": "A Gray 1918 (20e éd.), p. 752", "txt": "en avant du canal central"},
+  {"t": "relie", "avec": ["Anterior median fissure of medulla oblongata"], "d": 12, "src": "S p.102", "txt": "se continue avec celle du bulbe, interrompue par la décussation des pyramides"},
+  {"t": "oeil", "src": "A Gray 1918 (20e éd.), p. 752", "txt": "profondeur moyenne de 3 mm, contenant l'artère spinale antérieure"}
+ ]},
+ "Lateral horn of spinal cord": {"fr": "Corne latérale de la moelle épinière", "la": "Cornu laterale medullae spinalis", "forme": "Petite saillie triangulaire en dehors, entre les deux cornes, de T1 à L2 seulement.", "absente": {"interet": 3, "difficulte": 1, "cours": false, "note": "Se règle en raccourcissant le noyau intermédiolatéral et en le faisant saillir."}, "dans": ["White matter of spinal cord", "Intermediolateral nucleus", "Lateral intermediate substance"], "morceaux": [1, 2], "regles": [
+  {"t": "dans", "avec": ["White matter of spinal cord"], "min": 0.95, "src": "A Gray 1918 (20e éd.), p. 753-754", "txt": "dans la moelle"},
+  {"t": "taille", "axe": "si", "min": 200, "max": 310, "src": "A Frostell et al. 2016, Front Neurol 7:238, tableaux 3 et 5 (position des segments, recalculée)", "txt": "segments T1 à L2"},
+  {"t": "dans", "avec": "Intermediolateral nucleus", "min": 0.5, "src": "A Terminologia Anatomica / Terminologia Neuroanatomica", "averifier": true, "txt": "correspond au noyau intermédiolatéral"},
+  {"t": "oeil", "src": "A Gray 1918 (20e éd.), p. 754", "txt": "évidente au thorax, absente aux renflements"}
+ ]},
+ "Rexed laminae": {"fr": "Lames spinales (de Rexed) I à X", "la": "Laminae spinales I-X", "forme": "Dix couches de la substance grise : I à VI dans la corne postérieure d'arrière en avant, VII intermédiaire, VIII et IX dans la corne antérieure, X autour du canal.", "absente": {"interet": 1, "difficulte": 2, "cours": false, "note": "Mieux en légende d'une coupe qu'en dix pièces."}, "dans": ["White matter of spinal cord", "Anterior horn of spinal cord", "Posterior horn of spinal cord"], "morceaux": 1, "regles": [
+  {"t": "oeil", "src": "A Rexed 1954, J Comp Neurol 100:297", "averifier": true, "txt": "I marginale, II gélatineuse, III-IV noyau propre, V-VI base, VII intermédiaire (Clarke, intermédiolatéral), VIII-IX motrices, X commissure grise"}
+ ]},
+ "Olivospinal tract": {"fr": "Tractus olivospinal", "la": "Tractus olivospinalis", "forme": "Petit faisceau superficiel devant la sortie des racines antérieures, au cou.", "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "Ne pas construire : existence contestée."}, "dans": ["White matter of spinal cord"], "morceaux": 1, "conflits": [{"sujet": "existence", "dits": ["S p.111 : faisceau olivospinal issu de l'olive", "A Nieuwenhuys (à relire) : non démontré chez l'homme"], "retenu": "garder en texte seulement"}], "regles": [
+  {"t": "oeil", "src": "S p.111", "txt": "la synthèse le dit né de l'olive, premier faisceau extrapyramidal ; son existence chez l'homme est contestée"}
+ ]}
+}

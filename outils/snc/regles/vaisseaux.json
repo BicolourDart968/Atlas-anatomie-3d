@@ -1,0 +1,6697 @@
+{
+ "Internal carotid artery": {
+  "fr": "Artère carotide interne",
+  "la": "Arteria carotis interna",
+  "forme": "Tube régulier ; siphon en S vu de profil dans le sinus caverneux, puis sortie par le toit en dedans du processus clinoïde antérieur ; se divise en T latéral au chiasma.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "contact",
+    "avec": "Cavernous sinus",
+    "d": 0.5,
+    "src": "S p.31",
+    "txt": "traverse le sinus caverneux et sort par son toit"
+   },
+   {
+    "t": "cote",
+    "avec": "Adenohypophysis",
+    "k": "lat",
+    "ou": {
+     "axe": "si",
+     "soi": [
+      0.85,
+      1
+     ]
+    },
+    "src": "S p.37",
+    "txt": "en dehors de l'hypophyse et de la selle"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Oculomotor nerve (III)",
+     "Trochlear nerve (IV)"
+    ],
+    "k": "med",
+    "min": 0.7,
+    "ou": {
+     "axe": "si",
+     "soi": [
+      0.85,
+      1
+     ]
+    },
+    "src": "S p.36",
+    "txt": "en dedans des nerfs III et IV de la paroi latérale du sinus"
+   },
+   {
+    "t": "oeil",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "passe en dedans du processus clinoïde antérieur",
+    "averifier": true
+   },
+   {
+    "t": "contact",
+    "avec": "Optic chiasm",
+    "d": 10,
+    "ou": {
+     "axe": "si",
+     "soi": [
+      0.9,
+      1
+     ]
+    },
+    "src": "S p.89",
+    "txt": "finit contre le bord latéral du chiasma"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.89",
+    "txt": "la bifurcation est en dehors du chiasma"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Anterior cerebral artery",
+     "Middle cerebral artery (M1-segment)",
+     "Posterior communicating artery",
+     "Anterior choroidal artery",
+     "Ophthalmic artery"
+    ],
+    "src": "S p.89",
+    "txt": "donne l'ophtalmique, la communicante postérieure, la choroïdienne antérieure, puis les cérébrales antérieure et moyenne"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.89",
+    "txt": "reste hors du cerveau"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.35",
+    "txt": "trois portions du siphon : ascendante, transversale, ascendante"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     3,
+     5
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "calibre : 3 à 5 mm dans sa partie intracrânienne",
+    "averifier": true
+   }
+  ]
+ },
+ "Anterior cerebral artery": {
+  "fr": "Artère cérébrale antérieure (A1)",
+  "la": "Arteria cerebri anterior, pars precommunicalis",
+  "forme": "Tronc court, presque horizontal, qui va en avant et en dedans au-dessus du nerf optique ou du chiasma vers la fissure longitudinale.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": [
+     "Optic nerve (II)",
+     "Optic chiasm"
+    ],
+    "k": "sup",
+    "min": 0.8,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "passe au-dessus du nerf optique ou du chiasma",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Straight gyrus (Gyrus rectus)",
+     "Orbital gyri"
+    ],
+    "k": "inf",
+    "min": 0.7,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "sous la face orbitaire du lobe frontal",
+    "averifier": true
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Internal carotid artery",
+     "Anterior communicating artery",
+     [
+      "Pericallosal artery",
+      "Callosomarginal artery"
+     ]
+    ],
+    "src": "S p.89",
+    "txt": "naît de la carotide, est unie à l'autre par la communicante antérieure, se poursuit par l'artère péricalleuse"
+   },
+   {
+    "t": "croise",
+    "vrai": false,
+    "src": "S p.89",
+    "txt": "chacune reste de son côté"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.89",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     1.6,
+     2.8
+    ],
+    "src": "A Karatas et al., Med Sci Monit 2015;21:2647-2652 (texte des résultats)",
+    "txt": "calibre : A1 : 2,15 ± 0,63 mm à droite, 2,26 ± 0,61 à gauche ; longueur 15,6 ± 2,8 et 15,1 ± 2,5 mm"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "dessus ou dessous du nerf optique",
+    "dits": [
+     "S p.89 : « en dessous des nerfs optiques », dans la description d'une vue inférieure du cerveau",
+     "anatomie classique et règle existante : au-dessus du nerf optique ; dans une vue inférieure, « dessous » veut dire plus profond, donc plus haut"
+    ],
+    "retenu": "au-dessus (sens anatomique), comme la règle déjà en place dans outils/vaisseaux/regles/cerveau.json"
+   }
+  ]
+ },
+ "Anterior communicating artery": {
+  "fr": "Artère communicante antérieure",
+  "la": "Arteria communicans anterior",
+  "forme": "Pont transversal très court entre les deux artères cérébrales antérieures, devant la lame terminale.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Anterior cerebral artery",
+     "@Anterior cerebral artery"
+    ],
+    "d": 1,
+    "src": "S p.89",
+    "txt": "unit les deux artères cérébrales antérieures"
+   },
+   {
+    "t": "croise",
+    "vrai": true,
+    "src": "S p.89",
+    "txt": "croise la ligne médiane"
+   },
+   {
+    "t": "contact",
+    "avec": "Optic chiasm",
+    "d": 6,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "juste au-dessus et en avant du chiasma",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "Lamina terminalis",
+    "k": "ant",
+    "src": "S p.90",
+    "txt": "devant la lame terminale"
+   },
+   {
+    "t": "taille",
+    "axe": "grand",
+    "min": 0.5,
+    "max": 4.5,
+    "src": "A Karatas et al., Med Sci Monit 2015;21:2647-2652 (texte des résultats)",
+    "txt": "longueur 1,48 ± 1,45 mm"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     0.6,
+     2.2
+    ],
+    "src": "A Karatas et al., Med Sci Monit 2015;21:2647-2652 (texte des résultats)",
+    "txt": "calibre : 1,39 ± 0,83 mm"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.89",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ]
+ },
+ "Posterior communicating artery": {
+  "fr": "Artère communicante postérieure",
+  "la": "Arteria communicans posterior",
+  "forme": "Fin tube presque droit d'avant en arrière, de la carotide interne à la cérébrale postérieure.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Internal carotid artery",
+     "Posterior cerebral artery"
+    ],
+    "d": 1,
+    "src": "S p.90",
+    "txt": "unit la carotide interne à l'artère cérébrale postérieure"
+   },
+   {
+    "t": "cote",
+    "avec": "Optic tract",
+    "k": "inf",
+    "src": "A règle déjà en place (outils/vaisseaux/regles/cerveau.json) ; Gray, page non relue",
+    "txt": "sous la bandelette optique",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "Oculomotor nerve (III)",
+    "k": "sup",
+    "min": 0.7,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "au-dessus du nerf oculomoteur, dont elle est voisine",
+    "averifier": true
+   },
+   {
+    "t": "contact",
+    "avec": "Oculomotor nerve (III)",
+    "d": 4,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "proche du nerf III : anévrisme et mydriase",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Mamillary body",
+     "Neurohypophysis"
+    ],
+    "k": "lat",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "en dehors de la tige pituitaire et des corps mamillaires",
+    "averifier": true
+   },
+   {
+    "t": "taille",
+    "axe": "grand",
+    "min": 6,
+    "max": 17,
+    "src": "A Karatas et al., Med Sci Monit 2015;21:2647-2652 (texte des résultats)",
+    "txt": "longueur 11,0 ± 3,1 mm à droite, 9,9 ± 3,3 à gauche"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     0.7,
+     1.9
+    ],
+    "src": "A Karatas et al., Med Sci Monit 2015;21:2647-2652 (texte des résultats)",
+    "txt": "calibre : 1,30 ± 0,50 et 1,27 ± 0,55 mm"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.90",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "dessus ou dessous de la bandelette optique",
+    "dits": [
+     "S p.90 : « au-dessus de la bandelette optique », vue inférieure",
+     "règle existante de cerveau.json et schéma p.89 : l'artère est superficielle à la bandelette, donc sous elle"
+    ],
+    "retenu": "au-dessous (sens anatomique)"
+   }
+  ]
+ },
+ "Pericallosal artery": {
+  "fr": "Artère péricalleuse (A3 à A5)",
+  "la": "Arteria pericallosa",
+  "forme": "Suit le contour du corps calleux : monte devant le genou, court sur le tronc et s'effile vers le splénium et le précunéus.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Corpus callosum",
+    "k": "ant",
+    "ou": {
+     "axe": "ap",
+     "soi": [
+      0.9,
+      1
+     ]
+    },
+    "src": "S p.91",
+    "txt": "contourne le genou par l'avant"
+   },
+   {
+    "t": "cote",
+    "avec": "Corpus callosum",
+    "k": "sup",
+    "ou": {
+     "axe": "si",
+     "soi": [
+      0.7,
+      1
+     ]
+    },
+    "src": "S p.91",
+    "txt": "court sur la face supérieure du corps calleux"
+   },
+   {
+    "t": "contact",
+    "avec": "Corpus callosum",
+    "d": 4,
+    "min": 0.3,
+    "src": "S p.91",
+    "txt": "contre le corps calleux"
+   },
+   {
+    "t": "cote",
+    "avec": "Callosomarginal artery",
+    "k": "inf",
+    "min": 0.6,
+    "src": "S p.91",
+    "txt": "sous l'artère calloso-marginale"
+   },
+   {
+    "t": "cote",
+    "avec": "Falx cerebri",
+    "k": "inf",
+    "min": 0.7,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "sous le bord libre de la faux",
+    "averifier": true
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Anterior cerebral artery",
+     "Precuneus"
+    ],
+    "src": "S p.91",
+    "txt": "de la cérébrale antérieure au précunéus"
+   },
+   {
+    "t": "croise",
+    "vrai": false,
+    "src": "S p.91",
+    "txt": "chacune reste de son côté"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.91",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     1.5,
+     2.6
+    ],
+    "src": "A Kahilogullari et al., 2005 (résumé)",
+    "txt": "calibre : 2,28 mm en moyenne"
+   }
+  ]
+ },
+ "Callosomarginal artery": {
+  "fr": "Artère calloso-marginale",
+  "la": "Arteria callosomarginalis",
+  "forme": "Branche de la péricalleuse qui court dans le sillon cingulaire et donne les rameaux frontaux médiaux.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Pericallosal artery",
+      "Anterior cerebral artery"
+     ],
+     [
+      "Cingulate gyrus and sulcus (Middle anterior part)",
+      "Cingulate gyrus and sulcus (Middle posterior part)"
+     ]
+    ],
+    "src": "S p.91",
+    "txt": "naît de la péricalleuse et suit le sillon cingulaire"
+   },
+   {
+    "t": "cote",
+    "avec": "Pericallosal artery",
+    "k": "sup",
+    "min": 0.7,
+    "src": "S p.91",
+    "txt": "au-dessus de l'artère péricalleuse"
+   },
+   {
+    "t": "cote",
+    "avec": "Corpus callosum",
+    "k": "sup",
+    "src": "S p.91",
+    "txt": "à distance, au-dessus du corps calleux"
+   },
+   {
+    "t": "cote",
+    "avec": "Superior frontal gyrus",
+    "k": "med",
+    "min": 0.7,
+    "src": "S p.91",
+    "txt": "sur la face médiale du lobe frontal"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.91",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     1.1,
+     2.1
+    ],
+    "src": "A Cavalcanti et al., Neurosurgery 2010 (résumé)",
+    "txt": "calibre : 1,53 ± 0,36 mm, présente dans 93 % des cas"
+   }
+  ]
+ },
+ "Frontal branches of callosomarginal artery": {
+  "fr": "Rameaux frontaux de l'artère calloso-marginale",
+  "la": "Rami frontales arteriae callosomarginalis",
+  "forme": "Rameaux ascendants en éventail sur la face médiale du lobe frontal, qui passent le bord supérieur.",
+  "dans": [],
+  "morceaux": [
+   1,
+   3
+  ],
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Callosomarginal artery",
+      "Pericallosal artery"
+     ],
+     "Superior frontal gyrus"
+    ],
+    "src": "S p.91",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": "Superior frontal gyrus",
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.91",
+    "txt": "face médiale puis bord supérieur du gyrus frontal supérieur"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.91",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "cote",
+    "avec": "Callosomarginal artery",
+    "k": "sup",
+    "min": 0.7,
+    "src": "S p.91",
+    "txt": "montent de la calloso-marginale"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.91",
+    "txt": "trois rameaux distincts : antérieur, intermédiaire, postérieur"
+   }
+  ]
+ },
+ "Orbitofrontal branches of anterior cerebral artery": {
+  "fr": "Artère fronto-basale médiale (rameaux orbito-frontaux de la cérébrale antérieure)",
+  "la": "Arteria frontobasalis medialis",
+  "forme": "Rameaux fins sous la face orbitaire, le long du gyrus droit et du sillon olfactif.",
+  "dans": [],
+  "morceaux": [
+   1,
+   3
+  ],
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Anterior cerebral artery",
+      "Pericallosal artery"
+     ],
+     [
+      "Straight gyrus (Gyrus rectus)",
+      "Orbital gyri"
+     ]
+    ],
+    "src": "S p.91",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Straight gyrus (Gyrus rectus)",
+     "Orbital gyri"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.91",
+    "txt": "gyrus droit et partie médiale de la face orbitaire"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.91",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Straight gyrus (Gyrus rectus)"
+    ],
+    "k": "inf",
+    "min": 0.7,
+    "src": "S p.91",
+    "txt": "sous le gyrus droit"
+   },
+   {
+    "t": "cote",
+    "avec": "Olfactory sulcus",
+    "k": "med",
+    "min": 0.6,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "en dedans du sillon olfactif, sur le gyrus droit",
+    "averifier": true
+   }
+  ]
+ },
+ "Paracentral branches": {
+  "fr": "Artère paracentrale",
+  "la": "Rami paracentrales",
+  "forme": "Rameau ascendant dans le lobule paracentral.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 3,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Expliquée par le cours ; sert à l'infarctus de la cérébrale antérieure (déficit du membre inférieur)."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Callosomarginal artery",
+      "Pericallosal artery"
+     ],
+     "Paracentral gyrus and sulcus*"
+    ],
+    "src": "S p.91",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": "Paracentral gyrus and sulcus*",
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.91",
+    "txt": "lobule paracentral : motricité et sensibilité du pied"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.91",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "cote",
+    "avec": "Parieto-occipital artery",
+    "k": "ant",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "en avant de l'artère pariéto-occipitale",
+    "averifier": true
+   }
+  ]
+ },
+ "Precuneal branches": {
+  "fr": "Artère précunéale",
+  "la": "Rami precuneales",
+  "forme": "Branche terminale de la péricalleuse dans le précunéus.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 2,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Rameau simple à la surface."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Pericallosal artery"
+     ],
+     "Precuneus"
+    ],
+    "src": "S p.91",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": "Precuneus",
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.91",
+    "txt": "précunéus, en avant du sillon pariéto-occipital"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.91",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "cote",
+    "avec": "Parieto-occipital sulcus",
+    "k": "ant",
+    "min": 0.8,
+    "src": "S p.91",
+    "txt": "le territoire de la cérébrale antérieure s'arrête au sillon pariéto-occipital"
+   }
+  ]
+ },
+ "Recurrent artery of Heubner": {
+  "fr": "Artère striée médiale distale (récurrente de Heubner)",
+  "la": "Arteria striata medialis distalis",
+  "forme": "Artère en épingle à cheveux : naît près de la communicante antérieure, revient en dehors le long de A1, puis plonge dans l'espace perforé antérieur.",
+  "dans": [
+   "Caudate nucleus",
+   "groupe:Basal forebrain",
+   "White matter of telencephalon",
+   "Putamen",
+   "groupe:Cerebral tracts",
+   "Anterior commissure"
+  ],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Anterior cerebral artery",
+     "Caudate nucleus"
+    ],
+    "src": "S p.94",
+    "txt": "de l'artère cérébrale antérieure à la tête du noyau caudé"
+   },
+   {
+    "t": "contact",
+    "avec": "Anterior cerebral artery",
+    "d": 5,
+    "src": "S p.94",
+    "txt": "revient le long de A1"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Olfactory nerve (I)",
+     "Straight gyrus (Gyrus rectus)"
+    ],
+    "d": 6,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "passe sous la partie postérieure du gyrus droit",
+    "averifier": true
+   },
+   {
+    "t": "taille",
+    "axe": "grand",
+    "min": 15,
+    "max": 35,
+    "src": "A Maga et al., Folia Morphol 2013;72:94-99 (résumé)",
+    "txt": "longueur 25,2 mm en moyenne"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     0.3,
+     1.3
+    ],
+    "src": "A Maga et al., Folia Morphol 2013;72:94-99 (résumé)",
+    "txt": "calibre : 1 mm à l'origine ; 0,6 mm dans une autre série (0,19 à 1,34)"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "diamètre",
+    "dits": [
+     "A Maga 2013 : 1 mm",
+     "A série de 2013 (PMC3722790) : 0,6 mm (0,19 à 1,34)"
+    ],
+    "retenu": "0,6 à 1 mm"
+   }
+  ]
+ },
+ "Middle cerebral artery (M1-segment)": {
+  "fr": "Artère cérébrale moyenne, segment sphénoïdal (M1)",
+  "la": "Arteria cerebri media, pars sphenoidalis",
+  "forme": "Tronc horizontal presque transversal, de la fin de la carotide au limen de l'insula, où il se divise.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Internal carotid artery",
+     [
+      "Insular branches of middle cerebral artery (M2-segment)",
+      "Insular branches of middle cerebral artery (M2)"
+     ]
+    ],
+    "d": 1,
+    "src": "S p.91",
+    "txt": "de la carotide interne à l'insula"
+   },
+   {
+    "t": "cote",
+    "avec": "Internal carotid artery",
+    "k": "lat",
+    "min": 0.8,
+    "src": "S p.89",
+    "txt": "se dirige en dehors"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Orbital gyri",
+     "Putamen"
+    ],
+    "k": "inf",
+    "min": 0.7,
+    "src": "S p.93",
+    "txt": "sous l'espace perforé antérieur"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Temporal pole",
+     "Medial occipitotemporal gyrus (Parahippocampal*)"
+    ],
+    "k": "sup",
+    "min": 0.6,
+    "src": "S p.93",
+    "txt": "au-dessus du pôle temporal, dans la vallée sylvienne"
+   },
+   {
+    "t": "taille",
+    "axe": "lr",
+    "min": 10,
+    "max": 26,
+    "src": "A Umansky et al., J Neurosurg 1984;61:458-467 (résumé)",
+    "txt": "longueur 15 à 16 mm ; 8 à 24 mm selon les séries"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     2.3,
+     3.8
+    ],
+    "src": "A Pai et al., Neurol India 2005;53:186-190 (résumé) ; A Umansky et al., J Neurosurg 1984;61:458-467 (résumé)",
+    "txt": "calibre : 3,35 mm (2,5 à 4) ; 3,0 ± 0,1 mm"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.89",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "contact",
+    "avec": "Insular lobe",
+    "d": 5,
+    "ou": {
+     "axe": "lr",
+     "soi": [
+      0.8,
+      1
+     ]
+    },
+    "src": "S p.93",
+    "txt": "finit au limen de l'insula"
+   }
+  ]
+ },
+ "Insular branches of middle cerebral artery (M2-segment)": {
+  "fr": "Artère cérébrale moyenne, segment insulaire (M2)",
+  "la": "Arteria cerebri media, pars insularis",
+  "forme": "Deux ou trois troncs qui s'ouvrent en éventail sinueux sur l'insula, jusqu'au sillon circulaire.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Insular lobe",
+    "k": "lat",
+    "src": "S p.93",
+    "txt": "à la surface latérale de l'insula"
+   },
+   {
+    "t": "contact",
+    "avec": "Insular lobe",
+    "d": 5,
+    "min": 0.4,
+    "src": "S p.93",
+    "txt": "contre l'insula"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Superior temporal gyrus (Lateral part)",
+     "Insula (Subcentral gyrus and ant. and post. sulci*)",
+     "Opercular part of inferior frontal gyrus"
+    ],
+    "k": "med",
+    "min": 0.7,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "en dedans des opercules",
+    "averifier": true
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Middle cerebral artery (M1-segment)",
+     [
+      "Middle cerebral artery (M3 segment)",
+      "Middle cerebral artery (M3-segment)"
+     ]
+    ],
+    "src": "S p.91",
+    "txt": "de M1 aux branches operculaires"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.93",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     1.4,
+     2.3
+    ],
+    "src": "A Umansky et al., J Neurosurg 1984;61:458-467 (résumé)",
+    "txt": "calibre : troncs secondaires de 1,4 à 2,3 mm"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.93",
+    "txt": "trajet sinueux, en branches de candélabre"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "nom selon le côté",
+    "dits": [
+     "index : M2 a deux noms, l'un à gauche « (M2-segment) », l'autre à droite « (M2) »",
+     "même défaut pour M3 : « (M3 segment) » à gauche, « (M3-segment) » à droite"
+    ],
+    "retenu": "un seul nom anglais pour les deux côtés"
+   }
+  ]
+ },
+ "Insular branches of middle cerebral artery (M2)": {
+  "fr": "Artère cérébrale moyenne, segment insulaire (M2)",
+  "la": "Arteria cerebri media, pars insularis",
+  "forme": "Deux ou trois troncs qui s'ouvrent en éventail sinueux sur l'insula, jusqu'au sillon circulaire.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Insular lobe",
+    "k": "lat",
+    "src": "S p.93",
+    "txt": "à la surface latérale de l'insula"
+   },
+   {
+    "t": "contact",
+    "avec": "Insular lobe",
+    "d": 5,
+    "min": 0.4,
+    "src": "S p.93",
+    "txt": "contre l'insula"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Superior temporal gyrus (Lateral part)",
+     "Insula (Subcentral gyrus and ant. and post. sulci*)",
+     "Opercular part of inferior frontal gyrus"
+    ],
+    "k": "med",
+    "min": 0.7,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "en dedans des opercules",
+    "averifier": true
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Middle cerebral artery (M1-segment)",
+     [
+      "Middle cerebral artery (M3 segment)",
+      "Middle cerebral artery (M3-segment)"
+     ]
+    ],
+    "src": "S p.91",
+    "txt": "de M1 aux branches operculaires"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.93",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     1.4,
+     2.3
+    ],
+    "src": "A Umansky et al., J Neurosurg 1984;61:458-467 (résumé)",
+    "txt": "calibre : troncs secondaires de 1,4 à 2,3 mm"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.93",
+    "txt": "trajet sinueux, en branches de candélabre"
+   }
+  ]
+ },
+ "Middle cerebral artery (M3 segment)": {
+  "fr": "Artère cérébrale moyenne, segment operculaire (M3)",
+  "la": "Arteria cerebri media, pars opercularis",
+  "forme": "Boucles qui passent du sillon circulaire à la surface en longeant les opercules.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Insular branches of middle cerebral artery (M2-segment)",
+      "Insular branches of middle cerebral artery (M2)"
+     ],
+     [
+      "Artery of central sulcus",
+      "Parietal branches of middle cerebral artery",
+      "Posterior parietal artery",
+      "Temporal branches of middle cerebral artery",
+      "Temporo-occipital branch"
+     ]
+    ],
+    "src": "S p.91",
+    "txt": "de M2 aux branches corticales (M4)"
+   },
+   {
+    "t": "cote",
+    "avec": "Insular lobe",
+    "k": "lat",
+    "src": "S p.93",
+    "txt": "en dehors de l'insula"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Superior temporal gyrus (Lateral part)",
+     "Insula (Subcentral gyrus and ant. and post. sulci*)",
+     "Supramarginal gyrus",
+     "Temporal plane"
+    ],
+    "d": 4,
+    "min": 0.4,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "contre les opercules",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.93",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     1,
+     2
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "calibre : 1 à 2 mm",
+    "averifier": true
+   }
+  ]
+ },
+ "Middle cerebral artery (M3-segment)": {
+  "fr": "Artère cérébrale moyenne, segment operculaire (M3)",
+  "la": "Arteria cerebri media, pars opercularis",
+  "forme": "Boucles qui passent du sillon circulaire à la surface en longeant les opercules.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Insular branches of middle cerebral artery (M2-segment)",
+      "Insular branches of middle cerebral artery (M2)"
+     ],
+     [
+      "Artery of central sulcus",
+      "Parietal branches of middle cerebral artery",
+      "Posterior parietal artery",
+      "Temporal branches of middle cerebral artery",
+      "Temporo-occipital branch"
+     ]
+    ],
+    "src": "S p.91",
+    "txt": "de M2 aux branches corticales (M4)"
+   },
+   {
+    "t": "cote",
+    "avec": "Insular lobe",
+    "k": "lat",
+    "src": "S p.93",
+    "txt": "en dehors de l'insula"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Superior temporal gyrus (Lateral part)",
+     "Insula (Subcentral gyrus and ant. and post. sulci*)",
+     "Supramarginal gyrus",
+     "Temporal plane"
+    ],
+    "d": 4,
+    "min": 0.4,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "contre les opercules",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.93",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     1,
+     2
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "calibre : 1 à 2 mm",
+    "averifier": true
+   }
+  ]
+ },
+ "Lateral frontobasal artery": {
+  "fr": "Artère fronto-basale latérale (orbito-frontale latérale)",
+  "la": "Arteria frontobasalis lateralis",
+  "forme": "Branche antérieure fine sous la face orbitaire latérale.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Middle cerebral artery (M1-segment)",
+      "Insular branches of middle cerebral artery (M2-segment)",
+      "Insular branches of middle cerebral artery (M2)",
+      "Prefrontal artery"
+     ],
+     [
+      "Orbital gyri",
+      "Orbital part of  inferior frontal gyrus",
+      "Middle frontal gyrus"
+     ]
+    ],
+    "src": "S p.93",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Orbital gyri",
+     "Orbital part of  inferior frontal gyrus",
+     "Middle frontal gyrus"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.93",
+    "txt": "partie latérale de la face orbitaire du lobe frontal"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.93",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.93",
+    "txt": "naît d'un tronc commun avec l'artère préfrontale"
+   }
+  ]
+ },
+ "Prefrontal artery": {
+  "fr": "Artère préfrontale",
+  "la": "Arteria prefrontalis",
+  "forme": "Éventail ascendant sur l'aire de Broca et le gyrus frontal moyen.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Insular branches of middle cerebral artery (M2-segment)",
+      "Insular branches of middle cerebral artery (M2)",
+      "Middle cerebral artery (M3 segment)",
+      "Middle cerebral artery (M3-segment)"
+     ],
+     [
+      "Triangular part of inferior frontal gyrus",
+      "Opercular part of inferior frontal gyrus",
+      "Middle frontal gyrus"
+     ]
+    ],
+    "src": "S p.93",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Triangular part of inferior frontal gyrus",
+     "Opercular part of inferior frontal gyrus",
+     "Middle frontal gyrus"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.93",
+    "txt": "gyrus frontaux inférieur et moyen"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.93",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "cote",
+    "avec": "Artery of precentral sulcus",
+    "k": "ant",
+    "min": 0.8,
+    "src": "S p.93",
+    "txt": "en avant de l'artère du sillon précentral"
+   }
+  ]
+ },
+ "Artery of precentral sulcus": {
+  "fr": "Artère du sillon précentral (pré-rolandique)",
+  "la": "Arteria sulci precentralis",
+  "forme": "Monte dans le sillon précentral.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Insular branches of middle cerebral artery (M2-segment)",
+      "Insular branches of middle cerebral artery (M2)",
+      "Middle cerebral artery (M3 segment)",
+      "Middle cerebral artery (M3-segment)",
+      "Prefrontal artery"
+     ],
+     [
+      "Precentral gyrus",
+      "Middle frontal gyrus",
+      "Opercular part of inferior frontal gyrus"
+     ]
+    ],
+    "src": "S p.93",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Precentral gyrus",
+     "Middle frontal gyrus",
+     "Opercular part of inferior frontal gyrus"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.93",
+    "txt": "sillon précentral"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.93",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "cote",
+    "avec": "Artery of central sulcus",
+    "k": "ant",
+    "min": 0.8,
+    "src": "S p.93",
+    "txt": "en avant de l'artère du sillon central"
+   }
+  ]
+ },
+ "Artery of central sulcus": {
+  "fr": "Artère du sillon central (rolandique)",
+  "la": "Arteria sulci centralis",
+  "forme": "Monte au fond du sillon central.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Insular branches of middle cerebral artery (M2-segment)",
+      "Insular branches of middle cerebral artery (M2)",
+      "Middle cerebral artery (M3 segment)",
+      "Middle cerebral artery (M3-segment)"
+     ],
+     [
+      "Precentral gyrus",
+      "Postcentral gyrus"
+     ]
+    ],
+    "src": "S p.93",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Precentral gyrus",
+     "Postcentral gyrus"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.93",
+    "txt": "entre les gyrus précentral et postcentral"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.93",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "contact",
+    "avec": "Central sulcus",
+    "d": 4,
+    "min": 0.4,
+    "src": "S p.93",
+    "txt": "dans le sillon central"
+   },
+   {
+    "t": "cote",
+    "avec": "Postcentral arterial branch",
+    "k": "ant",
+    "min": 0.8,
+    "src": "S p.93",
+    "txt": "en avant de l'artère du sillon postcentral"
+   }
+  ]
+ },
+ "Postcentral arterial branch": {
+  "fr": "Artère du sillon postcentral",
+  "la": "Arteria sulci postcentralis",
+  "forme": "Monte dans le sillon postcentral.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Insular branches of middle cerebral artery (M2-segment)",
+      "Insular branches of middle cerebral artery (M2)",
+      "Middle cerebral artery (M3 segment)",
+      "Middle cerebral artery (M3-segment)"
+     ],
+     [
+      "Postcentral gyrus",
+      "Supramarginal gyrus",
+      "Superior parietal lobule"
+     ]
+    ],
+    "src": "S p.93",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Postcentral gyrus",
+     "Supramarginal gyrus",
+     "Superior parietal lobule"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.93",
+    "txt": "sillon postcentral"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.93",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "cote",
+    "avec": "Artery of central sulcus",
+    "k": "post",
+    "min": 0.8,
+    "src": "S p.93",
+    "txt": "en arrière de l'artère du sillon central"
+   }
+  ]
+ },
+ "Parietal branches of middle cerebral artery": {
+  "fr": "Artères pariétales de la cérébrale moyenne",
+  "la": "Arteriae parietales",
+  "forme": "Rameaux postérieurs et supérieurs vers le lobe pariétal.",
+  "dans": [],
+  "morceaux": [
+   1,
+   3
+  ],
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Insular branches of middle cerebral artery (M2-segment)",
+      "Insular branches of middle cerebral artery (M2)",
+      "Middle cerebral artery (M3 segment)",
+      "Middle cerebral artery (M3-segment)"
+     ],
+     [
+      "Supramarginal gyrus",
+      "Angular gyrus",
+      "Superior parietal lobule"
+     ]
+    ],
+    "src": "S p.93",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Supramarginal gyrus",
+     "Angular gyrus",
+     "Superior parietal lobule"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.93",
+    "txt": "lobe pariétal"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.93",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "cote",
+    "avec": "Artery of central sulcus",
+    "k": "post",
+    "min": 0.8,
+    "src": "S p.93",
+    "txt": "en arrière du sillon central"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.91",
+    "txt": "ne dépasse guère le sillon intrapariétal, limite avec la cérébrale antérieure"
+   }
+  ]
+ },
+ "Posterior parietal artery": {
+  "fr": "Artère pariétale postérieure",
+  "la": "Arteria parietalis posterior",
+  "forme": "Sort au bout du sillon latéral et monte sur le lobule pariétal inférieur.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Insular branches of middle cerebral artery (M2-segment)",
+      "Insular branches of middle cerebral artery (M2)",
+      "Middle cerebral artery (M3 segment)",
+      "Middle cerebral artery (M3-segment)"
+     ],
+     [
+      "Angular gyrus",
+      "Supramarginal gyrus"
+     ]
+    ],
+    "src": "S p.93",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Angular gyrus",
+     "Supramarginal gyrus"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.93",
+    "txt": "lobule pariétal inférieur"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.93",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "cote",
+    "avec": "Postcentral arterial branch",
+    "k": "post",
+    "min": 0.8,
+    "src": "S p.93",
+    "txt": "en arrière de l'artère postcentrale"
+   }
+  ]
+ },
+ "Branch to angular gyrus": {
+  "fr": "Artère du gyrus angulaire",
+  "la": "Ramus ad gyrum angularem",
+  "forme": "Branche terminale postérieure, vers le pli courbe.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Middle cerebral artery (M3 segment)",
+      "Middle cerebral artery (M3-segment)",
+      "Posterior parietal artery",
+      "Parietal branches of middle cerebral artery",
+      "Temporo-occipital branch"
+     ],
+     "Angular gyrus"
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant",
+    "averifier": true
+   },
+   {
+    "t": "contact",
+    "avec": "Angular gyrus",
+    "d": 3,
+    "min": 0.4,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "gyrus angulaire",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "Artery of central sulcus",
+    "k": "post",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "la plus postérieure des branches pariétales",
+    "averifier": true
+   }
+  ]
+ },
+ "Temporo-occipital branch": {
+  "fr": "Artère temporo-occipitale (de la cérébrale moyenne)",
+  "la": "Ramus temporooccipitalis arteriae cerebri mediae",
+  "forme": "Longue branche postérieure le long du sillon temporal supérieur, vers le lobe occipital.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Middle cerebral artery (M3 segment)",
+      "Middle cerebral artery (M3-segment)"
+     ],
+     [
+      "Lateral occipital gyrus (Middle occipital gyrus*)",
+      "Middle temporal gyrus",
+      "Angular gyrus"
+     ]
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant",
+    "averifier": true
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Lateral occipital gyrus (Middle occipital gyrus*)",
+     "Middle temporal gyrus",
+     "Angular gyrus"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "jonction temporo-occipitale",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "Medial occipital artery",
+    "k": "lat",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "en dehors du territoire de la cérébrale postérieure",
+    "averifier": true
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "artère temporo-occipitale",
+    "dits": [
+     "S p.91 : l'artère temporo-occipitale naît de la branche médiale de la cérébrale postérieure",
+     "modèle et anatomie classique : une branche du même nom naît de la cérébrale moyenne"
+    ],
+    "retenu": "branche de la cérébrale moyenne ici ; celle du cours est une branche de la cérébrale postérieure"
+   }
+  ]
+ },
+ "Anterior temporal branch": {
+  "fr": "Artère temporale antérieure",
+  "la": "Arteria temporalis anterior",
+  "forme": "Descend de la vallée sylvienne sur la face latérale du lobe temporal.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Middle cerebral artery (M1-segment)",
+      "Insular branches of middle cerebral artery (M2-segment)",
+      "Insular branches of middle cerebral artery (M2)",
+      "Middle cerebral artery (M3 segment)",
+      "Middle cerebral artery (M3-segment)",
+      "Posterior parietal artery"
+     ],
+     [
+      "Temporal pole",
+      "Superior temporal gyrus (Lateral part)",
+      "Middle temporal gyrus"
+     ]
+    ],
+    "src": "S p.93",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Temporal pole",
+     "Superior temporal gyrus (Lateral part)",
+     "Middle temporal gyrus"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.93",
+    "txt": "pôle et partie antérieure du lobe temporal"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.93",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "cote",
+    "avec": "Lateral ventricle",
+    "k": "lat",
+    "src": "S p.93",
+    "txt": "sur la face latérale du lobe temporal"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.91",
+    "txt": "ne dépasse guère le sillon temporal moyen, limite avec la cérébrale postérieure"
+   }
+  ]
+ },
+ "Temporal branches of middle cerebral artery": {
+  "fr": "Artères temporales moyennes de la cérébrale moyenne",
+  "la": "Arteriae temporales mediae",
+  "forme": "Descend de la vallée sylvienne sur la face latérale du lobe temporal.",
+  "dans": [],
+  "morceaux": [
+   1,
+   3
+  ],
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Middle cerebral artery (M1-segment)",
+      "Insular branches of middle cerebral artery (M2-segment)",
+      "Insular branches of middle cerebral artery (M2)",
+      "Middle cerebral artery (M3 segment)",
+      "Middle cerebral artery (M3-segment)",
+      "Posterior parietal artery"
+     ],
+     [
+      "Superior temporal gyrus (Lateral part)",
+      "Middle temporal gyrus"
+     ]
+    ],
+    "src": "S p.93",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Superior temporal gyrus (Lateral part)",
+     "Middle temporal gyrus"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.93",
+    "txt": "partie moyenne des gyrus temporaux"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.93",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "cote",
+    "avec": "Lateral ventricle",
+    "k": "lat",
+    "src": "S p.93",
+    "txt": "sur la face latérale du lobe temporal"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.91",
+    "txt": "ne dépasse guère le sillon temporal moyen, limite avec la cérébrale postérieure"
+   }
+  ]
+ },
+ "Posterior temporal branch": {
+  "fr": "Artère temporale postérieure",
+  "la": "Arteria temporalis posterior",
+  "forme": "Descend de la vallée sylvienne sur la face latérale du lobe temporal.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Middle cerebral artery (M1-segment)",
+      "Insular branches of middle cerebral artery (M2-segment)",
+      "Insular branches of middle cerebral artery (M2)",
+      "Middle cerebral artery (M3 segment)",
+      "Middle cerebral artery (M3-segment)",
+      "Posterior parietal artery"
+     ],
+     [
+      "Superior temporal gyrus (Lateral part)",
+      "Middle temporal gyrus",
+      "Inferior temporal gyrus"
+     ]
+    ],
+    "src": "S p.93",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Superior temporal gyrus (Lateral part)",
+     "Middle temporal gyrus",
+     "Inferior temporal gyrus"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.93",
+    "txt": "partie postérieure des gyrus temporaux"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.93",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "cote",
+    "avec": "Lateral ventricle",
+    "k": "lat",
+    "src": "S p.93",
+    "txt": "sur la face latérale du lobe temporal"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.91",
+    "txt": "ne dépasse guère le sillon temporal moyen, limite avec la cérébrale postérieure"
+   },
+   {
+    "t": "cote",
+    "avec": "Anterior temporal branch",
+    "k": "post",
+    "min": 0.8,
+    "src": "S p.93",
+    "txt": "en arrière de l'artère temporale antérieure"
+   }
+  ]
+ },
+ "Polar temporal artery": {
+  "fr": "Artère polaire temporale",
+  "la": "Arteria polaris temporalis",
+  "forme": "Première branche temporale de M1, vers le pôle.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 1,
+   "difficulte": 1,
+   "cours": false,
+   "note": "Petite branche ; après les autres."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Middle cerebral artery (M1-segment)",
+     "Temporal pole"
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant",
+    "averifier": true
+   },
+   {
+    "t": "contact",
+    "avec": "Temporal pole",
+    "d": 3,
+    "min": 0.4,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "pôle temporal",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme",
+    "averifier": true
+   }
+  ]
+ },
+ "Uncal artery": {
+  "fr": "Artère de l'uncus",
+  "la": "Arteria uncalis",
+  "forme": "Rameau très court et fin vers l'uncus.",
+  "dans": [
+   "Amygdaloid body"
+  ],
+  "morceaux": 1,
+  "absente": {
+   "interet": 1,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Citée p. 91 et 93. Rameau court."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Middle cerebral artery (M1-segment)",
+      "Anterior choroidal artery",
+      "Internal carotid artery"
+     ],
+     [
+      "Uncus",
+      "Amygdaloid body",
+      "Medial occipitotemporal gyrus (Parahippocampal*)"
+     ]
+    ],
+    "src": "S p.93",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Uncus",
+     "Amygdaloid body",
+     "Medial occipitotemporal gyrus (Parahippocampal*)"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.93",
+    "txt": "uncus"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.93",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     0.3,
+     0.8
+    ],
+    "src": "A Marinković et al., Neurol Med Chir 1994;34:423-428 (résumé, un cas)",
+    "txt": "calibre : 0,7 mm dans un cas"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "origine",
+    "dits": [
+     "S p.93 : se détache de l'artère cérébrale moyenne",
+     "A Marinković 1994 : branche de la choroïdienne antérieure"
+    ],
+    "retenu": "variable ; M1 selon le cours"
+   }
+  ]
+ },
+ "Lateral lenticulostriate arteries": {
+  "fr": "Artères lenticulo-striées latérales",
+  "la": "Arteriae centrales anterolaterales, rami laterales",
+  "forme": "Bouquet de rameaux très fins, en gerbe courbe concave en dedans : contourne le putamen par dehors puis traverse la capsule interne vers le caudé.",
+  "dans": [
+   "Putamen",
+   "Caudate nucleus",
+   "External segment of globus pallidus",
+   "Internal segment of globus pallidus",
+   "White matter of telencephalon",
+   "groupe:Cerebral tracts",
+   "Anterior commissure",
+   "groupe:Basal forebrain",
+   "groupe:Walls of lateral ventricle"
+  ],
+  "morceaux": [
+   2,
+   12
+  ],
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Middle cerebral artery (M1-segment)",
+     "Putamen"
+    ],
+    "src": "S p.92",
+    "txt": "naissent de M1 et entrent dans le putamen"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Caudate nucleus"
+    ],
+    "d": 3,
+    "src": "S p.92",
+    "txt": "montent jusqu'au noyau caudé"
+   },
+   {
+    "t": "cote",
+    "avec": "Medial lenticulostriate arteries",
+    "k": "lat",
+    "min": 0.7,
+    "src": "S p.92",
+    "txt": "en dehors des striées médiales"
+   },
+   {
+    "t": "cote",
+    "avec": "Middle cerebral artery (M1-segment)",
+    "k": "sup",
+    "src": "S p.93",
+    "txt": "montent de M1 par l'espace perforé antérieur"
+   },
+   {
+    "t": "dans",
+    "avec": [
+     "Putamen",
+     "Caudate nucleus",
+     "External segment of globus pallidus",
+     "White matter of telencephalon",
+     "groupe:Cerebral tracts",
+     "Anterior commissure",
+     "groupe:Basal forebrain",
+     "groupe:Walls of lateral ventricle"
+    ],
+    "min": 0.6,
+    "src": "S p.92",
+    "txt": "dans les noyaux gris et la capsule interne"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     0.1,
+     1.3
+    ],
+    "src": "A Djulejić et al., J Clin Neurosci 2012;19:1416-1421 (résumé)",
+    "txt": "calibre : 2 à 12 artères de 0,10 à 1,28 mm"
+   }
+  ]
+ },
+ "Medial lenticulostriate arteries": {
+  "fr": "Artères lenticulo-striées médiales",
+  "la": "Arteriae centrales anterolaterales, rami mediales",
+  "forme": "Deux à cinq rameaux fins, plus courts et plus droits, vers le globus pallidus.",
+  "dans": [
+   "Putamen",
+   "Caudate nucleus",
+   "External segment of globus pallidus",
+   "Internal segment of globus pallidus",
+   "White matter of telencephalon",
+   "groupe:Cerebral tracts",
+   "Anterior commissure",
+   "groupe:Basal forebrain",
+   "groupe:Walls of lateral ventricle"
+  ],
+  "morceaux": [
+   1,
+   8
+  ],
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Middle cerebral artery (M1-segment)",
+     [
+      "External segment of globus pallidus",
+      "Internal segment of globus pallidus"
+     ]
+    ],
+    "src": "S p.92",
+    "txt": "de M1 au globus pallidus"
+   },
+   {
+    "t": "cote",
+    "avec": "Lateral lenticulostriate arteries",
+    "k": "med",
+    "min": 0.7,
+    "src": "S p.92",
+    "txt": "en dedans des striées latérales"
+   },
+   {
+    "t": "cote",
+    "avec": "Middle cerebral artery (M1-segment)",
+    "k": "sup",
+    "src": "S p.93",
+    "txt": "montent de M1"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     0.1,
+     1
+    ],
+    "src": "A Djulejić et al., J Clin Neurosci 2012;19:1416-1421 (résumé)",
+    "txt": "calibre : mêmes calibres que les latérales"
+   }
+  ]
+ },
+ "Proximal lateral striate branches": {
+  "fr": "Artères striées latérales, groupe proximal",
+  "la": "Rami proximales laterales striati",
+  "forme": "Rameaux perforants fins nés du début de M1.",
+  "dans": [
+   "Putamen",
+   "Caudate nucleus",
+   "External segment of globus pallidus",
+   "Internal segment of globus pallidus",
+   "White matter of telencephalon",
+   "groupe:Cerebral tracts",
+   "Anterior commissure",
+   "groupe:Basal forebrain",
+   "groupe:Walls of lateral ventricle"
+  ],
+  "morceaux": [
+   1,
+   12
+  ],
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Middle cerebral artery (M1-segment)",
+     [
+      "Putamen",
+      "External segment of globus pallidus",
+      "Internal segment of globus pallidus",
+      "Caudate nucleus"
+     ]
+    ],
+    "src": "S p.92",
+    "txt": "de M1 aux noyaux gris"
+   },
+   {
+    "t": "cote",
+    "avec": "Distal lateral striate branches",
+    "k": "med",
+    "min": 0.7,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "en dedans du groupe distal",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "Middle cerebral artery (M1-segment)",
+    "k": "sup",
+    "src": "S p.93",
+    "txt": "montent de M1"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "doublon",
+    "dits": [
+     "modèle d'origine : groupes proximal et distal",
+     "structures reconstruites : lenticulo-striées latérales et médiales, pour les mêmes artères"
+    ],
+    "retenu": "garder une seule famille de striées"
+   }
+  ]
+ },
+ "Distal lateral striate branches": {
+  "fr": "Artères striées latérales, groupe distal",
+  "la": "Rami distales laterales striati",
+  "forme": "Rameaux perforants fins nés de la fin de M1.",
+  "dans": [
+   "Putamen",
+   "Caudate nucleus",
+   "External segment of globus pallidus",
+   "Internal segment of globus pallidus",
+   "White matter of telencephalon",
+   "groupe:Cerebral tracts",
+   "Anterior commissure",
+   "groupe:Basal forebrain",
+   "groupe:Walls of lateral ventricle"
+  ],
+  "morceaux": [
+   1,
+   12
+  ],
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Middle cerebral artery (M1-segment)",
+      "Insular branches of middle cerebral artery (M2-segment)",
+      "Insular branches of middle cerebral artery (M2)"
+     ],
+     [
+      "Putamen",
+      "Caudate nucleus"
+     ]
+    ],
+    "src": "S p.92",
+    "txt": "de M1 au putamen et au noyau caudé"
+   },
+   {
+    "t": "cote",
+    "avec": "Proximal lateral striate branches",
+    "k": "lat",
+    "min": 0.7,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "en dehors du groupe proximal",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "Middle cerebral artery (M1-segment)",
+    "k": "sup",
+    "src": "S p.93",
+    "txt": "montent de M1"
+   }
+  ]
+ },
+ "Insular arteries": {
+  "fr": "Artères insulaires",
+  "la": "Arteriae insulares",
+  "forme": "Petits rameaux perpendiculaires qui entrent dans l'insula depuis M2.",
+  "dans": [
+   "Insular lobe",
+   "Insula"
+  ],
+  "morceaux": [
+   1,
+   120
+  ],
+  "absente": {
+   "interet": 1,
+   "difficulte": 1,
+   "cours": false,
+   "note": "Trop fines pour l'écran d'un téléphone : une phrase dans la fiche de M2."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Insular branches of middle cerebral artery (M2-segment)",
+      "Insular branches of middle cerebral artery (M2)"
+     ],
+     "Insular lobe"
+    ],
+    "d": 1,
+    "src": "S p.93",
+    "txt": "de M2 à l'insula"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     0.1,
+     0.8
+    ],
+    "src": "A Türe et al., J Neurosurg 2000;92:676-687 (résumé)",
+    "txt": "calibre : 0,23 mm en moyenne (0,1 à 0,8), surtout nées de M2"
+   },
+   {
+    "t": "oeil",
+    "src": "A Türe et al., J Neurosurg 2000;92:676-687 (résumé)",
+    "txt": "très nombreuses : quelques-unes suffisent"
+   }
+  ]
+ },
+ "Anterior choroidal artery": {
+  "fr": "Artère choroïdienne antérieure",
+  "la": "Arteria choroidea anterior",
+  "forme": "Fil long et fin qui part en arrière sous la bandelette optique, contourne l'uncus, entre dans la fissure choroïdienne et rejoint le plexus de la corne temporale.",
+  "dans": [
+   "Lateral ventricle",
+   "Choroid plexus"
+  ],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Internal carotid artery",
+     [
+      "Choroid plexus",
+      "Lateral ventricle"
+     ]
+    ],
+    "src": "S p.90",
+    "txt": "de la carotide interne au plexus choroïde du ventricule latéral"
+   },
+   {
+    "t": "contact",
+    "avec": "Optic tract",
+    "d": 4,
+    "src": "S p.90",
+    "txt": "suit la bandelette optique"
+   },
+   {
+    "t": "cote",
+    "avec": "Posterior communicating artery",
+    "k": "lat",
+    "min": 0.7,
+    "src": "A Radiopaedia 28192 (extrait)",
+    "txt": "en dehors de la communicante postérieure",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Uncus",
+     "Hippocampus"
+    ],
+    "k": "med",
+    "min": 0.6,
+    "ou": {
+     "axe": "ap",
+     "soi": [
+      0.4,
+      1
+     ]
+    },
+    "src": "S p.90",
+    "txt": "en dedans de l'uncus et de l'hippocampe"
+   },
+   {
+    "t": "cote",
+    "avec": "Midbrain",
+    "k": "lat",
+    "min": 0.7,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "en dehors du pédoncule cérébral",
+    "averifier": true
+   },
+   {
+    "t": "loin",
+    "avec": "Posterior communicating artery",
+    "d": 0.3,
+    "src": "A Uz et al., Folia Morphol 2005;64:269-272 (résumé)",
+    "txt": "naît 5,3 mm (3,8 à 8) après la communicante postérieure, 4,0 mm avant la bifurcation"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     0.7,
+     1.2
+    ],
+    "src": "A Uz et al., Folia Morphol 2005;64:269-272 (résumé)",
+    "txt": "calibre : 0,94 mm (0,7 à 1,2)"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.90",
+    "txt": "territoire : bras postérieur de la capsule interne, globus pallidus interne, corps géniculé latéral, bandelette optique, amygdale, queue du caudé"
+   }
+  ]
+ },
+ "Posterior cerebral artery": {
+  "fr": "Artère cérébrale postérieure",
+  "la": "Arteria cerebri posterior",
+  "forme": "Naît de la fourche du tronc basilaire, contourne le pédoncule cérébral (P1, P2), passe derrière le mésencéphale (P3), puis suit la face inféro-médiale des lobes temporal et occipital (P4).",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Basilar artery",
+     "Posterior communicating artery"
+    ],
+    "d": 1,
+    "src": "S p.90",
+    "txt": "naît du tronc basilaire et reçoit la communicante postérieure"
+   },
+   {
+    "t": "cote",
+    "avec": "Oculomotor nerve (III)",
+    "k": "sup",
+    "min": 0.7,
+    "ou": {
+     "axe": "ap",
+     "soi": [
+      0.88,
+      1
+     ]
+    },
+    "src": "S p.98",
+    "txt": "passe au-dessus du nerf oculomoteur"
+   },
+   {
+    "t": "cote",
+    "avec": "Superior cerebellar artery",
+    "k": "sup",
+    "min": 0.8,
+    "src": "S p.121",
+    "txt": "au-dessus de l'artère cérébelleuse supérieure ; le nerf III passe entre les deux"
+   },
+   {
+    "t": "cote",
+    "avec": "Base of peduncle",
+    "k": "lat",
+    "min": 0.7,
+    "src": "S p.90",
+    "txt": "contourne le pédoncule cérébral par dehors"
+   },
+   {
+    "t": "cote",
+    "avec": "Tentorium cerebelli",
+    "k": "sup",
+    "min": 0.9,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "au-dessus de la tente",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "Thalamus",
+    "k": "inf",
+    "min": 0.7,
+    "src": "S p.90",
+    "txt": "sous le thalamus"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Medial occipitotemporal gyrus (Parahippocampal*)",
+     "Lingual gyrus"
+    ],
+    "d": 4,
+    "src": "S p.91",
+    "txt": "suit la face inférieure du lobe temporal"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Parieto-occipital artery",
+      "Medial occipital artery"
+     ],
+     [
+      "Lateral occipital artery"
+     ]
+    ],
+    "src": "S p.91",
+    "txt": "se divise en branche médiale et branche latérale"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.90",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     1.5,
+     2.9
+    ],
+    "src": "A Karatas et al., Med Sci Monit 2015;21:2647-2652 (texte des résultats) ; A Kaya et al., J Clin Neurosci 2010;17:80-84 (résumé, 28 segments P1)",
+    "txt": "calibre : P1 : 2,2 ± 0,7 et 2,1 ± 0,5 mm, longueur 9,0 et 8,1 mm ; 1,85 mm (0,8 à 4,5) dans une autre série"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "P1 à P4",
+    "dits": [
+     "A StatPearls NBK532296 (extrait)",
+     "le modèle n'a qu'une pièce non segmentée"
+    ],
+    "retenu": "P1 jusqu'à la communicante postérieure, P2 jusqu'au bord postérieur du mésencéphale, P3 jusqu'au sillon calcarin, P4 corticale"
+   }
+  ]
+ },
+ "Medial occipital artery": {
+  "fr": "Artère occipitale médiale (P4)",
+  "la": "Arteria occipitalis medialis",
+  "forme": "Branche terminale médiale de la cérébrale postérieure ; se divise dans la scissure calcarine en artères calcarine et pariéto-occipitale.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Posterior cerebral artery",
+     [
+      "Lingual gyrus",
+      "Cuneus"
+     ]
+    ],
+    "src": "S p.91",
+    "txt": "de la cérébrale postérieure à la face médiale du lobe occipital"
+   },
+   {
+    "t": "cote",
+    "avec": "Lateral occipital artery",
+    "k": "med",
+    "min": 0.8,
+    "src": "S p.91",
+    "txt": "en dedans de l'artère occipitale latérale"
+   },
+   {
+    "t": "contact",
+    "avec": "Calcarine sulcus",
+    "d": 4,
+    "src": "S p.91",
+    "txt": "gagne le sillon calcarin"
+   },
+   {
+    "t": "cote",
+    "avec": "Tentorium cerebelli",
+    "k": "sup",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "au-dessus de la tente",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.91",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ]
+ },
+ "Calcarine artery": {
+  "fr": "Artère calcarine",
+  "la": "Ramus calcarinus",
+  "forme": "Court au fond du sillon calcarin jusqu'au pôle occipital.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 3,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Aire visuelle primaire : hémianopsie. L'artère occipitale médiale du modèle en occupe déjà une partie : à scinder plutôt qu'à ajouter."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Medial occipital artery",
+      "Posterior cerebral artery"
+     ],
+     "Occipital pole"
+    ],
+    "d": 6,
+    "src": "S p.91",
+    "txt": "de l'artère occipitale médiale au pôle occipital"
+   },
+   {
+    "t": "contact",
+    "avec": "Calcarine sulcus",
+    "d": 2,
+    "min": 0.6,
+    "src": "S p.91",
+    "txt": "dans le sillon calcarin"
+   },
+   {
+    "t": "cote",
+    "avec": "Cuneus",
+    "k": "inf",
+    "min": 0.7,
+    "src": "S p.91",
+    "txt": "sous le cunéus"
+   },
+   {
+    "t": "cote",
+    "avec": "Lingual gyrus",
+    "k": "sup",
+    "min": 0.7,
+    "src": "S p.91",
+    "txt": "au-dessus du gyrus lingual"
+   },
+   {
+    "t": "cote",
+    "avec": "Parieto-occipital artery",
+    "k": "inf",
+    "min": 0.7,
+    "src": "S p.91",
+    "txt": "sous l'artère pariéto-occipitale"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.91",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "origine",
+    "dits": [
+     "A StatPearls NBK532296 (extrait) : naît de P3 avec la pariéto-occipitale dans la moitié des cas",
+     "S p.91 : branche médiale de la cérébrale postérieure"
+    ],
+    "retenu": "branche de l'occipitale médiale ou de P3"
+   }
+  ]
+ },
+ "Parieto-occipital artery": {
+  "fr": "Artère pariéto-occipitale",
+  "la": "Ramus parietooccipitalis",
+  "forme": "Monte dans le sillon pariéto-occipital.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Posterior cerebral artery",
+      "Medial occipital artery"
+     ],
+     [
+      "Precuneus",
+      "Cuneus"
+     ]
+    ],
+    "src": "S p.91",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Precuneus",
+     "Cuneus"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.91",
+    "txt": "entre précunéus et cunéus"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.91",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "contact",
+    "avec": "Parieto-occipital sulcus",
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.91",
+    "txt": "dans le sillon pariéto-occipital"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Superior parietal lobule",
+     "Superior occipital gyri"
+    ],
+    "k": "med",
+    "min": 0.6,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "sur la face médiale de l'hémisphère",
+    "averifier": true
+   }
+  ]
+ },
+ "Lateral occipital artery": {
+  "fr": "Artère occipitale latérale (P3)",
+  "la": "Arteria occipitalis lateralis",
+  "forme": "Branche terminale latérale de la cérébrale postérieure, sous le lobe temporal ; donne les artères temporales inférieures.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Posterior cerebral artery",
+     [
+      "Lateral occipitotemporal gyrus",
+      "Medial occipitotemporal gyrus (Parahippocampal*)"
+     ]
+    ],
+    "src": "S p.91",
+    "txt": "de la cérébrale postérieure à la face inférieure du lobe temporal"
+   },
+   {
+    "t": "cote",
+    "avec": "Medial occipital artery",
+    "k": "lat",
+    "min": 0.8,
+    "src": "S p.91",
+    "txt": "en dehors de l'occipitale médiale"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Lateral occipitotemporal gyrus",
+     "Medial occipitotemporal gyrus (Parahippocampal*)"
+    ],
+    "k": "inf",
+    "min": 0.6,
+    "src": "S p.91",
+    "txt": "sous le lobe temporal"
+   },
+   {
+    "t": "cote",
+    "avec": "Tentorium cerebelli",
+    "k": "sup",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "au-dessus de la tente",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.91",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "numéro du segment",
+    "dits": [
+     "TA : occipitale latérale = P3, occipitale médiale = P4",
+     "usage neurochirurgical : P3 et P4 sont des segments successifs"
+    ],
+    "retenu": "P3 et P4 sont des branches parallèles dans la Terminologia Anatomica"
+   }
+  ]
+ },
+ "Anterior temporal branches of posterior cerebral artery": {
+  "fr": "Artère temporale inférieure antérieure (de la cérébrale postérieure)",
+  "la": "Rami temporales anteriores",
+  "forme": "Rameau oblique en dehors et en avant, qui contourne le bord inférieur de l'hémisphère.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 2,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Une des trois temporales inférieures décrites p. 91."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Lateral occipital artery",
+      "Posterior cerebral artery"
+     ],
+     [
+      "Medial occipitotemporal gyrus (Parahippocampal*)",
+      "Lateral occipitotemporal gyrus"
+     ]
+    ],
+    "src": "S p.91",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Medial occipitotemporal gyrus (Parahippocampal*)",
+     "Lateral occipitotemporal gyrus"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.91",
+    "txt": "tiers antérieur de la face inférieure du lobe temporal"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.91",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "cote",
+    "avec": "Lateral occipitotemporal gyrus",
+    "k": "inf",
+    "min": 0.6,
+    "src": "S p.91",
+    "txt": "sous le lobe temporal"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "« temporales »",
+    "dits": [
+     "S p.91 : trois temporales de la cérébrale moyenne et trois de la cérébrale postérieure, mêmes noms",
+     "préciser le tronc d'origine dans chaque nom français"
+    ],
+    "retenu": "deux familles distinctes"
+   }
+  ]
+ },
+ "Intermediate temporal branches of posterior cerebral artery": {
+  "fr": "Artère temporale inférieure moyenne (de la cérébrale postérieure)",
+  "la": "Rami temporales intermedii",
+  "forme": "Rameau oblique en dehors et en avant, qui contourne le bord inférieur de l'hémisphère.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 2,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Une des trois temporales inférieures décrites p. 91."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Lateral occipital artery",
+      "Posterior cerebral artery"
+     ],
+     [
+      "Lateral occipitotemporal gyrus",
+      "Inferior temporal gyrus"
+     ]
+    ],
+    "src": "S p.91",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Lateral occipitotemporal gyrus",
+     "Inferior temporal gyrus"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.91",
+    "txt": "tiers moyen de la face inférieure"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.91",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "cote",
+    "avec": "Lateral occipitotemporal gyrus",
+    "k": "inf",
+    "min": 0.6,
+    "src": "S p.91",
+    "txt": "sous le lobe temporal"
+   },
+   {
+    "t": "cote",
+    "avec": "Anterior temporal branches of posterior cerebral artery",
+    "k": "post",
+    "min": 0.8,
+    "src": "S p.91",
+    "txt": "en arrière de la précédente"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "« temporales »",
+    "dits": [
+     "S p.91 : trois temporales de la cérébrale moyenne et trois de la cérébrale postérieure, mêmes noms",
+     "préciser le tronc d'origine dans chaque nom français"
+    ],
+    "retenu": "deux familles distinctes"
+   }
+  ]
+ },
+ "Posterior temporal branches of posterior cerebral artery": {
+  "fr": "Artère temporale inférieure postérieure (de la cérébrale postérieure)",
+  "la": "Rami temporales posteriores",
+  "forme": "Rameau oblique en dehors et en avant, qui contourne le bord inférieur de l'hémisphère.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 2,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Une des trois temporales inférieures décrites p. 91."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Lateral occipital artery",
+      "Posterior cerebral artery"
+     ],
+     [
+      "Lateral occipitotemporal gyrus",
+      "Inferior temporal gyrus",
+      "Lingual gyrus"
+     ]
+    ],
+    "src": "S p.91",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Lateral occipitotemporal gyrus",
+     "Inferior temporal gyrus",
+     "Lingual gyrus"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.91",
+    "txt": "tiers postérieur de la face inférieure"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.91",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "cote",
+    "avec": "Lateral occipitotemporal gyrus",
+    "k": "inf",
+    "min": 0.6,
+    "src": "S p.91",
+    "txt": "sous le lobe temporal"
+   },
+   {
+    "t": "cote",
+    "avec": "Intermediate temporal branches of posterior cerebral artery",
+    "k": "post",
+    "min": 0.8,
+    "src": "S p.91",
+    "txt": "en arrière de la précédente"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "« temporales »",
+    "dits": [
+     "S p.91 : trois temporales de la cérébrale moyenne et trois de la cérébrale postérieure, mêmes noms",
+     "préciser le tronc d'origine dans chaque nom français"
+    ],
+    "retenu": "deux familles distinctes"
+   }
+  ]
+ },
+ "Temporo-occipital branch of posterior cerebral artery": {
+  "fr": "Artère temporo-occipitale (de la cérébrale postérieure)",
+  "la": "Ramus occipitotemporalis",
+  "forme": "Rameau entre gyrus lingual et gyrus fusiforme.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 1,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Citée p. 91 dans la branche médiale."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Medial occipital artery",
+      "Lateral occipital artery",
+      "Posterior cerebral artery"
+     ],
+     [
+      "Lingual gyrus",
+      "Lateral occipitotemporal gyrus"
+     ]
+    ],
+    "src": "S p.91",
+    "txt": "naît de son tronc et atteint son territoire d'un seul tenant"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Lingual gyrus",
+     "Lateral occipitotemporal gyrus"
+    ],
+    "d": 3,
+    "min": 0.4,
+    "src": "S p.91",
+    "txt": "jonction des lobes temporal et occipital, face inférieure"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.91",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ]
+ },
+ "Dorsal branch to corpus callosum": {
+  "fr": "Artère calleuse inférieure (péricalleuse postérieure, splénique)",
+  "la": "Ramus corporis callosi dorsalis",
+  "forme": "Fin rameau qui contourne le splénium et rejoint la fin de la péricalleuse.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 2,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Citée p. 91."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Posterior cerebral artery",
+      "Medial occipital artery",
+      "Parieto-occipital artery"
+     ],
+     "Corpus callosum"
+    ],
+    "src": "S p.91",
+    "txt": "de la cérébrale postérieure au splénium"
+   },
+   {
+    "t": "cote",
+    "avec": "Corpus callosum",
+    "k": "post",
+    "min": 0.6,
+    "src": "S p.91",
+    "txt": "contourne le splénium par l'arrière"
+   },
+   {
+    "t": "contact",
+    "avec": "Pericallosal artery",
+    "d": 6,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "s'anastomose avec la péricalleuse",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.91",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ]
+ },
+ "Posterior central arteries": {
+  "fr": "Artères centrales postéro-médiales et postéro-latérales (thalamo-perforantes)",
+  "la": "Arteriae centrales posteromediales et posterolaterales",
+  "forme": "Faisceau de rameaux très fins nés du sommet du basilaire et de P1, qui montent par l'espace perforé postérieur.",
+  "dans": [
+   "Thalamus",
+   "groupe:Thalamic nuclei",
+   "groupe:Midbrain",
+   "Hypothalamus",
+   "groupe:Cerebral tracts",
+   "White matter of telencephalon",
+   "groupe:Cerebral tracts",
+   "Anterior commissure",
+   "groupe:Basal forebrain",
+   "groupe:Walls of lateral ventricle"
+  ],
+  "morceaux": [
+   2,
+   12
+  ],
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Posterior cerebral artery",
+      "Basilar artery"
+     ],
+     "Thalamus"
+    ],
+    "src": "S p.90",
+    "txt": "de la cérébrale postérieure au thalamus"
+   },
+   {
+    "t": "cote",
+    "avec": "Basilar artery",
+    "k": "sup",
+    "src": "S p.90",
+    "txt": "montent du sommet du tronc basilaire"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Interpeduncular fossa",
+     "Mamillary body"
+    ],
+    "d": 4,
+    "src": "S p.103",
+    "txt": "entrent par l'espace perforé postérieur"
+   },
+   {
+    "t": "dans",
+    "avec": [
+     "Thalamus",
+     "groupe:Midbrain",
+     "Hypothalamus",
+     "groupe:Thalamic nuclei"
+    ],
+    "min": 0.4,
+    "src": "S p.92",
+    "txt": "dans le mésencéphale et le thalamus"
+   }
+  ]
+ },
+ "Posterior medial choroidal artery": {
+  "fr": "Artère choroïdienne postéro-médiale",
+  "la": "Rami choroidei posteriores mediales",
+  "forme": "Longe la cérébrale postérieure autour du mésencéphale, tourne sous le splénium et court dans le toit du V3.",
+  "dans": [
+   "Third ventricle",
+   "Choroid plexus of third ventricle"
+  ],
+  "morceaux": 1,
+  "absente": {
+   "interet": 3,
+   "difficulte": 2,
+   "cours": true,
+   "note": "Résumé encadré p. 127 : une artère choroïdienne par plexus."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Posterior cerebral artery",
+     [
+      "Choroid plexus of third ventricle",
+      "Third ventricle"
+     ]
+    ],
+    "src": "S p.127",
+    "txt": "de la cérébrale postérieure au plexus du troisième ventricule"
+   },
+   {
+    "t": "cote",
+    "avec": "Posterior cerebral artery",
+    "k": "med",
+    "min": 0.6,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "en dedans de la cérébrale postérieure, contre le mésencéphale",
+    "averifier": true
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Pineal gland",
+     "Superior colliculus"
+    ],
+    "d": 5,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "passe à côté de l'épiphyse",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "Corpus callosum",
+    "k": "inf",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "sous le splénium",
+    "averifier": true
+   },
+   {
+    "t": "contact",
+    "avec": "Internal cerebral vein",
+    "d": 3,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "accompagne la veine cérébrale interne",
+    "averifier": true
+   },
+   {
+    "t": "oeil",
+    "src": "A Kaya et al., J Clin Neurosci 2010;17:80-84 (résumé, 28 segments P1)",
+    "txt": "naît de P1 dans 36 % des segments ; sinon de P2, toujours la plus distale"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Brainstem"
+    ],
+    "src": "S p.103",
+    "txt": "contourne le mésencéphale sans y entrer"
+   }
+  ]
+ },
+ "Posterior lateral choroidal artery": {
+  "fr": "Artère choroïdienne postéro-latérale",
+  "la": "Rami choroidei posteriores laterales",
+  "forme": "Une ou deux branches de P2-P3 qui entrent dans la fissure choroïdienne et suivent le plexus au-dessus du pulvinar.",
+  "dans": [
+   "Lateral ventricle",
+   "Choroid plexus"
+  ],
+  "morceaux": [
+   1,
+   2
+  ],
+  "absente": {
+   "interet": 3,
+   "difficulte": 2,
+   "cours": true,
+   "note": "Même encadré p. 127."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Posterior cerebral artery",
+     [
+      "Choroid plexus",
+      "Lateral ventricle"
+     ]
+    ],
+    "src": "S p.127",
+    "txt": "de la cérébrale postérieure au plexus du ventricule latéral"
+   },
+   {
+    "t": "cote",
+    "avec": "Posterior medial choroidal artery",
+    "k": "lat",
+    "min": 0.8,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "en dehors de la choroïdienne postéro-médiale",
+    "averifier": true
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Pulvinar",
+     "Thalamus"
+    ],
+    "d": 3,
+    "src": "A Xu et al., J Neurosurg 2021;135:1534-1549 (résumé)",
+    "txt": "contourne le pulvinar"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Fornix"
+    ],
+    "d": 4,
+    "src": "A Xu et al., J Neurosurg 2021;135:1534-1549 (résumé)",
+    "txt": "segment fornicéal de 28,7 ± 6,8 mm, après un segment cisternal de 10,6 ± 2,5 mm"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     0.4,
+     1
+    ],
+    "src": "A Djulejić et al., World Neurosurg 2024;192:e233-e242 (résumé)",
+    "txt": "calibre : 0,68 mm ; naît de P2 ou P3 dans 76 % des cas"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "plexus du ventricule latéral",
+    "dits": [
+     "S p.90 : nourri par la choroïdienne antérieure",
+     "S p.127 : nourri par la choroïdienne postéro-latérale"
+    ],
+    "retenu": "les deux : choroïdienne antérieure en bas, postéro-latérale en haut et en arrière"
+   }
+  ]
+ },
+ "Collicular artery": {
+  "fr": "Artère colliculaire (quadrigéminale, de la lame tectale)",
+  "la": "Arteria collicularis",
+  "forme": "Fin rameau de P1 qui contourne le mésencéphale jusqu'aux colliculus.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 2,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Citée p. 103 et 127."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Posterior cerebral artery",
+     [
+      "Superior colliculus",
+      "Inferior colliculus"
+     ]
+    ],
+    "src": "S p.127",
+    "txt": "de la cérébrale postérieure à la lame tectale"
+   },
+   {
+    "t": "cote",
+    "avec": "Midbrain",
+    "k": "lat",
+    "min": 0.6,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "contourne le mésencéphale",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "Posterior cerebral artery",
+    "k": "inf",
+    "min": 0.5,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "parallèle à la cérébrale postérieure, plus près du tronc",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Brainstem"
+    ],
+    "src": "S p.103",
+    "txt": "à la surface"
+   }
+  ]
+ },
+ "Basilar artery": {
+  "fr": "Artère basilaire (tronc basilaire)",
+  "la": "Arteria basilaris",
+  "forme": "Tronc médian droit ou peu sinueux dans le sillon basilaire du pont, du sillon bulbo-pontique à la fosse interpédonculaire.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Vertebral artery",
+     "@Vertebral artery",
+     "Posterior cerebral artery",
+     "@Posterior cerebral artery"
+    ],
+    "d": 1,
+    "src": "S p.103",
+    "txt": "des deux vertébrales aux deux cérébrales postérieures"
+   },
+   {
+    "t": "cote",
+    "avec": "Pons",
+    "k": "ant",
+    "src": "S p.90",
+    "txt": "devant le pont, dans le sillon basilaire"
+   },
+   {
+    "t": "contact",
+    "avec": "Pons",
+    "d": 2.5,
+    "min": 0.3,
+    "src": "S p.102",
+    "txt": "dans le sillon basilaire"
+   },
+   {
+    "t": "cote",
+    "avec": "Basilar venous plexus",
+    "k": "post",
+    "min": 0.8,
+    "src": "S p.33",
+    "txt": "derrière le clivus et le plexus basilaire"
+   },
+   {
+    "t": "cote",
+    "avec": "Mamillary body",
+    "k": "inf",
+    "min": 0.8,
+    "src": "S p.90",
+    "txt": "se divise à hauteur des corps mamillaires"
+   },
+   {
+    "t": "cote",
+    "avec": "Abducens nerve (VI)",
+    "k": "med",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "entre les deux nerfs VI",
+    "averifier": true
+   },
+   {
+    "t": "taille",
+    "axe": "si",
+    "min": 22,
+    "max": 42,
+    "src": "A Reyes-Soto et al., Diagnostics 2024;14(5):534, résultats",
+    "txt": "longueur moyenne 30 mm (jusqu'à 42 mm)"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     2.7,
+     4.3
+    ],
+    "src": "A Reyes-Soto et al., Diagnostics 2024;14(5):534, résultats",
+    "txt": "calibre : 4,05 mm en bas, 3,4 à 3,5 mm au milieu ; 2,85 mm en IRM dans une autre série"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Brainstem"
+    ],
+    "src": "S p.90",
+    "txt": "hors du tronc cérébral"
+   }
+  ]
+ },
+ "Medial pontine branches of basilar artery": {
+  "fr": "Artères pontiques médiales",
+  "la": "Arteriae pontis mediales",
+  "forme": "Rameaux fins et transversaux, en peigne, nés du tronc basilaire.",
+  "dans": [
+   "Pons",
+   "groupe:Brainstem"
+  ],
+  "morceaux": [
+   2,
+   12
+  ],
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Basilar artery",
+     "Pons"
+    ],
+    "src": "S p.103",
+    "txt": "du tronc basilaire au pont"
+   },
+   {
+    "t": "contact",
+    "avec": "Pons",
+    "d": 2,
+    "min": 0.4,
+    "src": "S p.103",
+    "txt": "entrent dans le pont près du plan médian"
+   },
+   {
+    "t": "oeil",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "plus courtes et plus médiales que les artères pontiques latérales",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "Pons",
+    "k": "ant",
+    "min": 0.6,
+    "src": "S p.103",
+    "txt": "sur la face antérieure du pont"
+   }
+  ]
+ },
+ "Lateral pontine branches of basilar artery": {
+  "fr": "Artères pontiques latérales",
+  "la": "Arteriae pontis laterales",
+  "forme": "Rameaux fins et transversaux, en peigne, nés du tronc basilaire.",
+  "dans": [
+   "Pons",
+   "groupe:Brainstem"
+  ],
+  "morceaux": [
+   2,
+   12
+  ],
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Basilar artery",
+     "Pons"
+    ],
+    "src": "S p.103",
+    "txt": "du tronc basilaire au pont"
+   },
+   {
+    "t": "contact",
+    "avec": "Pons",
+    "d": 2,
+    "min": 0.4,
+    "src": "S p.103",
+    "txt": "contournent le pont vers le pédoncule moyen"
+   },
+   {
+    "t": "oeil",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "vont plus loin en dehors que les artères pontiques médiales",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "Pons",
+    "k": "ant",
+    "min": 0.6,
+    "src": "S p.103",
+    "txt": "sur la face antérieure du pont"
+   }
+  ]
+ },
+ "Vertebral artery": {
+  "fr": "Artère vertébrale",
+  "la": "Arteria vertebralis",
+  "forme": "Entre par le foramen magnum, monte devant le bulbe et rejoint l'autre au bord inférieur du pont.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Atlas (C1)",
+     "Basilar artery"
+    ],
+    "d": 1,
+    "src": "S p.103",
+    "txt": "de l'atlas au tronc basilaire"
+   },
+   {
+    "t": "cote",
+    "avec": "Medulla oblongata",
+    "k": "ant",
+    "min": 0.8,
+    "ou": {
+     "axe": "si",
+     "niv": "Medulla oblongata"
+    },
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "devant et à côté du bulbe",
+    "averifier": true
+   },
+   {
+    "t": "contact",
+    "avec": "Hypoglossal nerve (XII)",
+    "d": 3,
+    "ou": {
+     "axe": "si",
+     "niv": "Medulla oblongata"
+    },
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "contre les racines du nerf XII, qui passent derrière elle",
+    "averifier": true
+   },
+   {
+    "t": "contact",
+    "avec": "Basilar artery",
+    "d": 1,
+    "src": "A Akar et al., Neurol Res 1994;16:171-180 (résumé)",
+    "txt": "confluence à la hauteur du sillon bulbo-pontique, de 2 mm au-dessous à 7 mm au-dessus"
+   },
+   {
+    "t": "croise",
+    "vrai": false,
+    "src": "S p.103",
+    "txt": "chacune reste de son côté jusqu'à la jonction"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Brainstem",
+     "groupe:Cerebellum"
+    ],
+    "src": "S p.103",
+    "txt": "hors du bulbe"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     2.4,
+     4
+    ],
+    "src": "A Aoyama & Obara, World Neurosurg 2020;143:e535-e540 (résumé)",
+    "txt": "calibre : 3,2 ± 0,76 mm ; un côté est souvent dominant"
+   }
+  ]
+ },
+ "Superior cerebellar artery": {
+  "fr": "Artère cérébelleuse supérieure",
+  "la": "Arteria superior cerebelli",
+  "forme": "Naît juste sous la cérébrale postérieure, contourne le haut du pont sous la tente et s'étale sur la face supérieure du cervelet ; deux branches, médiale (vermis) et latérale.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Basilar artery",
+     [
+      "Culmen",
+      "Declive"
+     ],
+     [
+      "Anterior quadrangular lobule",
+      "Superior semilunar lobule"
+     ]
+    ],
+    "src": "S p.121",
+    "txt": "du tronc basilaire au vermis et à l'hémisphère cérébelleux"
+   },
+   {
+    "t": "cote",
+    "avec": "Oculomotor nerve (III)",
+    "k": "inf",
+    "min": 0.8,
+    "src": "S p.121",
+    "txt": "sous le nerf oculomoteur"
+   },
+   {
+    "t": "cote",
+    "avec": "Posterior cerebral artery",
+    "k": "inf",
+    "min": 0.8,
+    "src": "S p.121",
+    "txt": "sous la cérébrale postérieure"
+   },
+   {
+    "t": "cote",
+    "avec": "Trigeminal nerve (V)",
+    "k": "sup",
+    "min": 0.7,
+    "src": "A Rhoton, Cranial Anatomy and Surgical Approaches (Neurosurgery), page non relue",
+    "txt": "au-dessus du nerf trijumeau",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "Tentorium cerebelli",
+    "k": "inf",
+    "min": 0.9,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "sous la tente",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Culmen",
+     "Anterior quadrangular lobule",
+     "Superior semilunar lobule"
+    ],
+    "k": "sup",
+    "min": 0.7,
+    "src": "S p.103",
+    "txt": "sur la face supérieure du cervelet"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.103",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     1.1,
+     2
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "calibre : environ 1,4 mm à l'origine",
+    "averifier": true
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "diamètre",
+    "dits": [
+     "A Reyes-Soto 2024 : 4,2 mm en moyenne, plus gros que le tronc basilaire qui la porte : valeur jugée peu crédible",
+     "valeurs de 1,38 à 1,46 mm relevées dans la discussion du même article, à relire"
+    ],
+    "retenu": "environ 1,4 mm, à vérifier"
+   }
+  ]
+ },
+ "Anterior inferior cerebellar artery": {
+  "fr": "Artère cérébelleuse antéro-inférieure",
+  "la": "Arteria inferior anterior cerebelli",
+  "forme": "Naît du tiers inférieur du basilaire, croise l'angle ponto-cérébelleux avec les nerfs VII et VIII, contourne le flocculus.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Basilar artery",
+     "Flocculus"
+    ],
+    "d": 3,
+    "src": "S p.103",
+    "txt": "du tronc basilaire au flocculus"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Facial nerve (VII)",
+     "Vestibulocochlear nerve (VIII)"
+    ],
+    "d": 2,
+    "src": "S p.99",
+    "txt": "fait une boucle contre les nerfs VII et VIII"
+   },
+   {
+    "t": "cote",
+    "avec": "Trigeminal nerve (V)",
+    "k": "inf",
+    "min": 0.8,
+    "src": "A Rhoton, Cranial Anatomy and Surgical Approaches (Neurosurgery), page non relue",
+    "txt": "sous le nerf trijumeau",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "Middle cerebellar peduncle",
+    "k": "inf",
+    "min": 0.6,
+    "src": "S p.122",
+    "txt": "longe le pédoncule cérébelleux moyen"
+   },
+   {
+    "t": "cote",
+    "avec": "Superior cerebellar artery",
+    "k": "inf",
+    "min": 0.8,
+    "src": "S p.103",
+    "txt": "sous l'artère cérébelleuse supérieure"
+   },
+   {
+    "t": "contact",
+    "avec": "Middle cerebellar peduncle",
+    "d": 3,
+    "src": "S p.122",
+    "txt": "au contact du pédoncule cérébelleux moyen"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.103",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     0.7,
+     1.5
+    ],
+    "src": "A Reyes-Soto et al., Diagnostics 2024;14(5):534, résultats",
+    "txt": "calibre : 0,74 mm à droite, 1,02 à gauche ; jusqu'à 1,5 mm ailleurs"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "nom",
+    "dits": [
+     "S p.103 et 127 : « artère cérébelleuse moyenne »",
+     "Terminologia Anatomica : arteria inferior anterior cerebelli"
+    ],
+    "retenu": "artère cérébelleuse antéro-inférieure"
+   }
+  ]
+ },
+ "Posterior inferior cerebellar artery": {
+  "fr": "Artère cérébelleuse postéro-inférieure",
+  "la": "Arteria inferior posterior cerebelli",
+  "forme": "La plus sinueuse des cérébelleuses : contourne l'olive, passe entre les racines des nerfs mixtes, fait une boucle autour de l'amygdale puis s'étale sous le cervelet.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Vertebral artery",
+     "Tonsil of cerebellum"
+    ],
+    "src": "S p.103",
+    "txt": "de l'artère vertébrale à l'amygdale du cervelet"
+   },
+   {
+    "t": "cote",
+    "avec": "Olive",
+    "k": "lat",
+    "min": 0.6,
+    "src": "S p.122",
+    "txt": "contourne l'olive par dehors"
+   },
+   {
+    "t": "contact",
+    "avec": "Tonsil of cerebellum",
+    "d": 3,
+    "min": 0.15,
+    "src": "S p.103",
+    "txt": "boucle autour de l'amygdale"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Inferior semilunar lobule",
+     "Biventral lobule"
+    ],
+    "k": "inf",
+    "min": 0.6,
+    "src": "S p.122",
+    "txt": "sous l'hémisphère cérébelleux"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Glossopharyngeal nerve (IX)",
+     "Vagus nerve (X)",
+     "Accessory nerve (XI)"
+    ],
+    "d": 3,
+    "src": "A Rhoton, Cranial Anatomy and Surgical Approaches (Neurosurgery), page non relue",
+    "txt": "passe entre les racines des nerfs IX à XI",
+    "averifier": true
+   },
+   {
+    "t": "contact",
+    "avec": "Inferior cerebellar peduncle",
+    "d": 6,
+    "src": "S p.122",
+    "txt": "contourne le pédoncule cérébelleux inférieur"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.103",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     1,
+     2.2
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "calibre : 1 à 2 mm",
+    "averifier": true
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "nom",
+    "dits": [
+     "S p.103 : « artère cérébelleuse inférieure »",
+     "index : « Artère cérébelleuse inféropostérieure », ordre inhabituel en français"
+    ],
+    "retenu": "artère cérébelleuse postéro-inférieure"
+   }
+  ]
+ },
+ "Inferior choroidal artery": {
+  "fr": "Artère choroïdienne inférieure",
+  "la": "Ramus choroideus ventriculi quarti",
+  "forme": "Fin rameau de la cérébelleuse postéro-inférieure pour le plexus du V4.",
+  "dans": [
+   "Fourth ventricle"
+  ],
+  "morceaux": 1,
+  "absente": {
+   "interet": 2,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Troisième ligne de l'encadré p. 127. Avec elle, l'artère de la fossette latérale du bulbe (syndrome de Wallenberg)."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Posterior inferior cerebellar artery",
+     [
+      "Choroid plexus of fourth ventricle",
+      "Fourth ventricle"
+     ]
+    ],
+    "src": "S p.127",
+    "txt": "de la cérébelleuse postéro-inférieure au plexus du V4"
+   },
+   {
+    "t": "cote",
+    "avec": "Medulla oblongata",
+    "k": "post",
+    "min": 0.7,
+    "src": "S p.127",
+    "txt": "derrière le bulbe"
+   },
+   {
+    "t": "cote",
+    "avec": "Tonsil of cerebellum",
+    "k": "ant",
+    "min": 0.6,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "devant l'amygdale",
+    "averifier": true
+   }
+  ]
+ },
+ "Artery of lateral fossa of medulla": {
+  "fr": "Artère de la fossette latérale du bulbe",
+  "la": "Rami medullares laterales",
+  "forme": "Petits rameaux qui entrent dans la face latérale du bulbe, derrière l'olive.",
+  "dans": [
+   "Medulla oblongata",
+   "groupe:Brainstem"
+  ],
+  "morceaux": [
+   1,
+   4
+  ],
+  "absente": {
+   "interet": 3,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Le cours la relie au syndrome de Wallenberg (p. 127)."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Posterior inferior cerebellar artery",
+      "Vertebral artery"
+     ],
+     "Medulla oblongata"
+    ],
+    "src": "S p.127",
+    "txt": "de la cérébelleuse postéro-inférieure ou de la vertébrale au bulbe"
+   },
+   {
+    "t": "cote",
+    "avec": "Olive",
+    "k": "post",
+    "min": 0.7,
+    "src": "S p.127",
+    "txt": "derrière l'olive"
+   },
+   {
+    "t": "cote",
+    "avec": "Pons",
+    "k": "inf",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "sous le pont",
+    "averifier": true
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "trajet et territoire",
+    "dits": [
+     "S p.127 : « perfore le PCM »",
+     "S p.103 : « vascularise le paquet acoustico-facial » ; anatomie classique : territoire rétro-olivaire du bulbe"
+    ],
+    "retenu": "entre dans la fossette rétro-olivaire"
+   }
+  ]
+ },
+ "Labyrinthine artery": {
+  "fr": "Artère labyrinthique (auditive interne)",
+  "la": "Arteria labyrinthi",
+  "forme": "Fil très fin qui suit les nerfs VII et VIII jusqu'au fond du méat acoustique interne.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 3,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Fine, mais citée p. 98, 99, 103 et 122 ; à épaissir un peu pour l'écran."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Anterior inferior cerebellar artery",
+      "Basilar artery"
+     ],
+     "Vestibulocochlear nerve (VIII)"
+    ],
+    "src": "S p.103",
+    "txt": "de la cérébelleuse antéro-inférieure au nerf VIII"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Facial nerve (VII)",
+     "Vestibulocochlear nerve (VIII)"
+    ],
+    "d": 1,
+    "min": 0.6,
+    "src": "S p.99",
+    "txt": "dans le méat acoustique interne avec les nerfs VII et VIII"
+   },
+   {
+    "t": "cote",
+    "avec": "Pons",
+    "k": "lat",
+    "src": "S p.98",
+    "txt": "se dirige en dehors vers le rocher"
+   },
+   {
+    "t": "taille",
+    "axe": "grand",
+    "min": 7,
+    "max": 24,
+    "src": "A étude anatomique de l'artère labyrinthique (extrait)",
+    "txt": "longueur 13,6 mm (7 à 24)",
+    "averifier": true
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     0.15,
+     0.3
+    ],
+    "src": "A étude anatomique de l'artère labyrinthique (extrait)",
+    "txt": "calibre : 0,20 ± 0,05 mm ; née de la cérébelleuse antéro-inférieure dans 90 % des cas",
+    "averifier": true
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "territoire",
+    "dits": [
+     "S p.122 : « oreille moyenne »",
+     "S p.99 : oreille interne"
+    ],
+    "retenu": "oreille interne"
+   }
+  ]
+ },
+ "Anterior spinal artery": {
+  "fr": "Artère spinale antérieure",
+  "la": "Arteria spinalis anterior",
+  "forme": "Deux racines nées des vertébrales, réunies en Y, puis un tronc médian unique dans la fissure médiane antérieure, jusqu'au cône médullaire.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Vertebral artery",
+     "White matter of spinal cord"
+    ],
+    "src": "A Akar et al., Neurol Res 1994;16:171-180 (résumé)",
+    "txt": "naît de la vertébrale 6,5 mm (droite) et 8,5 mm (gauche) avant la jonction"
+   },
+   {
+    "t": "cote",
+    "avec": "Medulla oblongata",
+    "k": "ant",
+    "min": 0.8,
+    "ou": {
+     "axe": "si",
+     "niv": "Medulla oblongata"
+    },
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "devant le bulbe",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "White matter of spinal cord",
+    "k": "ant",
+    "min": 0.9,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "devant la moelle",
+    "averifier": true
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Vertebra L1"
+    ],
+    "d": 20,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "descend jusqu'au cône médullaire",
+    "averifier": true
+   },
+   {
+    "t": "taille",
+    "axe": "si",
+    "min": 380,
+    "max": 520,
+    "src": "A longueur de la moelle, 42 à 45 cm",
+    "txt": "sur toute la hauteur de la moelle",
+    "averifier": true
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     0.2,
+     1.2
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "calibre : 0,2 à 1 mm",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Brainstem",
+     "groupe:Spinal cord"
+    ],
+    "max": 0.05,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "à la surface",
+    "averifier": true
+   }
+  ]
+ },
+ "Posterior spinal artery": {
+  "fr": "Artère spinale postérieure",
+  "la": "Arteria spinalis posterior",
+  "forme": "Fin tronc pair, souvent en réseau, dans le sillon postéro-latéral de la moelle.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 3,
+   "difficulte": 1,
+   "cours": false,
+   "note": "Pendant de la spinale antérieure : syndromes vasculaires de la moelle."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Posterior inferior cerebellar artery",
+      "Vertebral artery"
+     ],
+     "White matter of spinal cord"
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "de la cérébelleuse postéro-inférieure ou de la vertébrale à la moelle",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "White matter of spinal cord",
+    "k": "post",
+    "min": 0.8,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "derrière la moelle, près des racines postérieures",
+    "averifier": true
+   },
+   {
+    "t": "croise",
+    "vrai": false,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "une de chaque côté",
+    "averifier": true
+   },
+   {
+    "t": "taille",
+    "axe": "si",
+    "min": 380,
+    "max": 520,
+    "src": "A longueur de la moelle, 42 à 45 cm",
+    "txt": "sur toute la hauteur de la moelle",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Spinal cord"
+    ],
+    "max": 0.05,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "à la surface",
+    "averifier": true
+   }
+  ]
+ },
+ "Superior hypophysial arteries": {
+  "fr": "Artères hypophysaires (supérieures, moyenne, inférieures)",
+  "la": "Arteriae hypophysiales",
+  "forme": "Rameaux très fins de la carotide vers la tige pituitaire (supérieures) et la neurohypophyse (inférieures).",
+  "dans": [
+   "Neurohypophysis",
+   "Adenohypophysis"
+  ],
+  "morceaux": [
+   2,
+   8
+  ],
+  "absente": {
+   "interet": 2,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Décrites p. 35 à 37."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Internal carotid artery",
+     [
+      "Neurohypophysis",
+      "Adenohypophysis"
+     ]
+    ],
+    "src": "S p.35",
+    "txt": "de la carotide interne à l'hypophyse"
+   },
+   {
+    "t": "cote",
+    "avec": "Internal carotid artery",
+    "k": "med",
+    "min": 0.7,
+    "src": "S p.35",
+    "txt": "vont en dedans"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.35",
+    "txt": "deux inférieures, une moyenne, trois supérieures selon le cours"
+   }
+  ]
+ },
+ "Superior cerebral veins": {
+  "fr": "Veines cérébrales supérieures (veines ponts)",
+  "la": "Venae superiores cerebri",
+  "forme": "Dix à quinze veines par côté, qui montent sur la face latérale et entrent obliquement dans le sinus sagittal supérieur, à contre-courant (« bec de flûte »).",
+  "dans": [],
+  "morceaux": [
+   6,
+   15
+  ],
+  "absente": {
+   "interet": 3,
+   "difficulte": 2,
+   "cours": true,
+   "note": "Décrites p. 22, 25 et 95. Cinq à six troncs bien choisis par côté suffisent, dont la veine rolandique."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Superior sagittal sinus",
+     [
+      "Superior frontal gyrus",
+      "Precentral gyrus",
+      "Postcentral gyrus"
+     ]
+    ],
+    "src": "S p.95",
+    "txt": "du cortex au sinus sagittal supérieur"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Superior frontal gyrus",
+     "Middle frontal gyrus",
+     "Precentral gyrus",
+     "Postcentral gyrus",
+     "Superior parietal lobule"
+    ],
+    "d": 3,
+    "min": 0.5,
+    "src": "S p.95",
+    "txt": "à la surface des gyrus"
+   },
+   {
+    "t": "cote",
+    "avec": "Superior sagittal sinus",
+    "k": "lat",
+    "src": "S p.95",
+    "txt": "abordent le sinus par le côté"
+   },
+   {
+    "t": "croise",
+    "vrai": false,
+    "src": "S p.95",
+    "txt": "chaque hémisphère a les siennes"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.22",
+    "txt": "dernier segment libre dans l'espace subdural : rupture et hématome sous-dural"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.95",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ]
+ },
+ "Superficial middle cerebral vein": {
+  "fr": "Veine cérébrale moyenne superficielle (sylvienne)",
+  "la": "Vena media superficialis cerebri",
+  "forme": "Suit le sillon latéral d'arrière en avant, à la surface, puis plonge sous la petite aile du sphénoïde.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 3,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Centre du réseau veineux superficiel ; à faire avec Trolard et Labbé."
+  },
+  "regles": [
+   {
+    "t": "contact",
+    "avec": [
+     "Lat_Fis-post",
+     "Superior temporal gyrus (Lateral part)",
+     "Opercular part of inferior frontal gyrus",
+     "Insula (Subcentral gyrus and ant. and post. sulci*)"
+    ],
+    "d": 3,
+    "min": 0.5,
+    "src": "S p.96",
+    "txt": "dans le sillon latéral, à la surface"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Insular branches of middle cerebral artery (M2-segment)",
+     "Insular branches of middle cerebral artery (M2)",
+     "Middle cerebral artery (M3 segment)",
+     "Middle cerebral artery (M3-segment)",
+     "Insular lobe"
+    ],
+    "k": "lat",
+    "min": 0.8,
+    "src": "S p.96",
+    "txt": "superficielle à l'artère cérébrale moyenne et à l'insula"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Cavernous sinus",
+      "Sphenoparietal sinus"
+     ]
+    ],
+    "src": "S p.96",
+    "txt": "se jette dans le sinus caverneux ou le sinus sphéno-pariétal",
+    "averifier": true
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Superior anastomotic vein",
+     "Inferior anastomotic vein"
+    ],
+    "src": "S p.96",
+    "txt": "reliée aux veines de Trolard et de Labbé"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.95",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "abouchement",
+    "dits": [
+     "A Oka : rejoint le sinus sphéno-pariétal ou le caverneux",
+     "A San Millán Ruíz et al., AJNR 2004;25:112 (résumé) : jamais reliée au sinus sphéno-pariétal, qui passe à part"
+    ],
+    "retenu": "sinus caverneux ou sphéno-pariétal, à trancher"
+   },
+   {
+    "sujet": "superficielle ou profonde",
+    "dits": [
+     "S p.96 : la « veine cérébrale moyenne » profonde suit l'artère et rejoint la veine basale",
+     "S p.96 : la « veine sylvienne » reçoit Trolard et Labbé en surface"
+    ],
+    "retenu": "deux veines distinctes"
+   }
+  ]
+ },
+ "Superior anastomotic vein": {
+  "fr": "Veine anastomotique supérieure (de Trolard)",
+  "la": "Vena anastomotica superior",
+  "forme": "Grosse veine de la face latérale, qui unit la veine sylvienne au sinus sagittal supérieur, près du sillon postcentral.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 3,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Décrite p. 95 et 96."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Superior sagittal sinus",
+     "Superficial middle cerebral vein"
+    ],
+    "src": "S p.95",
+    "txt": "du sinus sagittal supérieur à la veine sylvienne"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Postcentral gyrus",
+     "Precentral gyrus",
+     "Supramarginal gyrus",
+     "Superior parietal lobule"
+    ],
+    "d": 3,
+    "min": 0.5,
+    "src": "S p.96",
+    "txt": "sur le gyrus postcentral"
+   },
+   {
+    "t": "cote",
+    "avec": "Superficial middle cerebral vein",
+    "k": "sup",
+    "min": 0.8,
+    "src": "S p.95",
+    "txt": "monte au-dessus du sillon latéral"
+   },
+   {
+    "t": "oeil",
+    "src": "A Radiopaedia, article « Vein of Trolard » (extrait)",
+    "txt": "souvent plus petite que la veine de Labbé ou que la sylvienne ; diamètre non trouvé",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.95",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ]
+ },
+ "Inferior anastomotic vein": {
+  "fr": "Veine anastomotique inférieure (de Labbé)",
+  "la": "Vena anastomotica inferior",
+  "forme": "Descend en arrière sur la face latérale du lobe temporal, de la veine sylvienne au sinus transverse.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 3,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Décrite p. 95 et 96. Diamètre non trouvé dans les sources lues."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Transverse sinus",
+     "Superficial middle cerebral vein"
+    ],
+    "src": "S p.95",
+    "txt": "de la veine sylvienne au sinus transverse"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Superior temporal gyrus (Lateral part)",
+     "Middle temporal gyrus",
+     "Inferior temporal gyrus"
+    ],
+    "d": 3,
+    "min": 0.6,
+    "src": "S p.96",
+    "txt": "sur le lobe temporal"
+   },
+   {
+    "t": "cote",
+    "avec": "Superficial middle cerebral vein",
+    "k": "inf",
+    "min": 0.8,
+    "src": "S p.95",
+    "txt": "descend sous le sillon latéral"
+   },
+   {
+    "t": "cote",
+    "avec": "Tentorium cerebelli",
+    "k": "sup",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "au-dessus de la tente",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.95",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ]
+ },
+ "Inferior cerebral veins": {
+  "fr": "Veines cérébrales inférieures",
+  "la": "Venae inferiores cerebri",
+  "forme": "Petites veines de la face inférieure des lobes temporal et occipital vers les sinus de la base.",
+  "dans": [],
+  "morceaux": [
+   2,
+   8
+  ],
+  "absente": {
+   "interet": 1,
+   "difficulte": 1,
+   "cours": false,
+   "note": "Après les autres."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Transverse sinus",
+      "Superior petrosal sinus"
+     ],
+     [
+      "Inferior temporal gyrus",
+      "Lateral occipitotemporal gyrus"
+     ]
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "du lobe temporal aux sinus transverse et pétreux supérieur",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "Tentorium cerebelli",
+    "k": "sup",
+    "min": 0.8,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "au-dessus de la tente",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.95",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ]
+ },
+ "Deep middle cerebral vein": {
+  "fr": "Veine cérébrale moyenne profonde",
+  "la": "Vena media profunda cerebri",
+  "forme": "Court sur l'insula avec l'artère cérébrale moyenne, puis en dedans jusqu'à l'espace perforé antérieur.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 2,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Racine de la veine basale (p. 96)."
+  },
+  "regles": [
+   {
+    "t": "contact",
+    "avec": "Insular lobe",
+    "d": 4,
+    "min": 0.3,
+    "src": "S p.96",
+    "txt": "sur l'insula, au fond du sillon latéral"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Basal vein",
+     "Insular lobe"
+    ],
+    "src": "S p.96",
+    "txt": "de l'insula à la veine basale"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Middle cerebral artery (M1-segment)",
+     "Insular branches of middle cerebral artery (M2-segment)",
+     "Insular branches of middle cerebral artery (M2)"
+    ],
+    "d": 4,
+    "src": "S p.96",
+    "txt": "accompagne l'artère cérébrale moyenne"
+   },
+   {
+    "t": "cote",
+    "avec": "Superficial middle cerebral vein",
+    "k": "med",
+    "min": 0.8,
+    "src": "S p.96",
+    "txt": "profonde à la veine superficielle"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.95",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ]
+ },
+ "Anterior cerebral vein": {
+  "fr": "Veine cérébrale antérieure",
+  "la": "Vena anterior cerebri",
+  "forme": "Accompagne l'artère cérébrale antérieure dans la fissure longitudinale et au-dessus du chiasma.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 2,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Forme avec la communicante antérieure le « polygone veineux » du cours."
+  },
+  "regles": [
+   {
+    "t": "contact",
+    "avec": [
+     "Anterior cerebral artery",
+     "Pericallosal artery"
+    ],
+    "d": 4,
+    "src": "S p.96",
+    "txt": "accompagne l'artère cérébrale antérieure"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Basal vein"
+    ],
+    "src": "S p.96",
+    "txt": "forme la veine basale avec la veine cérébrale moyenne profonde"
+   },
+   {
+    "t": "cote",
+    "avec": "Optic chiasm",
+    "k": "sup",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "au-dessus du chiasma",
+    "averifier": true
+   },
+   {
+    "t": "croise",
+    "vrai": false,
+    "src": "S p.96",
+    "txt": "une de chaque côté, unies par la veine communicante antérieure"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.95",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ]
+ },
+ "Anterior communicating vein": {
+  "fr": "Veine communicante antérieure",
+  "la": "Vena communicans anterior",
+  "forme": "Court pont veineux au-dessus du chiasma.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 1,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Citée p. 96 dans le polygone veineux (de Trolard)."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Anterior cerebral vein",
+     "@Anterior cerebral vein"
+    ],
+    "d": 1,
+    "src": "S p.96",
+    "txt": "unit les deux veines cérébrales antérieures"
+   },
+   {
+    "t": "croise",
+    "vrai": true,
+    "src": "S p.96",
+    "txt": "croise la ligne médiane"
+   },
+   {
+    "t": "cote",
+    "avec": "Optic chiasm",
+    "k": "sup",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "au-dessus du chiasma",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.95",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ]
+ },
+ "Peduncular veins": {
+  "fr": "Veines pédonculaires",
+  "la": "Venae pedunculares",
+  "forme": "Petites veines devant les pédoncules cérébraux, dont une anastomose transversale.",
+  "dans": [],
+  "morceaux": [
+   1,
+   4
+  ],
+  "absente": {
+   "interet": 1,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Ferme en arrière le polygone veineux (p. 96)."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Basal vein",
+     "Base of peduncle"
+    ],
+    "d": 3,
+    "src": "S p.96",
+    "txt": "du pédoncule cérébral à la veine basale"
+   },
+   {
+    "t": "cote",
+    "avec": "Midbrain",
+    "k": "ant",
+    "min": 0.7,
+    "src": "S p.96",
+    "txt": "devant le mésencéphale"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.95",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ]
+ },
+ "Thalamostriate vein": {
+  "fr": "Veine thalamo-striée supérieure",
+  "la": "Vena thalamostriata superior",
+  "forme": "Court dans le sillon entre thalamus et noyau caudé, d'arrière en avant, puis se recourbe au foramen de Monro.",
+  "dans": [
+   "Lateral ventricle",
+   "Stria terminalis",
+   "Caudate nucleus",
+   "Thalamus"
+  ],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "entre",
+    "avec": [
+     "Thalamus",
+     "Caudate nucleus"
+    ],
+    "d": 6,
+    "min": 0.5,
+    "src": "S p.62",
+    "txt": "dans le sillon thalamo-strié, entre thalamus et noyau caudé"
+   },
+   {
+    "t": "cote",
+    "avec": "Caudate nucleus",
+    "k": "med",
+    "min": 0.7,
+    "src": "S p.62",
+    "txt": "en dedans du noyau caudé"
+   },
+   {
+    "t": "cote",
+    "avec": "Thalamus",
+    "k": "sup",
+    "min": 0.7,
+    "src": "S p.63",
+    "txt": "au bord supérieur et latéral du thalamus"
+   },
+   {
+    "t": "contact",
+    "avec": "Stria terminalis",
+    "d": 3,
+    "min": 0.3,
+    "src": "S p.63",
+    "txt": "sous la lame affixe, avec la strie terminale"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Internal cerebral vein",
+     "Caudate nucleus"
+    ],
+    "d": 1,
+    "src": "S p.62",
+    "txt": "finit dans la veine cérébrale interne, au foramen de Monro"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     1,
+     2.5
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "calibre : 1 à 2,5 mm",
+    "averifier": true
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "sens",
+    "dits": [
+     "S p.62 : se recourbe devant le thalamus",
+     "aucune contradiction ; à garder pour une animation"
+    ],
+    "retenu": "le sang va d'arrière en avant"
+   }
+  ]
+ },
+ "Superior choroid vein": {
+  "fr": "Veine choroïdienne supérieure",
+  "la": "Vena choroidea superior",
+  "forme": "Fin trajet sinueux le long du plexus choroïde du ventricule latéral, jusqu'au foramen de Monro.",
+  "dans": [
+   "Lateral ventricle",
+   "Third ventricle",
+   "Choroid plexus"
+  ],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "contact",
+    "avec": "Choroid plexus",
+    "d": 2,
+    "min": 0.5,
+    "src": "S p.62",
+    "txt": "dans le sillon choroïdien, contre le plexus"
+   },
+   {
+    "t": "cote",
+    "avec": "Thalamostriate vein",
+    "k": "med",
+    "min": 0.7,
+    "src": "S p.63",
+    "txt": "en dedans de la veine thalamo-striée"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Internal cerebral vein",
+     "Choroid plexus"
+    ],
+    "d": 1,
+    "src": "S p.120",
+    "txt": "rejoint la veine cérébrale interne au foramen de Monro"
+   }
+  ]
+ },
+ "Anterior vein of septum pellucidum": {
+  "fr": "Veine antérieure du septum pellucidum",
+  "la": "Vena anterior septi pellucidi",
+  "forme": "Veine fine contre le septum, dans la corne frontale, qui va en arrière jusqu'au foramen de Monro.",
+  "dans": [
+   "Lateral ventricle",
+   "Septum pellucidum"
+  ],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "contact",
+    "avec": "Septum pellucidum",
+    "d": 2,
+    "min": 0.5,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "contre le septum pellucidum",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "Lateral ventricle",
+    "k": "med",
+    "min": 0.6,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "dans la paroi médiale de la corne frontale",
+    "averifier": true
+   },
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Internal cerebral vein",
+      "Thalamostriate vein"
+     ]
+    ],
+    "d": 1,
+    "src": "S p.120",
+    "txt": "rejoint la confluence du foramen de Monro"
+   },
+   {
+    "t": "cote",
+    "avec": "Fornix",
+    "k": "sup",
+    "min": 0.6,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "au-dessus de la colonne du fornix",
+    "averifier": true
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "quatrième affluent de la confluence",
+    "dits": [
+     "S p.62 : « veine inférieure du corps calleux »",
+     "S p.120 : veine septale et veine calleuse inférieure"
+    ],
+    "retenu": "veine septale ; la veine du corps calleux en plus"
+   }
+  ]
+ },
+ "Internal cerebral vein": {
+  "fr": "Veine cérébrale interne",
+  "la": "Vena interna cerebri",
+  "forme": "Veine paire, presque droite, dans le toit du V3, du foramen de Monro au splénium ; les deux sont parallèles, à quelques millimètres du plan médian.",
+  "dans": [
+   "Third ventricle"
+  ],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Thalamostriate vein",
+     "Superior choroid vein",
+     "Great cerebral vein"
+    ],
+    "d": 1,
+    "src": "S p.120",
+    "txt": "de la confluence de Monro à la grande veine cérébrale"
+   },
+   {
+    "t": "cote",
+    "avec": "Third ventricle",
+    "k": "sup",
+    "src": "S p.63",
+    "txt": "dans le toit du troisième ventricule"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Fornix",
+     "Corpus callosum"
+    ],
+    "k": "inf",
+    "src": "S p.66",
+    "txt": "sous le fornix et le corps calleux"
+   },
+   {
+    "t": "cote",
+    "avec": "Thalamus",
+    "k": "med",
+    "min": 0.8,
+    "src": "S p.63",
+    "txt": "en dedans des thalamus"
+   },
+   {
+    "t": "cote",
+    "avec": "Pineal gland",
+    "k": "sup",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "au-dessus de l'épiphyse",
+    "averifier": true
+   },
+   {
+    "t": "croise",
+    "vrai": false,
+    "src": "S p.120",
+    "txt": "deux veines, réunies seulement sous le splénium"
+   },
+   {
+    "t": "taille",
+    "axe": "ap",
+    "min": 27,
+    "max": 48,
+    "src": "A Hou et al., Int J Med Sci 2021;18(7):1699-1710, tableau 1",
+    "txt": "longueur 36,9 ± 3,7 mm (28,5 à 47,9)"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     1.1,
+     2.5
+    ],
+    "src": "A Hou et al., Int J Med Sci 2021;18(7):1699-1710, tableau 1",
+    "txt": "calibre : 1,49 ± 0,39 mm au début, 2,05 ± 0,47 à la fin"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "nom",
+    "dits": [
+     "S p.95 : « veine cérébrale interne ou veine de Galien »",
+     "S p.120 : les deux veines cérébrales internes s'unissent pour former la veine de Galien"
+    ],
+    "retenu": "deux veines différentes"
+   }
+  ]
+ },
+ "Basal vein": {
+  "fr": "Veine basale (de Rosenthal)",
+  "la": "Vena basalis",
+  "forme": "Naît sous l'espace perforé antérieur, contre l'uncus, contourne le mésencéphale au-dessus de la cérébrale postérieure et rejoint la grande veine.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Great cerebral vein"
+    ],
+    "d": 1,
+    "src": "S p.96",
+    "txt": "se jette dans la grande veine cérébrale"
+   },
+   {
+    "t": "cote",
+    "avec": "Midbrain",
+    "k": "lat",
+    "min": 0.7,
+    "src": "S p.96",
+    "txt": "contourne la face latérale du mésencéphale"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Uncus",
+     "Medial occipitotemporal gyrus (Parahippocampal*)",
+     "Hippocampus"
+    ],
+    "k": "med",
+    "min": 0.7,
+    "src": "S p.96",
+    "txt": "en dedans de l'uncus et du gyrus parahippocampal"
+   },
+   {
+    "t": "cote",
+    "avec": "Posterior cerebral artery",
+    "k": "sup",
+    "min": 0.6,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "au-dessus de l'artère cérébrale postérieure",
+    "averifier": true
+   },
+   {
+    "t": "contact",
+    "avec": "Posterior cerebral artery",
+    "d": 6,
+    "src": "S p.96",
+    "txt": "avec l'artère cérébrale postérieure dans la fissure transverse"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Optic tract",
+     "Thalamus"
+    ],
+    "k": "inf",
+    "min": 0.7,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "sous la bandelette optique et le thalamus",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Brainstem",
+     "groupe:Cerebrum"
+    ],
+    "src": "S p.96",
+    "txt": "dans la citerne, hors du parenchyme"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     0.8,
+     2.5
+    ],
+    "src": "A Hou et al., Int J Med Sci 2021;18(7):1699-1710, tableau 1",
+    "txt": "calibre : 1,65 ± 0,61 mm à la fin (0,5 à 4,3)"
+   }
+  ]
+ },
+ "Great cerebral vein": {
+  "fr": "Grande veine cérébrale (de Galien)",
+  "la": "Vena magna cerebri",
+  "forme": "Tronc médian court et large, concave en haut, qui contourne le splénium et entre dans le sinus droit.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Internal cerebral vein",
+     "@Internal cerebral vein",
+     "Basal vein",
+     "@Basal vein",
+     "Straight sinus"
+    ],
+    "src": "S p.120",
+    "txt": "reçoit les veines cérébrales internes et basales, se jette dans le sinus droit"
+   },
+   {
+    "t": "cote",
+    "avec": "Pineal gland",
+    "k": "post",
+    "min": 0.7,
+    "src": "S p.62",
+    "txt": "derrière l'épiphyse"
+   },
+   {
+    "t": "cote",
+    "avec": "Corpus callosum",
+    "k": "inf",
+    "min": 0.6,
+    "src": "S p.96",
+    "txt": "sous puis derrière le splénium"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Superior colliculus",
+     "Inferior colliculus",
+     "Culmen"
+    ],
+    "k": "sup",
+    "src": "S p.96",
+    "txt": "au-dessus de la lame tectale"
+   },
+   {
+    "t": "taille",
+    "axe": "grand",
+    "min": 4,
+    "max": 20,
+    "src": "A Hou et al., Int J Med Sci 2021;18(7):1699-1710, tableau 1",
+    "txt": "longueur 9,3 ± 4,8 mm (1,5 à 41,8)"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     1.9,
+     5.3
+    ],
+    "src": "A Hou et al., Int J Med Sci 2021;18(7):1699-1710, tableau 1",
+    "txt": "calibre : largeur 2,9 ± 1,1 mm, hauteur 3,75 ± 1,6 mm"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.120",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ]
+ },
+ "Posterior vein of corpus callosum": {
+  "fr": "Veine postérieure du corps calleux (calleuse inférieure)",
+  "la": "Vena posterior corporis callosi",
+  "forme": "Petite veine contre le splénium.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 1,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Citée p. 62 et 120."
+  },
+  "regles": [
+   {
+    "t": "contact",
+    "avec": "Corpus callosum",
+    "d": 2,
+    "min": 0.5,
+    "src": "S p.120",
+    "txt": "contre le corps calleux"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Great cerebral vein",
+      "Internal cerebral vein"
+     ]
+    ],
+    "d": 1,
+    "src": "S p.120",
+    "txt": "rejoint la veine cérébrale interne ou la grande veine"
+   }
+  ]
+ },
+ "Superior vein of vermis": {
+  "fr": "Veine supérieure du vermis",
+  "la": "Vena superior vermis",
+  "forme": "Médiane, sur le vermis supérieur, vers la grande veine cérébrale.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 2,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Citée p. 120."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Great cerebral vein",
+      "Straight sinus"
+     ],
+     [
+      "Culmen",
+      "Declive"
+     ]
+    ],
+    "d": 2,
+    "src": "S p.120",
+    "txt": "du vermis supérieur à la grande veine cérébrale"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Culmen",
+     "Declive"
+    ],
+    "k": "sup",
+    "min": 0.7,
+    "src": "S p.120",
+    "txt": "sur le vermis supérieur"
+   },
+   {
+    "t": "cote",
+    "avec": "Tentorium cerebelli",
+    "k": "inf",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "sous la tente",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.120",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ]
+ },
+ "Inferior vein of vermis": {
+  "fr": "Veine inférieure du vermis",
+  "la": "Vena inferior vermis",
+  "forme": "Remonte derrière le vermis inférieur vers le sinus droit ou le confluent.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 2,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Citée p. 120."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Straight sinus",
+      "Transverse sinus"
+     ],
+     [
+      "Pyramis of vermis",
+      "Uvula of vermis",
+      "Tuber of vermis"
+     ]
+    ],
+    "d": 2,
+    "src": "S p.120",
+    "txt": "du vermis inférieur au sinus droit"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Pyramis of vermis",
+     "Tuber of vermis"
+    ],
+    "k": "post",
+    "min": 0.7,
+    "src": "S p.120",
+    "txt": "derrière le vermis inférieur"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.120",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   }
+  ]
+ },
+ "Petrosal vein": {
+  "fr": "Veine pétreuse supérieure (de Dandy)",
+  "la": "Vena petrosa",
+  "forme": "Tronc court et gros de l'angle ponto-cérébelleux, qui monte vers le sinus pétreux supérieur près du nerf V.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 3,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Repère de l'angle ponto-cérébelleux, décrit p. 98."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Superior petrosal sinus",
+     [
+      "Pons",
+      "Middle cerebellar peduncle",
+      "Flocculus"
+     ]
+    ],
+    "d": 3,
+    "src": "S p.98",
+    "txt": "de l'angle ponto-cérébelleux au sinus pétreux supérieur"
+   },
+   {
+    "t": "cote",
+    "avec": "Superior petrosal sinus",
+    "k": "inf",
+    "src": "S p.98",
+    "txt": "sous le sinus pétreux supérieur"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Facial nerve (VII)",
+     "Vestibulocochlear nerve (VIII)"
+    ],
+    "k": "sup",
+    "min": 0.8,
+    "src": "S p.98",
+    "txt": "au-dessus du paquet acoustico-facial"
+   },
+   {
+    "t": "contact",
+    "avec": "Trigeminal nerve (V)",
+    "d": 8,
+    "src": "S p.98",
+    "txt": "sépare le nerf V du paquet VII-VIII"
+   },
+   {
+    "t": "cote",
+    "avec": "Pons",
+    "k": "lat",
+    "src": "S p.98",
+    "txt": "en dehors du pont"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.98",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     1,
+     3
+    ],
+    "src": "A Bender et al., AJNR 2018;39:2249-2255 (résumé)",
+    "txt": "calibre : peu de veines dépassent 2 mm sans anastomose ; moyenne non donnée",
+    "averifier": true
+   }
+  ]
+ },
+ "Superior and inferior veins of cerebellar hemisphere": {
+  "fr": "Veines des hémisphères cérébelleux (supérieures et inférieures)",
+  "la": "Venae superiores et inferiores cerebelli",
+  "forme": "Quelques veines radiaires sur les deux faces du cervelet, vers les sinus voisins.",
+  "dans": [],
+  "morceaux": [
+   2,
+   10
+  ],
+  "absente": {
+   "interet": 1,
+   "difficulte": 1,
+   "cours": false,
+   "note": "Pour l'aspect ; après les veines nommées."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Transverse sinus",
+      "Straight sinus",
+      "Superior petrosal sinus"
+     ],
+     [
+      "Superior semilunar lobule",
+      "Inferior semilunar lobule"
+     ]
+    ],
+    "d": 2,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "des hémisphères cérébelleux aux sinus transverse, droit et pétreux",
+    "averifier": true
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "groupe:Cerebellum"
+    ],
+    "d": 3,
+    "min": 0.6,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "à la surface du cervelet",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "court à la surface, dans les sillons, sans entrer dans le parenchyme",
+    "averifier": true
+   }
+  ]
+ },
+ "Superior sagittal sinus": {
+  "fr": "Sinus sagittal supérieur",
+  "la": "Sinus sagittalis superior",
+  "forme": "Triangulaire en coupe, base contre la voûte ; s'élargit du foramen caecum au confluent des sinus, avec des lacunes latérales.",
+  "dans": [
+   "Falx cerebri"
+  ],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "contact",
+    "avec": [
+     "Frontal bone",
+     "Parietal bone",
+     "Occipital bone"
+    ],
+    "d": 2.5,
+    "min": 0.2,
+    "src": "S p.95",
+    "txt": "contre la face interne de la voûte"
+   },
+   {
+    "t": "cote",
+    "avec": "Falx cerebri",
+    "k": "sup",
+    "min": 0.9,
+    "ou": {
+     "axe": "si",
+     "soi": [
+      0.75,
+      1
+     ]
+    },
+    "src": "S p.18",
+    "txt": "dans le bord attaché de la faux"
+   },
+   {
+    "t": "contact",
+    "avec": "Falx cerebri",
+    "d": 1.5,
+    "min": 0.3,
+    "src": "S p.18",
+    "txt": "continu avec la faux"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Transverse sinus"
+    ],
+    "d": 1,
+    "src": "S p.95",
+    "txt": "se jette dans le sinus transverse, le plus souvent le droit"
+   },
+   {
+    "t": "contact",
+    "avec": "Ethmoid bone",
+    "d": 15,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "commence près de la crista galli",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "Frontal bone",
+     "Parietal bone",
+     "Occipital bone",
+     "Temporal bone",
+     "Sphenoid bone"
+    ],
+    "src": "S p.18",
+    "txt": "pas dans l'os"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     4,
+     9
+    ],
+    "src": "A Paudel et al., J Nepal Med Assoc 2024;62(279):720-724, tableau 1",
+    "txt": "calibre : 6,4 ± 1 mm"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.18",
+    "txt": "dans la dure-mère, hors du cerveau"
+   }
+  ]
+ },
+ "Inferior sagittal sinus": {
+  "fr": "Sinus sagittal inférieur",
+  "la": "Sinus sagittalis inferior",
+  "forme": "Fin tube dans le bord libre de la faux, au-dessus du corps calleux.",
+  "dans": [
+   "Falx cerebri"
+  ],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Corpus callosum",
+    "k": "sup",
+    "src": "S p.97",
+    "txt": "au-dessus du corps calleux"
+   },
+   {
+    "t": "contact",
+    "avec": "Falx cerebri",
+    "d": 1.5,
+    "min": 0.7,
+    "src": "S p.18",
+    "txt": "dans le bord libre de la faux"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Straight sinus"
+    ],
+    "d": 1,
+    "src": "S p.95",
+    "txt": "se jette dans le sinus droit"
+   },
+   {
+    "t": "cote",
+    "avec": "Superior sagittal sinus",
+    "k": "inf",
+    "src": "S p.18",
+    "txt": "sous le sinus sagittal supérieur"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.18",
+    "txt": "dans la dure-mère, hors du cerveau"
+   }
+  ]
+ },
+ "Straight sinus": {
+  "fr": "Sinus droit",
+  "la": "Sinus rectus",
+  "forme": "Tube médian oblique en bas et en arrière, triangulaire en coupe, à la jonction de la faux et de la tente.",
+  "dans": [
+   "Falx cerebri",
+   "Tentorium cerebelli"
+  ],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Inferior sagittal sinus",
+     "Great cerebral vein",
+     "Transverse sinus"
+    ],
+    "d": 1,
+    "src": "S p.95",
+    "txt": "du sinus sagittal inférieur et de la grande veine au confluent des sinus"
+   },
+   {
+    "t": "contact",
+    "avec": "Tentorium cerebelli",
+    "d": 2,
+    "min": 0.3,
+    "src": "S p.118",
+    "txt": "à la jonction de la faux et de la tente"
+   },
+   {
+    "t": "contact",
+    "avec": "Falx cerebri",
+    "d": 2,
+    "src": "S p.118",
+    "txt": "à la base de la faux"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Declive",
+     "Folium of vermis",
+     "Culmen"
+    ],
+    "k": "sup",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "au-dessus du vermis",
+    "averifier": true
+   },
+   {
+    "t": "taille",
+    "axe": "grand",
+    "min": 30,
+    "max": 58,
+    "src": "A Hou et al., Int J Med Sci 2021;18(7):1699-1710, tableau 1",
+    "txt": "longueur 43,6 ± 6,4 mm (30,2 à 57,8)"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     2.2,
+     6.5
+    ],
+    "src": "A Hou et al., Int J Med Sci 2021;18(7):1699-1710, tableau 1 ; A Paudel et al., J Nepal Med Assoc 2024;62(279):720-724, tableau 1",
+    "txt": "calibre : largeur 5,55 ± 1,9 mm, épaisseur 3,1 ± 0,9 ; 3,0 ± 0,8 mm en angio-IRM"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.18",
+    "txt": "dans la dure-mère, hors du cerveau"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "sinus qui reçoit la grande veine",
+    "dits": [
+     "S p.120 : jonction du sinus sagittal « supérieur » et du sinus droit",
+     "S p.95 : sinus sagittal inférieur puis sinus droit"
+    ],
+    "retenu": "sinus sagittal inférieur + grande veine = sinus droit"
+   }
+  ]
+ },
+ "Transverse sinus": {
+  "fr": "Sinus transverse",
+  "la": "Sinus transversus",
+  "forme": "Suit la gouttière de l'occipital, du confluent à la base du rocher, dans le bord fixé de la tente ; le droit est souvent plus gros.",
+  "dans": [
+   "Tentorium cerebelli"
+  ],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "contact",
+    "avec": "Occipital bone",
+    "d": 3,
+    "min": 0.2,
+    "src": "S p.95",
+    "txt": "dans la gouttière de l'os occipital"
+   },
+   {
+    "t": "contact",
+    "avec": "Tentorium cerebelli",
+    "d": 2,
+    "min": 0.2,
+    "src": "S p.95",
+    "txt": "dans le bord fixé de la tente"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Sigmoid sinus",
+     [
+      "Superior sagittal sinus",
+      "Straight sinus"
+     ]
+    ],
+    "d": 1,
+    "src": "S p.95",
+    "txt": "du confluent des sinus au sinus sigmoïde"
+   },
+   {
+    "t": "cote",
+    "avec": "Straight sinus",
+    "k": "lat",
+    "src": "S p.95",
+    "txt": "part en dehors"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "Frontal bone",
+     "Parietal bone",
+     "Occipital bone",
+     "Temporal bone",
+     "Sphenoid bone"
+    ],
+    "src": "S p.95",
+    "txt": "contre l'os, pas dedans"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     3.8,
+     7.3
+    ],
+    "src": "A Paudel et al., J Nepal Med Assoc 2024;62(279):720-724, tableau 1",
+    "txt": "calibre : droit 5,9 ± 1 mm, gauche 5,1 ± 1,3 mm"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.18",
+    "txt": "dans la dure-mère, hors du cerveau"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "nom",
+    "dits": [
+     "S p.95 et suivantes : « sinus latéral » pour le transverse",
+     "usage clinique : sinus latéral = transverse + sigmoïde"
+    ],
+    "retenu": "sinus transverse"
+   }
+  ]
+ },
+ "Sigmoid sinus": {
+  "fr": "Sinus sigmoïde",
+  "la": "Sinus sigmoideus",
+  "forme": "S derrière la mastoïde, du coude du sinus transverse au foramen jugulaire.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Transverse sinus",
+     "Internal jugular vein"
+    ],
+    "d": 1,
+    "src": "S p.95",
+    "txt": "du sinus transverse à la veine jugulaire interne"
+   },
+   {
+    "t": "contact",
+    "avec": "Temporal bone",
+    "d": 2,
+    "min": 0.2,
+    "src": "S p.29",
+    "txt": "dans la gouttière de la mastoïde"
+   },
+   {
+    "t": "cote",
+    "avec": "Tentorium cerebelli",
+    "k": "inf",
+    "min": 0.8,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "sous la tente",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Flocculus",
+     "Medulla oblongata"
+    ],
+    "k": "lat",
+    "src": "S p.29",
+    "txt": "en dehors du cervelet et du bulbe"
+   },
+   {
+    "t": "cote",
+    "avec": "Inferior petrosal sinus",
+    "k": "post",
+    "min": 0.7,
+    "src": "S p.100",
+    "txt": "derrière le sinus pétreux inférieur au foramen jugulaire"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "Frontal bone",
+     "Parietal bone",
+     "Occipital bone",
+     "Temporal bone",
+     "Sphenoid bone"
+    ],
+    "src": "S p.29",
+    "txt": "contre l'os, pas dedans"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.18",
+    "txt": "dans la dure-mère, hors du cerveau"
+   }
+  ]
+ },
+ "Confluence of sinuses": {
+  "fr": "Confluent des sinus (torcular, pressoir d'Hérophile)",
+  "la": "Confluens sinuum",
+  "forme": "Carrefour élargi contre la protubérance occipitale interne.",
+  "dans": [
+   "Tentorium cerebelli",
+   "Falx cerebri"
+  ],
+  "morceaux": 1,
+  "absente": {
+   "interet": 3,
+   "difficulte": 1,
+   "cours": true,
+   "note": "N'existe que comme groupe. Un petit volume qui ferme aussi les vides entre les sinus."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Superior sagittal sinus",
+     "Straight sinus",
+     "Transverse sinus",
+     "@Transverse sinus",
+     "Occipital sinus"
+    ],
+    "d": 1,
+    "src": "S p.95",
+    "txt": "réunit le sinus sagittal supérieur, le sinus droit, les deux transverses et l'occipital"
+   },
+   {
+    "t": "contact",
+    "avec": "Occipital bone",
+    "d": 3,
+    "src": "S p.95",
+    "txt": "contre la protubérance occipitale interne"
+   },
+   {
+    "t": "croise",
+    "vrai": true,
+    "src": "S p.95",
+    "txt": "médian"
+   },
+   {
+    "t": "oeil",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "souvent asymétrique : le sinus sagittal va surtout au transverse droit",
+    "averifier": true
+   }
+  ]
+ },
+ "Occipital sinus": {
+  "fr": "Sinus occipital",
+  "la": "Sinus occipitalis",
+  "forme": "Petit sinus médian dans la base de la faux du cervelet, du bord du foramen magnum au confluent.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "contact",
+    "avec": "Occipital bone",
+    "d": 3,
+    "min": 0.3,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "contre la crête occipitale interne",
+    "averifier": true
+   },
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Transverse sinus",
+      "Straight sinus",
+      "Superior sagittal sinus"
+     ]
+    ],
+    "d": 2,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "rejoint le confluent des sinus",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Tuber of vermis",
+     "Pyramis of vermis"
+    ],
+    "k": "post",
+    "src": "S p.120",
+    "txt": "derrière le cervelet"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     1,
+     3.5
+    ],
+    "src": "A Shoja et al., Folia Morphol 2007;66:148-151 (résumé, un cas)",
+    "txt": "calibre : 2,5 mm dans un cas"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.18",
+    "txt": "dans la dure-mère, hors du cerveau"
+   }
+  ]
+ },
+ "Superior petrosal sinus": {
+  "fr": "Sinus pétreux supérieur",
+  "la": "Sinus petrosus superior",
+  "forme": "Fin tube sur le bord supérieur du rocher.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Cavernous sinus",
+     [
+      "Transverse sinus",
+      "Sigmoid sinus"
+     ]
+    ],
+    "d": 1,
+    "src": "S p.98",
+    "txt": "du sinus caverneux au coude transverse-sigmoïde"
+   },
+   {
+    "t": "contact",
+    "avec": "Temporal bone",
+    "d": 2,
+    "min": 0.4,
+    "src": "S p.29",
+    "txt": "sur le bord supérieur du rocher"
+   },
+   {
+    "t": "cote",
+    "avec": "Trigeminal nerve (V)",
+    "k": "sup",
+    "src": "S p.31",
+    "txt": "au-dessus du nerf trijumeau"
+   },
+   {
+    "t": "contact",
+    "avec": "Tentorium cerebelli",
+    "d": 2,
+    "min": 0.3,
+    "src": "S p.98",
+    "txt": "dans la grande circonférence de la tente"
+   },
+   {
+    "t": "cote",
+    "avec": "Inferior petrosal sinus",
+    "k": "sup",
+    "src": "S p.29",
+    "txt": "au-dessus du sinus pétreux inférieur"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     0.6,
+     2.5
+    ],
+    "src": "A Matur et al., AJNR 2026;47:1508-1514 (résumé)",
+    "txt": "calibre : 1,08 ± 0,44 mm à droite, 1,03 ± 0,37 à gauche"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.18",
+    "txt": "dans la dure-mère, hors du cerveau"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "terminaison",
+    "dits": [
+     "S p.96 : « dans le foramen jugulaire »",
+     "S p.29 et p.98 : dans le sinus sigmoïde"
+    ],
+    "retenu": "coude entre sinus transverse et sigmoïde"
+   }
+  ]
+ },
+ "Inferior petrosal sinus": {
+  "fr": "Sinus pétreux inférieur",
+  "la": "Sinus petrosus inferior",
+  "forme": "Dans la fissure pétro-occipitale, du sinus caverneux au foramen jugulaire.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Cavernous sinus",
+     "Internal jugular vein"
+    ],
+    "d": 1,
+    "src": "S p.98",
+    "txt": "du sinus caverneux à la veine jugulaire interne"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Temporal bone",
+     "Occipital bone"
+    ],
+    "d": 2,
+    "min": 0.4,
+    "src": "S p.29",
+    "txt": "entre le rocher et l'occipital"
+   },
+   {
+    "t": "cote",
+    "avec": "Superior petrosal sinus",
+    "k": "inf",
+    "src": "S p.29",
+    "txt": "sous le sinus pétreux supérieur"
+   },
+   {
+    "t": "contact",
+    "avec": "Glossopharyngeal nerve (IX)",
+    "d": 5,
+    "src": "S p.100",
+    "txt": "voisin du nerf IX au foramen jugulaire"
+   },
+   {
+    "t": "cote",
+    "avec": "Sigmoid sinus",
+    "k": "med",
+    "src": "S p.100",
+    "txt": "en dedans et en avant du sinus sigmoïde"
+   },
+   {
+    "t": "oeil",
+    "calibre": [
+     0.9,
+     3
+    ],
+    "src": "A Matur et al., AJNR 2026;47:1508-1514 (résumé)",
+    "txt": "calibre : 1,40 ± 0,51 mm à droite, 1,57 ± 0,56 à gauche"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.18",
+    "txt": "dans la dure-mère, hors du cerveau"
+   }
+  ]
+ },
+ "Cavernous sinus": {
+  "fr": "Sinus caverneux",
+  "la": "Sinus cavernosus",
+  "forme": "Loge aplatie de chaque côté de la selle, de la fissure orbitaire supérieure à l'apex du rocher.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Adenohypophysis",
+    "k": "lat",
+    "src": "S p.37",
+    "txt": "en dehors de l'hypophyse"
+   },
+   {
+    "t": "contact",
+    "avec": "Sphenoid bone",
+    "d": 1.5,
+    "min": 0.1,
+    "src": "S p.29",
+    "txt": "contre le corps du sphénoïde"
+   },
+   {
+    "t": "contact",
+    "avec": "Internal carotid artery",
+    "d": 0.5,
+    "src": "S p.31",
+    "txt": "traversé par la carotide interne"
+   },
+   {
+    "t": "contact",
+    "avec": "Abducens nerve (VI)",
+    "d": 0.5,
+    "src": "S p.31",
+    "txt": "traversé par le nerf VI"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Oculomotor nerve (III)",
+     "Trochlear nerve (IV)"
+    ],
+    "d": 1.5,
+    "src": "S p.36",
+    "txt": "nerfs III et IV dans sa paroi latérale"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Superior petrosal sinus",
+     "Inferior petrosal sinus",
+     "Superior ophthalmic vein"
+    ],
+    "d": 1,
+    "src": "S p.98",
+    "txt": "de la veine ophtalmique aux sinus pétreux"
+   },
+   {
+    "t": "cote",
+    "avec": "Temporal pole",
+    "k": "med",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "en dedans du lobe temporal",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.18",
+    "txt": "dans la dure-mère, hors du cerveau"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "nerf III et nerf IV",
+    "dits": [
+     "S p.31 : III par le toit, IV par la paroi postérieure",
+     "S p.36 : III, IV et V1 dans la paroi latérale ; ce sont deux moments du même trajet"
+    ],
+    "retenu": "les deux dans la paroi latérale"
+   }
+  ]
+ },
+ "Anterior intercavernous sinus": {
+  "fr": "Sinus intercaverneux antérieur (coronaire)",
+  "la": "Sinus intercavernosus anterior",
+  "forme": "Petit pont veineux transversal dans le bord du diaphragme de la selle.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Cavernous sinus",
+     "@Cavernous sinus"
+    ],
+    "d": 1,
+    "src": "S p.30",
+    "txt": "unit les deux sinus caverneux"
+   },
+   {
+    "t": "croise",
+    "vrai": true,
+    "src": "S p.30",
+    "txt": "croise la ligne médiane"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Adenohypophysis",
+     "Neurohypophysis"
+    ],
+    "k": "ant",
+    "min": 0.7,
+    "src": "S p.30",
+    "txt": "devant l'hypophyse"
+   },
+   {
+    "t": "cote",
+    "avec": "Optic chiasm",
+    "k": "inf",
+    "src": "S p.30",
+    "txt": "sous le chiasma"
+   }
+  ]
+ },
+ "Posterior intercavernous sinus": {
+  "fr": "Sinus intercaverneux postérieur (coronaire)",
+  "la": "Sinus intercavernosus posterior",
+  "forme": "Petit pont veineux transversal dans le bord du diaphragme de la selle.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Cavernous sinus",
+     "@Cavernous sinus"
+    ],
+    "d": 1,
+    "src": "S p.30",
+    "txt": "unit les deux sinus caverneux"
+   },
+   {
+    "t": "croise",
+    "vrai": true,
+    "src": "S p.30",
+    "txt": "croise la ligne médiane"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Adenohypophysis",
+     "Neurohypophysis"
+    ],
+    "k": "post",
+    "min": 0.7,
+    "src": "S p.30",
+    "txt": "derrière l'hypophyse"
+   },
+   {
+    "t": "cote",
+    "avec": "Optic chiasm",
+    "k": "inf",
+    "src": "S p.30",
+    "txt": "sous le chiasma"
+   }
+  ]
+ },
+ "Basilar venous plexus": {
+  "fr": "Plexus basilaire (sinus basilaire)",
+  "la": "Plexus basilaris",
+  "forme": "Réseau plat sur le clivus, sous la dure-mère, du dos de la selle au foramen magnum.",
+  "dans": [],
+  "morceaux": [
+   1,
+   4
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": [
+     "Basilar artery",
+     "Pons"
+    ],
+    "k": "ant",
+    "src": "S p.32",
+    "txt": "devant le tronc basilaire et le pont"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Occipital bone",
+     "Sphenoid bone"
+    ],
+    "d": 2,
+    "min": 0.3,
+    "src": "S p.32",
+    "txt": "contre le clivus"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Cavernous sinus",
+      "Inferior petrosal sinus",
+      "Posterior intercavernous sinus"
+     ]
+    ],
+    "d": 1,
+    "src": "S p.32",
+    "txt": "uni aux sinus caverneux et pétreux"
+   },
+   {
+    "t": "croise",
+    "vrai": true,
+    "src": "S p.32",
+    "txt": "médian"
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.32",
+    "txt": "hors du tronc cérébral"
+   }
+  ]
+ },
+ "Sphenoparietal sinus": {
+  "fr": "Sinus sphéno-pariétal (de Breschet)",
+  "la": "Sinus sphenoparietalis",
+  "forme": "Fin sinus sous le bord libre de la petite aile du sphénoïde, vers le sinus caverneux.",
+  "dans": [],
+  "morceaux": 1,
+  "absente": {
+   "interet": 2,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Décrit p. 28 et 31."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Cavernous sinus"
+    ],
+    "d": 1,
+    "src": "S p.28",
+    "txt": "se jette dans le sinus caverneux"
+   },
+   {
+    "t": "contact",
+    "avec": "Sphenoid bone",
+    "d": 2,
+    "min": 0.7,
+    "src": "S p.28",
+    "txt": "sous la petite aile du sphénoïde"
+   },
+   {
+    "t": "cote",
+    "avec": "Temporal pole",
+    "k": "ant",
+    "min": 0.6,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "devant et au-dessus du pôle temporal",
+    "averifier": true
+   },
+   {
+    "t": "cote",
+    "avec": "Cavernous sinus",
+    "k": "lat",
+    "src": "A San Millán Ruíz et al., AJNR 2004;25:112 (résumé)",
+    "txt": "en dehors du sinus caverneux"
+   },
+   {
+    "t": "cote",
+    "avec": "Orbital gyri",
+    "k": "inf",
+    "min": 0.6,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "sous le lobe frontal",
+    "averifier": true
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "rapport avec la veine sylvienne",
+    "dits": [
+     "A San Millán Ruíz et al., AJNR 2004;25:112 (résumé)",
+     "A Oka : reçoit la veine cérébrale moyenne superficielle"
+    ],
+    "retenu": "sinus distinct, relié en dehors aux veines méningées moyennes"
+   }
+  ]
+ },
+ "Middle meningeal artery": {
+  "fr": "Artère méningée moyenne",
+  "la": "Arteria meningea media",
+  "forme": "Se ramifie contre la face interne de l'os temporal et pariétal, dans l'espace épidural.",
+  "dans": [],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "contact",
+    "avec": [
+     "Temporal bone",
+     "Parietal bone",
+     "Sphenoid bone"
+    ],
+    "d": 2.5,
+    "min": 0.4,
+    "src": "S p.25",
+    "txt": "contre la face interne du crâne, en dehors de la dure-mère"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Sphenoid bone",
+     "Temporal bone",
+     "Parietal bone"
+    ],
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "du foramen épineux à la face interne du pariétal",
+    "averifier": true
+   },
+   {
+    "t": "hors",
+    "avec": [
+     "groupe:Cerebrum",
+     "groupe:Cerebellum",
+     "groupe:Brainstem"
+    ],
+    "src": "S p.25",
+    "txt": "hors du cerveau"
+   },
+   {
+    "t": "oeil",
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "branche frontale et branche pariétale ; la frontale passe sous le ptérion",
+    "averifier": true
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "territoire",
+    "dits": [
+     "S p.25 : dans l'espace épidural",
+     "ne donne aucune branche au cerveau"
+    ],
+    "retenu": "méningée, pas cérébrale"
+   }
+  ]
+ },
+ "Middle meningeal veins": {
+  "fr": "Veines méningées moyennes",
+  "la": "Venae meningeae mediae",
+  "forme": "Deux veines qui encadrent l'artère méningée moyenne.",
+  "dans": [],
+  "morceaux": [
+   1,
+   4
+  ],
+  "absente": {
+   "interet": 1,
+   "difficulte": 1,
+   "cours": false,
+   "note": "Accompagnent l'artère déjà présente."
+  },
+  "regles": [
+   {
+    "t": "contact",
+    "avec": "Middle meningeal artery",
+    "d": 2,
+    "min": 0.6,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "de part et d'autre de l'artère",
+    "averifier": true
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Temporal bone",
+     "Parietal bone"
+    ],
+    "d": 2.5,
+    "min": 0.5,
+    "src": "A Gray's Anatomy (Standring), page non relue",
+    "txt": "contre l'os",
+    "averifier": true
+   }
+  ]
+ },
+ "Emissary veins": {
+  "fr": "Veines émissaires",
+  "la": "Venae emissariae",
+  "forme": "Courts canaux à travers la voûte, entre les sinus et les veines du cuir chevelu.",
+  "dans": [],
+  "morceaux": [
+   1,
+   8
+  ],
+  "absente": {
+   "interet": 2,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Citées p. 18 : voie d'infection. Les veines diploïques peuvent rester dans le texte."
+  },
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     [
+      "Superior sagittal sinus",
+      "Sigmoid sinus"
+     ],
+     [
+      "Parietal bone",
+      "Temporal bone",
+      "Occipital bone"
+     ]
+    ],
+    "d": 2,
+    "src": "S p.18",
+    "txt": "des sinus duraux à travers l'os"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.18",
+    "txt": "frontales, pariétales et occipitales"
+   }
+  ]
+ }
+}

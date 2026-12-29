@@ -1,0 +1,1161 @@
+{
+ "_commun": {
+  "lire": "« nom_douteux » : remarque sur le nom français actuel de l’index. « aire » : aire du cortex (gris du gyrus et des berges visibles) de la même pièce chez 12 sujets ; aucun type de règle ne mesure une aire, elle sert de repère de taille et de découpage. Les pièces marquées * suivent le découpage de Destrieux 2010, où chaque sillon est une pièce à part.",
+  "regles": [
+   {
+    "txt": "les sillons s’enfoncent de 1 à 2 cm dans l’hémisphère ; le cortex tapisse les deux berges et le fond",
+    "src": "S p.45"
+   },
+   {
+    "txt": "hémisphère d’environ 17 cm d’avant en arrière, cerveau de 14 cm de large et 13 cm de haut",
+    "src": "S p.42"
+   },
+   {
+    "txt": "épaisseur du cortex : ruban continu d’environ 2 à 4 mm, plus mince dans la berge postérieure du sillon central et dans le sillon calcarin",
+    "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)",
+    "averifier": true
+   },
+   {
+    "txt": "aucun gyrus ne passe la ligne médiane ; la face médiale reste à côté de la faux du cerveau",
+    "src": "S p.46-51"
+   },
+   {
+    "txt": "les deux hémisphères ne sont pas des miroirs exacts : planum temporal plus étendu à gauche (9,5 contre 7,5 cm²), pôle occipital plus étendu à droite",
+    "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"
+   }
+  ]
+ },
+ "_lobes": {
+  "Frontal lobe": {
+   "fr": "Lobe frontal",
+   "limites": "en arrière le sillon central ; en bas le sillon latéral et le sillon circulaire ; en dedans le sillon du cingulum",
+   "src": [
+    "S p.43-44",
+    "A Destrieux et al. 2010, NeuroImage 53:1-15, p.5"
+   ]
+  },
+  "Parietal lobe": {
+   "fr": "Lobe pariétal",
+   "limites": "en avant le sillon central ; en dedans le sillon pariéto-occipital en arrière et le sillon subpariétal en bas ; sur la face latérale, limite conventionnelle entre l’extrémité haute du pariéto-occipital et l’incisure préoccipitale",
+   "src": [
+    "S p.44",
+    "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8 et 10"
+   ]
+  },
+  "Temporal lobe": {
+   "fr": "Lobe temporal",
+   "limites": "en haut le sillon latéral ; en arrière la ligne du sillon occipital antérieur ; en dedans le sillon collatéral le sépare du lobe limbique",
+   "src": [
+    "S p.44 et 47",
+    "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8 et 11"
+   ]
+  },
+  "Occipital lobe": {
+   "fr": "Lobe occipital",
+   "limites": "en dedans le sillon pariéto-occipital ; en dehors l’incisure préoccipitale et le sillon occipital antérieur",
+   "src": [
+    "S p.44 et 50",
+    "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8"
+   ]
+  },
+  "Insula": {
+   "fr": "Lobe de l’insula",
+   "limites": "le sillon circulaire, au fond du sillon latéral ; sans limite nette au limen",
+   "src": [
+    "S p.45",
+    "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8"
+   ]
+  },
+  "Limbic lobe": {
+   "fr": "Lobe limbique",
+   "limites": "anneau autour du corps calleux : aire subcalleuse, gyrus du cingulum, isthme, gyrus parahippocampique et uncus ; limité par les sillons du cingulum, subpariétal, calcarin antérieur et collatéral",
+   "src": [
+    "S p.50-52",
+    "A Destrieux et al. 2010, NeuroImage 53:1-15, p.10-11"
+   ]
+  }
+ },
+ "Central sulcus": {
+  "fr": "Sillon central (de Rolando)",
+  "la": "Sulcus centralis",
+  "forme": "sillon profond et presque continu, oblique en bas et en avant, en S avec deux genoux ; il entaille le bord supérieur juste en arrière de son milieu et s’arrête au-dessus du sillon latéral",
+  "aire": {"droite_cm2": 25.02, "gauche_cm2": 25.98, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Precentral gyrus", "k": "post", "src": "S p.43", "txt": "en arrière du gyrus précentral"},
+   {"t": "cote", "avec": "Postcentral gyrus", "k": "ant", "src": "S p.43-44", "txt": "en avant du gyrus postcentral"},
+   {"t": "entre", "avec": ["Precentral gyrus", "Postcentral gyrus"], "d": 10, "min": 0.6, "src": "S p.44", "txt": "entre les gyri précentral et postcentral sur toute sa longueur"},
+   {"t": "cote", "avec": "Insula (Subcentral gyrus and ant. and post. sulci*)", "k": "sup", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.6", "txt": "son extrémité basse est contournée par l’opercule rolandique : il n’atteint pas le sillon latéral"},
+   {"t": "contact", "avec": "Paracentral gyrus and sulcus*", "d": 3, "src": "S p.50-51", "txt": "son extrémité haute passe le bord supérieur et entaille le lobule paracentral"},
+   {"t": "oeil", "src": "S p.43", "txt": "forme en S : genou supérieur convexe en arrière (saillie de la main), genou inférieur convexe en avant"},
+   {"t": "oeil", "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "angle d’environ 70° avec le bord supérieur"}
+  ]
+ },
+ "Precentral sulcus (Superior part)*": {
+  "fr": "Sillon précentral (partie supérieure)",
+  "la": "Sulcus precentralis (pars superior)",
+  "forme": "segment haut, vertical, parallèle au sillon central ; il se continue à angle droit avec le sillon frontal supérieur",
+  "aire": {"droite_cm2": 12.16, "gauche_cm2": 12.16, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Precentral gyrus", "k": "ant", "src": "S p.43", "txt": "en avant du gyrus précentral"},
+   {"t": "contact", "avec": "Superior frontal sulcus", "d": 3, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.6", "txt": "uni à angle droit au sillon frontal supérieur"},
+   {"t": "cote", "avec": "Precentral sulcus (inferior part)*", "k": "sup", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.6", "txt": "au-dessus de la partie inférieure"}
+  ]
+ },
+ "Precentral sulcus (inferior part)*": {
+  "fr": "Sillon précentral (partie inférieure)",
+  "la": "Sulcus precentralis (pars inferior)",
+  "forme": "segment bas, vertical, en avant du gyrus précentral, qui descend vers le sillon latéral",
+  "aire": {"droite_cm2": 14.92, "gauche_cm2": 13.58, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Precentral gyrus", "k": "ant", "src": "S p.43", "txt": "en avant du gyrus précentral"},
+   {"t": "contact", "avec": "Inferior frontal sulcus", "d": 3, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.6", "txt": "uni à angle droit au sillon frontal inférieur"},
+   {"t": "cote", "avec": "Opercular part of inferior frontal gyrus", "k": "post", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "en arrière de la partie operculaire de F3"}
+  ]
+ },
+ "Precentral gyrus": {
+  "fr": "Gyrus précentral (F4)",
+  "la": "Gyrus precentralis",
+  "forme": "bande verticale et sinueuse entre le sillon central et le sillon précentral, du bord supérieur à l’opercule rolandique",
+  "aire": {"droite_cm2": 22.55, "gauche_cm2": 22.22, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Central sulcus", "k": "ant", "src": "S p.43-44", "txt": "en avant du sillon central"},
+   {"t": "cote", "avec": ["Precentral sulcus (Superior part)*", "Precentral sulcus (inferior part)*"], "k": "post", "src": "S p.43", "txt": "en arrière du sillon précentral"},
+   {"t": "contact", "avec": "Paracentral gyrus and sulcus*", "d": 3, "src": "S p.50", "txt": "se continue en haut avec le lobule paracentral"},
+   {"t": "contact", "avec": "Insula (Subcentral gyrus and ant. and post. sulci*)", "d": 3, "src": "S p.45", "txt": "se continue en bas avec l’opercule rolandique"},
+   {"t": "cote", "avec": "Middle frontal gyrus", "k": "post", "src": "S p.43", "txt": "en arrière du gyrus frontal moyen"}
+  ]
+ },
+ "Superior frontal gyrus": {
+  "fr": "Gyrus frontal supérieur (F1)",
+  "la": "Gyrus frontalis superior",
+  "forme": "longue bande qui coiffe le bord supérieur : une face latérale et une face médiale au-dessus du sillon du cingulum",
+  "aire": {"droite_cm2": 52.97, "gauche_cm2": 57.05, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Middle frontal gyrus", "k": "med", "src": "S p.43", "txt": "en dedans du gyrus frontal moyen"},
+   {"t": "cote", "avec": "Superior frontal sulcus", "k": "med", "src": "S p.43", "txt": "en dedans du sillon frontal supérieur"},
+   {"t": "cote", "avec": ["Cingulate gyrus and sulcus (Middle anterior part)", "Cingulate gyrus and sulcus (Middle posterior part)"], "k": "sup", "src": "S p.50", "txt": "au-dessus du gyrus du cingulum"},
+   {"t": "contact", "avec": "Paracentral gyrus and sulcus*", "d": 3, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "arrive en arrière au lobule paracentral"},
+   {"t": "contact", "avec": "Falx cerebri", "d": 6, "src": "S p.46", "txt": "face médiale contre la faux"},
+   {"t": "oeil", "src": "S p.43 et 50", "txt": "visible à la fois sur les faces latérale et médiale"}
+  ]
+ },
+ "Superior frontal sulcus": {
+  "fr": "Sillon frontal supérieur",
+  "la": "Sulcus frontalis superior",
+  "forme": "sillon antéro-postérieur parallèle au bord supérieur, souvent interrompu, parti du sillon précentral et qui n’atteint pas le pôle frontal",
+  "aire": {"droite_cm2": 23.64, "gauche_cm2": 25.82, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "entre", "avec": ["Superior frontal gyrus", "Middle frontal gyrus"], "d": 14, "min": 0.6, "src": "S p.43", "txt": "entre F1 et F2"},
+   {"t": "contact", "avec": "Precentral sulcus (Superior part)*", "d": 3, "src": "S p.43", "txt": "part du sillon précentral"},
+   {"t": "cote", "avec": "Inferior frontal sulcus", "k": "sup", "src": "S p.43", "txt": "au-dessus du sillon frontal inférieur"}
+  ]
+ },
+ "Middle frontal gyrus": {
+  "fr": "Gyrus frontal moyen (F2)",
+  "la": "Gyrus frontalis medius",
+  "forme": "large bande entre les deux sillons frontaux, creusée en avant par un sillon frontal moyen",
+  "aire": {"droite_cm2": 30.67, "gauche_cm2": 34.29, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Superior frontal gyrus", "k": "lat", "src": "S p.43", "txt": "en dehors de F1"},
+   {"t": "cote", "avec": ["Opercular part of inferior frontal gyrus", "Triangular part of inferior frontal gyrus"], "k": "sup", "src": "S p.43", "txt": "au-dessus de F3"},
+   {"t": "cote", "avec": "Precentral gyrus", "k": "ant", "src": "S p.43", "txt": "en avant du gyrus précentral"},
+   {"t": "cote", "avec": "Inferior frontal sulcus", "k": "sup", "src": "S p.43", "txt": "au-dessus du sillon frontal inférieur"}
+  ]
+ },
+ "Inferior frontal sulcus": {
+  "fr": "Sillon frontal inférieur",
+  "la": "Sulcus frontalis inferior",
+  "forme": "sillon antéro-postérieur, parallèle au sillon latéral, du sillon précentral jusqu’à hauteur du sillon orbitaire latéral",
+  "aire": {"droite_cm2": 18.17, "gauche_cm2": 20.68, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Middle frontal gyrus", "k": "inf", "src": "S p.43", "txt": "sous le gyrus frontal moyen"},
+   {"t": "cote", "avec": ["Opercular part of inferior frontal gyrus", "Triangular part of inferior frontal gyrus"], "k": "sup", "src": "S p.43-44", "txt": "au-dessus de F3"},
+   {"t": "contact", "avec": "Precentral sulcus (inferior part)*", "d": 3, "src": "S p.43", "txt": "part du sillon précentral"}
+  ]
+ },
+ "Paracentral sulcus": {
+  "fr": "Sillon frontal moyen (la pièce) ; le vrai sillon paracentral est une courte encoche de la face médiale",
+  "la": "Sulcus frontalis medius",
+  "forme": "sillon antérieur, souvent en plusieurs morceaux, creusé dans le gyrus frontal moyen et qui va vers le pôle frontal",
+  "nom_douteux": "« Sillon paracentral » semble faux. La pièce est à 16-35 mm de la ligne médiane et à 35-72 mm en avant, dans le gyrus frontal moyen : c’est le sillon frontal moyen (S_front_middle de Destrieux). Le vrai sillon paracentral est inclus dans la pièce « Paracentral gyrus and sulcus* ».",
+  "morceaux": [1, 3],
+  "aire": {"droite_cm2": 17.16, "gauche_cm2": 12.65, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Precentral gyrus", "k": "ant", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "si c’est le sillon frontal moyen : nettement en avant du gyrus précentral, sans lien avec le sillon précentral"},
+   {"t": "contact", "avec": "Middle frontal gyrus", "d": 2, "min": 0.3, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "creusé dans le gyrus frontal moyen"},
+   {"t": "contact", "avec": "Paracentral gyrus and sulcus*", "d": 3, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.10", "txt": "si c’est le vrai sillon paracentral : borde en avant le lobule paracentral"},
+   {"t": "oeil", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7 et 10", "txt": "choisir l’un ou l’autre nom : une seule des deux séries de règles peut tenir"}
+  ],
+  "conflits": [
+   {"sujet": "nom de la pièce", "dits": ["index : Paracentral sulcus / Sillon paracentral", "Destrieux 2010 p.7 : sillon frontal moyen, antérieur, atteint le pôle frontal", "Destrieux 2010 p.10 : le sillon paracentral est sur la face médiale et groupé avec le lobule"], "retenu": "sillon frontal moyen, à confirmer en image"}
+  ]
+ },
+ "Opercular part of inferior frontal gyrus": {
+  "fr": "Partie operculaire du gyrus frontal inférieur (pied de F3, Broca)",
+  "la": "Pars opercularis gyri frontalis inferioris",
+  "forme": "petit gyrus vertical entre le sillon précentral et la branche ascendante du sillon latéral ; il recouvre l’avant de l’insula",
+  "aire": {"droite_cm2": 9.98, "gauche_cm2": 10.43, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Triangular part of inferior frontal gyrus", "k": "post", "src": "S p.44", "txt": "en arrière de la partie triangulaire"},
+   {"t": "cote", "avec": "Lat_Fis-ant-Vertical", "k": "post", "src": "S p.44", "txt": "en arrière de la branche verticale du sillon latéral"},
+   {"t": "cote", "avec": "Precentral gyrus", "k": "ant", "src": "S p.44", "txt": "en avant du gyrus précentral"},
+   {"t": "cote", "avec": "Insular lobe", "k": "lat", "src": "S p.45", "txt": "opercule : en dehors de l’insula"},
+   {"t": "cote", "avec": "Inferior frontal sulcus", "k": "inf", "src": "S p.44", "txt": "sous le sillon frontal inférieur"}
+  ]
+ },
+ "Triangular part of inferior frontal gyrus": {
+  "fr": "Partie triangulaire du gyrus frontal inférieur (cap de F3)",
+  "la": "Pars triangularis gyri frontalis inferioris",
+  "forme": "coin à pointe inférieure entre les deux branches antérieures du sillon latéral",
+  "aire": {"droite_cm2": 7.88, "gauche_cm2": 7.79, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Lat_Fis-ant-Vertical", "k": "ant", "src": "S p.44", "txt": "en avant de la branche verticale"},
+   {"t": "cote", "avec": "Lat_Fis-ant-Horizont", "k": "sup", "src": "S p.44", "txt": "au-dessus de la branche horizontale"},
+   {"t": "cote", "avec": "Opercular part of inferior frontal gyrus", "k": "ant", "src": "S p.44", "txt": "en avant de la partie operculaire"},
+   {"t": "cote", "avec": "Orbital part of  inferior frontal gyrus", "k": "sup", "src": "S p.44", "txt": "au-dessus de la partie orbitaire"}
+  ]
+ },
+ "Orbital part of  inferior frontal gyrus": {
+  "fr": "Partie orbitaire du gyrus frontal inférieur (tête de F3)",
+  "la": "Pars orbitalis gyri frontalis inferioris",
+  "forme": "petite portion en avant et en dessous de la branche horizontale, continue avec les gyri orbitaires",
+  "aire": {"droite_cm2": 3.15, "gauche_cm2": 2.77, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Lat_Fis-ant-Horizont", "k": "inf", "src": "S p.44", "txt": "sous la branche horizontale"},
+   {"t": "cote", "avec": "Triangular part of inferior frontal gyrus", "k": "inf", "src": "S p.44", "txt": "sous la partie triangulaire"},
+   {"t": "cote", "avec": "Orbital gyri", "k": "lat", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "en dehors des gyri orbitaires, séparée par le sillon orbitaire latéral"},
+   {"t": "cote", "avec": "Temporal pole", "k": "ant", "min": 0.7, "src": "S p.43", "txt": "en avant du pôle temporal"}
+  ]
+ },
+ "Lat_Fis-ant-Horizont": {
+  "fr": "Sillon latéral, branche antérieure horizontale",
+  "la": "Ramus anterior sulci lateralis",
+  "forme": "court sillon horizontal qui part de l’avant du sillon latéral dans F3",
+  "nom_douteux": "« Scissure latérale … branche antérieure horizontale » est juste ; terme TA : rameau antérieur du sillon latéral",
+  "aire": {"droite_cm2": 3.22, "gauche_cm2": 2.59, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "entre", "avec": ["Triangular part of inferior frontal gyrus", "Orbital part of  inferior frontal gyrus"], "d": 8, "min": 0.6, "src": "S p.44", "txt": "entre les parties triangulaire et orbitaire"},
+   {"t": "taille", "axe": "grand", "min": 15, "max": 32, "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "environ 2,5 cm de long"},
+   {"t": "cote", "avec": "Lat_Fis-ant-Vertical", "k": "inf", "src": "S p.44", "txt": "sous la branche verticale"},
+   {"t": "contact", "avec": "Circular sulcus of insula", "d": 4, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "naît à la jonction des segments antérieur et supérieur du sillon circulaire"}
+  ]
+ },
+ "Lat_Fis-ant-Vertical": {
+  "fr": "Sillon latéral, branche antérieure verticale (ascendante)",
+  "la": "Ramus ascendens sulci lateralis",
+  "forme": "court sillon qui monte dans F3",
+  "aire": {"droite_cm2": 2.43, "gauche_cm2": 2.87, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "entre", "avec": ["Opercular part of inferior frontal gyrus", "Triangular part of inferior frontal gyrus"], "d": 8, "min": 0.6, "src": "S p.44", "txt": "entre les parties operculaire et triangulaire"},
+   {"t": "taille", "axe": "grand", "min": 15, "max": 32, "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "environ 2,5 cm de long"},
+   {"t": "cote", "avec": "Lat_Fis-ant-Horizont", "k": "post", "min": 0.6, "src": "S p.44", "txt": "en arrière de la branche horizontale"}
+  ]
+ },
+ "Lat_Fis-post": {
+  "fr": "Sillon latéral, branche postérieure",
+  "la": "Ramus posterior sulci lateralis",
+  "forme": "grande fente oblique en haut et en arrière ; son extrémité remonte dans le gyrus supramarginal",
+  "aire": {"droite_cm2": 12.15, "gauche_cm2": 9.73, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": ["Superior temporal gyrus (Lateral part)", "Temporal plane"], "k": "sup", "src": "S p.43", "txt": "au-dessus du gyrus temporal supérieur"},
+   {"t": "cote", "avec": "Insular lobe", "k": "post", "min": 0.8, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "part de la fusion des sillons circulaires supérieur et inférieur, en arrière de l’insula"},
+   {"t": "contact", "avec": "Supramarginal gyrus", "d": 2, "src": "S p.44-45", "txt": "son extrémité postérieure est coiffée par le gyrus supramarginal"},
+   {"t": "oeil", "src": "S p.43", "txt": "monte en arrière, sans rejoindre le sillon temporal supérieur"}
+  ],
+  "conflits": [
+   {"sujet": "longueur", "dits": ["Gray 1918 : branche postérieure d’environ 7 cm, comptée depuis la vallée sylvienne", "Destrieux 2010 p.8 : le nom ne désigne que la partie en arrière de l’insula ; la partie moyenne n’est pas une pièce"], "retenu": "Destrieux pour la pièce, Gray pour le sillon entier"}
+  ]
+ },
+ "Insula (Subcentral gyrus and ant. and post. sulci*)": {
+  "fr": "Opercule rolandique (gyrus subcentral)",
+  "la": "Gyrus subcentralis",
+  "forme": "pli de passage en U sous l’extrémité basse du sillon central, qui unit F4 et P3 et recouvre l’insula",
+  "nom_douteux": "nom français juste ; le nom anglais de l’index (« Insula … ») et le groupe Insula sont trompeurs : cette pièce est un opercule fronto-pariétal, pas l’insula",
+  "aire": {"droite_cm2": 11.54, "gauche_cm2": 12.24, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Central sulcus", "k": "inf", "src": "S p.45", "txt": "sous l’extrémité du sillon central"},
+   {"t": "relie", "avec": ["Precentral gyrus", "Postcentral gyrus"], "d": 2, "src": "S p.45", "txt": "unit les gyri précentral et postcentral"},
+   {"t": "cote", "avec": "Insular lobe", "k": "lat", "src": "S p.45", "txt": "opercule : en dehors de l’insula"},
+   {"t": "cote", "avec": ["Superior temporal gyrus (Lateral part)", "Transverse temporal gyri"], "k": "sup", "src": "S p.45", "txt": "lèvre supérieure du sillon latéral, au-dessus du lobe temporal"}
+  ]
+ },
+ "Orbital gyri": {
+  "fr": "Gyri orbitaires",
+  "la": "Gyri orbitales",
+  "forme": "quatre gyri autour d’un sillon en H, sur la face inférieure concave posée sur le toit de l’orbite",
+  "aire": {"droite_cm2": 20.57, "gauche_cm2": 18.79, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Straight gyrus (Gyrus rectus)", "k": "lat", "src": "S p.47", "txt": "en dehors du gyrus droit"},
+   {"t": "cote", "avec": "Olfactory sulcus", "k": "lat", "src": "S p.47", "txt": "en dehors du sillon olfactif"},
+   {"t": "cote", "avec": "Orbital part of  inferior frontal gyrus", "k": "med", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "en dedans de la partie orbitaire de F3"},
+   {"t": "cote", "avec": "Orbital gyri (Frontomarginal gyrus and sulcus*)", "k": "post", "min": 0.7, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "en arrière du gyrus fronto-marginal"},
+   {"t": "cote", "avec": "Temporal pole", "k": "ant", "min": 0.8, "src": "S p.47", "txt": "en avant du lobe temporal"}
+  ]
+ },
+ "Orbital sulci (H-shaped orbital sulci*)": {
+  "fr": "Sillons orbitaires (sillon en H)",
+  "la": "Sulci orbitales",
+  "forme": "sillon en H, K, X ou Y au milieu des gyri orbitaires",
+  "aire": {"droite_cm2": 12.84, "gauche_cm2": 12.19, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "contact", "avec": "Orbital gyri", "d": 2, "min": 0.5, "src": "S p.47", "txt": "creusé dans les gyri orbitaires"},
+   {"t": "cote", "avec": "Olfactory sulcus", "k": "lat", "src": "S p.47", "txt": "en dehors du sillon olfactif"},
+   {"t": "oeil", "src": "S p.47", "txt": "dessin en H, K, Y ou X, variable"}
+  ]
+ },
+ "Orbital sulci (Lateral Orbital sulcus*)": {
+  "fr": "Sillon orbitaire latéral",
+  "la": "Sulcus orbitalis lateralis",
+  "forme": "petit sillon au bord inféro-latéral du lobe frontal",
+  "aire": {"droite_cm2": 3.46, "gauche_cm2": 3.13, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "entre", "avec": ["Orbital part of  inferior frontal gyrus", "Orbital gyri"], "d": 12, "min": 0.5, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "entre la partie orbitaire de F3 et les gyri orbitaires"},
+   {"t": "cote", "avec": "Orbital sulci (H-shaped orbital sulci*)", "k": "lat", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "en dehors du sillon en H"}
+  ]
+ },
+ "Olfactory sulcus": {
+  "fr": "Sillon olfactif",
+  "la": "Sulcus olfactorius",
+  "forme": "sillon droit, antéro-postérieur, parallèle au bord médial de la face orbitaire ; le tractus olfactif est posé dessous",
+  "aire": {"droite_cm2": 5.6, "gauche_cm2": 5.34, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "entre", "avec": ["Straight gyrus (Gyrus rectus)", "Orbital gyri"], "d": 10, "min": 0.6, "src": "S p.47", "txt": "entre le gyrus droit et les gyri orbitaires"},
+   {"t": "cote", "avec": "Olfactory nerve (I)", "k": "sup", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "juste au-dessus du bulbe et du tractus olfactifs"}
+  ]
+ },
+ "Straight gyrus (Gyrus rectus)": {
+  "fr": "Gyrus droit",
+  "la": "Gyrus rectus",
+  "forme": "bande étroite et droite au bord inféro-médial du lobe frontal",
+  "aire": {"droite_cm2": 5.8, "gauche_cm2": 7.11, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Orbital gyri", "k": "med", "src": "S p.47", "txt": "en dedans des gyri orbitaires"},
+   {"t": "cote", "avec": "Olfactory sulcus", "k": "med", "src": "S p.47", "txt": "en dedans du sillon olfactif"},
+   {"t": "cote", "avec": "Corpus callosum", "k": "inf", "src": "S p.50", "txt": "sous le corps calleux"},
+   {"t": "cote", "avec": "Optic chiasm", "k": "ant", "src": "S p.48", "txt": "en avant du chiasma"}
+  ]
+ },
+ "Orbital gyri (Frontomarginal gyrus and sulcus*)": {
+  "fr": "Gyrus et sillon fronto-marginaux (de Wernicke)",
+  "la": "Gyrus et sulcus frontomarginalis",
+  "forme": "gyrus transversal au bord antéro-inférieur du lobe frontal, juste au-dessus des gyri orbitaires",
+  "aire": {"droite_cm2": 7.71, "gauche_cm2": 9.55, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Orbital gyri", "k": "sup", "min": 0.8, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "au-dessus des gyri orbitaires"},
+   {"t": "cote", "avec": "Transverse frontopolar gyrus and sulcus*", "k": "inf", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "sous le gyrus fronto-polaire transverse"},
+   {"t": "cote", "avec": "Middle frontal gyrus", "k": "ant", "min": 0.7, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "en avant du gyrus frontal moyen"}
+  ]
+ },
+ "Transverse frontopolar gyrus and sulcus*": {
+  "fr": "Gyrus et sillon fronto-polaires transverses",
+  "la": "Gyrus et sulcus frontopolaris transversus",
+  "forme": "un ou deux petits gyri transversaux au pôle frontal, qui interrompent F1 et F2",
+  "aire": {"droite_cm2": 9.39, "gauche_cm2": 5.8, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Superior frontal gyrus", "k": "ant", "min": 0.7, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "en avant du gyrus frontal supérieur"},
+   {"t": "cote", "avec": "Orbital gyri (Frontomarginal gyrus and sulcus*)", "k": "sup", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "au-dessus du gyrus fronto-marginal"},
+   {"t": "oeil", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "forme la pointe du pôle frontal avec le gyrus fronto-marginal"}
+  ]
+ },
+ "Paracentral gyrus and sulcus*": {
+  "fr": "Lobule paracentral",
+  "la": "Lobulus paracentralis",
+  "forme": "quadrilatère de la face médiale autour de l’encoche du sillon central ; il unit F4 et P3",
+  "aire": {"droite_cm2": 12.18, "gauche_cm2": 13.62, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": ["Cingulate gyrus and sulcus (Middle posterior part)", "Cingulate gyrus and sulcus (Posterior dorsal part)"], "k": "sup", "src": "S p.50", "txt": "au-dessus du sillon et du gyrus du cingulum"},
+   {"t": "cote", "avec": "Cingulate sulcus (Marginal part*)", "k": "ant", "min": 0.8, "src": "S p.50", "txt": "en avant de la partie marginale du sillon du cingulum"},
+   {"t": "cote", "avec": "Precuneus", "k": "ant", "src": "S p.50", "txt": "en avant du précuneus"},
+   {"t": "cote", "avec": "Superior frontal gyrus", "k": "post", "min": 0.8, "src": "S p.50", "txt": "en arrière de F1"},
+   {"t": "relie", "avec": ["Precentral gyrus", "Postcentral gyrus"], "d": 3, "src": "S p.50", "txt": "unit les gyri pré- et postcentral"},
+   {"t": "contact", "avec": "Falx cerebri", "d": 6, "src": "S p.46", "txt": "contre la faux"}
+  ],
+  "conflits": [
+   {"sujet": "synonyme", "dits": ["S p.51 : lobule paracentral aussi nommé « pli courbe »", "usage courant et Terminologia : le pli courbe est le gyrus angulaire"], "retenu": "ne pas employer « pli courbe » pour le lobule paracentral"}
+  ]
+ },
+ "Postcentral sulcus": {
+  "fr": "Sillon postcentral",
+  "la": "Sulcus postcentralis",
+  "forme": "sillon vertical, parallèle au sillon central, d’où part le sillon intrapariétal",
+  "aire": {"droite_cm2": 21.32, "gauche_cm2": 25.27, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Postcentral gyrus", "k": "post", "src": "S p.44", "txt": "en arrière du gyrus postcentral"},
+   {"t": "cote", "avec": ["Superior parietal lobule", "Supramarginal gyrus"], "k": "ant", "min": 0.8, "src": "S p.44", "txt": "en avant des lobules pariétaux"},
+   {"t": "contact", "avec": "Intraparietal sulcus", "d": 3, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.10", "txt": "le sillon intrapariétal en naît à angle droit au tiers supérieur"},
+   {"t": "cote", "avec": "Central sulcus", "k": "post", "src": "S p.44", "txt": "en arrière du sillon central"}
+  ]
+ },
+ "Postcentral gyrus": {
+  "fr": "Gyrus postcentral (P3)",
+  "la": "Gyrus postcentralis",
+  "forme": "bande verticale plus étroite que le gyrus précentral",
+  "aire": {"droite_cm2": 17.55, "gauche_cm2": 19.53, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Central sulcus", "k": "post", "src": "S p.44", "txt": "en arrière du sillon central"},
+   {"t": "cote", "avec": "Postcentral sulcus", "k": "ant", "src": "S p.44", "txt": "en avant du sillon postcentral"},
+   {"t": "contact", "avec": "Paracentral gyrus and sulcus*", "d": 3, "src": "S p.50", "txt": "se continue avec le lobule paracentral"},
+   {"t": "contact", "avec": "Insula (Subcentral gyrus and ant. and post. sulci*)", "d": 3, "src": "S p.45", "txt": "se continue avec l’opercule rolandique"},
+   {"t": "rapport", "avec": "Precentral gyrus", "min": 0.55, "max": 1.0, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4 (aires 18,5 et 22,4 cm²)", "txt": "un peu plus petit que le gyrus précentral"}
+  ]
+ },
+ "Intraparietal sulcus": {
+  "fr": "Sillon intrapariétal",
+  "la": "Sulcus intraparietalis",
+  "forme": "sillon antéro-postérieur profond, parallèle au bord supérieur, à peu près dans le prolongement du sillon frontal supérieur",
+  "aire": {"droite_cm2": 28.44, "gauche_cm2": 27.14, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Superior parietal lobule", "k": "inf", "min": 0.8, "src": "S p.44", "txt": "sous le lobule pariétal supérieur"},
+   {"t": "cote", "avec": ["Supramarginal gyrus", "Angular gyrus"], "k": "sup", "min": 0.8, "src": "S p.44", "txt": "au-dessus du lobule pariétal inférieur"},
+   {"t": "contact", "avec": "Postcentral sulcus", "d": 3, "src": "S p.44", "txt": "part du sillon postcentral"},
+   {"t": "contact", "avec": "Transverse occipital sulcus", "d": 5, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9 et 10", "txt": "se continue en arrière avec le sillon occipital supérieur et le sillon transverse"}
+  ]
+ },
+ "Superior parietal lobule": {
+  "fr": "Lobule pariétal supérieur (P1)",
+  "la": "Lobulus parietalis superior",
+  "forme": "quadrilatère entre le sillon intrapariétal et le bord supérieur, continu en dedans avec le précuneus",
+  "aire": {"droite_cm2": 18.77, "gauche_cm2": 22.04, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Intraparietal sulcus", "k": "sup", "min": 0.8, "src": "S p.44", "txt": "au-dessus du sillon intrapariétal"},
+   {"t": "cote", "avec": ["Supramarginal gyrus", "Angular gyrus"], "k": "med", "src": "S p.44", "txt": "en dedans du lobule pariétal inférieur"},
+   {"t": "cote", "avec": "Postcentral gyrus", "k": "post", "src": "S p.44", "txt": "en arrière du gyrus postcentral"},
+   {"t": "cote", "avec": "Precuneus", "k": "lat", "src": "S p.50", "txt": "en dehors du précuneus"},
+   {"t": "cote", "avec": "Superior occipital gyri", "k": "ant", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.10", "txt": "en avant du lobe occipital"}
+  ]
+ },
+ "Sulcus interm_prim-Jensen": {
+  "fr": "Sillon intermédiaire primaire (de Jensen)",
+  "la": "Sulcus intermedius primus",
+  "forme": "petit sillon descendant du sillon intrapariétal, en J, derrière l’extrémité du sillon latéral",
+  "aire": {"droite_cm2": 4.88, "gauche_cm2": 3.83, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "entre", "avec": ["Supramarginal gyrus", "Angular gyrus"], "d": 10, "min": 0.6, "src": "S p.44", "txt": "entre les gyri supramarginal et angulaire"},
+   {"t": "contact", "avec": "Intraparietal sulcus", "d": 4, "src": "S p.44", "txt": "se détache du sillon intrapariétal"},
+   {"t": "cote", "avec": "Lat_Fis-post", "k": "post", "src": "S p.44", "txt": "en arrière de l’extrémité du sillon latéral"}
+  ]
+ },
+ "Supramarginal gyrus": {
+  "fr": "Gyrus supramarginal",
+  "la": "Gyrus supramarginalis",
+  "forme": "gyrus arqué qui coiffe l’extrémité postérieure du sillon latéral",
+  "aire": {"droite_cm2": 19.58, "gauche_cm2": 23.18, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Sulcus interm_prim-Jensen", "k": "ant", "src": "S p.45", "txt": "en avant du sillon de Jensen"},
+   {"t": "cote", "avec": "Angular gyrus", "k": "ant", "src": "S p.45", "txt": "en avant du gyrus angulaire"},
+   {"t": "contact", "avec": "Lat_Fis-post", "d": 2, "src": "S p.45", "txt": "coiffe le sillon latéral"},
+   {"t": "cote", "avec": "Intraparietal sulcus", "k": "lat", "src": "S p.44 ; Destrieux 2010 p.10", "txt": "en dehors et au-dessous du sillon intrapariétal"},
+   {"t": "cote", "avec": "Temporal plane", "k": "sup", "min": 0.8, "src": "S p.45", "txt": "au-dessus du planum temporal"},
+   {"t": "cote", "avec": "Postcentral gyrus", "k": "post", "src": "S p.44", "txt": "en arrière du gyrus postcentral"}
+  ]
+ },
+ "Angular gyrus": {
+  "fr": "Gyrus angulaire (pli courbe)",
+  "la": "Gyrus angularis",
+  "forme": "gyrus arqué qui coiffe l’extrémité postérieure du sillon temporal supérieur",
+  "aire": {"droite_cm2": 23.07, "gauche_cm2": 19.32, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Sulcus interm_prim-Jensen", "k": "post", "src": "S p.45", "txt": "en arrière du sillon de Jensen"},
+   {"t": "cote", "avec": "Supramarginal gyrus", "k": "post", "src": "S p.45", "txt": "en arrière du gyrus supramarginal"},
+   {"t": "contact", "avec": "Superior temporal sulcus", "d": 2, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "coiffe l’extrémité du sillon temporal supérieur"},
+   {"t": "cote", "avec": "Intraparietal sulcus", "k": "inf", "min": 0.8, "src": "S p.44", "txt": "sous le sillon intrapariétal"},
+   {"t": "cote", "avec": "Lateral occipital gyrus (Middle occipital gyrus*)", "k": "ant", "min": 0.8, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.10", "txt": "en avant du gyrus occipital moyen"}
+  ]
+ },
+ "Precuneus": {
+  "fr": "Précuneus (P4)",
+  "la": "Precuneus",
+  "forme": "quadrilatère de la face médiale entre le sillon marginal et le sillon pariéto-occipital",
+  "aire": {"droite_cm2": 19.26, "gauche_cm2": 19.32, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Parieto-occipital sulcus", "k": "ant", "min": 0.8, "src": "S p.50-51", "txt": "en avant du sillon pariéto-occipital"},
+   {"t": "cote", "avec": "Cingulate sulcus (Marginal part*)", "k": "post", "min": 0.8, "src": "S p.50-51", "txt": "en arrière de la partie marginale du sillon du cingulum"},
+   {"t": "cote", "avec": ["Subparietal sulcus", "Cingulate gyrus and sulcus (Posterior dorsal part)"], "k": "sup", "min": 0.8, "src": "S p.50-51", "txt": "au-dessus du sillon subpariétal"},
+   {"t": "cote", "avec": "Cuneus", "k": "ant", "src": "S p.50", "txt": "en avant du cuneus"},
+   {"t": "cote", "avec": "Superior parietal lobule", "k": "med", "src": "S p.50", "txt": "en dedans du lobule pariétal supérieur"},
+   {"t": "contact", "avec": "Falx cerebri", "d": 6, "src": "S p.46", "txt": "contre la faux"}
+  ]
+ },
+ "Subparietal sulcus": {
+  "fr": "Sillon subpariétal",
+  "la": "Sulcus subparietalis",
+  "forme": "sillon de la face médiale, en T ou en Y renversé, dans la continuité du sillon du cingulum",
+  "aire": {"droite_cm2": 10.92, "gauche_cm2": 9.21, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Precuneus", "k": "inf", "min": 0.8, "src": "S p.50-51", "txt": "sous le précuneus"},
+   {"t": "cote", "avec": "Cingulate gyrus and sulcus (Posterior dorsal part)", "k": "post", "min": 0.6, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.10-11", "txt": "contourne en arrière et en haut le gyrus du cingulum"},
+   {"t": "contact", "avec": "Cingulate sulcus (Marginal part*)", "d": 6, "src": "S p.50-51", "txt": "prolonge le sillon du cingulum"},
+   {"t": "loin", "avec": "Corpus callosum", "d": 3, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.10-11", "txt": "séparé du corps calleux par le gyrus du cingulum"}
+  ]
+ },
+ "Parieto-occipital sulcus": {
+  "fr": "Sillon pariéto-occipital",
+  "la": "Sulcus parietooccipitalis",
+  "forme": "sillon profond de la face médiale, oblique en haut et en arrière, qui déborde un peu sur la face latérale",
+  "aire": {"droite_cm2": 17.7, "gauche_cm2": 17.13, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "entre", "avec": ["Precuneus", "Cuneus"], "d": 14, "min": 0.5, "src": "S p.47", "txt": "entre le précuneus et le cuneus"},
+   {"t": "contact", "avec": "Calcarine sulcus", "d": 3, "src": "S p.50", "txt": "rejoint en bas le sillon calcarin (dessin en Y)"},
+   {"t": "cote", "avec": "Cingulate sulcus (Marginal part*)", "k": "post", "src": "S p.50", "txt": "en arrière du sillon marginal"},
+   {"t": "oeil", "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "bout latéral court (environ 1,25 cm), à environ 5 cm du pôle occipital"}
+  ]
+ },
+ "Superior temporal gyrus (Lateral part)": {
+  "fr": "Gyrus temporal supérieur (T1), face latérale",
+  "la": "Gyrus temporalis superior (pars lateralis)",
+  "forme": "bande antéro-postérieure entre le sillon latéral et le sillon temporal supérieur",
+  "aire": {"droite_cm2": 15.2, "gauche_cm2": 15.46, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Superior temporal sulcus", "k": "sup", "min": 0.8, "src": "S p.44", "txt": "au-dessus du sillon temporal supérieur"},
+   {"t": "cote", "avec": "Middle temporal gyrus", "k": "sup", "src": "S p.44", "txt": "au-dessus du gyrus temporal moyen"},
+   {"t": "cote", "avec": ["Opercular part of inferior frontal gyrus", "Insula (Subcentral gyrus and ant. and post. sulci*)", "Supramarginal gyrus"], "k": "inf", "src": "S p.43", "txt": "sous le sillon latéral et les opercules fronto-pariétaux"},
+   {"t": "cote", "avec": "Insular lobe", "k": "lat", "src": "S p.45", "txt": "en dehors de l’insula"},
+   {"t": "contact", "avec": "Temporal pole", "d": 2, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "se perd en avant dans le pôle temporal"}
+  ]
+ },
+ "Superior temporal sulcus": {
+  "fr": "Sillon temporal supérieur",
+  "la": "Sulcus temporalis superior",
+  "forme": "long sillon profond, parallèle au sillon latéral, du pôle temporal au lobule pariétal inférieur où il se divise",
+  "aire": {"droite_cm2": 54.83, "gauche_cm2": 49.45, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "entre", "avec": ["Superior temporal gyrus (Lateral part)", "Middle temporal gyrus"], "d": 14, "min": 0.5, "src": "S p.44", "txt": "entre T1 et T2"},
+   {"t": "contact", "avec": "Angular gyrus", "d": 2, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "sa branche ascendante entre dans le gyrus angulaire"},
+   {"t": "contact", "avec": "Temporal pole", "d": 4, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "atteint en avant le pôle temporal"},
+   {"t": "oeil", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8-9", "txt": "court du pôle temporal au lobule pariétal inférieur"}
+  ]
+ },
+ "Middle temporal gyrus": {
+  "fr": "Gyrus temporal moyen (T2)",
+  "la": "Gyrus temporalis medius",
+  "forme": "bande entre les sillons temporaux supérieur et inférieur, continue avec le gyrus occipital moyen",
+  "aire": {"droite_cm2": 22.59, "gauche_cm2": 20.52, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Superior temporal gyrus (Lateral part)", "k": "inf", "src": "S p.44", "txt": "sous T1"},
+   {"t": "cote", "avec": "Inferior temporal gyrus", "k": "sup", "src": "S p.44", "txt": "au-dessus de T3"},
+   {"t": "contact", "avec": "Lateral occipital gyrus (Middle occipital gyrus*)", "d": 5, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "se continue avec le gyrus occipital moyen"}
+  ]
+ },
+ "Inferior temporal sulcus": {
+  "fr": "Sillon temporal inférieur",
+  "la": "Sulcus temporalis inferior",
+  "forme": "sillon de la face latérale, discontinu (2 à 7 segments), du pôle temporal à l’incisure préoccipitale",
+  "morceaux": [1, 7],
+  "aire": {"droite_cm2": 11.04, "gauche_cm2": 13.63, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "entre", "avec": ["Middle temporal gyrus", "Inferior temporal gyrus"], "d": 12, "min": 0.5, "src": "S p.44", "txt": "entre T2 et T3"},
+   {"t": "cote", "avec": "Superior temporal sulcus", "k": "inf", "src": "S p.44", "txt": "sous le sillon temporal supérieur"},
+   {"t": "cote", "avec": "Lateral occipitotemporal gyrus", "k": "lat", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8-9", "txt": "en dehors du gyrus fusiforme"},
+   {"t": "contact", "avec": "Temporal pole", "d": 5, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "commence au pôle temporal"},
+   {"t": "contact", "avec": "Anterior occipital sulcus*", "d": 8, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "se poursuit jusqu’au lobe occipital : la pièce actuelle ne fait que 33 mm d’avant en arrière"}
+  ],
+  "conflits": [
+   {"sujet": "nom des sillons temporaux", "dits": ["S p.44 : « sillon temporal moyen » entre T2 et T3, « temporal inférieur » sur la face inférieure", "Destrieux 2010 p.8-9 et TA : sillon temporal inférieur entre T2 et T3, sillon occipito-temporal en dessous"], "retenu": "TA (noms de l’atlas) ; rappeler le nom du cours en alias"}
+  ]
+ },
+ "Inferior temporal gyrus": {
+  "fr": "Gyrus temporal inférieur (T3)",
+  "la": "Gyrus temporalis inferior",
+  "forme": "bande du bord inféro-latéral du lobe temporal, visible en dehors et en dessous",
+  "aire": {"droite_cm2": 18.05, "gauche_cm2": 21.27, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Middle temporal gyrus", "k": "inf", "src": "S p.44", "txt": "sous T2"},
+   {"t": "cote", "avec": "Lateral occipitotemporal gyrus", "k": "lat", "src": "S p.47", "txt": "en dehors du gyrus fusiforme"},
+   {"t": "cote", "avec": "Tentorium cerebelli", "k": "sup", "min": 0.8, "src": "S p.85", "txt": "au-dessus de la tente et du plancher moyen"}
+  ]
+ },
+ "Occipitotemporal sulcus (Lateral part*)": {
+  "fr": "Sillon occipito-temporal (latéral)",
+  "la": "Sulcus occipitotemporalis",
+  "forme": "sillon antéro-postérieur discontinu de la face inférieure",
+  "nom_douteux": "« (partie latérale) » est inutile : c’est le sillon occipito-temporal tout court ; le sillon médial est le sillon collatéral",
+  "morceaux": [1, 3],
+  "aire": {"droite_cm2": 9.13, "gauche_cm2": 8.53, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "entre", "avec": ["Inferior temporal gyrus", "Lateral occipitotemporal gyrus"], "d": 12, "min": 0.5, "src": "S p.47", "txt": "entre T3 et le gyrus fusiforme"},
+   {"t": "cote", "avec": "Collateral sulcus", "k": "lat", "src": "S p.47", "txt": "en dehors du sillon collatéral"},
+   {"t": "oeil", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "n’atteint pas le pôle temporal"}
+  ]
+ },
+ "Lateral occipitotemporal gyrus": {
+  "fr": "Gyrus occipito-temporal latéral (fusiforme, T4-O4)",
+  "la": "Gyrus occipitotemporalis lateralis",
+  "forme": "long gyrus en fuseau de la face inférieure",
+  "aire": {"droite_cm2": 13.6, "gauche_cm2": 13.48, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "entre", "avec": ["Collateral sulcus", "Occipitotemporal sulcus (Lateral part*)"], "d": 14, "min": 0.5, "src": "S p.47 et 49", "txt": "entre les sillons collatéral et occipito-temporal"},
+   {"t": "cote", "avec": "Inferior temporal gyrus", "k": "med", "src": "S p.47", "txt": "en dedans de T3"},
+   {"t": "cote", "avec": ["Medial occipitotemporal gyrus (Parahippocampal*)", "Lingual gyrus"], "k": "lat", "src": "S p.47", "txt": "en dehors des gyri parahippocampique et lingual"},
+   {"t": "cote", "avec": "Tentorium cerebelli", "k": "sup", "min": 0.8, "src": "S p.85", "txt": "repose sur la tente du cervelet"}
+  ]
+ },
+ "Collateral sulcus": {
+  "fr": "Sillon collatéral",
+  "la": "Sulcus collateralis",
+  "forme": "long sillon antéro-postérieur de la face inférieure, du pôle occipital au voisinage du pôle temporal ; il soulève l’éminence collatérale dans le ventricule",
+  "nom_douteux": "« Scissure collatérale » : terme actuel « sillon collatéral »",
+  "aire": {"droite_cm2": 18.57, "gauche_cm2": 19.4, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": ["Medial occipitotemporal gyrus (Parahippocampal*)", "Lingual gyrus"], "k": "lat", "src": "S p.47", "txt": "en dehors des gyri parahippocampique et lingual"},
+   {"t": "cote", "avec": "Lateral occipitotemporal gyrus", "k": "med", "src": "S p.47", "txt": "en dedans du gyrus fusiforme"},
+   {"t": "cote", "avec": "Calcarine sulcus", "k": "inf", "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "sous le sillon calcarin, le gyrus lingual entre les deux"},
+   {"t": "cote", "avec": "Lateral ventricle", "k": "inf", "min": 0.8, "src": "S p.77", "txt": "sous la corne temporale et le carrefour"}
+  ]
+ },
+ "Posterior transverse collateral sulcus": {
+  "fr": "Sillon collatéral transverse postérieur",
+  "la": "Sulcus collateralis transversus posterior",
+  "forme": "petite branche transversale du bout postérieur du sillon collatéral",
+  "aire": {"droite_cm2": 4.43, "gauche_cm2": 3.93, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "contact", "avec": "Collateral sulcus", "d": 4, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "branche du sillon collatéral"},
+   {"t": "cote", "avec": "Collateral sulcus", "k": "post", "min": 0.7, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "à son extrémité occipitale"},
+   {"t": "contact", "avec": "Occipital pole", "d": 4, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "borde en avant le pôle occipital"}
+  ]
+ },
+ "Medial occipitotemporal gyrus (Parahippocampal*)": {
+  "fr": "Gyrus parahippocampique (T5)",
+  "la": "Gyrus parahippocampalis",
+  "forme": "gyrus médial de la face inférieure du lobe temporal ; il se recourbe en avant en crochet (uncus) et se continue en arrière avec l’isthme et le gyrus lingual",
+  "aire": {"droite_cm2": 13.48, "gauche_cm2": 14.44, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Collateral sulcus", "k": "med", "src": "S p.47", "txt": "en dedans du sillon collatéral"},
+   {"t": "cote", "avec": "Hippocampus", "k": "inf", "src": "S p.77", "txt": "sous l’hippocampe"},
+   {"t": "cote", "avec": "Midbrain", "k": "lat", "src": "S p.47-49", "txt": "en dehors du mésencéphale"},
+   {"t": "contact", "avec": "Lingual gyrus", "d": 4, "src": "S p.49", "txt": "se continue avec le gyrus lingual"},
+   {"t": "contact", "avec": "Tentorium cerebelli", "d": 6, "src": "S p.85", "txt": "bord médial au-dessus du bord libre de la tente"}
+  ]
+ },
+ "Transverse temporal gyri": {
+  "fr": "Gyri temporaux transverses (de Heschl)",
+  "la": "Gyri temporales transversi",
+  "forme": "un ou deux petits gyri obliques en avant et en dehors, cachés sur la lèvre inférieure du sillon latéral",
+  "nom_douteux": "singulier dans l’index alors que le latin et l’anglais sont au pluriel : « Gyri temporaux transverses (de Heschl) »",
+  "aire": {"droite_cm2": 3.42, "gauche_cm2": 4.27, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Temporal plane", "k": "ant", "src": "S p.45", "txt": "en avant du planum temporal"},
+   {"t": "cote", "avec": "Superior temporal gyrus (Lateral part)", "k": "med", "min": 0.7, "src": "S p.45", "txt": "en dedans de la face latérale de T1"},
+   {"t": "cote", "avec": ["Insula (Subcentral gyrus and ant. and post. sulci*)", "Supramarginal gyrus"], "k": "inf", "src": "S p.45", "txt": "sous l’opercule fronto-pariétal"},
+   {"t": "cote", "avec": "Insular lobe", "k": "post", "min": 0.6, "src": "S p.45", "txt": "en arrière et en dehors de l’insula"},
+   {"t": "oeil", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "axe oblique en avant et en dehors, parallèle au sillon temporal transverse"}
+  ]
+ },
+ "Temporal plane": {
+  "fr": "Planum temporal",
+  "la": "Planum temporale",
+  "forme": "triangle presque plat de la face supérieure de T1, derrière le gyrus de Heschl",
+  "aire": {"droite_cm2": 7.52, "gauche_cm2": 9.48, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Transverse temporal gyri", "k": "post", "src": "S p.45", "txt": "en arrière du gyrus de Heschl"},
+   {"t": "cote", "avec": ["Supramarginal gyrus", "Insula (Subcentral gyrus and ant. and post. sulci*)"], "k": "inf", "src": "S p.45", "txt": "sous l’opercule pariétal"},
+   {"t": "cote", "avec": "Superior temporal sulcus", "k": "sup", "src": "S p.45", "txt": "au-dessus du sillon temporal supérieur"},
+   {"t": "contact", "avec": "Lat_Fis-post", "d": 3, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "bordé en dedans par le sillon latéral"}
+  ]
+ },
+ "Temporal pole": {
+  "fr": "Pôle temporal",
+  "la": "Polus temporalis",
+  "forme": "pointe conique où se fondent les gyri temporaux",
+  "aire": {"droite_cm2": 11.91, "gauche_cm2": 12.71, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": ["Superior temporal gyrus (Lateral part)", "Middle temporal gyrus", "Inferior temporal gyrus"], "k": "ant", "min": 0.8, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "en avant des gyri temporaux"},
+   {"t": "cote", "avec": "Orbital gyri", "k": "inf", "min": 0.8, "src": "S p.43", "txt": "sous le lobe frontal"},
+   {"t": "cote", "avec": "Amygdaloid body", "k": "ant", "src": "S p.77", "txt": "en avant de l’amygdale"},
+   {"t": "oeil", "src": "S p.76", "txt": "le ventricule s’arrête à environ 2 cm derrière le pôle"}
+  ]
+ },
+ "Calcarine sulcus": {
+  "fr": "Sillon calcarin",
+  "la": "Sulcus calcarinus",
+  "forme": "sillon profond de la face médiale, en arc convexe en haut, du dessous du splénium au pôle occipital ; il soulève le calcar avis dans la corne occipitale",
+  "aire": {"droite_cm2": 18.51, "gauche_cm2": 19.69, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "entre", "avec": ["Cuneus", "Lingual gyrus"], "d": 14, "min": 0.5, "src": "S p.47 et 50", "txt": "entre le cuneus et le gyrus lingual"},
+   {"t": "contact", "avec": "Parieto-occipital sulcus", "d": 3, "src": "S p.50", "txt": "reçoit le sillon pariéto-occipital"},
+   {"t": "cote", "avec": "Corpus callosum", "k": "post", "min": 0.8, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "commence sous et derrière le splénium"},
+   {"t": "contact", "avec": "Occipital pole", "d": 4, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "atteint le pôle occipital"}
+  ]
+ },
+ "Cuneus": {
+  "fr": "Cuneus (O6)",
+  "la": "Cuneus",
+  "forme": "coin de la face médiale entre les sillons pariéto-occipital et calcarin",
+  "aire": {"droite_cm2": 15.41, "gauche_cm2": 14.52, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Calcarine sulcus", "k": "sup", "src": "S p.47 et 50", "txt": "au-dessus du sillon calcarin"},
+   {"t": "cote", "avec": "Parieto-occipital sulcus", "k": "post", "src": "S p.47 et 50", "txt": "en arrière du sillon pariéto-occipital"},
+   {"t": "cote", "avec": "Lingual gyrus", "k": "sup", "src": "S p.50", "txt": "au-dessus du gyrus lingual"},
+   {"t": "contact", "avec": "Falx cerebri", "d": 6, "src": "S p.46", "txt": "contre la faux"},
+   {"t": "cote", "avec": "Superior occipital gyri", "k": "med", "min": 0.8, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "en dedans du gyrus occipital supérieur"}
+  ]
+ },
+ "Lingual gyrus": {
+  "fr": "Gyrus lingual (O5)",
+  "la": "Gyrus lingualis",
+  "forme": "gyrus de la face inféro-médiale entre les sillons calcarin et collatéral, posé sur la tente",
+  "aire": {"droite_cm2": 20.82, "gauche_cm2": 21.22, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Calcarine sulcus", "k": "inf", "src": "S p.47-49", "txt": "sous le sillon calcarin"},
+   {"t": "cote", "avec": "Collateral sulcus", "k": "med", "src": "S p.47", "txt": "en dedans du sillon collatéral"},
+   {"t": "cote", "avec": "Tentorium cerebelli", "k": "sup", "min": 0.8, "src": "S p.85", "txt": "repose sur la tente"},
+   {"t": "cote", "avec": "Medial occipitotemporal gyrus (Parahippocampal*)", "k": "post", "src": "S p.49", "txt": "en arrière du gyrus parahippocampique"}
+  ]
+ },
+ "Superior occipital gyri": {
+  "fr": "Gyrus occipital supérieur (O1)",
+  "la": "Gyrus occipitalis superior",
+  "forme": "gyrus du bord supérieur, continu avec P1 et le cuneus",
+  "nom_douteux": "pluriel « Gyri occipitaux supérieurs » : la pièce est un seul gyrus, O1",
+  "aire": {"droite_cm2": 11.98, "gauche_cm2": 10.66, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Lateral occipital gyrus (Middle occipital gyrus*)", "k": "med", "min": 0.8, "src": "S p.44", "txt": "en dedans et au-dessus du gyrus occipital moyen"},
+   {"t": "cote", "avec": "Superior parietal lobule", "k": "post", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "en arrière du lobule pariétal supérieur"},
+   {"t": "cote", "avec": "Transverse occipital sulcus", "k": "sup", "min": 0.6, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "au-dessus du sillon occipital supérieur"}
+  ]
+ },
+ "Lateral occipital gyrus (Middle occipital gyrus*)": {
+  "fr": "Gyrus occipital moyen (O2)",
+  "la": "Gyrus occipitalis medius",
+  "forme": "grande partie de la face latérale du lobe occipital",
+  "aire": {"droite_cm2": 17.01, "gauche_cm2": 16.68, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Superior occipital gyri", "k": "lat", "min": 0.8, "src": "S p.44", "txt": "en dehors de O1"},
+   {"t": "cote", "avec": "Inferior occipital gyrus and sulcus*", "k": "sup", "src": "S p.44", "txt": "au-dessus de O3"},
+   {"t": "cote", "avec": "Middle temporal gyrus", "k": "post", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "en arrière du gyrus temporal moyen"}
+  ]
+ },
+ "Inferior occipital gyrus and sulcus*": {
+  "fr": "Gyrus et sillon occipitaux inférieurs (O3)",
+  "la": "Gyrus et sulcus occipitalis inferior",
+  "forme": "gyrus du bord inféro-latéral, dans le prolongement de T3",
+  "aire": {"droite_cm2": 10.74, "gauche_cm2": 13.22, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Lateral occipital gyrus (Middle occipital gyrus*)", "k": "inf", "src": "S p.44", "txt": "sous O2"},
+   {"t": "cote", "avec": "Inferior temporal gyrus", "k": "post", "min": 0.8, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "en arrière de T3"},
+   {"t": "cote", "avec": "Lateral occipitotemporal gyrus", "k": "lat", "min": 0.8, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "en dehors du gyrus fusiforme"}
+  ]
+ },
+ "Lunate sulcus": {
+  "fr": "Sillon lunaire (et occipital moyen)",
+  "la": "Sulcus lunatus",
+  "forme": "sillon vertical en croissant ouvert en arrière, en avant du pôle occipital, avec le sillon occipital moyen",
+  "morceaux": [1, 2],
+  "aire": {"droite_cm2": 8.29, "gauche_cm2": 9.55, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "contact", "avec": "Lateral occipital gyrus (Middle occipital gyrus*)", "d": 2, "min": 0.3, "src": "S p.44", "txt": "creusé dans le gyrus occipital moyen"},
+   {"t": "cote", "avec": "Occipital pole", "k": "ant", "min": 0.8, "src": "S p.44", "txt": "en avant du pôle occipital"},
+   {"t": "oeil", "src": "S p.44", "txt": "croissant ; inconstant et variable"}
+  ],
+  "conflits": [
+   {"sujet": "place", "dits": ["S p.44 : sillon en croissant du lobe occipital", "S p.47 : le nom apparaît près du pôle temporal, sans doute une coquille"], "retenu": "S p.44"}
+  ]
+ },
+ "Transverse occipital sulcus": {
+  "fr": "Sillons occipital supérieur et occipital transverse",
+  "la": "Sulcus occipitalis transversus",
+  "forme": "suite du sillon intrapariétal, croisée à angle droit par un court sillon transversal",
+  "nom_douteux": "la pièce réunit deux sillons : occipital supérieur et transverse",
+  "aire": {"droite_cm2": 12.7, "gauche_cm2": 10.38, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "contact", "avec": "Intraparietal sulcus", "d": 5, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "prolonge le sillon intrapariétal"},
+   {"t": "entre", "avec": ["Superior occipital gyri", "Lateral occipital gyrus (Middle occipital gyrus*)"], "d": 14, "min": 0.5, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "entre O1 et O2"},
+   {"t": "cote", "avec": "Occipital pole", "k": "ant", "min": 0.7, "src": "S p.43", "txt": "isole en avant le pôle occipital"}
+  ]
+ },
+ "Anterior occipital sulcus*": {
+  "fr": "Sillon occipital antérieur et incisure préoccipitale",
+  "la": "Sulcus occipitalis anterior",
+  "forme": "petit sillon vertical du bord inféro-latéral, limite entre lobes temporal et occipital",
+  "aire": {"droite_cm2": 6.64, "gauche_cm2": 6.6, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": ["Middle temporal gyrus", "Inferior temporal gyrus"], "k": "post", "min": 0.7, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "en arrière des gyri temporaux"},
+   {"t": "cote", "avec": ["Lateral occipital gyrus (Middle occipital gyrus*)", "Inferior occipital gyrus and sulcus*"], "k": "ant", "min": 0.7, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "en avant des gyri occipitaux"},
+   {"t": "oeil", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "remonte de l’incisure du bord inférieur"}
+  ]
+ },
+ "Occipital pole": {
+  "fr": "Pôle occipital",
+  "la": "Polus occipitalis",
+  "forme": "pointe postérieure conique de l’hémisphère",
+  "aire": {"droite_cm2": 23.43, "gauche_cm2": 14.62, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": ["Lateral occipital gyrus (Middle occipital gyrus*)", "Inferior occipital gyrus and sulcus*", "Lingual gyrus", "Cuneus"], "k": "post", "min": 0.7, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "en arrière des gyri occipitaux"},
+   {"t": "cote", "avec": "Tentorium cerebelli", "k": "sup", "min": 0.8, "src": "S p.85", "txt": "au-dessus de la tente"},
+   {"t": "oeil", "src": "S p.76", "txt": "la corne occipitale du ventricule s’arrête à moins de 1 cm du cortex"}
+  ]
+ },
+ "Insular lobe": {
+  "fr": "Insula",
+  "la": "Lobus insularis",
+  "forme": "pyramide triangulaire à base supérieure et sommet antéro-inférieur (limen), cachée au fond du sillon latéral ; surface plissée en éventail : 3 gyri courts en avant, 2 gyri longs en arrière",
+  "dans": ["White matter of telencephalon"],
+  "regles": [
+   {"t": "cote", "avec": "Claustrum", "k": "lat", "src": "S p.72", "txt": "en dehors du claustrum"},
+   {"t": "cote", "avec": "Extreme capsule", "k": "lat", "src": "S p.72 et 82", "txt": "en dehors de la capsule extrême"},
+   {"t": "cote", "avec": "Putamen", "k": "lat", "src": "S p.71", "txt": "en dehors du putamen"},
+   {"t": "cote", "avec": ["Opercular part of inferior frontal gyrus", "Insula (Subcentral gyrus and ant. and post. sulci*)", "Superior temporal gyrus (Lateral part)"], "k": "med", "src": "S p.45", "txt": "recouverte par les opercules"},
+   {"t": "contact", "avec": "Circular sulcus of insula", "d": 3, "src": "S p.45", "txt": "cernée par le sillon circulaire"},
+   {"t": "contact", "avec": "Insular branches of middle cerebral artery (M2-segment)", "d": 2, "src": "S p.45", "txt": "les branches M2 sont posées sur sa surface"},
+   {"t": "cote", "avec": ["Transverse temporal gyri", "Temporal plane"], "k": "ant", "min": 0.7, "src": "S p.45", "txt": "en avant du planum temporal"},
+   {"t": "oeil", "src": "S p.45", "txt": "le modèle actuel est une plaque lisse en 3 morceaux : gyri et sillon central à dessiner"}
+  ],
+  "conflits": [
+   {"sujet": "direction des gyri", "dits": ["S p.45 : gyri courts verticaux, gyri longs horizontaux", "Naidich 2004 et Destrieux p.8 : éventail oblique, gyri longs obliques en bas et en avant", "Gray 1918 : un seul gyrus long, bifide en haut"], "retenu": "éventail, 3 courts et 2 longs"}
+  ]
+ },
+ "Circular sulcus of insula": {
+  "fr": "Sillon circulaire de l’insula (de Reil)",
+  "la": "Sulcus circularis insulae",
+  "forme": "sillon qui cerne l’insula sur trois côtés : antérieur, supérieur et inférieur, ouvert au limen",
+  "aire": {"droite_cm2": 28.68, "gauche_cm2": 32.72, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "contact", "avec": "Insular lobe", "d": 3, "min": 0.3, "src": "S p.45", "txt": "au bord de l’insula"},
+   {"t": "cote", "avec": ["Opercular part of inferior frontal gyrus", "Insula (Subcentral gyrus and ant. and post. sulci*)"], "k": "med", "min": 0.7, "src": "S p.45", "txt": "en dedans des opercules"},
+   {"t": "contact", "avec": "Superior temporal gyrus (Lateral part)", "d": 4, "min": 0.1, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "le segment inférieur longe la face supérieure de T1"},
+   {"t": "oeil", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "la pièce du modèle ne semble contenir que le segment supérieur"}
+  ]
+ },
+ "Short gyri of insula": {
+  "fr": "Gyri courts de l’insula",
+  "la": "Gyri breves insulae",
+  "forme": "trois gyri antérieurs (antérieur, moyen, postérieur) en éventail convergeant vers le sommet ; le moyen est souvent petit",
+  "morceaux": [1, 3],
+  "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "à sculpter dans la surface de l’insula, avec les gyri longs et le sillon central"},
+  "aire": {"droite_cm2": 4.58, "gauche_cm2": 5.32, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Long gyri of insula", "k": "ant", "src": "S p.45", "txt": "en avant des gyri longs"},
+   {"t": "cote", "avec": "Central sulcus of insula", "k": "ant", "src": "S p.45", "txt": "en avant du sillon central de l’insula"},
+   {"t": "cote", "avec": "Extreme capsule", "k": "lat", "src": "S p.72", "txt": "en dehors de la capsule extrême"},
+   {"t": "contact", "avec": "Circular sulcus of insula", "d": 3, "src": "S p.45", "txt": "bordés en haut et en avant par le sillon circulaire"},
+   {"t": "oeil", "src": "A Naidich et al. 2004, AJNR 25:222-232 (résumé lu, page non relue)", "txt": "trois gyri séparés par deux sillons courts ; le moyen est réduit dans un tiers des cas", "averifier": true}
+  ]
+ },
+ "Long gyri of insula": {
+  "fr": "Gyri longs de l’insula",
+  "la": "Gyri longi insulae",
+  "forme": "deux gyri postérieurs (antérieur et postérieur), plus longs, obliques en bas et en avant",
+  "morceaux": [1, 2],
+  "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "avec les gyri courts"},
+  "regles": [
+   {"t": "cote", "avec": "Short gyri of insula", "k": "post", "src": "S p.45", "txt": "en arrière des gyri courts"},
+   {"t": "cote", "avec": "Central sulcus of insula", "k": "post", "src": "S p.45", "txt": "en arrière du sillon central de l’insula"},
+   {"t": "cote", "avec": "Extreme capsule", "k": "lat", "src": "S p.72", "txt": "en dehors de la capsule extrême"},
+   {"t": "oeil", "src": "A Naidich et al. 2004, AJNR 25:222-232 (résumé lu, page non relue)", "txt": "le gyrus long antérieur est le plus grand des deux", "averifier": true}
+  ]
+ },
+ "Central sulcus of insula": {
+  "fr": "Sillon central de l’insula",
+  "la": "Sulcus centralis insulae",
+  "forme": "sillon oblique en bas et en avant, à peu près parallèle au sillon central de l’hémisphère, du sillon circulaire supérieur vers le limen",
+  "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "le nom existe dans l’index comme simple repère, sans forme"},
+  "regles": [
+   {"t": "entre", "avec": ["Short gyri of insula", "Long gyri of insula"], "d": 8, "min": 0.6, "src": "S p.45", "txt": "entre gyri courts et longs"},
+   {"t": "contact", "avec": "Circular sulcus of insula", "d": 3, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "part du segment supérieur du sillon circulaire"},
+   {"t": "oeil", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "direction antéro-inférieure"}
+  ]
+ },
+ "Limen insulae": {
+  "fr": "Limen de l’insula",
+  "la": "Limen insulae",
+  "forme": "seuil arrondi à l’extrémité antéro-inférieure de l’insula, au-dessus duquel l’artère cérébrale moyenne se coude",
+  "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "le nom existe comme repère ; suffit si l’avant de l’insula est bien modelé"},
+  "regles": [
+   {"t": "contact", "avec": "Insular lobe", "d": 2, "src": "S p.45", "txt": "extrémité antéro-inférieure de l’insula"},
+   {"t": "cote", "avec": "Anterior perforated substance", "k": "lat", "src": "S p.45", "txt": "en dehors de l’espace perforé antérieur"},
+   {"t": "contact", "avec": "Uncinate fasciculus", "d": 4, "src": "A Kier et al. 2004, AJNR 25:677-691 (résumé lu, page non relue)", "txt": "le faisceau unciné passe dessous", "averifier": true},
+   {"t": "contact", "avec": "Middle cerebral artery (M1-segment)", "d": 4, "src": "S p.45", "txt": "au contact de l’artère cérébrale moyenne, à la jonction M1-M2"}
+  ]
+ },
+ "Cingulate gyrus and sulcus (Middle anterior part)": {
+  "fr": "Cortex cingulaire moyen antérieur (gyrus et sillon)",
+  "la": "Gyrus et sulcus cinguli (pars media anterior)",
+  "forme": "bande arquée au-dessus de la partie antérieure du corps calleux",
+  "nom_douteux": "préciser « gyrus et sillon » et la numérotation (aMCC)",
+  "aire": {"droite_cm2": 12.32, "gauche_cm2": 12.23, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Corpus callosum", "k": "sup", "src": "S p.50", "txt": "au-dessus du corps calleux"},
+   {"t": "cote", "avec": "Superior frontal gyrus", "k": "inf", "src": "S p.50", "txt": "sous le gyrus frontal supérieur"},
+   {"t": "cote", "avec": "Cingulate gyrus and sulcus (Middle posterior part)", "k": "ant", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.11", "txt": "en avant de la partie moyenne postérieure"},
+   {"t": "contact", "avec": "Falx cerebri", "d": 8, "src": "S p.46", "txt": "face médiale vers la faux"}
+  ]
+ },
+ "Cingulate gyrus and sulcus (Middle posterior part)": {
+  "fr": "Cortex cingulaire moyen postérieur (gyrus et sillon)",
+  "la": "Gyrus et sulcus cinguli (pars media posterior)",
+  "forme": "bande au-dessus du tronc du corps calleux",
+  "aire": {"droite_cm2": 13.25, "gauche_cm2": 12.38, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Corpus callosum", "k": "sup", "src": "S p.50", "txt": "au-dessus du corps calleux"},
+   {"t": "cote", "avec": ["Superior frontal gyrus", "Paracentral gyrus and sulcus*"], "k": "inf", "src": "S p.50", "txt": "sous F1 et le lobule paracentral"},
+   {"t": "cote", "avec": "Cingulate gyrus and sulcus (Middle anterior part)", "k": "post", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.11", "txt": "en arrière de la partie moyenne antérieure"},
+   {"t": "cote", "avec": "Cingulate gyrus and sulcus (Posterior dorsal part)", "k": "ant", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.11", "txt": "en avant de la partie postérieure dorsale"}
+  ]
+ },
+ "Cingulate gyrus and sulcus (Posterior dorsal part)": {
+  "fr": "Cortex cingulaire postérieur dorsal",
+  "la": "Gyrus cinguli (pars posterodorsalis)",
+  "forme": "bande au-dessus et en arrière du splénium",
+  "aire": {"droite_cm2": 4.12, "gauche_cm2": 4.44, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Corpus callosum", "k": "sup", "min": 0.8, "src": "S p.50", "txt": "au-dessus de l’arrière du corps calleux"},
+   {"t": "cote", "avec": ["Subparietal sulcus", "Precuneus"], "k": "inf", "min": 0.8, "src": "S p.50", "txt": "sous le sillon subpariétal et le précuneus"},
+   {"t": "cote", "avec": "Cingulate gyrus and sulcus (Middle posterior part)", "k": "post", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.11", "txt": "en arrière de la partie moyenne"}
+  ]
+ },
+ "Cingulate gyrus (Posteroventral part*)": {
+  "fr": "Cortex cingulaire postérieur ventral (isthme du gyrus du cingulum)",
+  "la": "Isthmus gyri cinguli",
+  "forme": "partie étroite qui contourne le splénium et rejoint le gyrus parahippocampique",
+  "nom_douteux": "ajouter « isthme », nom du cours et de la Terminologia",
+  "morceaux": [1, 2],
+  "aire": {"droite_cm2": 2.61, "gauche_cm2": 2.5, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Corpus callosum", "k": "post", "min": 0.7, "src": "S p.50", "txt": "derrière et sous le splénium"},
+   {"t": "cote", "avec": "Calcarine sulcus", "k": "ant", "min": 0.7, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "en avant du sillon calcarin"},
+   {"t": "relie", "avec": ["Cingulate gyrus and sulcus (Posterior dorsal part)", "Medial occipitotemporal gyrus (Parahippocampal*)"], "d": 4, "src": "S p.50-51", "txt": "relie le gyrus du cingulum au gyrus parahippocampique"}
+  ]
+ },
+ "Cingulate sulcus (Marginal part*)": {
+  "fr": "Sillon du cingulum, branche marginale",
+  "la": "Sulcus cinguli (ramus marginalis)",
+  "forme": "branche qui remonte jusqu’au bord supérieur, juste derrière l’extrémité du sillon central",
+  "aire": {"droite_cm2": 11.23, "gauche_cm2": 9.88, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Paracentral gyrus and sulcus*", "k": "post", "min": 0.8, "src": "S p.50", "txt": "en arrière du lobule paracentral"},
+   {"t": "cote", "avec": "Precuneus", "k": "ant", "min": 0.8, "src": "S p.50", "txt": "en avant du précuneus"},
+   {"t": "cote", "avec": "Central sulcus", "k": "post", "min": 0.8, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.5-6", "txt": "se termine derrière et en dedans du bout du sillon central"}
+  ]
+ },
+ "Anterior cingulate gyrus and sulcus": {
+  "fr": "Cortex cingulaire antérieur (gyrus et sillon)",
+  "la": "Gyrus et sulcus cinguli (pars anterior)",
+  "forme": "partie qui contourne le genou du corps calleux et descend sous lui jusqu’à l’aire subcalleuse",
+  "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "pièce G_and_S_cingul-Ant de Destrieux ; aucune pièce du modèle ne porte ce nom et le gyrus du cingulum s’arrête à z = 35 mm, derrière le genou : vérifier s’il y a un trou ou si F1 la recouvre"},
+  "aire": {"droite_cm2": 24.49, "gauche_cm2": 18.89, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Corpus callosum", "k": "ant", "min": 0.6, "src": "S p.50", "txt": "en avant du genou du corps calleux"},
+   {"t": "cote", "avec": "Superior frontal gyrus", "k": "med", "min": 0.5, "src": "S p.50", "txt": "en dedans et en arrière de F1"},
+   {"t": "contact", "avec": "Cingulate gyrus and sulcus (Middle anterior part)", "d": 2, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.11", "txt": "continue la partie moyenne antérieure"},
+   {"t": "contact", "avec": "Subcallosal area", "d": 3, "src": "S p.50", "txt": "se continue avec l’aire subcalleuse"},
+   {"t": "croise", "vrai": false, "src": "S p.50", "txt": "reste d’un côté"}
+  ]
+ },
+ "Subcallosal area": {
+  "fr": "Aire subcalleuse (gyrus paraterminal)",
+  "la": "Area subcallosa",
+  "forme": "petite plage de cortex sous le rostre, en avant de la lame terminale",
+  "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "carrefour olfactif médial"},
+  "aire": {"droite_cm2": 2.41, "gauche_cm2": 2.13, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Corpus callosum", "k": "inf", "min": 0.7, "src": "S p.50", "txt": "sous le genou et le rostre du corps calleux"},
+   {"t": "cote", "avec": "Lamina terminalis", "k": "ant", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.11", "txt": "en avant de la lame terminale"},
+   {"t": "cote", "avec": "Straight gyrus (Gyrus rectus)", "k": "sup", "min": 0.6, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.11", "txt": "au-dessus et en arrière du gyrus droit"},
+   {"t": "contact", "avec": "Anterior cingulate gyrus and sulcus", "d": 3, "src": "S p.50", "txt": "extrémité du gyrus du cingulum"}
+  ]
+ },
+ "Sulcus of corpus callosum": {
+  "fr": "Sillon du corps calleux (péricalleux)",
+  "la": "Sulcus corporis callosi",
+  "forme": "fente entre le corps calleux et le gyrus du cingulum ; l’artère péricalleuse et l’indusium griseum sont au voisinage",
+  "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "surtout un vide à respecter entre cingulum et corps calleux"},
+  "aire": {"droite_cm2": 10.21, "gauche_cm2": 9.08, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "entre", "avec": ["Corpus callosum", ["Cingulate gyrus and sulcus (Middle anterior part)", "Cingulate gyrus and sulcus (Middle posterior part)", "Cingulate gyrus and sulcus (Posterior dorsal part)"]], "d": 8, "min": 0.6, "src": "S p.50", "txt": "entre le corps calleux et le gyrus du cingulum"},
+   {"t": "contact", "avec": "Longitudinal striae", "d": 4, "src": "S p.56", "txt": "les stries longitudinales sont dans son plancher"}
+  ]
+ },
+ "Suborbital sulcus": {
+  "fr": "Sillon suborbitaire (rostral)",
+  "la": "Sulcus suborbitalis",
+  "forme": "petit sillon horizontal de la face médiale, au-dessus du gyrus droit",
+  "absente": {"interet": 1, "difficulte": 1, "cours": false, "note": "pièce S_suborbital"},
+  "aire": {"droite_cm2": 2.74, "gauche_cm2": 5.67, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Straight gyrus (Gyrus rectus)", "k": "sup", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "au-dessus du gyrus droit"},
+   {"t": "cote", "avec": "Superior frontal gyrus", "k": "inf", "min": 0.7, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.7", "txt": "sous le gyrus frontal supérieur"}
+  ]
+ },
+ "Planum polare": {
+  "fr": "Planum polaire",
+  "la": "Planum polare",
+  "forme": "surface plane de T1 en avant du gyrus de Heschl",
+  "absente": {"interet": 2, "difficulte": 1, "cours": false, "note": "pièce G_temp_sup-Plan_polar ; à vérifier : sans elle la lèvre inférieure du sillon latéral est trouée"},
+  "aire": {"droite_cm2": 6.9, "gauche_cm2": 6.08, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "cote", "avec": "Transverse temporal gyri", "k": "ant", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "en avant du gyrus de Heschl"},
+   {"t": "cote", "avec": "Insular lobe", "k": "inf", "min": 0.7, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "sous l’insula"},
+   {"t": "contact", "avec": "Temporal pole", "d": 3, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "atteint le pôle temporal"}
+  ]
+ },
+ "Transverse temporal sulcus": {
+  "fr": "Sillon temporal transverse",
+  "la": "Sulcus temporalis transversus",
+  "forme": "petit sillon oblique en avant et en dehors sur la face supérieure de T1",
+  "absente": {"interet": 1, "difficulte": 1, "cours": false, "note": "pièce S_temporal_transverse"},
+  "aire": {"droite_cm2": 2.59, "gauche_cm2": 3.24, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "entre", "avec": ["Transverse temporal gyri", "Temporal plane"], "d": 8, "min": 0.6, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "entre le gyrus de Heschl et le planum temporal"},
+   {"t": "oeil", "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.8", "txt": "part du sillon latéral et va en avant et en dehors"}
+  ]
+ },
+ "Anterior transverse collateral sulcus": {
+  "fr": "Sillon collatéral transverse antérieur",
+  "la": "Sulcus collateralis transversus anterior",
+  "forme": "petite branche transversale à l’extrémité antérieure du sillon collatéral",
+  "absente": {"interet": 1, "difficulte": 1, "cours": false, "note": "pièce S_collat_transv_ant"},
+  "aire": {"droite_cm2": 8.81, "gauche_cm2": 8.63, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, tableau 1 p.4"},
+  "regles": [
+   {"t": "contact", "avec": "Collateral sulcus", "d": 4, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "branche antérieure du sillon collatéral"},
+   {"t": "cote", "avec": "Lateral occipitotemporal gyrus", "k": "ant", "min": 0.6, "src": "A Destrieux et al. 2010, NeuroImage 53:1-15, p.9", "txt": "borde en avant et en dehors le gyrus fusiforme"}
+  ]
+ },
+ "Hippocampus": {
+  "fr": "Hippocampe (corne d’Ammon)",
+  "la": "Hippocampus",
+  "forme": "saillie en arc, concave en dedans, sur le plancher de la corne temporale ; tête renflée et digitée en avant (pes), corps, queue effilée qui remonte sous le splénium ; en coupe frontale, enroulement en spirale avec le gyrus denté",
+  "dans": ["Dentate gyrus", "Fimbria of hippocampus", "Subiculum", "White matter of telencephalon"],
+  "regles": [
+   {"t": "volume", "min": 3400, "max": 5100, "src": "A Potvin et al. 2016, NeuroImage 137:9-20, tableau 3 p.12", "txt": "environ 4200 mm³ (4175 à gauche, 4318 à droite ; écart type 383)"},
+   {"t": "taille", "axe": "grand", "min": 40, "max": 55, "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "environ 5 cm de long"},
+   {"t": "cote", "avec": "Medial occipitotemporal gyrus (Parahippocampal*)", "k": "sup", "src": "S p.77", "txt": "au-dessus du gyrus parahippocampique"},
+   {"t": "contact", "avec": "Lateral ventricle", "d": 1.5, "min": 0.15, "src": "S p.77", "txt": "forme le plancher médial de la corne temporale"},
+   {"t": "cote", "avec": "Amygdaloid body", "k": "post", "min": 0.7, "src": "S p.63 et 77", "txt": "en arrière de l’amygdale"},
+   {"t": "cote", "avec": "Thalamus", "k": "inf", "min": 0.8, "src": "S p.77", "txt": "sous le thalamus"},
+   {"t": "cote", "avec": "Midbrain", "k": "lat", "src": "S p.77", "txt": "en dehors du mésencéphale"},
+   {"t": "oeil", "src": "S p.77", "txt": "extrémité antérieure élargie avec 3 ou 4 digitations"},
+   {"t": "oeil", "src": "S p.77 et 83", "txt": "en coupe frontale, enroulement visible avec le gyrus denté"}
+  ],
+  "conflits": [
+   {"sujet": "volume", "dits": ["modèle actuel : 1971 mm³", "Potvin 2016 (FreeSurfer, gyrus denté et subiculum compris) : 4175 à 4318 mm³", "histologie : valeurs plus faibles, tissu rétracté"], "retenu": "Potvin pour hippocampe + gyrus denté + subiculum ; si ces pièces sont séparées, leur somme doit rester dans cette fourchette"}
+  ]
+ },
+ "Dentate gyrus": {
+  "fr": "Gyrus denté (corps godronné)",
+  "la": "Gyrus dentatus",
+  "forme": "ruban étroit et crénelé, en gouttière ouverte vers la corne d’Ammon, au fond du sillon hippocampique",
+  "dans": ["Hippocampus", "White matter of telencephalon"],
+  "regles": [
+   {"t": "cote", "avec": "Hippocampus", "k": "med", "min": 0.7, "src": "S p.77 et 83", "txt": "en dedans de l’hippocampe"},
+   {"t": "contact", "avec": "Hippocampus", "d": 1, "min": 0.4, "src": "S p.77", "txt": "emboîté dans l’hippocampe"},
+   {"t": "cote", "avec": "Medial occipitotemporal gyrus (Parahippocampal*)", "k": "sup", "src": "S p.77 et 83", "txt": "au-dessus du gyrus parahippocampique"},
+   {"t": "cote", "avec": "Fimbria of hippocampus", "k": "inf", "min": 0.8, "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "sous la fimbria"},
+   {"t": "oeil", "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "suit la concavité de l’hippocampe, du splénium à l’encoche de l’uncus"},
+   {"t": "oeil", "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "bord libre crénelé (dents)"}
+  ]
+ },
+ "Fimbria of hippocampus": {
+  "fr": "Fimbria de l’hippocampe",
+  "la": "Fimbria hippocampi",
+  "forme": "bandelette blanche aplatie le long du bord supéro-médial de l’hippocampe, qui s’épaissit en arrière et devient le pilier postérieur du fornix",
+  "dans": ["White matter of telencephalon"],
+  "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "le fornix du modèle descend jusqu’à y = 8 mm sans fimbria distincte : à découper ou à prolonger"},
+  "regles": [
+   {"t": "contact", "avec": "Hippocampus", "d": 1, "min": 0.3, "src": "S p.77", "txt": "posée au-dessus de l’hippocampe"},
+   {"t": "cote", "avec": "Hippocampus", "k": "med", "min": 0.7, "src": "S p.76-77", "txt": "au bord médial"},
+   {"t": "cote", "avec": "Dentate gyrus", "k": "sup", "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "au-dessus du gyrus denté"},
+   {"t": "relie", "avec": ["Uncus", "Crus of fornix"], "d": 3, "src": "S p.56 et 74", "txt": "de l’uncus au pilier postérieur du fornix"},
+   {"t": "contact", "avec": "Choroid plexus", "d": 3, "src": "S p.77", "txt": "borde la fissure choroïdienne, le plexus s’y attache"},
+   {"t": "cote", "avec": "Optic tract", "k": "inf", "min": 0.7, "src": "S p.77", "txt": "sous le tractus optique"},
+   {"t": "cote", "avec": "Caudate nucleus", "k": "med", "min": 0.8, "src": "S p.76", "txt": "en dedans de la queue du noyau caudé, dans la corne temporale"}
+  ],
+  "conflits": [
+   {"sujet": "terminaison antérieure", "dits": ["S p.56 et 74 : la fimbria finit sur le corps amygdaloïde", "Gray 1918 : elle se continue dans l’uncus, issue des fibres de l’hippocampe"], "retenu": "uncus, au contact de l’amygdale"}
+  ]
+ },
+ "Subiculum": {
+  "fr": "Subiculum",
+  "la": "Subiculum",
+  "forme": "zone de transition entre le gyrus parahippocampique et la corne d’Ammon, lèvre inférieure du sillon hippocampique",
+  "dans": ["Hippocampus", "Medial occipitotemporal gyrus (Parahippocampal*)"],
+  "absente": {"interet": 2, "difficulte": 3, "cours": false, "note": "le cours n’en parle pas ; utile pour l’enroulement en coupe"},
+  "regles": [
+   {"t": "cote", "avec": "Hippocampus", "k": "inf", "min": 0.7, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "sous la corne d’Ammon", "averifier": true},
+   {"t": "cote", "avec": "Dentate gyrus", "k": "inf", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "sous le gyrus denté, séparé par le sillon hippocampique", "averifier": true},
+   {"t": "contact", "avec": "Medial occipitotemporal gyrus (Parahippocampal*)", "d": 1, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "continu avec le gyrus parahippocampique", "averifier": true},
+   {"t": "contact", "avec": "Hippocampus", "d": 1, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "continu avec CA1", "averifier": true}
+  ]
+ },
+ "Uncus": {
+  "fr": "Uncus",
+  "la": "Uncus",
+  "forme": "crochet de l’extrémité antérieure et médiale du gyrus parahippocampique, replié en arrière",
+  "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "repère majeur de la face inférieure et de l’engagement temporal ; à découper dans le gyrus parahippocampique"},
+  "regles": [
+   {"t": "contact", "avec": "Medial occipitotemporal gyrus (Parahippocampal*)", "d": 1, "src": "S p.47", "txt": "extrémité recourbée du gyrus parahippocampique"},
+   {"t": "cote", "avec": "Amygdaloid body", "k": "med", "min": 0.6, "src": "S p.72", "txt": "en dedans et au-dessous de l’amygdale, qu’il recouvre"},
+   {"t": "contact", "avec": "Optic tract", "d": 5, "src": "S p.48-49", "txt": "frôlé par le tractus optique"},
+   {"t": "cote", "avec": "Midbrain", "k": "lat", "src": "S p.49", "txt": "en dehors du mésencéphale"},
+   {"t": "contact", "avec": "Tentorium cerebelli", "d": 6, "src": "S p.49", "txt": "au-dessus du bord libre de la tente (engagement temporal)"},
+   {"t": "cote", "avec": "Temporal pole", "k": "post", "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "en arrière du pôle temporal, séparé par le sillon rhinal"}
+  ],
+  "conflits": [
+   {"sujet": "limites sur les sillons", "dits": ["S p.47 : le sillon collatéral finit à l’extrémité antérieure de l’uncus", "Gray 1918 et Destrieux : le sillon rhinal, séparé ou non du collatéral, borde l’uncus en avant"], "retenu": "S, en montrant le sillon rhinal"}
+  ]
+ },
+ "Hippocampal sulcus": {
+  "fr": "Sillon hippocampique",
+  "la": "Sulcus hippocampalis",
+  "forme": "fente entre le gyrus parahippocampique et le gyrus denté, du splénium à l’uncus",
+  "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "vide à respecter en coupe frontale"},
+  "regles": [
+   {"t": "entre", "avec": ["Dentate gyrus", "Medial occipitotemporal gyrus (Parahippocampal*)"], "d": 8, "min": 0.6, "src": "S p.77", "txt": "entre gyrus denté et gyrus parahippocampique"},
+   {"t": "cote", "avec": "Midbrain", "k": "lat", "src": "S p.77", "txt": "ouvert vers le mésencéphale"},
+   {"t": "oeil", "src": "S p.47", "txt": "finit à l’extrémité postérieure de l’uncus"}
+  ]
+ },
+ "Band of uncus": {
+  "fr": "Bandelette de l’uncus (de Giacomini)",
+  "la": "Limbus Giacomini",
+  "forme": "fin prolongement du gyrus denté qui traverse l’uncus",
+  "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "très mince"},
+  "regles": [
+   {"t": "relie", "avec": ["Dentate gyrus", "Uncus"], "d": 2, "src": "S p.56", "txt": "prolonge le gyrus denté sur l’uncus"},
+   {"t": "contact", "avec": "Amygdaloid body", "d": 6, "src": "S p.74", "txt": "en regard de l’amygdale"}
+  ]
+ },
+ "Fasciola cinerea": {
+  "fr": "Fasciola cinerea",
+  "la": "Gyrus fasciolaris",
+  "forme": "ruban gris qui contourne le splénium et unit l’indusium griseum au gyrus denté",
+  "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "très mince"},
+  "regles": [
+   {"t": "relie", "avec": ["Dentate gyrus", "Indusium griseum"], "d": 2, "src": "S p.56", "txt": "unit gyrus denté et indusium griseum"},
+   {"t": "contact", "avec": "Corpus callosum", "d": 2, "src": "S p.56", "txt": "contourne le splénium"}
+  ]
+ },
+ "Indusium griseum": {
+  "fr": "Indusium griseum (gyrus supracalleux)",
+  "la": "Indusium griseum",
+  "forme": "lame grise très mince sur le dessus du corps calleux, qui contient les stries longitudinales",
+  "dans": ["Longitudinal striae"],
+  "absente": {"interet": 1, "difficulte": 1, "cours": true, "note": "peut être montré avec les stries"},
+  "regles": [
+   {"t": "contact", "avec": "Corpus callosum", "d": 1, "min": 0.4, "src": "S p.56", "txt": "plaquée sur le corps calleux"},
+   {"t": "cote", "avec": "Corpus callosum", "k": "sup", "min": 0.8, "src": "S p.56", "txt": "au-dessus du corps calleux"},
+   {"t": "dans", "avec": "Sulcus of corpus callosum", "min": 0.5, "src": "S p.56", "txt": "au fond du sillon du corps calleux"}
+  ]
+ },
+ "Entorhinal area": {
+  "fr": "Cortex entorhinal",
+  "la": "Area entorhinalis",
+  "forme": "plage antérieure du gyrus parahippocampique",
+  "dans": ["Medial occipitotemporal gyrus (Parahippocampal*)"],
+  "absente": {"interet": 1, "difficulte": 2, "cours": false, "note": "zone, pas de relief propre"},
+  "regles": [
+   {"t": "dans", "avec": "Medial occipitotemporal gyrus (Parahippocampal*)", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "partie du gyrus parahippocampique", "averifier": true},
+   {"t": "cote", "avec": "Subiculum", "k": "inf", "min": 0.6, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en dehors et au-dessous du subiculum", "averifier": true},
+   {"t": "cote", "avec": "Amygdaloid body", "k": "inf", "min": 0.7, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "sous l’amygdale et la tête de l’hippocampe", "averifier": true}
+  ]
+ },
+ "Lateral cerebral fossa": {
+  "fr": "Fosse latérale du cerveau (vallée sylvienne)",
+  "la": "Fossa lateralis cerebri",
+  "forme": "espace profond entre opercules et insula, qui contient l’artère cérébrale moyenne",
+  "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "vide à respecter ; voir la citerne sylvienne (région ventricules)"},
+  "regles": [
+   {"t": "cote", "avec": "Insular lobe", "k": "lat", "src": "S p.45", "txt": "en dehors de l’insula"},
+   {"t": "cote", "avec": ["Opercular part of inferior frontal gyrus", "Insula (Subcentral gyrus and ant. and post. sulci*)", "Superior temporal gyrus (Lateral part)"], "k": "med", "src": "S p.45", "txt": "en dedans des opercules"},
+   {"t": "oeil", "src": "S p.45", "txt": "les opercules se touchent presque : la fente est étroite en surface et large au fond"}
+  ]
+ }
+}
