@@ -167,6 +167,15 @@ Un rapport tient quand la mesure atteint son seuil (par exemple 70 % du tronçon
 
 Le rapport qui ne tient pas : la veine fémorale, écartée de l'artère fémorale qu'elle traversait, passe en partie dans un muscle voisin (28 % de sa ligne centrale), et les deux parois se mordent encore par endroits. Quatre retouches de `data/trajets.json` ont été faites à la main, hors correcteur : repli de l'artère ulnaire lissé, un nœud de l'artère interosseuse postérieure reculé, haut de la veine basilique aligné sur la veine axillaire, veine fémorale éloignée de l'artère. Un nouveau calcul complet depuis `?brut` ne les reproduirait pas.
 
+### Règles strictes pour chaque nerf (décembre 2026)
+
+`outils/nerfs/` donne à chaque nerf périphérique une fiche de règles (origine, fin, voisins, niveau, épaisseur), l'audite des deux côtés et le corrige dans une troisième étape, `data/nerfs.json`. 4773 règles tenues sur 5345 ; liste des échecs dans `outils/nerfs/audit-final.md`.
+
+- **Redessinés en tubes** (`P3_NERFS` dans `calculs.js`), parce que le maillage d'origine était coupé, froissé ou au mauvais endroit : plexus brachial (racines, troncs, divisions, faisceaux, M du médian), musculo-cutané, radial, thoracique long, vague, sciatique, fémoral, ilio-hypogastrique, pudendal, périnéal, glutéal inférieur, clunéaux inférieurs, maxillaire, ophtalmique, oculomoteur, mentonnier.
+- **Nerf radial en haut du bras** : il passait 2 à 9 mm en dehors du musculo-cutané, dans le coraco-brachial. Il descend maintenant derrière l'artère brachiale, puis devant le grand dorsal, avant de gagner le sillon.
+- **Reste à corriger** : radial dans le grand dorsal vers y 1302 (jusqu'à 5 mm) ; vague contre l'arc aortique à gauche et dans le diaphragme à droite (hiatus non creusé) ; racine L2 du fémoral ; branche postérieure de l'obturateur dans le petit adducteur ; médian dans les fléchisseurs. Plusieurs viennent d'un muscle ou d'un vaisseau mal placé.
+- **De mémoire** : l'épaisseur des nerfs et une partie des règles des nerfs crâniens, sans page de cours.
+
 ### Hors des os, et sans coupure (décembre 2026)
 
 `outils/hors-os/` ajoute une seconde étape, `data/hors-os.json`, appliquée après `trajets.json` : la ligne centrale des nerfs, artères et veines du tronc et des membres est repoussée à un rayon + 0,5 mm de l'os, sans entrer dans un muscle où elle n'était pas, et le bout de chaque branche coupée est remis sur l'axe de son tronc.

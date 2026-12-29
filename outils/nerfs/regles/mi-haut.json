@@ -1,6 +1,6 @@
 {
 "_": "Plexus lombaire et sacré, fesse, périnée, cuisse, saphène. A = anatomie classique (Gray, 42e éd. ; Rouvière). Les repères xyz sont les foramens intervertébraux (le modèle n'a pas de nerfs spinaux lombaires).",
-"Iliohypogastric nerve": {
+"Iliohypogastric nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [{"par": {"xyz": [16, 1131, -38]}, "d": 3, "src": "A Gray (rameau de T12 à la racine L1)"}, {"par": {"xyz": [14, 1099, -28]}, "d": 3, "src": "S p.318 (L1)"}],
   "fin": [{"a": "Internal abdominal oblique muscle", "d": 2}],
   "traverse": ["Psoas major", "Transversus abdominis muscle"],
@@ -268,7 +268,7 @@
     {"t": "loin", "avec": "Superior gluteal artery", "d": 0.3, "toutes": true, "poids": 8, "src": "A Gray", "txt": "à côté de l'artère glutéale supérieure, sans y entrer"}
   ]
 },
-"Inferior gluteal nerve": {
+"Inferior gluteal nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [{"a": "Sciatic nerve", "src": "R p.5 (collatérale du plexus sacral)"}, {"par": {"xyz": [52.5, 862, -69]}, "d": 40, "src": "raccord entre deux morceaux du modèle"}],
   "fin": [{"a": "Gluteus maximus muscle", "d": 1, "src": "R p.5"}],
   "traverse": ["Gluteus maximus muscle"],
@@ -366,7 +366,7 @@
   "pli": 70,
   "detache": ["Pudendal nerve"]
 },
-"Pudendal nerve": {
+"Pudendal nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [{"par": {"xyz": [13, 907, -79]}, "d": 3, "src": "A Gray (S2-S4)"}, {"par": {"xyz": [5, 828, 27]}, "d": 6, "src": "S p.323 (bout terminal : nerf dorsal du pénis, sous la symphyse)"}],
   "fin": [{"a": "Hip bone", "d": 5, "src": "S p.323 (sous la symphyse)"}],
   "regles": [
@@ -387,7 +387,7 @@
     {"t": "passe", "par": {"xyz": [7, 825, 16]}, "d": 4, "poids": 10, "src": "S p.323", "txt": "longe la branche ischio-pubienne par sa face médiale jusque sous la symphyse (nerf dorsal du pénis)"}
   ]
 },
-"Perineal nerve": {
+"Perineal nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [{"a": "Pudendal nerve", "src": "S p.323"}],
   "regles": [
     {"t": "cote", "avec": "Hip bone", "k": "med", "d": 25, "ou": {"soi": [0, 0.4]}, "src": "A Gray", "txt": "en dedans de la branche ischio-pubienne"},
@@ -416,7 +416,7 @@
     {"t": "cote", "avec": "Gluteus maximus muscle", "k": "post", "d": 8, "ou": {"soi": [0.5, 1]}, "src": "R p.4", "txt": "perce l'origine du grand fessier et devient sous-cutané"}
   ]
 },
-"Inferior clunial nerves": {
+"Inferior clunial nerves": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [{"a": "Posterior femoral cutaneous nerve", "src": "R p.4"}],
   "pli": 90,
   "regles": [
