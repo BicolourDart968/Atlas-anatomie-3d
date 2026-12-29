@@ -21,7 +21,7 @@
   "regles": [
     {"t": "cote", "avec": "Iliohypogastric nerve", "k": "inf+med", "d": 15, "ou": {"soi": [0.05, 0.3]}, "src": "S p.318", "txt": "parallèle au nerf ilio-hypogastrique, au-dessous de lui", "poids": 3},
     {"t": "sur", "avec": "Quadratus lumborum muscle", "k": "ant", "d": 25, "ou": {"soi": [0.03, 0.13]}, "src": "A Gray", "txt": "croise la face antérieure du carré des lombes"},
-    {"t": "sous", "avec": "Kidney", "k": "ant", "d": 60, "ou": {"soi": [0.04, 0.16]}, "src": "A Gray", "txt": "descend derrière le rein"},
+    {"t": "sous", "avec": "Kidney", "k": "ant", "d": 60, "ou": {"soi": [0.07, 0.16]}, "src": "A Gray", "txt": "descend derrière le rein"},
     {"t": "entre", "avec": ["Transversus abdominis muscle", "Internal abdominal oblique muscle"], "d": 5, "ou": {"soi": [0.26, 0.6]}, "src": "R p.12", "txt": "chemine entre le transverse et l'oblique interne, le long de la crête iliaque"},
     {"t": "cote", "avec": "Hip bone", "k": "sup+ant", "d": 12, "ou": {"soi": [0.36, 0.58]}, "src": "A Gray", "txt": "au bord supérieur de la crête iliaque"},
     {"t": "passe", "par": {"bord": ["Inguinal ligament", "lat"]}, "d": 25, "k": "med", "src": "A Gray", "txt": "passe en dedans de l'épine iliaque antéro-supérieure"},
@@ -121,7 +121,7 @@
     {"t": "passe", "par": {"xyz": [82, 780, 38]}, "d": 5, "poids": 5, "src": "A Gray", "txt": "dans le triangle fémoral puis avec le rameau du vaste médial, en dehors du saphène"},
     {"t": "passe", "par": {"xyz": [83, 740, 37]}, "d": 5, "poids": 5, "src": "A Gray", "txt": "dans le triangle fémoral puis avec le rameau du vaste médial, en dehors du saphène"},
     {"t": "passe", "par": {"xyz": [82, 700, 38]}, "d": 5, "poids": 5, "src": "A Gray", "txt": "dans le triangle fémoral puis avec le rameau du vaste médial, en dehors du saphène"},
-    {"t": "passe", "par": {"xyz": [46, 1069, -13]}, "d": 5, "toutes": true, "poids": 14, "src": "S p.320", "txt": "sa racine L2 descend dans le psoas"}
+    {"t": "passe", "par": {"xyz": [49, 1037, -10]}, "d": 5, "toutes": true, "poids": 14, "src": "S p.320", "txt": "sa racine L2 descend dans le psoas"}
   ],
   "calibre": [3.5, 5, 5, 5, 5],
   "calibre_raison": "début du tronc = racine L4, plus fine que le nerf formé",
@@ -174,7 +174,7 @@
     {"t": "passe", "par": {"xyz": [51, 616, 19]}, "d": 3, "poids": 8, "src": "A Gray", "txt": "croise l'artère en avant au bas du canal"},
     {"t": "passe", "par": {"xyz": [44, 602, 9]}, "d": 4, "poids": 6, "src": "A Gray", "txt": "en dedans de l'artère au hiatus"},
     {"t": "passe", "par": {"xyz": [66.5, 304, -19.6]}, "d": 1.5, "poids": 25, "src": "A Gray", "txt": "sa branche postérieure s'en détache au tiers supérieur de la jambe"},
-    {"t": "passe", "par": {"xyz": [46.1, 387.9, -39.1]}, "d": 0.6, "toutes": true, "poids": 160, "src": "A Gray", "txt": "son rameau du mollet part du tronc sous le condyle médial du tibia"}
+    {"t": "passe", "par": {"xyz": [45.7, 384, -38.5]}, "d": 0.6, "toutes": true, "poids": 160, "src": "A Gray", "txt": "son rameau du mollet part du tronc sous le condyle médial du tibia"}
   ],
   "detache": ["Femoral branch of genitofemoral nerve", "Cutaneous branch of obturator nerve"]
 },
