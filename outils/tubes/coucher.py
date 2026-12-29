@@ -1,12 +1,13 @@
 """Couche les gros nerfs sur leur plan, avec une section aplatie : le sciatique sur les muscles pelvi-trochantériens et le grand adducteur, le
 tibial sous l'arcade du soléaire puis sur le plan profond de la jambe. Repasse sur data/tubes.json, après retouches.py.
-    python outils/tubes/coucher.py <dossier de extraire.mjs>     (generer.py l'appelle aussi, à la fin)
+    python outils/tubes/coucher.py <dossier de extraire.mjs>     (generer.py l'appelle aussi, à la fin ; + <sortie> <nerf>… : ceux-là seuls)
 Un tube couché s'écrit {"axe": [x,y,z,rayon, ...], "plat": [aplatissement, wx,wy,wz, ...]} : demi-largeur = rayon x aplatissement le long de w,
 demi-épaisseur = rayon / aplatissement (même aire). Millimètres. Forme et rapports visés : outils/nerfs/notes/coupes-reelles.md."""
 import json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'nerfs'))
 import numpy as np
 from geo import Geo, ROOT, TUBES
+from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import gaussian_filter1d
 from scipy.spatial import cKDTree
 from retouches import lire, long, sauver
@@ -15,12 +16,18 @@ from retouches import lire, long, sauver
 # l'épaisseur] là où le nerf est aplati entre deux muscles ; tour : (vaisseau, hauteurs, côté du vaisseau où il
 # passe [dehors, devant]), contre lui ; decale : [de, à, décalage au départ] ; garde : [de, à] où le tracé d'origine,
 # déjà bon, le retient ;
+# voie : points de passage [y, x, z] du côté gauche ; evite : nerfs voisins à contourner ;
+# suivent : branches déplacées avec le tronc, à la même hauteur, jusqu'à y (la dernière garde son croisement devant l'artère) ;
 # lits : [de, à, muscles sur lesquels il repose, écart rattrapé au plus]
 NERFS = {
   'Sciatic nerve': dict(y=(893, 588), plat=([891, 882, 868, 850, 800, 750, 640, 606, 588], [1, 1.9, 1.8, 1.55, 1.85, 1.95, 1.95, 1.6, 1]), rayon=([845, 800, 750, 640, 588], [4.5, 4.35, 4.15, 4.1, 4.46]), decale=(876, 838, [1.5, 0, 0]), lits=[
     (886, 866, ['Superior gemellus muscle'], 8), (868, 796, ['Superior gemellus muscle', 'Obturator internus', 'Inferior gemellus muscle', 'Quadratus femoris muscle'], 22), (800, 640, ['Adductor magnus'], 12)]),
   'Tibial nerve': dict(y=(488, 95), plat=([484, 465, 425, 405, 355, 340, 250, 205, 180, 110], [1, 1.5, 1.5, 1.15, 1.15, 1.45, 1.5, 1.7, 1.6, 1]), sens=[(472, 415, [1, 0, .3])], decale=(416, 374, [-1, 0, 0]), garde=(420, 346), tour=[('Posterior tibial artery', [348, 336, 322, 296, 280], [[-.4, -.9], [-.3, -.95], [.1, -1], [.55, -.85], [.9, -.45]])], lits=[
     (486, 445, ['Popliteal vein'], 12), (345, 190, ['Tibialis posterior muscle', 'Flexor digitorum longus', 'Flexor hallucis longus'], 12)]),
+  'Femoral nerve': dict(y=(912, 826), plat=([908, 896, 880, 862, 850, 838, 828], [1, 1.5, 1.75, 1.7, 1.4, 1.2, 1]), rayon=([912, 880, 850, 826], [2.4, 2.65, 2.65, 2.4]), garde=(910, 828),
+    voie=[[890, 65.3, 37.6], [880, 64.4, 39], [870, 65, 40.2], [860, 67.2, 41.6], [850, 71, 42], [840, 73.8, 43.2]], lits=[(900, 852, ['Psoas major', 'Iliacus muscle'], 8)],
+    evite=['Femoral branch of genitofemoral nerve'],
+    suivent={'Saphenous nerve': 826, 'Anterior cutaneous branches of femoral nerve': 826, 'Medial crural cutaneous branches of saphenous nerve': 858}),
 }
 ECART = .25  # jeu laissé entre le nerf et ce qui l'entoure
 IGNORE = re.compile(r'bursa|sheath|retinaculum|aponeurosis|Iliotibial|fascia', re.I)
@@ -37,6 +44,7 @@ def coucher(B, nom, q, c):
     f = np.interp(-y, -np.array(o['plat'][0], float), o['plat'][1]); L, E = r * f, r / f
     lo, hi = (P.min(0) - 25) / 1e3, (P.max(0) + 25) / 1e3
     V = [i for i, m in B.m.items() if m[0]['sys'] in ('skeletal', 'muscular', 'arteries', 'veins') and not IGNORE.search(i) and i in B.boite and (B.boite[i][0] < hi).all() and (B.boite[i][1] > lo).all()]
+    V += [B.id(n, c) for n in o.get('evite', [])]
     lits = [(np.clip(np.minimum(a - y, y - b) / 8, 0, 1), [B.id(n, c) for n in N], m) for a, b, N, m in o['lits']]
     H = np.zeros_like(P); H[:, 2] = 1.  # sens de l'épaisseur, vers le lit
     ks = np.zeros((len(P), 1)); vs = np.zeros_like(P)
@@ -46,6 +54,8 @@ def coucher(B, nom, q, c):
         Y = np.array(Y, float); U = np.array(U) * [1 if c == 'l' else -1, 1]; A, ra = B.fin(B.id(n, c))[:2]
         tours.append((A * 1e3, ra * 1e3, cKDTree(A * 1e3), .3 * np.clip(np.minimum(Y[0] - y, y - Y[-1]) / 10, 0, 1)[:, None], unite(np.stack([np.interp(-y, -Y, U[:, 0]), 0 * y, np.interp(-y, -Y, U[:, 1])], 1))))
     if 'decale' in o: a, b, v = o['decale']; P = P + np.clip(np.minimum(a - y, y - b) / 10, 0, 1)[:, None] * np.array(v) * [1 if c == 'l' else -1, 1, 1]
+    if 'voie' in o:  # les bouts gardent le tracé d'origine
+        X = np.array(o['voie'], float); X[:, 1] *= 1 if c == 'l' else -1; k = np.argsort(y); d = np.stack([X[:, a] - np.interp(X[:, 0], y[k], P[k, b]) for a, b in ((1, 0), (2, 2))], 1); f_ = PchipInterpolator([b_, *X[::-1, 0], h_], np.vstack([[0, 0], d[::-1], [0, 0]])); m = (y > b_) & (y < h_); P[np.ix_(m, [0, 2])] += f_(y[m])
     P0 = P.copy(); a, b = o.get('garde', (0, 1)); garde = .3 * np.clip(np.minimum(a - y, y - b) / 8, 0, 1)[:, None]
     def lit(P):
         """distance de l'axe au lit et direction vers lui"""
@@ -88,11 +98,11 @@ def garder(q, f, W):
 def _un(a):
     d, nom, c, q = a; return coucher(Geo(d), nom, q, c)
 
-def tous(J, B):
+def tous(J, B, noms=None):
     """trois processus, pas plus, comme generer.py"""
     from multiprocessing import Pool
     L = []
-    for nom in NERFS:
+    for nom in noms or NERFS:
         for c in 'lr':
             T = J[nom + '.' + c]; k = max(range(len(T)), key=lambda k: long(T[k])); q = lire(T[k], 1); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q[:, :3], axis=0), axis=1))]
             if q[0, 1] < q[-1, 1]: q = q[::-1]; s = s[-1] - s[::-1]
@@ -103,7 +113,10 @@ def tous(J, B):
         # au-dessus et au-dessous, les points d'origine tels quels, ronds
         rond = lambda p, w: (p, 1., *w); X = [rond(p, W[K[0]]) for p in tel if p[1] >= h_] + [(q[j], f[j], *W[j]) for j in K] + [rond(p, W[K[-1]]) for p in tel if p[1] <= b_]
         T[k] = {'axe': [round(float(v), 2) for p in X for v in p[0]], 'plat': [round(float(v), 3) for p in X for v in p[1:]]}
+        for n, bas in NERFS[nom].get('suivent', {}).items():
+            k = np.argsort(avant[:, 1]); d = (q - avant)[k]; Y = avant[k, 1]
+            for i, t in enumerate(J[n + '.' + c]): p = lire(t, 1); m = (p[:, 1] > b_) & (p[:, 1] < h_); p[m, :3] += np.stack([np.interp(p[m, 1], Y, d[:, a]) for a in range(3)], 1) * np.clip((p[m, 1] - bas) / 12, 0, 1)[:, None]; J[n + '.' + c][i] = [round(float(v), 2) for v in p.ravel()]
     return J
 
 if __name__ == '__main__':
-    f = ROOT + '/data/tubes.json'; J = tous(json.load(open(f, encoding='utf8')), Geo(sys.argv[1])); sauver(J, sys.argv[2] if len(sys.argv) > 2 else f)
+    f = ROOT + '/data/tubes.json'; J = tous(json.load(open(f, encoding='utf8')), Geo(sys.argv[1]), sys.argv[3:]); sauver(J, sys.argv[2] if len(sys.argv) > 2 else f)

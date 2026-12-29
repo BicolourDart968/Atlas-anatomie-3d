@@ -1,6 +1,6 @@
 # Gros nerfs : l'atlas comparé à des coupes réelles
 
-Relevé du 29 décembre 2026, sur la géométrie de `main` (2a74eb2). C'est la liste de ce qu'il faut corriger ; les points barrés sont faits (sciatique et tibial, voir `outils/tubes/coucher.py`), les mesures plus bas restent celles d'avant.
+Relevé du 29 décembre 2026, sur la géométrie de `main` (2a74eb2). C'est la liste de ce qu'il faut corriger ; les points barrés sont faits (sciatique, tibial et fémoral, voir `outils/tubes/coucher.py`), les mesures plus bas restent celles d'avant.
 
 Source : coupes de l'homme du Visible Human Project, une par mm, 0,33 mm par pixel (`https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Male-Images/PNG_format/<région>/a_vm<n>.png`). *Courtesy of the U.S. National Library of Medicine.* Dos en haut, gauche de l'image = droite du sujet. Les images ne sont pas dans le dépôt.
 
@@ -10,13 +10,13 @@ Limites : un seul corps, couché et congelé ; nerfs pointés à l'œil, à 1 ou
 
 1. ~~**Tibial dans le soléaire**, y 371 à 350, jusqu'à 7,4 mm, des deux côtés.~~ L'arcade du soléaire est ouverte et le nerf passe dessous. L'artère fibulaire entre encore un peu dans le muscle, vers y 330.
 2. ~~**Sciatique décollé derrière le carré fémoral**, y 830 à 799, 5 à 19 mm de vide.~~ Carré fémoral épaissi, nerf posé dessus.
-3. **Faisceaux latéral et postérieur du plexus brachial finis en cul-de-sac**, y 1394 à 1382, des deux côtés. En réel ils se partagent entièrement en leurs branches.
+3. ~~**Faisceaux latéral et postérieur du plexus brachial finis en cul-de-sac**, y 1394 à 1382.~~ Fait dans `retouches.py` (`plexus`).
 4. **Vague gauche sans suite** sous y 1330 : ni plexus œsophagien ni tronc vagal antérieur jusqu'au hiatus (environ 110 mm).
 5. **Vague dans les scalènes**, des deux côtés : moyen à y 1497-1483, antérieur à y 1479-1461. En réel il est contre les vaisseaux, hors des muscles. Non tranché : nerf ou muscle mal placé.
-6. **Fémoral trop latéral et décollé** au pli de l'aine, y 890 à 850 : 10 à 14 mm de l'artère (1 à 5 en réel), 2 à 5 mm devant l'iliaque.
+6. ~~**Fémoral trop latéral et décollé** au pli de l'aine, y 890 à 850 : 10 à 14 mm de l'artère, 2 à 5 mm devant l'iliaque.~~ Posé sur le psoas et l'iliaque, aplati, à environ 4 à 7 mm de l'artère. Il touche encore l'artère circonflexe iliaque profonde (1 mm, y 895).
 7. **Sciatique dans le piriforme**, y 879 à 875 : reste 2,5 mm à gauche, 2 à droite, dans un passage de 4 à 5 mm ; il y touche aussi les vaisseaux pudendaux internes (1 à 1,6 mm). ~~Décollé du grand adducteur, y 790 à 753.~~
 8. ~~**Tibial flottant** à mi-jambe, y 336 à 282 ; trop loin de la veine poplitée, y 487 à 442.~~
-9. **Diamètres du plexus** : faisceaux trop fins (4 mm contre 5 à 6), axillaire trop gros au départ (3,6 contre 2), musculo-cutané sans amincissement.
+9. ~~**Diamètres du plexus**~~ : refaits d'après ces mesures (`retouches.py`).
 10. **Petites pénétrations** : fibulaires dans la fibula (environ 1 mm, y 382-377), fibulaire commun dans le long biceps (3,8 mm à droite, y 529), tibial dans le long fléchisseur de l'hallux (1,6 à 1,8 mm, vers y 200 et 93), vague droit dans l'oreillette gauche (1,1 mm, y 1297-1291).
 11. **Section ronde partout**, alors que les gros nerfs sont plats contre leur muscle. Fait pour le sciatique (environ 16 sur 4 mm à la cuisse) et le tibial ; restent les autres.
 
