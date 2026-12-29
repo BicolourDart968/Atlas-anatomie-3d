@@ -22,12 +22,13 @@ from retouches import lire, long, sauver
 NERFS = {
   'Sciatic nerve': dict(y=(893, 588), plat=([891, 882, 868, 850, 800, 750, 640, 606, 588], [1, 1.9, 1.8, 1.55, 1.85, 1.95, 1.95, 1.6, 1]), rayon=([845, 800, 750, 640, 588], [4.5, 4.35, 4.15, 4.1, 4.46]), decale=(876, 838, [1.5, 0, 0]), lits=[
     (886, 866, ['Superior gemellus muscle'], 8), (868, 796, ['Superior gemellus muscle', 'Obturator internus', 'Inferior gemellus muscle', 'Quadratus femoris muscle'], 22), (800, 640, ['Adductor magnus'], 12)]),
-  'Tibial nerve': dict(y=(488, 95), plat=([484, 465, 425, 405, 355, 340, 250, 205, 180, 110], [1, 1.5, 1.5, 1.15, 1.15, 1.45, 1.5, 1.7, 1.6, 1]), sens=[(472, 415, [1, 0, .3])], decale=(416, 374, [-1, 0, 0]), garde=(420, 346), tour=[('Posterior tibial artery', [348, 336, 322, 296, 280], [[-.4, -.9], [-.3, -.95], [.1, -1], [.55, -.85], [.9, -.45]])], lits=[
-    (486, 445, ['Popliteal vein'], 12), (345, 190, ['Tibialis posterior muscle', 'Flexor digitorum longus', 'Flexor hallucis longus'], 12)]),
-  'Femoral nerve': dict(y=(912, 826), plat=([908, 896, 880, 862, 850, 838, 828], [1, 1.5, 1.75, 1.7, 1.4, 1.2, 1]), rayon=([912, 880, 850, 826], [2.4, 2.65, 2.65, 2.4]), garde=(910, 828),
-    voie=[[890, 65.3, 37.6], [880, 64.4, 39], [870, 65, 40.2], [860, 67.2, 41.6], [850, 71, 42], [840, 73.8, 43.2]], lits=[(900, 852, ['Psoas major', 'Iliacus muscle'], 8)],
+  'Tibial nerve': dict(y=(526, 95), plat=([500, 465, 425, 405, 355, 340, 250, 205, 180, 110], [1, 1.5, 1.5, 1.15, 1.15, 1.45, 1.5, 1.7, 1.6, 1]), sens=[(472, 415, [1, 0, .3])], decale=(416, 374, [-1, 0, 0]), garde=(420, 346), tour=[('Posterior tibial artery', [348, 336, 322, 296, 280], [[-.4, -.9], [-.3, -.95], [.1, -1], [.55, -.85], [.9, -.45]])], lits=[
+    (505, 445, ['Popliteal vein'], 12), (345, 190, ['Tibialis posterior muscle', 'Flexor digitorum longus', 'Flexor hallucis longus'], 12)]),
+  'Femoral nerve': dict(y=(936, 798), plat=([918, 905, 885, 862, 845, 825, 802], [1, 1.4, 1.75, 1.65, 1.35, 1.15, 1]), rayon=([924, 885, 850, 798], [2.4, 2.65, 2.65, 2.4]), garde=(936, 798),
+    sens=[(912, 880, [.55, 0, -.85])],  # à plat sur l'iliaque : l'artère circonflexe iliaque profonde passe devant (y 895)
+    voie=[[905, 69.4, 32.8], [895, 68.8, 35.4], [888, 66.6, 37.4], [880, 65, 39.2], [870, 65.3, 40.4], [860, 67.2, 41.6], [850, 69.8, 43.6], [840, 72.4, 45.2], [830, 74.2, 44.4], [818, 75.7, 41.2]], lits=[(900, 852, ['Psoas major', 'Iliacus muscle'], 8)],
     evite=['Femoral branch of genitofemoral nerve'],
-    suivent={'Saphenous nerve': 826, 'Anterior cutaneous branches of femoral nerve': 826, 'Medial crural cutaneous branches of saphenous nerve': 858}),
+    suivent={'Saphenous nerve': 798, 'Anterior cutaneous branches of femoral nerve': 798, 'Medial crural cutaneous branches of saphenous nerve': 858}),
 }
 ECART = .25  # jeu laissé entre le nerf et ce qui l'entoure
 IGNORE = re.compile(r'bursa|sheath|retinaculum|aponeurosis|Iliotibial|fascia', re.I)
@@ -80,8 +81,8 @@ def coucher(B, nom, q, c):
             if not m.any(): continue
             M = np.zeros((len(P), len(ANGLES), 3)); M[k[m] // len(ANGLES), k[m] % len(ANGLES)] = v[m] * np.minimum(e[m], 2)[:, None]; z = np.linalg.norm(M, axis=2); j = z.argmax(1); a_ = np.arange(len(P)); p = 4 if B.sys(i) == 'skeletal' else 1; R += p * M[a_, j]; n += p * (z[a_, j] > 0)
         D += R / np.maximum(n, 1)[:, None] * .7
-        P = P + doux(D, 2.5 if not fin else 1.5) * libre
-        if t % 4 == 3: P = P + (doux(P, 4 if not fin else 1.5) - P) * libre * (.8 if not fin else .4)
+        P = P + doux(D, 2.5) * libre
+        if t % 4 == 3: P = P + (doux(P, 4 if not fin else 3) - P) * libre * (.8 if not fin else .6)
     # quand la section tourne trop vite, on lisse le sens de la largeur
     T = unite(np.gradient(P, axis=0)); H = unite(doux(H, 6)); W = unite(np.cross(T, H)); return np.c_[P, r], f, W
 
@@ -109,7 +110,7 @@ def tous(J, B, noms=None):
             x = np.linspace(0, s[-1], int(s[-1]) + 1); L.append((T, k, q, (B.d, nom, c, np.stack([np.interp(x, s, q[:, a]) for a in range(4)], 1))))
     with Pool(3) as p: R = p.map(_un, [a[3] for a in L], 1)
     for (T, k, tel, (_, nom, c, avant)), (q, f, W) in zip(L, R):
-        h_, b_ = NERFS[nom]['y']; K = [j for j in garder(q, f, W) if b_ < q[j, 1] < h_]; print('  couché %s.%s : déplacé de %.1f mm au plus, %d points' % (nom, c, np.linalg.norm(q - avant, axis=1).max(), len(K)))
+        h_, b_ = NERFS[nom]['y']; K = [j for j in garder(q, f, W) if b_ < q[j, 1] < h_ and min(np.linalg.norm(p[:3] - q[j, :3]) for p in tel if not b_ < p[1] < h_) > 3]; print('  couché %s.%s : déplacé de %.1f mm au plus, %d points' % (nom, c, np.linalg.norm(q - avant, axis=1).max(), len(K)))
         # au-dessus et au-dessous, les points d'origine tels quels, ronds
         rond = lambda p, w: (p, 1., *w); X = [rond(p, W[K[0]]) for p in tel if p[1] >= h_] + [(q[j], f[j], *W[j]) for j in K] + [rond(p, W[K[-1]]) for p in tel if p[1] <= b_]
         T[k] = {'axe': [round(float(v), 2) for p in X for v in p[0]], 'plat': [round(float(v), 3) for p in X for v in p[1:]]}
