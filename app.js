@@ -3161,6 +3161,24 @@ var floats = (a) =>
   a.array instanceof Float32Array && !a.isInterleavedBufferAttribute
     ? a.array
     : Float32Array.from({ length: a.count * 3 }, (_, k) => a.getComponent((k / 3) | 0, k % 3));
+// ---- Nerve colours. Spinal nerves are told apart by what they are: the plexuses (roots, trunks, divisions, cords) amber, the nerves
+// that go to muscles gold, the purely cutaneous ones pale yellow. The model gave them seven close yellows, with no meaning.
+var NERVE_TINTS = { plexus: [190, 84, 8], mixed: [226, 150, 18], skin: [252, 226, 66] },
+  NERVE_PLEXUS = /(trunk|cord|roots|division of \w+ trunk) of brachial plexus|^(Anterior|Posterior) root of spinal/i,
+  NERVE_SKIN = /\bcutaneous|sural|saphenous|supraclavicular nerve|great auricular|lesser occipital|digital branches|superficial branch of radial|dorsal branch of ulnar|palmar branch|transverse cervical/i,
+  nerveKinds = new Map();
+function nerveTint(st) {
+  if (layers[st.sys].key !== "nervous") return null;
+  let name = names[st.n][0];
+  if (!nerveKinds.has(name)) {
+    let path = st.grp < 0 ? [] : groupPath(st.grp).map((g) => names[atlasIndex.groups[g][0]][0]);
+    nerveKinds.set(name, path.includes("Spinal nerves") ? (NERVE_PLEXUS.test(name) ? "plexus" : NERVE_SKIN.test(name) ? "skin" : "mixed") : null);
+  }
+  let kind = nerveKinds.get(name);
+  if (!kind) return null;
+  let [r, g, b] = NERVE_TINTS[kind];
+  return { r, g, b, amp: 0, fb: 0 };
+}
 function chunkSpec(i) {
   let t = layers[i[0].st.sys],
     muscle = t.key === "muscular" || i[0].st.id === "Linea alba",
@@ -3175,7 +3193,7 @@ function chunkSpec(i) {
       patch: patchOf(st, 7),
       parts: parts.map((T) => {
         let { position, normal, _relief: U } = T.packed ? {} : T.geometry.attributes,
-          { r, g, b, amp, fb } = FBR.test(st.id) && !FBX.test(st.id) ? FIV : CS(T.material, muscle);
+          { r, g, b, amp, fb } = nerveTint(st) || (FBR.test(st.id) && !FBX.test(st.id) ? FIV : CS(T.material, muscle));
         return {
           ...(T.packed ? { packed: T.packed } : { position: floats(position), normal: floats(normal), index: T.geometry.index.array }),
           matrix: Float64Array.from(T.matrixWorld.elements),
