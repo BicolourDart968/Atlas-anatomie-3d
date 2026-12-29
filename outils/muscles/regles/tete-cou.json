@@ -317,7 +317,7 @@
    {"a": "Temporal bone", "zone": [["pres", {"xyz": [37.5, 1560, -3]}, 8]], "src": "fiche", "txt": "face médiale du processus styloïde, près de sa base"}
   ],
   "fin": [
-   {"a": "Thyroid cartilage", "zone": [["pres", {"xyz": [19.5, 1489, 3]}, 9]], "src": "fiche", "txt": "bord postérieur du cartilage thyroïde"},
+   {"a": "Thyroid cartilage", "zone": [["pres", {"xyz": [19.5, 1489, 3]}, 9]], "tire": false, "src": "fiche", "txt": "bord postérieur du cartilage thyroïde"},
    {"a": "Laryngopharynx", "d": 4, "src": "fiche", "txt": "paroi du pharynx"}
   ],
   "volume": [0.5, 3],
@@ -329,7 +329,7 @@
    {"t": "passe", "par": {"os": "Glossopharyngeal nerve (IX)"}, "d": 3, "src": "fiche", "txt": "le nerf glosso-pharyngien contourne sa face latérale"},
    {"t": "sur", "avec": "Internal carotid artery", "k": "ant", "src": "Gray, de mémoire", "txt": "passe entre les carotides, en avant de l'interne"}
   ],
-  "corrige": {"lisse": 3, "ordres": [{"t": "pousse", "ou": [{"pres": "Middle pharyngeal constrictor", "d": 3}], "mm": [-1.5, 0, 0]}]}
+  "corrige": {"lisse": 3, "ordres": [{"t": "pousse", "ou": [{"pres": "Middle pharyngeal constrictor", "d": 3}], "mm": [-1.5, 0, 0]}, {"t": "pousse", "ou": [{"pres": "Palatopharyngeus muscle", "d": 3}, {"dela": {"xyz": [0, 1520, 0]}, "vers": "inf"}], "mm": [-0.4, -1.5, 1.1], "poids": 2}]}
  },
  "Straight part of cricothyroid muscle": {
   "nom": "Partie droite du muscle cricothyroïdien",
