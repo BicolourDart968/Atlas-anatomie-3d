@@ -56,3 +56,6 @@ Restent sans explication 42 écarts à gauche, 54 à droite. Bouts libres : 11 v
 ## Noms douteux
 - « Middle genicular artery » : ses rameaux entrent dans les deux chefs du gastrocnémien ; ce sont des artères surales. Nom gardé.
 - « Superior medial genicular artery » contient l'artère descendante du genou, née de la fémorale en (63, 562, -10), dans le vaste médial.
+
+## Reprise à la réunion des régions (29 décembre 2026)
+Veines géniculaires : cinq points trop serrés, le long de l'artère supéro-médiale, faisaient un tortillon ; ôtés, la courbe est lisse. Regardée à gauche. Les autres défauts de cette veine restent.
