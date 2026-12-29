@@ -15,4 +15,4 @@ def construire(k):
         return lisser_ligne(np.array(o),3)
     pose('Longitudinal striae','Stries longitudinales (nerfs de Lancisi)','Striae longitudinales','Limbic lobe',FIBRE_A,joindre([tube(dessus(1.3,.45)[1:-2],.4,6),tube(dessus(5.,.45)[1:-2],.4,6)]))
     cg=dessus(7.,4.5);cg=np.concatenate([[(6,19,30)],cg,[(16,14,-42),(22,8,-28),(24,4,-10),(24,2,4)]]);pose('Cingulum','Faisceau du cingulum','Cingulum','Cerebral tracts',(.55,.25,.60),fibres(cg,1.5,.6,4,.5,.4,pas=5.))
-    pose('Mammillothalamic tract','Faisceau mamillo-thalamique (de Vicq d\'Azyr)','Fasciculus mammillothalamicus','Cerebral tracts',(.85,.20,.45),tube([(3.2,14,5),(3.8,18,3.6),(5,23,4.2),(6.4,28.5,6)],.7,8,pas=1.5))
+    pose('Mammillothalamic tract','Faisceau mamillo-thalamique (de Vicq d\'Azyr)','Fasciculus mammillothalamicus','Cerebral tracts',(.85,.20,.45),tube([(3.2,14.5,6.6),(3.7,18.6,6.6),(4.9,23,6.),(6.4,28.5,6)],.7,8,pas=1.5))

@@ -1,6 +1,6 @@
 """Outils communs aux régions du générateur (outils/snc/generer.py) : champs de distance du modèle, surfaces, tubes, simplification.
 Coordonnées : mm, x vers la gauche, y - 1600, z vers l'avant."""
-import sys,os,json,base64,struct,time
+import sys,os,json,base64,struct,time,glob,pickle
 import numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from scipy.ndimage import distance_transform_edt as edt,map_coordinates,gaussian_filter
@@ -62,21 +62,26 @@ def courbe(P,pas=2.):
         o.append(.5*((2*b)+(c-a)*t+(2*a-5*b+4*c-e)*t**2+(3*b-a-3*c+e)*t**3))
     o=np.concatenate(o+[P[-1:]]);s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(o,axis=0),axis=1))];u=np.linspace(0,s[-1],max(3,int(np.ceil(s[-1]/pas))+1))
     return np.stack([np.interp(u,s,o[:,k]) for k in range(3)],1)
-def reduire(V,F,cible):
-    """Simplification par quadriques : à chaque tour, contracte ensemble les arêtes les moins coûteuses de leur voisinage."""
+def reduire(V,F,cible,insiste=False):
+    """Simplification par quadriques : à chaque tour, contracte ensemble les arêtes les moins coûteuses de leur voisinage.
+    insiste : une arête qui retournerait un triangle est laissée de côté et les autres continuent (lames minces) ; sinon on s'arrête là."""
     n=np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]);ar=np.linalg.norm(n,axis=1);n/=np.maximum(ar,1e-12)[:,None];p=np.c_[n,-np.einsum('ij,ij->i',n,V[F[:,0]])];q=np.einsum('ij,ik->ijk',p,p)*ar[:,None,None];Q=np.zeros((len(V),4,4))
     for k in range(3): np.add.at(Q,F[:,k],q)
-    for _ in range(80):
+    ecart=np.zeros(len(V),bool)
+    for _ in range(200 if insiste else 80):
         if len(F)<=cible: break
         E=np.unique(np.sort(np.concatenate([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]),1),axis=0);a,b=E.T;q=Q[a]+Q[b];m=(V[a]+V[b])/2;l=1e-3*np.trace(q[:,:3,:3],axis1=1,axis2=2)[:,None,None]+1e-9
         x=np.linalg.solve(q[:,:3,:3]+l*np.eye(3),(-q[:,:3,3]+l[:,0]*m)[:,:,None])[:,:,0];h=np.c_[x,np.ones(len(x))];c=np.einsum('ij,ijk,ik->i',h,q,h)+1e-4*((V[a]-V[b])**2).sum(1)
-        A=coo_matrix((np.ones(2*len(E)),(np.r_[a,b],np.r_[b,a])),shape=(len(V),)*2).tocsr();c[np.asarray(A[a].multiply(A[b]).sum(1)).ravel()!=2]=np.inf
+        A=coo_matrix((np.ones(2*len(E)),(np.r_[a,b],np.r_[b,a])),shape=(len(V),)*2).tocsr();c[np.asarray(A[a].multiply(A[b]).sum(1)).ravel()!=2]=np.inf;c[ecart[a]|ecart[b]]=np.inf
         r=np.empty(len(E));r[np.argsort(c)]=np.arange(len(E));r[~np.isfinite(c)]=1e12;v=np.full(len(V),1e12);np.minimum.at(v,a,r);np.minimum.at(v,b,r);w=v.copy();np.minimum.at(w,a,v[b]);np.minimum.at(w,b,v[a])
         ok=(r<1e12)&(r==np.minimum(w[a],w[b]))&(r<len(E)*.5);ok&=r<=np.sort(np.r_[r[ok],1e13])[min(ok.sum(),max(1,(len(F)-cible)//2))]
         e=np.full(len(V),-1);e[a[ok]]=np.flatnonzero(ok);e[b[ok]]=np.flatnonzero(ok);K=e[F];U=np.where((K>=0)[:,:,None],x[K],V[F]);reste=np.ones(len(F),bool)
         for i,j in((0,1),(1,2),(2,0)): reste&=~((K[:,i]>=0)&(K[:,i]==K[:,j]))
         n0=np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]);n1=np.cross(U[:,1]-U[:,0],U[:,2]-U[:,0]);z=reste&(np.einsum('ij,ij->i',n0,n1)<.3*np.linalg.norm(n0,axis=1)*np.linalg.norm(n1,axis=1));ok[K[z][K[z]>=0]]=False
-        if not ok.any(): break
+        if insiste: g=K[z][K[z]>=0];ecart[a[g]]=ecart[b[g]]=True
+        if not ok.any():
+            if not insiste or not z.any(): break
+            continue
         M=np.arange(len(V));M[b[ok]]=a[ok];V=V.copy();V[a[ok]]=x[ok];Q[a[ok]]=q[ok];F=M[F];F=F[(F[:,0]!=F[:,1])&(F[:,1]!=F[:,2])&(F[:,2]!=F[:,0])]
     u,i=np.unique(F,return_inverse=True);return V[u],i.reshape(-1,3)
 def grand(M,n=1):
@@ -97,10 +102,12 @@ def tube(P,r,k=7,plat=1.,v=None,pas=2.):
     for j in range(k): F+=[(n*k,(j+1)%k,j),(n*k+1,(n-1)*k+j,(n-1)*k+(j+1)%k)]
     return V,np.array(F)
 def fibres(P,R,r=.45,k=6,f0=0.,f1=0.,plat=1.,v=None,pas=4.):
-    """Faisceau : une fibre au centre, k autour à la distance R, qui s'écartent aux bouts (f0, f1)."""
-    P=courbe(P,pas);A,B=repere(P,v);t=np.linspace(0,1,len(P));e=(R*(1+f0*(1-t)**4+f1*t**4))[:,None];o=[tube(P,r,5,pas=pas)]
-    for w in np.arange(k)*2*np.pi/k: o.append(tube(P+e*(np.cos(w)*A+plat*np.sin(w)*B),r,5,pas=pas))
-    return joindre(o)
+    """Faisceau : un volume continu et strié en long, de rayon R + r, qui s'évase aux bouts (f0, f1)."""
+    P=courbe(P,pas);A,B=repere(P,v);n=len(P);t=np.linspace(0,1,n);e=(R*(1+f0*(1-t)**4+f1*t**4)+r)[:,None,None];m=36;w=np.arange(m)*2*np.pi/m;c=1-.10*(1-np.cos(9*w))/1.
+    V=(P[:,None]+e*(c*np.cos(w))[None,:,None]*A[:,None]+e*plat*(c*np.sin(w))[None,:,None]*B[:,None]).reshape(-1,3);V=np.concatenate([V,P[:1],P[-1:]]);a=np.arange(m);b=(a+1)%m;F=[]
+    for i in range(n-1): p,q=i*m+a,i*m+b;F+=[np.c_[p,q,p+m],np.c_[q,q+m,p+m]]
+    F+=[np.c_[np.full(m,n*m),b,a],np.c_[np.full(m,n*m+1),(n-1)*m+a,(n-1)*m+b]];F=np.concatenate(F)
+    return V,F if np.einsum('ij,ij->i',V[F[:,0]],np.cross(V[F[:,1]],V[F[:,2]])).sum()>0 else F[:,::-1]
 def joindre(M):
     V,F,n=[],[],0
     for v,f in M: V.append(v);F.append(f+n);n+=len(v)
@@ -122,12 +129,28 @@ def boule(c,r,R=np.eye(3),h=None):
     m=max(r)+1;return volume(ell(c,r,R),np.array(c)-m,np.array(c)+m,h or min(r)/2.2,1)
 
 # ---- Structures : S = [nom anglais, français, latin, groupe, système, couleur, côté (1 paire, 0 médiane), sommets, faces]
-S=[]
+S=[];FINES=set() # FINES : maillages déjà réduits par leur région, à laisser tels quels
 def pose(en,fr,la,gr,co,M,cote=1,sy='nervous'): S.append((en,fr,la,gr,sy,co,cote,*M));print('%-44s %6d tri  %5.1f s'%(en,len(M[1]),time.time()-T0),flush=True)
 FIBRE_P,FIBRE_A,FIBRE_C=(.80,.42,.10),(.16,.42,.72),(.24,.55,.30);CAPS=(.78,.66,.42);VEINE,ARTERE=(.10,.22,.55),(.65,.05,.04)
 def lisser_ligne(P,n):
     for _ in range(n): P[1:-1]=(P[:-2]+2*P[1:-1]+P[2:])/4
     return P
+def fait(n):
+    """Maillage d'une structure déjà reconstruite par une autre région (region-*.pkl du dossier de travail)."""
+    if not FAITS:
+        for f in glob.glob(os.path.join(D,'region-*.pkl')):
+            if "complements" not in f: FAITS.update({s[0]:(s[-2],s[-1]) for s in pickle.load(open(f,'rb'))})
+    return FAITS[n] if n in FAITS else mesh(n)
+FAITS={}
+def vers(P,W,m=.3,loin=30.):
+    """Prolonge le dernier bout d'un trajet dans la substance blanche, jusqu'à m mm du cortex."""
+    P=np.asarray(P,float);u=P[-1]-P[-2];u/=np.linalg.norm(u);q=P[-1];o=[]
+    for i in range(int(loin/.5)):
+        n=q+.5*u
+        if W(n[None])[0]>-m: break
+        q=n
+        if i%6==5: o.append(q)
+    return np.concatenate([P,o]) if o else P
 def _cortex(V,u,d): return V[(V@np.array(u)).argmax()]
 class Contexte:
     """Champs des structures du modèle et fonctions que plusieurs régions partagent."""

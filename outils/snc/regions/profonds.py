@@ -107,6 +107,7 @@ DECALE={'VA':2.6,'MD':.75,'VPM':-.5}
 QUEUE=[(27.5,22,-25),(30.5,17.8,-20),(32,15.6,-13),(31.5,14.8,-6),(30,14.8,1),(27.5,14.6,7)]
 MONRO=[(4.2,33.4,11.2),(2.6,31.2,10.2),(.6,28.8,9.4)]
 _ca=[(0,24.6,13.1),(6,24.2,14.4),(12,22.8,14.3),(18,20,11.8),(23.5,16.8,8),(28.5,14.6,4),(33,13,-1)]
+_ca=_ca+[(38.5,12.8,-6),(43,10.5,-11)] # jusqu'à la substance blanche temporale
 COMMISSURE=[(-a,b,c) for a,b,c in _ca[:0:-1]]+_ca
 # D'où vient chaque forme : la fiche le dit (SNC_FROM dans app.js).
 SOURCES={**{n:'allen' for n in ('Lateral ventricle','Caudate nucleus','Nucleus accumbens','External segment of globus pallidus','Internal segment of globus pallidus','Anterior nuclei of thalamus','Mediodorsal nucleus of thalamus','Centromedian nucleus','Ventral anterior nucleus of thalamus',
