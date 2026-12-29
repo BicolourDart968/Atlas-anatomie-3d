@@ -193,7 +193,7 @@
 "Medial crural cutaneous branches of saphenous nerve": {
   "origine": [{"a": "Femoral nerve", "src": "R p.17"}],
   "fin": [{"a": "Tibia", "d": 40, "src": "R p.17 (face médiale de la jambe)"}],
-  "limites": {"fin": "nom faux dans le modèle : ce maillage est à la cuisse, c'est le rameau cutané antérieur médial du nerf fémoral ; les rameaux cruraux médiaux sont dans le maillage du nerf saphène. À renommer"},
+  "limites": {"fin": "identifiant faux dans le modèle : ce maillage est à la cuisse, c'est le rameau cutané médial du nerf fémoral, affiché sous ce nom ; les rameaux cruraux médiaux sont dans le maillage du nerf saphène"},
   "regles": [
     {"t": "cote", "avec": "Femoral artery", "k": "ant+med", "d": 16, "ou": [{"dela": {"xyz": [63, 0, 0]}, "vers": "med"}, {"dela": {"xyz": [46, 0, 0]}, "vers": "lat"}], "src": "A Gray", "txt": "croise l'artère fémorale en passant devant elle"},
     {"t": "cote", "avec": "Pectineus muscle", "k": "ant", "d": 9, "ou": [{"dela": {"xyz": [0, 840, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 800, 0]}, "vers": "sup"}], "src": "A Gray", "txt": "devant le pectiné"},
