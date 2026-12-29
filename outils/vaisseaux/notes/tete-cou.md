@@ -54,3 +54,6 @@ règles de ce dossier, puis regardés (cou, visage, base du cou, bifurcation, te
 ## Noms douteux dans le modèle (à ne pas renommer)
 - « Artery of pterygoid canal » a le trajet de l'artère sphéno-palatine. Une partie de « Ascending pharyngeal artery », née de la faciale en
   (35, 1522, 14), a celui de la palatine ascendante. « Spinalis capitis muscle » occupe la place du semi-épineux de la tête.
+
+## Après les nerfs définitifs (29 décembre 2026)
+Les nerfs du cou sont maintenant des obstacles, sauf pour la jugulaire interne et la carotide externe : essayé, cela mettait la jugulaire dans le sterno-cléido-mastoïdien (14 points, 2,7 mm). Reste donc le nerf accessoire (XI) contre la jugulaire, 5 points de chaque côté : la place manque entre la veine et le muscle.

@@ -61,3 +61,10 @@ Aucun vaisseau déformé pour eux. Contacts en `limites`, à lever côté nerf :
 
 ## Reprise à la réunion des régions (29 décembre 2026)
 Cervicale transverse superficielle : l'épingle à cheveux est ôtée, l'artère descend seulement, le long du bord médial de la scapula. Regardée à gauche ; la région passe de 9 à 15 vaisseaux conformes sur 60.
+
+## Après les nerfs définitifs (29 décembre 2026)
+Les nerfs du bras étaient en `libre`, car provisoires : les vaisseaux les traversaient. Ils sont maintenant des obstacles, sauf pour l'artère axillaire, serrée entre les faisceaux : l'en écarter la plie à 50°.
+- Veine axillaire et haut de la basilique : écartées de l'artère, le faisceau médial et le cutané médial de l'avant-bras passent entre les deux. Artère brachiale : en dehors du nerf médian au coude. Veines brachiales : une de chaque côté de l'artère. Les branches suivent leur tronc.
+- Points de passage marqués `modèle` : la ligne la plus proche du modèle qui évite nerfs, artère, muscles et os. Ce n'est pas une source de cours ; seul le côté (veine médiale et un peu antérieure, R p. 23) en a une.
+- Points dans un nerf, deux côtés : 175, puis 11. Regardé à gauche, de face et de côté ; droite mesurée seulement.
+- Reste : artère brachiale jusqu'à 3,2 mm dans le bord du grand dorsal (3 points à gauche, 5 à droite), artère collatérale ulnaire inférieure 2 mm dans le brachial.
