@@ -94,7 +94,7 @@
   {"t": "cote", "avec": "Aqueduct of midbrain", "k": "ant", "src": "S p.116", "txt": "devant l'aqueduc"},
   {"t": "cote", "avec": "Nucleus of oculomotor nerve", "k": "ant", "min": 0.8, "src": "S p.116", "txt": "devant le noyau du III"},
   {"t": "contact", "avec": "Oculomotor nerve (III)", "d": 4, "min": 0.005, "src": "S p.116", "txt": "traversé en dedans par les fibres du III"},
-  {"t": "relie", "avec": ["Superior cerebellar peduncle"], "d": 3, "src": "S p.117", "txt": "reçoit le pédoncule cérébelleux supérieur opposé"},
+  {"t": "relie", "avec": ["Decussation of superior cerebellar peduncles"], "d": 3, "src": "S p.117", "txt": "reçoit le pédoncule cérébelleux supérieur opposé"},
   {"t": "taille", "axe": "moyen", "min": 4.5, "max": 8, "src": "A diamètre transversal, environ 5 à 6 mm", "averifier": true, "txt": "rond en coupe axiale"},
   {"t": "croise", "vrai": false, "src": "S p.116", "txt": "noyau pair"}
  ]},
@@ -285,7 +285,7 @@
   {"t": "cote", "avec": "Motor nucleus of trigeminal nerve", "k": "med", "min": 0.6, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "en dedans du noyau moteur du V"}
  ]},
  "Raphe nuclei": {"fr": "Noyaux du raphé", "la": "Nuclei raphes", "forme": "Chapelet de noyaux sur la ligne médiane, du mésencéphale au bulbe.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Lame médiane mince ; dorsal, médian, grand, obscur, pâle."}, "dans": ["Midbrain", "Pons", "Medulla oblongata", "Periaqueductal gray"], "morceaux": [1, 8], "regles": [
-  {"t": "croise", "vrai": true, "src": "S p.109", "txt": "sur la ligne médiane"},
+  {"t": "croise", "d": 0.2, "vrai": true, "src": "S p.109", "txt": "sur la ligne médiane"},
   {"t": "taille", "axe": "si", "min": 45, "max": 75, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "presque toute la hauteur du tronc"},
   {"t": "cote", "avec": ["Aqueduct of midbrain", "Fourth ventricle"], "k": "ant", "min": 0.8, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "devant l'aqueduc et le 4e ventricule"},
   {"t": "cote", "avec": ["Medial reticular formation"], "k": "med", "min": 0.8, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "entre les deux formations réticulées médiales"}
@@ -331,7 +331,7 @@
   {"t": "cote", "avec": "Medial lemniscus", "k": "lat", "min": 0.8, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "en dehors du lemnisque médial"},
   {"t": "dans", "avec": ["Pons"], "min": 0.95, "src": "S p.113", "txt": "dans le pont"}
  ]},
- "Trapezoid body": {"fr": "Corps trapézoïde", "la": "Corpus trapezoideum", "forme": "Bande transversale de fibres auditives croisées, entre le pied et la calotte du bas du pont.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Bande courbe."}, "dans": ["Pons", "Medial lemniscus"], "morceaux": 1, "regles": [
+ "Trapezoid body": {"morceaux": [1, 6], "fr": "Corps trapézoïde", "la": "Corpus trapezoideum", "forme": "Bande transversale de fibres auditives croisées, entre le pied et la calotte du bas du pont.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Bande courbe."}, "dans": ["Pons", "Medial lemniscus"], "regles": [
   {"t": "croise", "vrai": true, "src": "S p.113", "txt": "décussation auditive"},
   {"t": "cote", "avec": "Pontine nuclei", "k": "post", "min": 0.8, "src": "S p.113", "txt": "derrière le pied du pont"},
   {"t": "cote", "avec": "Medial longitudinal fasciculus", "k": "ant", "src": "S p.113", "txt": "devant la calotte"},
@@ -383,14 +383,14 @@
   {"t": "cote", "avec": "Fourth ventricle", "k": "lat", "min": 0.7, "src": "S p.105", "txt": "bord latéral de la moitié basse du 4e ventricule"},
   {"t": "cote", "avec": "Vestibular nuclei", "k": "lat", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 788", "txt": "en dehors des noyaux vestibulaires"}
  ]},
- "Decussation of superior cerebellar peduncles": {"fr": "Décussation des pédoncules cérébelleux supérieurs (de Wernekink)", "la": "Decussatio pedunculorum cerebellarium superiorum", "forme": "Croisement en X dans la calotte, à hauteur des colliculi inférieurs.", "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Prolonger le pédoncule existant."}, "dans": ["Midbrain", "Pons", "Superior cerebellar peduncle"], "morceaux": 1, "regles": [
+ "Decussation of superior cerebellar peduncles": {"morceaux": [1, 12], "fr": "Décussation des pédoncules cérébelleux supérieurs (de Wernekink)", "la": "Decussatio pedunculorum cerebellarium superiorum", "forme": "Croisement en X dans la calotte, à hauteur des colliculi inférieurs.", "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Prolonger le pédoncule existant."}, "dans": ["Midbrain", "Pons", "Superior cerebellar peduncle"], "regles": [
   {"t": "croise", "vrai": true, "src": "S p.115", "txt": "croise la ligne médiane"},
   {"t": "relie", "avec": ["Superior cerebellar peduncle"], "d": 0.5, "src": "S p.115", "txt": "réunit les deux pédoncules"},
   {"t": "cote", "avec": "Aqueduct of midbrain", "k": "ant", "src": "A Gray 1918 (20e éd.), p. 793", "txt": "devant l'aqueduc"},
   {"t": "cote", "avec": "Medial longitudinal fasciculus", "k": "ant", "min": 0.8, "src": "S p.115", "txt": "devant le faisceau longitudinal médial"},
   {"t": "dans", "avec": ["Midbrain"], "min": 0.8, "src": "S p.115", "txt": "dans la calotte du mésencéphale"}
  ]},
- "Decussation of pyramids": {"fr": "Décussation des pyramides", "la": "Decussatio pyramidum", "forme": "Faisceaux entrecroisés au bas du bulbe, qui effacent la fissure médiane antérieure.", "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Une dizaine de faisceaux croisés."}, "dans": ["Medulla oblongata", "White matter of spinal cord", "Pyramid of medulla oblongata"], "morceaux": 1, "regles": [
+ "Decussation of pyramids": {"morceaux": [1, 10], "fr": "Décussation des pyramides", "la": "Decussatio pyramidum", "forme": "Faisceaux entrecroisés au bas du bulbe, qui effacent la fissure médiane antérieure.", "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Une dizaine de faisceaux croisés."}, "dans": ["Medulla oblongata", "White matter of spinal cord", "Pyramid of medulla oblongata"], "regles": [
   {"t": "croise", "vrai": true, "src": "S p.109", "txt": "croise la ligne médiane"},
   {"t": "relie", "avec": ["Pyramid of medulla oblongata", "Lateral corticospinal tract"], "d": 3, "src": "S p.109", "txt": "de la pyramide au faisceau corticospinal latéral opposé"},
   {"t": "cote", "avec": "Olive", "k": "inf", "src": "S p.102", "txt": "sous l'olive"},
@@ -406,7 +406,7 @@
   {"t": "cote", "avec": "Substantia nigra", "k": "post", "min": 0.8, "src": "S p.116", "txt": "derrière la substance noire"},
   {"t": "oeil", "src": "S p.112-116", "txt": "plan sagittal au bulbe, frontal dans le pont, oblique en haut ; continu, sans rupture"}
  ]},
- "Decussation of medial lemniscus": {"fr": "Décussation du lemnisque médial (sensitive)", "la": "Decussatio lemnisci medialis", "forme": "Fibres arquées internes, en arc devant le canal central.", "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Une dizaine d'arcs."}, "dans": ["Medulla oblongata"], "morceaux": 1, "regles": [
+ "Decussation of medial lemniscus": {"morceaux": [1, 12], "fr": "Décussation du lemnisque médial (sensitive)", "la": "Decussatio lemnisci medialis", "forme": "Fibres arquées internes, en arc devant le canal central.", "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Une dizaine d'arcs."}, "dans": ["Medulla oblongata"], "regles": [
   {"t": "croise", "vrai": true, "src": "S p.111", "txt": "croise la ligne médiane"},
   {"t": "relie", "avec": ["Gracile nucleus", "Cuneate nucleus", "Medial lemniscus"], "d": 1.5, "src": "S p.111", "txt": "des noyaux gracile et cunéiforme au lemnisque opposé"},
   {"t": "cote", "avec": "Central canal'", "k": "ant", "min": 0.7, "src": "S p.111", "txt": "passe devant le canal central"},

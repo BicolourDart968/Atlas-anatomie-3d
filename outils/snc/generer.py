@@ -3,23 +3,26 @@ structures voisines du modèle : capsules, claustrum, insula, noyaux du thalamus
 
   node outils/hors-os/extraire.mjs DOSSIER "" detaille nervous,arteries,veins,visceral
   python outils/snc/generer.py DOSSIER        écrit data/snc.json, data/snc-vaisseaux.json et complète data/index.json
+  python outils/snc/generer.py DOSSIER tronc,limbique   refait ces régions, reprend les autres telles qu'au dernier passage (pour essayer ;
+                                              finir par un passage entier)
 
 Coordonnées de travail : mm, x vers la gauche, y - 1600, z vers l'avant. Seul le côté gauche est construit, le droit est son miroir.
 Champs : distance signée (négative dedans) des structures du modèle, sur une grille de 0,7 mm (en cache dans DOSSIER/snc.npz).
 """
-import sys,os,json,base64,struct
+import sys,os,json,base64,struct,pickle
 import numpy as np
 sys.path.insert(0,os.path.dirname(__file__))
 import formes
 from formes import *
-from regions import lenticulaire,profonds,diencephale,limbique,faisceaux,cervelet_tronc,vaisseaux
+from regions import lenticulaire,profonds,diencephale,limbique,faisceaux,cervelet_tronc,vaisseaux,tronc
 
 # L'ordre fixe les numéros des structures dans data/index.json : une nouvelle région s'ajoute à la fin.
-REGIONS=[lenticulaire,profonds,diencephale,limbique,faisceaux,cervelet_tronc,vaisseaux]
+REGIONS=[lenticulaire,profonds,diencephale,limbique,faisceaux,cervelet_tronc,vaisseaux,tronc]
 
 GROUPES=[('Cerebral tracts','Faisceaux de la substance blanche','Fasciculi cerebri','Telencephalon'),('Internal capsule','Capsule interne','Capsula interna','Cerebral tracts'),('Thalamic nuclei','Noyaux du thalamus','Nuclei thalami','Diencephalon'),
     ('Hypothalamic nuclei','Noyaux de l\'hypothalamus','Nuclei hypothalami','Diencephalon'),('Subthalamus','Subthalamus (région sous-thalamique)','Subthalamus','Diencephalon'),('Cerebellar nuclei','Noyaux du cervelet','Nuclei cerebelli','Cerebellum'),
-    ('Deep cerebral arteries','Artères profondes du cerveau','Arteriae centrales cerebri','Systemic arteries'),('Deep cerebral veins','Veines profondes du cerveau','Venae profundae cerebri','Cranial veins'),('Lentiform nucleus','Noyau lenticulaire','Nucleus lentiformis','Corpus striatum')]
+    ('Deep cerebral arteries','Artères profondes du cerveau','Arteriae centrales cerebri','Systemic arteries'),('Deep cerebral veins','Veines profondes du cerveau','Venae profundae cerebri','Cranial veins'),('Lentiform nucleus','Noyau lenticulaire','Nucleus lentiformis','Corpus striatum'),
+    ('Tracts of brainstem','Faisceaux du tronc cérébral','Tractus trunci encephali','Brainstem')]
 REPERES=[(*n.split('|'),s,p) for s,L in {
     'Third ventricle':[('Supraoptic recess|Récessus supra-optique|Recessus supraopticus',(0,14.5,14.6)),('Infundibular recess|Récessus infundibulaire|Recessus infundibularis',(0,10.5,12.6)),
         ('Pineal recess|Récessus pinéal|Recessus pinealis',(0,20.4,-20.5)),('Suprapineal recess|Récessus suprapinéal|Recessus suprapinealis',(0,23,-21)),('Hypothalamic sulcus|Sillon hypothalamique (de Monro)|Sulcus hypothalamicus',(1.6,22.5,3)),('Tela choroidea of third ventricle|Toile choroïdienne du 3e ventricule|Tela choroidea ventriculi tertii',(0,32.5,-4)),('Triangular recess of third ventricle|Vulve du 3e ventricule (triangle de Schwalbe)|Recessus triangularis',(0,27.5,14))],
@@ -30,7 +33,7 @@ REPERES=[(*n.split('|'),s,p) for s,L in {
     'Fornix':[('Column of fornix|Pilier antérieur (colonne) du fornix|Columna fornicis',(2.4,27,13)),('Body of fornix|Corps du fornix (trigone)|Corpus fornicis',(2,37,-3)),('Crus of fornix|Pilier postérieur du fornix|Crus fornicis',(17,27,-24.5)),('Fimbria of hippocampus|Fimbria de l\'hippocampe|Fimbria hippocampi',(28.5,13.5,-12))],
     'Hypothalamus':[('Tuber cinereum|Tuber cinereum|Tuber cinereum',(0,10,8.6)),('Infundibulum of hypothalamus|Infundibulum (tige pituitaire)|Infundibulum',(0,6.5,13))],
     'Interpeduncular fossa':[('Posterior perforated substance|Espace perforé postérieur|Substantia perforata posterior',(1.5,11,1.5))],
-    'Superior colliculus':[('Tectal plate|Lame tectale (quadrijumelle)|Lamina tecti',(0,10.5,-19.5)),('Brachium of superior colliculus|Bras du colliculus supérieur|Brachium colliculi superioris',(12,13,-16.5))],
+    'Superior colliculus':[('Tectal plate|Lame tectale (quadrijumelle)|Lamina tecti',(0,10.5,-19.5))],
     'Insular lobe':[('Limen insulae|Limen de l\'insula|Limen insulae',(34,14,24)),('Central sulcus of insula|Sillon central de l\'insula|Sulcus centralis insulae',(40,30,2))],
     'Thalamus':[('Choroidal sulcus of thalamus|Sillon choroïdien|Sulcus choroideus thalami',(8,37,-4)),('Thalamostriate sulcus|Sillon thalamo-strié (sillon opto-strié)|Sulcus terminalis',(13,37.5,-6)),('Anterior tubercle of thalamus|Tubercule antérieur du thalamus|Tuberculum anterius thalami',(7,33,8))],
     'Medial occipitotemporal gyrus (Parahippocampal*)':[('Uncus|Uncus (crochet) temporal|Uncus gyri parahippocampalis',(18,6,10)),('Hippocampal sulcus|Sillon de l\'hippocampe|Sulcus hippocampalis',(21,6,-6))],
@@ -75,7 +78,7 @@ def index():
     d['files']=[x for x in d['files'] if x not in fi]+list(fi);n0=len(d['files'])-2
     anciens=k.get('replaced',{});modele=lambda s:anciens[s[0]][1] if s[0] in anciens else s[5]
     for s in d['structs']: s[5]=modele(s)
-    k['sources']=profonds.SOURCES;k['replaced']={};repris=[n+j for n in REPRIS.values() for j in (0,1)];place={s[0]:i for i,s in enumerate(d['structs']) if i not in repris}
+    k['sources']={**profonds.SOURCES,**tronc.SOURCES};k['replaced']={};repris=[n+j for n in REPRIS.values() for j in (0,1)];place={s[0]:i for i,s in enumerate(d['structs']) if i not in repris}
     for s in S:
         v=s[4]!='nervous';a=nom(*s[:3]) if s[0]+('.l' if s[6] else '') not in place else 0
         vieux=[(x,i) for x in ('','.l','.r') for i in [place.get(s[0]+x)] if i is not None]
@@ -105,11 +108,15 @@ def profondeur(d,i):
 def region(i):
     """Les structures d'une région, dans un processus à part."""
     global K
-    if 'K' not in globals(): c=champs();profonds.preparer(c);K=Contexte(c);K.c=c
+    if 'K' not in globals(): c=champs();tronc.preparer(c);profonds.preparer(c);K=Contexte(c);K.c=c
     formes.S.clear();REGIONS[i].construire(K);return [(*s[:-2],*reduire(*s[-2:],int(120+.9*aire(*s[-2:])))) if len(s[-1])>4000 else s for s in formes.S]
 if __name__=='__main__':
     champs()
-    with ProcessPoolExecutor(3) as ex: S=[s for L in ex.map(region,range(len(REGIONS))) for s in L]
+    noms=[r.__name__.split('.')[-1] for r in REGIONS];garde=[os.path.join(D,'region-%s.pkl'%n) for n in noms];seul=sys.argv[2].split(',') if len(sys.argv)>2 else noms
+    faire=[i for i,n in enumerate(noms) if n in seul or not os.path.exists(garde[i])]
+    with ProcessPoolExecutor(3) as ex:
+        for i,L in zip(faire,ex.map(region,faire)): pickle.dump(L,open(garde[i],'wb'))
+    S=[s for f in garde for s in pickle.load(open(f,'rb'))]
     for s in S:
         V,F=s[-2:];v=(np.einsum('ij,ij->i',V[F[:,0]],np.cross(V[F[:,1]],V[F[:,2]]))).sum()/6;assert v>0,s[0]
         print('%-44s %5d tri %8.0f mm3  %s %s'%(s[0],len(F),v,V.min(0).round().astype(int),V.max(0).round().astype(int)))

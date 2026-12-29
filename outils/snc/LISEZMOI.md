@@ -16,6 +16,10 @@ node outils/modeles.mjs && node outils/precalcul.mjs
 Sources à placer soi-même dans `DOSSIER/sources` (CC BY 4.0, liens et tailles dans `SOURCES-3D.md`) : `allen/annotation_full.nii.gz` et
 `neudorfer/labels_0.25.nii.gz`. Elles servent à `regions/profonds.py` : ventricules, noyaux gris, thalamus, hypothalamus, subthalamus.
 
+Tronc cérébral (`regions/tronc.py`) : l'enveloppe du modèle (mésencéphale, pont, moelle allongée) ne bouge pas, car les nerfs crâniens et les
+vaisseaux sont posés dessus ; tout l'intérieur est redessiné. `SOL` donne le plancher médian (aqueduc, 4e ventricule, canal central) selon la
+hauteur : les colonnes de noyaux sont placées par leur distance à lui. Pour essayer une seule région : `generer.py DOSSIER tronc`.
+
 Une structure du modèle redessinée est inscrite dans `snc.replaced` de `data/index.json` : `id: [fichier neuf, fichier d'origine]`. L'atlas ignore
 alors son ancien maillage, et `modeles.mjs` ne le garde pas en qualité Fluide. `snc.sources` dit d'où vient la forme ; la fiche l'affiche.
 

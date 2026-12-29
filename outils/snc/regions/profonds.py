@@ -1,6 +1,6 @@
 """Ventricules et noyaux profonds, d'après des atlas publiés amenés sur notre cerveau par outils/snc/recaler.py (DOSSIER/recalage.npz) :
 Allen Human Reference Atlas 3D 2020 (ventricules latéraux, noyau caudé, accumbens, globe pâle, thalamus) et Neudorfer 2020 (hypothalamus,
-noyau subthalamique, zona incerta), tous deux CC BY 4.0. Le septum, le foramen de Monro et le canal central sont tracés d'après le cours.
+noyau subthalamique, zona incerta), tous deux CC BY 4.0. Le septum et le foramen de Monro sont tracés d'après le cours.
 Remplace des formes du modèle (REPRIS dans generer.py). preparer(c) passe avant les autres régions : elles se calent sur ces formes."""
 import gzip
 from formes import *
@@ -60,7 +60,6 @@ def construire(k):
     pose('Interventricular foramen','Foramen interventriculaire (de Monro)','Foramen interventriculare','Diencephalon',(.42,.62,.75),volume(lambda p:smax(mo(p),.05-FX(p),.05-T(p),.06-x(p)),[-1,26,4],[8,40,18],.3,1))
     bord=lambda p:np.min([VL(np.stack([np.full(p.shape[:-1],a),p[...,1],p[...,2]],-1)) for a in (2.,3.5,5.,6.5)],0)
     pose('Septum pellucidum','Septum pellucidum','Septum pellucidum','',(.86,.78,.66),grand(volume(lambda p:smax(np.abs(x(p))-.9,bord(p)-1.3,.0-CC(p),.0-FX(np.abs(p)*[1,0,0]+p*[0,1,1]),24.5-y(p),.05-mo(ab(p))),[-2.5,20,-32],[2.5,50,40],.45,1)),0)
-    pose("Central canal'",'Canal central','Canalis centralis','',(.42,.62,.75),tube([(0,-34.9,-33.6),(0,-38.5,-32.4),(0,-44,-31.2),(0,-50,-29.6),(0,-56.4,-28.3)],lambda t:.75-.35*min(1,t*3),10,pas=1.5),0)
     # -- Noyau caudé, accumbens, globe pâle
     pose('Caudate nucleus','Noyau caudé','Nucleus caudatus','',(.75,.42,.30),grand(volume(C,[1,8,-34],[40,52,40],.55,5)))
     pose('Nucleus accumbens','Noyau accumbens','Nucleus accumbens','Corpus striatum',(.85,.52,.36),grand(volume(c['+NA'],[1,12,8],[22,32,36],.5,4)))
@@ -114,4 +113,4 @@ SOURCES={**{n:'allen' for n in ('Lateral ventricle','Caudate nucleus','Nucleus a
     'Ventral lateral nucleus of thalamus','Ventral posterolateral nucleus','Ventral posteromedial nucleus','Pulvinar','Lateral dorsal nucleus of thalamus','Lateral posterior nucleus of thalamus','Internal medullary lamina of thalamus','Hypothalamus')},
     **{n:'neudorfer' for n in ('Preoptic nucleus','Supraoptic nucleus','Paraventricular nucleus of hypothalamus','Anterior nucleus of hypothalamus','Dorsomedial nucleus of hypothalamus','Ventromedial nucleus of hypothalamus','Arcuate nucleus','Posterior nucleus of hypothalamus',
     'Lateral hypothalamic area','Suprachiasmatic nucleus','Tuberomammillary nucleus','Periventricular nucleus of hypothalamus','Subthalamic nucleus','Zona incerta')},
-    **{n:'cours' for n in ('Third ventricle','Interventricular foramen','Septum pellucidum',"Central canal'",'Anterior commissure')}}
+    **{n:'cours' for n in ('Third ventricle','Interventricular foramen','Septum pellucidum','Anterior commissure')}}

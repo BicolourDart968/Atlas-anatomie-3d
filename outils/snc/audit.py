@@ -137,7 +137,7 @@ def mesure(r, S, cote, med, plisse=False):
         c = Q.mean(0) - MIL; v = np.array([c[0] * sgn(cote), c @ AV, c @ HAUT]); e = np.linalg.norm([v[i] - r[k] for i, k in enumerate(('lat', 'ant', 'sup')) if k in r])
         return e <= r['tol'], f'{v[0]:.1f} / {v[1]:.1f} / {v[2]:.1f} (écart {e:.1f} mm)'
     if t == 'croise':
-        n = float((np.concatenate([f.P for f in S])[:, 0] * sgn(cote) < -1).mean()); return (n > .02) == r.get('vrai', True), f'{n:.0%} au-delà de la ligne médiane'
+        n = float((np.concatenate([f.P for f in S])[:, 0] * sgn(cote) < -r.get('d', 1)).mean()); return (n > .02) == r.get('vrai', True), f'{n:.0%} au-delà de la ligne médiane'
     if t == 'entre': listes = [tous(ids(n, cote)) for n in r['avec']]
     elif t == 'relie': listes = [tous(ids(n, cote)) for n in r['avec']]
     else: listes = [tous(ids(r['avec'], cote))]
@@ -175,7 +175,7 @@ def office(nom, fiche, S, cote, med):
         if cote == 'l' and R:
             a, b = sum(f.vol for f in S), sum(f.vol for f in R); ca, cb = (np.concatenate([f.Q for f in K]).mean(0) for K in (S, R)); e = np.linalg.norm(ca - cb * [-1, 1, 1])
             o.append(('symetrie', abs(a - b) <= .15 * max(a, b) and e < 3, f'volumes {a:.4g} et {b:.4g} mm³, centres à {e:.1f} mm près'))
-    permis = {j for n_ in fiche.get('dans', []) for j in ids(n_, cote)} | set(IDS.get(nom, {}).get(cote, [])) | {f.id for f in S}; Q = np.concatenate([f.Q for f in S]); lo, hi = Q.min(0), Q.max(0); C = []
+    permis = {j for n_ in fiche.get('dans', []) for c in ('lr' if med else cote) for j in ids(n_, c)} | set(IDS.get(nom, {}).get(cote, [])) | {f.id for f in S}; Q = np.concatenate([f.Q for f in S]); lo, hi = Q.min(0), Q.max(0); C = []
     for j in SNC - permis:
         f = forme(j)
         if (f.lo > hi).any() or (f.hi < lo).any(): continue
