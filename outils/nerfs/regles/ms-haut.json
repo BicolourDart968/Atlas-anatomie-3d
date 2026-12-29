@@ -370,7 +370,7 @@
     {"t": "passe", "d": 4, "ou": {"dela": {"xyz": [0, 1441.5, 0]}, "vers": "inf"}, "par": {"xyz": [37, 1440, -11]}, "toutes": true, "poids": 15, "src": "S p.305 / A Gray", "txt": "C8 et T1 abordent le défilé des scalènes"},
     {"t": "passe", "d": 4, "ou": {"dela": {"xyz": [0, 1441, 0]}, "vers": "inf"}, "par": {"xyz": [42.5, 1438, -1.5]}, "toutes": true, "poids": 20, "src": "S p.305 / A Gray", "txt": "C8 et T1 passent entre le scalène antérieur et le scalène moyen"},
     {"t": "passe", "d": 4, "ou": {"dela": {"xyz": [0, 1437, 0]}, "vers": "inf"}, "par": {"xyz": [49, 1435, -7]}, "toutes": true, "poids": 15, "src": "S p.305 / A Gray", "txt": "C8 et T1 s'unissent en avant et en dehors du scalène moyen"},
-    {"t": "sur", "avec": "First rib", "k": "sup", "d": 25, "ou": [{"dela": {"xyz": [26, 1450, -15]}, "vers": "lat"}, {"dela": {"xyz": [0, 1440, 0]}, "vers": "inf"}], "toutes": true, "src": "A Gray", "txt": "C8 et T1 passent au-dessus de la première côte"},
+    {"t": "sur", "avec": "First rib", "k": "sup", "d": 25, "ou": [{"dela": {"xyz": [51, 1450, -15]}, "vers": "lat"}, {"dela": {"xyz": [0, 1440, 0]}, "vers": "inf"}], "toutes": true, "src": "A Gray", "txt": "C8 et T1 passent au-dessus de la première côte, une fois sorties du dôme pleural"},
     {"t": "longe", "avec": ["Vertebra C5", "Vertebra C6", "Vertebra C7", "Vertebra T1", "Vertebra T2", "First rib"], "d": 14, "ou": {"dela": {"xyz": [26, 1450, -15]}, "vers": "med"}, "toutes": true, "src": "S2 p.531", "txt": "sortent des foramens intervertébraux, contre la colonne"}
   ],
   "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS) : le déplacer le froisserait",
