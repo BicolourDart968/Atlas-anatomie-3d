@@ -92,7 +92,7 @@ def index():
     d['files']=[x for x in d['files'] if x not in fi]+list(fi);n0=len(d['files'])-2
     anciens=k.get('replaced',{});modele=lambda s:anciens[s[0]][1] if s[0] in anciens else s[5]
     for s in d['structs']: s[5]=modele(s)
-    k['sources']={**profonds.SOURCES,**tronc.SOURCES,**cervelet.SOURCES};k['replaced']={};repris=[n+j for n in REPRIS.values() for j in (0,1)];place={s[0]:i for i,s in enumerate(d['structs']) if i not in repris}
+    k['sources']={**profonds.SOURCES,**tronc.SOURCES,**cervelet.SOURCES,**faisceaux.SOURCES};k['replaced']={};repris=[n+j for n in REPRIS.values() for j in (0,1)];place={s[0]:i for i,s in enumerate(d['structs']) if i not in repris}
     for s in S:
         v=s[4]!='nervous';a=nom(*s[:3]) if s[0]+('.l' if s[6] else '') not in place else 0
         vieux=[(x,i) for x in ('','.l','.r') for i in [place.get(s[0]+x)] if i is not None]
