@@ -81,9 +81,6 @@ Les modèles 3D n'ont pas toutes les structures du cours. 59 ont été ajoutées
 - Nerfs récurrents : le nerf vague du modèle traverse l'arc de l'aorte à gauche et passe derrière l'artère subclavière à droite ; leur départ est adapté à ce défaut.
 - Grand occipital et nerfs cluniaux : le modèle n'a pas les rameaux dorsaux des nerfs spinaux ; ils partent des racines ou des ganglions.
 - Grand splanchnique : il entre de quelques millimètres dans le lobe inférieur du poumon, comme les vaisseaux intercostaux du modèle.
-- Veine poplitée : 7 mm au plus dans le grand adducteur, sous le hiatus. Veine fémorale : 4 mm au plus dans le long adducteur et le vaste médial.
-- Grande saphène, à la racine de la cuisse : 2,3 mm au plus hors de la peau, sur 2 à 3 cm ; la place manque entre la peau et le fascia lata.
-- Petits vaisseaux superficiels de l'aine (honteux externes, épigastrique superficielle) : en partie derrière le fascia lata.
 - Citerne du chyle : devant l'artère rénale droite, que le modèle plaque sur L1.
 - Artères bronchiques arrêtées avant le hile.
 - Récurrente radiale raccordée sous l'épicondyle latéral, parce que la collatérale radiale du modèle passe sous la capsule du coude.
@@ -159,6 +156,10 @@ Les trajets des nerfs, des artères et des veines sont replacés d'après le dos
 Un rapport tient quand la mesure atteint son seuil (par exemple 70 % du tronçon concerné), pas quand le trajet est parfait. Trois choix pèsent sur le chiffre :
 
 - **Tolérance.** Les muscles du modèle se touchent sans espace et se recouvrent souvent de 1 à 3 mm. Un point de la ligne centrale compte « dans un muscle » à partir de 1 mm sous sa surface. « Entre deux muscles » veut dire dans leur interstice ou au fond du sillon qu'ils forment (leurs deux plus proches points vus sous plus de 60°), ou à leur contact.
+- **Vaisseaux encore mal placés** (réunion des nerfs, vaisseaux et muscles, 29 décembre 2026) :
+  - Veine poplitée : 7 mm au plus dans le grand adducteur, sous le hiatus. Veine fémorale : 4 mm au plus dans le long adducteur et le vaste médial.
+  - Grande saphène, à la racine de la cuisse : 2,3 mm au plus hors de la peau, sur 2 à 3 cm ; la place manque entre la peau et le fascia lata.
+  - Petits vaisseaux superficiels de l'aine (honteux externes, épigastrique superficielle) : en partie derrière le fascia lata.
 - **Rapports mesurés là où ils s'appliquent.** Une vingtaine de rapports étaient mesurés sur tout le trajet, alors qu'ils ne concernent qu'un tronçon, ou sur un tronc que le modèle arrête trop tôt. Ils sont maintenant mesurés sur le bon tronçon ou sur la branche qui prolonge le tronc :
   - « sort sous le piriforme » (nerf sciatique, nerf pudendal, nerf cutané postérieur de la cuisse, vaisseaux glutéaux inférieurs et pudendaux internes) : ne passe ni au-dessus du muscle ni à travers lui, mesuré là où la structure arrive dans la région glutéale ;
   - nerf et artère glutéaux supérieurs entre le moyen et le petit fessier, branche antérieure du nerf obturateur entre le long et le court adducteur, artère poplitée sur le poplité, arcade palmaire profonde derrière les tendons, artère circonflexe antérieure sous le coraco-brachial, artère ulnaire sous le rond pronateur, artère occipitale sous le splénius : mesurés là où la structure est au contact du muscle ;
