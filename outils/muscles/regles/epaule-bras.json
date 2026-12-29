@@ -165,7 +165,7 @@
    {"t": "sous", "avec": "Transverse part of trapezius muscle", "k": "post", "src": "fiche", "txt": "recouvert par le trapèze transverse"},
    {"t": "sous", "avec": "Descending part of trapezius muscle", "k": "post", "src": "fiche", "txt": "recouvert par le trapèze ascendant"},
    {"t": "cote", "avec": "Rhomboid minor muscle", "k": "inf", "axe": "lat", "src": "fiche", "txt": "sous le petit rhomboïde"},
-   {"t": "sur", "avec": "Serratus posterior superior muscle", "k": "post", "src": "Gray, de mémoire", "txt": "recouvre le dentelé postérieur supérieur", "limite": "écart apparu quand le dentelé postérieur supérieur a été déplacé"}
+   {"t": "sur", "avec": "Serratus posterior superior muscle", "k": "post", "src": "Gray, de mémoire", "txt": "recouvre le dentelé postérieur supérieur"}
   ]
  },
  "Clavicular head of pectoralis major muscle": {
@@ -235,7 +235,7 @@
   "volume_src": "de mémoire : ordre de grandeur, resserré après relecture",
   "nom_src": "les parenthèses signalent une partie inconstante",
   "regles": [
-   {"t": "sur", "avec": "External abdominal oblique muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant de l'oblique externe", "limite": "le bout naît derrière l'oblique dans le modèle ; ramené de 11 mm, un coin reste dessous"},
+   {"t": "sur", "avec": "External abdominal oblique muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant de l'oblique externe"},
    {"t": "sous", "avec": "Sternocostal head of pectoralis major muscle", "k": "ant", "ou": [["Humerus", 0.1, 0.34], {"pres": "Humerus", "d": 60}], "src": "Gray, de mémoire", "txt": "remonte derrière le chef sternocostal : fibres les plus basses, attache la plus haute et la plus profonde"},
    {"t": "sur", "avec": "Long head of biceps brachii", "k": "ant", "ou": [["Humerus", 0.12, 0.29], {"pres": "Humerus", "d": 25}], "src": "fiche", "txt": "comme tout le tendon du grand pectoral, passe en avant du tendon du long biceps"},
    {"t": "sur", "avec": "Short head of biceps brachii", "k": "ant", "ou": ["Humerus", 0.12, 0.34], "src": "Gray, de mémoire", "txt": "croise en avant le court biceps"},
