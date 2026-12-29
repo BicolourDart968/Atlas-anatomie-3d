@@ -3363,8 +3363,9 @@ async function ingestModel(i, file) {
   while (!shown() && layers.some((l) => l.on && l.state === "loading")) await new Promise((r) => setTimeout(r, 30));
   let t = new Map();
   for (let { id, parts: s } of i) {
-    let n = structById.get(id);
-    if (!n || !s.length || n.chunk) continue; // chunk: made before a failure of the same file
+    let n = structById.get(id),
+      place = atlasIndex.snc.replaced?.[id]; // [file, former file]: a mesh of the model that data/snc.json draws again
+    if (!n || !s.length || n.chunk || (place && place[0] !== file)) continue; // chunk: made before a failure of the same file
     n.box = new Box3();
     for (let o of s) n.box.union(LS.copy(o.box).applyMatrix4(o.matrixWorld));
     let zone = bodyZone(n.box.getCenter(bi)),
@@ -6200,6 +6201,12 @@ function studySheet(t) {
   studyList(o, "Structures du thème", [...new Map([...brainKeep].filter((s) => s.side !== 2 && s.meshes.length).map((s) => [s.n, s])).values()]);
 }
 // Relations in the sheet of a structure (called by fillSheet).
+// Where the shape of a rebuilt structure comes from (atlasIndex.snc.sources, written by outils/snc/generer.py).
+var SNC_FROM = {
+  allen: "Forme tirée de l'atlas Allen Human Reference Atlas 3D 2020 (cerveau humain annoté à la main), ajustée à ce cerveau.",
+  neudorfer: "Forme tirée de l'atlas de Neudorfer et collègues, 2020 (IRM de 990 sujets), ajustée à ce cerveau.",
+  cours: "Forme redessinée d'après le cours, à sa place et avec ses rapports.",
+};
 function neuroSheet(o, i) {
   if (!/^(nervous|arteries|veins|visceral)$/.test(layers[i.sys].key)) return;
   let d = createEl("div");
@@ -6219,7 +6226,9 @@ function neuroSheet(o, i) {
         btns.append(b);
       }
       d.append(btns);
-      if (i.i >= atlasIndex.snc.structs && i.i < atlasIndex.snc.end) d.append(createEl("p", "en", "Absente du modèle d'origine : forme schématique reconstruite d'après le cours, à sa place et avec ses rapports."));
+      let from = SNC_FROM[atlasIndex.snc.sources?.[names[i.n][0]]];
+      if (from) d.append(createEl("p", "en", from));
+      else if (i.i >= atlasIndex.snc.structs && i.i < atlasIndex.snc.end) d.append(createEl("p", "en", "Absente du modèle d'origine : forme schématique reconstruite d'après le cours, à sa place et avec ses rapports."));
       if (rap) {
         let l = createEl("dl", "rap");
         for (let [k, t] of rap) l.append(createEl("dt", "", k), studyText(createEl("dd"), t, i.side));
