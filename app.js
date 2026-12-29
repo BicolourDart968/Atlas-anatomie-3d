@@ -6205,6 +6205,8 @@ function studySheet(t) {
 var SNC_FROM = {
   allen: "Forme tirée de l'atlas Allen Human Reference Atlas 3D 2020 (cerveau humain annoté à la main), ajustée à ce cerveau.",
   neudorfer: "Forme tirée de l'atlas de Neudorfer et collègues, 2020 (IRM de 990 sujets), ajustée à ce cerveau.",
+  cit168: "Place tirée de l'atlas CIT168 de Pauli et collègues, 2018 (IRM de 168 sujets), forme redessinée d'après ses dimensions publiées.",
+  modele: "Forme du modèle, retouchée d'après le cours.",
   cours: "Forme redessinée d'après le cours, à sa place et avec ses rapports.",
 };
 function neuroSheet(o, i) {
