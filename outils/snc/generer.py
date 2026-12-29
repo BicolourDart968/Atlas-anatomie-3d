@@ -9,7 +9,7 @@ structures voisines du modèle : capsules, claustrum, insula, noyaux du thalamus
 Coordonnées de travail : mm, x vers la gauche, y - 1600, z vers l'avant. Seul le côté gauche est construit, le droit est son miroir.
 Champs : distance signée (négative dedans) des structures du modèle, sur une grille de 0,7 mm (en cache dans DOSSIER/snc.npz).
 """
-import sys,os,json,base64,struct,pickle
+import sys,os,json,base64,struct,pickle,hashlib
 import re
 import numpy as np
 sys.path.insert(0,os.path.dirname(__file__))
@@ -122,13 +122,22 @@ def profondeur(d,i):
     n=0
     while i>=0: i=d['groups'][i][1];n+=1
     return n
+def prepares():
+    """Champs communs après profonds.preparer (deux minutes), gardés dans DOSSIER tant que rien de ce qui les fait ne change."""
+    h=hashlib.md5(open(profonds.__file__,'rb').read().split(b'def construire')[0]+open(formes.__file__,'rb').read()+repr([os.path.getmtime(os.path.join(D,q)) for q in ('snc.npz','recalage.npz')]).encode()).hexdigest();f=os.path.join(D,'prepares.pkl')
+    if os.path.exists(f):
+        with open(f,'rb') as o:
+            if pickle.load(o)==h: return pickle.load(o)
+    c=champs();profonds.preparer(c)
+    with open(f+'.%d'%os.getpid(),'wb') as o: pickle.dump(h,o);pickle.dump(c,o)
+    os.replace(f+'.%d'%os.getpid(),f);return c
 def region(i):
     """Les structures d'une région, dans un processus à part."""
     global K
-    if 'K' not in globals(): c=champs();tronc.preparer(c);profonds.preparer(c);K=Contexte(c);K.c=c
+    if 'K' not in globals(): c=prepares();K=Contexte(c);K.c=c
     formes.S.clear();REGIONS[i].construire(K);return [(*s[:-2],*reduire(*s[-2:],int(120+.9*aire(*s[-2:])))) if len(s[-1])>4000 and s[0] not in formes.FINES else s for s in formes.S]
 if __name__=='__main__':
-    champs()
+    champs();prepares()
     noms=[r.__name__.split('.')[-1] for r in REGIONS];garde=[os.path.join(D,'region-%s.pkl'%n) for n in noms];seul=sys.argv[2].split(',') if len(sys.argv)>2 else noms
     faire=[i for i,n in enumerate(noms) if n in seul or not os.path.exists(garde[i])]
     with ProcessPoolExecutor(3) as ex:

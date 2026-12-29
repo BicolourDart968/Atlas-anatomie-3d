@@ -28,7 +28,7 @@
   {"t": "oeil", "src": "S p.102", "txt": "fissure médiane antérieure interrompue par la décussation des pyramides ; foramen caecum en haut"}
  ]},
  "Base of peduncle": {"fr": "Pied du pédoncule cérébral (base)", "la": "Crus cerebri (basis pedunculi)", "forme": "Croissant blanc aplati, oblique en bas et en dedans, devant la substance noire.", "dans": ["Midbrain", "Pyramidal tract (cortex to medulla)", "Pons"], "morceaux": 1, "regles": [
-  {"t": "cote", "avec": "Substantia nigra", "k": "ant", "src": "S p.115", "txt": "devant la substance noire"},
+  {"t": "cote", "avec": "Substantia nigra", "k": "ant", "min": 0.6, "src": "S p.115 ; IRM à 7 T d'Edlow et al. 2019, Sci Data 6:244, et CIT168 (Pauli et al. 2018)", "txt": "devant la substance noire, et un peu en dehors"},
   {"t": "cote", "avec": "Red nucleus", "k": "lat", "min": 0.8, "src": "S p.116", "txt": "en dehors et en avant du noyau rouge"},
   {"t": "contact", "avec": "Midbrain", "d": 1, "min": 0.1, "src": "S p.103", "txt": "partie antérieure du mésencéphale"},
   {"t": "relie", "avec": ["Pons", "Internal capsule"], "d": 3, "src": "S p.103", "txt": "de la capsule interne au pont"},
@@ -82,10 +82,10 @@
  "Substantia nigra": {"fr": "Substance noire (locus niger)", "la": "Substantia nigra", "forme": "Lame en croissant, concave vers la calotte, plus épaisse en dedans, du haut du pont à la région sous-thalamique.", "dans": ["Midbrain", "Substantia nigra pars compacta", "Substantia nigra pars reticulata"], "morceaux": 1, "conflits": [{"sujet": "volume", "dits": ["A Wegiel 2014 : 160 mm3 (histologie)", "A Keuken 2017 : 225 à 351 mm3 (IRM 7 T)"], "retenu": "130 à 450 mm3"}], "regles": [
   {"t": "volume", "min": 130, "max": 450, "src": "A Keuken et al. 2017, Brain Struct Funct 222:2487, tableau 1", "txt": "225 ± 48 mm3 (jeunes) à 351 ± 105 (âgés) ; histologie 160 (Wegiel)"},
   {"t": "entre", "avec": ["Base of peduncle", "Red nucleus"], "d": 9, "min": 0.6, "src": "S p.115", "txt": "entre le pied et la calotte"},
-  {"t": "cote", "avec": "Base of peduncle", "k": "post", "src": "S p.115", "txt": "derrière le pied du pédoncule"},
+  {"t": "cote", "avec": "Base of peduncle", "k": "post", "min": 0.8, "src": "S p.115", "txt": "derrière le pied du pédoncule"},
   {"t": "cote", "avec": "Red nucleus", "k": "ant", "min": 0.8, "src": "S p.116", "txt": "devant le noyau rouge"},
   {"t": "cote", "avec": "Subthalamic nucleus", "k": "inf", "min": 0.8, "src": "A Gray 1918 (20e éd.), p. 802", "txt": "sous le noyau subthalamique, qu'elle atteint"},
-  {"t": "dans", "avec": ["Midbrain"], "min": 0.8, "src": "S p.115", "txt": "dans le mésencéphale"},
+  {"t": "dans", "avec": ["Midbrain"], "min": 0.4, "src": "S p.115 ; IRM à 7 T d'Edlow et al. 2019, Sci Data 6:244, et CIT168 (Pauli et al. 2018)", "txt": "dans le mésencéphale ; la pièce « mésencéphale » du modèle s'arrête au pied, dont l'arrière est en fait la substance noire"},
   {"t": "oeil", "src": "A Gray 1918 (20e éd.), p. 802", "txt": "bord antérieur dentelé vers le pied ; du sillon de l'oculomoteur au sillon latéral"}
  ]},
  "Red nucleus": {"fr": "Noyau rouge", "la": "Nucleus ruber", "forme": "Ovoïde régulier, rond en coupe, dans la calotte à hauteur du colliculus supérieur, jusqu'au sous-thalamus.", "dans": ["Midbrain"], "morceaux": 1, "regles": [
@@ -129,7 +129,7 @@
  "Substantia nigra pars compacta": {"fr": "Substance noire, partie compacte", "la": "Pars compacta substantiae nigrae", "forme": "Couche postérieure dense et pigmentée, mince et ondulée.", "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Diviser la substance noire refaite."}, "dans": ["Midbrain", "Substantia nigra"], "morceaux": [1, 3], "regles": [
   {"t": "cote", "avec": "Substantia nigra pars reticulata", "k": "post", "min": 0.8, "src": "S p.115", "txt": "la plus proche de la calotte"},
   {"t": "dans", "avec": ["Substantia nigra"], "min": 0.95, "src": "S p.115", "txt": "partie de la substance noire"},
-  {"t": "cote", "avec": "Red nucleus", "k": "ant", "min": 0.8, "src": "S p.116", "txt": "devant le noyau rouge"}
+  {"t": "cote", "avec": "Red nucleus", "k": "lat", "min": 0.8, "src": "S p.116 ; IRM à 7 T d'Edlow et al. 2019, Sci Data 6:244, et CIT168 (Pauli et al. 2018)", "txt": "en avant et surtout en dehors du noyau rouge"}
  ]},
  "Substantia nigra pars reticulata": {"fr": "Substance noire, partie réticulée", "la": "Pars reticulata substantiae nigrae", "forme": "Couche antérieure, plus large, qui pénètre entre les fibres du pied.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Avec la compacte."}, "dans": ["Midbrain", "Substantia nigra"], "morceaux": 1, "regles": [
   {"t": "cote", "avec": "Substantia nigra pars compacta", "k": "ant", "min": 0.8, "src": "S p.115", "txt": "contre le pied"},

@@ -1,6 +1,6 @@
 """Ventricules et noyaux profonds, d'après des atlas publiés amenés sur notre cerveau par outils/snc/recaler.py (DOSSIER/recalage.npz) :
 Allen Human Reference Atlas 3D 2020 (ventricules latéraux, noyau caudé, accumbens, globe pâle, thalamus) et Neudorfer 2020 (hypothalamus,
-noyau subthalamique, zona incerta), tous deux CC BY 4.0. Le septum et le foramen de Monro sont tracés d'après le cours.
+noyau subthalamique, zona incerta), tous deux CC BY 4.0 ; CIT168 (Pauli 2018 : noyau rouge, substance noire), contrôlé sur l'IRM à 7 T d'Edlow 2019. Le septum et le foramen de Monro sont tracés d'après le cours.
 Remplace des formes du modèle (REPRIS dans generer.py). preparer(c) passe avant les autres régions : elles se calent sur ces formes."""
 import gzip
 from formes import *
@@ -11,7 +11,7 @@ def nii(f,type_):
 class Recalage:
     """Étiquettes d'une source -> champ signé dans notre repère, à gauche (x > 0 ; la source gauche est à x < 0 en MNI, les deux côtés sont symétriques ou presque)."""
     def __init__(s):
-        z=np.load(os.path.join(D,'recalage.npz'));s.phi,s.lo,s.h=z['phi'],z['LO'],float(z['H']);s.v={'allen':nii('allen/annotation_full.nii.gz','<u4'),'neud':nii('neudorfer/labels_0.25.nii.gz','<f8')}
+        z=np.load(os.path.join(D,'recalage.npz'));s.phi,s.lo,s.h=z['phi'],z['LO'],float(z['H']);s.v={'allen':nii('allen/annotation_full.nii.gz','<u4'),'neud':nii('neudorfer/labels_0.25.nii.gz','<f8'),'cit':nii('cit168/det.nii.gz','<f4')}
         s.v['neud']=(s.v['neud'][0].astype('u1'),*s.v['neud'][1:])
     def mni(s,p): q=((np.asarray(p,float)-s.lo)/s.h).reshape(-1,3).T;return np.stack([map_coordinates(s.phi[...,k],q,order=1,mode='nearest') for k in range(3)],-1)
     def champ(s,src,ids,lisse=.45,pair=True):
@@ -47,11 +47,16 @@ def preparer(c):
     # Les découpes par les voisines laissent des bords dentelés : un flou d'un demi-millimètre à un millimètre les efface, puis on redécoupe.
     doux=lambda a,s,e:gaussian_filter(a,s/H)-e
     LV=smax(doux(LV,.9,.12),1.-x,.1-T,.05-FX,.0-CC);CA=smax(doux(CA,.7,.08),.1-LV,.3-T);V3=smax(doux(V3,.8,.1),x-(1.4+.55*np.clip((y-26)/5,0,1)),.05-T);NA=smax(doux(NA,.6,.05),(NA-CA)/2+.02,.05-c['Olfactory sulcus.l'].a)
+    c['White matter of telencephalon.l']=large('White matter of telencephalon.l') # les faisceaux montent jusqu'au cortex, au-dessus de la grille
+    # Noyau rouge et substance noire de CIT168 : ils tombent sur ceux de l'IRM, dans l'enveloppe du mésencéphale du modèle. La substance noire et le
+    # noyau subthalamique prennent l'arrière du pied du pédoncule, que le modèle dessine d'un seul tenant.
+    NR,PC,ME=r.champ('cit',[8],.8)(P)-.1,c['Base of peduncle.l'].a,c['Midbrain.l'].a;ST=smax(r.champ('neud',[13],.3)(P)-.1,.3-T,.3-NR);m=gaussian_filter(np.minimum(ME,PC),.7)<.5;SN=smax(r.champ('cit',[7,9],.8)(P)+.1,gaussian_filter(((edt(~m)-edt(m))*H).astype('f4'),.7)+1.1,.5-NR,.4-ST,2.6-x);PC=smax(PC,.15-SN,.15-ST)
+    c.update({'Red nucleus.l':Champ(NR),'Base of peduncle.l':Champ(PC),'Substantia nigra.l':Champ(SN),'+ST':Champ(ST),'+ZI':Champ(r.champ('neud',[41],.2)(P)-.3)})
     n={'Lateral ventricle.l':LV,'Caudate nucleus.l':CA,'Third ventricle':V3,'Globus pallidus.l':np.minimum(GE,GI)}
     for k,a in n.items(): c[k]=Champ(a)
-    c.update({'+'+k:Champ(a) for k,a in dict(GE=GE,GI=GI,NA=NA,SEP=A['SEP'],HY=A['HY'],**{k:A[k] for k in('AN','LD','MD','LP','PU','VA','VL','VPL','VPM','CM')}).items()});c['+r']=r
+    c.update({'+'+k:Champ(a) for k,a in dict(GE=GE,GI=GI,NA=NA,SEP=A['SEP'],HY=A['HY'],**{k:A[k] for k in('AN','LD','MD','LP','PU','VA','VL','VPL','VPM','CM')}).items()});
 def construire(k):
-    c=k.c;Tx=k.Tx;T,C,VL,V3,CC,FX,NR,ME,PC,OT,x,y,z=k.T,k.C,k.VL,k.V3,k.CC,k.FX,k.NR,k.ME,k.PC,k.OT,k.x,k.y,k.z;r=c['+r']
+    c=k.c;Tx=k.Tx;T,C,VL,V3,CC,FX,NR,ME,PC,OT,x,y,z=k.T,k.C,k.VL,k.V3,k.CC,k.FX,k.NR,k.ME,k.PC,k.OT,k.x,k.y,k.z;r=Recalage()
     ab=lambda p:np.abs(p)*[1,0,0]+p*[0,1,1]
     # -- Ventricule latéral et foramen de Monro : canal oblique en bas et en dedans, derrière la colonne du fornix et devant le thalamus
     pose('Lateral ventricle','Ventricule latéral','Ventriculus lateralis','',(.50,.72,.70),grand(volume(VL,[0,0,-72],[42,54,42],.7,5)))
@@ -92,13 +97,9 @@ def construire(k):
     for i,en in enumerate(L):
         def f(p,i=i): d=dn(p);return smax((d[i]-np.delete(d,i,0).min(0))/2+.06,d[i],creux(p)-.05)
         pose(en,*FR[en],'Hypothalamic nuclei',CO[sum(map(ord,en))%5],grand(volume(f,[0,2,-3],[14,28,24],.35,1)))
-    # Le mésencéphale du modèle est plus en avant que chez les sujets des sources : ces deux noyaux glissent ensemble, de 5 mm au plus, hors du
-    # pédoncule, du noyau rouge et du thalamus, vers leur place par rapport à CA-CP (regles/noyaux.json).
-    n1,n2=ne(13,.1),ne(41,.3);Q=np.stack(np.meshgrid(*[np.arange(a,b,.6) for a,b in zip(*bo)],indexing='ij'),-1).reshape(-1,3);A1,A2=Q[n1(Q)<0],Q[n2(Q)<0]
-    def cout(d): a,b=A1+d,A2+d;return np.mean((PC(a)<.1)|(NR(a)<.1)|(T(a)<.1))+.6*np.mean((PC(b)<.1)|(NR(b)<.1)|(T(b)<.05))+.02*np.linalg.norm(a.mean(0)-[11.5,17,-3])+.012*np.linalg.norm(d)
-    d=min((np.array([i,j,l]) for i in np.arange(-3,2.1,.75) for j in np.arange(-1.5,3.1,.75) for l in np.arange(-5,1.1,1)),key=cout);print('noyau subthalamique glissé de',d,'coût',round(float(cout(d)),2),'au lieu de',round(float(cout(d*0)),2))
-    pose('Subthalamic nucleus','Noyau subthalamique (de Luys)','Nucleus subthalamicus','Subthalamus',(.75,.12,.10),grand(volume(lambda p:smax(n1(p-d),.15-T(p),.1-PC(p),.1-NR(p)),[2,8,-12],[22,26,12],.45,1)))
-    pose('Zona incerta','Zona incerta','Zona incerta','Subthalamus',(.88,.62,.20),grand(volume(lambda p:smax(n2(p-d),(n2(p-d)-n1(p-d))/2+.1,.1-T(p),.1-PC(p),.1-NR(p)),[2,8,-14],[24,28,12],.4,1)))
+    ST=c['+ST'];n2=ne(41,.3)
+    pose('Subthalamic nucleus','Noyau subthalamique (de Luys)','Nucleus subthalamicus','Subthalamus',(.75,.12,.10),grand(volume(lambda p:smax(ST(p),.15-T(p),.1-NR(p)),[2,8,-12],[22,26,14],.45,1)))
+    pose('Zona incerta','Zona incerta','Zona incerta','Subthalamus',(.88,.62,.20),grand(volume(lambda p:smax(n2(p),(n2(p)-ST(p))/2+.1,.12-ST(p),.1-T(p),.1-PC(p),.1-NR(p)),[2,8,-14],[24,28,14],.4,1)))
     # -- Commissure antérieure : cordon médian d'Allen, puis bras qui passe sous le globe pâle et le putamen vers le lobe temporal
     pose('Anterior commissure','Commissure antérieure','Commissura anterior','',(.86,.80,.66),tube(COMMISSURE,lambda t:(1.35+.45*min(1,abs(2*t-1)*1.6))*min(1,.3+1.8*(1-abs(2*t-1))),12,pas=1.5),0)
 # Frontières entre noyaux du thalamus déplacées (mm) : le ventral antérieur d'Allen est deux fois plus gros que les volumes publiés (regles/noyaux.json).

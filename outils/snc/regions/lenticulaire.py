@@ -4,7 +4,7 @@ from formes import *
 def construire(k):
     P,Gp,VL,CC,W,ST,OT,x,y,z,L,Ly,M,box=k.P,k.Gp,k.VL,k.CC,k.W,k.ST,k.OT,k.x,k.y,k.z,k.L,k.Ly,k.M,k.box
     # -- Capsule interne : entre le noyau lenticulaire (latéral) et le noyau caudé et le thalamus (médiaux), coudée au genou
-    ci=memo(lambda p:smax(.55-M(p),.6-L(p),M(p)+L(p)-7.8-.6*np.maximum(y(p)-34,0),(-.72-Ly(p))*3,17.5-y(p),y(p)-45,.5-VL(p),.5-CC(p),.4-ST(p),.6-OT(p),6.8-x(p),.25-k.c['+NA'](p)))
+    ci=memo(lambda p:smax(.55-M(p),.6-L(p),M(p)+L(p)-7.8-.6*np.maximum(y(p)-34,0),(-.72-Ly(p))*3,17.5-y(p),y(p)-45,.5-VL(p),.5-CC(p),.4-ST(p),.6-OT(p),6.8-x(p),.25-k.c['+NA'](p),.12-k.c['+ST'](p),.12-k.c['+ZI'](p)))
     for en,fr,la,f in (('Anterior limb of internal capsule','Bras antérieur de la capsule interne','Crus anterius capsulae internae',lambda p:13.4-z(p)),
         ('Genu of internal capsule','Genou de la capsule interne','Genu capsulae internae',lambda p:np.maximum(z(p)-13.4,8.4-z(p))),
         ('Posterior limb of internal capsule','Bras postérieur de la capsule interne','Crus posterius capsulae internae',lambda p:z(p)-8.4)):

@@ -19,9 +19,12 @@ def voxel(i):
     return gaussian_filter((edt(~m)-edt(m)).astype(np.float32)*H,.7).astype(np.float16)
 
 # ---- Champs, surfaces et tubes
+def large(i,h=.8,marge=4.,liss=.8):
+    """Champ signé d'un maillage entier, même là où il sort de la grille commune (haut et pôles du cerveau)."""
+    V,F=mesh(i);lo=V.min(0)-marge;n=np.ceil((np.ptp(V,axis=0)+2*marge)/h).astype(int)+1;m=sum(par(V,F,lo,h,n,a) for a in range(3))>=2;return Champ(gaussian_filter((edt(~m)-edt(m))*h,liss),lo,h)
 class Champ:
-    def __init__(s,a): s.a=a.astype(np.float32)
-    def __call__(s,p): return map_coordinates(s.a,((np.asarray(p,float)-LO)/H).reshape(-1,3).T,order=1,mode='nearest').reshape(np.shape(p)[:-1])
+    def __init__(s,a,lo=LO,h=H): s.a,s.lo,s.h=a.astype(np.float32),lo,h
+    def __call__(s,p): return map_coordinates(s.a,((np.asarray(p,float)-s.lo)/s.h).reshape(-1,3).T,order=1,mode='nearest').reshape(np.shape(p)[:-1])
     def grad(s,p):
         g=np.stack([s(p+e)-s(p-e) for e in np.eye(3)*.8],-1);return g/np.maximum(np.linalg.norm(g,axis=-1,keepdims=True),1e-6)
 def lisser(V,F,n,k=.5):
@@ -107,6 +110,33 @@ def fibres(P,R,r=.45,k=6,f0=0.,f1=0.,plat=1.,v=None,pas=4.):
     V=(P[:,None]+e*(c*np.cos(w))[None,:,None]*A[:,None]+e*plat*(c*np.sin(w))[None,:,None]*B[:,None]).reshape(-1,3);V=np.concatenate([V,P[:1],P[-1:]]);a=np.arange(m);b=(a+1)%m;F=[]
     for i in range(n-1): p,q=i*m+a,i*m+b;F+=[np.c_[p,q,p+m],np.c_[q,q+m,p+m]]
     F+=[np.c_[np.full(m,n*m),b,a],np.c_[np.full(m,n*m+1),(n-1)*m+a,(n-1)*m+b]];F=np.concatenate(F)
+    return V,F if np.einsum('ij,ij->i',V[F[:,0]],np.cross(V[F[:,1]],V[F[:,2]])).sum()>0 else F[:,::-1]
+HCP={}
+def faisceau(noms,guide,dehors=(),dedans=(),k=1.55,seuil=.45,pas=3.,rmax=16.,mini=.9,maxi=99.,bouts=(None,None)):
+    """Faisceau d'après sa carte de probabilité (DOSSIER/hcp.npz, projeter_hcp.py) : un volume strié dont l'axe et la section elliptique suivent
+    la carte, tranche par tranche, le long d'une ligne guide, puis repoussé hors des structures (champ, marge) et gardé dans la substance blanche."""
+    if not HCP: HCP.update(np.load(os.path.join(D,'hcp.npz')))
+    v=np.max([HCP[n] for n in noms],0);m=v>seuil*v.max();X=np.argwhere(m)*float(HCP['h'])+HCP['lo'];w=v[m];C=courbe(guide,pas);n=len(C);f=np.r_[[.25,.5],np.ones(n-4),[.5,.25]] if n>5 else np.ones(n)
+    def plan(C):
+        T=np.gradient(C,axis=0);T/=np.linalg.norm(T,axis=1,keepdims=True);d=X[:,None]-C[None];a=(d*T).sum(-1);r=np.linalg.norm(d-a[...,None]*T,axis=-1);p=np.exp(-(a/(pas*1.2))**2)*(np.linalg.norm(d,axis=-1)<rmax)*w[:,None]
+        return T,d-a[...,None]*T,p
+    for _ in range(6):
+        T,q,p=plan(C);s=p.sum(0);e=(p[...,None]*q).sum(0)/np.maximum(s,1e-6)[:,None];C=C+.6*np.clip(e,-4,4)*np.minimum(1,s/3)[:,None]*f[:,None];C[1:-1]=(C[:-2]+2*C[1:-1]+C[2:])/4
+    C=ecarter(C,[(F,z+mini) for F,z in dehors],[(F,z+mini) for F,z in dedans],pas=pas);n=len(C);T,q,p=plan(C);A,B=repere(C);u=np.stack([(q*A).sum(-1),(q*B).sum(-1)],-1);s=p.sum(0);K=np.einsum('ij,ija,ijb->jab',p,u,u)/np.maximum(s,1e-6)[:,None,None];ok=s>3;i=np.arange(n)
+    K=np.stack([[np.interp(i,i[ok],K[ok,a,b]) for a in (0,1)] for b in (0,1)]).transpose(2,0,1)
+    for _ in range(3): K[1:-1]=(K[:-2]+2*K[1:-1]+K[2:])/4
+    e,O=np.linalg.eigh(K);M=np.einsum('iab,ib,icb->iac',O,np.clip(k*np.sqrt(np.maximum(e,0)),mini,maxi),O);t=np.linspace(0,1,n)
+    M*=(np.minimum(1,np.where(t<.5,1 if bouts[0] is None else bouts[0]+(1-bouts[0])*t/.15,1 if bouts[1] is None else bouts[1]+(1-bouts[1])*(1-t)/.15)))[:,None,None]
+    N=44;h=np.arange(N)*2*np.pi/N;c=np.stack([np.cos(h),np.sin(h)],-1);c=np.einsum('iab,jb->ija',M,c);V=C[:,None]+c[...,:1]*A[:,None]+c[...,1:]*B[:,None]
+    for _ in range(25): # chaque point du bord recule vers l'axe tant qu'il gêne, puis les sections voisines se raccordent
+        g=np.zeros(V.shape[:2],bool)
+        for F,z in dehors: g|=F(V)<z
+        for F,z in dedans: g|=F(V)>-z
+        V=np.where(g[...,None],V+.12*(C[:,None]-V),V);V[1:-1]=.15*(V[:-2]+V[2:])+.7*V[1:-1];V=np.where(g.any(1)[:,None,None],.1*(np.roll(V,1,1)+np.roll(V,-1,1))+.8*V,V)
+    V=C[:,None]+(1-.11*(1-np.cos(11*h)))[None,:,None]*(V-C[:,None])*1.08
+    V=np.concatenate([V.reshape(-1,3),C[:1]-T[:1]*.6,C[-1:]+T[-1:]*.6]);a=np.arange(N);b=(a+1)%N;F=[]
+    for i in range(n-1): p_,q_=i*N+a,i*N+b;F+=[np.c_[p_,q_,p_+N],np.c_[q_,q_+N,p_+N]]
+    F+=[np.c_[np.full(N,n*N),b,a],np.c_[np.full(N,n*N+1),(n-1)*N+a,(n-1)*N+b]];F=np.concatenate(F)
     return V,F if np.einsum('ij,ij->i',V[F[:,0]],np.cross(V[F[:,1]],V[F[:,2]])).sum()>0 else F[:,::-1]
 def joindre(M):
     V,F,n=[],[],0

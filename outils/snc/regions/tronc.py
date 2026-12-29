@@ -1,13 +1,11 @@
 """Intérieur du tronc cérébral : noyaux, faisceaux, colliculi. L'enveloppe (mésencéphale, pont, bulbe) reste celle du modèle, sur laquelle
 passent les nerfs et les vaisseaux déjà corrigés ; les noyaux des nerfs crâniens restent là où les nerfs du modèle arrivent.
-Places d'après la synthèse et outils/snc/regles/tronc.json. Noyau rouge : place dans CIT168 (Pauli 2018), reportée sur la ligne CA-CP."""
+Places d'après la synthèse et outils/snc/regles/tronc.json. Le noyau rouge et la substance noire viennent de profonds.py."""
 from formes import *
 
 # Plan médian : z du plancher (aqueduc, 4e ventricule, canal central) selon la hauteur, lu sur le modèle.
 SOL=np.array([(17,-9.6),(14,-11.3),(11,-12.4),(8,-12.9),(5,-13.3),(2,-13.5),(-1,-13.5),(-4,-13.8),(-7,-14.3),(-10,-15),(-13,-15.8),(-16,-16.9),(-19,-17.7),(-22,-18.4),(-25,-19.5),(-28,-20.7),(-31,-22),(-34,-23.6),(-37,-25),(-40,-26.4),(-43,-27.7),(-46,-28.8),(-49,-29.8),(-52,-30.8),(-55,-31.8),(-60,-33.4)],float)
 def sol(y): return np.interp(-np.asarray(y,float),-SOL[:,0],SOL[:,1])
-NR=ell((5.2,11.2,-6.),(3.45,4.6,3.45))
-def preparer(c): c['Red nucleus.l']=Champ(NR(np.stack(np.meshgrid(*[np.arange(n)*H+l for n,l in zip(N,LO)],indexing='ij'),-1)))
 class Piece:
     """Champ signé d'une réunion de maillages sur une grille fine qui descend jusqu'à la moelle (celle des autres régions s'arrête à y = -45)."""
     lo,h,n=np.array([-3.,-70,-42]),.5,np.array([60,184,112])
@@ -40,15 +38,15 @@ def construire(k):
     TM,TP,BU,VO='Grey matter of tegmentum of midbrain','Grey matter of pontine tegmentum','Brainstem','Tracts of brainstem'
     mil=lambda p:np.maximum(np.abs(p),[1.2,0,0])*[1,0,0]+p*[0,1,1] # les deux moitiés du modèle laissent une fente au milieu
     # -- Pièces du modèle redessinées : débris retirés, espace perforé tendu sur la fosse, pyramide jusqu'à la décussation, olive à sa largeur
-    V,F=mesh('Base of peduncle.l');_,i,j=np.unique(V.round(3),axis=0,return_index=True,return_inverse=True);F=j.ravel()[F];F=F[(F!=np.roll(F,1,1)).all(1)]
-    pose('Base of peduncle','Base du pédoncule','Basis pedunculi','Cerebral peduncle',(.80,.279,.195),grand((V[i],F),1))
+    pc,sn,st=Piece(['Base of peduncle.l']),k.c['Substantia nigra.l'],k.c['+ST'] # l'arrière du pied du modèle est en fait la substance noire et le bas du noyau subthalamique
+    pose('Base of peduncle','Base du pédoncule','Basis pedunculi','Cerebral peduncle',(.80,.279,.195),grand(volume(lambda p:smax(pc(p)-.1,.15-sn(p),.15-st(p)),[1,-2,-13],[22,22,13],.45,1),1))
     pose('Interpeduncular fossa','Fosse interpédonculaire','Fossa interpeduncularis','Midbrain',(.80,.279,.195),grand(volume(lambda p:smax(np.abs(ME(mil(p))-.35)-.33,x(p)-5.3,.05-x(p),.3-z(p),2.8-y(p),y(p)-13.6),[-.6,2,-1],[6.5,14.5,10],.33,1),1))
     pyr=np.array([(-21,3.3,-8.6,2.7,3.),(-25,3.45,-8.6,2.8,3.3),(-29,3.4,-9.9,2.8,3.4),(-34,3.2,-12.7,2.6,3.3),(-39,2.7,-17.4,2.2,2.5),(-43.6,2.1,-20.2,1.6,1.7)]);py=lambda p,c:np.interp(-y(p),-pyr[:,0],pyr[:,c])
     pose('Pyramid of medulla oblongata','Pyramide de la moelle allongée','Pyramis medullae oblongatae',BU,(.88,.80,.62),grand(volume(lambda p:smax((np.hypot((x(p)-py(p,1))/py(p,3),(z(p)-py(p,2))/py(p,4))-1)*2.4,MO(p)+.4,.4-x(p),-43.8-y(p),np.minimum(2.3-x(p),py(p,2)-.35*py(p,4)-z(p))),[-.5,-45,-24],[8,-20,-3],.4,2),1))
     ol=lambda p:OL(np.stack([12.3-(12.3-x(p))*1.42,y(p),z(p)],-1))/1.2
     pose('Olive','Olive','Oliva',BU,(.80,.62,.40),grand(volume(lambda p:smax(ol(p),MO(p)+.45),[4,-38.5,-23],[14,-21.5,-9],.42,2),1))
     # -- Mésencéphale
-    pose('Red nucleus','Noyau rouge','Nucleus ruber',TM,(.78,.22,.18),volume(NR,[0,5,-11],[10,17,-1],.55,2))
+    pose('Red nucleus','Noyau rouge','Nucleus ruber',TM,(.78,.22,.18),grand(volume(k.NR,[0,4,-7],[11,21,8],.45,1)))
     q0=lambda p:np.hypot(x(p),(z(p)-sol(y(p))+.9)*np.where(z(p)<sol(y(p))-.9,.82,1.))
     pose('Periaqueductal gray','Substance grise périaqueducale','Substantia grisea centralis mesencephali',TM,(.72,.62,.66),volume(lambda p:smax(q0(p)-2.75,.0-AQ(ab(p)),y(p)-14.5,2.-y(p),ME(mil(p))+.3),[-5,0,-20],[5,16,-6],.4,2),0)
     pose('Nucleus of oculomotor nerve','Noyau du nerf oculomoteur','Nucleus nervi oculomotorii','Oculomotor complex',GM,colonne([(.95,3.6,1.6),(1.05,7,1.5),(1.3,10,1.5),(1.5,12.8,1.5)],lambda t:.35+.75*np.sin(np.pi*min(1,t+.12))**.5 if t<.88 else .45,9,1.))
@@ -94,11 +92,11 @@ def construire(k):
     pose('Decussation of medial lemniscus','Décussation des lemnisques médiaux (fibres arquées internes)','Decussatio lemnisci medialis',VO,FS,joindre([deux(tube([(3.2,Y-1.6,float(sol(Y))-3.),(4.1,Y-.8,float(sol(Y))+.6),(2.6,Y,float(sol(Y))+3.6),(0,Y+.5,float(sol(Y))+4.6+.1*i),(-1.3,Y+1.8,float(sol(Y))+6.6)],.24,5)) for i,Y in enumerate((-33.5,-35.,-36.5,-38.,-39.5,-41.))]),0)
     pose('Decussation of pyramids','Décussation des pyramides','Decussatio pyramidum',VO,FM,joindre([(tube if i%2 else lambda *a,**b:miroir(tube(*a,**b)))([(1.8,Y+3,float(sol(Y+3))+9.),(1.1,Y+.8,float(sol(Y))+7.6),(-1.2,Y-1.6,float(sol(Y))+5.2),(-3.6,Y-4,float(sol(Y))+3.2),(-4.4,Y-7,float(sol(Y))+1.8)],.5,6) for i,Y in enumerate((-43.4,-44.4,-45.4,-46.4,-47.4,-48.4,-49.4,-50.4,-51.4,-52.4))]),0)
     # -- Grandes voies
-    pose('Medial lemniscus','Lemnisque médial (ruban de Reil)','Lemniscus medialis',VO,FS,ruban([(1.25,-35.5,-17.6,1.5,.6,(0,.4,1)),(1.25,-31,-14.4,2.6,.7,(0,.4,1)),(1.35,-25,-11.2,2.5,.75,(0,.4,1)),(2.6,-20,-8.9,2.,.85,(.8,.1,.6)),(4,-15,-7.6,2.9,.85,(1,0,-.1)),(4.9,-8,-6.9,3.3,.85,(1,0,-.15)),(6.8,-1,-7.,3.,.85,(1,0,-.35)),(9.4,5,-9.4,2.6,.8,(.8,.2,-.7)),(10.6,10.5,-11.2,2.3,.8,(.7,.3,-.8)),(11.6,15.6,-10.8,2.2,.8,(.8,.2,-.6)),(12.2,18.6,-9.4,2.,.7,(.8,.2,-.6))]))
-    pose('Spinal lemniscus','Lemnisque spinal (faisceau spinothalamique)','Lemniscus spinalis',VO,(.30,.50,.74),tube([(5.2,-58,-27),(5.3,-50,-24.6),(5.8,-42,-21.6),(7.3,-34,-20.6),(7.4,-28,-17.),(8.1,-21,-13.2),(8.8,-13,-9.6),(10.2,-5,-8.2),(11.6,2,-10.4),(11.5,9,-12.6),(11.9,14,-11.6),(13.,18.4,-10.2)],.62,7))
+    pose('Medial lemniscus','Lemnisque médial (ruban de Reil)','Lemniscus medialis',VO,FS,ruban([(1.25,-35.5,-17.6,1.5,.6,(0,.4,1)),(1.25,-31,-14.4,2.6,.7,(0,.4,1)),(1.35,-25,-11.2,2.5,.75,(0,.4,1)),(2.6,-20,-8.9,2.,.85,(.8,.1,.6)),(4,-15,-7.6,2.9,.85,(1,0,-.1)),(4.9,-8,-6.9,3.3,.85,(1,0,-.15)),(6.8,-1,-7.,3.,.85,(1,0,-.35)),(9.6,5,-7.6,2.6,.8,(.8,.2,-.7)),(11.6,10.5,-6.2,2.3,.8,(.7,.3,-.8)),(11.8,15.6,-8.8,2.2,.8,(.8,.2,-.6)),(12.2,18.6,-9.4,2.,.7,(.8,.2,-.6))]))
+    pose('Spinal lemniscus','Lemnisque spinal (faisceau spinothalamique)','Lemniscus spinalis',VO,(.30,.50,.74),tube([(5.2,-58,-27),(5.3,-50,-24.6),(5.8,-42,-21.6),(7.7,-34,-20.8),(8.1,-28,-18.6),(8.6,-21,-14.4),(8.8,-13,-9.6),(10.2,-5,-8.2),(11.6,2,-10.4),(11.5,9,-12.6),(11.9,14,-11.6),(13.,18.4,-10.2)],.62,7))
     pose('Lateral lemniscus','Lemnisque latéral','Lemniscus lateralis',VO,(.34,.66,.70),ruban([(6.6,-16.2,-9.2,.7,.5,(0,0,1)),(9.6,-10,-9.6,1.2,.5,(0,0,1)),(10.8,-4,-11.4,1.5,.5,(0,0,1)),(9.8,1.5,-14.4,1.5,.5,(.3,0,1)),(6.6,5.4,-17.2,1.2,.5,(.6,0,1))],8))
     pose('Medial longitudinal fasciculus','Faisceau longitudinal médial (bandelette longitudinale postérieure)','Fasciculus longitudinalis medialis',VO,(.92,.82,.46),colonne([(.85,13.5,3.3),(.85,8,3.3),(.8,2.5,3.2),(.75,-4,2.),(.72,-14,1.6),(.7,-20,1.8),(.7,-27,3.),(.7,-36,3.2),(.75,-46,4.6),(.8,-57,5.6)],.55,7,2.))
-    pose('Central tegmental tract','Tractus central du tegmentum','Tractus tegmentalis centralis',VO,FA,tube([(4.8,7.2,-7.4),(3.9,1,-9.2),(3.7,-7,-9.8),(3.3,-15,-10.4),(3.3,-19,-10.8),(5.1,-22.4,-12.6),(7.2,-25.2,-14.2)],.75,8))
-    pose('Decussation of superior cerebellar peduncles','Décussation des pédoncules cérébelleux supérieurs','Decussatio pedunculorum cerebellarium superiorum',VO,(.80,.66,.50),joindre([(tube if i%2 else lambda *a,**b:miroir(tube(*a,**b)))([(5.3,1.6+.1*i,-12.2),(3.2,1.7+.4*i,-10.2),(1.7,2.3+.5*i,-8.5),(0,3.+.5*i,-7.6),(-2.4,4.6+.4*i,-7.),(-4.2,6.4+.1*i,-6.8)],.62,7) for i in range(6)]),0)
+    pose('Central tegmental tract','Tractus central du tegmentum','Tractus tegmentalis centralis',VO,FA,tube([(4.8,8.2,-3.4),(4.3,3,-7.6),(3.7,-7,-9.8),(3.3,-15,-10.4),(3.3,-19,-10.8),(5.1,-22.4,-12.6),(7.2,-25.2,-14.2)],.75,8))
+    pose('Decussation of superior cerebellar peduncles','Décussation des pédoncules cérébelleux supérieurs','Decussatio pedunculorum cerebellarium superiorum',VO,(.80,.66,.50),joindre([(tube if i%2 else lambda *a,**b:miroir(tube(*a,**b)))([(5.7,1.5+.1*i,-12.6),(3.2,1.7+.4*i,-10.2),(1.7,2.3+.5*i,-8.5),(0,3.+.5*i,-7.6),(-2.4,4.6+.4*i,-6.2),(-4.4,7.2+.1*i,-3.4)],.62,7) for i in range(6)]),0)
 SOURCES={**{n:'cours' for n in ('Periaqueductal gray','Nucleus of oculomotor nerve','Accessory nucleus of oculomotor nerve','Nucleus of trochlear nerve','Superior colliculus','Inferior colliculus','Nucleus of abducens nerve','Motor nucleus of facial nerve','Superior salivatory nucleus','Inferior salivatory nucleus',
-    'Nucleus of hypoglossal nerve','Posterior nucleus of vagus nerve','Nucleus ambiguus','Vestibular nuclei','Anterior cochlear nucleus','Posterior cochlear nucleus')},'Red nucleus':'cit168','Base of peduncle':'modele','Interpeduncular fossa':'cours','Pyramid of medulla oblongata':'cours','Olive':'modele'}
+    'Nucleus of hypoglossal nerve','Posterior nucleus of vagus nerve','Nucleus ambiguus','Vestibular nuclei','Anterior cochlear nucleus','Posterior cochlear nucleus')},'Red nucleus':'cit168','Substantia nigra':'cit168','Substantia nigra pars compacta':'cit168','Substantia nigra pars reticulata':'cit168','Base of peduncle':'modele','Interpeduncular fossa':'cours','Pyramid of medulla oblongata':'cours','Olive':'irm','Principal olivary nucleus':'irm'}
