@@ -62,7 +62,15 @@ try {
       const f = sideShapes(a, side)[0], M = f.nappe ? middle(f, 4).p : line((f.tube || f.fuseau)).map((x) => x.p);
       const touche = await page.evaluate(({ i, P }) => {
         const r = atlas.renderer.domElement.getBoundingClientRect(), v = atlas.camera.position.clone();
-        return P.some((p) => {
+        // La correction des vaisseaux peut l'avoir déplacée depuis sa fiche : chaque point est aussi essayé au milieu des sommets affichés les plus proches.
+        const st = atlas.S[i], Q = st.chunk.pos, pres = (p) => {
+          let m = 1e9, o = p, c = p.map((x) => x / 1e3), n = [0, 0, 0], k = 0;
+          for (let v = st.v0; v < st.v1; v++) m = Math.min(m, Math.hypot(Q[v * 3] - c[0], Q[v * 3 + 1] - c[1], Q[v * 3 + 2] - c[2]));
+          for (let v = st.v0; v < st.v1; v++)
+            if (Math.hypot(Q[v * 3] - c[0], Q[v * 3 + 1] - c[1], Q[v * 3 + 2] - c[2]) < m + 0.002) (k++, n.forEach((_, q) => (n[q] += Q[v * 3 + q])));
+          return k ? n.map((x) => (x / k) * 1e3) : o;
+        };
+        return P.concat(P.map(pres)).some((p) => {
           v.set(...p.map((c) => c / 1e3)).project(atlas.camera);
           return Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && atlas.pick(r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height) === atlas.S[i];
         });
