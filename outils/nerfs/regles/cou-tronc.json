@@ -1875,7 +1875,7 @@
       "dela": {
        "xyz": [
         0,
-        1536,
+        1541,
         0
        ]
       },
@@ -1885,7 +1885,7 @@
       "dela": {
        "xyz": [
         0,
-        1548,
+        1552,
         0
        ]
       },
@@ -1898,7 +1898,7 @@
     ],
     "toutes": true,
     "src": "A Gray",
-    "txt": "en dedans du ventre postérieur du digastrique"
+    "txt": "en dedans du ventre postérieur du digastrique, jusqu'à son bord inférieur"
    },
    {
     "t": "cote",
@@ -2586,7 +2586,7 @@
     "poids": 2,
     "ou": {
      "soi": [
-      0.42,
+      0.4,
       0.78
      ]
     },
@@ -2601,7 +2601,7 @@
     "ou": {
      "soi": [
       0.26,
-      0.42
+      0.4
      ]
     },
     "src": "S p.303",
