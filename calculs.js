@@ -1959,7 +1959,33 @@ export var p2Fix = [
     refs: ["Femoral artery", "Femoral vein", "Pectineus muscle", "Great saphenous vein"],
     run: p2Lift,
   },
+  // 10. Superficial inguinal nodes: they lie on the fascia lata, and follow it. The refs of the lift are here too, so that it comes first.
+  ...["Superolateral", "Superomedial", "Inferior"].map((k) => ({
+    id: k + " superficial inguinal nodes",
+    refs: ["Fascia lata", "Femoral artery", "Femoral vein", "Pectineus muscle", "Great saphenous vein"],
+    run: p2OnSheet,
+  })),
 ];
+// Small separate bodies laid on the front of the fascia lata: each one goes forward as a whole until its back is 0.5 mm in front of it.
+function p2OnSheet(T, R) {
+  let sheet = p1C("front", [R["Fascia lata"]], p1Front, P1_ZF, 2),
+    P = T.pos,
+    root = new Int32Array(T.v1).map((_, i) => i),
+    top = (i) => {
+      while (root[i] !== i) i = root[i] = root[root[i]];
+      return i;
+    },
+    lift = new Float32Array(T.v1),
+    max = 0;
+  for (let t = T.i0; t < T.i1; t += 3) for (let k = 1; k < 3; k++) root[top(T.idx[t + k])] = top(T.idx[t]);
+  for (let i = T.v0; i < T.v1; i++) {
+    let z = P[i * 3 + 2];
+    // the front of the sheet only: it goes all around the thigh
+    for (let h of sheet(P[i * 3], P[i * 3 + 1], z)) if (Math.abs(h - z) < 0.02) lift[top(i)] = Math.max(lift[top(i)], h + 5e-4 - z);
+  }
+  for (let i = T.v0; i < T.v1; i++) ((P[i * 3 + 2] += lift[top(i)]), (max = Math.max(max, lift[top(i)])));
+  return { tot: T.v1 - T.v0, bad: 0, max };
+}
 // Lift of a sheet over the first three parts of R, forward only, and never in front of the last one where nothing under it asks. The need is read around each vertex as well as on it (the edges of the sheet are 6 mm
 // long, longer than a vessel is wide), spread over 32 mm, then smoothed without going back under the need.
 function p2Lift(T, R) {
