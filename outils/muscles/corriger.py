@@ -173,7 +173,7 @@ def suivre(d):
     """gaines, bourses et rétinaculums : ils suivent les muscles qu'ils touchent (deplacements/suites.json)"""
     J = json.load(open(ROOT + '/data/muscles.json', encoding='utf8')); R = RG.charger(); f = DEP + '/suites.json'; vieux = [k for k in J if AUTRES.search(k) and k not in R]
     for k in vieux: J.pop(k)
-    G = Corps(d, J); S = {}; L = [i for i in G.muscles('l') if G.brut[i] is not G.m[i][1]]
+    G = Corps(d, J); G0 = corps.origine(G); S = {}; L = [i for i in G.muscles('l') if G.brut[i] is not G.m[i][1]]
     for i in [i for i in G.m if G.sys(i) == MU and AUTRES.search(i) and not i.endswith('.r') and G.base(i) not in J and G.base(i) not in RESTE and not R.get(G.base(i), {}).get('fige')]:
         V, F = G.brut[i], G.m[i][2]; lo, hi = V.min(0) - .004, V.max(0) + .004; Q, D = [], []
         for m in G.muscles():
@@ -184,7 +184,16 @@ def suivre(d):
         Q, D = np.vstack(Q), np.vstack(D); p = Piece(G, i, {'corrige': {'lisse': 2}}); e, k = cKDTree(Q).query(p.S, k=6); w = 1 / (e + 5e-4) ** 2; T = (D[k] * w[:, :, None]).sum(1) / w.sum(1, keepdims=True); m = e[:, 0] < .004
         if not m.any(): continue
         if 'bursa' in i.lower(): T = np.repeat(np.median(T[m], 0)[None], len(T), 0); m[:] = True  # une bourse glisse d'un bloc, sans se déformer
-        p.D = p.resoudre(np.where(m, 1., 0), T); r = p.fiche()
+        p.D = p.resoudre(np.where(m, 1., 0), T)
+        if 'bursa' not in i.lower():  # une gaine reste hors du tendon comme à l'origine
+            VO = [(G0.champ(k), G.champ(k)) for k in L if G.boites(i, k, .004)]
+            for _ in range(4):
+                X = p.S + p.W @ p.D; U = p.W @ p.D
+                for a, b in VO:
+                    c = b(X); e = np.clip(np.minimum(a(p.S), .002) - c, 0, .002); q = (e > 5e-5) & (c < .002)
+                    if q.any(): g = b.grad(X[q]); U[q] += g / np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-9) * e[q, None]
+                p.D = p.resoudre(np.where(m, 1., 0), U)
+        r = p.fiche()
         if r and np.linalg.norm(p.W @ p.D, axis=1).max() > 5e-4: S[G.base(i)] = r; print('  %-60s max %.1f mm' % (i, np.linalg.norm(p.W @ p.D, axis=1).max() * 1e3))
     ecrire(f, S); reunir()
 
