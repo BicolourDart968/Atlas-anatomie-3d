@@ -3631,14 +3631,18 @@
    },
    {
     "t": "cote",
-    "avec": "Vestibulocochlear nerve (VIII)",
+    "avec": [
+     "Vestibulocochlear nerve (VIII)",
+     "Vestibular nerve",
+     "Cochlear nerve"
+    ],
     "k": "ant+sup",
-    "d": 4,
+    "d": 6,
     "ou": [
      {
       "dela": {
        "xyz": [
-        15.5,
+        19,
         0,
         0
        ]
@@ -3648,7 +3652,7 @@
      {
       "dela": {
        "xyz": [
-        23,
+        26,
         0,
         0
        ]
@@ -3917,7 +3921,7 @@
      },
      {
       "pres": "External carotid artery",
-      "d": 9
+      "d": 11
      },
      {
       "dela": {
@@ -3937,7 +3941,11 @@
    },
    {
     "t": "cote",
-    "avec": "Retromandibular vein",
+    "avec": [
+     "Retromandibular vein",
+     "Superficial temporal veins",
+     "External jugular vein"
+    ],
     "k": "lat",
     "d": 16,
     "ou": [
@@ -3980,14 +3988,14 @@
        "xyz": [
         0,
         0,
-        14
+        12
        ]
       },
       "vers": "post"
      }
     ],
     "src": "A Gray",
-    "txt": "en dehors de la veine rétromandibulaire",
+    "txt": "en dehors de la veine rétromandibulaire (dans le modèle, son trajet vertical porte le nom des veines temporale superficielle et jugulaire externe)",
     "toutes": true,
     "min": 0.8
    },
@@ -4252,6 +4260,48 @@
     ],
     "src": "A Gray",
     "txt": "traverse la glande parotide, où il se divise"
+   },
+   {
+    "t": "cote",
+    "avec": "Bucinator",
+    "k": "lat+ant",
+    "d": 20,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1530,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1552,
+        0
+       ]
+      },
+      "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        0,
+        50
+       ]
+      },
+      "vers": "ant"
+     }
+    ],
+    "toutes": true,
+    "min": 0.8,
+    "src": "A Gray",
+    "txt": "le rameau buccal passe en dehors du buccinateur, la boule graisseuse entre les deux"
    }
   ],
   "origine": [
@@ -4263,7 +4313,19 @@
   ],
   "limites": {
    "pli": "genou et coude du canal facial, puis division en V dans la parotide : tournants réels"
-  }
+  },
+  "calibre": [
+   1.5,
+   1.5,
+   1.5,
+   1.5,
+   1.5,
+   1.5,
+   0.9,
+   0.9,
+   0.9,
+   0.9
+  ]
  },
  "Vestibulocochlear nerve (VIII)": {"fige": "la correction le dégrade : trajet très court entre le tronc cérébral et l'os", 
   "origine": [
