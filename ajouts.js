@@ -155,7 +155,7 @@ function rings(f, lite) {
       return { p: L[i].p, t, w: N, h: cross(t, N), l, e, f: L[i].s / L[L.length - 1].s };
     }),
     big = Math.max(...F.map((r) => r.l)),
-    nu = Math.round(lite ? 4 + 2 * Math.sqrt(big) : 5 + 3 * Math.sqrt(big)),
+    nu = Math.round(f.rond ? (lite ? 5 + 2 * Math.sqrt(big) : 7 + 5 * Math.sqrt(big)) : lite ? 4 + 2 * Math.sqrt(big) : 5 + 3 * Math.sqrt(big)),
     A = F[0],
     B = F[F.length - 1],
     cap = (r, sg, k) => ({ ...r, p: along(r.p, r.t, sg * Math.min(r.e, r.l, 2) * k), l: r.l * k, e: r.e * k });
