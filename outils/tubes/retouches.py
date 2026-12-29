@@ -45,9 +45,14 @@ def jambe(J, B, c, g):
     J['Sural communicating branch of common fibular nerve.' + c] = [ecrire(souple(np.vstack([[[*axe(fib, 522), .8], [83.6, 505, -60, r], [86, 487, -66, r]], q, [[*u[:3], r]]])), g)]
     for n, t in T.items(): J[n + '.' + c] = t
 
+def cuisse(J, c, g):
+    """le rameau cutané médial naît sur l'axe du nerf fémoral et le quitte par son bord médial"""
+    n = 'Medial crural cutaneous branches of saphenous nerve.' + c; q = descend(lire(J[n][0], g)); q = q[q[:, 1] < 855]
+    q[:, 3] = np.maximum(.55 * np.clip((q[:, 1] - 745) / 40, .4, 1), .22); J[n] = [ecrire(np.vstack([souple([[71.7, 872, 42.6, .55], [70.4, 866.5, 45.1, .55], [67.3, 860, 48.8, .55], q[0]], 3), q[1:]]), g)]
+
 def retoucher(J, B):
     for c, g in (('l', 1), ('r', -1)):
-        jambe(J, B, c, g)
+        jambe(J, B, c, g); cuisse(J, c, g)
     return J
 
 def sauver(J, f):
