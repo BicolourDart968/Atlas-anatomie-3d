@@ -77,7 +77,7 @@
 "Radial nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [{"a": "Posterior cord of brachial plexus", "pres": {"bord": ["Posterior cord of brachial plexus", "inf"]}, "src": "S p.313 / R p.24"}],
   "fin": [{"a": "Deep branch of radial nerve", "src": "S p.313"}, {"a": "Superficial branch of radial nerve", "src": "S p.313"}],
-  "limites": {"muscle": "le chef médial du triceps du modèle monte jusqu'à y = 1313 mm, collé au coraco-brachial et à l'humérus, alors que le bord inférieur du grand dorsal est à y = 1288 : sous ce tendon, aucun passage libre vers le sillon radial"},
+  "limites": {"muscle": "le grand dorsal et le coraco-brachial du modèle se touchent, et le nerf passe dans leur interstice : il entre de 3 mm au plus dans le bord du grand dorsal"},
   "regles": [
     {"t": "cote", "avec": "Axillary artery", "k": "post", "d": 9, "ou": ["Humerus", 0.085, 0.12], "src": "S p.307", "txt": "derrière l'artère axillaire"},
     {"t": "cote", "avec": "Brachial artery", "k": "post", "d": 14, "ou": ["Humerus", 0.125, 0.31], "src": "A Gray / S2 p.532", "txt": "derrière la partie haute de l'artère brachiale"},
