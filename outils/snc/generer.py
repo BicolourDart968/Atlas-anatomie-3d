@@ -10,19 +10,21 @@ Coordonnées de travail : mm, x vers la gauche, y - 1600, z vers l'avant. Seul l
 Champs : distance signée (négative dedans) des structures du modèle, sur une grille de 0,7 mm (en cache dans DOSSIER/snc.npz).
 """
 import sys,os,json,base64,struct,pickle
+import re
 import numpy as np
 sys.path.insert(0,os.path.dirname(__file__))
 import formes
 from formes import *
-from regions import lenticulaire,profonds,diencephale,limbique,faisceaux,cervelet_tronc,vaisseaux,tronc
+from regions import lenticulaire,profonds,diencephale,limbique,faisceaux,cervelet_tronc,vaisseaux,tronc,cervelet
 
 # L'ordre fixe les numéros des structures dans data/index.json : une nouvelle région s'ajoute à la fin.
-REGIONS=[lenticulaire,profonds,diencephale,limbique,faisceaux,cervelet_tronc,vaisseaux,tronc]
+REGIONS=[lenticulaire,profonds,diencephale,limbique,faisceaux,cervelet_tronc,vaisseaux,tronc,cervelet]
 
 GROUPES=[('Cerebral tracts','Faisceaux de la substance blanche','Fasciculi cerebri','Telencephalon'),('Internal capsule','Capsule interne','Capsula interna','Cerebral tracts'),('Thalamic nuclei','Noyaux du thalamus','Nuclei thalami','Diencephalon'),
     ('Hypothalamic nuclei','Noyaux de l\'hypothalamus','Nuclei hypothalami','Diencephalon'),('Subthalamus','Subthalamus (région sous-thalamique)','Subthalamus','Diencephalon'),('Cerebellar nuclei','Noyaux du cervelet','Nuclei cerebelli','Cerebellum'),
     ('Deep cerebral arteries','Artères profondes du cerveau','Arteriae centrales cerebri','Systemic arteries'),('Deep cerebral veins','Veines profondes du cerveau','Venae profundae cerebri','Cranial veins'),('Lentiform nucleus','Noyau lenticulaire','Nucleus lentiformis','Corpus striatum'),
-    ('Tracts of brainstem','Faisceaux du tronc cérébral','Tractus trunci encephali','Brainstem')]
+    ('Tracts of brainstem','Faisceaux du tronc cérébral','Tractus trunci encephali','Brainstem'),
+    ('Vermis of cerebellum','Vermis du cervelet','Vermis cerebelli','Cerebellum'),('Cerebellar hemisphere','Hémisphère du cervelet','Hemispherium cerebelli','Cerebellum')]
 REPERES=[(*n.split('|'),s,p) for s,L in {
     'Third ventricle':[('Supraoptic recess|Récessus supra-optique|Recessus supraopticus',(0,14.5,14.6)),('Infundibular recess|Récessus infundibulaire|Recessus infundibularis',(0,10.5,12.6)),
         ('Pineal recess|Récessus pinéal|Recessus pinealis',(0,20.4,-20.5)),('Suprapineal recess|Récessus suprapinéal|Recessus suprapinealis',(0,23,-21)),('Hypothalamic sulcus|Sillon hypothalamique (de Monro)|Sulcus hypothalamicus',(1.6,22.5,3)),('Tela choroidea of third ventricle|Toile choroïdienne du 3e ventricule|Tela choroidea ventriculi tertii',(0,32.5,-4)),('Triangular recess of third ventricle|Vulve du 3e ventricule (triangle de Schwalbe)|Recessus triangularis',(0,27.5,14))],
@@ -32,12 +34,24 @@ REPERES=[(*n.split('|'),s,p) for s,L in {
     'Corpus callosum':[('Rostrum of corpus callosum|Bec du corps calleux|Rostrum corporis callosi',(0,26,22)),('Genu of corpus callosum|Genou du corps calleux|Genu corporis callosi',(0,37,37)),('Trunk of corpus callosum|Corps du corps calleux|Truncus corporis callosi',(0,50,5)),('Splenium of corpus callosum|Bourrelet (splénium) du corps calleux|Splenium corporis callosi',(0,26,-38))],
     'Fornix':[('Column of fornix|Pilier antérieur (colonne) du fornix|Columna fornicis',(2.4,27,13)),('Body of fornix|Corps du fornix (trigone)|Corpus fornicis',(2,37,-3)),('Crus of fornix|Pilier postérieur du fornix|Crus fornicis',(17,27,-24.5)),('Fimbria of hippocampus|Fimbria de l\'hippocampe|Fimbria hippocampi',(28.5,13.5,-12))],
     'Hypothalamus':[('Tuber cinereum|Tuber cinereum|Tuber cinereum',(0,10,8.6)),('Infundibulum of hypothalamus|Infundibulum (tige pituitaire)|Infundibulum',(0,6.5,13))],
-    'Interpeduncular fossa':[('Posterior perforated substance|Espace perforé postérieur|Substantia perforata posterior',(1.5,11,1.5))],
+    'Interpeduncular fossa':[('Interpeduncular cistern|Citerne interpédonculaire|Cisterna interpeduncularis',(.3,7,8)),('Posterior perforated substance|Espace perforé postérieur|Substantia perforata posterior',(1.5,11,1.5))],
     'Superior colliculus':[('Tectal plate|Lame tectale (quadrijumelle)|Lamina tecti',(0,10.5,-19.5))],
-    'Insular lobe':[('Limen insulae|Limen de l\'insula|Limen insulae',(34,14,24)),('Central sulcus of insula|Sillon central de l\'insula|Sulcus centralis insulae',(40,30,2))],
+    'Insular lobe':[('Cistern of lateral cerebral fossa|Citerne de la fosse latérale du cerveau (sylvienne)|Cisterna fossae lateralis cerebri',(39,17,25)),('Limen insulae|Limen de l\'insula|Limen insulae',(34,14,24)),('Central sulcus of insula|Sillon central de l\'insula|Sulcus centralis insulae',(40,30,2))],
     'Thalamus':[('Choroidal sulcus of thalamus|Sillon choroïdien|Sulcus choroideus thalami',(8,37,-4)),('Thalamostriate sulcus|Sillon thalamo-strié (sillon opto-strié)|Sulcus terminalis',(13,37.5,-6)),('Anterior tubercle of thalamus|Tubercule antérieur du thalamus|Tuberculum anterius thalami',(7,33,8))],
     'Medial occipitotemporal gyrus (Parahippocampal*)':[('Uncus|Uncus (crochet) temporal|Uncus gyri parahippocampalis',(18,6,10)),('Hippocampal sulcus|Sillon de l\'hippocampe|Sulcus hippocampalis',(21,6,-6))],
-    'Fourth ventricle':[('Median aperture of fourth ventricle|Foramen de Magendie|Apertura mediana ventriculi quarti',(0,-34,-30)),('Lateral aperture of fourth ventricle|Foramen de Luschka|Apertura lateralis ventriculi quarti',(13,-21,-20)),('Superior medullary velum|Voile médullaire supérieur (valvule de Vieussens)|Velum medullare superius',(0,-5,-25)),('Inferior medullary velum|Voile médullaire inférieur (valvule de Tarin)|Velum medullare inferius',(0,-22,-32))],
+    'Fourth ventricle':[('Facial colliculus|Colliculus facial|Colliculus facialis',(0.9, -16.8, -17)),('Hypoglossal trigone|Trigone du nerf hypoglosse (aile blanche interne)|Trigonum nervi hypoglossi',(0.9, -27.1, -20.2)),('Vagal trigone|Trigone du nerf vague (aile grise)|Trigonum nervi vagi',(2.4, -29, -21.7)),('Vestibular area|Aire vestibulaire (aile blanche externe)|Area vestibularis',(6.2, -19.4, -20.6)),('Sulcus limitans|Sillon limitant|Sulcus limitans',(3.4, -22.2, -19.4)),('Obex|Obex|Obex',(0, -33.5, -30)),('Median aperture of fourth ventricle|Foramen de Magendie|Apertura mediana ventriculi quarti',(0,-34,-30)),('Lateral aperture of fourth ventricle|Foramen de Luschka|Apertura lateralis ventriculi quarti',(13,-21,-20))],
+    'Culmen':[('Primary fissure|Fissure primaire du cervelet|Fissura prima cerebelli',(0, 6, -48.5))],
+    'Superior semilunar lobule':[("Horizontal fissure|Fissure horizontale du cervelet (de Vicq d'Azyr)|Fissura horizontalis cerebelli",(47, -15.5, -50)),('Posterior superior fissure|Fissure postéro-supérieure du cervelet|Fissura postclivalis',(18.6, -4.2, -57.6))],
+    'Pyramis of vermis':[('Prepyramidal fissure|Fissure prépyramidale|Fissura praepyramidalis',(0, -26, -60.6))],
+    'Uvula of vermis':[('Secondary fissure|Fissure secondaire du cervelet|Fissura secunda cerebelli',(0, -30.2, -48.4)),('Vallecula of cerebellum|Vallécule du cervelet|Vallecula cerebelli',(0, -34, -44)),('Cisterna magna|Grande citerne (cérébello-médullaire postérieure)|Cisterna cerebellomedullaris posterior',(0, -39, -42))],
+    'Nodule of vermis':[('Posterolateral fissure|Fissure postéro-latérale du cervelet|Fissura posterolateralis cerebelli',(0, -24.6, -35.6))],
+    'Tuber of vermis':[('Posterior cerebellar notch|Échancrure cérébelleuse postérieure|Incisura cerebelli posterior',(0, -19, -72))],
+    'Pons':[('Basilar sulcus|Sillon basilaire|Sulcus basilaris',(0.3, -9, 6.6)),('Prepontine cistern|Citerne prépontique|Cisterna pontis',(1, -13, 9.5)),('Pontocerebellar cistern|Citerne ponto-cérébelleuse|Cisterna pontocerebellaris',(19, -19, -5))],
+    'Midbrain':[('Ambient cistern|Citerne ambiante|Cisterna ambiens',(16, 10, -8))],
+    'Pineal gland':[('Quadrigeminal cistern|Citerne quadrigéminale (de la grande veine cérébrale)|Cisterna quadrigeminalis',(0, 11, -26.5))],
+    'Optic chiasm':[('Chiasmatic cistern|Citerne chiasmatique|Cisterna chiasmatica',(1, 7.4, 20))],
+    'Tentorium cerebelli':[('Tentorial notch|Incisure de la tente du cervelet (foramen ovale de Pacchioni)|Incisura tentorii',(11.8, 9.8, -29.5))],
+    'Spinal dura':[('Lumbar cistern|Citerne lombaire|Cisterna lumbalis',(0, -535, -24))],
     }.items() for n,p in L]
 
 # ---- Écriture : GLB quantifié (KHR_mesh_quantization), le côté droit réutilise la géométrie du gauche en miroir
@@ -46,14 +60,14 @@ def normales(V,F):
     for k in range(3): np.add.at(o,F[:,k],n)
     return o/np.maximum(np.linalg.norm(o,axis=1,keepdims=True),1e-9)
 def glb(L,chemin):
-    B=b'';j=dict(asset=dict(version='2.0',generator='outils/snc/generer.py'),extensionsUsed=['KHR_mesh_quantization'],extensionsRequired=['KHR_mesh_quantization'],scene=0,scenes=[dict(nodes=[])],nodes=[],materials=[],meshes=[],accessors=[],bufferViews=[]);co={};q=.004
+    B=b'';j=dict(asset=dict(version='2.0',generator='outils/snc/generer.py'),extensionsUsed=['KHR_mesh_quantization'],extensionsRequired=['KHR_mesh_quantization'],scene=0,scenes=[dict(nodes=[])],nodes=[],materials=[],meshes=[],accessors=[],bufferViews=[]);co={}
     def vue(b,cible,pas=None):
         nonlocal B;B+=b'\0'*(-len(B)%4);v=dict(buffer=0,byteOffset=len(B),byteLength=len(b),target=cible)
         if pas: v['byteStride']=pas
         j['bufferViews'].append(v);B+=b;return len(j['bufferViews'])-1
     for en,fr,la,gr,sy,c,cote,V,F in L:
         if c not in co: co[c]=len(co);j['materials'].append(dict(name='SNC %d'%co[c],pbrMetallicRoughness=dict(baseColorFactor=[*c,1],metallicFactor=0,roughnessFactor=.5)))
-        o=(V.min(0)+V.max(0))/2;I=np.round((V-o)/q).astype('<i2');n=np.zeros((len(V),4),'i1');n[:,:3]=np.round(normales(V,F)*127);p=np.zeros((len(V),4),'<i2');p[:,:3]=I;a=len(j['accessors']);m=len(j['meshes'])
+        o=(V.min(0)+V.max(0))/2;q=max(.004,np.ptp(V,axis=0).max()/2/32000);I=np.round((V-o)/q).astype('<i2');n=np.zeros((len(V),4),'i1');n[:,:3]=np.round(normales(V,F)*127);p=np.zeros((len(V),4),'<i2');p[:,:3]=I;a=len(j['accessors']);m=len(j['meshes'])
         j['accessors']+=[dict(bufferView=vue(p.tobytes(),34962,8),componentType=5122,count=len(V),type='VEC3',min=I.min(0).tolist(),max=I.max(0).tolist()),dict(bufferView=vue(n.tobytes(),34962,4),componentType=5120,normalized=True,count=len(V),type='VEC3'),
             dict(bufferView=vue(F.astype('<u2').tobytes(),34963),componentType=5123,count=F.size,type='SCALAR')]
         assert len(V)<65536 and np.abs((V-o)/q).max()<32767
@@ -78,7 +92,7 @@ def index():
     d['files']=[x for x in d['files'] if x not in fi]+list(fi);n0=len(d['files'])-2
     anciens=k.get('replaced',{});modele=lambda s:anciens[s[0]][1] if s[0] in anciens else s[5]
     for s in d['structs']: s[5]=modele(s)
-    k['sources']={**profonds.SOURCES,**tronc.SOURCES};k['replaced']={};repris=[n+j for n in REPRIS.values() for j in (0,1)];place={s[0]:i for i,s in enumerate(d['structs']) if i not in repris}
+    k['sources']={**profonds.SOURCES,**tronc.SOURCES,**cervelet.SOURCES};k['replaced']={};repris=[n+j for n in REPRIS.values() for j in (0,1)];place={s[0]:i for i,s in enumerate(d['structs']) if i not in repris}
     for s in S:
         v=s[4]!='nervous';a=nom(*s[:3]) if s[0]+('.l' if s[6] else '') not in place else 0
         vieux=[(x,i) for x in ('','.l','.r') for i in [place.get(s[0]+x)] if i is not None]
@@ -92,6 +106,9 @@ def index():
     # Le noyau lenticulaire réunit le putamen et les deux segments du globe pâle ; le noyau caudé reste seul dans le corps strié.
     for s in d['structs']:
         if s[0][:-2] in ('Putamen','Caudate nucleus'): s[4]=gr('Lentiform nucleus' if s[0][0]=='P' else 'Corpus striatum')
+    # Les lobules du modèle quittent « Cervelet » pour les deux nouveaux groupes.
+    lobules={s[0]:gr(s[3]) for s in S if s[3] in ('Vermis of cerebellum','Cerebellar hemisphere')}
+    for s in d['structs']: s[4]=lobules.get(re.sub(r'\.[lr]$','',s[0]),s[4])
     num={s[0]:i for i,s in enumerate(d['structs'])}
     for en,fr,la,z,p in REPERES:
         a=nom(en,fr,la)
@@ -109,13 +126,14 @@ def region(i):
     """Les structures d'une région, dans un processus à part."""
     global K
     if 'K' not in globals(): c=champs();tronc.preparer(c);profonds.preparer(c);K=Contexte(c);K.c=c
-    formes.S.clear();REGIONS[i].construire(K);return [(*s[:-2],*reduire(*s[-2:],int(120+.9*aire(*s[-2:])))) if len(s[-1])>4000 else s for s in formes.S]
+    formes.S.clear();REGIONS[i].construire(K);return [(*s[:-2],*reduire(*s[-2:],int(120+.9*aire(*s[-2:])))) if len(s[-1])>4000 and s[0] not in formes.FINES else s for s in formes.S]
 if __name__=='__main__':
     champs()
     noms=[r.__name__.split('.')[-1] for r in REGIONS];garde=[os.path.join(D,'region-%s.pkl'%n) for n in noms];seul=sys.argv[2].split(',') if len(sys.argv)>2 else noms
     faire=[i for i,n in enumerate(noms) if n in seul or not os.path.exists(garde[i])]
     with ProcessPoolExecutor(3) as ex:
-        for i,L in zip(faire,ex.map(region,faire)): pickle.dump(L,open(garde[i],'wb'))
+        for q in ([i for i in faire if noms[i]!='complements'],[i for i in faire if noms[i]=='complements']): # les compléments lisent les autres régions
+            for i,L in zip(q,ex.map(region,q)): pickle.dump(L,open(garde[i],'wb'))
     S=[s for f in garde for s in pickle.load(open(f,'rb'))]
     for s in S:
         V,F=s[-2:];v=(np.einsum('ij,ij->i',V[F[:,0]],np.cross(V[F[:,1]],V[F[:,2]]))).sum()/6;assert v>0,s[0]

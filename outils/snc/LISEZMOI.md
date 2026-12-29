@@ -20,6 +20,10 @@ Tronc cérébral (`regions/tronc.py`) : l'enveloppe du modèle (mésencéphale, 
 vaisseaux sont posés dessus ; tout l'intérieur est redessiné. `SOL` donne le plancher médian (aqueduc, 4e ventricule, canal central) selon la
 hauteur : les colonnes de noyaux sont placées par leur distance à lui. Pour essayer une seule région : `generer.py DOSSIER tronc`.
 
+Cervelet (`regions/cervelet.py`) : la surface des lobules du modèle ne bouge pas (tente et vaisseaux posés dessus) ; l'intérieur est repartagé sans
+chevauchement, les folia creusés, la substance blanche ramifiée dans les lobules (`ecorce` : épaisseur du gris). Les branches sont DANS les
+lobules : `cutDraw` d'`app.js` peint donc les lobules d'abord.
+
 Une structure du modèle redessinée est inscrite dans `snc.replaced` de `data/index.json` : `id: [fichier neuf, fichier d'origine]`. L'atlas ignore
 alors son ancien maillage, et `modeles.mjs` ne le garde pas en qualité Fluide. `snc.sources` dit d'où vient la forme ; la fiche l'affiche.
 
