@@ -29,7 +29,7 @@ Ne sont pas refaits : ganglions autres que sympathiques, racines et noyaux.
 - `jambe` : bifurcation du sciatique ; le sural médial naît du tibial, la branche communicante du fibulaire commun, et les deux forment le nerf sural au milieu du mollet (`UNION`). La branche communicante est posée sur le chef latéral du gastrocnémien ;
 - `cuisse` : le rameau cutané médial naît sur l'axe du nerf fémoral. Son identifiant dans le modèle (« Medial crural cutaneous branches of saphenous nerve ») est faux, son nom affiché est juste ;
 - `plexus` : les faisceaux finissent où leurs branches se séparent, sans bout qui dépasse. Leurs tubes d'`outils/ajouts/membres.json` ne servent plus que de secours ;
-- `RAYONS` : calibre médian voulu, pour que l'épaisseur suive la hiérarchie (faisceau, nerf, branche cutanée).
+- `RAYONS` et `PROFILS` : calibre médian, ou calibre selon la hauteur, pour que l'épaisseur suive la hiérarchie (faisceau, nerf, branche cutanée). Les proportions du plexus et du bras viennent de coupes réelles (Visible Human, un seul corps, ± 0,5 mm).
 
 ## Nerfs couchés
 
