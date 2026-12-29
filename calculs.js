@@ -827,32 +827,8 @@ export var p1Fix = [
       return p1OnWall(T, R, A, ob, an, 0.5, ic);
     },
   })),
-  // 1A-6. Long thoracic nerve: pressed on the outer face of serratus anterior (deepest point 0.1 to 2.4 radii off it), outside latissimus
-  // dorsi. Thoracodorsal nerve: outside serratus anterior and under the deep face of latissimus dorsi.
-  {
-    id: "Long thoracic nerve",
-    refs: [P1_SA, P1_LD],
-    run(T, R) {
-      let W = p1Wall(R[P1_SA]),
-        sa = W.ray([R[P1_SA]]),
-        ld = W.ray([R[P1_LD]]);
-      return p1Push(
-        T.pos,
-        T.v0,
-        T.v1,
-        (x, y, z, d) => {
-          let c = sa(x, y, z);
-          if (!c.length) return null;
-          let t = p1Top(c);
-          return p1Gap(d, ld(x, y, z), t + 0.1 * T.r, t + 2.4 * T.r, P1_M);
-        },
-        W.dir,
-        W.depth,
-        T.r,
-        0.012,
-      );
-    },
-  },
+  // 1A-6. Thoracodorsal nerve: outside serratus anterior and under the deep face of latissimus dorsi. (The long thoracic nerve is drawn anew,
+  // on the serratus: see P3_NERFS.)
   {
     id: "Thoracodorsal nerve",
     refs: [P1_SA, P1_LD],
