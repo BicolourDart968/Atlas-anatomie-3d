@@ -6457,8 +6457,10 @@ function cutDraw() {
     if (area) fills.push({ s, spans, area });
   }
   // The largest first, but what bridges the third ventricle goes over it, however small the ventricle is there.
-  let bridge = ({ s }) => /^(Anterior commissure|Posterior commissure|Interthalamic adhesion)$/.test(names[s.n][0]);
-  fills.sort((m, n) => bridge(m) - bridge(n) || n.area - m.area);
+  // The cerebellar lobules go first: the branches of their white matter, inside them, cover more than one lobule and would be hidden.
+  let bridge = ({ s }) => /^(Anterior commissure|Posterior commissure|Interthalamic adhesion)$/.test(names[s.n][0]),
+    lobule = ({ s }) => /^(Vermis of cerebellum|Cerebellar hemisphere)$/.test(names[atlasIndex.groups[s.grp]?.[0]]?.[0]);
+  fills.sort((m, n) => bridge(m) - bridge(n) || lobule(n) - lobule(m) || n.area - m.area);
   fills.forEach(({ spans }, k) => {
     for (let j = 0; j < spans.length; j += 2) id.fill(k + 1, spans[j], spans[j + 1]);
   });
