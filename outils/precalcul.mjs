@@ -20,7 +20,7 @@ import * as moteur from "../moteur.js";
 import { readPatches } from "../calculs.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, ".."), OUT = path.join(ROOT, "data", "calculs");
-const QUALITES = ["fluide", "detaille"], COUCHES = ["muscular", "nervous", "arteries", "veins", "fascia"];
+const QUALITES = ["fluide", "detaille"], COUCHES = ["muscular", "nervous", "arteries", "veins", "fascia", "lymphoid"];
 export const SET = 105;
 const PAS = 1e-5, SETS = 9 * 9;
 

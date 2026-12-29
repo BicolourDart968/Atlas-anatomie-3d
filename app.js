@@ -3421,7 +3421,7 @@ function bvRun(d) {
 // the courses, the tendon weights, the generated sheets. A layer that has its file (layer.ready: patches by structure number) needs none
 // of the fixes below, nor the layers they read. Without it (missing file), or with ?calcul in the URL, everything is computed as before:
 // this is how the tool makes the files (?calcul=releve keeps what each structure was before the fixes, in st.raw).
-var READY = /^(muscular|nervous|arteries|veins|fascia)$/,
+var READY = /^(muscular|nervous|arteries|veins|fascia|lymphoid)$/,
   COMPUTE = /[?&](calcul|brut|avant-os|avant-nerfs|avant-vaisseaux|avant-muscles|ajouts)(=|&|$)/.test(location.search),
   RECORD = /[?&]calcul=releve(&|$)/.test(location.search),
   patchOf = (st, what) => {
