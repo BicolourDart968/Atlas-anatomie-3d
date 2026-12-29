@@ -1,6 +1,8 @@
 {
  "_": "Cou et tronc. Règles communes aux deux côtés (le correcteur calcule à gauche et reporte en miroir) ; les rapports propres à un côté (arc aortique, artère subclavière, atrium...) sont mesurés à part.",
- "Vagus nerve (X)": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
+ "Vagus nerve (X)": {"limites_l": {"pli": "coude vrai : les radicelles sortent du bulbe vers le dehors, puis le nerf plonge dans le foramen jugulaire"},
+  "limites_r": {"muscle": "le diaphragme du modèle n'a pas d'orifice : 26 % des sommets de l'oesophage y sont eux-mêmes à plus de 1 mm entre y 1200 et 1240, et le nerf suit l'oesophage", "pli": "coude vrai : les radicelles sortent du bulbe vers le dehors, puis le nerf plonge dans le foramen jugulaire"},
+  "fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [
    {
     "par": {
@@ -49,7 +51,7 @@
    2,
    2
   ],
-  "note": "calibre : valeurs communes (2,8 à 2 mm), sauf les radicelles à la sortie du bulbe, fines, que 2,8 mm transformait en grappe",
+  "note": "calibre : valeurs communes (2,8 à 2 mm), sauf les radicelles à la sortie du bulbe, fines, que 2,8 mm transformait en grappe ; trachée : au-dessus du manubrium le nerf est encore dans la gaine carotidienne ; à gauche la carotide commune puis l'arc aortique l'en séparent (A Gray) : la règle ne vaut qu'à droite ; hiatus : jusqu'au passage sur la face postérieure de l'estomac",
   "calibre_r": [
    0.8,
    2.8,
@@ -315,7 +317,42 @@
     "src": "S p.441",
     "txt": "en dehors de l'artère carotide commune"
    },
-   {"t": "cote", "avec": "Right subclavian artery", "k": "ant", "d": 10, "ou": [{"pres": "Right subclavian artery", "d": 10}, {"dela": {"xyz": [0, 1405, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 1425, 0]}, "vers": "inf"}], "src": "A Gray", "txt": "en avant de l'artère subclavière à l'entrée du thorax", "seul": "r"},
+   {
+    "t": "cote",
+    "avec": "Right subclavian artery",
+    "k": "ant",
+    "d": 10,
+    "ou": [
+     {
+      "pres": "Right subclavian artery",
+      "d": 10
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1405,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1425,
+        0
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en avant de l'artère subclavière à l'entrée du thorax",
+    "seul": "r",
+    "limite": "à son origine la subclavière du modèle est un renflement de 5 mm de rayon (axe x 20, z 10) : le nerf passe devant l'artère (z 11, elle va de z 10 à -2), mais ce renflement, à côté de lui, est ce qu'il a de plus proche"
+   },
    {
     "t": "cote",
     "avec": [
@@ -350,7 +387,36 @@
     "src": "A Gray",
     "txt": "en arrière de la veine brachiocéphalique et de la jonction jugulo-subclavière"
    },
-   {"t": "cote", "avec": "Trachea", "k": "lat", "d": 15, "ou": [{"dela": {"xyz": [0, 1372, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 1432, 0]}, "vers": "inf"}], "src": "A Gray", "txt": "en dehors de la trachée à l'étage supérieur du médiastin"},
+   {
+    "t": "cote",
+    "avec": "Trachea",
+    "k": "lat",
+    "d": 15,
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        0,
+        1372,
+        0
+       ]
+      },
+      "vers": "sup"
+     },
+     {
+      "dela": {
+       "bord": [
+        "Manubrium of sternum",
+        "sup"
+       ]
+      },
+      "vers": "inf"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "en dehors de la trachée à l'étage supérieur du médiastin",
+    "seul": "r"
+   },
    {
     "t": "cote",
     "avec": [
@@ -579,7 +645,8 @@
     "txt": "droite : croise la face antérieure de l'artère subclavière droite",
     "src": "A Gray",
     "poids": 12,
-    "seul": "r"
+    "seul": "r",
+    "limite": "à son origine la subclavière du modèle est un renflement de 5 mm de rayon (axe x 20, z 10) : le nerf passe devant l'artère (z 11, elle va de z 10 à -2), mais ce renflement, à côté de lui, est ce qu'il a de plus proche"
    },
    {
     "t": "cote",
@@ -704,6 +771,16 @@
        ]
       },
       "vers": "inf"
+     },
+     {
+      "dela": {
+       "xyz": [
+        -15,
+        0,
+        0
+       ]
+      },
+      "vers": "lat"
      }
     ],
     "txt": "droite : passe derrière l'oesophage dans son hiatus (tronc vagal postérieur)",
@@ -861,6 +938,26 @@
     "src": "A Gray",
     "txt": "droite : derrière la bronche principale droite, y 1352",
     "seul": "r"
+   },
+   {
+    "t": "longe",
+    "avec": "Stomach",
+    "d": 5,
+    "seul": "r",
+    "ou": [
+     {
+      "dela": {
+       "xyz": [
+        -26,
+        0,
+        0
+       ]
+      },
+      "vers": "med"
+     }
+    ],
+    "src": "A Gray",
+    "txt": "droite : le tronc vagal postérieur donne ses rameaux gastriques contre la face postérieure de l'estomac"
    }
   ]
  },
@@ -2735,7 +2832,8 @@
     ],
     "toutes": true,
     "src": "S p.304",
-    "txt": "émerge au bord postérieur du sterno-cléido-mastoïdien, au point nerveux"
+    "txt": "émerge au bord postérieur du sterno-cléido-mastoïdien, au point nerveux",
+    "limite": "entre y 1470 et 1488 le nerf est encore profond (x 24 à 42), sous le muscle et devant le scalène moyen ; il se dégage en arrière du sterno-cléido-mastoïdien vers y 1466, à 7 mm de son bord : le muscle du modèle est étroit à cette hauteur"
    },
    {
     "t": "longe",
@@ -2999,7 +3097,8 @@
      }
     ],
     "src": "A Gray",
-    "txt": "en arrière et en dehors de la veine jugulaire interne"
+    "txt": "en arrière et en dehors de la veine jugulaire interne",
+    "limite": "au-dessus de y 1478 la jugulaire interne du modèle (x 36 à 38) est 6 à 10 mm en dehors du scalène antérieur (x 24 à 30), sur lequel le nerf se forme : il ne peut y être qu'en dedans d'elle ; il passe derrière elle entre y 1480 et 1470, puis en dehors"
    },
    {
     "t": "cote",
@@ -3432,7 +3531,8 @@
      }
     ],
     "src": "A Gray",
-    "txt": "devant les muscles longs de la tête et du cou"
+    "txt": "devant les muscles longs de la tête et du cou",
+    "limite": "le chef latéral du long du cou est invisible au champ de distance entre y 1453 et 1462 (6,4 mm mesurés, 1,9 mm jusqu'au maillage) : le nerf est bien juste devant lui ; ailleurs au-dessus de y 1492 il longe le bord latéral du long de la tête, seule place derrière la carotide"
    },
    {
     "t": "cote",
