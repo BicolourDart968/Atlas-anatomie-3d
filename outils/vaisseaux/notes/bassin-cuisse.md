@@ -1,60 +1,59 @@
-# bassin-cuisse : état au passage dans le cloud (43 vaisseaux, coordonnées en mm, côté gauche)
+# Bassin et cuisse : état laissé (43 vaisseaux à gauche ou médians, 38 à droite)
 
-## À faire en premier
-**Les règles du JSON sont en avance d'un tour sur `deplacements/bassin-cuisse.npz`** : la dernière version n'a été ni calculée ni mesurée.
-Relancer `refaire.py`, puis `mesurer.py --cote lr`, puis regarder. **Le côté droit n'a jamais été calculé** : aucune correction n'y est vérifiée.
+Le JSON est celui qui a été calculé et mesuré, des deux côtés. « Regardé » veut dire vu sur des images rendues, « mesuré » lu dans `mesurer.py`.
 
-## Scores mesurés
-| | gauche + médiane | droite |
+## Scores
+| | gauche et médian | droite |
 |---|---|---|
-| modèle, sans fiche (formes et contacts seulement, nerfs non corrigés) | 3/43 | 4/38 |
-| tours 1 et 2 | 12/43 (696/801 règles), puis 15/43 (712/807) | jamais |
-| tour 3 (le .npz actuel) | 20/43, 765/849 | jamais |
-| tour 4 (le JSON actuel) | **non calculé** | non calculé |
+| avant (fiches reçues, premier calcul) | 21/43 conformes, 809/859 règles, 50 écarts | 16/38 conformes, 723/771 règles, 48 écarts |
+| après | **24/43**, 843/871, 22 écarts sans explication, 6 expliqués | **18/38**, 752/784, 26 sans explication, 6 expliqués |
 
-La première ligne n'exige pas les règles propres : elle ne se compare pas aux suivantes.
+## Défauts graves corrigés (mesurés et regardés)
+- **Veines iliaques communes, signalé par le propriétaire** : jonction lisse avec la cave et les iliaques externes, des deux côtés, sans dents de scie (vues
+  avant, arrière et côtés). L'artère iliaque commune droite passe en pont devant la veine gauche : recouvrement
+  des surfaces mesuré à 0 mm, comme avec la cave. Bifurcation et confluent alignés.
+- **Perforantes de la cuisse** : elles traversaient le fémur. Artères et veines passent derrière, des deux côtés (`depart`).
+- Artère iliaque externe droite : le décrochement vers (-34, 958, 7) a disparu ; elle suit le trajet de la gauche.
+- Veine iliaque externe et veine fémorale : coude de 1 cm à la jonction, sous le ligament inguinal, supprimé. La règle « médiale à l'artère » lisait la seule
+  iliaque externe, plus courte que la veine ; elle lit maintenant l'iliaque externe et la fémorale. Seuil inchangé.
+- Branche descendante de la circonflexe latérale : menée jusqu'à l'anastomose du genou (elle s'arrêtait à 7,5 mm).
+- Artère iliaque interne : honteuse interne et glutéale inférieure naissent dans la division antérieure (jour d'1 mm fermé).
+- Circonflexe médiale droite : bout libre ramené à la fosse trochantérique.
 
-## Ce qui est bon à gauche
-- Tour 1, image regardée : iliaques communes, externes et internes sans dents de scie, dans l'axe de la veine cave et des iliaques externes.
-- Tour 3, coupes : veine iliaque commune gauche en (1, 1010, 24), en avant de l'artère sacrale médiane, qui la touche encore vers (1, 1014, 18).
-- Fémoraux : ordre nerf, artère, veine tenu dans le triangle ; canal des adducteurs et hiatus (y 568) tenus.
-- Obturatrice : naît de la division antérieure (dans le modèle : de la glutéale inférieure) et passe par le canal obturateur.
-- Glutéaux supérieurs au-dessus du piriforme, inférieurs au-dessous ; pudendaux derrière l'épine ischiatique ; épigastriques inférieurs nés
-  des iliaques externes, derrière le droit.
+## Ce qui reste
+- **Artère fémorale profonde** : 66 à 70 % des points postéro-latéraux à la fémorale et 73 à 80 % au bord du pectiné, pour 90. Bosse légère vers (92, 770, 10).
+  Veine droite : coude de 53° en (-90, 779, 17). Le trajet est bon à l'oeil, pas au sens strict des règles.
+- Veine fémorale : petite ondulation au croisement de l'artère, y 720 à 760. Droite : 80 % des points derrière l'artère au sommet du triangle, pour 90.
+- Division antérieure de l'iliaque interne : axes à 1,5 mm (gauche) et 2,1 mm (droite), tubes au contact. La honteuse interne et la glutéale inférieure
+  touchent le moignon en double de `Inferior gluteal veins` sur 1 à 3 points, et la honteuse gauche mord 1,4 mm dans le coccygien.
+- Iliaque commune droite : 60 % des points médiaux au psoas ; elle vient de l'autre côté de la ligne médiane. Là où artère et veine se longent, les tubes
+  se recouvrent encore de 0,9 mm (droite), 1,4 mm (communes gauches) et 1,3 mm (externes gauches) ; l'audit le tolère.
+- Obturatrice : 1,4 à 2,1 mm dans l'obturateur interne. Veines glutéales supérieures : 1,6 mm dans le piriforme.
+- Veine circonflexe médiale : 1,3 mm dans le pectiné et un contact avec son artère à gauche, (92, 827, -31).
+- Honteuses externes : coude de 71 à 79° en (±24, 829, 52). Pénis : dorsales et veine profonde, raccords à 1 à 2 mm.
+- Appendiculaire : 4 raccords mal lus ; l'appendice du modèle descend à travers les vaisseaux iliaques droits et l'artère le suit.
 
-## Défauts restants (tour 3) et ce que le tour 4 tente
-- **Bifurcation, le défaut signalé** : l'artère iliaque commune droite, encore à sa place du modèle, recouvre d'environ 5 mm la veine gauche vers
-  (0, 1015, 25). Ses points de passage (z 37,5 à y 1019) l'écartent vers l'avant ; à vérifier dès que la droite est calculée.
-- **Perforantes** : dans le modèle elles passent DEVANT le fémur. Artères : 11/70 points dans l'os, veines : 28/71 (jusqu'à 10,8 mm). Tour 4 :
-  une tranche de x par point de passage et les bouts menés jusque dans le vaste latéral.
-- **Profondes de la cuisse** : artère encore dans le court adducteur (8 points, 2,4 mm), veine dans le vaste médial (7 points, 2,6 mm), coude vers
-  (93, 701, 6) : les perforantes tirent sur elles. À juger une fois celles-ci en place.
-- **Branche descendante** (circonflexe latérale) : dans le vaste intermédiaire, 7 points, 4,3 mm ; points de passage manqués de 5 à 15 mm.
-- Veines circonflexes : coudes à la naissance, (71, 835, 39) et (76, 829, 29). Naissances déplacées au tour 4.
-- Glutéaux supérieurs : coude de 119° (artère) et 86° (veine) vers (61, 916, -48). Le vaisseau se réfléchit sur le bord de la grande échancrure :
-  `pli` à 120, mais la sinuosité (0,62 et 0,72 pour 0,80) reste en écart. Veine 2,8 mm dans le piriforme (3 points).
-- Obturatrice : 2 points, 1,9 mm dans l'obturateur interne vers y 870-880.
-- Honteuse externe superficielle : 4 points dans la veine fémorale vers (38, 857, 60) ; elle doit passer en avant.
-- Fémorale : jonction poplitée, artère 0,8 mm, veine 3,2 mm hors de l'axe à (69, 568, -19). jambe-pied a été recalculé entre-temps : refaire
-  bassin-cuisse après jambe-pied et abdomen, puis revérifier. Le raccord avec la veine cave refaite n'a pas été contrôlé.
-- Dorsale du pénis (6 raccords à 1,0 mm), veine dorsale profonde (1,8 mm à (-1, 827, 37)), appendiculaire (2 raccords) : non traités.
+## Limites écrites dans les fiches
+- `muscle` des fémorales profondes : les muscles du modèle se touchent ou se recouvrent sur ce trajet. Un calcul de chemin a cherché un passage : le meilleur
+  mord encore de 1,7 mm ; les autres passent derrière le court adducteur, ce qui est faux.
+- `muscle` des veines perforantes : la première traverse l'insertion du pectiné sur 3 points, 3,6 mm.
+- `pli` des glutéaux supérieurs : réflexion sur le bord de la grande échancrure et division au même endroit. `pli` des circonflexes médiales : demi-cercle.
 
-## Essais qui ont échoué
-- Fenêtre `soi` étroite (± 0,02) : le correcteur lit la part de longueur du **modèle**, l'audit celle du trajet **refait**. Si les longueurs
-  changent, l'audit vise un autre nœud (erreurs de 5 à 15 mm). Le tour 4 réunit les deux parts.
-- Beaucoup de `passe` dans une fenêtre large : chacun ne tire que le nœud le plus proche ; les autres restent devant l'os.
-- Points de passage serrés sur les iliaques : leurs nœuds sont espacés d'environ 6 mm. Règles `cote` et peu de points, `poids` 60 au croisement.
-- `poids` 20 ne suffit pas à faire traverser le fémur ; 80 au tour 3.
-## Défauts d'outil
-- `f` vaut 0,5 pour les morceaux non reliés à l'origine (3 perforantes sur 4) : `soi` n'y distingue rien, il faut des fenêtres `dela`.
-- Pas de tracé de départ : un vaisseau du mauvais côté d'un os doit le traverser pendant le calcul. Un champ `depart` réglerait les perforantes.
-- `Inferior gluteal veins` et `Superior gluteal veins` ont un moignon en double du tronc près de (27, 930, -17). Il a un bout libre et les
-  artères le repoussent, d'où le `libre` de leurs fiches (l'audit continue de compter les croisements).
+## Vaisseaux d'une autre région qui gênent
+- `Popliteal artery` et `Popliteal vein` (jambe-pied) : raccord à 2,0 à 2,2 mm de l'axe, vers (64, 557, -13) et (70, 568, -19). Tubes au contact.
+  Refaire `bassin-cuisse` après `jambe-pied` et `abdomen` : non fait avec la version finale de `jambe-pied`.
+- `Iliolumbar vein` (abdomen) : 4,8 mm de l'axe de la veine iliaque interne, des deux côtés.
+
+## Défauts d'outil, avec un cas
+1. `libre` est sans effet entre deux vaisseaux déplacés ensemble dans certains cas : glutéale inférieure et ses veines, à droite.
+2. `Inferior gluteal veins` : tronc en double près de (27, 930, -17). Un des deux tubes devrait être retiré du modèle.
+3. Un résultat change de quelques règles (2 à 5) d'un calcul à l'autre quand l'abdomen a bougé d'une fraction de millimètre.
+4. Une `cote` sur un voisin plus court que le vaisseau tire le bout de travers (cas de la veine iliaque externe) : donner la liste des deux voisins.
 
 ## Noms du modèle
 - `Descending branch of lateral circumflex femoral artery` : la copie droite n'a pas de suffixe `.r`.
-- `Superior medial genicular artery` (jambe-pied) monte de y 556 dans le vaste médial : sans doute la descendante du genou.
-- `Appendicular artery` est dans cette région mais naît de l'iléo-colique ; l'appendice du modèle descend à travers les iliaques droits (`limites`).
+- `Superior medial genicular artery` (jambe-pied) monte dans le vaste médial : sans doute la descendante du genou.
+- `Appendicular artery` est rangée ici mais naît de l'iléo-colique.
 
 ## Sources
-Pages `R` et `S` : lues. `A Gray` : anatomie classique de mémoire, ouvrage **non rouvert** ; à confirmer avant de s'y fier. Les `xyz` viennent de coupes.
+`R` et `S` : pages reprises des fiches reçues. `A Gray` : anatomie classique de mémoire, **ouvrage non rouvert**, à confirmer. Les `xyz` viennent de coupes.
