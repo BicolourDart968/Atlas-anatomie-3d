@@ -171,9 +171,9 @@
   "regles": [
     {"t": "cote", "avec": "Axillary artery", "k": "med+ant", "d": 12, "ou": {"niv": "Axillary artery"}, "poids": 3, "src": "S p.306 / A Gray", "txt": "médial à l'artère axillaire, entre elle et la veine (placée en avant dans le modèle)"},
     {"t": "cote", "avec": "Axillary vein", "k": "med", "d": 12, "ou": {"soi": [0.08, 0.22]}, "src": "Gray, de mémoire", "txt": "en dedans de la veine axillaire (entre l'artère et la veine, c'est la place du cutané médial de l'avant-bras)"},
-    {"t": "cote", "avec": "Brachial artery", "k": "med+ant", "d": 14, "ou": ["Humerus", 0.16, 0.36], "src": "S p.306", "txt": "du côté médial de l'artère brachiale"},
-    {"t": "cote", "avec": "Humerus", "k": "med", "d": 34, "ou": ["Humerus", 0.2, 0.65], "src": "S p.306", "txt": "à la face médiale du bras"},
-    {"t": "longe", "avec": "Brachial fascia", "d": 4, "ou": ["Humerus", 0.33, 0.65], "src": "S p.306", "txt": "devient sous-cutané : au contact du fascia du bras"}
+    {"t": "cote", "avec": "Brachial artery", "k": "med+ant", "d": 18, "ou": ["Humerus", 0.16, 0.45], "poids": 3, "src": "S p.306 / A Gray", "txt": "du côté médial de l'artère brachiale, sans jamais la contourner par dehors (la veine basilique, 7 mm d'épaisseur, les sépare dans le modèle)"},
+    {"t": "cote", "avec": "Humerus", "k": "med", "d": 40, "ou": ["Humerus", 0.2, 0.65], "src": "S p.306", "txt": "à la face médiale du bras (la basilique, contre laquelle il descend, est elle-même à 37 mm de l'os)"},
+    {"t": "longe", "avec": "Brachial fascia", "d": 4, "limite": "le fascia du modèle s'arrête en dehors de la veine basilique, qui en est elle-même à 5 mm : contre elle, le nerf est sous la peau à 5 à 9 mm du fascia", "ou": ["Humerus", 0.5, 0.65], "src": "S p.306 / A Gray", "txt": "perce le fascia au milieu du bras et devient sous-cutané : au contact du fascia"}
   ]
 },
 "Inferior lateral brachial cutaneous nerve": {
