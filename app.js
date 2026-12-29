@@ -2901,7 +2901,8 @@ function applyPhase2FasciaFixes(sd, S, P) {
   p2Fix.forEach((F, fi) => {
     let st = S(F.id),
       key = "p2c" + fi;
-    if (!st || !st.chunk || layers[st.sys].ready || st[key] === st.chunk || F.refs.some(miss)) return;
+    // The tubes of data/vaisseaux-*.json are already at their final place, fascias included.
+    if (!st || !st.chunk || P7[st.id] || layers[st.sys].ready || st[key] === st.chunk || F.refs.some(miss)) return;
     st[key] = st.chunk;
     fixRun(2, fi, S, () => st[key] === st.chunk);
   });
