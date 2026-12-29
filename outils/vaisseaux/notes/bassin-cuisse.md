@@ -57,3 +57,7 @@ Le JSON est celui qui a été calculé et mesuré, des deux côtés. « Regardé
 
 ## Sources
 `R` et `S` : pages reprises des fiches reçues. `A Gray` : anatomie classique de mémoire, **ouvrage non rouvert**, à confirmer. Les `xyz` viennent de coupes.
+
+## Reprise à la réunion des régions (29 décembre 2026)
+Fémorale et profonde de la cuisse, artères et veines : le premier calcul les laissait plus ondulées que le modèle. Tracés repris (`depart` et `passe` réguliers), mesurés et regardés à gauche.
+Reste un léger coude de la veine fémorale vers (73, 728, 29), là où elle passe derrière l'artère, et 1,7 mm au plus dans le vaste médial.
