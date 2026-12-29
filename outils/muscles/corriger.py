@@ -14,6 +14,7 @@ import argparse, functools, glob, json, os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import corps
 import numpy as np
+from scipy.interpolate import RBFInterpolator
 from scipy.sparse import coo_matrix, csr_matrix, diags, identity, vstack
 from scipy.sparse.linalg import splu
 from scipy.spatial import cKDTree
@@ -120,6 +121,8 @@ class Calcul:
             elif o['t'] == 'vers':  # amène les points de la fenêtre contre une structure (sa zone), à `d` mm au plus
                 Q = C.zone(o['a'], o.get('zone'))[0]; d, k = cKDTree(Q).query(p.S[m]); e = Q[k] - p.S[m]; T[m] = e * np.maximum(1 - o.get('d', 0) / 1e3 / np.maximum(d, 1e-9), 0)[:, None]
                 if o.get('ensemble'): T[m] = T[m][np.argmin(d)]
+            elif o['t'] == 'champ':  # déplacement donné en quelques points [x, y, z, dx, dy, dz] (mm, côté gauche), interpolé entre eux
+                K = np.array(o['pts'], float) / 1e3; T[m] = RBFInterpolator(K[:, :3], K[:, 3:], neighbors=min(24, len(K)), kernel='linear')(p.S[m])
             else: raise ValueError('ordre inconnu : ' + o['t'])
             L.append((m, T, w))
         return L

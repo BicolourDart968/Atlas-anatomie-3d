@@ -85,6 +85,7 @@ beaucoup), `libre` (voisins que le calcul ignore), `pas` (mm entre nœuds), `ord
 
 - `{"t": "etire", "sur": "Humerus", "de": 0.27, "a": 0.36, "fixe": 0.7}` : la partie du muscle à 0,27 de l'os va à 0,36, ce qui est au-delà de 0,7 ne bouge pas ;
 - `{"t": "vers", "ou": fenêtre, "a": structure, "zone": […], "d": 1, "ensemble": true}` : amène ces points contre une structure ;
+- `{"t": "champ", "ou": fenêtre, "pts": [[x, y, z, dx, dy, dz], …]}` : déplacement connu en quelques points (mm, côté gauche), interpolé entre eux ;
 - `{"t": "pousse", "ou": fenêtre, "mm": [x, y, z]}` : en dernier recours.
 
 `origine` et `fin` non tenues tirent toutes seules le bout du muscle vers la zone quand il en est à 8 mm au plus (`"tire": true` pour tirer de plus loin, `false`
