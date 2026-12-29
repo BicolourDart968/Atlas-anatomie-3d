@@ -173,7 +173,7 @@ Le rapport qui ne tient pas : la veine fémorale, écartée de l'artère fémora
 
 ### Règles strictes pour chaque nerf (décembre 2026)
 
-`outils/nerfs/` donne à chaque nerf périphérique une fiche de règles (origine, fin, voisins, niveau, épaisseur), l'audite des deux côtés et le corrige dans une troisième étape, `data/nerfs.json`. 4847 règles tenues sur 5346 ; liste des échecs dans `outils/nerfs/audit-final.md`.
+`outils/nerfs/` donne à chaque nerf périphérique une fiche de règles (origine, fin, voisins, niveau, épaisseur), l'audite des deux côtés et le corrige dans une troisième étape, `data/nerfs.json`. 5021 règles tenues sur 5354 ; liste des échecs dans `outils/nerfs/audit-final.md`.
 
 - **Redessinés en tubes** (`P3_NERFS` dans `calculs.js`), parce que le maillage d'origine était coupé, froissé ou au mauvais endroit : plexus brachial (racines, troncs, divisions, faisceaux, M du médian), musculo-cutané, radial, thoracique long, vague, sciatique, fémoral, ilio-hypogastrique, pudendal, périnéal, glutéal inférieur, clunéaux inférieurs, maxillaire, ophtalmique, oculomoteur, alvéolaire inférieur, mentonnier, cutané médial de l'avant-bras, rameaux digitaux du fibulaire profond et du plantaire latéral.
 - **Nerf radial en haut du bras** : il passait 2 à 9 mm en dehors du musculo-cutané, dans le coraco-brachial. Il descend maintenant derrière l'artère brachiale, puis devant le grand dorsal, avant de gagner le sillon.
