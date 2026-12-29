@@ -5,6 +5,8 @@
 À relancer après chaque refaire.py d'une région de LIGNES : il repart de ce que refaire.py a écrit, une seule fois (le relancer seul déplace encore un
 peu). Pour chaque tronçon de LIGNES, tranche par tranche, il cherche la ligne la plus proche de l'actuelle qui soit libre, la lisse, garde ses deux
 bouts en place, et déplace les sommets d'autant. Les branches attachées suivent : tout le déplacement au contact du tronc, rien à 16 mm.
+--traces : pose les troncs de TRACES sur leur ligne écrite, seulement eux (peut se relancer sans rien changer). Chaque anneau garde sa taille et se tourne
+avec la ligne ; les branches attachées suivent.
 --fiches : décale aussi, dans regles/, les points de passage de ces vaisseaux et de leurs branches (une fois, après un changement voulu)."""
 import argparse, glob, json, os, re, sys
 from commun import *
@@ -15,6 +17,14 @@ from mesurer import poser, Ligne
 LIGNES = [
     ('Femoral vein', 850, 592, ()), ('Femoral artery', 850, 592, ()), ('Popliteal vein', 592, 400, ('Femoral vein',)),
     ('Deep femoral vein', 815, 612, ()), ('Deep femoral artery', 825, 640, ()), ('Superior epigastric artery', 1160, 1000, ()),
+]
+# tronc, ligne (mm, x > 0 des deux côtés) de bas en haut : le premier point rejoint le trajet déjà refait, le dernier est le bout du tronc
+TRACES = [
+    # sous la peau et devant le fascia lata, dans l'axe de l'orifice saphène : plus en dedans, la peau est trop près
+    ('Great saphenous vein', [
+        (35.8, 630, 0), (36, 654, 27.4), (36.3, 670, 30.4), (37.5, 700, 36.4), (40, 724, 41.4), (42.5, 748, 45.5),
+        (44, 772, 49.4), (44.8, 790, 52.1), (44.7, 804, 53.8), (44.2, 813, 55.4), (43.8, 819, 57), (43.6, 825, 58.8),
+        (43.7, 830, 59.9), (43.9, 836, 59.6), (44, 843, 55.5), (44, 850, 49.2), (44, 855, 43.7)]),
 ]
 PAS, PORTEE = 6, 12  # mm entre deux tranches ; plus grand déplacement
 g_ = np.arange(-PORTEE, PORTEE + .1, 1.0); O = np.array([(a, b) for a in g_ for b in g_ if a * a + b * b <= PORTEE ** 2 + 1]); ICI_ = (O == 0).all(1)
@@ -63,6 +73,44 @@ def attaches_a(G, n, C, r):
         if len(B) and (T.query(B)[0] < r + 1.5).any(): out.append(j)
     return out
 
+def tourner(A, P, N):
+    """anneaux A de centres P posés sur les centres N : même taille, tournés avec la ligne"""
+    tg = lambda X: (lambda g: g / np.maximum(np.linalg.norm(g, axis=1), 1e-9)[:, None])(np.gradient(X, axis=0)); a0, a1 = tg(P), tg(N); B = A.copy()
+    for m in range(len(P)):
+        x = np.cross(a0[m], a1[m]); K = np.array([[0, -x[2], x[1]], [x[2], 0, -x[0]], [-x[1], x[0], 0]]); B[m] = (A[m] - P[m]) @ (np.eye(3) + K + K @ K / (1 + a0[m] @ a1[m])).T + N[m]
+    return B
+
+def raccorder(G, i, C, D, r, long=13):
+    """bouts de la branche i qui entraient dans le tronc (centres C, rayon r) : ramenés dans son axe après son déplacement D ; le reste suit
+    sur `long` mm, moins vite en profondeur (dessous, il y a le muscle)"""
+    k, w, f, T, cc = G.tubes(i); V = G.m[i][1][k].copy() * 1e3; c, d = dense(C), dense(D); neuf = cKDTree(c + d); vieux = cKDTree(c); fait = 0
+    for t in T:
+        if not t: continue
+        for e in (0, -1):
+            A = V[t['R']]; P = A.mean(1); q, j = vieux.query(P[e])
+            if q > r + 3 or np.linalg.norm(d[j]) < 1: continue
+            but = c[j] + d[j]; u = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; u = u if e == 0 else u[-1] - u; z = np.clip(1 - u / min(long, u.max()), 0, 1); z = (z * z * (3 - 2 * z))[:, None]
+            N = P + np.hstack([z, z, z ** 3]) * (but - P[e]); B = tourner(A, P, N); V[t['R']] = B
+            for p in t['poles']:
+                if np.linalg.norm(V[p] - P[e]) < np.linalg.norm(V[p] - P[-1 - e]): V[p] = B[e].mean(0)
+            fait += 1
+    if fait: G.poser(i, V[w] / 1e3)
+    return fait
+
+def tracer(G, i, L, s):
+    """pose le haut du tronc i sur la ligne L ; rend les centres d'avant et leur déplacement (mm)"""
+    from scipy.interpolate import PchipInterpolator
+    k, w, f, T, cc = G.tubes(i); V = G.m[i][1][k].copy() * 1e3; t = max((t for t in T if t), key=lambda t: len(t['R'])); A = V[t['R']]; C = A.mean(1); L = np.array(L, float) * [s, 1, 1]; haut = 0 if C[0, 1] > C[-1, 1] else -1
+    I = np.arange(len(C)) if haut else np.arange(len(C))[::-1]; I = I[I.tolist().index(next(j for j in I if C[j:, 1].min() >= L[0, 1] - 1e-6 or C[j, 1] >= L[0, 1])):]  # du bas de la ligne au bout
+    P = C[I]; L = np.vstack([P[0], L[1:-1], P[-1]]); h = lambda Z: np.r_[0, np.cumsum(np.linalg.norm(np.diff(Z, axis=0), axis=1))]
+    if len(P) < 8: raise SystemExit(i + ' : tronçon trop court')
+    av = C[I[0] - (1 if haut else -1) * np.arange(1, 9)][::-1]; Z = np.vstack([av, L]); u = h(Z); q = PchipInterpolator(u, Z); d = np.linspace(u[8], u[-1], 2000); Q = q(d)
+    from scipy.ndimage import gaussian_filter1d
+    B = np.vstack([q(np.linspace(0, u[8], 200))[:-1], Q]); pas = h(B)[-1] / 3000; x = np.linspace(0, h(B)[-1], 3001); B = np.stack([np.interp(x, h(B), B[:, j]) for j in range(3)], 1); D = gaussian_filter1d(B, 4 / pas, axis=0, mode='nearest')
+    b = np.clip(np.minimum((x - x[np.linalg.norm(B - P[0], axis=1).argmin()]) / 12, (x[-1] - x) / 6), 0, 1)[:, None]; B = B * (1 - b) + D * b; j0 = np.linalg.norm(B - P[0], axis=1).argmin(); B = B[j0:]; v = h(B); a = h(P); N = np.stack([np.interp(a / a[-1] * v[-1], v, B[:, j]) for j in range(3)], 1)
+    V[np.asarray(t['R'])[I]] = tourner(A[I], P, N)
+    G.poser(i, V[w] / 1e3); return P, N - P
+
 NUM = r'(-?\d+(?:\.\d+)?)'; TRI = re.compile(r'\[\s*' + NUM + r',\s*' + NUM + r',\s*' + NUM + r'\s*\]')
 def fiches(faits):
     for f in sorted(glob.glob(os.path.join(ICI, 'regles', '*.json'))):
@@ -78,11 +126,16 @@ def fiches(faits):
         if neuf != t: json.loads(neuf); open(f, 'w', encoding='utf8', newline='').write(neuf); print('fiche décalée :', os.path.basename(f))
 
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('dossier'); a.add_argument('--sec', action='store_true'); a.add_argument('--fiches', action='store_true'); o = a.parse_args(); tour('calcul'); sys.stdout.reconfigure(encoding='utf8')
+    a = argparse.ArgumentParser(); a.add_argument('dossier'); a.add_argument('--sec', action='store_true'); a.add_argument('--fiches', action='store_true'); a.add_argument('--traces', action='store_true'); o = a.parse_args(); tour('calcul'); sys.stdout.reconfigure(encoding='utf8')
     G = GeoV(o.dossier); poser(G); Z = {}; faits = []; touche = set()
     for f in glob.glob(RF.DEP + '/*.npz'):
         with np.load(f) as z: Z[f] = {k: z[k] for k in z.files}
-    for n, y0, y1, sauf in LIGNES:
+    for n, L in TRACES if o.traces else ():
+        for c in 'lr':
+            i = n + '.' + c; r = float(np.median(max(axes(G, i), key=lambda q: len(q[0]))[1])); C, D = tracer(G, i, L, 1 if c == 'l' else -1); touche.add(i)
+            suite = [j for j in G.vaisseaux() if j != i and G.vrai[j] == G.vrai[i] and max(np.median(q) for _, q in axes(G, j)) < .8 * r and raccorder(G, j, C, D, r)]; touche |= set(suite)
+            print('%s : %.1f mm au plus ; suivent %s' % (i, np.linalg.norm(D, axis=1).max(), suite))
+    for n, y0, y1, sauf in () if o.traces else LIGNES:
         for c in 'lr':
             i = n + '.' + c; C, D, r, avant, apres = chercher(G, i, y0, y1, {s + '.' + c for s in sauf}); suite = attaches_a(G, i, C, r.max())
             print('%s : gêne %.0f, puis %.0f ; %.1f mm au plus ; suivent %d' % (i, avant, apres, np.linalg.norm(D, axis=1).max(), len(suite)))
