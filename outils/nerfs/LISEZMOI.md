@@ -81,3 +81,11 @@ origine ; `{"dela": repère, "vers": "inf"}` au-delà d'un repère.
 3. Tout le trajet est décrit, d'un repère au suivant : origine, chaque passage obligé (canal, arcade, sillon), chaque croisement, fin.
 4. Ne jamais desserrer un seuil pour faire passer un nerf. Un écart qui vient du modèle se déclare dans `limites`.
 5. Une règle juste ne garantit pas une forme juste : regarder chaque nerf corrigé, de face et de profil.
+
+## Retoucher sans tout refaire : `retoucher.py`
+
+`python outils/nerfs/retoucher.py DOSSIER [--nerf "A;B"] [--cote lr] [--max 9] [--essai]`, DOSSIER étant une extraction `?avant-nerfs`.
+`corriger.py` repart du modèle brut ; `retoucher.py` part du tracé actuel et n'écarte un nerf que de ce qu'il touche encore. Une retouche n'est
+gardée que si elle gagne sans faire perdre une règle au nerf ni à ses voisins, et sans le plier de plus de 8° nulle part (sinon il ondule entre les
+obstacles). Elle écrit `data/nerfs.json` et les tubes `P3_NERFS` de `calculs.js`. Environ 15 minutes pour tous les nerfs ; les résultats sont gardés
+dans `DOSSIER/retouches`. Regarder ensuite les nerfs déplacés : l'audit ne voit pas tout.
