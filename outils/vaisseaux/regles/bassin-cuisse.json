@@ -307,7 +307,7 @@
   ]
 },
 "Inferior gluteal artery": {
-  "origine": [{"a": "Anterior division of internal iliac artery", "src": "S p.521"}],
+  "origine": [{"a": "Anterior division of internal iliac artery", "src": "S p.521", "pres": {"xyz": [32.2, 928.5, -16]}}],
   "fin": [{"a": ["Gluteus maximus muscle", "Inferior gemellus muscle", "Superior gemellus muscle", "Obturator internus"], "d": 6, "src": "A Gray"}],
   "libres": 3,
   "pli": 80,
@@ -369,7 +369,7 @@
   ]
 },
 "Internal pudendal artery": {
-  "origine": [{"a": "Anterior division of internal iliac artery", "src": "S p.521"}],
+  "origine": [{"a": "Anterior division of internal iliac artery", "src": "S p.521", "pres": {"xyz": [32.1, 929, -15.8]}}],
   "fin": [{"a": "Dorsal artery of penis", "src": "S p.521"}],
   "calibre": [3.8, 2.8, 2.2, 1.6],
   "regles": [
