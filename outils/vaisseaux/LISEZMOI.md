@@ -13,7 +13,8 @@ python outils/vaisseaux/mesurer.py DOSSIER --region thorax --cote lr [--vaisseau
 python outils/vaisseaux/mesurer.py DOSSIER --formes --vaisseau "Azygos vein"      # sans fiche : seulement les défauts de forme et de contact
 python outils/vaisseaux/refaire.py DOSSIER thorax [--vaisseau "Azygos vein;Hemi-azygos vein"]   # écrit deplacements/thorax.npz
 python outils/vaisseaux/image.py DOSSIER x.png --montre "Azygos vein;Thoracic aorta;skeletal" --vif "Azygos vein" --vues av,g --avant
-# à la fin, une seule fois :
+# à la fin, une seule fois, les huit régions recalculées dans cet ordre (deux tours pour les quatre premières) :
+#   thorax abdomen bassin-cuisse jambe-pied cerveau tete-cou ms-haut ms-bas thorax abdomen bassin-cuisse jambe-pied
 node outils/hors-os/extraire.mjs DOSSIER_FLUIDE "?avant-vaisseaux" fluide (mêmes couches)
 python outils/vaisseaux/refaire.py DOSSIER --assembler DOSSIER_FLUIDE             # data/vaisseaux-detaille.json et -fluide.json
 node outils/precalcul.mjs && node outils/versions.mjs
