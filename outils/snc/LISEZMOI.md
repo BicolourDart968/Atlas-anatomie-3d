@@ -1,6 +1,25 @@
 # Système nerveux central : règles, audit, reconstruction
 
-`generer.py` écrit les structures reconstruites, `voisins.py` mesure les voisines. Ce qui suit concerne les règles et l'audit.
+## Reconstruire
+
+`generer.py` écrit les structures reconstruites (une région par fichier de `regions/`, outils communs dans `formes.py`), `voisins.py` mesure les
+voisines, `coupe.py` dessine des coupes.
+
+```
+ORIGINE=1 node outils/hors-os/extraire.mjs DOSSIER "" detaille nervous,arteries,veins,visceral,skeletal,reference   # le modèle sans nos formes
+python -X utf8 outils/snc/recaler.py DOSSIER      # 3,5 min, une fois : amène les atlas publiés sur ce cerveau (DOSSIER/recalage.npz)
+python -X utf8 outils/snc/generer.py DOSSIER      # data/snc.json, data/snc-vaisseaux.json, fin de data/index.json
+python -X utf8 outils/snc/voisins.py DOSSIER
+node outils/modeles.mjs && node outils/precalcul.mjs
+```
+
+Sources à placer soi-même dans `DOSSIER/sources` (CC BY 4.0, liens et tailles dans `SOURCES-3D.md`) : `allen/annotation_full.nii.gz` et
+`neudorfer/labels_0.25.nii.gz`. Elles servent à `regions/profonds.py` : ventricules, noyaux gris, thalamus, hypothalamus, subthalamus.
+
+Une structure du modèle redessinée est inscrite dans `snc.replaced` de `data/index.json` : `id: [fichier neuf, fichier d'origine]`. L'atlas ignore
+alors son ancien maillage, et `modeles.mjs` ne le garde pas en qualité Fluide. `snc.sources` dit d'où vient la forme ; la fiche l'affiche.
+
+Les sections suivantes concernent les règles et l'audit.
 
 Chaque structure a une fiche dans `regles/<région>.json`, présente ou absente du modèle. Régions : `cortex` (gyri, sillons, insula, limbique
 cortical), `noyaux` (noyaux gris, thalamus, hypothalamus, région sous-thalamique, capsules), `faisceaux` (substance blanche),

@@ -5,7 +5,9 @@ const [,, out, query="", q="detaille", keys="skeletal,muscular,nervous,arteries,
 fs.mkdirSync(out,{recursive:true});
 const ROOT=path.resolve("."); const T={".html":"text/html; charset=utf-8",".js":"text/javascript",".json":"application/json",".css":"text/css"};
 // outils/snc/generer.py coupe en deux le globe pâle du modèle : il lui faut le bloc entier, que l'atlas ne montre plus.
-const modele=(b)=>String(b).replace(/"External segment of (globus pallidus\.[lr]")/g,(m,x)=>'"G'+x.slice(1));
+// ORIGINE=1 : la géométrie du modèle, sans les formes que data/snc.json refait (snc.replaced) ; c'est elle que lisent generer.py et recaler.py.
+const modele=(b)=>{const s=String(b).replace(/"External segment of (globus pallidus\.[lr]")/g,(m,x)=>'"G'+x.slice(1)); if(!process.env.ORIGINE)return s;
+ const d=JSON.parse(s); for(const p of Object.values(d.snc.replaced||{}))p[0]=p[1]; return JSON.stringify(d)};
 const srv=http.createServer((a,r)=>{let p=decodeURIComponent(new URL(a.url,"http://x").pathname); if(p.endsWith("/"))p+="index.html"; fs.readFile(path.join(ROOT,p),(e,b)=>e?r.writeHead(404).end():(p==="/data/index.json"&&(b=modele(b)),r.writeHead(200,{"Content-Type":T[path.extname(p)]||"application/octet-stream"}).end(b)))});
 await new Promise(ok=>srv.listen(0,"127.0.0.1",ok));
 const b=await chromium.launch({args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]});
