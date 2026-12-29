@@ -1,56 +1,55 @@
-# tete-cou : où en est la région (28 décembre 2026)
+# tete-cou : où en est la région (29 décembre 2026)
 
-`regles/tete-cou.json` a une fiche pour chacun des 59 vaisseaux. Un seul calcul de toute la région a été fait avec elles, et **aucune image
-n'a été regardée depuis** (seule la jugulaire interne, seule, l'avait été avant). Coordonnées en mm, côté gauche ; le droit est presque pareil.
+59 vaisseaux à gauche, 57 à droite. Coordonnées en mm, x positif des deux côtés. Les deux côtés ont été calculés et mesurés avec les
+règles de ce dossier, puis regardés (cou, visage, base du cou, bifurcation, tempe et nuque ; gauche et droite, face, profil et arrière).
 
-## Scores mesurés
-- Départ, sans fiche (`--formes`, forme et contacts seulement) : 5 vaisseaux conformes sur 59 à gauche, 4 sur 57 à droite.
-- Premier calcul avec fiches : 11 sur 59 à gauche, 15 sur 57 à droite ; 1724 règles sur 1940. Les deux comptes n'ont pas les mêmes règles.
-- Écarts qui restent : raccord 49, pli 30, muscle 29, cote 29, fin 16, couvert 14, vaisseau 12, os 10, passe 10, sous 8, croise 3.
-- **Quatre fiches changées après ce calcul, donc jamais essayées** : veine thyroïdienne supérieure, artère du canal ptérygoïdien, artère
-  cervicale transverse (`fin` : un des trois muscles suffit) ; et la jugulaire interne en dépend.
+## Scores
 
-## À refaire en premier
-- **Jugulaire interne** : ses propres points sont bons, mais ce calcul l'a déformée : coude de 147° en (22, 1478, 11). Cause : l'outil a
-  attaché à la jugulaire le bout thyroïdien de la veine thyroïdienne supérieure, au lieu de l'autre. La fiche de cette veine fixe maintenant
-  d'abord le bout de la glande. Vérifier que la jugulaire ne fait plus de coude avant tout le reste.
-- **Artère du canal ptérygoïdien** : tirée à y 1557 par une règle fausse (ôtée), avec les branches nasales (jusqu'à 22 mm). Attendue vers y 1571-1576.
+| | sans correction | fiches de départ | maintenant |
+|---|---|---|---|
+| gauche, vaisseaux conformes | 0 / 59 | 16 / 59 | 25 / 59 |
+| gauche, règles tenues | 703 / 1004 | 906 / 1003 | 965 / 1029 |
+| droite, vaisseaux conformes | 0 / 57 | 16 / 57 | 23 / 57 |
+| droite, règles tenues | 666 / 968 | 872 / 967 | 928 / 989 |
 
-## Ce qui tient
-- Carotide externe : passe en dedans du digastrique et du stylo-hyoïdien (elle était en dehors) ; tous ses `passe` tiennent à gauche.
-- Artère cervicale profonde : entre semi-épineux de la tête et du cou (elle montait dans le trapèze) ; reste 2 points, 1,6 mm, en (29, 1454, -39).
-- Tronc thyro-cervical et artère vertébrale naissent de la subclavière (ils partaient de la thoracique interne).
-- Méningée moyenne, infra-orbitaire, palatine, faciale transverse, buccale, labiales supérieures, thyroïdienne supérieure : conformes des deux côtés.
-- Bifurcation carotidienne du modèle à y 1486, soit C5 (accepté par S p.275 ; C3-C4 chez d'autres). Laissée en place.
+Écarts restants : 64 à gauche, dont 21 expliqués par une `limite` ; 61 à droite, dont 22. Le nombre de règles a changé (points ajoutés).
 
-## Défauts restants
-- Thyroïdienne inférieure : à 1,5 mm de la glande, coude 54° en (29, 1457, -2) ; à droite elle ne passe pas derrière la carotide (3 `passe` à 6-11 mm),
-  la carotide commune droite étant plus en avant : lui donner ses propres points (`seul: "r"`).
-- Cervicale ascendante : scalène antérieur 1,4 mm en (26, 1471, -5) et (26, 1485, -6), nerf phrénique en (27, 1503, -5).
-- Cervicale transverse : dans le scalène antérieur (2,4 mm) en (43, 1434, 6) ; coude 79° en (51, 1464, -2).
-- Artère et veine faciales : platysma 1,9 mm sous la mandibule, vers (37, 1513, 49) et (38, 1513, 46) ; coude vrai en (34, 1508, 41).
-- Submentale, artère : coude 92° en (17, 1498, 59) ; veine : 15 points sur 20 dans le platysma (1,7 mm).
-- Veines labiales inférieures : mandibule 2,2 mm vers (26, 1509, 56) et (11, 1499, 68).
-- Pharyngienne ascendante : coude 88° en (28, 1548, 22), stylo-pharyngien en (25, 1532, 14).
-- Occipitale : naît trop haut, (43, 1553, 4), au lieu du bord inférieur du digastrique ; sterno-cléido-mastoïdien 1,4 mm vers (54, 1570, -36).
-- Temporale superficielle : coude 72° en (66, 1641, 17) ; ses petits rameaux suivent mal (raccords à 1-2 mm).
-- Maxillaire : un morceau détaché, coude 85° en (30, 1571, 42), rameaux dentaires mal raccordés (26 à 28, 1549 à 1560, 48 à 56).
-- Branches nasales latérales : coude de 150° en (6, 1584, 72), à découper en deux trajets.
-- Vertébrale : coude 76° en (18, 1553, -27) sur l'atlas, vrai coude ; seule la sinuosité dépasse. Veine vertébrale dans la jugulaire en (27, 1411, 17).
-- Jugulaire antérieure : coude 60° en (8, 1425, 25). Linguale, veine : à 3 mm de la langue. Carotides communes, veine vertébrale : règles à compléter (`couvert`).
-- Nerfs du cou (IX, XI, phrénique, grand auriculaire) : contacts notés, trajets provisoires, à ne pas éviter en déformant un vaisseau.
+## Défauts graves corrigés
+- **Jugulaire interne** : plus de repli à la base du crâne, à droite comme à gauche ; le haut finit en (32,6, 1572, -15) sur le sinus pétreux
+  inférieur. Écart à la ligne de `jugulaire.md` (y 1470 à 1540, 36 points par côté) : 0,75 mm au plus à gauche, 0,77 à droite. Le fichier reste valable.
+- Bifurcation carotidienne : la commune finit sous l'interne et l'externe, sans bout ouvert. Reste un léger ressaut de calibre (4 contre 3,3).
+- Veine thyroïdienne supérieure : la boucle est ôtée, le vaisseau va droit de la glande à la jugulaire.
+- Artère cervicale transverse : ses deux tronçons et sa branche profonde, qui flottaient, sont raccordés ; elle ne traverse plus le scalène antérieur.
+- Veines faciale, faciale commune, rétromandibulaire, labiales et submentale raccordées ; petit rameau frontal de la temporale raccordé.
 
-## Ce qui a échoué, ce qui marche
-- Corriger la jugulaire par `cote` seul : elle s'enroule autour de la carotide. Marche : obstacles à franchir dans `libre`, un `passe` tous
-  les 6 mm (`d` 2, `poids` 30) et `poids` 0,3 à 0,5 sur `cote` et `sous`.
-- Points de la jugulaire à y 1532-1538 trop en avant : ils tombent dans le digastrique ; (36.2, 1531, -3.4) et (35.5, 1536, -5) l'évitent.
-- `passe` ne vise que le tronc : une petite branche ne se guide pas ainsi, sauf avec `toutes`.
+## Ce qui reste
+- Temporale superficielle : 4 petits rameaux raccordés à 1-1,3 mm près ; veines : bout à 4,6 mm de l'aponévrose épicrânienne, `couvert` 71 %.
+- Occipitale : 4 points dans le sterno-cléido-mastoïdien (1,6 mm), 2 dans le temporal (0,7) ; un petit morceau de sa veine et un de l'angulaire sont détachés.
+- Veines labiales inférieures : elles s'arrêtent 2 mm avant de se rejoindre au menton ; coude de 69° en (15, 1509, 79).
+- Cervicale transverse : coude de 56° en (46, 1438, 7), au croisement du scalène, visible de face.
+- Artère faciale : coude de 42° en (37, 1511, 50), sous la mandibule. Carotide externe : 66 % sous le digastrique (90 demandés).
+- Jugulaire externe : 88 % sur le sterno-cléido-mastoïdien (90 demandés), à gauche ; légère ondulation vers y 1465-1490.
+- Raccords mal ajustés : pharyngienne ascendante (2,2 mm), maxillaire et infra-orbitaire (2,6), nasales, angulaire (1 à 1,5).
+- Contacts courts : vertèbre C4 et veine vertébrale (1,1 mm), cervicale profonde (1,5), veine maxillaire (1,7), temporale profonde (1,4), mandibule (0,2).
+- Artère du canal ptérygoïdien (rameau) : 57 % sur la cloison (70 demandés). Cervicale ascendante droite : 3,1 et 3,2 mm de ses points.
+
+## Écarts mis en `limite` (géométrie du modèle)
+- Platysma collé à la mandibule et épais jusqu'à 10 mm dessous : vaisseaux faciaux, submentaux et labiaux. Il manque devant la jugulaire externe, y 1489-1520.
+- Glande submandibulaire petite et en dedans : l'artère faciale la contourne par l'arrière et le dehors.
+- Occipitale : l'os le plus proche est la partie pétreuse, en dedans d'elle ; elle est bien en dedans du processus mastoïde.
+- Cervicale transverse et thyroïdienne supérieure (veine) : la fenêtre de la règle prend aussi un tronçon qui n'est plus devant le scalène ou la carotide.
+- Boucle de la vertébrale sur l'atlas : vraie. Rameau alvéolaire de la maxillaire et rameau mentonnier : ils partent à angle droit.
+- **Nerfs du cou provisoires** : aucun vaisseau déformé pour eux, contacts avec IX, XI, phrénique et grand auriculaire à lever côté nerf.
+
+## Choix à relire
+- Bifurcation laissée à y 1486 (C5). Règles ajoutées sur la foi de Gray pour `couvert`, `A Gray` sans page lue.
+- Veine vertébrale : longe l'artère jusqu'à y 1540, entre dans le foramen de l'atlas (y 1538-1550), et naît contre les muscles obliques (y 1550-1566).
 
 ## Défauts d'outil
-- `raccord` accuse un tronc d'être plus gros que sa branche : carotide commune (30, 1489, 0) « dans » la carotide externe, rayons 4,0 et 3,3 ;
-  de même carotide externe et temporale, alvéolaire inférieure et mentonnière.
-- `origine` avec `pres` : le bout attaché est le plus proche du tronc dans le modèle, pas de `pres` (cause du coude de la jugulaire).
-- L'artère suprascapulaire (`ms-haut`) part du tronc thyro-cervical, qui a bougé : la recalculer après cette région.
+- `raccord` accuse un tronc plus gros que sa branche : commune et externe, alvéolaire inférieure et mentonnière. Une fiche médiane
+  (« Right common carotid artery ») est aussi mesurée à gauche : `cote` 83 % à gauche, rien à droite.
+- `depart` : `pres` est comparé après le déplacement des tubes précédents ; un petit tube peut en prendre un autre.
+- Le calcul lit `deplacements/cerveau.npz` (carotide interne) : sans ce fichier, la bifurcation paraît cassée. Calculer `cerveau` avant.
 
 ## Noms douteux dans le modèle (à ne pas renommer)
 - « Artery of pterygoid canal » a le trajet de l'artère sphéno-palatine. Une partie de « Ascending pharyngeal artery », née de la faciale en
