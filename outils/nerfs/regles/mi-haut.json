@@ -21,7 +21,7 @@
   "regles": [
     {"t": "cote", "avec": "Iliohypogastric nerve", "k": "inf+med", "d": 15, "ou": {"soi": [0.05, 0.3]}, "src": "S p.318", "txt": "parallèle au nerf ilio-hypogastrique, au-dessous de lui", "poids": 3},
     {"t": "sur", "avec": "Quadratus lumborum muscle", "k": "ant", "d": 25, "ou": {"soi": [0.03, 0.13]}, "src": "A Gray", "txt": "croise la face antérieure du carré des lombes"},
-    {"t": "sous", "avec": "Kidney", "k": "ant", "d": 60, "ou": {"soi": [0.04, 0.16]}, "src": "A Gray", "txt": "descend derrière le rein"},
+    {"t": "sous", "avec": "Kidney", "k": "ant", "d": 60, "ou": {"soi": [0.07, 0.16]}, "src": "A Gray", "txt": "descend derrière le rein"},
     {"t": "entre", "avec": ["Transversus abdominis muscle", "Internal abdominal oblique muscle"], "d": 5, "ou": {"soi": [0.26, 0.6]}, "src": "R p.12", "txt": "chemine entre le transverse et l'oblique interne, le long de la crête iliaque"},
     {"t": "cote", "avec": "Hip bone", "k": "sup+ant", "d": 12, "ou": {"soi": [0.36, 0.58]}, "src": "A Gray", "txt": "au bord supérieur de la crête iliaque"},
     {"t": "passe", "par": {"bord": ["Inguinal ligament", "lat"]}, "d": 25, "k": "med", "src": "A Gray", "txt": "passe en dedans de l'épine iliaque antéro-supérieure"},
