@@ -1,0 +1,920 @@
+{
+ "_lisezmoi": "Avant-bras et main. Sources : « fiche » = data/fiches/muscular.json et data/facts.json ; « R » = dossier de TP de Renard, chapitres coude, avant-bras, poignet et main ; « Gray, de mémoire » = anatomie classique, non relue. Avant-bras en supination, paume en avant, doigts un peu fléchis. Directions en nombres : [0.09, 0.32, 0.94] = normale de la paume ; [0.1, 0.5, 0.85] = face palmaire des phalanges ; [0.67, 0.57, 0.47] = côté radial du pouce ; [-0.64, 0.11, 0.76] = face palmaire du pouce, toutes mesurées sur les os.",
+ "Superficial head of pronator teres": {
+  "nom": "Chef superficiel du rond pronateur",
+  "origine": [
+   {"a": "Humerus", "zone": [["pres", "Medial epicondyle of humerus", 16]], "src": "fiche", "txt": "épicondyle médial (tendon commun des fléchisseurs) et crête supra-condylaire médiale juste au-dessus"}
+  ],
+  "fin": [
+   {"a": "Radius", "zone": [["f", 0.35, 0.6], ["face", "lat", 75]], "src": "fiche", "txt": "milieu de la face latérale du radius"}
+  ],
+  "volume": [8, 50],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "sur", "avec": "Deep head of pronator teres", "k": "ant", "ou": ["Radius", -0.1, 0.35], "src": "fiche", "txt": "superficiel au chef profond ; le nerf médian passe entre les deux, avant leur tendon commun"},
+   {"t": "cote", "avec": "Flexor carpi radialis", "k": "lat", "ou": ["Ulna", 0.05, 0.4], "src": "fiche", "txt": "en dehors du fléchisseur radial du carpe : c'est le plus latéral des muscles épicondyliens médiaux"},
+   {"t": "sous", "avec": "Brachioradialis muscle", "k": "ant+lat", "src": "Gray, de mémoire", "txt": "sa terminaison s'engage sous le brachio-radial, bord latéral de la fosse cubitale"},
+   {"t": "sur", "avec": "Humero-ulnar head of flexor digitorum superficialis", "k": "ant", "src": "R", "txt": "en avant du fléchisseur superficiel des doigts, qui est au deuxième plan"},
+   {"t": "cote", "avec": "Brachioradialis muscle", "k": "med", "ou": ["Ulna", 0.02, 0.25], "src": "fiche", "txt": "borde la fosse cubitale en dedans, le brachio-radial la borde en dehors"}
+  ],
+  "fige": "sain avant correction : aucun défaut à corriger, garde sa forme",
+  "fusion": [{"avec": "Deep head of pronator teres", "ou": ["Radius", 0.35, 0.8]}],
+  "fusion_src": "deux chefs d'un même muscle : un tendon commun sur le radius"
+ },
+ "Deep head of pronator teres": {
+  "nom": "Chef profond du rond pronateur",
+  "origine": [
+   {"a": "Ulna", "zone": [["pres", "Coronoid process of ulna", 20]], "src": "fiche", "txt": "processus coronoïde de l'ulna, bord médial"}
+  ],
+  "fin": [
+   {"a": "Radius", "zone": [["f", 0.35, 0.6], ["face", "lat", 75]], "src": "fiche", "txt": "milieu de la face latérale du radius, avec le chef superficiel"}
+  ],
+  "volume": [1, 6],
+  "volume_src": "de mémoire : petit chef, un quart au plus d'un muscle de 20 à 25 cm³",
+  "regles": [
+   {"t": "sous", "avec": "Superficial head of pronator teres", "k": "ant", "ou": ["Radius", -0.1, 0.35], "src": "fiche", "txt": "en arrière du chef superficiel, avant leur tendon commun"},
+   {"t": "sur", "avec": "Supinator", "k": "ant", "ou": ["Radius", 0.15, 0.45], "src": "Gray, de mémoire", "txt": "son tendon contourne le radius devant et sous le supinateur"},
+   {"t": "sur", "avec": "Flexor digitorum profundus", "k": "ant", "src": "R", "txt": "en avant du fléchisseur profond des doigts, muscle du troisième plan"}
+  ],
+  "corrige": {"ordres": [{"t": "pousse", "ou": ["Ulna", -0.1, 0.135], "mm": [-0.8, 0, -0.8]}]},
+  "fusion": [{"avec": "Superficial head of pronator teres", "ou": ["Radius", 0.35, 0.8]}],
+  "fusion_src": "deux chefs d'un même muscle : un tendon commun sur le radius"
+ },
+ "Flexor carpi radialis": {
+  "nom": {"fr": "Fléchisseur radial du carpe", "la": "Flexor carpi radialis"},
+  "origine": [
+   {"a": "Humerus", "zone": [["pres", "Medial epicondyle of humerus", 16]], "src": "fiche", "txt": "épicondyle médial (tendon commun des fléchisseurs)"}
+  ],
+  "fin": [
+   {"a": "Second metacarpal bone", "zone": [["f", 0, 0.2], ["face", [0.09, 0.32, 0.94], 80]], "src": "fiche", "txt": "face palmaire de la base du 2e métacarpien"},
+   {"a": "Third metacarpal bone", "zone": [["f", 0, 0.2], ["face", [0.09, 0.32, 0.94], 80]], "src": "facts.json", "txt": "languette pour la face palmaire de la base du 3e métacarpien", "limite": "languette non modélisée : le tendon ne finit que sur le 2e métacarpien, à 5,8 mm du 3e"}
+  ],
+  "volume": [10, 60],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "cote", "avec": "Superficial head of pronator teres", "k": "med", "ou": ["Ulna", 0.05, 0.4], "src": "fiche", "txt": "en dedans du rond pronateur"},
+   {"t": "cote", "avec": "Palmaris longus muscle", "k": "lat", "ou": ["Ulna", 0.2, 0.85], "src": "fiche", "txt": "en dehors du long palmaire"},
+   {"t": "cote", "avec": "Brachioradialis muscle", "k": "med", "ou": ["Ulna", 0.1, 0.95], "src": "R", "txt": "en dedans du brachio-radial ; l'artère radiale descend entre les deux"},
+   {"t": "sur", "avec": "Humero-ulnar head of flexor digitorum superficialis", "k": "ant", "src": "R", "txt": "au premier plan, devant le fléchisseur superficiel des doigts"},
+   {"t": "sur", "avec": "Flexor pollicis longus", "k": "ant", "ou": ["Radius", 0.4, 1], "src": "Gray, de mémoire", "txt": "au poignet, son tendon est devant le long fléchisseur du pouce"},
+   {"t": "sous", "avec": "Flexor retinaculum of wrist", "k": "ant", "src": "fiche", "txt": "son tendon traverse le rétinaculum des fléchisseurs dans une loge propre"},
+   {"t": "passe", "par": {"os": "Trapezium bone", "zone": [["face", "ant+med", 75]]}, "d": 3, "src": "Gray, de mémoire", "txt": "passe dans la gouttière du trapèze, en dedans de son tubercule"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "fige": "seul défaut : la languette vers le 3e métacarpien n'est pas modélisée (à 5,8 mm), une déformation ne la crée pas ; le reste tient et garde sa forme"
+ },
+ "Palmaris longus muscle": {
+  "nom": "Muscle long palmaire",
+  "origine": [
+   {"a": "Humerus", "zone": [["pres", "Medial epicondyle of humerus", 16]], "src": "fiche", "txt": "épicondyle médial (tendon commun des fléchisseurs)"}
+  ],
+  "fin": [
+   {"a": "Palmar aponeurosis", "src": "fiche", "txt": "sommet de l'aponévrose palmaire moyenne, qu'il tend"},
+   {"a": "Flexor retinaculum of wrist", "zone": [["face", "ant", 60]], "src": "fiche", "txt": "face superficielle du rétinaculum des fléchisseurs"}
+  ],
+  "volume": [2, 20],
+  "volume_src": "de mémoire : ventre grêle à long tendon",
+  "regles": [
+   {"t": "cote", "avec": "Flexor carpi radialis", "k": "med", "ou": ["Ulna", 0.2, 0.85], "src": "fiche", "txt": "en dedans du fléchisseur radial du carpe"},
+   {"t": "cote", "avec": "Humeral head of flexor carpi ulnaris", "k": "lat+ant", "ou": ["Ulna", 0.2, 0.85], "src": "fiche", "txt": "en dehors du fléchisseur ulnaire du carpe"},
+   {"t": "sur", "avec": "Humero-ulnar head of flexor digitorum superficialis", "k": "ant", "ou": ["Radius", 0, 1], "src": "R", "txt": "au premier plan, devant le fléchisseur superficiel des doigts"},
+   {"t": "sur", "avec": "Flexor retinaculum of wrist", "k": "ant", "src": "fiche", "txt": "son tendon passe en avant du rétinaculum des fléchisseurs", "limite": "le rétinaculum du modèle est trop haut de 1 à 2 cm : la gaine des nerfs voisins est réglée sur sa place, à descendre avec eux après la réunion des branches"},
+   {"t": "etendue", "sur": "Third metacarpal bone", "fin": [-0.6, 0.2], "src": "fiche ; borne : Gray, de mémoire", "txt": "son tendon s'arrête à la base de la paume, au bord distal du rétinaculum : la suite est l'aponévrose", "limite": "la pièce contient un éventail palmaire, en double de l'aponévrose"}
+  ],
+  "fige": "déplacé sans gain : son défaut (passer derrière le rétinaculum) vient de la place du rétinaculum, trop haut : à descendre avec les nerfs voisins après la réunion des branches",
+  "limites": {"volume": "la pièce contient un éventail palmaire, en double de l'aponévrose"}
+ },
+ "Humeral head of flexor carpi ulnaris": {
+  "nom": {"fr": "Chef huméral du fléchisseur ulnaire du carpe", "la": "Caput humerale flexoris carpi ulnaris"},
+  "origine": [
+   {"a": "Humerus", "zone": [["pres", "Medial epicondyle of humerus", 16]], "src": "fiche", "txt": "épicondyle médial (tendon commun des fléchisseurs)"}
+  ],
+  "fin": [
+   {"a": "Pisiform bone", "src": "fiche", "txt": "os pisiforme"},
+   {"a": "Hamate bone", "zone": [["pres", "Hook of hamate bone", 8]], "src": "fiche", "txt": "crochet de l'os crochu, par le ligament piso-hamatum", "d": 2},
+   {"a": "Fifth metacarpal bone", "zone": [["f", 0, 0.2]], "src": "fiche", "txt": "base du 5e métacarpien, par le ligament piso-métacarpien", "d": 2}
+  ],
+  "volume": [8, 60],
+  "volume_src": "de mémoire : les deux chefs ensemble 25 à 60 cm³",
+  "regles": [
+   {"t": "cote", "avec": "Palmaris longus muscle", "k": "med+post", "ou": ["Ulna", 0.2, 0.85], "src": "fiche", "txt": "le plus médial du plan superficiel, en dedans du long palmaire"},
+   {"t": "cote", "avec": "Flexor carpi radialis", "k": "med", "ou": ["Ulna", 0.2, 0.85], "src": "fiche", "txt": "en dedans du fléchisseur radial du carpe"},
+   {"t": "sur", "avec": "Flexor digitorum profundus", "k": "ant+med", "ou": ["Ulna", 0.2, 0.85], "src": "fiche", "txt": "recouvre en dedans le fléchisseur profond des doigts"},
+   {"t": "cote", "avec": "Humero-ulnar head of flexor digitorum superficialis", "k": "med", "ou": ["Ulna", 0.2, 0.85], "src": "Gray, de mémoire", "txt": "en dedans du fléchisseur superficiel des doigts"},
+   {"t": "cote", "avec": "Ulnar head of flexor carpi ulnaris", "k": "ant", "ou": ["Ulna", 0.02, 0.3], "src": "fiche", "txt": "en avant du chef ulnaire ; le nerf ulnaire passe entre les deux au coude"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "fige": "sain avant correction : aucun défaut à corriger, garde sa forme",
+  "fusion": [{"avec": "Ulnar head of flexor carpi ulnaris", "ou": ["Ulna", 0.6, 1.3]}],
+  "fusion_src": "deux chefs d'un même muscle : un seul tendon au tiers distal"
+ },
+ "Ulnar head of flexor carpi ulnaris": {
+  "nom": {"fr": "Chef ulnaire du fléchisseur ulnaire du carpe", "la": "Caput ulnare flexoris carpi ulnaris"},
+  "origine": [
+   {"a": "Ulna", "zone": [["f", 0, 0.12], ["face", "med", 80]], "src": "fiche", "txt": "bord médial de l'olécrâne"},
+   {"a": "Ulna", "zone": [["f", 0.25, 0.6], ["face", "post+med", 60]], "src": "fiche", "txt": "deux tiers proximaux du bord postérieur de l'ulna, par une aponévrose"}
+  ],
+  "fin": [
+   {"a": "Humeral head of flexor carpi ulnaris", "zone": [["Ulna", 0.6, 1.02]], "src": "fiche", "txt": "rejoint le tendon du chef huméral, qui finit sur le pisiforme"}
+  ],
+  "volume": [6, 50],
+  "volume_src": "de mémoire : les deux chefs ensemble 25 à 60 cm³",
+  "regles": [
+   {"t": "sur", "avec": "Flexor digitorum profundus", "k": "med", "src": "fiche", "txt": "recouvre le bord médial du fléchisseur profond des doigts"},
+   {"t": "cote", "avec": "Humeral head of flexor carpi ulnaris", "k": "post", "ou": ["Ulna", 0.02, 0.3], "src": "fiche", "txt": "en arrière du chef huméral"},
+   {"t": "cote", "avec": "Anconeus muscle", "k": "med", "ou": ["Ulna", 0.02, 0.3], "src": "Gray, de mémoire", "txt": "en dedans du bord postérieur de l'ulna, l'anconé est en dehors"},
+   {"t": "cote", "avec": "Ulnar head of extensor carpi ulnaris", "k": "med", "ou": ["Ulna", 0.35, 0.8], "src": "R", "txt": "séparé de l'extenseur ulnaire du carpe par le bord postérieur de l'ulna"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "corrige": {"lisse": 5, "ordres": [{"t": "pousse", "ou": ["Ulna", -0.1, 0.09], "mm": [0, 0, 0], "poids": 6}, {"t": "pousse", "ou": ["Ulna", 0.16, 0.22], "mm": [-4, 0, 0]}]},
+  "fusion": [{"avec": "Humeral head of flexor carpi ulnaris", "ou": ["Ulna", 0.6, 1.3]}],
+  "fusion_src": "deux chefs d'un même muscle : un seul tendon au tiers distal",
+  "limites": {"os": "la pointe postérieure de l'origine reste enfoncée de 4 mm dans l'olécrâne (6 mm sur 10 % de la surface avant correction) : la sortir laissait deux cornes en l'air"}
+ },
+ "Humero-ulnar head of flexor digitorum superficialis": {
+  "nom": {"fr": "Chef huméro-ulnaire du fléchisseur superficiel des doigts", "la": "Caput humeroulnare flexoris digitorum superficialis"},
+  "origine": [
+   {"a": "Humerus", "zone": [["pres", "Medial epicondyle of humerus", 16]], "src": "fiche", "txt": "épicondyle médial"},
+   {"a": "Ulna", "zone": [["pres", "Coronoid process of ulna", 22]], "src": "fiche", "txt": "processus coronoïde, bord médial"}
+  ],
+  "fin": [
+   {"a": "Middle phalanx of second finger of hand", "zone": [["f", 0.1, 0.75], ["face", [0.1, 0.5, 0.85], 100]], "src": "fiche", "txt": "bords de la phalange moyenne de l'index, par deux bandelettes"},
+   {"a": "Middle phalanx of third finger of hand", "zone": [["f", 0.1, 0.75], ["face", [0.1, 0.5, 0.85], 100]], "src": "fiche", "txt": "bords de la phalange moyenne du majeur, par deux bandelettes"},
+   {"a": "Middle phalanx of fourth finger of hand", "zone": [["f", 0.1, 0.75], ["face", [0.1, 0.5, 0.85], 100]], "src": "fiche", "txt": "bords de la phalange moyenne de l'annulaire, par deux bandelettes"},
+   {"a": "Middle phalanx of fifth finger of hand", "zone": [["f", 0.1, 0.75], ["face", [0.1, 0.5, 0.85], 100]], "src": "fiche", "txt": "bords de la phalange moyenne du petit doigt, par deux bandelettes"}
+  ],
+  "volume": [30, 130],
+  "volume_src": "de mémoire : les deux chefs ensemble 50 à 130 cm³",
+  "regles": [
+   {"t": "sur", "avec": "Flexor digitorum profundus", "k": "ant", "ou": {"dela": {"bord": ["Third metacarpal bone", "inf"]}, "vers": "sup"}, "src": "fiche", "txt": "deuxième plan : devant le fléchisseur profond des doigts, de l'avant-bras à la paume"},
+   {"t": "cote", "avec": "Radial head of flexor digitorum superficialis", "k": "med", "ou": ["Ulna", 0.2, 0.6], "src": "fiche", "txt": "en dedans du chef radial, uni à lui par une arcade tendineuse"},
+   {"t": "sous", "avec": "Flexor carpi radialis", "k": "ant", "src": "R", "txt": "en arrière du fléchisseur radial du carpe"},
+   {"t": "sous", "avec": "Palmaris longus muscle", "k": "ant", "ou": ["Radius", 0, 1], "src": "R", "txt": "en arrière du long palmaire et de son tendon"},
+   {"t": "sous", "avec": "Superficial head of pronator teres", "k": "ant", "src": "R", "txt": "en arrière du rond pronateur"},
+   {"t": "sous", "avec": "Flexor retinaculum of wrist", "k": "ant", "ou": ["Capitate bone", 0, 1], "src": "fiche", "txt": "ses tendons traversent le canal carpien, derrière le rétinaculum"},
+   {"t": "cote", "avec": "Trapezium bone", "k": "med", "ou": ["Capitate bone", 0, 1], "src": "R", "txt": "dans le canal, en dedans du trapèze"},
+   {"t": "cote", "avec": "Pisiform bone", "k": "lat", "ou": ["Pisiform bone", 0, 1], "src": "R", "txt": "dans le canal, en dehors du pisiforme"},
+   {"t": "sous", "avec": "Palmar aponeurosis", "k": [0.09, 0.32, 0.94], "src": "R", "txt": "dans la paume, en arrière de l'aponévrose palmaire"},
+   {"t": "sur", "avec": "Proximal phalanx of second finger of hand", "k": [0.1, 0.5, 0.85], "ou": ["Proximal phalanx of second finger of hand", 0.1, 0.9], "src": "fiche", "txt": "son tendon court devant la phalange proximale de l'index, dans la gaine fibreuse"},
+   {"t": "sur", "avec": "Proximal phalanx of third finger of hand", "k": [0.1, 0.5, 0.85], "ou": ["Proximal phalanx of third finger of hand", 0.1, 0.9], "src": "fiche", "txt": "son tendon court devant la phalange proximale du majeur, dans la gaine fibreuse"},
+   {"t": "sur", "avec": "Proximal phalanx of fourth finger of hand", "k": [0.1, 0.5, 0.85], "ou": ["Proximal phalanx of fourth finger of hand", 0.1, 0.9], "src": "fiche", "txt": "son tendon court devant la phalange proximale de l'annulaire, dans la gaine fibreuse"},
+   {"t": "sur", "avec": "Proximal phalanx of fifth finger of hand", "k": [0.1, 0.5, 0.85], "ou": ["Proximal phalanx of fifth finger of hand", 0.1, 0.9], "src": "fiche", "txt": "son tendon court devant la phalange proximale du petit doigt, dans la gaine fibreuse"},
+   {"t": "sous", "avec": "Flexor digitorum profundus", "k": [0.1, 0.5, 0.85], "ou": [{"pres": "Middle phalanx of second finger of hand", "d": 4}, ["Middle phalanx of second finger of hand", 0.1, 1]], "src": "fiche", "txt": "chiasma de l'index : ses deux bandelettes finissent derrière et de part et d'autre du tendon profond qui les perfore", "limite": "la fente du tendon est modelée trop loin, à l'interphalangienne : une déformation ne la déplace pas sans tordre le tendon"},
+   {"t": "sous", "avec": "Flexor digitorum profundus", "k": [0.1, 0.5, 0.85], "ou": [{"pres": "Middle phalanx of third finger of hand", "d": 4}, ["Middle phalanx of third finger of hand", 0.1, 1]], "src": "fiche", "txt": "chiasma du majeur : ses deux bandelettes finissent derrière et de part et d'autre du tendon profond qui les perfore"},
+   {"t": "sous", "avec": "Flexor digitorum profundus", "k": [0.1, 0.5, 0.85], "ou": [{"pres": "Middle phalanx of fourth finger of hand", "d": 4}, ["Middle phalanx of fourth finger of hand", 0.1, 1]], "src": "fiche", "txt": "chiasma de l'annulaire : ses deux bandelettes finissent derrière et de part et d'autre du tendon profond qui les perfore", "limite": "la fente du tendon est modelée trop loin, à l'interphalangienne : une déformation ne la déplace pas sans tordre le tendon"},
+   {"t": "sous", "avec": "Flexor digitorum profundus", "k": [0.1, 0.5, 0.85], "ou": [{"pres": "Middle phalanx of fifth finger of hand", "d": 4}, ["Middle phalanx of fifth finger of hand", 0.1, 1]], "src": "fiche", "txt": "chiasma du petit doigt : ses deux bandelettes finissent derrière et de part et d'autre du tendon profond qui les perfore"},
+   {"t": "sous", "avec": "Flexor digitorum profundus", "k": [0.1, 0.5, 0.85], "ou": [{"pres": "Proximal phalanx of second finger of hand", "d": 6}, ["Proximal phalanx of second finger of hand", 0.75, 1]], "src": "Gray, de mémoire", "txt": "division de l'index en regard de la phalange proximale : à l'interphalangienne le tendon profond est déjà devant", "limite": "la fente du tendon est modelée trop loin, à l'interphalangienne : une déformation ne la déplace pas sans tordre le tendon"},
+   {"t": "sous", "avec": "Flexor digitorum profundus", "k": [0.1, 0.5, 0.85], "ou": [{"pres": "Proximal phalanx of third finger of hand", "d": 6}, ["Proximal phalanx of third finger of hand", 0.75, 1]], "src": "Gray, de mémoire", "txt": "division du majeur en regard de la phalange proximale : à l'interphalangienne le tendon profond est déjà devant", "limite": "la fente du tendon est modelée trop loin, à l'interphalangienne : une déformation ne la déplace pas sans tordre le tendon"},
+   {"t": "sous", "avec": "Flexor digitorum profundus", "k": [0.1, 0.5, 0.85], "ou": [{"pres": "Proximal phalanx of fourth finger of hand", "d": 6}, ["Proximal phalanx of fourth finger of hand", 0.75, 1]], "src": "Gray, de mémoire", "txt": "division de l'annulaire en regard de la phalange proximale : à l'interphalangienne le tendon profond est déjà devant", "limite": "la fente du tendon est modelée trop loin, à l'interphalangienne : une déformation ne la déplace pas sans tordre le tendon"},
+   {"t": "sous", "avec": "Flexor digitorum profundus", "k": [0.1, 0.5, 0.85], "ou": [{"pres": "Proximal phalanx of fifth finger of hand", "d": 6}, ["Proximal phalanx of fifth finger of hand", 0.75, 1]], "src": "Gray, de mémoire", "txt": "division du petit doigt en regard de la phalange proximale : à l'interphalangienne le tendon profond est déjà devant", "limite": "la fente du tendon est modelée trop loin, à l'interphalangienne : une déformation ne la déplace pas sans tordre le tendon"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "fige": "la correction rapprochait ses tendons de ceux du profond et perdait trois rapports ; aucune entrée au-delà du seuil avant"
+ },
+ "Radial head of flexor digitorum superficialis": {
+  "nom": {"fr": "Chef radial du fléchisseur superficiel des doigts", "la": "Caput radiale flexoris digitorum superficialis"},
+  "origine": [
+   {"a": "Radius", "zone": [["f", 0.17, 0.5], ["face", "ant", 80]], "src": "fiche", "txt": "ligne oblique et bord antérieur du radius, sous la tubérosité"}
+  ],
+  "fin": [
+   {"a": "Humero-ulnar head of flexor digitorum superficialis", "zone": [["Radius", 0.4, 1]], "src": "fiche", "txt": "s'unit au chef huméro-ulnaire (tendon du majeur surtout)"}
+  ],
+  "volume": [3, 40],
+  "volume_src": "de mémoire : lame mince, bien plus petite que le chef huméro-ulnaire",
+  "regles": [
+   {"t": "cote", "avec": "Humero-ulnar head of flexor digitorum superficialis", "k": "lat", "ou": ["Ulna", 0.2, 0.6], "src": "fiche", "txt": "en dehors du chef huméro-ulnaire"},
+   {"t": "sur", "avec": "Flexor pollicis longus", "k": "ant", "src": "R", "txt": "devant le long fléchisseur du pouce, né plus bas et plus en arrière"},
+   {"t": "sur", "avec": "Flexor digitorum profundus", "k": "ant", "src": "fiche", "txt": "devant le fléchisseur profond des doigts"},
+   {"t": "sous", "avec": "Flexor carpi radialis", "k": "ant", "src": "R", "txt": "en arrière du fléchisseur radial du carpe"},
+   {"t": "cote", "avec": "Brachioradialis muscle", "k": "med", "ou": ["Radius", 0.2, 0.8], "src": "Gray, de mémoire", "txt": "en dedans du brachio-radial"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "fige": "sain avant correction : aucun défaut à corriger, garde sa forme"
+ },
+ "Flexor digitorum profundus": {
+  "nom": {"fr": "Fléchisseur profond des doigts", "la": "Flexor digitorum profundus"},
+  "origine": [
+   {"a": "Ulna", "zone": [["f", 0.15, 0.75], ["face", "ant+med", 80]], "src": "fiche", "txt": "trois quarts proximaux des faces antérieure et médiale de l'ulna"},
+   {"a": "Interosseous membrane of forearm", "zone": [["face", "ant", 80]], "src": "fiche", "txt": "membrane interosseuse"}
+  ],
+  "fin": [
+   {"a": "Distal phalanx of second finger of hand", "zone": [["f", 0, 0.5], ["face", [0.1, 0.75, 0.6], 85]], "src": "fiche", "txt": "face palmaire de la base de la phalange distale de l'index"},
+   {"a": "Distal phalanx of third finger of hand", "zone": [["f", 0, 0.5], ["face", [0.1, 0.75, 0.6], 85]], "src": "fiche", "txt": "face palmaire de la base de la phalange distale du majeur"},
+   {"a": "Distal phalanx of fourth finger of hand", "zone": [["f", 0, 0.5], ["face", [0.1, 0.75, 0.6], 85]], "src": "fiche", "txt": "face palmaire de la base de la phalange distale de l'annulaire"},
+   {"a": "Distal phalanx of fifth finger of hand", "zone": [["f", 0, 0.5], ["face", [0.1, 0.75, 0.6], 85]], "src": "fiche", "txt": "face palmaire de la base de la phalange distale du petit doigt"}
+  ],
+  "volume": [40, 150],
+  "volume_src": "de mémoire : 60 à 120 cm³ chez l'homme",
+  "regles": [
+   {"t": "sous", "avec": "Humero-ulnar head of flexor digitorum superficialis", "k": "ant", "ou": {"dela": {"bord": ["Third metacarpal bone", "inf"]}, "vers": "sup"}, "src": "fiche", "txt": "troisième plan : recouvert par le fléchisseur superficiel des doigts, de l'avant-bras à la paume"},
+   {"t": "sous", "avec": "Humeral head of flexor carpi ulnaris", "k": "ant+med", "ou": ["Ulna", 0.2, 0.85], "src": "fiche", "txt": "recouvert en dedans par le fléchisseur ulnaire du carpe"},
+   {"t": "cote", "avec": "Flexor pollicis longus", "k": "med", "ou": ["Radius", 0.3, 1.1], "src": "fiche", "txt": "en dedans du long fléchisseur du pouce"},
+   {"t": "sur", "avec": "Pronator quadratus", "k": "ant", "src": "fiche", "txt": "ses tendons passent devant le carré pronateur"},
+   {"t": "sous", "avec": "Flexor retinaculum of wrist", "k": "ant", "ou": ["Capitate bone", 0, 1], "src": "fiche", "txt": "ses tendons traversent le canal carpien, derrière le rétinaculum"},
+   {"t": "sur", "avec": "Capitate bone", "k": "ant", "src": "Gray, de mémoire", "txt": "dans le canal, contre le fond formé par le grand os"},
+   {"t": "cote", "avec": "Pisiform bone", "k": "lat", "ou": ["Pisiform bone", 0, 1], "src": "R", "txt": "dans le canal, en dehors du pisiforme"},
+   {"t": "sur", "avec": "Proximal phalanx of second finger of hand", "k": [0.1, 0.5, 0.85], "ou": ["Proximal phalanx of second finger of hand", 0.1, 0.9], "src": "fiche", "txt": "son tendon court devant la phalange proximale de l'index, dans la gaine fibreuse"},
+   {"t": "sur", "avec": "Proximal phalanx of third finger of hand", "k": [0.1, 0.5, 0.85], "ou": ["Proximal phalanx of third finger of hand", 0.1, 0.9], "src": "fiche", "txt": "son tendon court devant la phalange proximale du majeur, dans la gaine fibreuse"},
+   {"t": "sur", "avec": "Proximal phalanx of fourth finger of hand", "k": [0.1, 0.5, 0.85], "ou": ["Proximal phalanx of fourth finger of hand", 0.1, 0.9], "src": "fiche", "txt": "son tendon court devant la phalange proximale de l'annulaire, dans la gaine fibreuse"},
+   {"t": "sur", "avec": "Proximal phalanx of fifth finger of hand", "k": [0.1, 0.5, 0.85], "ou": ["Proximal phalanx of fifth finger of hand", 0.1, 0.9], "src": "fiche", "txt": "son tendon court devant la phalange proximale du petit doigt, dans la gaine fibreuse"},
+   {"t": "longe", "avec": "Middle phalanx of second finger of hand", "d": 3, "ou": [{"pres": "Middle phalanx of second finger of hand", "d": 8}, ["Middle phalanx of second finger of hand", 0.1, 0.95]], "src": "Gray, de mémoire", "txt": "après le chiasma, appliqué devant la phalange moyenne de l'index, dans la gaine fibreuse"},
+   {"t": "longe", "avec": "Middle phalanx of third finger of hand", "d": 3, "ou": [{"pres": "Middle phalanx of third finger of hand", "d": 8}, ["Middle phalanx of third finger of hand", 0.1, 0.95]], "src": "Gray, de mémoire", "txt": "après le chiasma, appliqué devant la phalange moyenne du majeur, dans la gaine fibreuse"},
+   {"t": "longe", "avec": "Middle phalanx of fourth finger of hand", "d": 3, "ou": [{"pres": "Middle phalanx of fourth finger of hand", "d": 8}, ["Middle phalanx of fourth finger of hand", 0.1, 0.95]], "src": "Gray, de mémoire", "txt": "après le chiasma, appliqué devant la phalange moyenne de l'annulaire, dans la gaine fibreuse", "limite": "le tendon de l'annulaire tend la corde devant l'interphalangienne sur une tranche"},
+   {"t": "longe", "avec": "Middle phalanx of fifth finger of hand", "d": 3, "ou": [{"pres": "Middle phalanx of fifth finger of hand", "d": 8}, ["Middle phalanx of fifth finger of hand", 0.1, 0.95]], "src": "Gray, de mémoire", "txt": "après le chiasma, appliqué devant la phalange moyenne du petit doigt, dans la gaine fibreuse"},
+   {"t": "insere", "a": "Ulna", "zone": [["f", 0.2, 0.7], ["face", "ant+med", 60]], "min": 0.5, "d": 4, "src": "fiche", "txt": "origine large : couvre la face antérieure et médiale de l'ulna"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "fige": "aucune entrée au-delà du seuil avant correction ; ses tendons minces se tordaient pour rien"
+ },
+ "Flexor pollicis longus": {
+  "nom": {"fr": "Muscle long fléchisseur du pouce", "la": "Flexor pollicis longus"},
+  "origine": [
+   {"a": "Radius", "zone": [["f", 0.25, 0.75], ["face", "ant", 80]], "src": "fiche", "txt": "face antérieure du radius, sous la ligne oblique"},
+   {"a": "Interosseous membrane of forearm", "zone": [["face", "ant", 80]], "src": "fiche", "txt": "membrane interosseuse"}
+  ],
+  "fin": [
+   {"a": "Distal phalanx of first finger of hand", "zone": [["f", 0, 0.45], ["face", [-0.64, 0.11, 0.76], 85]], "src": "fiche", "txt": "face palmaire de la base de la phalange distale du pouce"}
+  ],
+  "volume": [8, 30],
+  "volume_src": "de mémoire : 10 à 20 cm³ : muscle semi-penné charnu jusqu'au poignet",
+  "regles": [
+   {"t": "sous", "avec": "Radial head of flexor digitorum superficialis", "k": "ant", "src": "R", "txt": "troisième plan : en arrière du chef radial du fléchisseur superficiel"},
+   {"t": "cote", "avec": "Flexor digitorum profundus", "k": "lat", "ou": ["Radius", 0.3, 1.1], "src": "fiche", "txt": "en dehors du fléchisseur profond des doigts"},
+   {"t": "sur", "avec": "Pronator quadratus", "k": "ant", "src": "R", "txt": "devant le carré pronateur"},
+   {"t": "sous", "avec": "Flexor retinaculum of wrist", "k": "ant", "ou": ["Capitate bone", 0, 1], "src": "fiche", "txt": "son tendon traverse le canal carpien"},
+   {"t": "cote", "avec": "Humero-ulnar head of flexor digitorum superficialis", "k": "lat", "ou": ["Capitate bone", 0, 1], "src": "fiche", "txt": "le plus latéral des tendons fléchisseurs du canal"},
+   {"t": "sous", "avec": "Superficial head of flexor pollicis brevis", "k": "ant", "src": "fiche", "txt": "passe entre les deux chefs du court fléchisseur du pouce : derrière le superficiel"},
+   {"t": "sur", "avec": "Opponens pollicis muscle", "k": "ant", "src": "fiche", "txt": "… et devant le profond", "limite": "le tendon du modèle passe derrière les deux chefs : l'échange perce et plisse le chef profond"},
+   {"t": "sur", "avec": "Proximal phalanx of first finger of hand", "k": [-0.64, 0.11, 0.76], "ou": ["Proximal phalanx of first finger of hand", 0.1, 0.9], "src": "Gray, de mémoire", "txt": "court devant la phalange proximale du pouce"},
+   {"t": "cote", "avec": "Oblique head of adductor pollicis", "k": [0.34, 0.74, 0.58], "ou": ["First metacarpal bone", 0.3, 1], "axe": [0.63, -0.64, 0.44], "src": "Gray, de mémoire", "txt": "du côté radial de l'adducteur du pouce"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "fige": "aucune entrée au-delà du seuil avant ; essai de passage entre les deux chefs du court fléchisseur du pouce : le tendon perçait le chef profond et le plissait",
+  "limites": {"volume": "ventre du modèle trop maigre : le gonfler inventerait une forme"}
+ },
+ "Pronator quadratus": {
+  "nom": "Carré pronateur",
+  "origine": [
+   {"a": "Ulna", "zone": [["f", 0.72, 0.97], ["face", "ant", 80]], "src": "fiche", "txt": "quart distal de la face antérieure de l'ulna"}
+  ],
+  "fin": [
+   {"a": "Radius", "zone": [["f", 0.72, 0.97], ["face", "ant", 80]], "src": "fiche", "txt": "quart distal de la face antérieure du radius"}
+  ],
+  "volume": [4, 18],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "sous", "avec": "Flexor digitorum profundus", "k": "ant", "src": "fiche", "txt": "le plus profond de la loge antérieure : derrière le fléchisseur profond des doigts"},
+   {"t": "sous", "avec": "Flexor pollicis longus", "k": "ant", "src": "fiche", "txt": "derrière le long fléchisseur du pouce"},
+   {"t": "sur", "avec": "Interosseous membrane of forearm", "k": "ant", "src": "fiche", "txt": "appliqué devant la membrane interosseuse"},
+   {"t": "etendue", "sur": "Radius", "debut": [0.68, 0.82], "fin": [0.88, 0.99], "src": "R", "txt": "occupe le quart distal de l'avant-bras"},
+   {"t": "insere", "a": "Radius", "zone": [["f", 0.76, 0.92], ["face", "ant", 45]], "min": 0.6, "d": 4, "src": "R", "txt": "couvre la face antérieure du radius au quart distal"}
+  ],
+  "fige": "sain avant correction : aucun défaut à corriger, garde sa forme"
+ },
+ "Brachioradialis muscle": {
+  "nom": "Muscle brachioradial",
+  "origine": [
+   {"a": "Humerus", "zone": [["f", 0.66, 0.9], ["face", "lat", 80]], "src": "fiche", "txt": "deux tiers proximaux de la crête supracondylaire latérale"}
+  ],
+  "fin": [
+   {"a": "Radius", "zone": [["f", 0.92, 1], ["face", "lat", 75]], "src": "fiche", "txt": "base du processus styloïde du radius, face latérale"}
+  ],
+  "volume": [25, 130],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "sur", "avec": "Extensor carpi radialis longus", "k": "ant+lat", "src": "fiche", "txt": "recouvre le bord antérieur du long extenseur radial du carpe"},
+   {"t": "cote", "avec": "Superficial head of pronator teres", "k": "lat", "ou": ["Ulna", 0.02, 0.25], "src": "fiche", "txt": "limite latérale de la fosse cubitale"},
+   {"t": "sur", "avec": "Superficial head of pronator teres", "k": "ant+lat", "src": "Gray, de mémoire", "txt": "recouvre la terminaison du rond pronateur"},
+   {"t": "cote", "avec": "Flexor carpi radialis", "k": "lat", "ou": ["Ulna", 0.1, 0.95], "src": "R", "txt": "en dehors du fléchisseur radial du carpe ; l'artère radiale est entre les deux"},
+   {"t": "sur", "avec": "Supinator", "k": "ant", "src": "R", "txt": "devant le supinateur, quatrième plan"},
+   {"t": "sous", "avec": "Abductor pollicis longus", "k": "lat", "ou": ["Radius", 0.8, 1], "src": "Gray, de mémoire", "txt": "son tendon est croisé par le long abducteur du pouce, qui passe par-dessus", "limite": "les deux tendons sont côte à côte sur le styloïde dans le modèle, sans pénétration"}
+  ],
+  "fige": "déplacé sans gain mesurable"
+ },
+ "Extensor carpi radialis longus": {
+  "nom": {"fr": "Long extenseur radial du carpe", "la": "Extensor carpi radialis longus"},
+  "origine": [
+   {"a": "Humerus", "zone": [["f", 0.8, 0.93], ["face", "lat", 80]], "src": "fiche", "txt": "tiers distal de la crête supracondylaire latérale, sous le brachio-radial"}
+  ],
+  "fin": [
+   {"a": "Second metacarpal bone", "zone": [["f", 0, 0.2], ["face", [-0.09, -0.32, -0.94], 80]], "src": "fiche", "txt": "face dorsale de la base du 2e métacarpien, côté radial"}
+  ],
+  "volume": [12, 60],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "sous", "avec": "Brachioradialis muscle", "k": "ant+lat", "src": "fiche", "txt": "sous le brachio-radial"},
+   {"t": "sur", "avec": "Extensor carpi radialis brevis", "k": "post+lat", "ou": ["Radius", -0.25, 0.67], "src": "fiche", "txt": "recouvre le court extenseur radial du carpe ; au tiers distal les deux tendons sont côte à côte"},
+   {"t": "cote", "avec": "Extensor carpi radialis brevis", "k": "lat", "ou": ["Radius", 0.93, 0.99], "src": "R", "txt": "deuxième coulisse, en dehors du court extenseur"},
+   {"t": "passe", "par": {"os": "Radius", "zone": [["f", 0.93, 0.99], ["face", "post", 75], {"dela": {"repere": "Dorsal radial tubercle", "dans": "Radius"}, "vers": "lat"}]}, "d": 2, "src": "R", "txt": "deuxième coulisse : sur le dos du radius, en dehors du tubercule de Lister"},
+   {"t": "cote", "avec": "Extensor pollicis longus", "k": "lat", "ou": ["Radius", 0.93, 0.99], "src": "R", "txt": "en dehors du long extenseur du pouce, que le tubercule de Lister sépare"},
+   {"t": "sous", "avec": "Abductor pollicis longus", "k": "post+lat", "ou": ["Radius", 0.75, 0.97], "src": "Gray, de mémoire", "txt": "croisé par le long abducteur du pouce, au tiers distal"},
+   {"t": "sous", "avec": "Extensor pollicis brevis", "k": "post+lat", "ou": ["Radius", 0.75, 0.97], "src": "Gray, de mémoire", "txt": "croisé par le court extenseur du pouce, au tiers distal"},
+   {"t": "sous", "avec": "Extensor retinaculum of wrist", "k": "post", "src": "fiche", "txt": "sous le rétinaculum des extenseurs"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "fige": "sain avant correction : aucun défaut à corriger, garde sa forme"
+ },
+ "Extensor carpi radialis brevis": {
+  "nom": {"fr": "Court extenseur radial du carpe", "la": "Extensor carpi radialis brevis"},
+  "origine": [
+   {"a": "Humerus", "zone": [["pres", "Lateral epicondyle of humerus", 16]], "src": "fiche", "txt": "épicondyle latéral (tendon commun des extenseurs)"}
+  ],
+  "fin": [
+   {"a": "Third metacarpal bone", "zone": [["f", 0, 0.2], ["face", [-0.09, -0.32, -0.94], 80]], "src": "fiche", "txt": "face dorsale de la base du 3e métacarpien"}
+  ],
+  "volume": [8, 45],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "sous", "avec": "Extensor carpi radialis longus", "k": "post+lat", "ou": ["Radius", -0.25, 0.67], "src": "fiche", "txt": "sous le long extenseur radial du carpe ; au tiers distal les deux tendons sont côte à côte"},
+   {"t": "cote", "avec": "Extensor carpi radialis longus", "k": "med", "ou": ["Radius", 0.93, 0.99], "src": "R", "txt": "deuxième coulisse, en dedans du long extenseur"},
+   {"t": "cote", "avec": "Extensor digitorum", "k": "lat+ant", "ou": ["Radius", 0.1, 0.99], "src": "Gray, de mémoire", "txt": "en dehors de l'extenseur des doigts"},
+   {"t": "sur", "avec": "Supinator", "k": "post+lat", "src": "R", "txt": "recouvre le supinateur"},
+   {"t": "passe", "par": {"os": "Radius", "zone": [["f", 0.93, 0.99], ["face", "post", 75], {"dela": {"repere": "Dorsal radial tubercle", "dans": "Radius"}, "vers": "lat"}]}, "d": 2, "src": "R", "txt": "deuxième coulisse : sur le dos du radius, en dehors du tubercule de Lister"},
+   {"t": "cote", "avec": "Extensor pollicis longus", "k": "lat", "ou": ["Radius", 0.93, 0.99], "src": "R", "txt": "en dehors du long extenseur du pouce, que le tubercule de Lister sépare"},
+   {"t": "sous", "avec": "Abductor pollicis longus", "k": "post+lat", "ou": ["Radius", 0.75, 0.97], "src": "Gray, de mémoire", "txt": "croisé par le long abducteur du pouce, au tiers distal"},
+   {"t": "sous", "avec": "Extensor pollicis brevis", "k": "post+lat", "ou": ["Radius", 0.75, 0.97], "src": "Gray, de mémoire", "txt": "croisé par le court extenseur du pouce, au tiers distal"},
+   {"t": "sous", "avec": "Extensor retinaculum of wrist", "k": "post", "src": "fiche", "txt": "sous le rétinaculum des extenseurs"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "fige": "sain avant correction : aucun défaut à corriger, garde sa forme"
+ },
+ "Supinator": {
+  "nom": "Supinateur",
+  "origine": [
+   {"a": "Humerus", "zone": [["pres", "Lateral epicondyle of humerus", 18]], "src": "fiche", "txt": "épicondyle latéral de l'humérus"},
+   {"a": "Ulna", "zone": [["pres", "Supinator crest", 20]], "src": "fiche", "txt": "crête du supinateur de l'ulna, sous l'incisure radiale"}
+  ],
+  "fin": [
+   {"a": "Radius", "zone": [["f", 0.15, 0.4], ["face", "lat", 60]], "src": "fiche", "txt": "face latérale du tiers proximal du radius"}
+  ],
+  "volume": [6, 35],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "insere", "a": "Radius", "zone": [["f", 0.15, 0.33], ["face", "lat", 60]], "min": 0.6, "d": 4, "src": "fiche", "txt": "s'enroule autour du tiers proximal du radius : en couvre la face latérale"},
+   {"t": "sous", "avec": "Extensor carpi radialis brevis", "k": "post+lat", "src": "R", "txt": "plan profond : sous le court extenseur radial du carpe"},
+   {"t": "sous", "avec": "Extensor digitorum", "k": "post+lat", "src": "Gray, de mémoire", "txt": "sous l'extenseur des doigts"},
+   {"t": "sous", "avec": "Brachioradialis muscle", "k": "ant", "src": "R", "txt": "derrière le brachio-radial"},
+   {"t": "sous", "avec": "Anconeus muscle", "k": "post", "src": "Gray, de mémoire", "txt": "en avant de l'anconé"},
+   {"t": "etendue", "sur": "Radius", "debut": [-0.2, 0.05], "fin": [0.28, 0.45], "src": "fiche", "txt": "ne dépasse pas le tiers proximal du radius"}
+  ],
+  "fige": "sain avant correction : aucun défaut à corriger, garde sa forme"
+ },
+ "Anconeus muscle": {
+  "nom": "Muscle anconé",
+  "origine": [
+   {"a": "Humerus", "zone": [["pres", "Lateral epicondyle of humerus", 20], ["face", "post", 85]], "src": "fiche", "txt": "face postérieure de l'épicondyle latéral"}
+  ],
+  "fin": [
+   {"a": "Ulna", "zone": [["f", 0, 0.12], ["face", "lat", 80]], "src": "fiche", "txt": "face latérale de l'olécrâne"},
+   {"a": "Ulna", "zone": [["f", 0.12, 0.33], ["face", "post+lat", 70]], "src": "fiche", "txt": "quart proximal de la face postérieure de l'ulna"}
+  ],
+  "volume": [4, 18],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "cote", "avec": "Humeral head of extensor carpi ulnaris", "k": "med", "ou": ["Ulna", 0.02, 0.35], "src": "Gray, de mémoire", "txt": "en dedans de l'extenseur ulnaire du carpe"},
+   {"t": "sur", "avec": "Supinator", "k": "post", "src": "Gray, de mémoire", "txt": "en arrière du supinateur"},
+   {"t": "etendue", "sur": "Ulna", "debut": [-0.12, 0.05], "fin": [0.22, 0.42], "src": "fiche", "txt": "triangle court : ne dépasse pas le tiers proximal de l'ulna"},
+   {"t": "cote", "avec": "Ulnar head of flexor carpi ulnaris", "k": "lat", "ou": ["Ulna", 0.02, 0.3], "src": "Gray, de mémoire", "txt": "en dehors du bord postérieur de l'ulna, le fléchisseur ulnaire du carpe est en dedans"},
+   {"t": "insere", "a": "Ulna", "zone": [["f", 0.05, 0.25], ["face", "post+lat", 50]], "min": 0.5, "d": 4, "src": "fiche", "txt": "couvre la face postéro-latérale de l'ulna proximale"}
+  ],
+  "corrige": {"lisse": 2}
+ },
+ "Extensor digitorum": {
+  "nom": "Extenseur des doigts",
+  "origine": [
+   {"a": "Humerus", "zone": [["pres", "Lateral epicondyle of humerus", 16]], "src": "fiche", "txt": "épicondyle latéral (tendon commun des extenseurs)"}
+  ],
+  "fin": [
+   {"a": "Middle phalanx of second finger of hand", "zone": [["f", 0, 0.35], ["face", [-0.1, -0.5, -0.85], 80]], "src": "fiche", "txt": "bandelette centrale : base de la phalange moyenne de l'index"},
+   {"a": "Distal phalanx of second finger of hand", "zone": [["f", 0, 0.4], ["face", [-0.1, -0.75, -0.6], 85]], "src": "fiche", "txt": "bandelettes latérales : base de la phalange distale de l'index", "limite": "les bandelettes latérales manquent dans le modèle : le tendon s'arrête à la phalange moyenne"},
+   {"a": "Middle phalanx of third finger of hand", "zone": [["f", 0, 0.35], ["face", [-0.1, -0.5, -0.85], 80]], "src": "fiche", "txt": "bandelette centrale : base de la phalange moyenne du majeur"},
+   {"a": "Distal phalanx of third finger of hand", "zone": [["f", 0, 0.4], ["face", [-0.1, -0.75, -0.6], 85]], "src": "fiche", "txt": "bandelettes latérales : base de la phalange distale du majeur", "limite": "les bandelettes latérales manquent dans le modèle : le tendon s'arrête à la phalange moyenne"},
+   {"a": "Middle phalanx of fourth finger of hand", "zone": [["f", 0, 0.35], ["face", [-0.1, -0.5, -0.85], 80]], "src": "fiche", "txt": "bandelette centrale : base de la phalange moyenne de l'annulaire"},
+   {"a": "Distal phalanx of fourth finger of hand", "zone": [["f", 0, 0.4], ["face", [-0.1, -0.75, -0.6], 85]], "src": "fiche", "txt": "bandelettes latérales : base de la phalange distale de l'annulaire", "limite": "les bandelettes latérales manquent dans le modèle : le tendon s'arrête à la phalange moyenne"},
+   {"a": "Middle phalanx of fifth finger of hand", "zone": [["f", 0, 0.35], ["face", [-0.1, -0.5, -0.85], 80]], "src": "fiche", "txt": "bandelette centrale : base de la phalange moyenne du petit doigt"},
+   {"a": "Distal phalanx of fifth finger of hand", "zone": [["f", 0, 0.4], ["face", [-0.1, -0.75, -0.6], 85]], "src": "fiche", "txt": "bandelettes latérales : base de la phalange distale du petit doigt", "limite": "les bandelettes latérales manquent dans le modèle : le tendon s'arrête à la phalange moyenne"}
+  ],
+  "volume": [15, 70],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "cote", "avec": "Extensor carpi radialis brevis", "k": "med+post", "ou": ["Radius", 0.1, 0.99], "src": "Gray, de mémoire", "txt": "en dedans du court extenseur radial du carpe"},
+   {"t": "cote", "avec": "Extensor digiti minimi", "k": "lat", "ou": ["Radius", 0.25, 1.1], "src": "fiche", "txt": "en dehors de l'extenseur du petit doigt, dès que les ventres sont séparés"},
+   {"t": "sur", "avec": "Supinator", "k": "post+lat", "src": "Gray, de mémoire", "txt": "plan superficiel : recouvre le supinateur"},
+   {"t": "sur", "avec": "Abductor pollicis longus", "k": "post", "src": "R", "txt": "recouvre l'origine du long abducteur du pouce"},
+   {"t": "sur", "avec": "Extensor pollicis longus", "k": "post", "src": "R", "txt": "recouvre le long extenseur du pouce"},
+   {"t": "sur", "avec": "Extensor indicis", "k": "post", "ou": ["Radius", 0.6, 1.1], "src": "fiche", "txt": "recouvre l'extenseur de l'index, avec lequel il partage la quatrième coulisse"},
+   {"t": "passe", "par": {"os": "Radius", "zone": [["f", 0.93, 0.99], ["face", "post", 75], {"dela": {"repere": "Dorsal radial tubercle", "dans": "Radius"}, "vers": "med"}]}, "d": 2, "src": "R", "txt": "quatrième coulisse : partie médiale du dos du radius, en dedans du tubercule de Lister"},
+   {"t": "cote", "avec": "Extensor pollicis longus", "k": "med", "ou": ["Radius", 0.93, 0.99], "src": "R", "txt": "en dedans du long extenseur du pouce"},
+   {"t": "sous", "avec": "Extensor retinaculum of wrist", "k": "post", "src": "fiche", "txt": "sous le rétinaculum des extenseurs"},
+   {"t": "sur", "avec": "Second metacarpal bone", "k": [-0.09, -0.32, -0.94], "ou": {"pres": "Second metacarpal bone", "d": 6}, "src": "fiche", "txt": "tendon de l'index sur le dos du 2e métacarpien"},
+   {"t": "sur", "avec": "Third metacarpal bone", "k": [-0.09, -0.32, -0.94], "ou": {"pres": "Third metacarpal bone", "d": 6}, "src": "fiche", "txt": "tendon du majeur sur le dos du 3e métacarpien"},
+   {"t": "sur", "avec": "Fourth metacarpal bone", "k": [-0.09, -0.32, -0.94], "ou": {"pres": "Fourth metacarpal bone", "d": 6}, "src": "fiche", "txt": "tendon de l'annulaire sur le dos du 4e métacarpien"},
+   {"t": "sur", "avec": "Fifth metacarpal bone", "k": [-0.09, -0.32, -0.94], "ou": {"pres": "Fifth metacarpal bone", "d": 6}, "src": "fiche", "txt": "tendon du petit doigt sur le dos du 5e métacarpien"},
+   {"t": "sur", "avec": "Proximal phalanx of second finger of hand", "k": [-0.1, -0.5, -0.85], "ou": {"pres": "Proximal phalanx of second finger of hand", "d": 6}, "src": "fiche", "txt": "tendon de l'index sur le dos de la phalange proximale"},
+   {"t": "sur", "avec": "Proximal phalanx of third finger of hand", "k": [-0.1, -0.5, -0.85], "ou": {"pres": "Proximal phalanx of third finger of hand", "d": 6}, "src": "fiche", "txt": "tendon du majeur sur le dos de la phalange proximale"},
+   {"t": "sur", "avec": "Proximal phalanx of fourth finger of hand", "k": [-0.1, -0.5, -0.85], "ou": {"pres": "Proximal phalanx of fourth finger of hand", "d": 6}, "src": "fiche", "txt": "tendon de l'annulaire sur le dos de la phalange proximale"},
+   {"t": "sur", "avec": "Proximal phalanx of fifth finger of hand", "k": [-0.1, -0.5, -0.85], "ou": {"pres": "Proximal phalanx of fifth finger of hand", "d": 6}, "src": "fiche", "txt": "tendon du petit doigt sur le dos de la phalange proximale"}
+  ],
+  "fige": "déplacé sans gain : il manque des bandelettes, qu'une déformation ne crée pas"
+ },
+ "Extensor digiti minimi": {
+  "nom": "Extenseur du petit doigt",
+  "origine": [
+   {"a": "Humerus", "zone": [["pres", "Lateral epicondyle of humerus", 16]], "src": "fiche", "txt": "épicondyle latéral (tendon commun des extenseurs)"}
+  ],
+  "fin": [
+   {"a": "Extensor digitorum", "zone": [{"pres": "Proximal phalanx of fifth finger of hand", "d": 6}], "src": "fiche", "txt": "dossière du petit doigt : rejoint le tendon de l'extenseur des doigts"}
+  ],
+  "volume": [2, 15],
+  "volume_src": "de mémoire : muscle grêle",
+  "regles": [
+   {"t": "entre", "avec": ["Extensor digitorum", "Humeral head of extensor carpi ulnaris"], "ou": ["Ulna", 0.25, 1], "src": "fiche", "txt": "entre l'extenseur des doigts et l'extenseur ulnaire du carpe"},
+   {"t": "passe", "par": {"os": "Ulna", "zone": [["f", 0.93, 1], ["face", "post+lat", 70]]}, "d": 2, "src": "fiche", "txt": "cinquième coulisse : derrière l'articulation radio-ulnaire distale"},
+   {"t": "cote", "avec": "Extensor digitorum", "k": "med", "ou": ["Radius", 0.93, 0.99], "src": "fiche", "txt": "en dedans de l'extenseur des doigts"},
+   {"t": "sur", "avec": "Extensor indicis", "k": "post", "src": "R", "txt": "plan superficiel, derrière l'extenseur de l'index"},
+   {"t": "sous", "avec": "Extensor retinaculum of wrist", "k": "post", "src": "fiche", "txt": "sous le rétinaculum des extenseurs"},
+   {"t": "sur", "avec": "Fifth metacarpal bone", "k": [-0.09, -0.32, -0.94], "src": "fiche", "txt": "sur le dos du 5e métacarpien"}
+  ],
+  "fige": "sain avant correction : aucun défaut à corriger, garde sa forme"
+ },
+ "Humeral head of extensor carpi ulnaris": {
+  "nom": {"fr": "Chef huméral de l'extenseur ulnaire du carpe", "la": "Caput humerale extensoris carpi ulnaris"},
+  "origine": [
+   {"a": "Humerus", "zone": [["pres", "Lateral epicondyle of humerus", 16]], "src": "fiche", "txt": "épicondyle latéral (tendon commun des extenseurs)"}
+  ],
+  "fin": [
+   {"a": "Fifth metacarpal bone", "zone": [["f", 0, 0.2], ["face", "post+med", 85]], "src": "fiche", "txt": "tubercule médial de la base du 5e métacarpien, par le tendon commun aux deux chefs", "tire": false, "limite": "le tendon du modèle s'arrête sur le triquétrum ; il y rejoint maintenant celui du chef ulnaire, qui atteint le métacarpien"}
+  ],
+  "volume": [5, 35],
+  "volume_src": "de mémoire : les deux chefs ensemble 15 à 35 cm³",
+  "regles": [
+   {"t": "cote", "avec": "Extensor digiti minimi", "k": "med", "ou": ["Ulna", 0.15, 1], "src": "fiche", "txt": "en dedans de l'extenseur du petit doigt"},
+   {"t": "cote", "avec": "Anconeus muscle", "k": "lat", "ou": ["Ulna", 0.02, 0.35], "src": "Gray, de mémoire", "txt": "en dehors de l'anconé"},
+   {"t": "sur", "avec": "Extensor pollicis longus", "k": "post", "src": "R", "txt": "plan superficiel, derrière le long extenseur du pouce"},
+   {"t": "longe", "avec": "Ulnar head of extensor carpi ulnaris", "d": 1.5, "ou": ["Ulna", 0.85, 1.05], "src": "fiche", "txt": "un seul tendon au poignet avec le chef ulnaire"},
+   {"t": "passe", "par": {"repere": "Ulnar styloid process", "dans": "Ulna"}, "d": 2, "src": "fiche", "txt": "sixième coulisse : gouttière de l'ulna, à côté du processus styloïde"},
+   {"t": "sous", "avec": "Extensor retinaculum of wrist", "k": "post", "src": "fiche", "txt": "sous le rétinaculum des extenseurs"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "corrige": {"ordres": [{"t": "pousse", "ou": ["Ulna", 0.95, 1.2], "mm": [0, 0, 0.7]}]},
+  "fusion": [{"avec": "Ulnar head of extensor carpi ulnaris", "ou": ["Ulna", 0.7, 1.4]}],
+  "fusion_src": "deux chefs d'un même muscle : un seul tendon au quart distal"
+ },
+ "Ulnar head of extensor carpi ulnaris": {
+  "nom": {"fr": "Chef ulnaire de l'extenseur ulnaire du carpe", "la": "Caput ulnare extensoris carpi ulnaris"},
+  "origine": [
+   {"a": "Ulna", "zone": [["f", 0.25, 0.75], ["face", "post", 80]], "src": "fiche", "txt": "bord postérieur de l'ulna, deux quarts moyens"}
+  ],
+  "fin": [
+   {"a": "Fifth metacarpal bone", "zone": [["f", 0, 0.2], ["face", "post+med", 85]], "src": "fiche", "txt": "tubercule médial de la base du 5e métacarpien, par le tendon commun aux deux chefs"}
+  ],
+  "volume": [2, 20],
+  "volume_src": "de mémoire : les deux chefs ensemble 15 à 35 cm³",
+  "regles": [
+   {"t": "longe", "avec": "Humeral head of extensor carpi ulnaris", "d": 3, "ou": ["Ulna", 0.4, 1.05], "src": "fiche", "txt": "s'unit au chef huméral le long de l'avant-bras puis par un seul tendon"},
+   {"t": "cote", "avec": "Ulnar head of flexor carpi ulnaris", "k": "lat", "ou": ["Ulna", 0.35, 0.8], "src": "R", "txt": "séparé du fléchisseur ulnaire du carpe par le bord postérieur de l'ulna"},
+   {"t": "cote", "avec": "Extensor digiti minimi", "k": "med", "ou": ["Ulna", 0.35, 1], "src": "fiche", "txt": "en dedans de l'extenseur du petit doigt"},
+   {"t": "passe", "par": {"repere": "Ulnar styloid process", "dans": "Ulna"}, "d": 2, "src": "fiche", "txt": "sixième coulisse : gouttière de l'ulna, à côté du processus styloïde"},
+   {"t": "sous", "avec": "Extensor retinaculum of wrist", "k": "post", "src": "fiche", "txt": "sous le rétinaculum des extenseurs"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "corrige": {"lisse": 2, "ordres": [{"t": "pousse", "ou": ["Ulna", -0.1, 0.86], "mm": [5, 0, -12.4]}, {"t": "pousse", "ou": ["Ulna", 0.92, 0.95], "mm": [5, 0, -9.5]}, {"t": "pousse", "ou": ["Ulna", 0.965, 0.985], "mm": [6.5, 0, -8.5]}, {"t": "pousse", "ou": ["Ulna", 1.01, 1.025], "mm": [5, 0, -2.7]}, {"t": "pousse", "ou": ["Ulna", 1.045, 1.3], "mm": [0, 0, 0]}]},
+  "fusion": [{"avec": "Humeral head of extensor carpi ulnaris", "ou": ["Ulna", 0.7, 1.4]}],
+  "fusion_src": "deux chefs d'un même muscle : un seul tendon au quart distal"
+ },
+ "Abductor pollicis longus": {
+  "nom": {"fr": "Long abducteur du pouce", "la": "Abductor pollicis longus"},
+  "origine": [
+   {"a": "Ulna", "zone": [["f", 0.25, 0.55], ["face", "post+lat", 80]], "src": "fiche", "txt": "face postérieure de l'ulna, sous l'anconé"},
+   {"a": "Radius", "zone": [["f", 0.35, 0.65], ["face", "post", 80]], "src": "fiche", "txt": "tiers moyen de la face postérieure du radius"},
+   {"a": "Interosseous membrane of forearm", "zone": [["face", "post", 80]], "src": "fiche", "txt": "membrane interosseuse"}
+  ],
+  "fin": [
+   {"a": "First metacarpal bone", "zone": [["pres", {"bord": ["First metacarpal bone", [-0.63, 0.64, -0.44]]}, 12], ["face", "lat", 90]], "src": "fiche", "txt": "base du 1er métacarpien, côté radial"}
+  ],
+  "volume": [4, 22],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "sous", "avec": "Extensor digitorum", "k": "post", "src": "R", "txt": "deuxième plan : sous l'extenseur des doigts"},
+   {"t": "cote", "avec": "Extensor pollicis brevis", "k": "ant+lat", "ou": ["Radius", 0.9, 1.03], "src": "fiche", "txt": "première coulisse, devant le court extenseur du pouce"},
+   {"t": "passe", "par": {"os": "Radius", "zone": [["f", 0.93, 1], ["face", "lat", 60]]}, "d": 2, "src": "R", "txt": "première coulisse : face latérale du processus styloïde du radius"},
+   {"t": "sur", "avec": "Extensor carpi radialis longus", "k": "post+lat", "ou": ["Radius", 0.75, 0.97], "src": "Gray, de mémoire", "txt": "croise par-dessus le long extenseur radial du carpe, au tiers distal"},
+   {"t": "sur", "avec": "Extensor carpi radialis brevis", "k": "post+lat", "ou": ["Radius", 0.75, 0.97], "src": "Gray, de mémoire", "txt": "croise par-dessus le court extenseur radial du carpe, au tiers distal"},
+   {"t": "cote", "avec": "Supinator", "k": "inf", "axe": "lat", "src": "Gray, de mémoire", "txt": "naît au-dessous du supinateur"},
+   {"t": "sous", "avec": "Extensor retinaculum of wrist", "k": "post+lat", "ou": ["Radius", 0.93, 0.99], "src": "fiche", "txt": "sous le rétinaculum des extenseurs"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "corrige": {"ordres": [{"t": "pousse", "ou": ["Radius", 0.85, 1.3], "mm": [0, 0, 0]}]}
+ },
+ "Extensor pollicis brevis": {
+  "nom": {"fr": "Court extenseur du pouce", "la": "Extensor pollicis brevis"},
+  "origine": [
+   {"a": "Radius", "zone": [["f", 0.5, 0.8], ["face", "post", 80]], "src": "fiche", "txt": "face postérieure du radius, sous le long abducteur"},
+   {"a": "Interosseous membrane of forearm", "zone": [["face", "post", 80]], "src": "fiche", "txt": "membrane interosseuse"}
+  ],
+  "fin": [
+   {"a": "Proximal phalanx of first finger of hand", "zone": [["f", 0, 0.3], ["face", [0.64, -0.11, -0.76], 85]], "src": "fiche", "txt": "face dorsale de la base de la phalange proximale du pouce"}
+  ],
+  "volume": [1, 8],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "cote", "avec": "Abductor pollicis longus", "k": "post+med", "ou": ["Radius", 0.9, 1.03], "src": "fiche", "txt": "première coulisse, derrière le long abducteur"},
+   {"t": "passe", "par": {"os": "Radius", "zone": [["f", 0.93, 1], ["face", "lat", 60]]}, "d": 2, "src": "R", "txt": "première coulisse : face latérale du processus styloïde du radius"},
+   {"t": "sur", "avec": "Extensor carpi radialis longus", "k": "post+lat", "ou": ["Radius", 0.75, 0.97], "src": "Gray, de mémoire", "txt": "croise par-dessus le long extenseur radial du carpe, au tiers distal"},
+   {"t": "sur", "avec": "Extensor carpi radialis brevis", "k": "post+lat", "ou": ["Radius", 0.75, 0.97], "src": "Gray, de mémoire", "txt": "croise par-dessus le court extenseur radial du carpe, au tiers distal"},
+   {"t": "cote", "avec": "Extensor pollicis longus", "k": "ant+lat", "ou": ["Radius", 0.97, 1.1], "src": "R", "txt": "tabatière anatomique : bord antérieur, devant le long extenseur du pouce"},
+   {"t": "sous", "avec": "Extensor digitorum", "k": "post", "src": "R", "txt": "deuxième plan : sous l'extenseur des doigts"},
+   {"t": "sur", "avec": "First metacarpal bone", "k": [0.64, -0.11, -0.76], "ou": ["First metacarpal bone", 0.4, 1], "src": "Gray, de mémoire", "txt": "sur le dos du 1er métacarpien"},
+   {"t": "sous", "avec": "Extensor retinaculum of wrist", "k": "post+lat", "ou": ["Radius", 0.93, 0.99], "src": "fiche", "txt": "sous le rétinaculum des extenseurs"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "fige": "sain avant correction : aucun défaut à corriger, garde sa forme"
+ },
+ "Extensor pollicis longus": {
+  "nom": {"fr": "Long extenseur du pouce", "la": "Extensor pollicis longus"},
+  "origine": [
+   {"a": "Ulna", "zone": [["f", 0.35, 0.72], ["face", "post+lat", 80]], "src": "fiche", "txt": "tiers moyen de la face postérieure de l'ulna"},
+   {"a": "Interosseous membrane of forearm", "zone": [["face", "post", 80]], "src": "fiche", "txt": "membrane interosseuse"}
+  ],
+  "fin": [
+   {"a": "Distal phalanx of first finger of hand", "zone": [["f", 0, 0.45], ["face", [0.64, -0.11, -0.76], 85]], "src": "fiche", "txt": "face dorsale de la base de la phalange distale du pouce"}
+  ],
+  "volume": [2, 15],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "passe", "par": {"os": "Radius", "zone": [["pres", {"repere": "Dorsal radial tubercle", "dans": "Radius"}, 10], ["face", "post", 80], {"dela": {"repere": "Dorsal radial tubercle", "dans": "Radius"}, "vers": "med"}]}, "d": 2, "src": "fiche", "txt": "troisième coulisse : contre le bord médial du tubercule de Lister, qui lui sert de poulie"},
+   {"t": "cote", "avec": "Extensor carpi radialis brevis", "k": "med", "ou": ["Radius", 0.93, 0.97], "src": "R", "txt": "en dedans du court extenseur radial, de l'autre côté du tubercule de Lister"},
+   {"t": "sur", "avec": "Extensor carpi radialis brevis", "k": "post", "ou": ["Radius", 0.97, 1.15], "src": "Gray, de mémoire", "txt": "croise ensuite par-dessus le court extenseur radial du carpe"},
+   {"t": "sur", "avec": "Extensor carpi radialis longus", "k": "post+lat", "ou": ["Radius", 0.97, 1.15], "src": "Gray, de mémoire", "txt": "puis par-dessus le long extenseur radial du carpe"},
+   {"t": "cote", "avec": "Extensor pollicis brevis", "k": "post+med", "ou": ["Radius", 0.97, 1.1], "src": "R", "txt": "tabatière anatomique : bord postérieur"},
+   {"t": "sous", "avec": "Extensor digitorum", "k": "post", "ou": ["Radius", 0, 0.95], "src": "R", "txt": "deuxième plan : sous l'extenseur des doigts"},
+   {"t": "cote", "avec": "Extensor indicis", "k": "lat", "ou": ["Radius", 0.75, 1], "src": "Gray, de mémoire", "txt": "en dehors de l'extenseur de l'index"},
+   {"t": "sur", "avec": "Proximal phalanx of first finger of hand", "k": [0.64, -0.11, -0.76], "ou": ["Proximal phalanx of first finger of hand", 0.1, 0.9], "src": "Gray, de mémoire", "txt": "sur le dos de la phalange proximale du pouce"},
+   {"t": "sous", "avec": "Extensor retinaculum of wrist", "k": "post", "src": "fiche", "txt": "sous le rétinaculum des extenseurs"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "corrige": {"ordres": [{"t": "pousse", "ou": ["Radius", 0.85, 1.5], "mm": [0, 0, 0]}]}
+ },
+ "Extensor indicis": {
+  "nom": "Muscle extenseur de l'index",
+  "origine": [
+   {"a": "Ulna", "zone": [["f", 0.6, 0.92], ["face", "post+lat", 80]], "src": "fiche", "txt": "partie distale de la face postérieure de l'ulna, sous le long extenseur du pouce"},
+   {"a": "Interosseous membrane of forearm", "zone": [["face", "post", 80]], "src": "fiche", "txt": "membrane interosseuse"}
+  ],
+  "fin": [
+   {"a": "Extensor digitorum", "zone": [{"pres": "Proximal phalanx of second finger of hand", "d": 6}], "src": "fiche", "txt": "dossière de l'index : rejoint le tendon de l'extenseur des doigts"}
+  ],
+  "volume": [1, 8],
+  "volume_src": "de mémoire : muscle grêle",
+  "regles": [
+   {"t": "sous", "avec": "Extensor digitorum", "k": "post", "ou": ["Radius", 0.6, 1.1], "src": "fiche", "txt": "quatrième coulisse, sous les tendons de l'extenseur des doigts"},
+   {"t": "cote", "avec": "Extensor pollicis longus", "k": "med", "ou": ["Radius", 0.75, 1], "src": "R", "txt": "en dedans du long extenseur du pouce"},
+   {"t": "passe", "par": {"os": "Radius", "zone": [["f", 0.93, 0.99], ["face", "post", 75], {"dela": {"repere": "Dorsal radial tubercle", "dans": "Radius"}, "vers": "med"}]}, "d": 2, "src": "R", "txt": "quatrième coulisse : partie médiale du dos du radius"},
+   {"t": "sur", "avec": "Second metacarpal bone", "k": [-0.09, -0.32, -0.94], "ou": ["Second metacarpal bone", 0.4, 1], "src": "fiche", "txt": "sur le dos du 2e métacarpien"},
+   {"t": "loin", "avec": "Distal phalanx of second finger of hand", "d": 4, "src": "Gray, de mémoire", "txt": "n'a pas d'insertion propre au-delà de la dossière : ne va pas seul jusqu'à la phalange distale", "limite": "dans le modèle ce tendon tient lieu de la bandelette terminale de l'index"},
+   {"t": "sous", "avec": "Extensor retinaculum of wrist", "k": "post", "src": "fiche", "txt": "sous le rétinaculum des extenseurs"}
+  ],
+  "fige": "déplacé sans gain mesurable"
+ },
+ "Abductor pollicis brevis": {
+  "nom": {"fr": "Court abducteur du pouce", "la": "Abductor pollicis brevis"},
+  "origine": [
+   {"a": "Scaphoid bone", "zone": [["pres", "Tubercle of scaphoid bone", 8]], "src": "fiche", "txt": "tubercule du scaphoïde"},
+   {"a": "Trapezium bone", "zone": [["face", "ant", 80]], "src": "fiche", "txt": "tubercule du trapèze"},
+   {"a": "Flexor retinaculum of wrist", "src": "fiche", "txt": "rétinaculum des fléchisseurs"}
+  ],
+  "fin": [
+   {"a": "Proximal phalanx of first finger of hand", "zone": [["f", 0, 0.35], ["face", [0.67, 0.57, 0.47], 80]], "src": "fiche", "txt": "côté radial de la base de la phalange proximale du pouce", "tire": false}
+  ],
+  "volume": [1, 6],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "sur", "avec": "Deep head of flexor pollicis brevis", "k": "ant", "src": "fiche", "txt": "le plus superficiel : recouvre l'opposant du pouce"},
+   {"t": "cote", "avec": "Superficial head of flexor pollicis brevis", "k": "lat", "axe": "sup", "src": "fiche", "txt": "en dehors du chef superficiel du court fléchisseur"},
+   {"t": "sur", "avec": "First metacarpal bone", "k": "ant", "src": "Gray, de mémoire", "txt": "devant le 1er métacarpien"},
+   {"t": "sur", "avec": "Opponens pollicis muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant du chef profond du court fléchisseur"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "corrige": {"ordres": [{"t": "etire", "sur": "First metacarpal bone", "k": [-3.2, 4.1, -2.0], "de": 0.857, "a": 0.943, "fixe": -0.214}]}
+ },
+ "Deep head of flexor pollicis brevis": {
+  "nom": {"fr": "Muscle opposant du pouce", "en": "Opponens pollicis muscle", "la": "Musculus opponens pollicis"},
+  "origine": [
+   {"a": "Trapezium bone", "zone": [["face", "ant", 80]], "src": "fiche", "txt": "tubercule du trapèze"},
+   {"a": "Flexor retinaculum of wrist", "src": "fiche", "txt": "rétinaculum des fléchisseurs", "limite": "le rétinaculum du modèle est trop haut de 1 à 2 cm : la gaine des nerfs voisins est réglée sur sa place, à descendre avec eux après la réunion des branches"}
+  ],
+  "fin": [
+   {"a": "First metacarpal bone", "zone": [["f", 0.1, 0.9], ["face", [0.34, 0.74, 0.58], 80]], "src": "fiche", "txt": "moitié latérale (radiale) du corps du 1er métacarpien"}
+  ],
+  "volume": [1, 7],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "nom_src": "identifiants croisés dans le modèle : cette pièce couvre le bord radial du 1er métacarpien et n'atteint pas la phalange, c'est l'opposant",
+  "regles": [
+   {"t": "sous", "avec": "Abductor pollicis brevis", "k": "ant", "src": "fiche", "txt": "en arrière du court abducteur"},
+   {"t": "cote", "avec": "Superficial head of flexor pollicis brevis", "k": "lat", "src": "fiche", "txt": "en dehors du court fléchisseur du pouce"},
+   {"t": "insere", "a": "First metacarpal bone", "zone": [["f", 0.2, 0.8], ["face", [0.34, 0.74, 0.58], 45]], "min": 0.5, "d": 3, "src": "Gray, de mémoire", "txt": "s'insère sur presque toute la longueur du bord radial du 1er métacarpien"},
+   {"t": "loin", "avec": "Proximal phalanx of first finger of hand", "d": 1, "src": "Gray, de mémoire", "txt": "s'arrête au métacarpien, sans atteindre la phalange"}
+  ],
+  "fige": "déplacé sans gain : son origine attend le rétinaculum, trop haut : à descendre avec les nerfs voisins après la réunion des branches"
+ },
+ "Superficial head of flexor pollicis brevis": {
+  "nom": {"fr": "Chef superficiel du court fléchisseur du pouce", "la": "Caput superficiale flexoris pollicis brevis"},
+  "origine": [
+   {"a": "Flexor retinaculum of wrist", "src": "fiche", "txt": "rétinaculum des fléchisseurs", "tire": false, "limite": "le rétinaculum du modèle est trop haut de 1 à 2 cm : la gaine des nerfs voisins est réglée sur sa place, à descendre avec eux après la réunion des branches"},
+   {"a": "Trapezium bone", "zone": [["face", "ant", 80]], "src": "fiche", "txt": "tubercule du trapèze", "tire": false, "limite": "le chef du modèle naît en dedans du tubercule ; le tirer de 5,5 mm découvrait le chef profond et l'amincissait"}
+  ],
+  "fin": [
+   {"a": "Proximal phalanx of first finger of hand", "zone": [["f", 0, 0.35], ["face", [0.67, 0.57, 0.47], 90]], "src": "fiche", "txt": "côté radial de la base de la phalange proximale du pouce, avec le sésamoïde", "tire": false}
+  ],
+  "volume": [0.7, 4],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "cote", "avec": "Abductor pollicis brevis", "k": "med", "src": "fiche", "txt": "en dedans du court abducteur du pouce"},
+   {"t": "sur", "avec": "Flexor pollicis longus", "k": "ant", "src": "fiche", "txt": "devant le tendon du long fléchisseur du pouce"},
+   {"t": "sur", "avec": "Opponens pollicis muscle", "k": "ant", "src": "fiche", "txt": "devant le chef profond"},
+   {"t": "sur", "avec": "Oblique head of adductor pollicis", "k": "ant", "src": "Gray, de mémoire", "txt": "devant le chef oblique de l'adducteur"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "corrige": {"ordres": [{"t": "etire", "sur": "First metacarpal bone", "k": [-1.9, 1.8, 1.0], "de": 0.706, "a": 0.748, "fixe": -0.185}]},
+  "fusion": [{"avec": "Opponens pollicis muscle", "ou": ["First metacarpal bone", 0.75, 1.5, [-0.63, 0.64, -0.44]]}],
+  "fusion_src": "deux chefs d'un même muscle : unis sur le sésamoïde radial"
+ },
+ "Opponens pollicis muscle": {
+  "nom": {"fr": "Chef profond du court fléchisseur du pouce", "en": "Deep head of flexor pollicis brevis", "la": "Caput profundum flexoris pollicis brevis"},
+  "origine": [
+   {"a": "Trapezoid bone", "zone": [["face", "ant", 85]], "src": "fiche", "txt": "os trapézoïde, face palmaire"},
+   {"a": "Capitate bone", "zone": [["face", "ant", 85]], "src": "fiche", "txt": "grand os, face palmaire"}
+  ],
+  "fin": [
+   {"a": "Proximal phalanx of first finger of hand", "zone": [["f", 0, 0.35], ["face", [0.67, 0.57, 0.47], 95]], "src": "fiche", "txt": "base de la phalange proximale du pouce, sésamoïde radial", "tire": false}
+  ],
+  "volume": [0.2, 3],
+  "volume_src": "de mémoire : petit faisceau",
+  "nom_src": "identifiants croisés dans le modèle : cette pièce naît du trapézoïde et du grand os, c'est le chef profond du court fléchisseur",
+  "regles": [
+   {"t": "sous", "avec": "Flexor pollicis longus", "k": "ant", "src": "fiche", "txt": "derrière le tendon du long fléchisseur du pouce", "limite": "le tendon du modèle passe derrière les deux chefs : l'échange perce et plisse le chef profond"},
+   {"t": "sous", "avec": "Superficial head of flexor pollicis brevis", "k": "ant", "src": "fiche", "txt": "derrière le chef superficiel"},
+   {"t": "cote", "avec": "Oblique head of adductor pollicis", "k": "lat+sup", "axe": [0.63, -0.64, 0.44], "src": "Gray, de mémoire", "txt": "en dehors et au-dessus du chef oblique de l'adducteur"},
+   {"t": "loin", "avec": "First metacarpal bone", "d": 0.3, "ou": ["First metacarpal bone", 0.25, 0.7], "src": "Gray, de mémoire", "txt": "ne s'insère pas sur le corps du 1er métacarpien"}
+  ],
+  "corrige": {"ordres": [{"t": "etire", "sur": "First metacarpal bone", "k": [-1.3, 2.4, 0.5], "de": 0.779, "a": 0.822, "fixe": -0.019}]},
+  "fusion": [{"avec": "Superficial head of flexor pollicis brevis", "ou": ["First metacarpal bone", 0.75, 1.5, [-0.63, 0.64, -0.44]]}],
+  "fusion_src": "deux chefs d'un même muscle : unis sur le sésamoïde radial"
+ },
+ "Oblique head of adductor pollicis": {
+  "nom": "Chef oblique de l'adducteur du pouce",
+  "origine": [
+   {"a": "Capitate bone", "zone": [["face", "ant", 85]], "src": "fiche", "txt": "grand os, face palmaire"},
+   {"a": "Second metacarpal bone", "zone": [["f", 0, 0.2], ["face", [0.09, 0.32, 0.94], 85]], "src": "fiche", "txt": "base du 2e métacarpien"},
+   {"a": "Third metacarpal bone", "zone": [["f", 0, 0.2], ["face", [0.09, 0.32, 0.94], 85]], "src": "fiche", "txt": "base du 3e métacarpien"}
+  ],
+  "fin": [
+   {"a": "Proximal phalanx of first finger of hand", "zone": [["f", 0, 0.35], ["face", [-0.67, -0.57, -0.47], 80]], "src": "fiche", "txt": "côté médial (ulnaire) de la base de la phalange proximale du pouce, sésamoïde ulnaire"}
+  ],
+  "volume": [0.7, 5],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "cote", "avec": "Transverse head of adductor pollicis", "k": "sup", "axe": "lat", "src": "fiche", "txt": "au-dessus (proximal) du chef transverse ; l'arcade palmaire profonde passe entre les deux"},
+   {"t": "sur", "avec": "Dorsal interossei muscles of hand", "k": [0.09, 0.32, 0.94], "src": "Gray, de mémoire", "txt": "devant le premier interosseux dorsal"},
+   {"t": "sous", "avec": "Flexor digitorum profundus", "k": [0.09, 0.32, 0.94], "src": "fiche", "txt": "dans la profondeur de la paume, derrière les tendons fléchisseurs"},
+   {"t": "cote", "avec": "Flexor pollicis longus", "k": [-0.34, -0.74, -0.58], "ou": ["First metacarpal bone", 0.3, 1], "axe": [0.63, -0.64, 0.44], "src": "Gray, de mémoire", "txt": "du côté ulnaire du tendon du long fléchisseur du pouce"}
+  ],
+  "fige": "sain avant correction : aucun défaut à corriger, garde sa forme"
+ },
+ "Transverse head of adductor pollicis": {
+  "nom": "Chef transverse de l'adducteur du pouce",
+  "origine": [
+   {"a": "Third metacarpal bone", "zone": [["f", 0.15, 0.85], ["face", [0.09, 0.32, 0.94], 80]], "src": "fiche", "txt": "face palmaire du corps du 3e métacarpien, deux tiers distaux"}
+  ],
+  "fin": [
+   {"a": "Proximal phalanx of first finger of hand", "zone": [["f", 0, 0.35], ["face", [-0.67, -0.57, -0.47], 80]], "src": "fiche", "txt": "côté médial (ulnaire) de la base de la phalange proximale du pouce, sésamoïde ulnaire"}
+  ],
+  "volume": [1, 8],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "cote", "avec": "Oblique head of adductor pollicis", "k": "inf", "axe": "lat", "src": "fiche", "txt": "au-dessous (distal) du chef oblique"},
+   {"t": "sous", "avec": "Flexor digitorum profundus", "k": [0.09, 0.32, 0.94], "src": "fiche", "txt": "derrière les tendons du fléchisseur profond"},
+   {"t": "sous", "avec": "Lumbrical muscles of hand", "k": [0.09, 0.32, 0.94], "src": "fiche", "txt": "derrière les lombricaux"},
+   {"t": "sur", "avec": "Dorsal interossei muscles of hand", "k": [0.09, 0.32, 0.94], "src": "fiche", "txt": "devant les interosseux"},
+   {"t": "insere", "a": "Third metacarpal bone", "zone": [["f", 0.3, 0.75], ["face", [0.09, 0.32, 0.94], 45]], "min": 0.5, "d": 3, "src": "Gray, de mémoire", "txt": "origine large sur le corps du 3e métacarpien"}
+  ],
+  "fige": "sain avant correction : aucun défaut à corriger, garde sa forme"
+ },
+ "Abductor digiti minimi of hand": {
+  "nom": "Muscle abducteur du petit doigt",
+  "origine": [
+   {"a": "Pisiform bone", "src": "fiche", "txt": "os pisiforme"},
+   {"a": "Humeral head of flexor carpi ulnaris", "zone": [{"pres": "Pisiform bone", "d": 6}], "src": "fiche", "txt": "tendon du fléchisseur ulnaire du carpe"}
+  ],
+  "fin": [
+   {"a": "Proximal phalanx of fifth finger of hand", "zone": [["f", 0, 0.3], ["face", "med", 80]], "src": "fiche", "txt": "côté médial de la base de la phalange proximale du petit doigt"}
+  ],
+  "volume": [1, 6],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "cote", "avec": "Flexor digiti minimi of hand", "k": "med", "src": "fiche", "txt": "en dedans du court fléchisseur du petit doigt, le plus médial de la main"},
+   {"t": "sur", "avec": "Opponens digiti minimi muscle of hand", "k": [0.09, 0.32, 0.94], "src": "fiche", "txt": "recouvre l'opposant du petit doigt"},
+   {"t": "sous", "avec": "Palmaris brevis muscle", "k": [0.09, 0.32, 0.94], "src": "Gray, de mémoire", "txt": "derrière le court palmaire"},
+   {"t": "cote", "avec": "Fifth metacarpal bone", "k": "med+ant", "ou": ["Fifth metacarpal bone", 0.2, 0.9], "src": "fiche", "txt": "sur le bord médial du 5e métacarpien"}
+  ],
+  "fige": "sain avant correction : aucun défaut à corriger, garde sa forme"
+ },
+ "Flexor digiti minimi of hand": {
+  "nom": {"fr": "Court fléchisseur du petit doigt de la main", "la": "Flexor digiti minimi brevis manus"},
+  "origine": [
+   {"a": "Hamate bone", "zone": [["pres", "Hook of hamate bone", 8]], "src": "fiche", "txt": "crochet de l'os crochu"},
+   {"a": "Flexor retinaculum of wrist", "src": "fiche", "txt": "rétinaculum des fléchisseurs", "limite": "le rétinaculum du modèle est trop haut de 1 à 2 cm : la gaine des nerfs voisins est réglée sur sa place, à descendre avec eux après la réunion des branches"}
+  ],
+  "fin": [
+   {"a": "Proximal phalanx of fifth finger of hand", "zone": [["f", 0, 0.3], ["face", [-0.7, 0.35, 0.6], 85]], "src": "fiche", "txt": "côté médial et palmaire de la base de la phalange proximale du petit doigt"}
+  ],
+  "volume": [0.4, 3],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "cote", "avec": "Abductor digiti minimi of hand", "k": "lat", "src": "fiche", "txt": "en dehors de l'abducteur du petit doigt"},
+   {"t": "sur", "avec": "Opponens digiti minimi muscle of hand", "k": [0.09, 0.32, 0.94], "src": "fiche", "txt": "superficiel par rapport à l'opposant"},
+   {"t": "sur", "avec": "Fifth metacarpal bone", "k": [0.09, 0.32, 0.94], "src": "Gray, de mémoire", "txt": "devant le 5e métacarpien"},
+   {"t": "sous", "avec": "Palmaris brevis muscle", "k": [0.09, 0.32, 0.94], "src": "Gray, de mémoire", "txt": "derrière le court palmaire"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "fige": "déplacé sans gain : son origine attend le rétinaculum, trop haut : à descendre avec les nerfs voisins après la réunion des branches"
+ },
+ "Opponens digiti minimi muscle of hand": {
+  "nom": "Muscle opposant du petit doigt",
+  "origine": [
+   {"a": "Hamate bone", "zone": [["pres", "Hook of hamate bone", 8]], "src": "fiche", "txt": "crochet de l'os crochu"},
+   {"a": "Flexor retinaculum of wrist", "src": "fiche", "txt": "rétinaculum des fléchisseurs", "limite": "le rétinaculum du modèle est trop haut de 1 à 2 cm : la gaine des nerfs voisins est réglée sur sa place, à descendre avec eux après la réunion des branches"}
+  ],
+  "fin": [
+   {"a": "Fifth metacarpal bone", "zone": [["f", 0.15, 0.9], ["face", "med", 80]], "src": "fiche", "txt": "bord médial du corps du 5e métacarpien"}
+  ],
+  "volume": [0.7, 4],
+  "volume_src": "de mémoire : ordre de grandeur chez l’adulte, bornes larges",
+  "regles": [
+   {"t": "sous", "avec": "Abductor digiti minimi of hand", "k": [0.09, 0.32, 0.94], "src": "fiche", "txt": "recouvert par l'abducteur du petit doigt"},
+   {"t": "sous", "avec": "Flexor digiti minimi of hand", "k": [0.09, 0.32, 0.94], "src": "fiche", "txt": "recouvert par le court fléchisseur du petit doigt"},
+   {"t": "insere", "a": "Fifth metacarpal bone", "zone": [["f", 0.25, 0.8], ["face", "med+ant", 45]], "min": 0.5, "d": 3, "src": "Gray, de mémoire", "txt": "s'insère sur presque toute la longueur du bord médial du 5e métacarpien"},
+   {"t": "loin", "avec": "Proximal phalanx of fifth finger of hand", "d": 1, "src": "Gray, de mémoire", "txt": "s'arrête au métacarpien, sans atteindre la phalange"}
+  ],
+  "fige": "déplacé sans gain : son origine attend le rétinaculum, trop haut : à descendre avec les nerfs voisins après la réunion des branches"
+ },
+ "Palmaris brevis muscle": {
+  "origine": [
+   {"a": "Palmar aponeurosis", "src": "Gray, de mémoire", "txt": "bord médial de l'aponévrose palmaire moyenne et rétinaculum des fléchisseurs"}
+  ],
+  "fin": [
+   {"a": "Abductor digiti minimi of hand", "src": "Gray, de mémoire", "txt": "peau du bord ulnaire de la paume (absente de l'extraction) : mesuré contre l'abducteur du petit doigt, juste sous cette peau", "d": 2}
+  ],
+  "volume": [0.2, 2],
+  "volume_src": "de mémoire : lame très mince",
+  "pieces": 1,
+  "regles": [
+   {"t": "sur", "avec": "Abductor digiti minimi of hand", "k": [0.09, 0.32, 0.94], "src": "Gray, de mémoire", "txt": "sous-cutané : devant l'abducteur du petit doigt"},
+   {"t": "sur", "avec": "Flexor digiti minimi of hand", "k": [0.09, 0.32, 0.94], "src": "Gray, de mémoire", "txt": "devant le court fléchisseur du petit doigt"},
+   {"t": "etendue", "sur": "Fifth metacarpal bone", "debut": [-0.35, 0.15], "fin": [0.2, 0.65], "src": "Gray, de mémoire", "txt": "tiers proximal de la paume, sur l'éminence hypothénar"}
+  ],
+  "fige": "lame trop mince : la correction l'aplatissait (volume divisé par quatre)"
+ },
+ "Lumbrical muscles of hand": {
+  "nom": "Muscles lombricaux de la main",
+  "origine": [
+   {"a": "Flexor digitorum profundus", "zone": [["Third metacarpal bone", 0.1, 0.8]], "src": "fiche", "txt": "tendons du fléchisseur profond des doigts, dans la paume"}
+  ],
+  "fin": [
+   {"a": "Extensor digitorum", "zone": [{"pres": "Proximal phalanx of second finger of hand", "d": 6}], "src": "fiche", "txt": "bord latéral de la dossière de l'index"},
+   {"a": "Extensor digitorum", "zone": [{"pres": "Proximal phalanx of third finger of hand", "d": 6}], "src": "fiche", "txt": "bord latéral de la dossière du majeur"},
+   {"a": "Extensor digitorum", "zone": [{"pres": "Proximal phalanx of fourth finger of hand", "d": 6}], "src": "fiche", "txt": "bord latéral de la dossière de l'annulaire"},
+   {"a": "Extensor digitorum", "zone": [{"pres": "Proximal phalanx of fifth finger of hand", "d": 6}], "src": "fiche", "txt": "bord latéral de la dossière du petit doigt"}
+  ],
+  "volume": [1, 8],
+  "volume_src": "de mémoire : quatre muscles grêles, 0,5 à 1,5 cm³ chacun",
+  "pieces": 4,
+  "regles": [
+   {"t": "cote", "avec": "Proximal phalanx of second finger of hand", "k": [0.95, -0.1, 0.3], "ou": [{"pres": "Proximal phalanx of second finger of hand", "d": 3}, ["Proximal phalanx of second finger of hand", 0, 0.4]], "src": "fiche", "txt": "passe du côté radial de l'articulation métacarpo-phalangienne de l'index"},
+   {"t": "cote", "avec": "Proximal phalanx of third finger of hand", "k": [0.95, -0.1, 0.3], "ou": [{"pres": "Proximal phalanx of third finger of hand", "d": 3}, ["Proximal phalanx of third finger of hand", 0, 0.4]], "src": "fiche", "txt": "passe du côté radial de l'articulation métacarpo-phalangienne du majeur"},
+   {"t": "cote", "avec": "Proximal phalanx of fourth finger of hand", "k": [0.95, -0.1, 0.3], "ou": [{"pres": "Proximal phalanx of fourth finger of hand", "d": 3}, ["Proximal phalanx of fourth finger of hand", 0, 0.4]], "src": "fiche", "txt": "passe du côté radial de l'articulation métacarpo-phalangienne de l'annulaire"},
+   {"t": "cote", "avec": "Proximal phalanx of fifth finger of hand", "k": [0.95, -0.1, 0.3], "ou": [{"pres": "Proximal phalanx of fifth finger of hand", "d": 3}, ["Proximal phalanx of fifth finger of hand", 0, 0.4]], "src": "fiche", "txt": "passe du côté radial de l'articulation métacarpo-phalangienne du petit doigt"},
+   {"t": "sur", "avec": "Deep transverse metacarpal ligament", "k": [0.09, 0.32, 0.94], "src": "Gray, de mémoire", "txt": "passent devant le ligament métacarpien transverse profond", "limite": "le passage serait à refaire pour chaque lombrical autour d'un ligament de 1 mm : tendons trop fins pour une déformation lisse"},
+   {"t": "sur", "avec": "Transverse head of adductor pollicis", "k": [0.09, 0.32, 0.94], "src": "fiche", "txt": "devant le chef transverse de l'adducteur du pouce"},
+   {"t": "sur", "avec": "Dorsal interossei muscles of hand", "k": [0.09, 0.32, 0.94], "src": "Gray, de mémoire", "txt": "devant les interosseux"}
+  ],
+  "fige": "déplacé sans gain mesurable"
+ },
+ "Dorsal interossei muscles of hand": {
+  "nom": "Muscles interosseux dorsaux de la main",
+  "origine": [
+   {"a": "First metacarpal bone", "zone": [["f", 0.15, 0.85], ["face", "med", 75]], "src": "fiche", "txt": "face médiale du 1er métacarpien"},
+   {"a": "Second metacarpal bone", "zone": [["f", 0.15, 0.85], ["face", "lat", 75]], "src": "fiche", "txt": "face latérale du 2e métacarpien"},
+   {"a": "Second metacarpal bone", "zone": [["f", 0.15, 0.85], ["face", "med", 75]], "src": "fiche", "txt": "face médiale du 2e métacarpien"},
+   {"a": "Third metacarpal bone", "zone": [["f", 0.15, 0.85], ["face", "lat", 75]], "src": "fiche", "txt": "face latérale du 3e métacarpien"},
+   {"a": "Third metacarpal bone", "zone": [["f", 0.15, 0.85], ["face", "med", 75]], "src": "fiche", "txt": "face médiale du 3e métacarpien"},
+   {"a": "Fourth metacarpal bone", "zone": [["f", 0.15, 0.85], ["face", "lat", 75]], "src": "fiche", "txt": "face latérale du 4e métacarpien"},
+   {"a": "Fourth metacarpal bone", "zone": [["f", 0.15, 0.85], ["face", "med", 75]], "src": "fiche", "txt": "face médiale du 4e métacarpien"},
+   {"a": "Fifth metacarpal bone", "zone": [["f", 0.15, 0.85], ["face", "lat", 75]], "src": "fiche", "txt": "face latérale du 5e métacarpien"}
+  ],
+  "fin": [
+   {"a": "Proximal phalanx of second finger of hand", "zone": [["f", 0, 0.35], ["face", "lat", 80]], "src": "fiche", "txt": "premier : côté radial de la base de la phalange proximale de l'index"},
+   {"a": "Proximal phalanx of third finger of hand", "zone": [["f", 0, 0.35], ["face", "lat", 80]], "src": "fiche", "txt": "deuxième : côté radial de la phalange proximale du majeur"},
+   {"a": "Proximal phalanx of third finger of hand", "zone": [["f", 0, 0.35], ["face", "med", 80]], "src": "fiche", "txt": "troisième : côté ulnaire de la phalange proximale du majeur"},
+   {"a": "Proximal phalanx of fourth finger of hand", "zone": [["f", 0, 0.35], ["face", "med", 80]], "src": "fiche", "txt": "quatrième : côté ulnaire de la phalange proximale de l'annulaire"}
+  ],
+  "volume": [4, 25],
+  "volume_src": "de mémoire : le premier seul fait 3 à 5 cm³",
+  "pieces": 4,
+  "regles": [
+   {"t": "sous", "avec": "Palmar interossei muscles", "k": [0.09, 0.32, 0.94], "src": "fiche", "txt": "en arrière des interosseux palmaires"},
+   {"t": "sous", "avec": "Transverse head of adductor pollicis", "k": [0.09, 0.32, 0.94], "src": "fiche", "txt": "en arrière du chef transverse de l'adducteur du pouce"},
+   {"t": "sous", "avec": "Oblique head of adductor pollicis", "k": [0.09, 0.32, 0.94], "src": "Gray, de mémoire", "txt": "en arrière du chef oblique de l'adducteur du pouce"},
+   {"t": "sous", "avec": "Lumbrical muscles of hand", "k": [0.09, 0.32, 0.94], "src": "Gray, de mémoire", "txt": "en arrière des lombricaux"},
+   {"t": "sous", "avec": "Flexor digitorum profundus", "k": [0.09, 0.32, 0.94], "ou": ["Third metacarpal bone", 0, 1], "src": "Gray, de mémoire", "txt": "en arrière des tendons du fléchisseur profond"},
+   {"t": "sous", "avec": "Deep transverse metacarpal ligament", "k": [0.09, 0.32, 0.94], "src": "Gray, de mémoire", "txt": "passent derrière le ligament métacarpien transverse profond"}
+  ],
+  "fige": "sain avant correction : aucun défaut à corriger, garde sa forme"
+ },
+ "Palmar interossei muscles": {
+  "nom": "Muscles interosseux palmaires",
+  "origine": [
+   {"a": "Second metacarpal bone", "zone": [["f", 0.15, 0.85], ["face", "med", 75]], "src": "fiche", "txt": "face médiale du 2e métacarpien", "limite": "interosseux de l'index et de l'annulaire absents, celui du petit doigt trop grêle dans le modèle"},
+   {"a": "Fourth metacarpal bone", "zone": [["f", 0.15, 0.85], ["face", "lat", 75]], "src": "fiche", "txt": "face latérale du 4e métacarpien", "limite": "interosseux de l'index et de l'annulaire absents, celui du petit doigt trop grêle dans le modèle"},
+   {"a": "Fifth metacarpal bone", "zone": [["f", 0.15, 0.85], ["face", "lat", 75]], "src": "fiche", "txt": "face latérale du 5e métacarpien"}
+  ],
+  "fin": [
+   {"a": "Proximal phalanx of second finger of hand", "zone": [["f", 0, 0.35], ["face", "med", 80]], "src": "fiche", "txt": "premier : côté ulnaire de la base de la phalange proximale de l'index", "limite": "interosseux de l'index et de l'annulaire absents, celui du petit doigt trop grêle dans le modèle"},
+   {"a": "Proximal phalanx of fourth finger of hand", "zone": [["f", 0, 0.35], ["face", "lat", 80]], "src": "fiche", "txt": "deuxième : côté radial de la phalange proximale de l'annulaire", "limite": "interosseux de l'index et de l'annulaire absents, celui du petit doigt trop grêle dans le modèle"},
+   {"a": "Proximal phalanx of fifth finger of hand", "zone": [["f", 0, 0.35], ["face", "lat", 80]], "src": "fiche", "txt": "troisième : côté radial de la phalange proximale du petit doigt"}
+  ],
+  "volume": [1, 8],
+  "volume_src": "de mémoire : trois muscles, environ 1 cm³ chacun",
+  "pieces": 3,
+  "regles": [
+   {"t": "sur", "avec": "Dorsal interossei muscles of hand", "k": [0.09, 0.32, 0.94], "src": "fiche", "txt": "en avant des interosseux dorsaux"},
+   {"t": "sous", "avec": "Flexor digitorum profundus", "k": [0.09, 0.32, 0.94], "src": "Gray, de mémoire", "txt": "en arrière des tendons du fléchisseur profond"},
+   {"t": "sous", "avec": "Lumbrical muscles of hand", "k": [0.09, 0.32, 0.94], "ou": ["Third metacarpal bone", 0, 1], "src": "Gray, de mémoire", "txt": "en arrière des lombricaux", "limite": "interosseux de l'index et de l'annulaire absents, celui du petit doigt trop grêle dans le modèle"},
+   {"t": "sous", "avec": "Deep transverse metacarpal ligament", "k": [0.09, 0.32, 0.94], "src": "Gray, de mémoire", "txt": "passent derrière le ligament métacarpien transverse profond", "limite": "interosseux de l'index et de l'annulaire absents, celui du petit doigt trop grêle dans le modèle"}
+  ],
+  "fige": "la correction étirait l'interosseux du petit doigt vers le 4e métacarpien et le plissait : ce sont deux muscles absents, pas un muscle mal placé",
+  "limites": {"continu": "deux des trois interosseux palmaires manquent dans le modèle", "volume": "deux des trois manquent dans le modèle"}
+ },
+ "Flexor retinaculum of wrist": {
+  "nom": {"fr": "Rétinaculum des fléchisseurs du poignet", "la": "Retinaculum musculorum flexorum manus"},
+  "autre": true,
+  "regles": [
+   {"t": "passe", "par": {"os": "Scaphoid bone", "zone": [["pres", "Tubercle of scaphoid bone", 8]]}, "d": 2, "src": "fiche", "txt": "attaché au tubercule du scaphoïde", "limite": "le rétinaculum du modèle est trop haut de 1 à 2 cm : la gaine des nerfs voisins est réglée sur sa place, à descendre avec eux après la réunion des branches"},
+   {"t": "passe", "par": {"os": "Trapezium bone", "zone": [["face", "ant", 80]]}, "d": 2, "src": "fiche", "txt": "attaché au tubercule du trapèze", "limite": "le rétinaculum du modèle est trop haut de 1 à 2 cm : la gaine des nerfs voisins est réglée sur sa place, à descendre avec eux après la réunion des branches"},
+   {"t": "passe", "par": {"os": "Pisiform bone"}, "d": 2, "src": "fiche", "txt": "attaché au pisiforme"},
+   {"t": "passe", "par": {"os": "Hamate bone", "zone": [["pres", "Hook of hamate bone", 8]]}, "d": 2, "src": "fiche", "txt": "attaché au crochet de l'os crochu", "limite": "le rétinaculum du modèle est trop haut de 1 à 2 cm : la gaine des nerfs voisins est réglée sur sa place, à descendre avec eux après la réunion des branches"},
+   {"t": "sur", "avec": "Humero-ulnar head of flexor digitorum superficialis", "k": "ant", "src": "fiche", "txt": "ferme le canal carpien : devant les tendons du fléchisseur superficiel"},
+   {"t": "sur", "avec": "Flexor digitorum profundus", "k": "ant", "src": "fiche", "txt": "devant les tendons du fléchisseur profond"},
+   {"t": "sur", "avec": "Flexor pollicis longus", "k": "ant", "src": "fiche", "txt": "devant le tendon du long fléchisseur du pouce"},
+   {"t": "sous", "avec": "Palmaris longus muscle", "k": "ant", "src": "fiche", "txt": "derrière le tendon du long palmaire", "limite": "le rétinaculum du modèle est trop haut de 1 à 2 cm : la gaine des nerfs voisins est réglée sur sa place, à descendre avec eux après la réunion des branches"},
+   {"t": "etendue", "sur": "Capitate bone", "debut": [-0.5, 0.4], "fin": [0.4, 1.3], "src": "Gray, de mémoire", "txt": "en regard du carpe, du pisiforme et du scaphoïde au crochet de l'os crochu : ne remonte pas sur l'avant-bras", "limite": "le rétinaculum du modèle est trop haut de 1 à 2 cm : la gaine des nerfs voisins est réglée sur sa place, à descendre avec eux après la réunion des branches"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "fige": "trop haut de 1 à 2 cm : la gaine des nerfs voisins (médian, ulnaire) est réglée sur sa place, à descendre avec eux après la réunion des branches"
+ },
+ "Extensor retinaculum of wrist": {
+  "nom": {"fr": "Rétinaculum des extenseurs du poignet", "la": "Retinaculum musculorum extensorum manus"},
+  "autre": true,
+  "regles": [
+   {"t": "passe", "par": {"os": "Radius", "zone": [["f", 0.88, 1], ["face", "ant+lat", 80]]}, "d": 2, "src": "fiche", "txt": "attaché au bord antérieur du radius, en dehors"},
+   {"t": "passe", "par": {"os": "Triquetrum bone"}, "d": 2, "src": "fiche", "txt": "attaché au triquétrum"},
+   {"t": "passe", "par": {"os": "Pisiform bone"}, "d": 2, "src": "fiche", "txt": "attaché au pisiforme", "limite": "la nappe du modèle s'arrête au triquétrum, 11 mm avant le pisiforme"},
+   {"t": "sur", "avec": "Abductor pollicis longus", "k": "post+lat", "src": "fiche", "txt": "recouvre la première coulisse (long abducteur)"},
+   {"t": "sur", "avec": "Extensor pollicis brevis", "k": "post+lat", "src": "fiche", "txt": "recouvre la première coulisse (court extenseur du pouce)"},
+   {"t": "sur", "avec": "Extensor carpi radialis longus", "k": "post", "src": "fiche", "txt": "recouvre la deuxième coulisse (long extenseur radial)"},
+   {"t": "sur", "avec": "Extensor carpi radialis brevis", "k": "post", "src": "fiche", "txt": "recouvre la deuxième coulisse (court extenseur radial)"},
+   {"t": "sur", "avec": "Extensor pollicis longus", "k": "post", "src": "fiche", "txt": "recouvre la troisième coulisse (long extenseur du pouce)"},
+   {"t": "sur", "avec": "Extensor digitorum", "k": "post", "src": "fiche", "txt": "recouvre la quatrième coulisse (extenseur des doigts)"},
+   {"t": "sur", "avec": "Extensor indicis", "k": "post", "src": "fiche", "txt": "recouvre la quatrième coulisse (extenseur de l'index)"},
+   {"t": "sur", "avec": "Extensor digiti minimi", "k": "post", "src": "fiche", "txt": "recouvre la cinquième coulisse (extenseur du petit doigt)"},
+   {"t": "sur", "avec": "Ulnar head of extensor carpi ulnaris", "k": "post", "src": "fiche", "txt": "recouvre la sixième coulisse (extenseur ulnaire du carpe)"},
+   {"t": "longe", "avec": "Radius", "d": 3, "ou": ["Radius", 0.9, 1], "src": "Gray, de mémoire", "txt": "cloisons fixées au radius et à l'ulna : appliqué contre les os"}
+  ],
+  "nom_src": "ordre des mots de la Terminologia Anatomica, de mémoire",
+  "fige": "la correction décollait ses attaches du radius et du triquétrum ; les tendons qu'il couvre bougent peu"
+ },
+ "Common flexor tendon sheath": {
+  "nom": "Gaine tendineuse commune des fléchisseurs",
+  "autre": true,
+  "regles": [
+   {"t": "sous", "avec": "Flexor retinaculum of wrist", "k": "ant", "ou": ["Capitate bone", 0, 1], "src": "fiche", "txt": "derrière le rétinaculum des fléchisseurs"},
+   {"t": "longe", "avec": "Humero-ulnar head of flexor digitorum superficialis", "d": 3, "ou": ["Capitate bone", -1, 2], "src": "fiche", "txt": "entoure les tendons du fléchisseur superficiel"},
+   {"t": "longe", "avec": "Flexor digitorum profundus", "d": 3, "src": "fiche", "txt": "entoure les tendons du fléchisseur profond"},
+   {"t": "etendue", "sur": "Capitate bone", "debut": [-2.2, -0.4], "src": "Gray, de mémoire", "txt": "commence 2 à 4 cm au-dessus du rétinaculum"},
+   {"t": "passe", "par": {"os": "Distal phalanx of fifth finger of hand"}, "d": 2, "src": "Gray, de mémoire", "txt": "se prolonge en règle jusqu'à la phalange distale du petit doigt (gaine digito-carpienne ulnaire)", "limite": "la gaine du petit doigt manque dans le modèle au-delà de la phalange proximale"}
+  ],
+  "fige": "gaine : suit des tendons qui ne bougent pas"
+ },
+ "Superficial transverse metacarpal ligament": {
+  "nom": "Ligament métacarpien transverse superficiel",
+  "autre": true,
+  "regles": [
+   {"t": "sur", "avec": "Humero-ulnar head of flexor digitorum superficialis", "k": [0.09, 0.32, 0.94], "src": "R", "txt": "superficiel : devant les tendons fléchisseurs"},
+   {"t": "sur", "avec": "Lumbrical muscles of hand", "k": [0.09, 0.32, 0.94], "src": "Gray, de mémoire", "txt": "devant les lombricaux"},
+   {"t": "sur", "avec": "Deep transverse metacarpal ligament", "k": [0.09, 0.32, 0.94], "src": "Gray, de mémoire", "txt": "devant le ligament transverse profond, à distance de lui"},
+   {"t": "etendue", "sur": "Third metacarpal bone", "debut": [0.4, 1], "fin": [0.8, 1.6], "src": "fiche", "txt": "à la partie distale de la paume, près de la racine des doigts"},
+   {"t": "longe", "avec": "Palmar aponeurosis", "d": 3, "src": "fiche", "txt": "dans le même plan que l'aponévrose palmaire moyenne, dont il fait partie"}
+  ],
+  "fige": "sain avant correction"
+ }
+}

@@ -1,0 +1,856 @@
+{
+  "_": "Bassin et cuisse : ilio-psoas, fessiers, pelvi-trochantériens, plancher pelvien, périnée, cuisse. « R » : texte de Renard, liste des muscles de la hanche et de la cuisse. Format : outils/muscles/LISEZMOI.md.",
+  "Psoas major": {
+    "nom": "Grand psoas",
+    "volume": [70, 380],
+    "volume_src": "de mémoire : 97 g à 274 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Vertebra T12", "zone": [["med", 0.5, 1], ["ant", 0, 0.5], ["face", "lat", 75]], "src": "fiche ; R (ilio-psoas : corps de T12 à L4)", "txt": "face latérale du corps de T12"},
+      {"a": "Vertebra L1", "zone": [["med", 0.5, 1], ["ant", 0, 0.5], ["face", "lat", 75]], "src": "fiche ; R (ilio-psoas : corps de T12 à L4)", "txt": "face latérale du corps de L1"},
+      {"a": "Vertebra L2", "zone": [["med", 0.5, 1], ["ant", 0, 0.5], ["face", "lat", 75]], "src": "fiche ; R (ilio-psoas : corps de T12 à L4)", "txt": "face latérale du corps de L2"},
+      {"a": "Vertebra L3", "zone": [["med", 0.5, 1], ["ant", 0, 0.5], ["face", "lat", 75]], "src": "fiche ; R (ilio-psoas : corps de T12 à L4)", "txt": "face latérale du corps de L3"},
+      {"a": "Vertebra L4", "zone": [["med", 0.5, 1], ["ant", 0, 0.5], ["face", "lat", 75]], "src": "fiche ; R (ilio-psoas : corps de T12 à L4)", "txt": "face latérale du corps de L4"},
+      {"a": "Vertebra L1", "zone": [["med", 0.7, 1], ["ant", 0.25, 0.75]], "src": "fiche", "txt": "processus transverse de L1"},
+      {"a": "Vertebra L2", "zone": [["med", 0.7, 1], ["ant", 0.25, 0.75]], "src": "fiche", "txt": "processus transverse de L2"},
+      {"a": "Vertebra L3", "zone": [["med", 0.7, 1], ["ant", 0.25, 0.75]], "src": "fiche", "txt": "processus transverse de L3"},
+      {"a": "Vertebra L4", "zone": [["med", 0.7, 1], ["ant", 0.25, 0.75]], "src": "fiche", "txt": "processus transverse de L4"},
+      {"a": "Vertebra L5", "zone": [["med", 0.7, 1], ["ant", 0.25, 0.75]], "src": "fiche", "txt": "processus transverse de L5"}
+    ],
+    "fin": [
+      {"a": "Femur", "zone": [["f", 0.17, 0.235], ["med", 0.42, 0.58], ["ant", 0.45, 0.75]], "src": "fiche ; R", "txt": "petit trochanter"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Iliacus muscle", "k": "med", "ou": ["Hip bone", 0.15, 0.55], "src": "fiche", "txt": "médial au muscle iliaque dans la fosse iliaque"},
+      {"t": "passe", "par": {"os": "Hip bone", "zone": [["pres", "Iliopubic eminence", 14]]}, "d": 3, "src": "Gray, de mémoire", "txt": "passe dans la gouttière entre l'épine iliaque antéro-inférieure et l'éminence ilio-pubienne"},
+      {"t": "sous", "avec": "Inguinal ligament", "k": "ant", "src": "fiche", "txt": "passe sous (en arrière de) le ligament inguinal"},
+      {"t": "sur", "avec": "Articular capsule of hip joint", "k": "ant", "ou": ["Femur", 0, 0.12], "src": "fiche", "txt": "passe devant la tête et le col du fémur"},
+      {"t": "passe", "par": {"repere": "Arcuate line of ilium"}, "d": 10, "src": "fiche", "txt": "longe le détroit supérieur (ligne arquée)"},
+      {"t": "cote", "avec": "Pectineus muscle", "k": "lat", "ou": ["Hip bone", 0.62, 0.8], "src": "fiche (pectiné) ; R", "txt": "latéral au pectiné dans le triangle fémoral"},
+      {"t": "cote", "avec": "Quadratus lumborum muscle", "k": "med+ant", "ou": {"dela": {"bord": ["Hip bone", "sup"]}, "vers": "sup"}, "src": "Gray, de mémoire", "txt": "en avant et en dedans du carré des lombes, au-dessus de la crête iliaque"},
+      {"t": "cote", "avec": "Vertebra L3", "k": "lat+ant", "src": "fiche", "txt": "latéral aux corps vertébraux lombaires"}
+    ],
+    "corrige": {"libre": ["Femur"], "lisse": 3, "ordres": [{"t": "champ", "ou": ["Femur", 0.1, 0.3], "pts": [[80, 835, -20, -0.0, -0.0, -0.0], [104, 835, -20, -0.0, -0.0, -0.0], [92, 835, -10, -0.0, -0.0, -0.0], [92, 835, -35, -0.0, -0.0, -0.0], [80, 820, -20, -1.4, -0.4, -0.7], [104, 820, -20, -1.4, -0.4, -0.7], [92, 820, -10, -1.4, -0.4, -0.7], [92, 820, -35, -1.4, -0.4, -0.7], [80, 805, -20, -3.4, -1.0, -1.8], [104, 805, -20, -3.4, -1.0, -1.8], [92, 805, -10, -3.4, -1.0, -1.8], [92, 805, -35, -3.4, -1.0, -1.8], [80, 785, -20, -3.4, -1.0, -1.8], [104, 785, -20, -3.4, -1.0, -1.8], [92, 785, -10, -3.4, -1.0, -1.8], [92, 785, -35, -3.4, -1.0, -1.8]], "poids": 5}]},
+    "limites": {"os": "bout rond enfoncé dans le petit trochanter : le sortir entièrement l'écrase en lame"}
+  },
+  "Iliacus muscle": {
+    "nom": "Muscle iliaque",
+    "volume": [80, 260],
+    "volume_src": "de mémoire : 113 g à 177 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.04, 0.42], ["ant", 0.12, 0.65], ["face", "med+ant", 60]], "src": "fiche", "txt": "fosse iliaque"},
+      {"a": "Sacrum", "zone": [["med", 0.82, 1], ["sup", 0, 0.45], ["face", "ant+sup", 75]], "src": "fiche", "txt": "aile du sacrum", "limite": "le faisceau né de l'aile du sacrum manque au modèle ; le tirer de 9 mm ferait une languette"}
+    ],
+    "fin": [
+      {"a": "Femur", "zone": [["f", 0.17, 0.235], ["med", 0.42, 0.58], ["ant", 0.45, 0.75]], "src": "fiche ; R", "txt": "petit trochanter, avec le grand psoas"}
+    ],
+    "regles": [
+      {"t": "insere", "a": "Hip bone", "zone": [["f", 0.06, 0.4], ["ant", 0.15, 0.6], ["face", "med+ant", 55]], "min": 0.5, "src": "fiche", "txt": "remplit la fosse iliaque"},
+      {"t": "cote", "avec": "Psoas major", "k": "lat", "ou": ["Hip bone", 0.15, 0.55], "src": "fiche", "txt": "latéral au grand psoas"},
+      {"t": "sous", "avec": "Inguinal ligament", "k": "ant", "src": "fiche", "txt": "passe sous (en arrière de) le ligament inguinal"},
+      {"t": "sur", "avec": "Articular capsule of hip joint", "k": "ant", "ou": ["Femur", 0, 0.12], "src": "fiche", "txt": "passe devant l'articulation de la hanche"},
+      {"t": "longe", "avec": "Psoas major", "d": 3, "ou": ["Hip bone", 0.4, 0.75], "src": "fiche", "txt": "accolé au bord latéral du psoas au niveau de la hanche"},
+      {"t": "cote", "avec": "Sartorius muscle", "k": "med+post", "ou": ["Hip bone", 0.4, 0.6], "src": "Gray, de mémoire", "txt": "en dedans du sartorius sous le ligament inguinal"}
+    ],
+    "fige": "aucun gain à déplacer : seul manque le faisceau né du sacrum"
+  },
+  "Gluteus maximus muscle": {
+    "nom": "Muscle grand fessier",
+    "volume": [350, 1200],
+    "volume_src": "de mémoire : 547 g à 849 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.02, 0.36], ["ant", 0.78, 1], ["face", "lat+post", 75]], "src": "fiche ; R", "txt": "os coxal en arrière de la ligne glutéale postérieure"},
+      {"a": "Sacrum", "zone": [["sup", 0.35, 1], ["med", 0.62, 1], ["face", "post", 70]], "src": "fiche ; R", "txt": "face dorsale et bord latéral du sacrum"},
+      {"a": "Coccyx", "zone": [["med", 0.6, 1]], "src": "fiche ; R", "txt": "bord latéral du coccyx"},
+      {"a": "Sacrotuberous ligament", "src": "fiche ; R", "txt": "ligament sacro-tubéral"}
+    ],
+    "fin": [
+      {"a": "Femur", "zone": [["f", 0.2, 0.36], ["face", "post+lat", 60], ["med", 0.6, 0.9]], "src": "fiche ; R", "txt": "tubérosité glutéale"},
+      {"a": "Iliotibial tract", "src": "fiche ; R", "txt": "tractus ilio-tibial"}
+    ],
+    "regles": [
+      {"t": "sur", "avec": "Gluteus medius muscle", "k": "post+lat", "src": "fiche ; R", "txt": "premier plan : recouvre la partie postérieure du moyen fessier"},
+      {"t": "sur", "avec": "Piriformis muscle", "k": "post", "ou": {"dela": {"xyz": [48, 880, -60]}, "vers": "lat"}, "src": "fiche ; R", "txt": "recouvre le piriforme"},
+      {"t": "sur", "avec": "Quadratus femoris muscle", "k": "post", "src": "fiche ; R", "txt": "recouvre le carré fémoral"},
+      {"t": "sur", "avec": ["Obturator internus", "Superior gemellus muscle", "Inferior gemellus muscle"], "k": "post", "src": "fiche ; R", "txt": "recouvre l'obturateur interne et les jumeaux"},
+      {"t": "sur", "avec": "Long head of biceps femoris", "k": "post", "src": "Gray, de mémoire", "txt": "recouvre l'origine des ischio-jambiers"},
+      {"t": "sur", "avec": "Femur", "k": "post+lat", "ou": ["Femur", 0.06, 0.18], "src": "fiche", "txt": "passe derrière le grand trochanter, dont une bourse le sépare"},
+      {"t": "etendue", "sur": "Femur", "fin": [0.25, 0.42], "src": "fiche (tubérosité glutéale)", "txt": "descend jusqu'au tiers supérieur du fémur, sans le dépasser"}
+    ]
+  },
+  "Gluteus medius muscle": {
+    "nom": "Muscle moyen fessier",
+    "volume": [170, 480],
+    "volume_src": "de mémoire : 273 g à 323 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.02, 0.42], ["ant", 0.12, 0.85], ["face", "lat", 75]], "src": "fiche ; R", "txt": "face glutéale de l'ilium, entre les lignes glutéales antérieure et postérieure"}
+    ],
+    "fin": [
+      {"a": "Femur", "zone": [["f", 0.05, 0.16], ["med", 0.85, 1], ["face", "lat+post", 75]], "src": "fiche ; R", "txt": "face latérale du grand trochanter"}
+    ],
+    "regles": [
+      {"t": "sur", "avec": "Gluteus minimus muscle", "k": "lat", "src": "fiche", "txt": "recouvre le petit fessier"},
+      {"t": "sous", "avec": "Gluteus maximus muscle", "k": "post+lat", "src": "fiche", "txt": "recouvert en arrière par le grand fessier"},
+      {"t": "cote", "avec": "Tensor fasciae latae", "k": "post", "ou": ["Hip bone", 0.1, 0.7], "src": "fiche (tenseur)", "txt": "en arrière du tenseur du fascia lata"},
+      {"t": "sous", "avec": "Iliotibial tract", "k": "lat", "src": "Gray, de mémoire", "txt": "recouvert en dehors par le fascia lata et le tractus ilio-tibial"},
+      {"t": "cote", "avec": "Piriformis muscle", "k": "sup", "axe": "lat", "src": "R (région glutéale)", "txt": "au-dessus du piriforme, dont le sépare le foramen supra-piriforme"}
+    ],
+    "fige": "sain, rien à corriger"
+  },
+  "Gluteus minimus muscle": {
+    "nom": "Muscle petit fessier",
+    "volume": [50, 180],
+    "volume_src": "de mémoire : une centaine de cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.15, 0.55], ["ant", 0.12, 0.72], ["face", "lat", 75]], "src": "fiche ; R", "txt": "face glutéale de l'ilium, entre les lignes glutéales antérieure et inférieure"}
+    ],
+    "fin": [
+      {"a": "Femur", "zone": [["f", 0.05, 0.16], ["med", 0.75, 1], ["ant", 0.15, 0.5], ["face", "ant+lat", 75]], "src": "fiche ; R", "txt": "face antérieure (bord antéro-supérieur) du grand trochanter"}
+    ],
+    "regles": [
+      {"t": "sous", "avec": "Gluteus medius muscle", "k": "lat", "src": "fiche", "txt": "recouvert par le moyen fessier"},
+      {"t": "sur", "avec": "Articular capsule of hip joint", "k": "sup+lat", "src": "fiche", "txt": "recouvre la capsule de la hanche"},
+      {"t": "cote", "avec": "Piriformis muscle", "k": "ant+sup", "axe": "lat", "src": "Gray, de mémoire", "txt": "en avant et au-dessus du piriforme"},
+      {"t": "etendue", "sur": "Hip bone", "debut": [0.1, 0.4], "src": "fiche ; R", "txt": "son origine reste sous la ligne glutéale antérieure : il ne monte pas jusqu'à la crête"},
+      {"t": "longe", "avec": "Hip bone", "d": 3, "ou": ["Hip bone", 0.2, 0.5], "src": "Gray, de mémoire", "txt": "appliqué contre l'ilium"}
+    ],
+    "fige": "sain, rien à corriger"
+  },
+  "Tensor fasciae latae": {
+    "nom": "Muscle tenseur du fascia lata",
+    "volume": [30, 110],
+    "volume_src": "de mémoire : 65 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.15, 0.42], ["ant", 0, 0.2], ["face", "lat", 80]], "src": "fiche ; R", "txt": "épine iliaque antéro-supérieure et crête iliaque voisine, latéralement au sartorius"}
+    ],
+    "fin": [
+      {"a": "Iliotibial tract", "zone": [["f", 0.2, 0.6]], "src": "fiche ; R", "txt": "tractus ilio-tibial"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Sartorius muscle", "k": "lat+post", "ou": ["Hip bone", 0.25, 0.45], "src": "R", "txt": "en arrière et en dehors du sartorius à l'origine"},
+      {"t": "cote", "avec": "Sartorius muscle", "k": "lat", "ou": ["Hip bone", 0.45, 0.95], "src": "fiche", "txt": "latéral au sartorius plus bas"},
+      {"t": "cote", "avec": "Gluteus medius muscle", "k": "ant", "ou": ["Hip bone", 0.1, 0.7], "src": "fiche", "txt": "en avant du moyen fessier"},
+      {"t": "cote", "avec": "Rectus femoris muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "latéral au droit fémoral"},
+      {"t": "sur", "avec": "Gluteus minimus muscle", "k": "ant+lat", "src": "Gray, de mémoire", "txt": "en avant et en dehors du petit fessier"},
+      {"t": "etendue", "sur": "Femur", "fin": [0.12, 0.45], "src": "Gray, de mémoire", "txt": "se perd dans le tractus au tiers supérieur de la cuisse"}
+    ],
+    "fige": "sain, rien à corriger"
+  },
+  "Piriformis muscle": {
+    "nom": "Muscle piriforme",
+    "volume": [13, 60],
+    "volume_src": "de mémoire : 20 à 45 cm³",
+    "origine": [
+      {"a": "Sacrum", "zone": [["sup", 0.25, 0.95], ["med", 0.55, 1], ["face", "ant", 80]], "src": "fiche ; R", "txt": "face pelvienne du sacrum, S2 à S4"}
+    ],
+    "fin": [
+      {"a": "Femur", "zone": [["f", 0.04, 0.085], ["med", 0.72, 1]], "src": "fiche ; R", "txt": "bord supérieur du grand trochanter, partie médiale de la pointe"}
+    ],
+    "regles": [
+      {"t": "passe", "par": {"entre": [{"repere": "Greater sciatic notch"}, {"repere": "Ischial spine"}, 0.4]}, "d": 10, "src": "fiche ; R", "txt": "sort du bassin par la grande ouverture sciatique, au-dessous de la grande incisure"},
+      {"t": "cote", "avec": "Superior gemellus muscle", "k": "sup", "axe": "lat", "src": "fiche (jumeau supérieur)", "txt": "passe au-dessus de l'épine ischiatique et du jumeau supérieur"},
+      {"t": "cote", "avec": "Gluteus medius muscle", "k": "inf", "axe": "lat", "src": "Gray, de mémoire", "txt": "au-dessous du moyen fessier"},
+      {"t": "sous", "avec": "Gluteus maximus muscle", "k": "post", "ou": {"dela": {"xyz": [48, 880, -60]}, "vers": "lat"}, "src": "fiche ; R", "txt": "recouvert par le grand fessier"},
+      {"t": "sur", "avec": "Articular capsule of hip joint", "k": "post", "src": "Gray, de mémoire", "txt": "en arrière du ligament ischio-fémoral et de la capsule de la hanche"},
+      {"t": "cote", "avec": "Coccygeus muscle", "k": "sup", "axe": "lat", "src": "Gray, de mémoire", "txt": "au-dessus du muscle coccygien"}
+    ],
+    "fige": "sain, rien à corriger"
+  },
+  "Superior gemellus muscle": {
+    "nom": "Muscle jumeau supérieur",
+    "volume": [1.5, 12],
+    "volume_src": "de mémoire : quelques cm³",
+    "origine": [
+      {"a": "Hip bone", "zone": [["pres", "Ischial spine", 10]], "src": "fiche ; R", "txt": "épine ischiatique, face externe"}
+    ],
+    "fin": [
+      {"a": "Femur", "zone": [["f", 0.055, 0.115], ["med", 0.66, 0.9], ["ant", 0.35, 0.8], ["face", "med+post", 75]], "src": "fiche ; R", "txt": "fosse trochantérique, face médiale du grand trochanter"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Obturator internus", "k": "sup", "axe": "lat", "ou": ["Hip bone", 0, 0.5, "lat"], "src": "fiche", "txt": "longe le bord supérieur du tendon de l'obturateur interne"},
+      {"t": "cote", "avec": "Piriformis muscle", "k": "inf", "axe": "lat", "src": "fiche", "txt": "au-dessous du piriforme"},
+      {"t": "sous", "avec": "Gluteus maximus muscle", "k": "post", "src": "fiche (grand fessier) ; R", "txt": "recouvert par le grand fessier"},
+      {"t": "longe", "avec": "Obturator internus", "axe": "lat", "d": 3, "ou": ["Hip bone", 0, 0.5, "lat"], "src": "fiche", "txt": "accolé au tendon de l'obturateur interne", "limite": "une seule tranche sur treize s'écarte, à l'épine ischiatique"},
+      {"t": "sur", "avec": "Articular capsule of hip joint", "k": "post", "src": "Gray, de mémoire", "txt": "en arrière de la capsule de la hanche"}
+    ],
+    "fige": "défaut d'une seule tranche à l'épine ischiatique, que la correction ne change pas"
+  },
+  "Inferior gemellus muscle": {
+    "nom": "Muscle jumeau inférieur",
+    "volume": [1.5, 12],
+    "volume_src": "de mémoire : quelques cm³",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.76, 0.9], ["ant", 0.6, 0.86], ["med", 0.35, 0.7]], "src": "fiche ; R", "txt": "partie haute de la tubérosité ischiatique, sous la petite incisure"}
+    ],
+    "fin": [
+      {"a": "Femur", "zone": [["f", 0.055, 0.115], ["med", 0.66, 0.9], ["ant", 0.35, 0.8], ["face", "med+post", 75]], "src": "fiche ; R", "txt": "fosse trochantérique, face médiale du grand trochanter"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Obturator internus", "k": "inf", "axe": "lat", "ou": ["Hip bone", 0, 0.5, "lat"], "src": "fiche", "txt": "longe le bord inférieur du tendon de l'obturateur interne"},
+      {"t": "cote", "avec": "Quadratus femoris muscle", "k": "sup", "axe": "lat", "src": "fiche", "txt": "au-dessus du carré fémoral"},
+      {"t": "sous", "avec": "Gluteus maximus muscle", "k": "post", "src": "fiche (grand fessier) ; R", "txt": "recouvert par le grand fessier"},
+      {"t": "longe", "avec": "Obturator internus", "axe": "lat", "d": 3, "ou": ["Hip bone", 0, 0.5, "lat"], "src": "fiche", "txt": "accolé au tendon de l'obturateur interne"},
+      {"t": "sur", "avec": "Articular capsule of hip joint", "k": "post", "src": "Gray, de mémoire", "txt": "en arrière de la capsule de la hanche"}
+    ],
+    "corrige": {"ordres": [{"t": "pousse", "ou": ["Hip bone", -0.5, 0.34, "lat"], "mm": [0, -5, 1.5]}]}
+  },
+  "Obturator internus": {
+    "nom": "Obturateur interne",
+    "volume": [12, 60],
+    "volume_src": "de mémoire : 20 à 45 cm³",
+    "origine": [
+      {"a": "Obturator membrane", "src": "fiche ; R", "txt": "face interne de la membrane obturatrice"},
+      {"a": "Hip bone", "zone": [["f", 0.62, 0.95], ["face", "med+post", 65], ["ant", 0.15, 0.68]], "src": "fiche", "txt": "pourtour pelvien du foramen obturé"}
+    ],
+    "fin": [
+      {"a": "Femur", "zone": [["f", 0.055, 0.115], ["med", 0.66, 0.9], ["ant", 0.35, 0.8], ["face", "med+post", 75]], "src": "fiche ; R", "txt": "fosse trochantérique, face médiale du grand trochanter"}
+    ],
+    "regles": [
+      {"t": "passe", "par": {"os": "Hip bone", "zone": [["f", 0.7, 0.79], ["ant", 0.7, 0.82], ["med", 0.28, 0.55]]}, "d": 3, "src": "fiche ; R", "txt": "sort du bassin en se coudant sur la petite incisure ischiatique"},
+      {"t": "entre", "avec": ["Superior gemellus muscle", "Inferior gemellus muscle"], "axe": "lat", "ou": ["Hip bone", 0, 0.5, "lat"], "src": "fiche ; R", "txt": "son tendon passe entre les deux jumeaux"},
+      {"t": "sous", "avec": "Gluteus maximus muscle", "k": "post", "src": "fiche (grand fessier) ; R", "txt": "recouvert par le grand fessier hors du bassin"},
+      {"t": "cote", "avec": ["Pubococcygeus muscle", "Iliococcygeus muscle"], "k": "lat", "axe": "ant", "ou": ["Hip bone", 0.2, 0.65, "ant"], "src": "fiche (iliococcygien)", "txt": "latéral à l'élévateur de l'anus, qui naît de l'arcade tendue sur son fascia"},
+      {"t": "sur", "avec": "Obturator externus", "k": "med+sup", "ou": ["Hip bone", 0.2, 0.6, "ant"], "src": "fiche", "txt": "en dedans de l'obturateur externe, dont le sépare la membrane"},
+      {"t": "insere", "a": "Obturator membrane", "min": 0.6, "src": "fiche ; R", "txt": "couvre la face interne de la membrane obturatrice"}
+    ],
+    "fige": "aucun gain mesurable : le jumeau inférieur est corrigé à sa place"
+  },
+  "Obturator externus": {
+    "nom": "Obturateur externe",
+    "volume": [14, 70],
+    "volume_src": "de mémoire : 25 à 50 cm³",
+    "origine": [
+      {"a": "Obturator membrane", "src": "fiche ; R", "txt": "face externe de la membrane obturatrice"},
+      {"a": "Hip bone", "zone": [["f", 0.74, 0.97], ["ant", 0.1, 0.6], ["face", "lat", 75]], "src": "fiche ; R", "txt": "pourtour externe du foramen obturé"}
+    ],
+    "fin": [
+      {"a": "Femur", "zone": [["f", 0.055, 0.115], ["med", 0.66, 0.9], ["ant", 0.35, 0.8], ["face", "med+post", 75]], "src": "fiche ; R", "txt": "fosse trochantérique"}
+    ],
+    "regles": [
+      {"t": "passe", "par": {"os": "Femur", "zone": [["f", 0.08, 0.16], ["med", 0.35, 0.7], ["face", "inf+post", 60]]}, "d": 3, "src": "fiche", "txt": "contourne le dessous puis l'arrière du col du fémur"},
+      {"t": "sous", "avec": "Quadratus femoris muscle", "k": "post", "src": "fiche ; R", "txt": "en avant (en profondeur) du carré fémoral"},
+      {"t": "sous", "avec": ["Pectineus muscle", "Adductor brevis"], "k": "ant", "src": "Gray, de mémoire", "txt": "en arrière du pectiné et des adducteurs"},
+      {"t": "sous", "avec": "Obturator internus", "k": "med+sup", "ou": ["Hip bone", 0.2, 0.6, "ant"], "src": "fiche", "txt": "en dehors de la membrane obturatrice, séparé de l'obturateur interne par elle"},
+      {"t": "cote", "avec": "Obturator internus", "k": "inf", "axe": "lat", "ou": ["Hip bone", 0, 0.38, "lat"], "src": "Gray, de mémoire", "txt": "au-dessous de l'obturateur interne et des jumeaux jusqu'au fémur"},
+      {"t": "insere", "a": "Obturator membrane", "min": 0.6, "src": "fiche ; R", "txt": "couvre la face externe de la membrane obturatrice"}
+    ]
+  },
+  "Quadratus femoris muscle": {
+    "nom": "Muscle carré fémoral",
+    "volume": [9, 45],
+    "volume_src": "de mémoire : 15 à 35 cm³",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.82, 1], ["ant", 0.55, 0.82], ["face", "lat", 75]], "src": "fiche ; R", "txt": "bord latéral de la tubérosité ischiatique"}
+    ],
+    "fin": [
+      {"a": "Femur", "zone": [["f", 0.1, 0.2], ["med", 0.55, 0.85], ["face", "post", 70]], "src": "fiche ; R", "txt": "tubercule carré et crête intertrochantérique"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Inferior gemellus muscle", "k": "inf", "axe": "lat", "src": "fiche", "txt": "au-dessous du jumeau inférieur"},
+      {"t": "cote", "avec": ["Adductor magnus", "(Adductor minimus)"], "k": "sup+post", "axe": "lat", "src": "fiche", "txt": "au-dessus du bord supérieur du grand adducteur"},
+      {"t": "sur", "avec": "Obturator externus", "k": "post", "src": "fiche ; R", "txt": "en arrière de l'obturateur externe"},
+      {"t": "sous", "avec": "Gluteus maximus muscle", "k": "post", "src": "fiche (grand fessier) ; R", "txt": "recouvert par le grand fessier"},
+      {"t": "passe", "par": {"os": "Femur", "zone": [["f", 0.17, 0.235], ["med", 0.42, 0.58], ["ant", 0.45, 0.75]]}, "d": 3, "src": "fiche", "txt": "passe derrière le petit trochanter"}
+    ]
+  },
+  "Pectineus muscle": {
+    "nom": "Muscle pectiné",
+    "volume": [22, 100],
+    "volume_src": "de mémoire : une soixantaine de cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.58, 0.79], ["ant", 0.02, 0.32], ["med", 0.08, 0.52], ["face", "sup+ant", 75]], "src": "fiche ; R", "txt": "pecten du pubis"}
+    ],
+    "fin": [
+      {"a": "Femur", "zone": [["f", 0.2, 0.34], ["med", 0.48, 0.75], ["face", "post+med", 70]], "src": "fiche ; R", "txt": "ligne pectinée, du petit trochanter à la ligne âpre"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": ["Psoas major", "Iliacus muscle"], "k": "med", "ou": ["Hip bone", 0.62, 0.95], "src": "fiche ; R", "txt": "médial à l'ilio-psoas"},
+      {"t": "cote", "avec": "Adductor longus", "k": "lat", "ou": ["Femur", 0, 0.25], "src": "fiche (long adducteur) ; R", "txt": "latéral au long adducteur, dans le même plan"},
+      {"t": "sur", "avec": "Adductor brevis", "k": "ant", "src": "fiche (court adducteur) ; R", "txt": "en avant du court adducteur"},
+      {"t": "sur", "avec": "Obturator externus", "k": "ant", "src": "Gray, de mémoire", "txt": "en avant de l'obturateur externe"},
+      {"t": "cote", "avec": "Vastus medialis muscle", "k": "med", "ou": ["Femur", 0.19, 0.28], "src": "Gray, de mémoire", "txt": "médial au vaste médial en haut"},
+      {"t": "cote", "avec": "Vastus medialis muscle", "k": "post", "ou": ["Femur", 0.29, 0.34], "src": "Gray, de mémoire", "txt": "en arrière du vaste médial à la ligne pectinée"}
+    ]
+  },
+  "Adductor longus": {
+    "nom": "Long adducteur",
+    "volume": [50, 250],
+    "volume_src": "de mémoire : 74 g à 162 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.73, 0.88], ["med", 0, 0.22], ["ant", 0, 0.25]], "src": "fiche ; R", "txt": "corps du pubis, sous la crête pubienne, près de la symphyse"}
+    ],
+    "fin": [
+      {"a": "Femur", "zone": [["f", 0.4, 0.72], ["face", "post+med", 60], ["ant", 0.4, 0.7]], "src": "fiche ; R", "txt": "tiers moyen de la lèvre médiale de la ligne âpre"}
+    ],
+    "regles": [
+      {"t": "sur", "avec": "Adductor brevis", "k": "ant", "src": "fiche ; R", "txt": "en avant du court adducteur"},
+      {"t": "sur", "avec": "Adductor magnus", "k": "ant", "src": "fiche ; R", "txt": "en avant du grand adducteur"},
+      {"t": "cote", "avec": "Pectineus muscle", "k": "med", "ou": ["Femur", 0, 0.25], "src": "fiche ; R", "txt": "médial au pectiné"},
+      {"t": "cote", "avec": "Gracilis muscle", "k": "lat+ant", "src": "Gray, de mémoire", "txt": "en dehors et en avant du gracile"},
+      {"t": "cote", "avec": "Vastus medialis muscle", "k": "med", "ou": ["Femur", 0.2, 0.42], "src": "Gray, de mémoire", "txt": "en dedans du vaste médial au tiers supérieur"},
+      {"t": "cote", "avec": "Vastus medialis muscle", "k": "post", "ou": ["Femur", 0.45, 0.7], "src": "Gray, de mémoire", "txt": "en arrière du vaste médial à la ligne âpre"},
+      {"t": "etendue", "sur": "Femur", "fin": [0.6, 0.76], "src": "fiche ; R", "txt": "se termine au tiers moyen du fémur"}
+    ],
+    "corrige": {"ordres": [{"t": "vers", "ou": ["Hip bone", -1, 0.83], "a": "Hip bone", "zone": [["pres", "Pubic tubercle", 25]], "d": 0, "ensemble": true, "poids": 4}]}
+  },
+  "Adductor brevis": {
+    "nom": "Court adducteur",
+    "volume": [35, 160],
+    "volume_src": "de mémoire : 54 g à 105 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.74, 0.92], ["med", 0, 0.25], ["ant", 0, 0.4]], "src": "fiche ; R", "txt": "corps et branche inférieure du pubis"}
+    ],
+    "fin": [
+      {"a": "Femur", "zone": [["f", 0.2, 0.5], ["face", "post+med", 65], ["ant", 0.4, 0.75]], "src": "fiche ; R", "txt": "ligne pectinée et tiers supérieur de la ligne âpre"}
+    ],
+    "regles": [
+      {"t": "sous", "avec": "Pectineus muscle", "k": "ant", "src": "fiche ; R", "txt": "en arrière du pectiné"},
+      {"t": "sous", "avec": "Adductor longus", "k": "ant", "src": "fiche ; R", "txt": "en arrière du long adducteur"},
+      {"t": "sur", "avec": ["Adductor magnus", "(Adductor minimus)"], "k": "ant", "src": "fiche ; R", "txt": "en avant du grand adducteur"},
+      {"t": "cote", "avec": "Gracilis muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "latéral au gracile"},
+      {"t": "etendue", "sur": "Femur", "fin": [0.36, 0.52], "src": "fiche ; R", "txt": "ne dépasse pas la moitié supérieure de la ligne âpre"}
+    ]
+  },
+  "Adductor magnus": {
+    "nom": "Grand adducteur",
+    "volume": [200, 850],
+    "volume_src": "de mémoire : 324 g à 559 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.84, 1], ["ant", 0.2, 0.6], ["med", 0.05, 0.5]], "src": "fiche ; R", "txt": "branche ischio-pubienne"},
+      {"a": "Hip bone", "zone": [["f", 0.88, 1], ["ant", 0.55, 0.8]], "src": "fiche", "txt": "tubérosité ischiatique (partie inférieure)"}
+    ],
+    "fin": [
+      {"a": "Femur", "zone": [["f", 0.3, 0.72], ["face", "post", 60], ["ant", 0.42, 0.65]], "src": "fiche ; R", "txt": "ligne âpre"},
+      {"a": "Femur", "zone": [["pres", {"xyz": [33, 472, -34]}, 12]], "src": "fiche ; R ; position relevée sur le relief de l'os (y 473, x 32)", "txt": "tubercule de l'adducteur, par un tendon"},
+      {"a": "Femur", "zone": [["f", 0.2, 0.32], ["face", "post", 60]], "src": "fiche", "txt": "tubérosité glutéale, bord médial"}
+    ],
+    "regles": [
+      {"t": "sous", "avec": "Adductor longus", "k": "ant", "src": "fiche ; R", "txt": "en arrière du long adducteur"},
+      {"t": "sous", "avec": "Adductor brevis", "k": "ant", "src": "fiche ; R", "txt": "en arrière du court adducteur"},
+      {"t": "sous", "avec": "Semimembranosus muscle", "k": "post", "ou": ["Femur", 0.2, 0.85], "src": "fiche (cloison entre loges médiale et postérieure)", "txt": "en avant du semi-membraneux"},
+      {"t": "sous", "avec": "Long head of biceps femoris", "k": "post", "ou": ["Femur", 0.2, 0.7], "src": "COUVERTURE.md (nerf sciatique entre biceps et grand adducteur)", "txt": "en avant du biceps fémoral"},
+      {"t": "cote", "avec": "Gracilis muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "latéral au gracile"},
+      {"t": "insere", "a": "Femur", "zone": [["f", 0.32, 0.7], ["face", "post", 30], ["ant", 0.44, 0.6]], "min": 0.5, "d": 4, "src": "fiche ; R", "txt": "se fixe sur presque toute la hauteur de la ligne âpre", "limite": "la lame du modèle ne touche l'os que sur une partie de la ligne âpre ; l'étirer changerait l'hiatus et les perforantes"},
+      {"t": "loin", "avec": "Femur", "d": 3, "ou": ["Femur", 0.76, 0.86], "src": "fiche ; R", "txt": "hiatus de l'adducteur : une fente entre le tendon et le fémur, au tiers inférieur", "limite": "la lame du modèle descend trop bas (y 503, 0,84 du fémur) : le hiatus s'ouvre au quart inférieur"}
+    ],
+    "corrige": {"lisse": 1.2, "ordres": [{"t": "champ", "ou": [["Femur", 0.17, 0.31], {"dela": {"xyz": [88, 0, 0]}, "vers": "lat"}], "pts": [[90, 800, -28, -1, -0.4, -2.4], [110, 800, -20, -1, -0.4, -2.4], [100, 800, -15, -1, -0.4, -2.4], [90, 788, -28, -1, -0.4, -2.6], [110, 788, -20, -1, -0.4, -2.6], [100, 788, -15, -1, -0.4, -2.6], [90, 780, -28, -0.3, -0.4, -2.6], [110, 780, -20, -0.3, -0.4, -2.6], [100, 780, -15, -0.3, -0.4, -2.6], [90, 773, -28, 1.2, -0.4, -0.6], [110, 773, -20, 1.2, -0.4, -0.6], [100, 773, -15, 1.2, -0.4, -0.6], [90, 767, -28, 0.8, -0.4, -1], [110, 767, -20, 0.8, -0.4, -1], [100, 767, -15, 0.8, -0.4, -1], [90, 760, -28, -0.4, -0.4, -2.2], [110, 760, -20, -0.4, -0.4, -2.2], [100, 760, -15, -0.4, -0.4, -2.2], [90, 745, -28, -1, -0.4, -2.6], [110, 745, -20, -1, -0.4, -2.6], [100, 745, -15, -1, -0.4, -2.6]], "poids": 25}]}
+  },
+  "(Adductor minimus)": {
+    "nom": "(Petit adducteur)",
+    "volume": [6, 60],
+    "volume_src": "de mémoire : petite part du grand adducteur, ordre de grandeur seulement",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.8, 0.98], ["med", 0.02, 0.35], ["ant", 0.1, 0.5]], "src": "fiche", "txt": "branche inférieure du pubis"}
+    ],
+    "fin": [
+      {"a": "Femur", "zone": [["f", 0.2, 0.45], ["face", "post", 70]], "src": "fiche", "txt": "partie haute de la ligne âpre"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Adductor magnus", "k": "sup+ant", "axe": "lat", "src": "fiche", "txt": "faisceau supérieur du grand adducteur : au-dessus de lui"},
+      {"t": "sous", "avec": "Adductor brevis", "k": "ant", "src": "R (3e plan de la loge médiale)", "txt": "en arrière du court adducteur"},
+      {"t": "cote", "avec": "Quadratus femoris muscle", "k": "inf+ant", "axe": "lat", "src": "Gray, de mémoire", "txt": "au-dessous et en avant du carré fémoral"}
+    ]
+  },
+  "Gracilis muscle": {
+    "nom": "Muscle gracile",
+    "volume": [30, 160],
+    "volume_src": "de mémoire : 52 g à 104 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.74, 0.98], ["med", 0, 0.25], ["ant", 0.02, 0.5]], "src": "fiche ; R", "txt": "corps et branche inférieure du pubis"}
+    ],
+    "fin": [
+      {"a": "Tibia", "zone": [["f", 0.06, 0.24], ["ant", 0.02, 0.6], ["face", "med+ant", 70]], "src": "fiche ; R", "txt": "face médiale du tibia, patte d'oie"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Adductor magnus", "k": "med", "src": "fiche", "txt": "le plus médial de la cuisse : en dedans du grand adducteur"},
+      {"t": "cote", "avec": "Adductor longus", "k": "med+post", "src": "fiche", "txt": "en dedans du long adducteur"},
+      {"t": "cote", "avec": "Semimembranosus muscle", "k": "med+ant", "ou": ["Femur", 0.45, 0.9], "src": "Gray, de mémoire", "txt": "en dedans du semi-membraneux"},
+      {"t": "cote", "avec": "Femur", "k": "med", "ou": ["Femur", 0.93, 1], "src": "Gray, de mémoire", "txt": "passe en dedans du condyle médial du fémur"},
+      {"t": "sous", "avec": "Sartorius muscle", "k": "med+ant", "ou": ["Tibia", 0, 0.25], "src": "fiche ; R", "txt": "patte d'oie : en profondeur du sartorius"},
+      {"t": "cote", "avec": "Semitendinosus muscle", "k": "sup", "axe": "ant", "pas": 3, "ou": ["Tibia", 0.0, 0.5, "ant"], "src": "fiche (semi-tendineux)", "txt": "patte d'oie : au-dessus du semi-tendineux"},
+      {"t": "longe", "avec": "Adductor magnus", "d": 5, "ou": ["Femur", 0.2, 0.6], "src": "Gray, de mémoire", "txt": "longe le grand adducteur dans la moitié supérieure de la cuisse"}
+    ],
+    "fige": "sain, rien à corriger ; la correction strie son tendon"
+  },
+  "Sartorius muscle": {
+    "nom": "Muscle sartorius",
+    "volume": [45, 240],
+    "volume_src": "de mémoire : 78 g à 164 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Hip bone", "zone": [["pres", "Anterior superior iliac spine", 14]], "src": "fiche ; R", "txt": "épine iliaque antéro-supérieure"}
+    ],
+    "fin": [
+      {"a": "Tibia", "zone": [["f", 0.06, 0.24], ["ant", 0.02, 0.6], ["face", "med+ant", 70]], "src": "fiche ; R", "txt": "face médiale du tibia, patte d'oie"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Tensor fasciae latae", "k": "med", "ou": ["Hip bone", 0.45, 0.95], "src": "fiche (tenseur) ; R", "txt": "médial au tenseur du fascia lata"},
+      {"t": "sur", "avec": "Rectus femoris muscle", "k": "ant", "ou": ["Femur", 0.05, 0.4], "src": "R (1er plan)", "txt": "croise en avant le droit fémoral"},
+      {"t": "sur", "avec": "Adductor longus", "k": "ant+med", "src": "fiche", "txt": "recouvre le canal des adducteurs : superficiel au long adducteur"},
+      {"t": "cote", "avec": "Vastus medialis muscle", "k": "med+post", "ou": ["Femur", 0.55, 0.95], "src": "Gray, de mémoire", "txt": "en dedans du vaste médial dans la moitié inférieure de la cuisse"},
+      {"t": "cote", "avec": "Femur", "k": "med", "ou": ["Femur", 0.93, 1], "src": "Gray, de mémoire", "txt": "passe en dedans du condyle médial du fémur"},
+      {"t": "sur", "avec": "Gracilis muscle", "k": "med+ant", "ou": ["Tibia", 0, 0.25], "src": "fiche ; R", "txt": "patte d'oie : le plus superficiel et le plus antérieur, devant le gracile"},
+      {"t": "sur", "avec": "Semitendinosus muscle", "k": "med+ant", "ou": ["Tibia", 0.05, 0.25], "src": "fiche ; R", "txt": "patte d'oie : recouvre le semi-tendineux"},
+      {"t": "etendue", "sur": "Tibia", "fin": [0.13, 0.27], "src": "fiche", "txt": "va de l'épine iliaque à la partie haute de la face médiale du tibia"}
+    ],
+    "fige": "seul défaut : son recouvrement du semi-tendineux (4 cases, il en faut 5), que le déplacer ne rend pas"
+  },
+  "Rectus femoris muscle": {
+    "nom": "Muscle droit fémoral",
+    "volume": [70, 400],
+    "volume_src": "de mémoire : 110 g à 269 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Hip bone", "zone": [["pres", "Anterior inferior iliac spine", 12]], "src": "fiche ; R", "txt": "épine iliaque antéro-inférieure (tendon direct)"},
+      {"a": "Hip bone", "zone": [["pres", "Supra-acetabular groove", 14]], "src": "fiche ; R", "txt": "sillon supra-acétabulaire (tendon réfléchi)"}
+    ],
+    "fin": [
+      {"a": "Patella", "zone": [["sup", 0, 0.35]], "src": "fiche ; R", "txt": "base de la patella"},
+      {"a": "Tibia", "zone": [["pres", "Tibial tuberosity", 16]], "src": "fiche ; R", "txt": "tubérosité du tibia, par le ligament patellaire"}
+    ],
+    "regles": [
+      {"t": "sur", "avec": "Vastus intermedius muscle", "k": "ant", "src": "fiche", "txt": "recouvre le vaste intermédiaire"},
+      {"t": "cote", "avec": "Vastus medialis muscle", "k": "lat+ant", "ou": ["Femur", 0.35, 0.85], "src": "fiche", "txt": "en dehors et en avant du vaste médial"},
+      {"t": "cote", "avec": "Vastus lateralis muscle", "k": "med+ant", "ou": ["Femur", 0.25, 0.85], "src": "fiche", "txt": "en dedans et en avant du vaste latéral"},
+      {"t": "sous", "avec": "Sartorius muscle", "k": "ant", "ou": ["Femur", 0.05, 0.4], "src": "R (2e plan)", "txt": "croisé en avant par le sartorius"},
+      {"t": "cote", "avec": "Tensor fasciae latae", "k": "med", "src": "Gray, de mémoire", "txt": "médial au tenseur du fascia lata"},
+      {"t": "sur", "avec": "Patella", "k": "ant", "src": "fiche", "txt": "son tendon passe devant la patella", "limite": "tendon modélisé derrière la patella : le faire passer devant lui ferait traverser l'os"},
+      {"t": "sur", "avec": "Articular capsule of hip joint", "k": "ant", "src": "Gray, de mémoire", "txt": "passe devant l'articulation de la hanche"},
+      {"t": "cote", "avec": "Iliacus muscle", "k": "lat", "ou": ["Femur", 0.02, 0.12], "src": "Gray, de mémoire", "txt": "latéral à l'iliaque sous le ligament inguinal"}
+    ],
+    "fige": "le tendon du modèle est une lame collée derrière la patella : sortie de l'os, elle recule à travers les vastes",
+    "limites": {"os": "tendon modélisé en lame dans la face postérieure de la patella"}
+  },
+  "Vastus intermedius muscle": {
+    "nom": "Muscle vaste intermédiaire",
+    "volume": [100, 480],
+    "volume_src": "de mémoire : 171 g à 270 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Femur", "zone": [["f", 0.18, 0.7], ["face", "ant+lat", 75]], "src": "fiche ; R", "txt": "faces antérieure et latérale du corps du fémur"}
+    ],
+    "fin": [
+      {"a": "Patella", "zone": [["sup", 0, 0.35]], "src": "fiche ; R", "txt": "base de la patella"},
+      {"a": "Tibia", "zone": [["pres", "Tibial tuberosity", 16]], "src": "fiche ; R", "txt": "tubérosité du tibia, par le ligament patellaire"}
+    ],
+    "regles": [
+      {"t": "sous", "avec": "Rectus femoris muscle", "k": "ant", "src": "fiche", "txt": "recouvert par le droit fémoral"},
+      {"t": "sur", "avec": "Femur", "k": "ant", "ou": ["Femur", 0.2, 0.85], "src": "fiche", "txt": "appliqué devant le fémur"},
+      {"t": "entre", "avec": ["Vastus medialis muscle", "Vastus lateralis muscle"], "ou": ["Femur", 0.35, 0.85], "src": "fiche", "txt": "entre le vaste médial et le vaste latéral"},
+      {"t": "sous", "avec": "Vastus lateralis muscle", "k": "lat", "ou": ["Femur", 0.2, 0.75], "src": "Gray, de mémoire", "txt": "en profondeur du vaste latéral"},
+      {"t": "insere", "a": "Femur", "zone": [["f", 0.27, 0.62], ["face", "ant", 50]], "min": 0.6, "src": "fiche ; R", "txt": "couvre la face antérieure du corps du fémur"}
+    ],
+    "fige": "sain, rien à corriger"
+  },
+  "Vastus lateralis muscle": {
+    "nom": "Muscle vaste latéral",
+    "volume": [250, 1200],
+    "volume_src": "de mémoire : 375 g à 830 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Femur", "zone": [["f", 0.09, 0.21], ["med", 0.75, 1]], "src": "fiche ; R", "txt": "base du grand trochanter"},
+      {"a": "Femur", "zone": [["f", 0.3, 0.72], ["face", "post+lat", 60], ["ant", 0.4, 0.7]], "src": "fiche ; R", "txt": "lèvre latérale de la ligne âpre"}
+    ],
+    "fin": [
+      {"a": "Patella", "zone": [["sup", 0, 0.7], ["med", 0.55, 1]], "src": "fiche ; R", "txt": "base et bord latéral de la patella"},
+      {"a": "Tibia", "zone": [["pres", "Tibial tuberosity", 16]], "src": "fiche ; R", "txt": "tubérosité du tibia, par le ligament patellaire"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Femur", "k": "lat+ant", "ou": ["Femur", 0.15, 0.8], "src": "fiche", "txt": "en dehors du fémur"},
+      {"t": "sous", "avec": "Iliotibial tract", "k": "lat", "src": "fiche", "txt": "sous le tractus ilio-tibial"},
+      {"t": "sur", "avec": "Vastus intermedius muscle", "k": "lat", "ou": ["Femur", 0.2, 0.75], "src": "Gray, de mémoire", "txt": "recouvre le vaste intermédiaire en dehors"},
+      {"t": "cote", "avec": "Rectus femoris muscle", "k": "lat+post", "ou": ["Femur", 0.25, 0.85], "src": "fiche", "txt": "latéral au droit fémoral, sur la face latérale de la cuisse"},
+      {"t": "cote", "avec": "Short head of biceps femoris", "k": "ant+lat", "ou": ["Femur", 0.4, 0.8], "src": "Gray, de mémoire", "txt": "en avant du chef court du biceps"}
+    ]
+  },
+  "Vastus medialis muscle": {
+    "nom": "Muscle vaste médial",
+    "volume": [150, 650],
+    "volume_src": "de mémoire : 239 g à 423 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Femur", "zone": [["f", 0.12, 0.28], ["med", 0.45, 0.85], ["face", "ant+med", 75]], "src": "fiche", "txt": "ligne intertrochantérique (partie basse) et ligne spirale"},
+      {"a": "Femur", "zone": [["f", 0.3, 0.72], ["face", "post+med", 60], ["ant", 0.4, 0.7]], "src": "fiche ; R", "txt": "lèvre médiale de la ligne âpre"}
+    ],
+    "fin": [
+      {"a": "Patella", "zone": [["sup", 0, 0.7], ["med", 0, 0.45]], "src": "fiche", "txt": "base et bord médial de la patella"},
+      {"a": "Tibia", "zone": [["pres", "Tibial tuberosity", 16]], "src": "fiche ; R", "txt": "tubérosité du tibia, par le ligament patellaire"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Femur", "k": "med+ant", "ou": ["Femur", 0.35, 0.85], "src": "fiche", "txt": "en dedans du fémur"},
+      {"t": "cote", "avec": "Rectus femoris muscle", "k": "med", "ou": ["Femur", 0.3, 0.85], "src": "fiche", "txt": "longe le bord médial du droit fémoral"},
+      {"t": "cote", "avec": "Vastus intermedius muscle", "k": "med", "ou": ["Femur", 0.3, 0.85], "src": "fiche", "txt": "en dedans du vaste intermédiaire"},
+      {"t": "sous", "avec": "Sartorius muscle", "k": "med", "ou": ["Femur", 0.35, 0.85], "src": "Gray, de mémoire", "txt": "recouvert en dedans par le sartorius (paroi du canal des adducteurs)"},
+      {"t": "cote", "avec": "Adductor magnus", "k": "ant+lat", "ou": ["Femur", 0.35, 0.85], "src": "Gray, de mémoire", "txt": "en avant des adducteurs"}
+    ]
+  },
+  "Articularis genus muscle": {
+    "nom": "Muscle articulaire du genou",
+    "fusion": [{"avec": "Vastus intermedius muscle", "ou": ["Femur", 0.4, 0.95]}],
+    "fusion_src": "de mémoire : faisceaux profonds du vaste intermédiaire, souvent confondus avec lui sur toute leur hauteur",
+    "volume": [0.8, 12],
+    "volume_src": "de mémoire : quelques cm³",
+    "origine": [
+      {"a": "Femur", "zone": [["f", 0.58, 0.85], ["face", "ant", 60]], "src": "Gray, de mémoire", "txt": "face antérieure du quart inférieur du corps du fémur"}
+    ],
+    "fin": [
+      {"a": "Suprapatellar bursa", "src": "Gray, de mémoire", "txt": "cul-de-sac supra-patellaire"}
+    ],
+    "regles": [
+      {"t": "sous", "avec": "Vastus intermedius muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "en profondeur du vaste intermédiaire"},
+      {"t": "sur", "avec": "Femur", "k": "ant", "src": "Gray, de mémoire", "txt": "appliqué devant le fémur"},
+      {"t": "longe", "avec": "Femur", "d": 3, "src": "Gray, de mémoire", "txt": "au contact du fémur"}
+    ],
+    "fige": "sain, rien à corriger"
+  },
+  "Long head of biceps femoris": {
+    "nom": "Chef long du biceps fémoral",
+    "volume": [80, 320],
+    "volume_src": "de mémoire : 113 g à 207 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.8, 1], ["ant", 0.58, 0.86], ["face", "post+lat", 80]], "src": "fiche ; R", "txt": "tubérosité ischiatique"}
+    ],
+    "fin": [
+      {"a": "Fibula", "zone": [["f", 0, 0.08]], "src": "fiche ; R", "txt": "tête de la fibula"}
+    ],
+    "regles": [
+      {"t": "sur", "avec": "Short head of biceps femoris", "k": "post", "src": "fiche", "txt": "recouvre le chef court"},
+      {"t": "cote", "avec": "Semitendinosus muscle", "k": "lat", "ou": ["Femur", 0.3, 0.95], "src": "Gray, de mémoire", "txt": "latéral au semi-tendineux"},
+      {"t": "cote", "avec": "Semimembranosus muscle", "k": "lat", "ou": ["Femur", 0.35, 0.95], "src": "Gray, de mémoire", "txt": "latéral au semi-membraneux"},
+      {"t": "sur", "avec": "Adductor magnus", "k": "post", "src": "COUVERTURE.md (nerf sciatique entre biceps et grand adducteur)", "txt": "en arrière du grand adducteur"},
+      {"t": "sous", "avec": "Gluteus maximus muscle", "k": "post", "src": "R (nerf sciatique)", "txt": "recouvert en haut par le grand fessier"},
+      {"t": "cote", "avec": "Lateral head of gastrocnemius", "k": "lat", "ou": ["Femur", 0.88, 1], "src": "fiche (bord supéro-latéral du creux poplité)", "txt": "latéral au chef latéral du gastrocnémien au creux poplité"}
+    ],
+    "fusion": [{"avec": "Semitendinosus muscle", "ou": ["Femur", -1, 0.24]}, {"avec": "Short head of biceps femoris", "ou": ["Femur", 0.88, 2]}],
+    "fusion_src": "fiche : tendon commun sous la tubérosité ischiatique avec le semi-tendineux, tendon commun au genou avec le chef court ; unis là seulement (étendue de mémoire : 5 cm environ)",
+    "limites": {"volume": "chef trop gros dans le modèle ; l'amincir laisserait un vide entre les ischio-jambiers"}
+  },
+  "Short head of biceps femoris": {
+    "nom": "Chef court du biceps fémoral",
+    "volume": [35, 160],
+    "volume_src": "de mémoire : 59 g à 100 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Femur", "zone": [["f", 0.38, 0.75], ["face", "post+lat", 60], ["ant", 0.4, 0.7]], "src": "fiche ; R", "txt": "lèvre latérale de la ligne âpre"}
+    ],
+    "fin": [
+      {"a": "Fibula", "zone": [["f", 0, 0.08]], "src": "fiche ; R", "txt": "tête de la fibula"}
+    ],
+    "regles": [
+      {"t": "sous", "avec": "Long head of biceps femoris", "k": "post", "src": "fiche", "txt": "recouvert en grande partie par le chef long"},
+      {"t": "cote", "avec": "Vastus lateralis muscle", "k": "post+med", "ou": ["Femur", 0.4, 0.8], "src": "Gray, de mémoire", "txt": "en arrière du vaste latéral"},
+      {"t": "cote", "avec": "Adductor magnus", "k": "lat", "ou": ["Femur", 0.4, 0.85], "src": "Gray, de mémoire", "txt": "latéral au grand adducteur"},
+      {"t": "cote", "avec": "Semimembranosus muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "latéral au semi-membraneux"},
+      {"t": "etendue", "sur": "Femur", "debut": [0.3, 0.45], "src": "R (1/3 moyen de la lèvre latérale)", "txt": "naît au tiers moyen du fémur"}
+    ],
+    "fusion": [{"avec": "Long head of biceps femoris", "ou": ["Femur", 0.88, 2]}],
+    "fusion_src": "fiche : tendon commun sur la tête de la fibula ; unis là seulement"
+  },
+  "Semitendinosus muscle": {
+    "nom": "Muscle semitendineux",
+    "volume": [60, 290],
+    "volume_src": "de mémoire : 100 g à 186 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.8, 1], ["ant", 0.58, 0.86], ["face", "post+lat", 80]], "src": "fiche ; R", "txt": "tubérosité ischiatique"}
+    ],
+    "fin": [
+      {"a": "Tibia", "zone": [["f", 0.06, 0.24], ["ant", 0.02, 0.6], ["face", "med+ant", 70]], "src": "fiche ; R", "txt": "face médiale du tibia, patte d'oie"}
+    ],
+    "regles": [
+      {"t": "sur", "avec": "Semimembranosus muscle", "k": "post", "ou": ["Femur", 0.15, 0.95], "src": "fiche ; R", "txt": "recouvre le semi-membraneux"},
+      {"t": "cote", "avec": "Long head of biceps femoris", "k": "med", "ou": ["Femur", 0.3, 0.95], "src": "Gray, de mémoire", "txt": "médial au chef long du biceps"},
+      {"t": "cote", "avec": "Adductor magnus", "k": "post", "ou": ["Femur", 0.2, 0.9], "src": "fiche (cloison entre loges)", "txt": "en arrière du grand adducteur"},
+      {"t": "cote", "avec": "Gracilis muscle", "k": "inf", "axe": "ant", "pas": 3, "ou": ["Tibia", 0, 0.5, "ant"], "src": "fiche", "txt": "patte d'oie : au-dessous du gracile"},
+      {"t": "sous", "avec": "Sartorius muscle", "k": "med+ant", "ou": ["Tibia", 0.05, 0.25], "src": "fiche ; R", "txt": "patte d'oie : en profondeur du sartorius"},
+      {"t": "cote", "avec": "Medial head of gastrocnemius", "k": "med+ant", "ou": ["Tibia", 0, 0.12], "src": "fiche (bord médial du creux poplité)", "txt": "en dedans puis en avant du chef médial du gastrocnémien au genou"}
+    ],
+    "fusion": [{"avec": "Long head of biceps femoris", "ou": ["Femur", -1, 0.24]}],
+    "fusion_src": "fiche : tendon commun sur la tubérosité ischiatique ; unis là seulement (de mémoire : 5 cm environ)",
+    "corrige": {"cede": 1.5}
+  },
+  "Semimembranosus muscle": {
+    "nom": "Muscle semimembraneux",
+    "volume": [90, 370],
+    "volume_src": "de mémoire : 134 g à 246 cm³ ; bornes larges, du sujet âgé disséqué (Ward) au jeune adulte en IRM (Handsfield)",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.8, 0.95], ["ant", 0.58, 0.86], ["face", "post+lat", 75]], "src": "fiche ; R ; facette : Gray, de mémoire", "txt": "tubérosité ischiatique, facette supéro-latérale"}
+    ],
+    "fin": [
+      {"a": "Tibia", "zone": [["f", 0, 0.1], ["med", 0, 0.42], ["ant", 0.72, 1], ["face", "post+med", 75]], "src": "fiche ; R", "txt": "face postérieure du condyle médial du tibia (tendon direct)"},
+      {"a": "Oblique popliteal ligament", "d": 3, "src": "fiche", "txt": "ligament poplité oblique (tendon récurrent)", "limite": "le tendon récurrent n'est pas modélisé"}
+    ],
+    "regles": [
+      {"t": "bout", "vers": "inf", "a": "Tibia", "zone": [["f", 0, 0.1], ["med", 0, 0.42], ["ant", 0.72, 1], ["face", "post+med", 75]], "d": 8, "src": "fiche ; R (face postérieure)", "txt": "son tendon descend derrière le condyle médial, non sur la face médiale du tibia"},
+      {"t": "cote", "avec": "Semitendinosus muscle", "k": "lat+ant", "ou": ["Femur", 0.17, 0.24], "src": "Gray, de mémoire", "txt": "à l'origine, en dehors et en avant du tendon commun du biceps et du semi-tendineux"},
+      {"t": "sous", "avec": "Semitendinosus muscle", "k": "post", "ou": ["Femur", 0.15, 0.95], "src": "fiche ; R", "txt": "recouvert par le semi-tendineux"},
+      {"t": "sur", "avec": "Adductor magnus", "k": "post", "ou": ["Femur", 0.2, 0.85], "src": "fiche (cloison entre loges)", "txt": "en arrière du grand adducteur"},
+      {"t": "cote", "avec": "Long head of biceps femoris", "k": "med", "ou": ["Femur", 0.35, 0.95], "src": "Gray, de mémoire", "txt": "médial au chef long du biceps"},
+      {"t": "cote", "avec": "Gracilis muscle", "k": "lat+post", "ou": ["Femur", 0.45, 0.9], "src": "Gray, de mémoire", "txt": "en dehors du gracile"},
+      {"t": "cote", "avec": "Medial head of gastrocnemius", "k": "med", "ou": ["Femur", 0.88, 1], "src": "Gray, de mémoire", "txt": "en dedans du chef médial du gastrocnémien"},
+      {"t": "etendue", "sur": "Tibia", "fin": [0.02, 0.12], "src": "R (insertion du semi-tendineux distale à celle du semi-membraneux)", "txt": "se termine sur le condyle, sans descendre à la patte d'oie"}
+    ],
+    "corrige": {"libre": ["Tibia"], "lisse": 1.5, "ordres": [{"t": "champ", "ou": ["Femur", -1, 0.44], "pts": [[33, 800, -36, 9.3, 4.4, -1.5], [58, 800, -36, 9.3, 4.4, -1.5], [46, 800, -29, 9.3, 4.4, -1.5], [46, 800, -43, 9.3, 4.4, -1.5], [33, 785, -36, 8.8, 4.2, -1.4], [58, 785, -36, 8.8, 4.2, -1.4], [46, 785, -29, 8.8, 4.2, -1.4], [46, 785, -43, 8.8, 4.2, -1.4], [33, 765, -36, 6.5, 3.1, -1.0], [58, 765, -36, 6.5, 3.1, -1.0], [46, 765, -29, 6.5, 3.1, -1.0], [46, 765, -43, 6.5, 3.1, -1.0], [33, 740, -36, 3.7, 1.8, -0.6], [58, 740, -36, 3.7, 1.8, -0.6], [46, 740, -29, 3.7, 1.8, -0.6], [46, 740, -43, 3.7, 1.8, -0.6], [33, 710, -36, 1.4, 0.7, -0.2], [58, 710, -36, 1.4, 0.7, -0.2], [46, 710, -29, 1.4, 0.7, -0.2], [46, 710, -43, 1.4, 0.7, -0.2], [33, 680, -36, 0.0, 0.0, -0.0], [58, 680, -36, 0.0, 0.0, -0.0], [46, 680, -29, 0.0, 0.0, -0.0], [46, 680, -43, 0.0, 0.0, -0.0]], "poids": 4}, {"t": "champ", "ou": ["Femur", 0.9, 2], "pts": [[29.0, 470.0, -36.0, 0.0, 0.0, 0.0], [54.0, 470.0, -68.0, 0.0, 0.0, 0.0], [47.8, 470.0, -47.1, 0.0, 0.0, 0.0], [35.2, 470.0, -56.9, 0.0, 0.0, 0.0], [29.0, 460.0, -38.0, 0.0, 0.0, -1.0], [50.0, 460.0, -67.0, 0.0, 0.0, -1.0], [44.0, 460.0, -49.3, 0.0, 0.0, -1.0], [35.0, 460.0, -55.7, 0.0, 0.0, -1.0], [31.0, 450.0, -37.0, 0.0, 0.0, -3.0], [46.0, 450.0, -64.0, 0.0, 0.0, -2.0], [42.7, 450.0, -48.2, -0.0, 0.0, -2.4], [34.3, 450.0, -52.8, 0.0, 0.0, -2.6], [34.0, 440.0, -33.0, 0.0, 0.0, -6.0], [42.0, 440.0, -58.0, 1.0, 0.0, -5.0], [42.0, 440.0, -44.2, 0.4, 0.0, -5.3], [34.0, 440.0, -46.8, 0.6, 0.0, -5.7], [37.0, 430.0, -28.0, -1.0, 1.0, -15.0], [39.0, 430.0, -53.0, 3.0, 1.0, -12.0], [41.5, 430.0, -40.2, 0.9, 1.0, -12.9], [34.5, 430.0, -40.8, 1.1, 1.0, -14.1], [40.0, 420.0, -23.0, -3.0, 2.0, -21.0], [38.0, 420.0, -47.0, 4.0, 2.0, -16.0], [41.7, 420.0, -35.2, 0.4, 2.0, -17.6], [36.3, 420.0, -34.8, 0.6, 2.0, -19.4], [48.0, 410.0, -18.0, -8.0, 4.0, -26.0], [38.0, 410.0, -42.0, 4.0, 4.0, -19.0], [46.7, 410.0, -31.5, -1.7, 4.0, -20.5], [39.3, 410.0, -28.5, -2.3, 4.0, -24.5], [58.0, 400.0, -14.0, -14.0, 7.0, -30.0], [43.0, 400.0, -36.0, 0.0, 7.0, -22.0], [54.1, 400.0, -27.5, -6.3, 7.0, -23.9], [46.9, 400.0, -22.5, -7.7, 7.0, -28.1], [59.0, 390.0, -19.0, -11.0, 12.0, -27.0], [51.0, 390.0, -31.0, -5.0, 12.0, -25.0], [57.5, 390.0, -26.7, -7.6, 12.0, -24.9], [52.5, 390.0, -23.3, -8.4, 12.0, -27.1]], "poids": 5}]}
+  },
+  "Coccygeus muscle": {
+    "nom": "Muscle coccygien",
+    "volume": [1.5, 12],
+    "volume_src": "de mémoire : quelques cm³",
+    "origine": [
+      {"a": "Hip bone", "zone": [["pres", "Ischial spine", 10]], "src": "fiche", "txt": "épine ischiatique"}
+    ],
+    "fin": [
+      {"a": "Coccyx", "zone": [["med", 0.55, 1]], "src": "fiche", "txt": "bord latéral du coccyx"},
+      {"a": "Sacrum", "zone": [["sup", 0.7, 1], ["med", 0.5, 0.85]], "src": "fiche", "txt": "partie basse du sacrum"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Iliococcygeus muscle", "k": "post+sup", "axe": "lat", "src": "fiche", "txt": "en arrière et au-dessus de l'iliococcygien"},
+      {"t": "sous", "avec": "Sacrospinous ligament", "k": "post", "src": "fiche", "txt": "en avant du ligament sacro-épineux", "limite": "le bord sacré reste en place : le ligament passe derrière le muscle partout sauf près du sacrum"},
+      {"t": "longe", "avec": "Sacrospinous ligament", "d": 3, "axe": "lat", "ou": {"dela": {"xyz": [14, 0, 0]}, "vers": "lat"}, "src": "fiche", "txt": "appliqué sur le ligament sacro-épineux"},
+      {"t": "cote", "avec": "Piriformis muscle", "k": "inf", "axe": "lat", "src": "Gray, de mémoire", "txt": "au-dessous du piriforme"},
+      {"t": "sous", "avec": "Gluteus maximus muscle", "k": "post", "src": "Gray, de mémoire", "txt": "en avant du grand fessier"}
+    ],
+    "corrige": {"libre": ["Sacrum", "Coccyx"], "lisse": 1.5, "ordres": [{"t": "champ", "ou": ["Hip bone", -0.5, 0.72], "pts": [[10, 885, -79, 0.2, -0.0, -0.6], [10, 862, -79, 0.2, -0.0, -0.6], [13, 885, -78, -0.0, 0.0, 0.0], [13, 862, -78, -0.0, 0.0, 0.0], [17, 885, -76, -0.8, 0.0, 2.6], [17, 862, -76, -0.8, 0.0, 2.6], [24, 885, -71, -2.0, 0.0, 6.5], [24, 862, -71, -2.0, 0.0, 6.5], [32, 885, -65, -2.1, 0.0, 6.8], [32, 862, -65, -2.1, 0.0, 6.8], [40, 885, -58, -2.0, 0.0, 6.5], [40, 862, -58, -2.0, 0.0, 6.5], [47, 885, -52, -1.4, 0.0, 4.6], [47, 862, -52, -1.4, 0.0, 4.6]], "poids": 5}]}
+  },
+  "Iliococcygeus muscle": {
+    "nom": "Muscle iliococcygien",
+    "volume": [2, 25],
+    "volume_src": "de mémoire : quelques cm³",
+    "origine": [
+      {"a": "Tendinous arch of levator ani", "src": "fiche", "txt": "arcade tendineuse de l'élévateur de l'anus"},
+      {"a": "Hip bone", "zone": [["pres", "Ischial spine", 12]], "src": "Gray, de mémoire", "txt": "épine ischiatique, face pelvienne"}
+    ],
+    "fin": [
+      {"a": "Coccyx", "src": "fiche", "txt": "coccyx et raphé ano-coccygien"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Pubococcygeus muscle", "k": "lat", "axe": "ant", "ou": ["Hip bone", 0, 0.75, "ant"], "src": "fiche", "txt": "en dehors du pubococcygien, avant leur réunion au coccyx"},
+      {"t": "cote", "avec": "Coccygeus muscle", "k": "ant+inf", "axe": "lat", "src": "fiche", "txt": "en avant du muscle coccygien"},
+      {"t": "cote", "avec": "Obturator internus", "k": "med", "axe": "ant", "ou": ["Hip bone", 0.2, 0.75, "ant"], "src": "fiche (arcade sur son fascia)", "txt": "en dedans de l'obturateur interne"},
+      {"t": "longe", "avec": "Tendinous arch of levator ani", "axe": "ant", "d": 5, "ou": {"pres": "Tendinous arch of levator ani", "d": 15}, "src": "fiche", "txt": "suspendu à l'arcade tendineuse dans sa partie latérale"},
+      {"t": "sur", "avec": "External anal sphincter", "k": "sup", "src": "Gray, de mémoire", "txt": "au-dessus du sphincter externe de l'anus"}
+    ],
+    "fige": "sain, rien à corriger"
+  },
+  "Pubococcygeus muscle": {
+    "nom": "Muscle pubococcygien",
+    "volume": [2, 25],
+    "volume_src": "de mémoire : quelques cm³",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.7, 0.92], ["med", 0, 0.32], ["ant", 0, 0.45], ["face", "post+med", 75]], "src": "fiche", "txt": "face postérieure du pubis"},
+      {"a": "Tendinous arch of levator ani", "zone": [["ant", 0, 0.4]], "src": "fiche", "txt": "partie antérieure de l'arcade tendineuse"}
+    ],
+    "fin": [
+      {"a": "Coccyx", "src": "fiche", "txt": "coccyx et raphé ano-coccygien"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Iliococcygeus muscle", "k": "med", "axe": "ant", "ou": ["Hip bone", 0, 0.75, "ant"], "src": "fiche", "txt": "en dedans de l'iliococcygien, avant leur réunion au coccyx"},
+      {"t": "cote", "avec": "Urethra", "k": "lat", "axe": "ant", "ou": ["Hip bone", 0.3, 0.5, "ant"], "src": "fiche", "txt": "borde latéralement la fente urogénitale : en dehors de l'urètre"},
+      {"t": "cote", "avec": "Prostate", "k": "lat", "axe": "ant", "src": "Gray, de mémoire", "txt": "en dehors de la prostate"},
+      {"t": "cote", "avec": "Obturator internus", "k": "med", "axe": "ant", "ou": ["Hip bone", 0.2, 0.6, "ant"], "src": "Gray, de mémoire", "txt": "en dedans de l'obturateur interne"},
+      {"t": "sur", "avec": "Deep transverse perineal muscle", "k": "sup", "src": "Gray, de mémoire", "txt": "au-dessus du transverse profond du périnée"}
+    ],
+    "fige": "sain, rien à corriger"
+  },
+  "Pubo-analis muscle": {
+    "nom": "Muscle pubo-anal",
+    "volume": [1.5, 20],
+    "volume_src": "de mémoire : quelques cm³",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.7, 0.92], ["med", 0, 0.32], ["ant", 0, 0.45], ["face", "post+med", 75]], "src": "fiche", "txt": "face postérieure du pubis"}
+    ],
+    "fin": [
+      {"a": "External anal sphincter", "src": "fiche", "txt": "paroi du canal anal, au contact du sphincter externe"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Iliococcygeus muscle", "k": "med+inf", "axe": "ant", "src": "Gray, de mémoire", "txt": "au-dessous et en dedans de l'iliococcygien"},
+      {"t": "cote", "avec": "Prostate", "k": "lat", "axe": "ant", "src": "Gray, de mémoire", "txt": "en dehors de la prostate"},
+      {"t": "cote", "avec": "Obturator internus", "k": "med", "axe": "ant", "ou": ["Hip bone", 0.2, 0.6, "ant"], "src": "Gray, de mémoire", "txt": "en dedans de l'obturateur interne"},
+      {"t": "cote", "avec": "External anal sphincter", "k": "sup", "axe": "ant", "src": "fiche (sphincter : fusionne en haut avec l'élévateur)", "txt": "au-dessus du sphincter externe"},
+      {"t": "sur", "avec": "Deep transverse perineal muscle", "k": "sup", "src": "Gray, de mémoire", "txt": "au-dessus du transverse profond du périnée"}
+    ],
+    "fige": "sain, rien à corriger"
+  },
+  "External anal sphincter": {
+    "nom": "Sphincter anal externe",
+    "volume": [2, 15],
+    "volume_src": "de mémoire : 5 à 10 cm³ pour les deux moitiés, donc 2 cm³ au moins par côté",
+    "origine": [
+      {"a": "Perineal body", "src": "fiche", "txt": "centre tendineux du périnée"}
+    ],
+    "fin": [
+      {"a": "Coccyx", "zone": [["sup", 0.5, 1]], "d": 15, "src": "fiche", "txt": "apex du coccyx, par le ligament ano-coccygien (absent du modèle : 15 mm admis)"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Pubo-analis muscle", "k": "inf", "axe": "ant", "src": "fiche", "txt": "au-dessous du muscle pubo-anal, avec lequel il fusionne en haut"},
+      {"t": "sous", "avec": "Iliococcygeus muscle", "k": "sup", "src": "fiche", "txt": "au-dessous de l'élévateur de l'anus"},
+      {"t": "cote", "avec": "Superficial transverse perineal muscle", "k": "post", "axe": "lat", "src": "Gray, de mémoire", "txt": "en arrière du transverse superficiel du périnée"},
+      {"t": "cote", "avec": "Hip bone", "k": "med", "src": "Gray, de mémoire", "txt": "en dedans de la tubérosité ischiatique (fosse ischio-anale entre les deux)"}
+    ],
+    "fige": "simple cordon : le déplacer ne lui rend pas son volume",
+    "limites": {"volume": "le modèle n'a qu'un mince anneau, pas les trois faisceaux"}
+  },
+  "Superficial transverse perineal muscle": {
+    "nom": "Muscle transverse superficiel du périnée",
+    "volume": [0.3, 4],
+    "volume_src": "de mémoire : faisceau grêle",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.86, 1], ["ant", 0.35, 0.8], ["face", "med", 80]], "src": "fiche (ajouts)", "txt": "face médiale de la tubérosité ischiatique et branche de l'ischium"}
+    ],
+    "fin": [
+      {"a": "Perineal body", "src": "fiche (ajouts)", "txt": "centre tendineux du périnée"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Deep transverse perineal muscle", "k": "inf+post", "axe": "lat", "src": "Gray, de mémoire", "txt": "au-dessous et en arrière du transverse profond"},
+      {"t": "cote", "avec": "Ischiocavernosus muscle", "k": "post", "axe": "lat", "src": "Gray, de mémoire", "txt": "en arrière de l'ischio-caverneux"},
+      {"t": "cote", "avec": "Bulbospongiosus muscle", "k": "post", "axe": "lat", "src": "Gray, de mémoire", "txt": "en arrière du bulbo-spongieux"},
+      {"t": "cote", "avec": "External anal sphincter", "k": "ant", "axe": "lat", "src": "Gray, de mémoire", "txt": "en avant du sphincter externe de l'anus"}
+    ],
+    "fige": "sain, et trop mince : la correction le plisse"
+  },
+  "Deep transverse perineal muscle": {
+    "nom": "Muscle transverse profond du périnée",
+    "volume": [1, 12],
+    "volume_src": "de mémoire : nappe mince",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.8, 1], ["ant", 0.2, 0.65], ["med", 0.05, 0.5], ["face", "med+post", 80]], "src": "Gray, de mémoire", "txt": "face interne de la branche ischio-pubienne"}
+    ],
+    "fin": [
+      {"a": "Perineal body", "src": "Gray, de mémoire", "txt": "centre tendineux du périnée"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": "Superficial transverse perineal muscle", "k": "sup+ant", "axe": "lat", "src": "Gray, de mémoire", "txt": "au-dessus et en avant du transverse superficiel"},
+      {"t": "sur", "avec": "Bulbospongiosus muscle", "k": "sup", "src": "Gray, de mémoire", "txt": "au-dessus du bulbo-spongieux"},
+      {"t": "sous", "avec": ["Pubococcygeus muscle", "Pubo-analis muscle"], "k": "sup", "src": "Gray, de mémoire", "txt": "au-dessous de l'élévateur de l'anus"},
+      {"t": "cote", "avec": "External anal sphincter", "k": "ant", "axe": "lat", "src": "Gray, de mémoire", "txt": "en avant du sphincter externe de l'anus"}
+    ],
+    "fige": "sain, rien à corriger"
+  },
+  "Ischiocavernosus muscle": {
+    "nom": "Muscle ischio-caverneux",
+    "volume": [0.8, 10],
+    "volume_src": "de mémoire : quelques cm³",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.86, 1], ["ant", 0.25, 0.8], ["face", "med", 80]], "src": "Gray, de mémoire", "txt": "face médiale de la tubérosité et de la branche de l'ischium"}
+    ],
+    "fin": [
+      {"a": "Corpus cavernosum of penis", "src": "Gray, de mémoire", "txt": "albuginée du corps caverneux (pilier du pénis)"}
+    ],
+    "regles": [
+      {"t": "sur", "avec": "Corpus cavernosum of penis", "k": "inf", "src": "Gray, de mémoire", "txt": "recouvre par-dessous le pilier du corps caverneux"},
+      {"t": "cote", "avec": "Bulbospongiosus muscle", "k": "lat", "axe": "ant", "src": "Gray, de mémoire", "txt": "en dehors du bulbo-spongieux"},
+      {"t": "cote", "avec": "Superficial transverse perineal muscle", "k": "ant", "axe": "lat", "src": "Gray, de mémoire", "txt": "en avant du transverse superficiel"},
+      {"t": "longe", "avec": "Hip bone", "d": 6, "ou": ["Hip bone", 0.4, 0.7, "ant"], "axe": "ant", "src": "Gray, de mémoire", "txt": "suit la branche ischio-pubienne"}
+    ],
+    "fige": "aucun gain mesurable, muscle mince",
+    "limites": {"symetrie": "asymétrie du modèle, muscle trop mince pour être déplacé"}
+  },
+  "Bulbospongiosus muscle": {
+    "nom": "Muscle bulbo-spongieux",
+    "volume": [0.8, 10],
+    "volume_src": "de mémoire : quelques cm³",
+    "origine": [
+      {"a": "Perineal body", "src": "Gray, de mémoire", "txt": "centre tendineux du périnée et raphé médian"}
+    ],
+    "fin": [
+      {"a": "Corpus spongiosum of penis", "src": "Gray, de mémoire", "txt": "corps spongieux"},
+      {"a": "Corpus cavernosum of penis", "src": "Gray, de mémoire", "txt": "corps caverneux (faisceaux antérieurs)"}
+    ],
+    "regles": [
+      {"t": "sur", "avec": "Corpus spongiosum of penis", "k": "inf", "ou": {"niv": "Corpus spongiosum of penis"}, "src": "Gray, de mémoire", "txt": "recouvre par-dessous le bulbe du pénis"},
+      {"t": "cote", "avec": "Ischiocavernosus muscle", "k": "med", "axe": "ant", "src": "Gray, de mémoire", "txt": "en dedans de l'ischio-caverneux"},
+      {"t": "cote", "avec": "Superficial transverse perineal muscle", "k": "ant", "axe": "lat", "src": "Gray, de mémoire", "txt": "en avant du transverse superficiel"},
+      {"t": "sous", "avec": "Deep transverse perineal muscle", "k": "sup", "src": "Gray, de mémoire", "txt": "au-dessous du transverse profond"}
+    ],
+    "fige": "sain, rien à corriger"
+  },
+  "Cremaster muscle": {
+    "nom": "Muscle crémaster",
+    "volume": [0.5, 8],
+    "volume_src": "de mémoire : anses très minces",
+    "origine": [
+      {"a": "Inguinal ligament", "src": "Gray, de mémoire", "txt": "milieu du ligament inguinal, bord inférieur de l'oblique interne"},
+      {"a": "Internal abdominal oblique muscle", "src": "Gray, de mémoire", "txt": "bord inférieur du muscle oblique interne"}
+    ],
+    "fin": [
+      {"a": "Hip bone", "zone": [["pres", "Pubic tubercle", 12]], "src": "Gray, de mémoire", "txt": "tubercule pubien (chef médial)"}
+    ],
+    "regles": [
+      {"t": "longe", "avec": "Ductus deferens", "d": 15, "ou": {"dela": {"repere": "Pubic tubercle"}, "vers": "inf"}, "src": "Gray, de mémoire", "txt": "suit le cordon spermatique (conduit déférent)"},
+      {"t": "passe", "par": {"centre": "Testis"}, "d": 20, "src": "Gray, de mémoire", "txt": "entoure le testicule de ses anses"},
+      {"t": "sur", "avec": ["Adductor longus", "Pectineus muscle"], "k": "ant", "src": "Gray, de mémoire", "txt": "en avant du long adducteur et du pectiné"}
+    ],
+    "fige": "sain, rien à corriger"
+  },
+  "Iliotibial tract": {
+    "autre": true,
+    "nom": "Tractus iliotibial",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0, 0.35], ["ant", 0.05, 0.6], ["face", "lat", 80]], "src": "Gray, de mémoire", "txt": "crête iliaque, vers son tubercule"}
+    ],
+    "fin": [
+      {"a": "Tibia", "zone": [["pres", "Tubercle of iliotibial tract", 12]], "src": "fiche (tenseur) ; R", "txt": "tubercule du tractus ilio-tibial (de Gerdy)"}
+    ],
+    "regles": [
+      {"t": "sur", "avec": "Vastus lateralis muscle", "k": "lat", "src": "fiche (vaste latéral)", "txt": "recouvre le vaste latéral"},
+      {"t": "sur", "avec": "Femur", "k": "lat", "ou": ["Femur", 0.08, 0.18], "src": "Gray, de mémoire", "txt": "passe en dehors du grand trochanter"},
+      {"t": "sur", "avec": "Femur", "k": "lat", "ou": ["Femur", 0.88, 0.96], "src": "Gray, de mémoire", "txt": "passe sur l'épicondyle latéral du fémur"},
+      {"t": "longe", "avec": "Tensor fasciae latae", "d": 3, "ou": {"niv": "Tensor fasciae latae", "m": 5}, "src": "fiche (tenseur) ; R", "txt": "reçoit le tenseur du fascia lata"}
+    ],
+    "fige": "sain, rien à corriger"
+  },
+  "Iliopectineal arch": {
+    "autre": true,
+    "nom": "Arcade iliopectinée",
+    "origine": [
+      {"a": "Inguinal ligament", "src": "Gray, de mémoire", "txt": "ligament inguinal"}
+    ],
+    "fin": [
+      {"a": "Hip bone", "zone": [["pres", "Iliopubic eminence", 12]], "src": "Gray, de mémoire", "txt": "éminence ilio-pubienne", "limite": "l'arcade du modèle s'arrête à 13,5 mm ; l'allonger serait l'inventer"}
+    ],
+    "regles": [
+      {"t": "cote", "avec": ["Psoas major", "Iliacus muscle"], "k": "med+ant", "src": "Gray, de mémoire", "txt": "en avant puis en dedans de l'ilio-psoas : sépare la lacune musculaire de la lacune vasculaire"},
+      {"t": "cote", "avec": "Pectineus muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "en dehors du pectiné et de la lacune vasculaire"}
+    ],
+    "fige": "la correction l'éloigne du bord latéral du pectiné sans l'amener à l'éminence"
+  },
+  "Tendinous arch of levator ani": {
+    "autre": true,
+    "nom": "Arcade tendineuse de l'élévateur de l'anus",
+    "origine": [
+      {"a": "Hip bone", "zone": [["f", 0.68, 0.92], ["med", 0, 0.42], ["ant", 0, 0.45], ["face", "post+med", 75]], "src": "Gray, de mémoire", "txt": "face postérieure du corps du pubis"}
+    ],
+    "fin": [
+      {"a": "Hip bone", "zone": [["pres", "Ischial spine", 10]], "src": "Gray, de mémoire", "txt": "épine ischiatique"}
+    ],
+    "regles": [
+      {"t": "longe", "avec": "Obturator internus", "axe": "ant", "d": 3, "src": "fiche (iliococcygien)", "txt": "tendue sur le fascia de l'obturateur interne"},
+      {"t": "cote", "avec": "Obturator internus", "k": "med", "axe": "ant", "src": "fiche (iliococcygien)", "txt": "en dedans de l'obturateur interne"},
+      {"t": "longe", "avec": ["Iliococcygeus muscle", "Pubococcygeus muscle"], "axe": "ant", "d": 3, "src": "fiche (iliococcygien)", "txt": "donne naissance à l'iliococcygien"}
+    ],
+    "fige": "sain, rien à corriger"
+  },
+  "Medial patellar retinaculum": {
+    "autre": true,
+    "nom": "Rétinaculum patellaire médial",
+    "origine": [
+      {"a": "Patella", "zone": [["med", 0, 0.3]], "src": "fiche (vaste médial : expansion)", "txt": "bord médial de la patella"}
+    ],
+    "fin": [
+      {"a": "Tibia", "zone": [["f", 0, 0.12], ["face", "med+ant", 80], ["med", 0, 0.55]], "limite": "le modèle ne montre que les fibres transversales du rétinaculum, sans la bande qui descend au tibia", "src": "Gray, de mémoire", "txt": "condyle médial du tibia, en dedans du ligament patellaire"}
+    ],
+    "regles": [
+      {"t": "longe", "avec": "Vastus medialis muscle", "d": 5, "ou": {"pres": "Patella", "d": 20}, "src": "fiche (vaste médial)", "txt": "expansion du vaste médial", "limite": "nappe courte et mince : toute correction la plisse"},
+      {"t": "sur", "avec": "Femur", "k": "med", "src": "Gray, de mémoire", "txt": "en dedans du condyle médial du fémur"}
+    ],
+    "fige": "nappe trop mince : la correction la plisse et la retourne"
+  },
+  "Lateral patellar retinaculum": {
+    "autre": true,
+    "nom": "Rétinaculum patellaire latéral",
+    "origine": [
+      {"a": "Patella", "zone": [["med", 0.7, 1]], "src": "fiche (vaste latéral : expansion)", "txt": "bord latéral de la patella"}
+    ],
+    "fin": [
+      {"a": "Tibia", "zone": [["f", 0, 0.12], ["face", "lat+ant", 80], ["med", 0.55, 1]], "limite": "le modèle ne montre que les fibres transversales du rétinaculum, sans la bande qui descend au tibia", "src": "Gray, de mémoire", "txt": "condyle latéral du tibia, près du tubercule de Gerdy"}
+    ],
+    "regles": [
+      {"t": "longe", "avec": ["Vastus lateralis muscle", "Iliotibial tract"], "d": 5, "ou": {"pres": "Patella", "d": 20}, "src": "fiche (vaste latéral)", "txt": "expansion du vaste latéral et du tractus ilio-tibial"},
+      {"t": "sur", "avec": "Femur", "k": "lat", "src": "Gray, de mémoire", "txt": "en dehors du condyle latéral du fémur"}
+    ],
+    "fige": "nappe trop mince : la correction la plisse et la retourne",
+    "limites": {"os": "nappe mince : toute correction la plisse"}
+  }
+}

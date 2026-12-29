@@ -2454,10 +2454,14 @@ function p3Join(st, g) {
 // of the first two; its keys end in .l or .r, one per side, because the body is not symmetrical. ?avant-nerfs in the URL loads without it.
 // data/vaisseaux-<quality>.json (outils/vaisseaux) does the same for arteries and veins, last: one displacement per vertex (Int16 x 3, 1/50 mm,
 // base64), in the order of the model, since their tubes are made anew. ?avant-vaisseaux in the URL loads without it.
+// data/muscles.json (outils/muscles) moves the muscles, by a smooth field over their surface: { id: { h, n } }, see muscleMove in calculs.js; a
+// key with no side holds for both. The fixes of the nerves and vessels were set on the muscles as they were: they go on reading them so
+// (st.still), whatever comes first; only the fascias read the moved ones. ?avant-muscles in the URL loads without it.
 var P4 = null,
   P5 = {},
   P6 = {},
-  P7 = {};
+  P7 = {},
+  P8 = {};
 // One structure at once, for outils/trajets.js.
 function p4Move(st, N, sg) {
   moteur.followNodes(st.chunk.pos, st.v0, st.v1, N, sg);
@@ -2494,6 +2498,7 @@ function p4All() {
       st.p4 = st.chunk;
     }
   flush();
+  p8All();
   if (!p1Q.length)
     for (let sd of ["l", "r"]) {
       let S = (k) => structById.get(k + "." + sd) || structById.get(k);
@@ -2501,20 +2506,60 @@ function p4All() {
     }
   fixStart();
 }
+// The muscles of data/muscles.json, a few at a time.
+function p8All() {
+  let list = [];
+  for (let sd of ["l", "r"])
+    for (let id of new Set(Object.keys(P8).map((k) => k.replace(/\.[lr]$/, "")))) {
+      let st = structById.get(id + "." + sd) || structById.get(id),
+        field = P8[id + "." + sd] || P8[id];
+      if (!st || !st.chunk || !field || layers[st.sys].ready || st.p8 === st.chunk) continue;
+      st.p8 = st.chunk;
+      st.still = null;
+      list.push({ st, field, sg: st.id.endsWith(".r") || (st.id === id && structById.has(id + ".l")) ? -1 : 1 });
+    }
+  for (let i = 0; i < list.length; i += 8) {
+    let L = list.slice(i, i + 8);
+    fixAdd({
+      writes: L.map((x) => x.st),
+      make: () => ({ kind: "muscles", msg: { list: L.map(({ st, field, sg }) => ({ ...partCopy(st), field, sg })) } }),
+      done: (out) =>
+        L.forEach(({ st }, k) => {
+          st.still = partCopy(st);
+          st.chunk.pos.set(out[k], st.v0 * 3);
+          p1Done(st);
+        }),
+    });
+  }
+}
 // Read only when a layer has to be corrected here.
 var coursesP;
 function coursesLoad() {
   if (/[?&]brut(&|$)/.test(location.search)) P4 = {};
   if (P4) return;
+  let sans = (w) => new RegExp("[?&]avant-(" + w + ")(&|$)").test(location.search);
   return (coursesP ||= Promise.all(
-    ["trajets", ...(/[?&]avant-os(&|$)/.test(location.search) ? [] : ["hors-os", ...(/[?&]avant-nerfs(&|$)/.test(location.search) ? [] : ["nerfs"]), ...(/[?&]avant-vaisseaux(&|$)/.test(location.search) ? [] : ["vaisseaux-" + (isLite ? "fluide" : "detaille")])])].map((f) => fetch("data/" + f + ".json").then((r) => (r.ok ? r.json() : Promise.reject(new Error(f + " " + r.status))))),
+    [
+      "trajets",
+      ...(sans("os") ? [] : ["hors-os"]),
+      ...(sans("os|nerfs") ? [] : ["nerfs"]),
+      ...(sans("os|vaisseaux") ? [] : ["vaisseaux-" + (isLite ? "fluide" : "detaille")]),
+      ...(sans("os|muscles") ? [] : ["muscles"]),
+    ].map((f) => fetch("data/" + f + ".json").then((r) => (r.ok ? r.json().then((j) => [f.replace(/-(fluide|detaille)$/, ""), j]) : Promise.reject(new Error(f + " " + r.status))))),
   )
-    .then((J) => {
-      for (let j of J)
-        for (let k in j)
-          j[k] = typeof j[k] === "string" ? new Int16Array(Uint8Array.from(atob(j[k]), (c) => c.charCodeAt(0)).buffer) : Float32Array.from(j[k], (v) => v / 1e4);
-      if (!/[?&]avant-(os|vaisseaux)(&|$)/.test(location.search)) P7 = J.pop();
-      [P4, P5 = {}, P6 = {}] = J;
+    .then((L) => {
+      let J = Object.fromEntries(L),
+        nodes = (j = {}) => {
+          for (let k in j) j[k] = Float32Array.from(j[k], (v) => v / 1e4);
+          return j;
+        };
+      P5 = nodes(J["hors-os"]);
+      P6 = nodes(J.nerfs);
+      P7 = J.vaisseaux || {};
+      for (let k in P7) P7[k] = new Int16Array(Uint8Array.from(atob(P7[k]), (c) => c.charCodeAt(0)).buffer);
+      P8 = J.muscles || {};
+      for (let k in P8) P8[k] = { h: P8[k].h / 1e3, n: Float32Array.from(P8[k].n, (v, i) => v / [1e4, 100, 1e5][Math.floor((i % 9) / 3)]) };
+      P4 = nodes(J.trajets);
     })
     .catch((e) => {
       // Without them the nerves would stay out of place with no sign of it: the layer fails, and asks again at the next tap.
@@ -2604,11 +2649,14 @@ function p1Done(st) {
 var partCopy = (st) => ({ pos: st.chunk.pos.slice(st.v0 * 3, st.v1 * 3), idx: st.chunk.all.slice(st.i0, st.i1), base: st.v0 }),
   partKey = (st) => st.id + "#" + st.rev,
   partShared = (st) => ({ key: partKey(st), kind: "part", data: () => partCopy(st) });
-// refs of a job: name -> structure, or both sides for a name ending in *.
-function partRefs(names, S) {
+// refs of a job: name -> structure, or both sides for a name ending in *. still: the muscles as they were before data/muscles.json.
+function partRefs(names, S, still) {
   let refs = {},
     shared = [],
-    use = (st) => (shared.push(partShared(st)), partKey(st));
+    use = (st) => {
+      if (still && st.still) return (shared.push({ key: st.id + "#still", kind: "part", data: () => st.still }), st.id + "#still");
+      return (shared.push(partShared(st)), partKey(st));
+    };
   for (let k of names) {
     let L = k.endsWith("*") ? ["l", "r"].map((s) => structById.get(k.slice(0, -1) + "." + s)) : S(k);
     if (Array.isArray(L)) refs[k] = L.filter((st) => st && st.chunk).map(use);
@@ -2628,8 +2676,8 @@ function fixRun(list, n, S, valid) {
     make() {
       if (!valid()) return null;
       let on = ids.filter((k) => S(k) && S(k).chunk),
-        R = partRefs(F.refs, S),
-        A = partRefs(F.anchors || [], S);
+        R = partRefs(F.refs, S, list === 1),
+        A = partRefs(F.anchors || [], S, list === 1);
       Ts = on.map(S);
       return {
         kind: "fix",
@@ -2734,7 +2782,7 @@ function applyPhase1AnatomicalFixes() {
         reads: G.refs.map(S),
         writes: [st],
         make() {
-          let { refs, shared } = partRefs(G.refs, S);
+          let { refs, shared } = partRefs(G.refs, S, true);
           return { kind: "generate", msg: { list: 3, n, target: partCopy(st), refs }, shared };
         },
         done(g) {
@@ -3373,7 +3421,7 @@ function bvRun(d) {
 // of the fixes below, nor the layers they read. Without it (missing file), or with ?calcul in the URL, everything is computed as before:
 // this is how the tool makes the files (?calcul=releve keeps what each structure was before the fixes, in st.raw).
 var READY = /^(muscular|nervous|arteries|veins|fascia)$/,
-  COMPUTE = /[?&](calcul|brut|avant-os|avant-nerfs|avant-vaisseaux|ajouts)(=|&|$)/.test(location.search),
+  COMPUTE = /[?&](calcul|brut|avant-os|avant-nerfs|avant-vaisseaux|avant-muscles|ajouts)(=|&|$)/.test(location.search),
   RECORD = /[?&]calcul=releve(&|$)/.test(location.search),
   patchOf = (st, what) => {
     let p = layers[st.sys].ready && layers[st.sys].ready.get(st.i);
