@@ -68,6 +68,12 @@ async function dump(name) {
     for (const c of atlas.CHUNKS) {
       const n = c.pos.length / 3, neuf = { place: new Uint16Array(c.place.length), vx: new Uint32Array(c.vx.length) };
       packVertices(neuf, 0, n, { pos: c.pos, ...c.full });
+      // L'octet de brillance (chunkFinish) : 255 pour toute une structure brillante, 0 pour les autres. Il n'est pas dans packVertices.
+      if (!c.full.apw && !c.full.bo)
+        for (const s of c.structs) {
+          const eclat = atlas.glossy(s) ? 0xff000000 : 0;
+          for (let v = s.v0; v < s.v1; v++) neuf.vx[v * 2 + 1] |= eclat;
+        }
       for (const s of c.structs)
         for (const k of ["place", "vx"]) for (let v = (s.v0 * c[k].length) / n; v < (s.v1 * c[k].length) / n; v++) if (neuf[k][v] !== c[k][v]) r.faux.add(s.id);
       for (let v = 0; v < n; v++) r.ecart = Math.max(r.ecart, Math.hypot(...[0, 1, 2].map((j) => (c.place[v * 4 + j] * PLACE.size[j]) / 65535 + PLACE.min[j] - c.pos[v * 3 + j])));
