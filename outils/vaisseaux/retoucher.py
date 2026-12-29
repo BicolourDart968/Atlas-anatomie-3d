@@ -7,6 +7,7 @@ peu). Pour chaque tronçon de LIGNES, tranche par tranche, il cherche la ligne l
 bouts en place, et déplace les sommets d'autant. Les branches attachées suivent : tout le déplacement au contact du tronc, rien à 16 mm.
 --traces : pose les troncs de TRACES sur leur ligne écrite, seulement eux (peut se relancer sans rien changer). Chaque anneau garde sa taille et se tourne
 avec la ligne ; les branches attachées suivent.
+--fourche : refait la fourche des carotides (FOURCHE), seulement elle (peut se relancer sans rien changer).
 --fiches : décale aussi, dans regles/, les points de passage de ces vaisseaux et de leurs branches (une fois, après un changement voulu)."""
 import argparse, glob, json, os, re, sys
 from commun import *
@@ -26,6 +27,12 @@ TRACES = [
         (44, 772, 49.4), (44.8, 790, 52.1), (44.7, 804, 53.8), (44.2, 813, 55.4), (43.8, 819, 57), (43.6, 825, 58.8),
         (43.7, 830, 59.9), (43.9, 836, 59.6), (44, 843, 55.5), (44, 850, 49.2), (44, 855, 43.7)]),
 ]
+# fourche des carotides (mm, x > 0 des deux côtés). Chaque ligne : (x, y, z, rayon), de l'ancre, laissée en place, au bout. Les branches naissent dans la
+# commune, élargie vers elles (demi-largeur `a` vers la branche, `b` en travers) et fermée par un dôme caché entre les deux.
+FOURCHE = dict(
+    interne=[(0, 1493, 0, 3.48), (31.1, 1490, -.6, 3.52), (31.1, 1487, -.2, 3.5), (30.7, 1484, .3, 3.4), (29.8, 1481, 1.2, 3.1), (28.3, 1478, 2.1, 2.5), (27, 1475.5, 2.5, 1.7)],
+    externe=[(0, 1508.5, 0, 2.95), (29.1, 1502, 5.3, 3.04), (28.9, 1497, 5, 3.12), (28.3, 1492, 4.6, 3.2), (27.9, 1488, 4, 3.2), (27.7, 1484, 3.2, 3.1), (27.5, 1481, 2.9, 2.9), (27.1, 1478, 2.7, 2.5), (26.6, 1475.5, 2.6, 1.8)],
+    commune=[(0, 1469, 0, 4, 4), (25.6, 1474, 2.5, 4, 4), (26.8, 1478, 2.7, 4.1, 3.9), (28.1, 1481.5, 2.5, 4.5, 3.8), (29, 1484.5, 2, 4.6, 3.8)], dome=3.5)
 PAS, PORTEE = 6, 12  # mm entre deux tranches ; plus grand déplacement
 g_ = np.arange(-PORTEE, PORTEE + .1, 1.0); O = np.array([(a, b) for a in g_ for b in g_ if a * a + b * b <= PORTEE ** 2 + 1]); ICI_ = (O == 0).all(1)
 
@@ -111,6 +118,31 @@ def tracer(G, i, L, s):
     V[np.asarray(t['R'])[I]] = tourner(A[I], P, N)
     G.poser(i, V[w] / 1e3); return P, N - P
 
+def fourche(G, c, J):
+    """refait la fourche des carotides du côté c ; rend, par branche, les centres d'avant et leur déplacement (mm)"""
+    from scipy.interpolate import PchipInterpolator
+    s = 1 if c == 'l' else -1; dev = {}
+    pose = lambda L: np.array(L, float) * ([s, 1, 1] + [1] * (len(L[0]) - 3)); I0, E0 = pose(J['interne']), pose(J['externe'])
+    for i, L in (('Internal carotid artery.' + c, I0), ('External carotid artery.' + c, E0), (('Left' if c == 'l' else 'Right') + ' common carotid artery', pose(J['commune']))):
+        k, w, f, T, cc = G.tubes(i); V = G.m[i][1][k].copy() * 1e3; t = max((t for t in T if t), key=lambda t: len(t['R'])); R = np.array(t['R']); C = V[R].mean(1); com = L.shape[1] == 5
+        bout = -1 if np.linalg.norm(C[-1] - L[-1, :3]) < np.linalg.norm(C[0] - L[-1, :3]) else 0; I = np.arange(len(C))[::-1] if bout else np.arange(len(C))  # du bout à l'autre
+        n = next(m for m, j in enumerate(I) if (C[j, 1] - L[0, 1]) * (-1 if com else 1) >= 0); I = I[:n + 1][::-1]  # de l'ancre au bout
+        P = C[I]; K = L.copy(); K[0, :3] = P[0]; pre = C[I[0] - (I[1] - I[0])]; u = np.r_[0, np.cumsum(np.linalg.norm(np.diff(K[:, :3], axis=0), axis=1))]
+        q = PchipInterpolator(np.r_[-np.linalg.norm(P[0] - pre), u], np.vstack([np.r_[pre, K[0, 3:]], K])); x = np.linspace(0, u[-1], 400)
+        a = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; r = np.linalg.norm(V[R[I]] - P[:, None], axis=2).mean(1)
+        if com:  # les quatre derniers anneaux et le pôle ferment le dôme
+            m = len(I) - 4; g = np.r_[a[:m] / a[m - 1], np.ones(4)] * u[-1]; Q = q(g); ro = np.array([.94, .75, .43, .09]); ha = (q(u[-1]) - q(u[-1] - .5))[:3]; ha /= np.linalg.norm(ha)
+            Q[m:, :3] += J['dome'] * np.sqrt(1 - ro ** 2)[:, None] * ha; Q[m:, 3:] *= ro[:, None]
+        else: Q = q(a / a[-1] * u[-1])
+        N = Q[:, :3]; B = tourner(V[R[I]], P, N); o = B - N[:, None]; o /= np.linalg.norm(o, axis=2, keepdims=True); e = np.zeros((len(I), 3))
+        if com: e[:] = I0[3, :3] - E0[5, :3]; e[:, 1] = 0; e /= np.linalg.norm(e, axis=1)[:, None]
+        x = (o * e[:, None]).sum(2, keepdims=True); o = (o - x * e[:, None]) * Q[:, None, None, -1] + x * e[:, None] * Q[:, None, None, 3]
+        V[R[I[1:]]] = (N[:, None] + o)[1:]; fin = N[-1] + (J['dome'] * (1 - np.sqrt(1 - .09 ** 2)) * ha if com else .3 * Q[-1, 3] * (N[-1] - N[-2]) / np.linalg.norm(N[-1] - N[-2]))
+        for p in t['poles']:
+            if np.linalg.norm(V[p] - P[-1]) < np.linalg.norm(V[p] - C[-1 if bout == 0 else 0]): V[p] = fin
+        G.poser(i, V[w] / 1e3); dev[i] = P, N - P
+    return dev
+
 NUM = r'(-?\d+(?:\.\d+)?)'; TRI = re.compile(r'\[\s*' + NUM + r',\s*' + NUM + r',\s*' + NUM + r'\s*\]')
 def fiches(faits):
     for f in sorted(glob.glob(os.path.join(ICI, 'regles', '*.json'))):
@@ -126,7 +158,7 @@ def fiches(faits):
         if neuf != t: json.loads(neuf); open(f, 'w', encoding='utf8', newline='').write(neuf); print('fiche décalée :', os.path.basename(f))
 
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('dossier'); a.add_argument('--sec', action='store_true'); a.add_argument('--fiches', action='store_true'); a.add_argument('--traces', action='store_true'); o = a.parse_args(); tour('calcul'); sys.stdout.reconfigure(encoding='utf8')
+    a = argparse.ArgumentParser(); a.add_argument('dossier'); a.add_argument('--sec', action='store_true'); a.add_argument('--fiches', action='store_true'); a.add_argument('--traces', action='store_true'); a.add_argument('--fourche', action='store_true'); o = a.parse_args(); tour('calcul'); sys.stdout.reconfigure(encoding='utf8')
     G = GeoV(o.dossier); poser(G); Z = {}; faits = []; touche = set()
     for f in glob.glob(RF.DEP + '/*.npz'):
         with np.load(f) as z: Z[f] = {k: z[k] for k in z.files}
@@ -135,7 +167,12 @@ if __name__ == '__main__':
             i = n + '.' + c; r = float(np.median(max(axes(G, i), key=lambda q: len(q[0]))[1])); C, D = tracer(G, i, L, 1 if c == 'l' else -1); touche.add(i)
             suite = [j for j in G.vaisseaux() if j != i and G.vrai[j] == G.vrai[i] and max(np.median(q) for _, q in axes(G, j)) < .8 * r and raccorder(G, j, C, D, r)]; touche |= set(suite)
             print('%s : %.1f mm au plus ; suivent %s' % (i, np.linalg.norm(D, axis=1).max(), suite))
-    for n, y0, y1, sauf in () if o.traces else LIGNES:
+    for c in 'lr' if o.fourche else ():
+        dev = fourche(G, c, FOURCHE); touche |= set(dev)
+        for i, (C, D) in dev.items():
+            suite = [j for j in G.vaisseaux() if j not in dev and G.vrai[j] == G.vrai[i] and G.boite[j][0][1] < 1.52 and G.boite[j][1][1] > 1.47 and raccorder(G, j, C, D, 3.2)]; touche |= set(suite)
+            print('%s : %.1f mm au plus ; suivent %s' % (i, np.linalg.norm(D, axis=1).max(), suite))
+    for n, y0, y1, sauf in () if o.traces or o.fourche else LIGNES:
         for c in 'lr':
             i = n + '.' + c; C, D, r, avant, apres = chercher(G, i, y0, y1, {s + '.' + c for s in sauf}); suite = attaches_a(G, i, C, r.max())
             print('%s : gêne %.0f, puis %.0f ; %.1f mm au plus ; suivent %d' % (i, avant, apres, np.linalg.norm(D, axis=1).max(), len(suite)))

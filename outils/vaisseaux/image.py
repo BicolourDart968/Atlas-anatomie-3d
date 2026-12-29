@@ -4,7 +4,8 @@
         [--vues av,g,45:10] [--cote l|r] [--vif "Azygos vein"] [--avant] [--taille 520] [--calque skeletal] [--coupe z<20]
 
 --montre : noms (sans côté : les deux, ou celui de --cote), couches entières (skeletal, muscular, arteries, veins, nervous, visceral…), « !nom » retire ;
---vif : en jaune vif ; --avant : ajoute la rangée du modèle non corrigé ; --champ : hauteur visible en mm ; vues av, ar, g, d, h, b ou « azimut:élévation »."""
+--vif : en jaune vif ; --avant : ajoute la rangée du modèle non corrigé ; --telquel : dessine le dossier comme il est, sans y poser
+les déplacements actuels (à mettre pour comparer un avant et un après) ; --champ : hauteur visible en mm ; vues av, ar, g, d, h, b ou « azimut:élévation »."""
 import argparse, struct, sys, zlib
 from commun import *
 from mesurer import poser
@@ -31,7 +32,7 @@ def png(f, I):
     h, w = I.shape[:2]; d = b''.join(b'\0' + I[y].tobytes() for y in range(h)); c = lambda t, b: struct.pack('>I', len(b)) + t + b + struct.pack('>I', zlib.crc32(t + b)); open(f, 'wb').write(b'\x89PNG\r\n\x1a\n' + c(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + c(b'IDAT', zlib.compress(d, 6)) + c(b'IEND', b''))
 
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('dossier'); a.add_argument('sortie'); a.add_argument('--montre', required=True); a.add_argument('--cadre'); a.add_argument('--centre'); a.add_argument('--champ', type=float); a.add_argument('--vues', default='av'); a.add_argument('--cote'); a.add_argument('--vif', default=''); a.add_argument('--avant', action='store_true'); a.add_argument('--taille', type=int, default=520); o = a.parse_args(); tour('image'); sys.stdout.reconfigure(encoding='utf8')
+    a = argparse.ArgumentParser(); a.add_argument('dossier'); a.add_argument('sortie'); a.add_argument('--telquel', action='store_true'); a.add_argument('--montre', required=True); a.add_argument('--cadre'); a.add_argument('--centre'); a.add_argument('--champ', type=float); a.add_argument('--vues', default='av'); a.add_argument('--cote'); a.add_argument('--vif', default=''); a.add_argument('--avant', action='store_true'); a.add_argument('--taille', type=int, default=520); o = a.parse_args(); tour('image'); sys.stdout.reconfigure(encoding='utf8')
     def liste(G, s):
         L = []
         for n in filter(None, (x.strip() for x in s.split(';'))):
@@ -42,7 +43,7 @@ if __name__ == '__main__':
     R = []
     for av in ([True] if o.avant else []) + [False]:
         G = GeoV(o.dossier)
-        if not av: poser(G)
+        if not av and not o.telquel: poser(G)
         vif = set(liste(G, o.vif)); I = liste(G, o.montre + ';' + o.vif); K = liste(G, o.cadre) if o.cadre else list(vif) or I
         if o.centre: c = np.array([float(x) for x in o.centre.split(',')]) / 1e3; h = (o.champ or 100) / 1e3
         elif not R: lo = np.min([G.boite[i][0] for i in K], 0); hi = np.max([G.boite[i][1] for i in K], 0); c = (lo + hi) / 2; h = (o.champ / 1e3) if o.champ else np.linalg.norm(hi - lo) * 1.02
