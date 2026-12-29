@@ -28,7 +28,7 @@
   "libre": ["External iliac artery"],
   "origine_l": [{"a": "Abdominal aorta", "src": "S p.521", "pres": {"xyz": [6.5, 1018, 29.5]}}],
   "origine_r": [{"a": "Abdominal aorta", "src": "S p.521", "pres": {"xyz": [-6.5, 1018, 29.5]}}],
-  "depart_r": [{"pres": [-15, 1003, 28], "par": [[-6.5, 1018, 29.5], [-2, 1015, 35], [3, 1011.5, 37.5], [8, 1007, 37.5], [13, 1001.5, 34.5], [18, 995, 29.5], [23.5, 988.5, 22.5], [29, 982, 14]]}],
+  "depart_r": [{"pres": [-15, 1003, 28], "par": [[-6.5, 1018, 29.5], [-2, 1015, 35], [3, 1011.5, 37.5], [8, 1007.3, 38.8], [13.2, 1002, 37.2], [18.8, 996, 32.6], [24.3, 989.5, 25.8], [29, 982, 14]]}],
   "depart_l": [{"pres": [16, 1006, 23], "par": [[6.5, 1018, 29.5], [10, 1013, 27.5], [15, 1004, 22], [20, 995, 17], [25, 987.5, 13.5], [29, 981.5, 11]]}],
   "regles": [
     {"t": "cote", "avec": ["Vertebra L4", "Intervertebral disc L4-L5", "Vertebra L5"], "k": "ant", "d": 30, "ou": {"soi": [0, 1]}, "cos": 0.35, "src": "A Gray", "txt": "en avant de L4, du disque L4-L5 et de L5"},
@@ -37,10 +37,10 @@
     {"t": "cote", "avec": "Common iliac vein", "k": "lat", "d": 25, "ou": {"soi": [0.45, 1]}, "seul": "l", "src": "A Gray", "txt": "à gauche, latérale à la veine iliaque commune"},
     {"t": "passe", "d": 3, "par": {"xyz": [-2, 1015, 35]}, "poids": 45, "seul": "r", "src": "A Gray", "txt": "passe en pont en avant de la veine iliaque commune gauche, puis de la droite"},
     {"t": "passe", "d": 3, "par": {"xyz": [3, 1011.5, 37.5]}, "poids": 45, "seul": "r", "src": "A Gray", "txt": "passe en pont en avant de la veine iliaque commune gauche, puis de la droite"},
-    {"t": "passe", "d": 3, "par": {"xyz": [8, 1007, 37.5]}, "poids": 45, "seul": "r", "src": "A Gray", "txt": "passe en pont en avant de la veine iliaque commune gauche, puis de la droite"},
-    {"t": "passe", "d": 3, "par": {"xyz": [13, 1001.5, 34.5]}, "poids": 45, "seul": "r", "src": "A Gray", "txt": "passe en pont en avant de la veine iliaque commune gauche, puis de la droite"},
-    {"t": "passe", "d": 3, "par": {"xyz": [18, 995, 29.5]}, "poids": 45, "seul": "r", "src": "A Gray", "txt": "passe en pont en avant de la veine iliaque commune gauche, puis de la droite"},
-    {"t": "passe", "d": 3, "par": {"xyz": [23.5, 988.5, 22.5]}, "poids": 45, "seul": "r", "src": "A Gray", "txt": "passe en pont en avant de la veine iliaque commune gauche, puis de la droite"}
+    {"t": "passe", "d": 3, "par": {"xyz": [8, 1007.3, 38.8]}, "poids": 45, "seul": "r", "src": "A Gray", "txt": "passe en pont en avant de la veine iliaque commune gauche, puis de la droite"},
+    {"t": "passe", "d": 3, "par": {"xyz": [13.2, 1002, 37.2]}, "poids": 45, "seul": "r", "src": "A Gray", "txt": "passe en pont en avant de la veine iliaque commune gauche, puis de la droite"},
+    {"t": "passe", "d": 3, "par": {"xyz": [18.8, 996, 32.6]}, "poids": 45, "seul": "r", "src": "A Gray", "txt": "passe en pont en avant de la veine iliaque commune gauche, puis de la droite"},
+    {"t": "passe", "d": 3, "par": {"xyz": [24.3, 989.5, 25.8]}, "poids": 45, "seul": "r", "src": "A Gray", "txt": "passe en pont en avant de la veine iliaque commune gauche, puis de la droite"}
   ]
 },
 "Common iliac vein": {
@@ -52,7 +52,7 @@
   "origine_l": [{"a": "Inferior vena cava (abdominal part)", "src": "A Gray", "pres": {"xyz": [-11, 1005, 21]}}],
   "origine_r": [{"a": "Inferior vena cava (abdominal part)", "src": "A Gray", "pres": {"xyz": [11, 1005, 21]}}],
   "depart_l": [{"pres": [4, 1006, 24], "par": [[-11, 1005, 21], [-6, 1002, 23.5], [0, 998, 23], [6.5, 992.5, 20.5], [12, 987, 16.5], [18, 981, 12]]}],
-  "depart_r": [{"pres": [13, 1001, 18], "par": [[11, 1005, 21], [12.5, 996, 17.5], [15, 988, 14.5], [18, 981, 12]]}],
+  "depart_r": [{"pres": [13, 1001, 18], "par": [[11, 1005, 21], [12.5, 996, 17.5], [14.2, 988, 13.6], [18, 981, 12]]}],
   "regles": [
     {"t": "cote", "avec": ["Vertebra L4", "Intervertebral disc L4-L5", "Vertebra L5"], "k": "ant", "d": 20, "ou": {"soi": [0, 1]}, "cos": 0.35, "src": "A Gray", "txt": "contre la face antérieure de L4-L5"},
     {"t": "cote", "avec": "Common iliac artery", "k": "med", "d": 30, "ou": {"soi": [0.4, 1]}, "cos": 0.35, "seul": "l", "src": "A Gray", "txt": "à gauche, médiale à l'artère iliaque commune gauche"},
@@ -62,7 +62,7 @@
     {"t": "passe", "d": 3, "par": {"xyz": [6.5, 992.5, 20.5]}, "poids": 60, "seul": "l", "src": "A Gray", "txt": "passe en arrière de l'artère iliaque commune droite, contre L4-L5, avant de rejoindre la veine cave"},
     {"t": "passe", "d": 3, "par": {"xyz": [12, 987, 16.5]}, "poids": 60, "seul": "l", "src": "A Gray", "txt": "passe en arrière de l'artère iliaque commune droite, contre L4-L5, avant de rejoindre la veine cave"},
     {"t": "passe", "d": 3, "par": {"xyz": [12.5, 996, 17.5]}, "poids": 60, "seul": "r", "src": "A Gray", "txt": "presque verticale, dans l'axe de la veine cave, en arrière de l'artère"},
-    {"t": "passe", "d": 3, "par": {"xyz": [15, 988, 14.5]}, "poids": 60, "seul": "r", "src": "A Gray", "txt": "presque verticale, dans l'axe de la veine cave, en arrière de l'artère"}
+    {"t": "passe", "d": 3, "par": {"xyz": [14.2, 988, 13.6]}, "poids": 60, "seul": "r", "src": "A Gray", "txt": "presque verticale, dans l'axe de la veine cave, en arrière de l'artère"}
   ]
 },
 "Deep artery of penis": {
