@@ -1,10 +1,12 @@
 """Cervelet : lobules redécoupés dans l'enveloppe du modèle, avec leurs folia, et substance blanche en arbre de vie.
-Le modèle n'a que des lobules lisses qui se chevauchent autour d'un vide. On garde leur surface extérieure (vaisseaux et tente posés dessus) ;
-chaque point revient au lobule le plus proche, le vide central devient substance blanche. Schématique : nombre et tracé exact des folia."""
+Le modèle n'a que des lobules lisses qui se chevauchent autour d'un vide. On garde leur surface extérieure (vaisseaux et tente posés dessus).
+L'arbre de vie et le noyau denté viennent de l'IRM d'Edlow 2019, amenés dans cette enveloppe par outils/snc/recaler_cervelet.py ; les fissures
+entre lobules et les folia passent à mi-chemin entre ses branches, au plus près des limites du modèle."""
 from formes import *
-from scipy.ndimage import maximum_filter
 from regions.tronc import Piece,sol
 
+from scipy.spatial import cKDTree
+POIDS={'Posterior quadrangular lobule':.6,'Pyramis of vermis':1.4,'Nodule of vermis':.8} # vers les volumes publiés (regles/cervelet.json)
 VERMIS=['Lingula of cerebellum','Central lobule','Culmen','Declive','Folium of vermis','Tuber of vermis','Pyramis of vermis','Uvula of vermis','Nodule of vermis']
 HEMI=['Wing of central lobule','Anterior quadrangular lobule','Posterior quadrangular lobule','Superior semilunar lobule','Inferior semilunar lobule','Gracile lobule','Biventral lobule','Tonsil of cerebellum']
 B0,BH,BN=np.array([-12.,-50,-91]),.6,np.array([118,120,141])
@@ -12,7 +14,8 @@ GRIS=(.62,.36,.24)
 def plein(i):
     V,F=mesh(i);return sum(par(V,F,B0,BH,BN,a) for a in range(3))>=2
 def sd(m): return ((edt(~m)-edt(m))*BH).astype('f4')
-def construire(k):
+def enveloppe():
+    """Champs des lobules du modèle, enveloppe fermée, tronc à éviter, sur la grille B0, BH, BN."""
     ax=[np.arange(n)*BH+o for n,o in zip(BN,B0)];X,Y,Z=(a.astype('f4') for a in np.meshgrid(*ax,indexing='ij'));P=np.stack([X,Y,Z],-1)
     noms=VERMIS+HEMI;m=[plein(n if n in VERMIS else n+'.l') for n in noms];n0=int(round(24/BH))
     # côté droit des pièces médianes = miroir du gauche ; les lobules des hémisphères ne passent pas la ligne médiane
@@ -27,37 +30,44 @@ def construire(k):
     U|=coeur<0;R=7.;fer=edt(edt(~U)*BH<R)*BH-R        # fermeture : comble le vide et le fond des fissures
     hull=np.minimum(gaussian_filter(sd(U),.8),1.6-gaussian_filter(fer.astype('f4'),1.))
     abs_=np.stack([np.abs(X),Y,Z],-1);TR=np.min([Piece([i])(abs_) for i in ('Midbrain.l','Pons.l','Medulla oblongata.l')],0);V4=Piece(['Fourth ventricle'])(abs_);hors=np.maximum(.5-TR,.7-V4);hors=np.where((np.abs(X)<27)&(Z>-41),hors,-9)
-    f=np.array(f);o=np.argsort(f,0)[:2];un=np.take_along_axis(f,o[:1],0)[0];nv=len(VERMIS)
+    return ax,X,Y,Z,P,noms,np.array(f),hull,hors,coeur
+def construire(k):
+    ax,X,Y,Z,P,noms,f,hull,hors,coeur=enveloppe();hi=B0+BH*(BN-1)
+    o=np.argsort(f,0)[:2];un=np.take_along_axis(f,o[:1],0)[0];nv=len(VERMIS)
     # Une fissure sépare deux lobules du vermis, ou deux de l'hémisphère ; d'un lobule du vermis à son prolongement latéral, l'écorce est continue
     dv,dh=(np.sort(a,0)[:2] for a in (f[:nv],f[nv:]));ecart=np.where(o[0]<nv,dv[1]-dv[0],dh[1]-dh[0])
-    # Profondeur sous la surface libre : dehors, et fissures entre lobules jusqu'au cœur blanc
-    ax0=np.array([-12.5,-40.5]);xx=np.clip(np.abs(X)/46,0,1);cy=ax0[0]-3*xx;cz=ax0[1]+9*xx;th=np.arctan2(Y-cy,Z-cz);r=np.hypot(Y-cy,Z-cz)
-    ph=th*54+.9*np.sin(np.abs(X)*.16+2*th)+.5*np.sin(np.abs(X)*.43+5*th) # folia transversaux, qui convergent vers le pédoncule moyen
-    creux=np.clip(1-np.abs(np.sin(ph/2))*1.5,0,1)*np.clip((r-9)/8,0,1)
-    bord=(hull>0)|(hors>0)|((ecart<1.1)&(coeur>3.5));prof=gaussian_filter((edt(~bord)*BH).astype('f4'),.7)
-    lame=1.3*np.cos(ph)*np.clip((r-11)/8,0,1)
-    # Épaisseur d'écorce : 5,2 mm au plus, et 66 % de la demi-épaisseur du lobule quand il est mince, pour qu'une branche entre dans chacun
-    ecorce=np.clip(.66*gaussian_filter(maximum_filter(prof,int(9/BH)|1),2.),2.2,5.2)
-    blanc=np.maximum(np.minimum(ecorce-prof-lame*np.clip((ecorce-2)/2.6,.15,1),coeur+.6),np.maximum(hors+.5,hull+1.9))
+    irm=np.load(os.path.join(D,'cervelet.npz'));w0,wh=irm['lo'],float(irm['h'])
     ech=lambda a:(lambda p:map_coordinates(a,((np.asarray(p,float)-B0)/BH).reshape(-1,3).T,order=1,mode='nearest').reshape(np.shape(p)[:-1]))
-    hi=B0+BH*(BN-1);surf=np.maximum(hull+1.15*creux,hors)
-    for n,(nom,d) in enumerate(zip(noms,f)):
-        autres=np.min(np.delete(f,n,0),0);g=np.maximum.reduce([surf,(d-autres)/2+.12,.0-coeur if n>=0 else surf])
-        md=nom in VERMIS
+    def lu(a):
+        """Un champ de l'IRM, lu aux points de l'atlas."""
+        def g(p): q=((np.asarray(p,float)-B0)/BH).reshape(-1,3).T;m=np.stack([map_coordinates(irm['W'][...,j],q,order=1,mode='nearest') for j in range(3)],-1);return map_coordinates(irm[a],((m-w0)/wh).T,order=1,mode='nearest').reshape(np.shape(p)[:-1])
+        return g
+    BL,DE=memo(lu('blanc')),lu('dente');bl=BL(P);arbre=(bl<0)&(hull<-1.);R=2.6;gros=edt(edt(arbre)*BH<R)*BH<R;centre=gaussian_filter(sd(gros&arbre),.7);prof=-hull # centre : le blanc épais, sans les branches
+    # Fissures : chaque branche va au lobule du modèle que tiennent ses voisines (vote à 2 mm, répété) ; l'écorce suit la branche la plus proche
+    bouts=arbre&(prof<9);qui=np.where(f[:nv].min(0)<f[nv:].min(0),0,1);lob=np.zeros(BN,'i2')
+    for c,(i0,i1) in enumerate(((0,nv),(nv,len(noms)))):
+        pr=f[i0:i1].argmin(0);s=bouts&(np.abs(X)<9 if c==0 else X>1);x=pr
+        for _ in range(4): x=np.stack([gaussian_filter((s&(x==j)).astype('f4'),1.6/BH)*POIDS.get(noms[j+i0],1) for j in range(i1-i0)]).argmax(0)
+        d,i=edt(~s,return_indices=True);lob=np.where(qui==c,np.where((d*BH<5)&~((pr==0)&(c==0)),x[tuple(i)],pr)+i0,lob) # la lingula, trop mince pour avoir sa branche, reste celle du modèle
+    un=np.where(qui==0,f[:nv].argmin(0),f[nv:].argmin(0)+nv);U=(hull<0)&(hors<0);print('volumes des lobules, modèle / redessinés (mm3)',{n:(int((U&(un==i)).sum()*BH**3),int((U&(lob==i)).sum()*BH**3)) for i,n in enumerate(noms)},flush=True)
+    # Folia : sillons transversaux qui convergent vers le pédoncule moyen, dessinés (l'IRM ne les sépare pas), et un plus creux entre deux branches
+    ax0=np.array([-12.5,-40.5]);xx=np.clip(np.abs(X)/46,0,1);cy=ax0[0]-3*xx;cz=ax0[1]+9*xx;th=np.arctan2(Y-cy,Z-cz);r=np.hypot(Y-cy,Z-cz);ph=th*54+.9*np.sin(np.abs(X)*.16+2*th)+.5*np.sin(np.abs(X)*.43+5*th)
+    loin=edt(~arbre)*BH;creux=np.maximum(np.clip(1-np.abs(np.sin(ph/2))*1.5,0,1)*np.clip((r-9)/8,0,1),np.clip((loin-gaussian_filter(loin,2.2/BH))*2-.1,0,1))
+    # Les artères du cervelet courent dans les sillons : l'écorce s'écarte d'elles
+    ar=cKDTree(np.concatenate([mesh(n+'.l')[0] for n in ('Posterior inferior cerebellar artery','Anterior inferior cerebellar artery','Superior cerebellar artery')]));da=np.full(BN,9.,'f4');q=np.abs(hull)<4;da[q]=ar.query(np.stack([np.abs(X[q]),Y[q],Z[q]],-1),distance_upper_bound=9)[0].clip(0,9)
+    hi=B0+BH*(BN-1);surf=np.maximum.reduce([hull+1.15*creux,hors,.45-da])
+    for n,nom in enumerate(noms):
+        g=np.maximum.reduce([surf,gaussian_filter(sd(lob==n),.9)+.1,.15-centre]);md=nom in VERMIS
         if not md: g=np.maximum(g,.12-X)
         g=gaussian_filter(g.astype('f4'),.4);b=np.argwhere(g<0);lo=np.maximum(B0+BH*(b.min(0)-2),B0);h2=np.minimum(B0+BH*(b.max(0)+2),hi)
         M=grand(volume(ech(g),lo,h2,.6,1));M=reduire(*M,int(200+1.35*aire(*M)),True);FINES.add(nom);pose(nom,*NOMS[nom],'Vermis of cerebellum' if md else 'Cerebellar hemisphere',GRIS,M,0 if md else 1)
-    b=np.maximum(gaussian_filter(blanc.astype('f4'),.45),.0-X-0*X);b=np.where(X<-1,9,b)
-    M=grand(volume(ech(b),B0+[9.6,0,0],hi,.6,1));M=reduire(*M,int(200+.75*aire(*M)),True);FINES.add('White matter of cerebellum');pose('White matter of cerebellum','Substance blanche du cervelet (arbre de vie)','Substantia alba cerebelli','Cerebellum',(.90,.86,.76),M)
+    ec,ho=ech(hull),ech(hors);den=lambda p:smax(np.minimum(DE(p)-.25,1.),ec(p)+3,8.2-p[...,0])
+    M=grand(volume(lambda p:smax(BL(p)*9,ec(p)+1.2,ho(p)+.5,-p[...,0]),B0+[12,0,0],hi,.5,1));M=reduire(*M,42000,True);FINES.add('White matter of cerebellum');pose('White matter of cerebellum','Substance blanche du cervelet (arbre de vie)','Substantia alba cerebelli','Cerebellum',(.90,.86,.76),M)
     # -- Pièces du modèle gardées, à la couleur des nouvelles
     for nom,fr,la,gr,co in (('Superior cerebellar peduncle','Pédoncule cérébelleux supérieur','Pedunculus cerebellaris superior','Cerebellar peduncles',(.76,.66,.50)),('Flocculus',*NOMS['Flocculus'],'Cerebellar hemisphere',GRIS),('Peduncle of flocculus',*NOMS['Peduncle of flocculus'],'Cerebellar hemisphere',(.86,.80,.68))):
         V,F=mesh(nom+'.l');_,i,j=np.unique(V.round(3),axis=0,return_index=True,return_inverse=True);F=j.ravel()[F];M=V[i],F[(F!=np.roll(F,1,1)).all(1)];pose(nom,fr,la,gr,co,reduire(*M,1500))
     # -- Noyaux
-    c=np.array([13.4,-14.8,-41]);Rn=rot(1,18)
-    def den(p):
-        w=np.arctan2(p[...,1]+14.8,p[...,0]-13.4);d=ell(c,(5.5,4.,7.7),Rn)(p);d=d+.5*np.sin(9*w)*np.clip(d+4,0,1)+.35*np.sin(p[...,2]*1.9+w)
-        q=(p-c)/[5.5,4,7.7];return smax(np.abs(d+.6)-.42,q@np.array([-.62,.35,.70])-.62)
-    M=reduire(*grand(volume(den,[6,-21,-52],[21,-8,-30],.42,1)),2600,True);pose('Dentate nucleus','Noyau denté (olive cérébelleuse)','Nucleus dentatus','Cerebellar nuclei',(.72,.35,.15),M)
+    M=grand(volume(den,[2,-34,-62],[30,0,-24],.4,0));M=reduire(*M,5000,True);FINES.add('Dentate nucleus');pose('Dentate nucleus','Noyau denté (olive cérébelleuse)','Nucleus dentatus','Cerebellar nuclei',(.72,.35,.15),M)
     pose('Emboliform nucleus','Noyau emboliforme','Nucleus emboliformis','Cerebellar nuclei',(.85,.60,.20),boule((7.4,-11.6,-39),(1.35,2.,4.5),rot(1,14)))
     pose('Globose nucleus','Noyau globuleux','Nucleus globosus','Cerebellar nuclei',(.45,.60,.30),joindre([boule((4.9,-12,-37.5),(.95,1.4,1.9)),boule((4.9,-12.4,-41.6),(.95,1.3,1.7))]))
     pose('Fastigial nucleus','Noyau du toit (fastigial)','Nucleus fastigii','Cerebellar nuclei',(.70,.20,.20),boule((2.15,-10.6,-38.5),(1.7,2.,3.3)))
@@ -86,4 +96,4 @@ NOMS={'Flocculus':('Flocculus', 'Flocculus'),
     'Gracile lobule':('Lobule gracile', 'Lobulus gracilis'),
     'Biventral lobule':('Lobule biventral', 'Lobulus biventer'),
     'Tonsil of cerebellum':('Tonsille du cervelet', 'Tonsilla cerebelli')}
-SOURCES={**{n:'modele' for n in VERMIS+HEMI+['Flocculus','Peduncle of flocculus','Superior cerebellar peduncle']}}
+SOURCES={**{n:'cervelet' for n in VERMIS+HEMI if n!='Lingula of cerebellum'},'White matter of cerebellum':'irm','Dentate nucleus':'irm','Lingula of cerebellum':'modele',**{n:'modele' for n in ['Flocculus','Peduncle of flocculus','Superior cerebellar peduncle']}}
