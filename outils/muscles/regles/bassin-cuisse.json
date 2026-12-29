@@ -332,7 +332,7 @@
       {"t": "insere", "a": "Femur", "zone": [["f", 0.32, 0.7], ["face", "post", 30], ["ant", 0.44, 0.6]], "min": 0.5, "d": 4, "src": "fiche ; R", "txt": "se fixe sur presque toute la hauteur de la ligne âpre", "limite": "la lame du modèle ne touche l'os que sur une partie de la ligne âpre ; l'étirer changerait l'hiatus et les perforantes"},
       {"t": "loin", "avec": "Femur", "d": 3, "ou": ["Femur", 0.76, 0.86], "src": "fiche ; R", "txt": "hiatus de l'adducteur : une fente entre le tendon et le fémur, au tiers inférieur", "limite": "la lame du modèle descend trop bas (y 503, 0,84 du fémur) : le hiatus s'ouvre au quart inférieur"}
     ],
-    "corrige": {"lisse": 2.5}
+    "corrige": {"lisse": 1.2, "ordres": [{"t": "champ", "ou": [["Femur", 0.17, 0.31], {"dela": {"xyz": [88, 0, 0]}, "vers": "lat"}], "pts": [[90, 800, -28, -1, -0.4, -2.4], [110, 800, -20, -1, -0.4, -2.4], [100, 800, -15, -1, -0.4, -2.4], [90, 788, -28, -1, -0.4, -2.6], [110, 788, -20, -1, -0.4, -2.6], [100, 788, -15, -1, -0.4, -2.6], [90, 780, -28, -0.3, -0.4, -2.6], [110, 780, -20, -0.3, -0.4, -2.6], [100, 780, -15, -0.3, -0.4, -2.6], [90, 773, -28, 1.2, -0.4, -0.6], [110, 773, -20, 1.2, -0.4, -0.6], [100, 773, -15, 1.2, -0.4, -0.6], [90, 767, -28, 0.8, -0.4, -1], [110, 767, -20, 0.8, -0.4, -1], [100, 767, -15, 0.8, -0.4, -1], [90, 760, -28, -0.4, -0.4, -2.2], [110, 760, -20, -0.4, -0.4, -2.2], [100, 760, -15, -0.4, -0.4, -2.2], [90, 745, -28, -1, -0.4, -2.6], [110, 745, -20, -1, -0.4, -2.6], [100, 745, -15, -1, -0.4, -2.6]], "poids": 25}]}
   },
   "(Adductor minimus)": {
     "nom": "(Petit adducteur)",
