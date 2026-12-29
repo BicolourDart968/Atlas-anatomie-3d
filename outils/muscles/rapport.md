@@ -77,6 +77,10 @@ son ligament (86 %), deltoïde claviculaire/acromial (87 %), trapèze sur T11 (�
 | Grand pectoral abdominal | 9 | derrière l'oblique externe |
 | Muscles du larynx (crico-aryténoïdiens, cricothyroïdien droit) | 6-8 | flottaient ou entraient dans le larynx |
 
+**Ajout du 29 décembre 2026**, d'après les coupes du Visible Human
+- Soléaire : arcade tendineuse ouverte entre la fibula et le tibia ; le nerf tibial y passe sans toucher le muscle (il y entrait de 6,7 mm).
+- Carré fémoral : deux fois plus épais (12,9 → 24 cm³), attaches en place ; le nerf sciatique repose dessus.
+
 ## Ce qui reste faux
 
 Tout est listé, muscle par muscle, dans `audit-apres.md` : 380 échecs avec une raison (`limite`), 82 sans. L'essentiel :
