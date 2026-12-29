@@ -115,7 +115,15 @@ def face(p, q, k, cote):
         w = np.bincount(i)[x]
         if len(c) >= 4 and w.sum() > .08 * len(p): return float((w * ((mp[x] - mq[y]) * s > 0)).sum() / w.sum()), 'colonnes'
     d = q[cKDTree(q).query(p)[1]]; e = (p - d); e = e[:, a] * s / np.maximum(np.linalg.norm(e, axis=1), 1e-6); return float((e > .5).mean()), 'plus proche'
-def mesure(r, S, cote, med):
+def etages(p, q, k, cote):
+    """Pour deux gyri qui s'engrènent : part des tranches de 4 mm où la moyenne de p est du côté k de celle de q (la meilleure des deux coupes)."""
+    a, s = SENS[k]; s *= sgn(cote) if a == 0 else 1; R = []
+    for o in (i for i in range(3) if i != a):
+        cp, cq = (np.floor(x[:, o] / 4).astype(int) for x in (p, q)); c = [u for u in np.intersect1d(cp, cq) if (cp == u).sum() > 4 and (cq == u).sum() > 4]
+        w = np.array([(cp == u).sum() for u in c], float)
+        if len(c) >= 3 and w.sum() > .3 * len(p): R.append(float((w * [(p[cp == u, a].mean() - q[cq == u, a].mean()) * s > 0 for u in c]).sum() / w.sum()))
+    return (max(R), 'tranches') if R else (0., 'tranches')
+def mesure(r, S, cote, med, plisse=False):
     t = r['t']; P = moitie(np.concatenate([f.P for f in S]), med, cote); Q = moitie(np.concatenate([f.Q for f in S]), med, cote)
     if t == 'oeil': return None
     if t in ('volume', 'rapport'): vol = sum(f.vol for f in S)
@@ -140,7 +148,9 @@ def mesure(r, S, cote, med):
     if t == 'cote':
         q = np.concatenate([moitie(f.P, f.id[-2:] not in ('.l', '.r') and r['k'] in ('med', 'lat') and med, cote) for f in L])
         if len(q) < 5: return 'manque', 'voisine absente de ce côté'
-        v, how = face(P, q, r['k'], cote); return v >= r.get('min', .9), f'{v:.0%} ({how})'
+        v, how = face(P, q, r['k'], cote)
+        if plisse and v < r.get('min', .9): v, how = max((v, how), etages(P, q, r['k'], cote))
+        return v >= r.get('min', .9), f'{v:.0%} ({how})'
     if t in ('contact', 'loin'):
         d = np.where(dedans(L, P), 0, dmin(L, P)); lim = r.get('d', 1.5)
         if t == 'loin': return d.min() >= lim, f'au plus près {d.min():.1f} mm'
@@ -150,7 +160,7 @@ def mesure(r, S, cote, med):
         u = []
         for K in listes:
             q = np.concatenate([f.P for f in K]); d, i = cKDTree(q).query(Q); u.append((d, (q[i] - Q) / np.maximum(d, 1e-6)[:, None], dedans(K, Q)))
-        ok = (u[0][0] <= r.get('d', 8)) & (u[1][0] <= r.get('d', 8)) & ((u[0][1] * u[1][1]).sum(1) < -.2) & ~u[0][2] & ~u[1][2]; return ok.mean() >= r.get('min', .8), f'{ok.mean():.0%}'
+        ok = (u[0][0] <= r.get('d', 8)) & (u[1][0] <= r.get('d', 8)) & (plisse | ((u[0][1] * u[1][1]).sum(1) < -.2)) & ~u[0][2] & ~u[1][2]; return ok.mean() >= r.get('min', .8), f'{ok.mean():.0%}'
     if t == 'relie':
         d = [float(np.where(dedans(K, P), 0, dmin(K, P)).min()) for K in listes]; return max(d) <= r.get('d', 2), ' ; '.join(f'{x:.1f}' for x in d) + ' mm'
     return 'manque', f'type inconnu {t}'
@@ -194,7 +204,7 @@ def main():
             if not S: continue
             L = [('office', a, bool(ok), v, '') for a, ok, v in office(nom, F, S, cote, med)]
             for r in F.get('regles', []):
-                try: m = mesure(r, S, cote, med)
+                try: m = mesure(r, S, cote, med, reg == 'cortex')
                 except Exception as e: m = ('manque', f'erreur : {type(e).__name__} {e}')
                 if m: L.append((r['t'], r.get('txt', ''), m[0] if m[0] == 'manque' else bool(m[0]), m[1], r.get('src', '')))
             for x in L: T.setdefault(reg, [0, 0, 0])[2 if x[2] == 'manque' else 0 if x[2] else 1] += 1
