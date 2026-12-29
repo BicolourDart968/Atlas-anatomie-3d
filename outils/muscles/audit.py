@@ -15,7 +15,7 @@ from corps import AUTRES, MU, ROOT, charger, souder
 import regles as RG
 
 UNIV = {'fiche': 'a une fiche complète (origine, terminaison, au moins deux rapports)', 'nom': 'porte le bon nom', 'continu': "d'un seul tenant (ou le nombre de pièces voulu)", 'os': "n'entre dans aucun os",
-        'muscle': "n'entre dans aucun autre muscle", 'volume': 'volume plausible', 'symetrie': 'même forme à gauche et à droite', 'surface': 'surface sans pli ni triangle retourné après correction'}
+        'muscle': "n'entre dans aucun autre muscle", 'fusion': 'la correction ne mêle pas davantage deux muscles unis', 'volume': 'volume plausible', 'symetrie': 'même forme à gauche et à droite', 'surface': 'surface sans pli ni triangle retourné après correction'}
 
 def pieces(G, i):
     """nombre de morceaux séparés de plus de 1 mm, sans compter les éclats (moins de 1 % de la surface)"""
@@ -36,15 +36,22 @@ def voisins(G, i):
         s = G.sys(b)
         if b != i and s in ('skeletal', MU) and not (s == MU and AUTRES.search(b)) and G.boites(i, b, 0): yield s, b
 
-def intrus(G, i):
+def intrus(G, i, X=None, fus={}):
     """[(couche, voisin, profondeur maximale mm, % de la surface à plus de 1 mm, hauteur moyenne mm)]"""
     P, a, _ = G.points(i); L = []
     for s, b in voisins(G, i):
-        d = G.profond(i, b); m = d > RG.PROF
+        d = G.profond(i, b)
+        if fus.get(b): d = np.where(X.garder(fus[b], P), 0, d)  # unis dans cette fenêtre seulement
+        m = d > RG.PROF
         if m.any():
             # le maximum est pris au-delà de 0,1 % de la surface : un seul point ne fait pas une règle
             o = np.argsort(-d); k = np.searchsorted(np.cumsum(a[o]), .001 * a.sum()); L.append((s, b, float(d[o[min(k, len(o) - 1)]] * 1e3), float(100 * a[m].sum() / a.sum()), float(P[m][:, 1].mean() * 1e3)))
     return L
+
+def part(G, i, b):
+    """(profondeur maximale mm, % de la surface à plus de 1 mm) de i dans b"""
+    if not G.boites(i, b, 0): return 0., 0.
+    P, a, _ = G.points(i); d = G.profond(i, b); o = np.argsort(-d); k = np.searchsorted(np.cumsum(a[o]), .001 * a.sum()); return float(max(d[o[min(k, len(o) - 1)]], 0) * 1e3), float(100 * a[d > RG.PROF].sum() / a.sum())
 
 def noms(G):
     I = RG.index(); N = {s[0]: I['names'][s[1]] for s in I['structs']}
@@ -66,11 +73,19 @@ def un(G, X, n, f, N):
         q = f['nom'] if isinstance(f['nom'], dict) else {'fr': f['nom']}; v = N.get(i, ['?', '?', '?']); g = dict(en=v[0], fr=v[1] if len(v) > 1 else '', la=v[2] if len(v) > 2 else ''); g['fr'] = g['fr'] or ''
         dire('nom', all(g.get(k) == x for k, x in q.items()), ' ; '.join('%s « %s »%s' % (k, g.get(k), '' if g.get(k) == x else ' au lieu de « %s »' % x) for k, x in q.items()), src=f.get('nom_src', ''))
     p = pieces(G, i); q = f.get('pieces', 1); dire('continu', p == q, '%d morceau(x), %d voulu(s)' % (p, q))
-    L = intrus(G, i); fus = {X.id(x) for x in f.get('fusion', [])}; dit = lambda l: ', '.join('%s %.1f mm sur %.1f %% (y %d)' % (b, d, c, y) for _, b, d, c, y in sorted(l, key=lambda l: -l[2])[:6])
-    os_ = [l for l in L if l[0] == 'skeletal']; mu = [l for l in L if l[0] == MU and l[1] not in fus]; faux = lambda l: l[2] > RG.MAXI * 1e3 or l[3] > RG.PART
+    fus = RG.fusions(X, f); L = intrus(G, i, X, fus); dit = lambda l: ', '.join('%s %.1f mm sur %.1f %% (y %d)' % (b, d, c, y) for _, b, d, c, y in sorted(l, key=lambda l: -l[2])[:6])
+    os_ = [l for l in L if l[0] == 'skeletal']; mu = [l for l in L if l[0] == MU and (l[1] not in fus or fus[l[1]])]; faux = lambda l: l[2] > RG.MAXI * 1e3 or l[3] > RG.PART
     b = [l for l in os_ if faux(l)]; dire('os', not b, dit(b) or 'rien au-delà du seuil')
     b = [l for l in mu if faux(l)]
     if not autre: dire('muscle', not b, dit(b) or 'rien au-delà du seuil')
+    if fus:
+        # recouvrements admis : la correction ne doit pas en créer un au-delà du seuil. Ceux d'origine sont dits.
+        E = []; ok = True
+        for b in fus:
+            bouge = any(k in G.brut and G.m[k][1] is not G.brut[k] for k in (i, b)); c = part(G, i, b)
+            if bouge: a = part(_G0, i, b); ok &= not (faux((0, 0) + c) and not faux((0, 0) + a)); E.append((c[0], b, '%.1f mm sur %.1f %%, avant %.1f mm sur %.1f %%' % (*c, *a)))
+            else: E.append((c[0], b, '%.1f mm sur %.1f %%' % c))
+        dire('fusion', ok, ', '.join(b + ' ' + t for c, b, t in sorted(E, reverse=True)[:6] if c > 1) or 'rien au-delà de 1 mm')
     if f.get('volume'): v = G.volume(i); a, b = f['volume']; dire('volume', a <= v <= b, '%.1f cm³ (voulu : %g à %g)' % (v, a, b), src=f.get('volume_src', ''))
     if i[-2:] in ('.l', '.r') and i[:-1] + ('r' if X.c == 'l' else 'l') in G.m:
         P = G.points(i)[0]; d = G.arbre(i[:-1] + ('r' if X.c == 'l' else 'l')).query(P * [-1, 1, 1])[0]; dire('symetrie', d.max() < .004, 'écart maximal %.1f mm' % (d.max() * 1e3))
@@ -82,7 +97,7 @@ def un(G, X, n, f, N):
     return R
 
 def init(d, sans, fichier):
-    global _G, _X, _N; _G = charger(d, sans, fichier); _X = {c: RG.Contexte(_G, c) for c in 'lr'}; _N = noms(_G)
+    global _G, _G0, _X, _N; _G = charger(d, sans, fichier); _G0 = corps.origine(_G); _X = {c: RG.Contexte(_G, c) for c in 'lr'}; _N = noms(_G)
 def tache(t): n, f, c = t; return un(_G, _X[c], n, f, _N)
 
 def auditer(d, J, cotes='lr', sans=False, fichier=None, fils=2):

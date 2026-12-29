@@ -126,6 +126,12 @@ class Corps(nerfs.Geo):
     def volume(s, i):
         C = s.champ(i); C = getattr(C, 'c', C); return float((np.asarray(C.f) < 0).sum()) * C.h ** 3 * 1e6  # cm3
 
+def origine(G):
+    """le même corps, avant toute correction ; partage avec G ce qui ne change pas"""
+    B = Corps.__new__(Corps); B.__dict__.update({**G.__dict__, 'ch': {}, 'pt': {}, 'kd': {}, 'no': {}, 'sk': {}, 'boite': {**G.boite}, 'm': {k: [v[0], G.brut.get(k, v[1]), v[2]] for k, v in G.m.items()}})
+    for k, V in G.brut.items(): B.boite[k] = (V.min(0), V.max(0))
+    return B
+
 def nettoyer(d):
     """les champs des formes d'essai, oubliés depuis une demi-heure"""
     for f in glob.glob(d + '/champs-m/mobiles/*.npy'):

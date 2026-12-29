@@ -27,6 +27,7 @@ node outils/precalcul.mjs && node outils/versions.mjs                           
 | `continu` | un seul morceau, ou `pieces` morceaux (interosseux, élévateurs des côtes…) : un écart de plus de 1 mm sépare |
 | `os` | 3 % au plus de la surface à plus de 1 mm dans un os, jamais plus de 3 mm |
 | `muscle` | la même chose dans tout autre muscle, sauf ceux de `fusion` |
+| `fusion` | un recouvrement admis par `fusion` et sous le seuil à l'origine le reste après correction ; la mesure dit les recouvrements d'origine |
 | `volume` | entre les deux bornes de `volume` (cm³), si la fiche en donne |
 | `symetrie` | même forme des deux côtés, à 4 mm |
 | `surface` | après correction, 2 % au plus de la surface tournée de plus de 40°, 0,2 % retournée |
@@ -49,6 +50,7 @@ Les gaines, bourses, rétinaculums, ligaments et aponévroses de la couche (`"au
 
 - `origine`, `fin` : `a` structure (os, membrane, aponévrose, tendon…), `zone` sur elle, `d` mm de tolérance (2). Une ligne par insertion.
 - `fusion` : muscles réellement unis ou digités avec lui (tendon commun, chefs d'un même muscle là où ils s'unissent). Jamais pour cacher un défaut.
+  `{"avec": "…", "ou": fenêtre}` quand ils ne sont unis que là (tendon commun). Le correcteur tolère leur recouvrement d'origine, pas davantage.
 - Un muscle partagé en plusieurs chefs a une fiche par chef.
 - `limites` : `{"os": "raison"}` ou `limite` dans une règle : écart impossible à corriger à cause du modèle. Il reste compté comme faux, à part.
 - `fige` : raison de ne pas déformer ce muscle (la correction le dégraderait).

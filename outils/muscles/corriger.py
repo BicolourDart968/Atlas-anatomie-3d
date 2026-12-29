@@ -87,16 +87,19 @@ class Calcul:
         for n, p in s.P.items(): s.obst[n] = s.obstacles(n, p)
     def brut_champ(s, i): return s.G0.champ(i)
     def obstacles(s, n, p):
-        G = s.G; O = []; V = p.S; lo, hi = V.min(0) - .012, V.max(0) + .012; fus = {s.C.id(x) for x in p.f.get('fusion', [])}; lib = {s.C.id(x) for x in p.f.get('corrige', {}).get('libre', [])}
+        G = s.G; O = []; V = p.S; lo, hi = V.min(0) - .012, V.max(0) + .012; fus = RG.fusions(s.C, p.f); lib = {s.C.id(x) for x in p.f.get('corrige', {}).get('libre', [])}
         for b in G.m:
             y = G.sys(b)
-            if y not in ('skeletal', MU) or b == p.i or (y == MU and AUTRES.search(b)) or b in fus or b in lib: continue
+            if y not in ('skeletal', MU) or b == p.i or (y == MU and AUTRES.search(b)) or b in lib: continue
             A, B = G.boite[b]
             if (A > hi).any() or (B < lo).any(): continue
             jumeau = b[:-2] + '.l' if b.endswith('.r') else None; q = s.parid.get(b) or s.parid.get(jumeau)
             v = Voisin(G, b, s, q, q is not None and b.endswith('.r')); f2 = q.f if q is not None else s.J.get(G.base(b), {}); r1, r2 = p.f.get('corrige', {}).get('cede', 1.), f2.get('corrige', {}).get('cede', 1.)
-            v.k = np.where(((V >= A - .012) & (V <= B + .012)).all(1))[0]; v.k = v.k[v(V[v.k]) < .012] if len(v.k) else v.k
+            v.k = np.where(((V >= A - .012) & (V <= B + .012)).all(1))[0]; d0 = v(V[v.k]) if len(v.k) else np.zeros(0); q0 = d0 < .012; v.k = v.k[q0]; d0 = d0[q0]
             if not len(v.k): continue
+            v.marge = np.full(len(v.k), MARGE_OS if y == 'skeletal' else MARGE_MU)
+            # deux muscles unis : leur recouvrement d'origine est admis, pas davantage
+            if b in fus: m = s.C.garder(fus[b], V[v.k]); v.marge[m] = np.minimum(v.marge[m], d0[m])
             v.part = 1. if y == 'skeletal' or q is None else r1 / max(r1 + r2, 1e-6); v.os = y == 'skeletal'; O.append(v)
         return O
     def bords(s, n, p):
@@ -147,9 +150,9 @@ class Calcul:
             """les cibles d'un muscle, les autres étant là où le tour précédent les a laissés, puis son nouveau champ"""
             p = s.P[n]; X = p.X(); U = p.U; c = np.zeros_like(X); w = np.zeros(len(X)); mx = 0
             for v in s.obst[n]:
-                k = v.k; q, d, e = v.dehors(X[k], MARGE_OS if v.os else MARGE_MU)
+                k = v.k; q, d, e = v.dehors(X[k], v.marge)
                 if not q.any(): continue
-                k = k[q]; y = ((MARGE_OS if v.os else MARGE_MU) - d) * (1 if v.os else v.part) * 1.5
+                k = k[q]; y = (v.marge[q] - d) * (1 if v.os else v.part) * 1.5
                 # plusieurs obstacles : on additionne ce qui n'est pas déjà fait dans cette direction
                 dej = np.maximum((c[k] * e).sum(1), 0); c[k] += e * np.maximum(y - dej, 0)[:, None]; w[k] = np.maximum(w[k], 4. if v.os else 2.); mx = max(mx, float(np.quantile(-d, .98)) if len(d) > 5 else 0)
             p.actif = np.maximum(p.actif * .97, w); T = U + c; wt = p.actif.copy()

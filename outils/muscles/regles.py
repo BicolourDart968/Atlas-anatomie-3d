@@ -102,6 +102,10 @@ def texte_part(ok, m): return '%d %% (il faut %d)' % (round(100 * ok), round(100
 def tranches(P, a, axe, pas, Q=None):
     h = P @ axe; k = np.floor(h / pas).astype(int); return k if Q is None else (k, np.floor(Q @ axe / pas).astype(int))
 
+def fusions(X, f):
+    """{muscle uni à celui-ci : fenêtre où il l'est, None pour toute sa longueur}"""
+    return {X.id(x if isinstance(x, str) else x['avec']): None if isinstance(x, str) else x.get('ou') for x in f.get('fusion', [])}
+
 def M_lat(P): return P[:, 0].min() > -.004
 
 def mesure(X, M, r):
