@@ -40,7 +40,7 @@ Intercostaux « 11 morceaux, 5 sans attache » : un nerf par espace. Leur origin
 
 ## Ce qui reste faux
 - Tronc sympathique devant les vaisseaux intercostaux : 10 % à gauche, 14 % à droite, comme avant. Les artères du modèle coupent tout droit 5 à 8 mm devant les corps vertébraux ; ce sont elles qu'il faudrait reprendre.
-- Vague gauche : s'arrête vers y 1331, derrière la bronche ; le modèle n'a pas la suite (tronc vagal antérieur). Un point sur trois mal placé derrière la bronche, deux sur huit sur l'arc (écart au phrénique 33 mm pour 30 permis), un point contre le phrénique et un contre le plexus brachial.
+- Vague gauche : s'arrêtait vers y 1331, derrière la bronche (suite et cou redessinés depuis, voir `coupes-reelles.md`, points 4 et 5). Un point sur trois mal placé derrière la bronche, deux sur huit sur l'arc (écart au phrénique 33 mm pour 30 permis), un point contre le phrénique et un contre le plexus brachial.
 - Vague droit : traverse le diaphragme avec l'œsophage (pas d'orifice dans le modèle) ; la crosse azygos, enfoncée dans la trachée, ne laisse pas de place en dedans d'elle.
 - Récurrents : à gauche, un point dans l'arc aortique et une fin à 4,6 mm des muscles du larynx ; à droite, fin à 0,6 mm au-delà de la limite. Mêmes règles manquées qu'au départ.
 - Intercostaux : 14 et 20 points encore dans un muscle, sous la tolérance de la règle. À droite, sous l'artère sur 81 % du trajet (90 demandés). Un point (0,2 mm) à gauche et trois (0,9 mm au plus) à droite dans un cartilage costal ou le sternum.

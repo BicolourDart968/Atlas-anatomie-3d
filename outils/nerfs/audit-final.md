@@ -10,8 +10,8 @@ Mesuré avec les vaisseaux et les muscles corrigés de la même branche, sur ce 
 
 ## Défauts connus
 
-- Vague droit : traverse le diaphragme, qui n'a pas d'orifice dans le modèle. Vague gauche : s'arrête derrière la bronche, la suite manque dans le modèle.
-- Vague, des deux côtés, au-dessus de la bifurcation : derrière la jugulaire et non entre elle et la carotide interne, à cause de la place de la veine.
+- Vague droit : traverse le diaphragme, qui n'a pas d'orifice dans le modèle. Vague gauche : la suite manquait dans le modèle, elle est dessinée dans `outils/tubes/retouches.py` ; contre l'œsophage il touche l'oreillette gauche (2,6 mm), où l'œsophage du modèle est déjà enfoncé.
+- Vague, des deux côtés : au-dessus de y 1492, plutôt derrière la jugulaire, à cause de la place de la veine ; de y 1492 à 1466, entre les deux vaisseaux et non derrière la veine, parce que les scalènes occupent la place.
 - Tronc sympathique : devant les vaisseaux intercostaux sur 10 à 14 % du trajet seulement ; ce sont les artères intercostales du modèle qu'il faudrait reprendre.
 - Sciatique : entre de 3 mm dans le piriforme et de 2,5 mm dans le jumeau supérieur au foramen infra-piriforme, où la place manque.
 - Glosso-pharyngien : passe devant le stylo-pharyngien au lieu de contourner son bord, où la carotide externe est enfoncée.
