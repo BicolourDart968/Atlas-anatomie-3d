@@ -6,7 +6,8 @@
 
 1. Géométrie corrigée **sans** les tubes : `node outils/hors-os/extraire.mjs <dossier> "?avant-tubes" detaille`.
 2. `python outils/tubes/generer.py <dossier>` écrit `data/tubes.json` (environ une minute, trois processus).
-3. `node outils/precalcul.mjs` refait `data/calculs` et `data/versions.json`.
+3. `python outils/tubes/plexus.py <dossier>` repose le plexus brachial (ci-dessous). Sans cette étape, l'ancien « M » revient.
+4. `node outils/precalcul.mjs` refait `data/calculs` et `data/versions.json`.
 
 ## Ce que fait generer.py
 
@@ -30,7 +31,7 @@ Ne sont pas refaits : ganglions autres que sympathiques, racines et noyaux.
 - `cuisse` : le rameau cutané médial naît sur l'axe du nerf fémoral. Son identifiant dans le modèle (« Medial crural cutaneous branches of saphenous nerve ») est faux, son nom affiché est juste ;
 - `racines` : les racines des nerfs spinaux descendent de leur segment de moelle à leur trou, en trois radicelles (`outils/snc/moelle_axe.py`) ;
 - `bulbe` : nerfs IX, X et XI derrière l'olive, XII entre elle et la pyramide (`bulbe.json`) ; ces deux-là se refont seuls avec `--moelle`. Le vague n'est pris dans `bulbe.json` qu'au-dessus de y 1549,5 (`COUPE`), le reste vient de `vague` ;
-- `plexus` : les faisceaux finissent où leurs branches se séparent, sans bout qui dépasse. Leurs tubes d'`outils/ajouts/membres.json` ne servent plus que de secours ;
+- `plexus` : première mise en place des faisceaux, que `plexus.py` retrace ensuite. Leurs tubes d'`outils/ajouts/membres.json` ne servent plus que de secours ;
 - `vague` : au cou, entre la carotide et la jugulaire, devant les scalènes ; à gauche, la suite absente du modèle (œsophage, hiatus, petite courbure, rameaux gastriques antérieurs, deux filets du plexus œsophagien). Points écrits côté par côté (`VAGUE`), car le thorax n'est pas symétrique ;
 - `RAYONS` et `PROFILS` : calibre médian, ou calibre selon la hauteur, pour que l'épaisseur suive la hiérarchie (faisceau, nerf, branche cutanée). Les proportions du plexus et du bras viennent de coupes réelles (Visible Human, un seul corps, ± 0,5 mm).
 
@@ -43,6 +44,18 @@ Ne sont pas refaits : ganglions autres que sympathiques, racines et noyaux.
 - fémoral, y 936 à 798 : sur le psoas et l'iliaque, près de l'artère ; ses branches suivent.
 
 Un nerf couché s'écrit `{"axe": [x, y, z, r…], "plat": [k, wx, wy, wz…]}` au lieu de `[x, y, z, r…]` : demi-largeur `r × k` le long de `w`, demi-épaisseur `r / k`, donc la même aire qu'un tube rond de rayon `r`. `tubesAll` (`app.js`) les ouvre ; l'audit compare leur calibre au nerf rond de même section (`aplati`, `outils/nerfs/geo.py`). Les muscles d'abord : si le soléaire ou le carré fémoral change, relancer `coucher.py`.
+
+## Plexus brachial
+
+`plexus.py` passe après tous les autres, y compris quand `retouches.py` ou `coucher.py` est lancé seul. Il pose les faisceaux, le « M » et le début des branches terminales contre l'artère axillaire, d'après l'application Anatomy Learning (demande de Maxime, décembre 2026) :
+
+- l'artère d'abord : `outils/vaisseaux/aligner.py` lui donne un arc régulier sous la clavicule. Si elle bouge, relancer `plexus.py` ;
+- le musculo-cutané quitte le faisceau latéral environ 20 mm au-dessus de la pointe du M ;
+- le faisceau médial finit au bas de la 2e côte (y 1378) et donne l'ulnaire et la racine médiale du médian ;
+- la pointe du M est devant l'artère, entre la 2e et la 3e côte (y 1370) ; l'ulnaire reste contre le bord médial de l'artère ;
+- `CALIBRES` : rayon au plus de chaque nerf ; `PLAT` : aplatissement au contact de l'artère.
+
+Le nerf cutané médial du bras garde son tracé : seul son bout supérieur (au-dessus de y 1379) est ramené au faisceau médial.
 
 ## Contrôler
 

@@ -22,6 +22,9 @@ python outils/vaisseaux/retoucher.py DOSSIER --fourche                          
 node outils/hors-os/extraire.mjs DOSSIER_NU "?avant-vaisseaux" detaille skeletal,muscular,nervous,arteries,veins,heart,joints,visceral,lymphoid
 node outils/hors-os/extraire.mjs DOSSIER_FLUIDE "?avant-vaisseaux" fluide (mêmes couches, sans fascia)
 python outils/vaisseaux/refaire.py DOSSIER_NU --assembler DOSSIER_FLUIDE          # data/vaisseaux-detaille.json et -fluide.json
+# puis l'arc sous-clavière, axillaire, brachiale, sur la géométrie affichée (aligner.py, en tête) ; les nerfs du plexus se posent dessus :
+python outils/vaisseaux/aligner.py DOSSIER DOSSIER_FLUIDE --essai ESSAI && python outils/vaisseaux/aligner.py DOSSIER DOSSIER_FLUIDE
+python outils/tubes/plexus.py ESSAI
 node outils/precalcul.mjs && node outils/versions.mjs
 ```
 
