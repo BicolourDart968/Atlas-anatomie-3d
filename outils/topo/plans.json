@@ -302,5 +302,75 @@
    "Small saphenous vein",
    "Medial sural cutaneous nerve"
   ]
+ },
+ "epaule": {
+  "p": [
+   -0.17,
+   1.372,
+   -0.02
+  ],
+  "ens": [
+   "Scapular spinal part of deltoid muscle",
+   "Clavicular part of deltoid muscle",
+   "Clavicular head of pectoralis major muscle",
+   "Glenoid labrum",
+   "Coracohumeral ligament",
+   "Clavicle"
+  ]
+ },
+ "poignet": {
+  "p": [
+   -0.258,
+   0.845,
+   0.022
+  ],
+  "ens": [
+   "Scaphoid bone",
+   "Lunate bone",
+   "Hamate bone",
+   "Extensor carpi radialis brevis",
+   "Extensor indicis",
+   "Humeral head of flexor carpi ulnaris",
+   "Ulnar head of flexor carpi ulnaris",
+   "Humero-ulnar head of flexor digitorum superficialis",
+   "Radial head of flexor digitorum superficialis",
+   "Humeral head of extensor carpi ulnaris",
+   "Ulnar head of extensor carpi ulnaris",
+   "Opponens pollicis muscle",
+   "Opponens digiti minimi muscle of hand",
+   "Flexor digiti minimi of hand"
+  ]
+ },
+ "paume": {
+  "p": [
+   -0.265,
+   0.802,
+   0.028
+  ],
+  "ens": [
+   "Deep head of flexor pollicis brevis",
+   "Oblique head of adductor pollicis",
+   "Humero-ulnar head of flexor digitorum superficialis",
+   "Radial head of flexor digitorum superficialis",
+   "Common palmar digital arteries",
+   "Common palmar digital branches of median nerve",
+   "Common palmar digital branches of ulnar nerve"
+  ]
+ },
+ "doigt": {
+  "p": [
+   -0.277,
+   0.752,
+   0.05
+  ],
+  "ens": [
+   "Middle phalanx of third finger of hand",
+   "Distal phalanx of third finger of hand",
+   "Humero-ulnar head of flexor digitorum superficialis",
+   "Radial head of flexor digitorum superficialis",
+   "Proper palmar digital branches of ulnar nerve",
+   "Dorsal digital branches of ulnar nerve",
+   "Palmar interossei muscles"
+  ]
  }
 }

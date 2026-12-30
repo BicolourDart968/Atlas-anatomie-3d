@@ -20,7 +20,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), DATA = path.join(HERE, "..", "data"), OUT = path.join(DATA, "topo.json"), DIR = path.join(HERE, "topo", "coupes");
-const ORDER = ["aisselle", "bras", "coude", "avantbras1", "avantbras2", "hanche", "cuisse", "genou"];
+const ORDER = ["aisselle", "epaule", "bras", "coude", "avantbras1", "avantbras2", "poignet", "paume", "doigt", "hanche", "cuisse", "genou"];
 const files = ORDER.map((id) => path.join(DIR, id + ".mjs")).filter((f) => fs.existsSync(f)), PLANS = path.join(HERE, "topo", "plans.json");
 const hash = crypto.createHash("sha256");
 for (const f of [...files, PLANS, fileURLToPath(import.meta.url)]) hash.update(fs.readFileSync(f, "utf8").replace(/\r/g, ""));
@@ -98,7 +98,7 @@ async function build() {
     const xs = [], ys = [], put = (x, y, m = 0) => (xs.push(x - m, x + m), ys.push(y - m, y + m));
     for (const i of items) {
       if (i.l) { const w = i.s.length * i.l[2] * 0.31; put(i.l[0] - w, i.l[1], 22), put(i.l[0] + w, i.l[1], 22); }
-      for (const [t, , w, p] of i.d) if (t === "A" || t === "AA" || t === "L") for (let j = 0; j < p.length; j += 2) put(p[j], p[j + 1], w / 2 + 6);
+      for (const [t, , w, p] of i.d) if (t === "A" || t === "AA" || t === "L" || t === "W") for (let j = 0; j < p.length; j += 2) put(p[j], p[j + 1], w / 2 + 6);
     }
     const x = Math.min(...xs), y = Math.min(...ys), { p, ens } = plans[C.id];
     coupes.push({ id: C.id, num: C.num, zone: C.zone, titre: C.titre, sous: C.sous, bords: C.bords || ["Antérieur", "Médial"], note: C.note, p, ens: [...new Set([...ens, ...items.map((i) => i.en).filter(Boolean)])], x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y, items });
