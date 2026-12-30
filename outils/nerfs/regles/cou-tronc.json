@@ -52,7 +52,8 @@
    2
   ],
   "note": "calibre : valeurs communes (2,8 à 2 mm), sauf les radicelles à la sortie du bulbe, fines, que 2,8 mm transformait en grappe ; trachée : au-dessus du manubrium le nerf est encore dans la gaine carotidienne ; à gauche la carotide commune puis l'arc aortique l'en séparent (A Gray) : la règle ne vaut qu'à droite ; hiatus : jusqu'au passage sur la face postérieure de l'estomac",
-  "calibre_r": [
+  "calibre_l": [0.8, 2.8, 2.6, 2.5, 2.4, 2.4, 2.3, 2.2, 2.2, 2.1, 2, 2, 2, 2, 2, 2, 1.9, 1.4, 1.2, 1, 0.8],
+   "calibre_r": [
    0.8,
    2.8,
    2.8,
@@ -281,8 +282,7 @@
      }
     ],
     "src": "S p.470",
-    "txt": "en arrière de la veine jugulaire interne dans la gaine carotidienne"
-   },
+    "txt": "en arrière de la veine jugulaire interne dans la gaine carotidienne", "limite": "de y 1466 à 1492 les scalènes antérieur et moyen du modèle sont au contact de la veine et de la carotide : derrière la veine le nerf serait dans le muscle, il passe entre les deux vaisseaux"},
    {
     "t": "cote",
     "avec": [
@@ -958,7 +958,11 @@
     ],
     "src": "A Gray",
     "txt": "droite : le tronc vagal postérieur donne ses rameaux gastriques contre la face postérieure de l'estomac"
-   }
+   },
+    {"t": "cote", "avec": "Oesophagus", "k": "ant+lat", "d": 9, "ou": [{"dela": {"xyz": [0, 1275, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 1335, 0]}, "vers": "inf"}], "src": "A Gray", "txt": "gauche : suit le bord gauche puis la face antérieure de l'oesophage", "seul": "l"},
+    {"t": "cote", "avec": "Oesophagus", "k": "ant", "d": 9, "ou": [{"dela": {"xyz": [0, 1207, 0]}, "vers": "sup"}, {"dela": {"xyz": [0, 1262, 0]}, "vers": "inf"}], "src": "A Gray", "txt": "gauche : passe devant l'oesophage dans son hiatus (tronc vagal antérieur)", "seul": "l"},
+    {"t": "longe", "avec": "Stomach", "d": 5, "ou": [{"dela": {"xyz": [0, 1190, 0]}, "vers": "inf"}], "src": "A Gray", "txt": "gauche : longe la petite courbure de l'estomac", "seul": "l"},
+    {"t": "cote", "avec": "Stomach", "k": "ant", "d": 5, "cos": 0.2, "ou": [{"dela": {"xyz": [0, 1175, 0]}, "vers": "inf"}], "src": "A Gray", "txt": "gauche : donne ses rameaux gastriques contre la face antérieure de l'estomac", "seul": "l"}
   ]
  },
  "Superior laryngeal nerve": {

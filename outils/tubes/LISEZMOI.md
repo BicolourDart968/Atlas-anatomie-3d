@@ -24,11 +24,12 @@ Ne sont pas refaits : ganglions autres que sympathiques, racines et noyaux.
 
 ## Retouches à la main
 
-`retouches.py` repasse sur `data/tubes.json` là où la ligne centrale du modèle est fausse ; `generer.py` l'appelle à la fin, et on peut le lancer seul : `python outils/tubes/retouches.py <dossier>` (géométrie de `extraire.mjs`), puis `node outils/precalcul.mjs`. Les points sont écrits pour le côté gauche, le droit est leur miroir.
+`retouches.py` repasse sur `data/tubes.json` là où la ligne centrale du modèle est fausse ; `generer.py` l'appelle à la fin, et on peut le lancer seul : `python outils/tubes/retouches.py <dossier>` (géométrie de `extraire.mjs`), puis `node outils/precalcul.mjs`. Sauf pour le vague, les points sont écrits pour le côté gauche, le droit est leur miroir.
 
 - `jambe` : bifurcation du sciatique ; le sural médial naît du tibial, la branche communicante du fibulaire commun, et les deux forment le nerf sural au milieu du mollet (`UNION`). La branche communicante est posée sur le chef latéral du gastrocnémien ;
 - `cuisse` : le rameau cutané médial naît sur l'axe du nerf fémoral. Son identifiant dans le modèle (« Medial crural cutaneous branches of saphenous nerve ») est faux, son nom affiché est juste ;
 - `plexus` : les faisceaux finissent où leurs branches se séparent, sans bout qui dépasse. Leurs tubes d'`outils/ajouts/membres.json` ne servent plus que de secours ;
+- `vague` : au cou, entre la carotide et la jugulaire, devant les scalènes ; à gauche, la suite absente du modèle (œsophage, hiatus, petite courbure, rameaux gastriques antérieurs, deux filets du plexus œsophagien). Points écrits côté par côté (`VAGUE`), car le thorax n'est pas symétrique ;
 - `RAYONS` et `PROFILS` : calibre médian, ou calibre selon la hauteur, pour que l'épaisseur suive la hiérarchie (faisceau, nerf, branche cutanée). Les proportions du plexus et du bras viennent de coupes réelles (Visible Human, un seul corps, ± 0,5 mm).
 
 ## Nerfs couchés
