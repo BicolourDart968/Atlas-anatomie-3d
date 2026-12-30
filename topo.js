@@ -236,7 +236,7 @@ class Board {
     if (near?.d < 5 * px) return near.i;
     let area = list.filter((i) => this.inside(i, x, y)).at(-1);
     if (area && area.k !== "o") return area;
-    return line(3 * px) || (near?.d < 15 * px ? near.i : null) || area || line(7 * px) || line(12 * px) || null;
+    return line(3 * px) || (near?.d < (area ? 8 : 15) * px ? near.i : null) || area || line(7 * px) || line(12 * px) || null;
   }
   draw() {
     if (!this.coupe || !this.canvas.clientWidth) return;
@@ -561,7 +561,14 @@ function onBoard(yes) {
 }
 function orient(C) {
   let [up, right] = C.bords,
-    other = { Antérieur: "Postérieur", Médial: "Latéral", Supérieur: "Inférieur" };
+    other = {
+      Antérieur: "Postérieur",
+      Postérieur: "Antérieur",
+      Médial: "Latéral",
+      Latéral: "Médial",
+      Supérieur: "Inférieur",
+      Gauche: "Droite",
+    };
   $("#tpUp", box).textContent = up;
   $("#tpRight", box).textContent = right;
   $("#tpDown", box).textContent = other[up];
@@ -574,7 +581,7 @@ function menu() {
   let { body, foot } = panel(
       "Coupes à dessiner",
       "",
-      `${coupes.length} des 68 coupes demandées à l'examen d'anatomie topologique, dessinées à la manière du cours. Membre droit, vu d'en dessous comme sur un scanner.`,
+      `${coupes.length} des 68 coupes demandées à l'examen d'anatomie topologique, dessinées à la manière du cours. Les coupes transversales se regardent d'en dessous, comme un scanner ; les membres sont ceux du côté droit.`,
     ),
     how = el("div", "tpHow"),
     say = el("p", "tpSay"),
@@ -776,7 +783,14 @@ function missing(c) {
     let dx = x - to[0],
       dy = y - to[1],
       [up, side] = c.bords,
-      word = { Antérieur: ["en avant", "en arrière"], Médial: ["en dedans", "en dehors"], Supérieur: ["haut", "bas"] },
+      word = {
+        Antérieur: ["en avant", "en arrière"],
+        Postérieur: ["en arrière", "en avant"],
+        Médial: ["en dedans", "en dehors"],
+        Latéral: ["en dehors", "en dedans"],
+        Supérieur: ["haut", "bas"],
+        Gauche: ["vers la gauche du sujet", "vers la droite du sujet"],
+      },
       way = Math.abs(dx) > Math.abs(dy) ? word[side][dx > 0 ? 0 : 1] : word[up][dy < 0 ? 0 : 1];
     return {
       right: false,

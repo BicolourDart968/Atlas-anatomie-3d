@@ -372,5 +372,187 @@
    "Dorsal digital branches of ulnar nerve",
    "Palmar interossei muscles"
   ]
+ },
+ "cou5": {
+  "p": [
+   0.02,
+   1.475,
+   0.0
+  ],
+  "r": 0.11,
+  "ens": [
+   "Vertebra C4",
+   "Vertebra C6",
+   "Hyoid bone",
+   "Cricoid cartilage",
+   "External carotid artery",
+   "Internal carotid artery",
+   "Middle trunk of brachial plexus"
+  ]
+ },
+ "cou7": {
+  "p": [
+   0.02,
+   1.445,
+   0.0
+  ],
+  "r": 0.12,
+  "ens": [
+   "Vertebra C6",
+   "Vertebra T1",
+   "First rib",
+   "Clavicle",
+   "Cricoid cartilage",
+   "Middle trunk of brachial plexus",
+   "Left subclavian vein"
+  ]
+ },
+ "supraclaviculaire": {
+  "p": [
+   -0.04,
+   1.42,
+   0.0
+  ],
+  "r": 0.13,
+  "ens": [
+   "Second rib",
+   "Third rib",
+   "Costal cartilage of second rib",
+   "Costal cartilage of third rib",
+   "Superior lobe of right lung",
+   "Scalenus anterior muscle",
+   "Scalenus medius muscle",
+   "Vertebra C7",
+   "Vertebra T1",
+   "Superior trunk of brachial plexus",
+   "Middle trunk of brachial plexus",
+   "Inferior trunk of brachial plexus"
+  ]
+ },
+ "thorax": {
+  "p": [
+   0.09,
+   1.33,
+   0.02
+  ],
+  "r": 0.2,
+  "ens": [
+   "Third rib",
+   "Fifth rib",
+   "Costal cartilage of third rib",
+   "Costal cartilage of fifth rib",
+   "Clavicle",
+   "Clavicular head of pectoralis major muscle",
+   "Sternocostal head of pectoralis major muscle",
+   "Acromial part of deltoid muscle",
+   "Clavicular part of deltoid muscle",
+   "Scapular spinal part of deltoid muscle",
+   "Lateral cord of brachial plexus",
+   "Medial cord of brachial plexus",
+   "Rhomboid minor muscle",
+   "Thoracodorsal artery"
+  ]
+ },
+ "sein": {
+  "p": [
+   -0.08,
+   1.31,
+   0.06
+  ],
+  "r": 0.17,
+  "ens": [
+   "Second rib",
+   "Third rib",
+   "Fourth rib",
+   "Sixth rib",
+   "Costal cartilage of second rib",
+   "Costal cartilage of third rib",
+   "Costal cartilage of fourth rib",
+   "Costal cartilage of sixth rib",
+   "Clavicular head of pectoralis major muscle",
+   "Sternocostal head of pectoralis major muscle",
+   "Superior lobe of right lung",
+   "Lateral thoracic artery",
+   "Interpectoral nodes"
+  ]
+ },
+ "mediastin": {
+  "p": [
+   0.01,
+   1.29,
+   0.0
+  ],
+  "r": 0.2,
+  "ens": [
+   "Vertebra T1",
+   "Vertebra T3",
+   "Vertebra T5",
+   "Vertebra T7",
+   "Right atrium",
+   "Right ventricle",
+   "Pulmonary trunk",
+   "Superior vena cava"
+  ]
+ },
+ "thorax3": {
+  "p": [
+   0,
+   1.36,
+   0
+  ],
+  "r": 0.2,
+  "ens": [
+   "Second rib",
+   "Fourth rib",
+   "Costal cartilage of second rib",
+   "Costal cartilage of fourth rib",
+   "Vertebra T3",
+   "Right main bronchus",
+   "Left main bronchus",
+   "Sternocostal head of pectoralis major muscle",
+   "Superior lobe of left lung",
+   "Inferior lobe of left lung"
+  ]
+ },
+ "thorax6": {
+  "p": [
+   0,
+   1.31,
+   0
+  ],
+  "r": 0.16,
+  "ens": [
+   "Vertebra T5",
+   "Right pulmonary artery",
+   "Left pulmonary artery",
+   "Right superior pulmonary vein",
+   "Body of sternum",
+   "Third rib",
+   "Fourth rib",
+   "Costal cartilage of third rib",
+   "Costal cartilage of fourth rib"
+  ]
+ },
+ "thorax7": {
+  "p": [
+   0,
+   1.28,
+   0.02
+  ],
+  "r": 0.2,
+  "ens": [
+   "Fourth rib",
+   "Fifth rib",
+   "Sixth rib",
+   "Costal cartilage of fourth rib",
+   "Costal cartilage of fifth rib",
+   "Costal cartilage of sixth rib",
+   "Vertebra T8",
+   "Right inferior pulmonary vein",
+   "Inferior vena cava (thoracic part)",
+   "Left coronary artery",
+   "Coronary sinus",
+   "Sternocostal head of pectoralis major muscle"
+  ]
  }
 }

@@ -8927,7 +8927,8 @@ async function topoIn3d(c) {
   leaveTopo();
   let token = topo.token,
     wanted = new Set(c.ens),
-    sts = structures.filter((s) => s.side !== 1 && wanted.has(names[s.n][0])),
+    other = c.cote === 1 ? 2 : c.cote === 0 ? 0 : 1, // the side left out: cote 1 = left half, 0 = both, none = right half
+    sts = structures.filter((s) => (!other || s.side !== other) && wanted.has(names[s.n][0])),
     need = new Set(sts.map((s) => s.sys));
   toast("Chargement de la région…");
   await Promise.all(layers.map((l, k) => setLayer(l, need.has(k))));
@@ -8936,7 +8937,7 @@ async function topoIn3d(c) {
   let keep = new Set(sts);
   hideStructures(structures.filter((s) => need.has(s.sys) && !keep.has(s)));
   let [x, y, z] = c.p;
-  flyTo(new Vector3(x, y, z), 0.15, new Vector3(-0.25, 0.15, 1).normalize());
+  flyTo(new Vector3(x, y, z), c.r || 0.15, new Vector3(c.cote ? 0.25 : -0.25, 0.15, 1).normalize());
   toast("Ce que la coupe traverse, seul. « Réafficher » rend le reste du corps.", 5e3);
 }
 

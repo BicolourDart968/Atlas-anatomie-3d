@@ -3,8 +3,9 @@
 // Ce sont des schémas composés à la main, dans la disposition et avec les couleurs et les sigles du cours (synthèse corrigée, cours 44 à 50) : une coupe
 // du modèle 3D n'a ni les fascias, ni les bourses, ni les branches que le cours demande de dessiner, et ne passe qu'à un seul niveau.
 //
-// Une coupe : {id, num, page, zone, titre, sous, bords, note, items}. Un élément : [genre, sigle, nom, nom anglais dans l'atlas ou "", couleur ou "",
+// Une coupe : {id, num, page, zone, titre, sous, bords, cote, note, items}. Un élément : [genre, sigle, nom, nom anglais dans l'atlas ou "", couleur ou "",
 // dessin, [x, y, corps] du sigle ou null, rapport, 0 si jamais demandé]. Unités : environ 1500 pour la largeur du tableau, y vers le bas.
+//   bords : ce qui est en haut puis à droite du dessin ; cote, pour « Voir en 3D » : 1 moitié gauche, 0 les deux, absent moitié droite
 //   genres : o os, l ligament ou capsule, k cartilage, y bourse ou synoviale, p peau, f fascia ou septum, m muscle ou tendon, a artère, v veine,
 //            n nerf, g nœud lymphatique, s veine superficielle, c nerf cutané, w voie d'abord
 //   dessin : morceaux séparés par « ; », chacun précédé au besoin de « @couleur » :
@@ -20,7 +21,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), DATA = path.join(HERE, "..", "data"), OUT = path.join(DATA, "topo.json"), DIR = path.join(HERE, "topo", "coupes");
-const ORDER = ["aisselle", "epaule", "bras", "coude", "avantbras1", "avantbras2", "poignet", "paume", "doigt", "hanche", "cuisse", "genou"];
+const ORDER = ["cou5", "cou7", "supraclaviculaire", "thorax", "sein", "mediastin", "thorax3", "thorax6", "thorax7", "aisselle", "epaule", "bras", "coude", "avantbras1", "avantbras2", "poignet", "paume", "doigt", "hanche", "cuisse", "genou"];
 const files = ORDER.map((id) => path.join(DIR, id + ".mjs")).filter((f) => fs.existsSync(f)), PLANS = path.join(HERE, "topo", "plans.json");
 const hash = crypto.createHash("sha256");
 for (const f of [...files, PLANS, fileURLToPath(import.meta.url)]) hash.update(fs.readFileSync(f, "utf8").replace(/\r/g, ""));
@@ -76,7 +77,7 @@ function spot(i, items) {
     const X = d.filter((_, k) => !(k % 2)), Y = d.filter((_, k) => k % 2);
     for (let x = Math.min(...X); x < Math.max(...X); x += 6) for (let y = Math.min(...Y); y < Math.max(...Y); y += 6) inside(d, x, y) && tries.push([Math.min(gap(d, x, y), gap(others, x, y)), x, y]);
   }
-  if (!tries.length) for (const x of i.d.filter((x) => x[0] !== "S" && x[0] !== "A")) { const p = points(x); for (let k = 0; k < p.length; k += 2) tries.push([gap(others, p[k], p[k + 1]), p[k], p[k + 1]]); }
+  if (!tries.length) for (const x of i.d.filter((x, _, d) => x[0] !== "S" && x[0] !== "A" && (x[0] !== "W" || d.every((y) => y[0] === "W")))) { const p = points(x); for (let k = 0; k < p.length; k += 2) tries.push([gap(others, p[k], p[k + 1]), p[k], p[k + 1]]); }
   return tries.sort((a, b) => b[0] - a[0])[0].slice(1);
 }
 
@@ -93,6 +94,7 @@ async function build() {
       try { d = draw(text, k, color); } catch (e) { errors.push(`${where} : ${e.message}`); }
       return { k, s, fr, en: en || undefined, r, e: STEP[k], q: q === 0 || k === "w" ? 0 : undefined, l: l ? [l[0], l[1], l[2] || 44] : undefined, col: color || COLOR[k], d };
     });
+    for (const en of plans[C.id]?.ens || [""]) if (!real.has(en)) errors.push(en ? `${C.id}, plans.json : « ${en} » n'est pas une structure` : `${C.id} : rien dans plans.json`);
     if (errors.length) continue;
     for (const i of items) i.c = spot(i, items).map(Math.round);
     const xs = [], ys = [], put = (x, y, m = 0) => (xs.push(x - m, x + m), ys.push(y - m, y + m));
@@ -100,8 +102,8 @@ async function build() {
       if (i.l) { const w = i.s.length * i.l[2] * 0.31; put(i.l[0] - w, i.l[1], 22), put(i.l[0] + w, i.l[1], 22); }
       for (const [t, , w, p] of i.d) if (t === "A" || t === "AA" || t === "L" || t === "W") for (let j = 0; j < p.length; j += 2) put(p[j], p[j + 1], w / 2 + 6);
     }
-    const x = Math.min(...xs), y = Math.min(...ys), { p, ens } = plans[C.id];
-    coupes.push({ id: C.id, num: C.num, zone: C.zone, titre: C.titre, sous: C.sous, bords: C.bords || ["Antérieur", "Médial"], note: C.note, p, ens: [...new Set([...ens, ...items.map((i) => i.en).filter(Boolean)])], x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y, items });
+    const x = Math.min(...xs), y = Math.min(...ys), { p, r, ens } = plans[C.id];
+    coupes.push({ id: C.id, num: C.num, zone: C.zone, titre: C.titre, sous: C.sous, bords: C.bords || ["Antérieur", "Médial"], note: C.note, cote: C.cote, p, r, ens: [...new Set([...ens, ...items.map((i) => i.en).filter(Boolean)])], x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y, items });
   }
   if (errors.length) return console.log(errors.join("\n")), (process.exitCode = 1);
   fs.writeFileSync(OUT, JSON.stringify({ recettes: key, coupes }) + "\n");
