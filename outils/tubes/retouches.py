@@ -74,16 +74,20 @@ def ramollir(q, pas=2.5):
     """courbe régulière par les points (x, y, z, rayon), sans dépasser"""
     q = np.array(q, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q[:, :3], axis=0), axis=1))]; n = max(4, int(round(s[-1] / pas)))
     return PchipInterpolator(s, q)(np.linspace(0, s[-1], n + 1))
-def racines(J, c, g):
+def sorties(J, n, c, g):
+    """Bout externe (x, y, z, rayon) de chaque racine n (Anterior, Posterior), de haut en bas."""
+    T = [lire(t, g) - [0, 1600, 0, 0] for t in J[f'{n} root of spinal nerve.{c}']]; T = [q[0] if q[0, 0] > q[-1, 0] else q[-1] for q in T]
+    T = sorted({tuple(q[:3].round(1)): q for q in T if q[0] > 9}.values(), key=lambda q: -q[1]); assert len(T) == len(M.RACINES), (n, c, len(T)); return T
+def memes_racines(J):
+    """Le modèle donne aux racines droites un calibre plus fin qu'aux gauches : la moyenne des deux côtés, racine par racine."""
+    return {n: [(a[3] + b[3]) / 2 for a, b in zip(sorties(J, n, 'l', 1), sorties(J, n, 'r', -1))] for n in ('Anterior', 'Posterior')}
+def racines(J, c, g, R):
     """Racines des nerfs spinaux. Le modèle les fait sortir de la moelle en face de leur foramen ; en vrai la moelle est plus courte que le canal : elles
     descendent dans le sac dural, d'autant plus que le nerf est bas. Naissance au segment de outils/snc/moelle_axe.py, sortie inchangée (ganglion)."""
     for n, a0, a1 in (('Anterior', 42, 12), ('Posterior', -46, -14)):
-        k = f'{n} root of spinal nerve.{c}'; T = [lire(t, g) - [0, 1600, 0, 0] for t in J[k]]; T = [q if q[0, 0] > q[-1, 0] else q[::-1] for q in T]
-        bouts = {}
-        for q in (q for q in T if q[0, 0] > 9): bouts[tuple(q[0, :3].round(1))] = q
-        bouts = sorted(bouts.values(), key=lambda q: -q[0, 1]); assert len(bouts) == len(M.RACINES), (k, len(bouts)); L = []
-        for seg, q in zip(M.RACINES, bouts):
-            y0, e = float(M.niveau(seg)), q[0]; y1 = min(e[1] + 5.5, y0 - 1.5) if e[1] < y0 else y0 - .8 * (y0 - e[1]); r = e[3]  # y1 : où elle perce la dure-mère
+        k = f'{n} root of spinal nerve.{c}'; L = []
+        for seg, e, r in zip(M.RACINES, sorties(J, n, c, g), R[n]):
+            y0 = float(M.niveau(seg)); e = np.r_[e[:3], r]; y1 = min(e[1] + 5.5, y0 - 1.5) if e[1] < y0 else y0 - .8 * (y0 - e[1])  # y1 : où elle perce la dure-mère
             P = [np.r_[M.bord(y0 + (y1 - y0) * u, a0 + (a1 - a0) * u ** .7) * (1 - u ** 1.6) + M.bord(y0 + (y1 - y0) * u, a1, -.9, True) * u ** 1.6, r * (.62 + .38 * u)] for u in np.linspace(.12, 1, 8 if y0 - y1 > 25 else 4)]
             P[0][:3] = M.bord(P[0][1], a0 + (a1 - a0) * .2, .55); long = max(1.6, (y0 - y1) * .1)
             for d in (-1, 0, 1):  # trois radicelles se réunissent
@@ -106,8 +110,9 @@ def calibres(J, c):
     J['Ulnar nerve.' + c] = [ecrire(t, 1) for t in T]
 
 def retoucher(J, B):
+    R = memes_racines(J)
     for c, g in (('l', 1), ('r', -1)):
-        jambe(J, B, c, g); cuisse(J, c, g); plexus(J, c, g); racines(J, c, g); bulbe(J, c, g)
+        jambe(J, B, c, g); cuisse(J, c, g); plexus(J, c, g); racines(J, c, g, R); bulbe(J, c, g)
         for n, r in RAYONS.items():
             T = [lire(t, 1) for t in J[n + '.' + c]]; f = r / np.median(np.concatenate([t[:, 3] for t in T]))
             for t in T: t[:, 3] = np.maximum(t[:, 3] * f, .22)
@@ -121,6 +126,7 @@ def sauver(J, f):
 if __name__ == '__main__':  # --moelle : seulement les racines et les nerfs du bulbe, sans géométrie à lire
     f = ROOT + '/data/tubes.json'; J = json.load(open(f, encoding='utf8'))
     if '--moelle' in sys.argv:
-        for c, g in (('l', 1), ('r', -1)): racines(J, c, g); bulbe(J, c, g)
+        R = memes_racines(J)
+        for c, g in (('l', 1), ('r', -1)): racines(J, c, g, R); bulbe(J, c, g)
     else: J = retoucher(J, Geo(sys.argv[1]))
     sauver(J, f); print(len(J), 'nerfs')
