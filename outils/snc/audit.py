@@ -5,7 +5,7 @@ Coordonnées de travail : mm, x vers la gauche, y - 1600, z vers l'avant."""
 import sys, os, json, glob, hashlib, argparse
 from pathlib import Path
 import numpy as np
-from scipy.ndimage import distance_transform_edt as edt, map_coordinates
+from scipy.ndimage import distance_transform_edt as edt, map_coordinates, binary_fill_holes
 from scipy.spatial import cKDTree
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
@@ -42,18 +42,29 @@ def ids(nom, cote):
     if d is None: return [i for n in groupe(nom) for i in ids(n, cote)] if nom in GROUPES else []
     return d.get('m', []) + d.get(cote, [])
 
+# Sac dural et arachnoïde spinale : doubles parois, mesurées pleines par « dans ». Voiles : ce qu'ils contiennent n'est pas un chevauchement
+# (une fiche de citerne dit elle-même qu'elle est hors du cerveau).
+CREUX = {'Spinal dura', 'Spinal arachnoid mater'}; MINCES = CREUX | {'Cranial dura mater', 'Cranial arachnoid mater', 'Liliequist membrane', 'Denticulate ligament.l', 'Denticulate ligament.r'} # plus minces que la grille : mesurées sur leur surface
+VOILES = set(X['snc'].get('veils', []))
 # ---- Formes : surface, volume et champ de distance signé
 class Forme:
     def __init__(s, i):
         s.id = i; s.V = g.V(i) * 1000 - np.array([0, 1600, 0]); s.F = g.F(i); a, b, c = s.V[s.F[:, 0]], s.V[s.F[:, 1]], s.V[s.F[:, 2]]
         ar = np.linalg.norm(np.cross(b - a, c - a), axis=1); s.aire = ar.sum() / 2; s.vol = abs(np.einsum('ij,ij->i', a, np.cross(b, c)).sum()) / 6
-        rng = np.random.default_rng(1); k = int(np.clip(s.aire / .6, 400, 4000)); t = rng.choice(len(s.F), k, p=ar / ar.sum()); u = rng.random((k, 2)); u = np.where(u.sum(1, keepdims=True) > 1, 1 - u, u)
+        rng = np.random.default_rng(1); k = int(np.clip(s.aire / .6, 400, 40000 if i in MINCES else 4000)); t = rng.choice(len(s.F), k, p=ar / ar.sum()); u = rng.random((k, 2)); u = np.where(u.sum(1, keepdims=True) > 1, 1 - u, u)
         s.P = a[t] + (b - a)[t] * u[:, :1] + (c - a)[t] * u[:, 1:]; s.lo, s.hi = s.V.min(0), s.V.max(0); s._d = s._t = s._q = None
     def topo(s):
         _, w = np.unique(np.round(s.V * 50).astype(np.int64), axis=0, return_inverse=True); f = w.ravel()[s.F]
         f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]; E = np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1)
         _, n = np.unique(E, axis=0, return_counts=True); _, lab = connected_components(coo_matrix((np.ones(len(E)), (E[:, 0], E[:, 1])), (w.max() + 1,) * 2), False)
         return len(np.unique(lab[f.ravel()])), float((n == 1).mean())
+    def touchent(s, m=.5):
+        """Morceaux après avoir réuni ceux qui se touchent (moins de m mm)."""
+        _, w = np.unique(np.round(s.V * 50).astype(np.int64), axis=0, return_inverse=True); f = w.ravel()[s.F]; E = np.concatenate([f[:, :2], f[:, 1:]])
+        _, lab = connected_components(coo_matrix((np.ones(len(E)), (E[:, 0], E[:, 1])), (w.max() + 1,) * 2), False); lab = lab[f[:, 0]]; T = []
+        for k in np.unique(lab): a, b, c = (s.V[s.F[lab == k, i]] for i in range(3)); T.append(np.concatenate([a * u + b * v + c * (1 - u - v) for u in (0, .25, .5, .75, 1) for v in (0, .25, .5, .75, 1) if u + v <= 1]))
+        if len(T) > 80: return len(T)
+        K = [cKDTree(t) for t in T]; return connected_components(np.array([[i != j and K[j].query(T[i], distance_upper_bound=m)[0].min() < m for j in range(len(T))] for i in range(len(T))]), False)[0]
     @property
     def tree(s):
         if s._t is None: s._t = cKDTree(s.P)
@@ -63,10 +74,11 @@ class Forme:
         if s._d is None:
             h = float(np.clip((s.hi - s.lo).min() / 14, .2, .9)); pad = 3 * h
             while np.prod((s.hi - s.lo + 2 * pad) / h) > 1.2e7: h *= 1.25; pad = 3 * h
-            f = Path(A.dossier) / f'sdf-{hashlib.md5(s.V.tobytes() + s.F.tobytes()).hexdigest()[:16]}.npz'
+            f = Path(A.dossier) / f'sdf-{hashlib.md5(s.V.tobytes() + s.F.tobytes() + (b'plein2' if s.id in CREUX else b'')).hexdigest()[:16]}.npz'
             if f.exists(): z = np.load(f); s._d = (z['d'].astype(np.float32), z['lo'], float(z['h']))
             else:
                 lo = s.lo - pad; n = np.ceil((s.hi + pad - lo) / h).astype(int) + 1; m = sum(par(s.V, s.F, lo, h, n, a) for a in range(3)) >= 2
+                if s.id in CREUX: rng = np.random.default_rng(3); a, b, c = (s.V[s.F[:, k]] for k in range(3)); ar = np.linalg.norm(np.cross(b - a, c - a), axis=1); t = rng.choice(len(s.F), int(s.aire / h ** 2 * 12), p=ar / ar.sum()); u = rng.random((len(t), 2)); u = np.where(u.sum(1, keepdims=True) > 1, 1 - u, u); q = np.round((a[t] + (b - a)[t] * u[:, :1] + (c - a)[t] * u[:, 1:] - lo) / h).astype(int); m[tuple(q.T)] = True; m = np.stack([binary_fill_holes(m[:, k]) for k in range(m.shape[1])], 1) # l'enveloppe et ce qu'elle contient
                 s._d = (((edt(~m) - edt(m)) * h).astype(np.float32), lo, h); np.savez_compressed(f, d=s._d[0].astype(np.float16), lo=lo, h=h)
         return s._d
     def dist(s, p):
@@ -78,6 +90,7 @@ class Forme:
     def Q(s):
         """Points de l'intérieur, au plus 3000."""
         if s._q is None:
+            if s.id in MINCES: s._q = s.P; return s._q
             d, lo, h = s.champ(); w = np.argwhere(d < 0)
             if len(w) > 3000: w = w[np.random.default_rng(2).choice(len(w), 3000, replace=False)]
             s._q = w * h + lo if len(w) else s.P
@@ -169,14 +182,16 @@ def mesure(r, S, cote, med, plisse=False):
 SNC = {s[0] for s in X['structs'] if s[0] in g.m and (descend(s[4], 'Brain') or descend(s[4], 'Spinal cord') or descend(s[4], 'Meninges')) and s[0] != 'Spinal dura'}   # la dure-mère spinale contient toute la moelle
 def office(nom, fiche, S, cote, med):
     o = []; n, trou = zip(*[f.topo() for f in S]); att = fiche.get('morceaux', 1); att = [att, att] if isinstance(att, int) else att
+    if sum(n) > att[1]: n = [f.touchent() for f in S] # les brins d'un éventail se touchent sans partager leurs sommets
     o.append(('morceaux', att[0] <= sum(n) <= att[1], f'{sum(n)} morceau(x), {att[1]} attendu(s)')); o.append(('ferme', max(trou) < .01, f'{max(trou):.1%} de bords ouverts'))
     if not med:
         R = tous(IDS[nom].get('r', []))
         if cote == 'l' and R:
             a, b = sum(f.vol for f in S), sum(f.vol for f in R); ca, cb = (np.concatenate([f.Q for f in K]).mean(0) for K in (S, R)); e = np.linalg.norm(ca - cb * [-1, 1, 1])
+            if e >= 3: e = min(e, np.linalg.norm(np.concatenate([f.P for f in S]).mean(0) - np.concatenate([f.P for f in R]).mean(0) * [-1, 1, 1])) # un nerf plus fin que la grille n'a pas de volume mesurable
             o.append(('symetrie', abs(a - b) <= .15 * max(a, b) and e < 3, f'volumes {a:.4g} et {b:.4g} mm³, centres à {e:.1f} mm près'))
     permis = {j for n_ in fiche.get('dans', []) for c in ('lr' if med else cote) for j in ids(n_, c)} | set(IDS.get(nom, {}).get(cote, [])) | {f.id for f in S}; Q = np.concatenate([f.Q for f in S]); lo, hi = Q.min(0), Q.max(0); C = []
-    for j in SNC - permis:
+    for j in SNC - permis - VOILES if S[0].id not in VOILES else ():
         f = forme(j)
         if (f.lo > hi).any() or (f.hi < lo).any(): continue
         v = float((f.dist(Q) < -.4).mean())                           # au-delà de 0,4 mm : le bruit des surfaces en contact ne compte pas
