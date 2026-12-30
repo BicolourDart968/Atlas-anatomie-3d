@@ -32,6 +32,16 @@ Cervelet (`regions/cervelet.py`) : l'enveloppe du modèle ne bouge pas (tente et
 viennent de l'IRM d'Edlow, recalée d'enveloppe à enveloppe ; les lobules se partagent l'écorce par vote des plus proches ; les folia de surface sont dessinés. Les branches sont DANS les
 lobules : `cutDraw` d'`app.js` peint donc les lobules d'abord.
 
+Moelle (`regions/moelle.py`, axe, calibre et segments dans `moelle_axe.py`) : la section du modèle est relevée une fois à y = -200, puis conduite
+le long du canal avec la largeur, l'épaisseur et la part de substance grise de chaque segment (Frostell 2016, Gray 1918) ; chaque faisceau s'arrête
+à son segment (`FIN`). Dure-mère, arachnoïde, ligament dentelé, filums et queue de cheval suivent. Les racines sont des tubes (`data/tubes.json`) :
+`python outils/tubes/retouches.py --moelle` les refait, avec les nerfs IX à XII contre l'olive (`outils/tubes/bulbe.json`, posés à la main).
+
+Enveloppes du crâne (`regions/meninges.py`) : la cavité est l'espace entre les os, fermé au foramen magnum ; la dure-mère en suit la paroi,
+l'arachnoïde la double, les citernes sont ce qui reste entre elle et le cerveau. `VOILES` (écrit dans `snc.veils` de `data/index.json`) : structures
+que l'atlas ne dessine que choisies, car elles cachent ce qu'elles contiennent, et qu'aucun quiz ne demande. Pas de citerne prépontique : dans ce
+modèle le pont touche le clivus.
+
 Compléments (`regions/complements.py`) : les structures absentes du modèle qui se posent d'après d'autres. Construits en second, ils lisent les
 régions déjà faites (`fait(nom)`) : après un changement ailleurs, relancer aussi `complements`. Une forme déjà allégée s'inscrit dans `FINES`.
 

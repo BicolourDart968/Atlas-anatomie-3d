@@ -119,17 +119,13 @@ def construire(k):
     for i,zz in enumerate(np.linspace(-52,44,17)):
         s=SS[np.abs(SS[:,2]-zz)<5];r=al.uniform(.9,1.7);G.append(boule((al.uniform(2.6,5.4),s[:,1].max()-al.uniform(2.6,3.8),zz),(r,r*.85,r*1.1),h=.8))
     pose('Arachnoid granulations','Granulations arachnoïdiennes (de Pacchioni)','Granulationes arachnoideae','Meninges',(.86,.82,.74),joindre(G))
-    # -- Moelle : lignes suivies à distance fixe de l'axe, dans la corne postérieure et devant le canal
-    CO=mesh('Posterior horn of spinal cord')[0];CO=CO[CO[:,0]>.1];CC=mesh('Central canal')[0];hs=np.arange(-58,-538,-6.);ax=lisser_ligne(np.array([[0,h,np.interp(h,*(lambda s:(s[:,1],s[:,2]))(CC[np.argsort(CC[:,1])]))] for h in hs]),3)
-    tg=np.gradient(ax,axis=0);tg/=np.linalg.norm(tg,axis=1,keepdims=True);ar=np.cross(tg,[1,0,0]);ar*=-np.sign(ar[:,2:]);bout,base=[],[]
-    for c_,d,n in zip(ax,tg,ar):
-        s=CO[np.abs((CO-c_)@d)<4]
-        if len(s)<6: s=CO[np.argsort(np.abs((CO-c_)@d))[:24]]
-        e=(s-c_)@n;j=s[e>np.quantile(e,.85)];i=s[e<np.quantile(e,.4)];bout.append(c_+[j[:,0].mean(),0,0]+n*(np.quantile(e,.97)-.55));base.append(c_+[i[:,0].min()+1.05,0,0]+n*(e.min()+1.5))
-    bout,base=lisser_ligne(np.array(bout),2),lisser_ligne(np.array(base),2)
-    pose('Substantia gelatinosa','Substance gélatineuse (de Rolando)','Substantia gelatinosa','Posterior horn of spinal cord',(.86,.60,.56),tube(bout,.62,7,.7,pas=5.))
-    m=(hs<-150)&(hs>-430);pose('Posterior thoracic nucleus','Noyau thoracique postérieur (colonne de Clarke)','Nucleus thoracicus posterior','Posterior horn of spinal cord',(.62,.30,.34),tube(base[m],.45,7,pas=6.))
-    av=ax-ar*1.15;pose('Anterior white commissure','Commissure blanche antérieure de la moelle','Commissura alba anterior','White matter of spinal cord',(.92,.88,.78),tube(av,1.5,8,.17,v=(1,0,0),pas=6.),0)
+    # -- Moelle : pièces menées avec la section de regions/moelle.py, dans la corne postérieure et devant le canal
+    from regions import moelle as MO_
+    se=MO_.section();gau=lambda n:max((q for q in MO_.coupe(mesh(n)) if q[:,0].mean()>0),key=lambda q:np.ptp(q[:,1]));co=gau('Posterior horn of spinal cord');w=np.arange(8)*np.pi/4;ov=lambda x_,y_,a,b,r=0.:np.stack([x_+a*np.cos(w)*np.cos(r)-b*np.sin(w)*np.sin(r),y_+a*np.cos(w)*np.sin(r)+b*np.sin(w)*np.cos(r)],1)
+    h0,h1=co[:,1].min(),co[:,1].max();ap=co[co[:,1]<h0+.18*(h1-h0)].mean(0);ba=co[co[:,1]>h0+.62*(h1-h0)]
+    pose('Substantia gelatinosa','Substance gélatineuse (de Rolando)','Substantia gelatinosa','Posterior horn of spinal cord',(.86,.60,.56),MO_.mener(se,[ov(ap[0],ap[1]+.42,.52,.34,-.5)],0,.97,.5))
+    pose('Posterior thoracic nucleus','Noyau thoracique postérieur (colonne de Clarke)','Nucleus thoracicus posterior','Posterior horn of spinal cord',(.62,.30,.34),MO_.mener(se,[ov(ba[:,0].min()+.62,np.median(ba[:,1])-.35,.4,.4)],.208,MO_.part('L2'),.5))
+    pose('Anterior white commissure','Commissure blanche antérieure de la moelle','Commissura alba anterior','White matter of spinal cord',(.92,.88,.78),MO_.mener(se,[ov(0,np.concatenate(MO_.coupe(mesh('Central canal')))[:,1].max()+.62,1.2,.2)],0,.96,.5),0)
     # -- Pièces du modèle redessinées à la bonne place
     HC=Local([mesh('Hippocampal commissure')],h=.35,liss=.3)
     pose('Hippocampal commissure','Commissure hippocampale','Commissura hippocampi','Commissural fibres of telencephalon',(.90,.84,.68),fin(volume(lambda p:smax(np.minimum(HC(p),np.abs(HC(p))-.12),np.abs(x(p))-12,-27.5-z(p),z(p)+11),[-13,26,-29],[13,38,-10],.35,1)),0)
@@ -138,7 +134,7 @@ def construire(k):
     pose('Stria medullaris thalami','Strie médullaire thalamique','Stria medullaris thalami','White matter of diencephalon',(.90,.84,.62),tube(guide([(4.9,19.6,14.2),(4.4,25,10.8),(3.4,29,6),(2.6,30.5,0),(2.4,30.4,-6),(2.6,28.6,-12),(2.9,25,-16.6),(2.8,20.4,-18)],[(m,.5) for m in MD]),.45,7,pas=1.5))
     pose('Mamillary body','Corps mamillaire','Corpus mammillare','Diencephalon',(.92,.86,.72),boule((3.05,12.6,7.1),(2.55,2.6,2.65)))
     for n in GARDE: # segment bulbaire, jusqu'au noyau
-        V,f_=mesh(n);h=V[(V[:,1]>-57)&(V[:,0]>.1)].mean(0);v=fait(n.replace('fasciculus','nucleus'))[0];b=v[v[:,1]<v[:,1].min()+2].mean(0)
-        pose(n,*GARDE[n],joindre([reduire(V,f_,3000,True),deux(tube([h-[0,1.5,0],h,(h+b)/2,b+[0,1.2,0]],.8,8,.75))]),0)
-GARDE={'Gracile fasciculus':('Faisceau gracile','Fasciculus gracilis','Posterior funiculus',(.62,.72,.86)),
-    'Cuneate fasciculus':('Faisceau cunéiforme','Fasciculus cuneatus','Posterior funiculus',(.62,.72,.86))}
+        M=MO_.cordons(n);V=M[0];h=V[(V[:,1]>-62)&(V[:,0]>.1)].mean(0);v=fait(n.replace('fasciculus','nucleus'))[0];b=v[v[:,1]<v[:,1].min()+2].mean(0)
+        pose(n,*GARDE[n],joindre([M,deux(tube([h-[0,1.5,0],h,(h+b)/2,b+[0,1.2,0]],.8,8,.75))]),0)
+GARDE={'Gracile fasciculus':('Faisceau gracile','Fasciculus gracilis','Posterior funiculus',(.46,.60,.80)),
+    'Cuneate fasciculus':('Faisceau cunéiforme','Fasciculus cuneatus','Posterior funiculus',(.58,.70,.86))}

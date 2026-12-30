@@ -329,7 +329,7 @@
  "Spinal dura": {"fr": "Dure-mère spinale", "la": "Dura mater spinalis", "forme": "Fourreau cylindrique continu, du foramen magnum à S2, séparé des vertèbres par la graisse épidurale ; manchons autour des racines ; fond en cul-de-sac.", "dans": ["groupe:Spinal cord", "Cauda equina"], "morceaux": 1, "regles": [
   {"t": "relie", "avec": ["Occipital bone", "Atlas (C1)"], "d": 4, "src": "S p.18", "txt": "fixée au foramen magnum"},
   {"t": "relie", "avec": ["Sacrum"], "d": 10, "src": "A SAJR 2010;14(3) (309 patients, résumé)", "txt": "le cul-de-sac finit en regard de S2 (de L5-S1 à S3 selon les sujets)"},
-  {"t": "dans", "avec": "White matter of spinal cord", "min": 0.05, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "contient la moelle", "averifier": true},
+  {"t": "relie", "avec": ["Anterior root of spinal nerve", "Cranial dura mater"], "d": 1.5, "src": "A Gray's Anatomy (Standring), page non relue", "txt": "percée par les racines, elle continue la dure-mère crânienne", "averifier": true},
   {"t": "hors", "avec": ["Vertebra L1", "Vertebra L2", "Vertebra L3", "Vertebra L4", "Vertebra L5"], "src": "S p.18", "txt": "quitte l'os : espace épidural graisseux entre elle et les vertèbres"},
   {"t": "taille", "axe": "ap", "min": 10, "max": 90, "src": "A courbures du rachis comprises", "txt": "suit les courbures du canal", "averifier": true},
   {"t": "oeil", "src": "A Gray's Anatomy (Standring), page non relue", "txt": "tube continu, sans trou entre les étages", "averifier": true}
