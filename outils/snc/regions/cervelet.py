@@ -6,7 +6,7 @@ from formes import *
 from regions.tronc import Piece,sol
 
 from scipy.spatial import cKDTree
-POIDS={'Posterior quadrangular lobule':.6,'Pyramis of vermis':1.4,'Nodule of vermis':.8} # vers les volumes publiés (regles/cervelet.json)
+POIDS={'Posterior quadrangular lobule':.42,'Inferior semilunar lobule':.6,'Gracile lobule':1.12,'Pyramis of vermis':1.4,'Nodule of vermis':.8} # vers les volumes publiés (regles/cervelet.json)
 VERMIS=['Lingula of cerebellum','Central lobule','Culmen','Declive','Folium of vermis','Tuber of vermis','Pyramis of vermis','Uvula of vermis','Nodule of vermis']
 HEMI=['Wing of central lobule','Anterior quadrangular lobule','Posterior quadrangular lobule','Superior semilunar lobule','Inferior semilunar lobule','Gracile lobule','Biventral lobule','Tonsil of cerebellum']
 B0,BH,BN=np.array([-12.,-50,-91]),.6,np.array([118,120,141])
@@ -31,6 +31,45 @@ def enveloppe():
     hull=np.minimum(gaussian_filter(sd(U),.8),1.6-gaussian_filter(fer.astype('f4'),1.))
     abs_=np.stack([np.abs(X),Y,Z],-1);TR=np.min([Piece([i])(abs_) for i in ('Midbrain.l','Pons.l','Medulla oblongata.l')],0);V4=Piece(['Fourth ventricle'])(abs_);hors=np.maximum(.5-TR,.7-V4);hors=np.where((np.abs(X)<27)&(Z>-41),hors,-9)
     return ax,X,Y,Z,P,noms,np.array(f),hull,hors,coeur
+def rameaux(f,hull,hors,racine=(-8.5,-43.),pas=5.):
+    """Arbre de vie du vermis, que l'IRM ne sépare pas au milieu (lames de moins d'un voxel) : dans le plan sagittal, une branche par groupe de folia,
+    du corps médullaire à 2,6 mm de la surface, au milieu de son lobule ; les branches se rejoignent et s'épaississent vers le centre. Rend un champ (mm)."""
+    from scipy.sparse.csgraph import dijkstra
+    i=int(round((1.5-B0[0])/BH));q=f[:,i];lab=q.argmin(0);U=(hull[i]<0)&(hors[i]<-.3);ny,nz=U.shape;Y,Z=np.meshgrid(np.arange(ny)*BH+B0[1],np.arange(nz)*BH+B0[2],indexing='ij');rc=np.hypot(Y-racine[0],Z-racine[1])
+    s2=np.sort(q,0);fiss=((s2[1]-s2[0])<.9)&(rc>7);d=edt(U&~fiss)*BH;prof=edt(U)*BH;cout=np.where(U,1/(.12+d)**1.6,1e4);num=np.arange(ny*nz).reshape(ny,nz);L=[]
+    for n in range(len(f)): # bouts : les points les plus espacés de chaque lobule, sous l'écorce
+        m=(lab==n)&(prof>2.3)&(prof<3.2)&(d>1.)&(rc>8);p=np.argwhere(m)
+        if not len(p): continue
+        g=[p[np.argmax(rc[m])]]
+        while True:
+            e=np.min([np.hypot(*(p-a).T) for a in g],0)*BH
+            if e.max()<pas or len(g)>6: break
+            g.append(p[e.argmax()])
+        L+=[tuple(a) for a in g]
+    r0=num[tuple(np.round((np.array(racine)-B0[1:])/BH).astype(int))];flux=np.zeros(ny*nz);L.sort(key=lambda a:-rc[a]);lignes=[]
+    for a in L:
+        c=np.where(flux.reshape(ny,nz)>0,cout*.3,cout).ravel();I,J,W=[],[],[]
+        for dy,dz in ((0,1),(1,0),(1,1),(1,-1)):
+            u=num[:ny-dy,max(0,-dz):nz-max(0,dz)].ravel();v=num[dy:,max(0,dz):nz+min(0,dz)].ravel();w=(c[u]+c[v])*np.hypot(dy,dz);I+=[u,v];J+=[v,u];W+=[w,w]
+        _,pr=dijkstra(coo_matrix((np.concatenate(W),(np.concatenate(I),np.concatenate(J))),shape=(ny*nz,)*2).tocsr(),indices=r0,return_predecessors=True);v=num[a];ch=[]
+        while v>=0 and v!=r0: ch.append(v);v=pr[v]
+        flux[ch]+=1;lignes.append(ch+[r0])
+    P,R=[],[]
+    for ch in lignes:
+        p=np.stack([Y.ravel()[ch],Z.ravel()[ch]],1);e=p.copy();p=gaussian_filter(p,(2.2,0),mode='nearest');p[[0,-1]]=e[[0,-1]];P.append(p);R.append(.5+.85*np.sqrt(gaussian_filter(flux[ch],2.)/len(L)))
+    P,R=np.concatenate(P),np.concatenate(R);g=np.full(Y.shape,9.)
+    for p,r_ in zip(P,R): g=np.minimum(g,np.hypot(Y-p[0],Z-p[1])-r_)
+    print('arbre du vermis :',len(L),'branches');return g.astype('f4')
+def dentele(DE,P):
+    """Noyau denté : la lame plissée d'un millimètre, ouverte en avant et en dedans (hile), sur l'enveloppe du ruban de l'IRM, dont les 0,5 mm ne suffisent
+    pas à suivre les plis. Les plis sont donc dessinés."""
+    m=(DE(P)<.25)&(P[...,0]>7.5);e=edt(~m)*BH<2.4;e=edt(e)*BH>2.4;E=gaussian_filter(sd(e),1.3);c=P[e].mean(0);x=P-c;b=np.ptp(P[e],axis=0)/2;print('denté : centre',c.round(1),'demi-axes',b.round(1))
+    E=Champ(E,B0,BH);hile=np.array([-.6,.2,.77]);hile/=np.linalg.norm(hile);b=b+1.2
+    def g(p):
+        x=np.asarray(p,float)-c;u=x/b;th=np.arctan2(u[...,1],u[...,0]);n=np.linalg.norm(u,axis=-1);bord=np.clip(np.hypot(u[...,0],u[...,1])*1.6,0,1) # les plis s'éteignent aux deux pôles
+        pli=bord*(.8*np.sin(13*th+.5*np.sin(.5*x[...,2]))+.25*np.sin(.9*x[...,2]+3*th))
+        return smax((np.abs(E(p)+.9+pli)-.62)*.62,((u@hile)/np.maximum(n,.2)-.62)*5)
+    return g
 def construire(k):
     ax,X,Y,Z,P,noms,f,hull,hors,coeur=enveloppe();hi=B0+BH*(BN-1)
     o=np.argsort(f,0)[:2];un=np.take_along_axis(f,o[:1],0)[0];nv=len(VERMIS)
@@ -42,7 +81,7 @@ def construire(k):
         """Un champ de l'IRM, lu aux points de l'atlas."""
         def g(p): q=((np.asarray(p,float)-B0)/BH).reshape(-1,3).T;m=np.stack([map_coordinates(irm['W'][...,j],q,order=1,mode='nearest') for j in range(3)],-1);return map_coordinates(irm[a],((m-w0)/wh).T,order=1,mode='nearest').reshape(np.shape(p)[:-1])
         return g
-    BL,DE=memo(lu('blanc')),lu('dente');bl=BL(P);arbre=(bl<0)&(hull<-1.);R=2.6;gros=edt(edt(arbre)*BH<R)*BH<R;centre=gaussian_filter(sd(gros&arbre),.7);prof=-hull # centre : le blanc épais, sans les branches
+    DE=lu('dente');vm=rameaux(f[:nv],hull,hors)[None]+np.clip(np.abs(X)-4.5,0,None)*.6;bl=np.minimum(lu('blanc')(P)*9,vm);BL=memo(ech(bl.astype('f4')));arbre=(bl<0)&(hull<-1.);R=2.6;gros=edt(edt(arbre)*BH<R)*BH<R;centre=gaussian_filter(sd(gros&arbre),.7);prof=-hull # centre : le blanc épais, sans les branches
     # Fissures : chaque branche va au lobule du modèle que tiennent ses voisines (vote à 2 mm, répété) ; l'écorce suit la branche la plus proche
     bouts=arbre&(prof<9);qui=np.where(f[:nv].min(0)<f[nv:].min(0),0,1);lob=np.zeros(BN,'i2')
     for c,(i0,i1) in enumerate(((0,nv),(nv,len(noms)))):
@@ -61,13 +100,13 @@ def construire(k):
         if not md: g=np.maximum(g,.12-X)
         g=gaussian_filter(g.astype('f4'),.4);b=np.argwhere(g<0);lo=np.maximum(B0+BH*(b.min(0)-2),B0);h2=np.minimum(B0+BH*(b.max(0)+2),hi)
         M=grand(volume(ech(g),lo,h2,.6,1));M=reduire(*M,int(200+1.35*aire(*M)),True);FINES.add(nom);pose(nom,*NOMS[nom],'Vermis of cerebellum' if md else 'Cerebellar hemisphere',GRIS,M,0 if md else 1)
-    ec,ho=ech(hull),ech(hors);den=lambda p:smax(np.minimum(DE(p)-.25,1.),ec(p)+3,8.2-p[...,0])
-    M=grand(volume(lambda p:smax(BL(p)*9,ec(p)+1.2,ho(p)+.5,-p[...,0]),B0+[12,0,0],hi,.5,1));M=reduire(*M,42000,True);FINES.add('White matter of cerebellum');pose('White matter of cerebellum','Substance blanche du cervelet (arbre de vie)','Substantia alba cerebelli','Cerebellum',(.90,.86,.76),M)
+    ec,ho=ech(hull),ech(hors);DN=dentele(DE,P);den=lambda p:smax(DN(p),ec(p)+3)
+    M=grand(volume(lambda p:smax(BL(p)+.12,ec(p)+1.3,ho(p)+.5,-p[...,0]),B0+[12,0,0],hi,.5,1));M=reduire(*M,42000,True);FINES.add('White matter of cerebellum');pose('White matter of cerebellum','Substance blanche du cervelet (arbre de vie)','Substantia alba cerebelli','Cerebellum',(.90,.86,.76),M)
     # -- Pièces du modèle gardées, à la couleur des nouvelles
     for nom,fr,la,gr,co in (('Superior cerebellar peduncle','Pédoncule cérébelleux supérieur','Pedunculus cerebellaris superior','Cerebellar peduncles',(.76,.66,.50)),('Flocculus',*NOMS['Flocculus'],'Cerebellar hemisphere',GRIS),('Peduncle of flocculus',*NOMS['Peduncle of flocculus'],'Cerebellar hemisphere',(.86,.80,.68))):
         V,F=mesh(nom+'.l');_,i,j=np.unique(V.round(3),axis=0,return_index=True,return_inverse=True);F=j.ravel()[F];M=V[i],F[(F!=np.roll(F,1,1)).all(1)];pose(nom,fr,la,gr,co,reduire(*M,1500))
     # -- Noyaux
-    M=grand(volume(den,[2,-34,-62],[30,0,-24],.4,0));M=reduire(*M,5000,True);FINES.add('Dentate nucleus');pose('Dentate nucleus','Noyau denté (olive cérébelleuse)','Nucleus dentatus','Cerebellar nuclei',(.72,.35,.15),M)
+    M=grand(volume(den,[2,-34,-62],[30,0,-24],.3,0));M=reduire(*M,5000,True);FINES.add('Dentate nucleus');pose('Dentate nucleus','Noyau denté (olive cérébelleuse)','Nucleus dentatus','Cerebellar nuclei',(.72,.35,.15),M)
     pose('Emboliform nucleus','Noyau emboliforme','Nucleus emboliformis','Cerebellar nuclei',(.85,.60,.20),boule((7.4,-11.6,-39),(1.35,2.,4.5),rot(1,14)))
     pose('Globose nucleus','Noyau globuleux','Nucleus globosus','Cerebellar nuclei',(.45,.60,.30),joindre([boule((4.9,-12,-37.5),(.95,1.4,1.9)),boule((4.9,-12.4,-41.6),(.95,1.3,1.7))]))
     pose('Fastigial nucleus','Noyau du toit (fastigial)','Nucleus fastigii','Cerebellar nuclei',(.70,.20,.20),boule((2.15,-10.6,-38.5),(1.7,2.,3.3)))
