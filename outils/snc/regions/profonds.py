@@ -101,7 +101,8 @@ def construire(k):
     pose('Subthalamic nucleus','Noyau subthalamique (de Luys)','Nucleus subthalamicus','Subthalamus',(.75,.12,.10),grand(volume(lambda p:smax(ST(p),.15-T(p),.1-NR(p)),[2,8,-12],[22,26,14],.45,1)))
     pose('Zona incerta','Zona incerta','Zona incerta','Subthalamus',(.88,.62,.20),grand(volume(lambda p:smax(n2(p),(n2(p)-ST(p))/2+.1,.12-ST(p),.1-T(p),.1-PC(p),.1-NR(p)),[2,8,-14],[24,28,14],.4,1)))
     # -- Commissure antérieure : cordon médian d'Allen, puis bras qui passe sous le globe pâle et le putamen vers le lobe temporal
-    pose('Anterior commissure','Commissure antérieure','Commissura anterior','',(.86,.80,.66),tube(COMMISSURE,lambda t:(1.35+.45*min(1,abs(2*t-1)*1.6))*min(1,.3+1.8*(1-abs(2*t-1))),12,pas=1.5),0)
+    pose('Anterior commissure','Commissure antérieure','Commissura anterior','',(.86,.80,.66),joindre([tube(COMMISSURE,lambda t:(1.35+.45*min(1,abs(2*t-1)*1.6))*min(1,.3+1.8*(1-abs(2*t-1))),12,pas=1.5),
+        *[g(tube(ecarter(A,[(c['Putamen.l'],1.)],[(c['White matter of telencephalon.l'],.9)],pas=2.5),lambda t:.95-.5*t,7,pas=3)) for A in EVENTAIL for g in (lambda M:M,lambda M:(M[0]*[-1,1,1],M[1][:,::-1]))]]),0)
 # Frontières entre noyaux du thalamus déplacées (mm) : le ventral antérieur d'Allen est deux fois plus gros que les volumes publiés (regles/noyaux.json).
 DECALE={'VA':2.6,'MD':.75,'VPM':-.5}
 # Queue du noyau caudé, du corps à l'amygdale, dans le toit de la corne temporale : Allen ne la dessine pas jusqu'au bout.
@@ -109,6 +110,8 @@ QUEUE=[(27.5,22,-25),(30.5,17.8,-20),(32,15.6,-13),(31.5,14.8,-6),(30,14.8,1),(2
 MONRO=[(4.2,33.4,11.2),(2.6,31.2,10.2),(.6,28.8,9.4)]
 _ca=[(0,24.6,13.1),(6,24.2,14.4),(12,22.8,14.3),(18,20,11.8),(23.5,16.8,8),(28.5,14.6,4),(33,13,-1)]
 _ca=_ca+[(38.5,12.8,-6),(43,10.5,-11)] # jusqu'à la substance blanche temporale
+# Les bras s'ouvrent en éventail : pôle temporal et gyrus supérieur, moyen et inférieur (Gray 1918 ; Kier 2004)
+EVENTAIL=[[(30,13.8,2.5),(35.5,9.5,9),(38,5,18),(38,3,27)],[(33,13,-1),(41,11.5,0),(47,9.5,2),(51.5,7.5,2)],[(38.5,12.8,-6),(46,9,-10),(51.5,5,-13)],[(40,11.8,-8),(44,5,-14),(47,-2,-19)],[(41,11.2,-9.5),(44.5,11,-20),(47,12,-32)]]
 COMMISSURE=[(-a,b,c) for a,b,c in _ca[:0:-1]]+_ca
 # D'où vient chaque forme : la fiche le dit (SNC_FROM dans app.js).
 SOURCES={**{n:'allen' for n in ('Lateral ventricle','Caudate nucleus','Nucleus accumbens','External segment of globus pallidus','Internal segment of globus pallidus','Anterior nuclei of thalamus','Mediodorsal nucleus of thalamus','Centromedian nucleus','Ventral anterior nucleus of thalamus',
