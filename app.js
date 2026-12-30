@@ -5085,6 +5085,8 @@ function wireUi() {
   $("#qReview").onclick = startReview;
   $("#qCases").onclick = startCases;
   $("#qQcm").onclick = startQcm;
+  $("#qTopo").onclick = startTopo;
+  $("#tpQuit").onclick = leaveTopo;
   $("#qMastery").onclick = masteryList;
   $("#maQuit").onclick = leaveMastery;
   $("#prExport").onclick = progressExport;
@@ -8149,6 +8151,7 @@ function studyEnter() {
   quizAsk++;
   if (quizState.on) quitQuiz();
   else restoreQuizLayers();
+  leaveTopo();
   toast("");
 }
 // State of the explorer before a study mode, put back by studyRestore.
@@ -8888,6 +8891,54 @@ function qcmSummary() {
   caseChoice("Recommencer cette série", () => qcmStart(qcm.theme));
   caseChoice("Choisir un autre thème", qcmMenu);
   viewOffset = -1;
+}
+
+// ---- « Coupes à dessiner » (topo.js and data/topo.json, fetched when the mode is opened): the sections of the examination of topographic
+// anatomy, drawn in chalk. The mode has its own panel over the 3D view, which does not move meanwhile. Here: its way in and out, the link with
+// the Leitner boxes, and « Voir en 3D », which isolates on the model, on the right side, what the section crosses.
+var topo = { module: null, token: 0 };
+async function startTopo() {
+  if (!structures.length) return toast("L'atlas se charge encore. Réessayez dans un instant.");
+  studyEnter();
+  deselect();
+  let token = ++topo.token;
+  try {
+    topo.module ||= await import("./topo.js");
+    if (token !== topo.token) return;
+    await topo.module.open({
+      box: $("#topo"),
+      record: (en, right) => structsByEnglishName.has(en) && reviewRecord(structsByEnglishName.get(en)[0].n, right),
+      view3d: (c) => topoIn3d(c).catch(() => toast("La vue 3D n'a pas pu être chargée.", 4e3)),
+    });
+    if (token === topo.token) $("#tools").hidden = $("#bar").hidden = true;
+  } catch {
+    if (token !== topo.token) return;
+    leaveTopo();
+    toast("Les coupes n'ont pas pu être chargées.", 4e3);
+  }
+}
+function leaveTopo() {
+  topo.token++;
+  if ($("#topo").hidden) return;
+  topo.module.close();
+  $("#tools").hidden = $("#bar").hidden = false;
+}
+async function topoIn3d(c) {
+  leaveTopo();
+  let token = topo.token,
+    wanted = new Set(c.ens),
+    other = c.cote === 1 ? 2 : c.cote === 0 ? 0 : 1, // the side left out: cote 1 = left half, 0 = both, none = right half
+    sts = structures.filter((s) => (!other || s.side !== other) && wanted.has(names[s.n][0])),
+    need = new Set(sts.map((s) => s.sys));
+  toast("Chargement de la région…");
+  await Promise.all(layers.map((l, k) => setLayer(l, need.has(k))));
+  if (token !== topo.token) return;
+  showAllStructures();
+  let keep = new Set(sts);
+  hideStructures(structures.filter((s) => need.has(s.sys) && !keep.has(s)));
+  let [x, y, z] = c.p;
+  flyTo(new Vector3(x, y, z), c.r || 0.15, new Vector3(c.cote ? 0.25 : -0.25, 0.15, 1).normalize());
+  toast("Ce que la coupe traverse, seul. « Réafficher » rend le reste du corps.", 5e3);
 }
 
 // ---- Startup: data files, structures, landmarks, search entries, window.atlas, skeleton.
