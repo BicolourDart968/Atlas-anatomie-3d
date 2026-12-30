@@ -64,7 +64,7 @@ const AJOUTER = {
   's-os-tete': ['Hyoid bone'],
   's-snc': ['Pons', 'Hypothalamus', 'Hippocampus', 'Putamen', 'External segment of globus pallidus', 'Internal segment of globus pallidus', 'Amygdaloid body', 'Anterior root of spinal nerve', 'Cauda equina',
     'Anterior horn of spinal cord', 'Posterior horn of spinal cord', 'Central sulcus', 'Postcentral gyrus', 'Choroid plexus', 'Aqueduct of midbrain',
-    'Superior colliculus', 'Inferior colliculus', 'Mamillary body', 'Insula (Subcentral gyrus and ant. and post. sulci*)', 'Pineal gland'],
+    'Superior colliculus', 'Inferior colliculus', 'Mamillary body', 'Anterior grey commissure', 'Arachnoid granulations', 'Insula (Subcentral gyrus and ant. and post. sulci*)', 'Pineal gland'],
   's-coeur': ['Ascending aorta', 'Aortic arch', 'Pulmonary trunk', 'Superior vena cava', 'Inferior vena cava (thoracic part)',
     'Left superior pulmonary vein', 'Left inferior pulmonary vein', 'Right superior pulmonary vein', 'Right inferior pulmonary vein', 'Ligamentum arteriosum'],
   's-art': ['Right common carotid artery', 'Left renal artery', 'Right renal artery', 'Splenic artery', 'Common hepatic artery', 'Proper hepatic artery', 'Left gastric artery', 'Anterior circumflex humeral artery',
