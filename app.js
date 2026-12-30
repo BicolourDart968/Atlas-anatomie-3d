@@ -1930,10 +1930,12 @@ vec3 vxNormal() {
 }
 
 // ---- Visibility and chunks: what is drawn (isShown, isGhosted, isPickable), index rebuild per chunk, highlight, body zones.
+// Veils (st.veil, atlasIndex.snc.veils: dura and arachnoid of the head, cisterns) would hide all they wrap: drawn only while selected, alone
+// or with their group, never asked in a quiz.
 var highlightGroup = new Group();
 scene.add(highlightGroup);
 var isShown = (i) =>
-    examState.on ? examState.show.has(i) : !i.hidden && (!brainKeep || brainKeep.has(i)) && (!motionKeep || motionKeep.has(i)) && (!masteryKeep || masteryKeep.has(i)) && (!caseKeep || caseKeep.has(i)),
+    examState.on ? examState.show.has(i) : !i.hidden && (!i.veil || isSelectedPart(i)) && (!brainKeep || brainKeep.has(i)) && (!motionKeep || motionKeep.has(i)) && (!masteryKeep || masteryKeep.has(i)) && (!caseKeep || caseKeep.has(i)),
   // The selection is one structure (selected) or one group (selectedGroup, see "Groups"); fading keeps it and its layers.
   isSelectedPart = (i) => i === selected || (!!selectedGroup && selectedGroup.members.has(i)),
   isSelectedLayer = (k) => (selected ? selected.sys === k : !!selectedGroup && selectedGroup.sys.has(k)),
@@ -1952,10 +1954,13 @@ function markAllChunksDirty() {
   chunksDirty = true;
   requestRender();
 }
+var veilsShown = () => (selected ? [selected] : selectedGroup ? [...selectedGroup.members] : []).filter((s) => s.veil);
 // group: a selectedGroup to highlight instead of a structure (its shown members); without it a group selection ends.
 function setHighlight(i, group = null) {
+  let veils = veilsShown();
   selected = i;
   selectedGroup = group;
+  for (let s of new Set([...veils, ...veilsShown()])) markChunkDirty(s);
   highlightGroup.clear();
   if (i && i.meshes.length) highlightGroup.add(glowOf(i));
   if (group) for (let s of group.members) if (s.meshes.length && isShown(s)) highlightGroup.add(glowOf(s));
@@ -3440,8 +3445,9 @@ async function ingestModel(i, file) {
   while (!shown() && layers.some((l) => l.on && l.state === "loading")) await new Promise((r) => setTimeout(r, 30));
   let t = new Map();
   for (let { id, parts: s } of i) {
-    let n = structById.get(id);
-    if (!n || !s.length || n.chunk) continue; // chunk: made before a failure of the same file
+    let n = structById.get(id),
+      place = atlasIndex.snc.replaced?.[id]; // [file, former file]: a mesh of the model that data/snc.json draws again
+    if (!n || !s.length || n.chunk || (place && place[0] !== file)) continue; // chunk: made before a failure of the same file
     n.box = new Box3();
     for (let o of s) n.box.union(LS.copy(o.box).applyMatrix4(o.matrixWorld));
     let zone = bodyZone(n.box.getCenter(bi)),
@@ -3817,7 +3823,8 @@ function updateHiddenChip() {
   }
 }
 function hideStructures(i) {
-  let t = i.filter((e) => !e.hidden);
+  let t = i.filter((e) => !e.hidden && !e.veil);
+  if (selected && selected.veil && i.includes(selected)) deselect(); // a veil closes with its sheet
   if (t.length) {
     for (let e of t) {
       e.hidden = true;
@@ -5116,7 +5123,7 @@ function quizCandidates() {
   for (let t of layers)
     if (!(!t.on || t.state !== "on" || t.xray))
       for (let e of t.structs) {
-        if (!(e.hidden || !e.meshes.length || (brainKeep && !brainKeep.has(e)) || (quizState.th && !quizState.th.has(e.n)))) {
+        if (!(e.hidden || e.veil || !e.meshes.length || (brainKeep && !brainKeep.has(e)) || (quizState.th && !quizState.th.has(e.n)))) {
           if (!i.has(e.n)) i.set(e.n, []);
           i.get(e.n).push(e);
         }
@@ -5973,7 +5980,7 @@ async function toggleBrain() {
     });
   brainFull = groupMembers(b).filter((s) => s.sys === nv.i);
   brainKeep = new Set(brainFull);
-  brainAll = new Set(brainFull);
+  brainAll = new Set([...brainFull, ...groupMembers(G.findIndex((g) => names[g[0]][0] === "Meninges")).filter((s) => s.sys === nv.i)]);
   loadNeuro()
     .then((d) => d.near.n.forEach((id) => [id, otherSide(id)].forEach((k) => structById.has(k) && brainAll && brainAll.add(structById.get(k)))))
     .catch(() => {});
@@ -6277,6 +6284,20 @@ function studySheet(t) {
   studyList(o, "Structures du thème", [...new Map([...brainKeep].filter((s) => s.side !== 2 && s.meshes.length).map((s) => [s.n, s])).values()]);
 }
 // Relations in the sheet of a structure (called by fillSheet).
+// Where the shape of a rebuilt structure comes from (atlasIndex.snc.sources, written by outils/snc/generer.py).
+var SNC_FROM = {
+  allen: "Forme tirée de l'atlas Allen Human Reference Atlas 3D 2020 (cerveau humain annoté à la main), ajustée à ce cerveau.",
+  neudorfer: "Forme tirée de l'atlas de Neudorfer et collègues, 2020 (IRM de 990 sujets), ajustée à ce cerveau.",
+  cit168: "Forme tirée de l'atlas CIT168 de Pauli et collègues, 2018 (IRM de 168 sujets), ajustée à ce cerveau.",
+  hcp: "Trajet et largeur tirés de l'atlas HCP1065 de Yeh, 2022 (IRM de diffusion de 1065 sujets), ajustés à ce cerveau ; les stries sont dessinées.",
+  irm: "Forme tirée ou contrôlée sur l'IRM d'un cerveau entier à 7 T (Edlow et collègues, 2019), ajustée à ce cerveau.",
+  cervelet: "Surface du modèle ; limite avec la substance blanche tirée de l'IRM à 7 T d'Edlow et collègues, 2019. Les plis fins de la surface sont dessinés.",
+  modele: "Forme du modèle, retouchée d'après le cours.",
+  cours: "Forme redessinée d'après le cours, à sa place et avec ses rapports.",
+  crane: "Surface tirée de la face interne du crâne de l'atlas. Affichée seulement quand elle est choisie, pour ne pas cacher ce qu'elle enveloppe.",
+  citerne: "Espace mesuré entre le cerveau et le crâne de l'atlas ; ses limites avec les citernes voisines sont schématiques. Affichée seulement quand elle est choisie.",
+  moelle: "Section du modèle, conduite le long du canal vertébral avec le calibre de chaque segment (Frostell et collègues, 2016 ; Gray). Les limites des faisceaux sont celles d'un schéma.",
+};
 function neuroSheet(o, i) {
   if (!/^(nervous|arteries|veins|visceral)$/.test(layers[i.sys].key)) return;
   let d = createEl("div");
@@ -6285,7 +6306,14 @@ function neuroSheet(o, i) {
     .then(() => {
       let near = neighbours(i),
         rap = near && neuro.rap[names[i.n][0]];
-      if (selected !== i || !near) return;
+      if (selected !== i) return;
+      let from = SNC_FROM[atlasIndex.snc.sources?.[names[i.n][0]]],
+        told = () => {
+          if (from) d.append(createEl("p", "en", from));
+          else if (i.i >= atlasIndex.snc.structs && i.i < atlasIndex.snc.end)
+            d.append(createEl("p", "en", "Absente du modèle d'origine : forme schématique reconstruite d'après le cours, à sa place et avec ses rapports."));
+        };
+      if (!near) return told(); // spinal cord, meninges: no table of neighbours
       let btns = createEl("div", "endBtns"),
         show = createEl("button", "btn", "Montrer les rapports en 3D");
       show.onclick = () => studyNear(i);
@@ -6296,7 +6324,7 @@ function neuroSheet(o, i) {
         btns.append(b);
       }
       d.append(btns);
-      if (i.i >= atlasIndex.snc.structs && i.i < atlasIndex.snc.end) d.append(createEl("p", "en", "Absente du modèle d'origine : forme schématique reconstruite d'après le cours, à sa place et avec ses rapports."));
+      told();
       if (rap) {
         let l = createEl("dl", "rap");
         for (let [k, t] of rap) l.append(createEl("dt", "", k), studyText(createEl("dd"), t, i.side));
@@ -6407,6 +6435,8 @@ async function studyCut(c) {
   await studyOpen(null);
   if (!brainSaved) return;
   cutOpen("xyz".indexOf(c.axe), c.axe === "y" ? 1.6 + c.v / 1e3 : c.v / 1e3);
+  // cadre: [height, radius] in mm, a closer view of the midline of a frontal section, too small on a phone when the whole brain is in view.
+  if (c.cadre && cut) flyTo(new Vector3(0, 1.6 + c.cadre[0] / 1e3, cut.v), c.cadre[1] / 1e3, new Vector3(0, 0.02, 1).normalize());
   updateChunks();
   let o = studyHead(`${c.fr} : ${c.titre}`, "Cours 7 · synthèse corrigée", "Coupes du cerveau");
   o.append(createEl("p", "", c.txt), createEl("p", "en", "Touchez la coupe pour nommer une structure ; faites glisser le curseur pour déplacer le plan."));
@@ -6520,7 +6550,11 @@ function cutDraw() {
     });
     if (area) fills.push({ s, spans, area });
   }
-  fills.sort((m, n) => n.area - m.area);
+  // The largest first, but what bridges the third ventricle goes over it, however small the ventricle is there.
+  // The cerebellar lobules go first: the branches of their white matter, inside them, cover more than one lobule and would be hidden.
+  let bridge = ({ s }) => /^(Anterior commissure|Posterior commissure|Interthalamic adhesion)$/.test(names[s.n][0]),
+    lobule = ({ s }) => /^(Vermis of cerebellum|Cerebellar hemisphere)$/.test(names[atlasIndex.groups[s.grp]?.[0]]?.[0]);
+  fills.sort((m, n) => bridge(m) - bridge(n) || lobule(n) - lobule(m) || n.area - m.area);
   fills.forEach(({ spans }, k) => {
     for (let j = 0; j < spans.length; j += 2) id.fill(k + 1, spans[j], spans[j + 1]);
   });
@@ -8897,6 +8931,7 @@ async function main() {
       xray: false,
     });
   });
+  let veils = new Set(i.snc?.veils);
   i.structs.forEach(([n, s, r, o, a], c) => {
     let l = {
       i: c,
@@ -8908,6 +8943,7 @@ async function main() {
       meshes: [],
       node: null,
       hidden: false,
+      veil: veils.has(n),
     };
     structures.push(l);
     layers[o].structs.push(l);

@@ -1,0 +1,557 @@
+{
+ "Midbrain": {"fr": "Mésencéphale", "la": "Mesencephalon", "forme": "Segment court : deux pédoncules en V ouvert en haut en avant, lame à quatre colliculi en arrière, aqueduc au milieu.", "dans": ["groupe:Midbrain", "Superior cerebellar peduncle", "Pyramidal tract (cortex to medulla)", "Interpeduncular fossa", "Posterior commissure", "Subthalamic nucleus"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Pons", "k": "sup", "src": "S p.103", "txt": "au-dessus du pont"},
+  {"t": "relie", "avec": ["Pons"], "d": 1, "src": "S p.103", "txt": "se continue avec le pont"},
+  {"t": "cote", "avec": "Thalamus", "k": "inf", "min": 0.8, "src": "S p.103", "txt": "sous le diencéphale, prolongé par la capsule interne"},
+  {"t": "contact", "avec": "Aqueduct of midbrain", "d": 1, "src": "S p.115", "txt": "entoure l'aqueduc"},
+  {"t": "taille", "axe": "si", "min": 13, "max": 22, "src": "A Gray 1918 (20e éd.), p. 806", "txt": "l'aqueduc, long de 15 mm, le parcourt de haut en bas"},
+  {"t": "taille", "axe": "lr", "min": 13, "max": 21, "src": "A largeur des deux pédoncules, 30 à 40 mm au total", "averifier": true, "txt": "demi-largeur"},
+  {"t": "oeil", "src": "S p.103", "txt": "fosse interpédonculaire entre les pédoncules, sillon latéral entre pied et calotte"}
+ ]},
+ "Pons": {"fr": "Pont (protubérance annulaire)", "la": "Pons", "forme": "Gros bourrelet transversal, strié en travers, creusé d'un sillon basilaire médian, prolongé en arrière et en dehors par les pédoncules cérébelleux moyens.", "dans": ["groupe:Tegmentum of pons", "groupe:Basilar part of pons", "Middle cerebellar peduncle", "Superior cerebellar peduncle", "Pyramidal tract (cortex to medulla)", "Fourth ventricle", "Medulla oblongata"], "morceaux": 1, "regles": [
+  {"t": "taille", "axe": "si", "min": 21.8, "max": 34.2, "src": "A Sengul et al. 2021 (préimpression rs-495493), tableau 1", "txt": "hauteur 26,9 ± 2,2 mm"},
+  {"t": "taille", "axe": "lr", "min": 14.2, "max": 22.1, "src": "A Sengul et al. 2021 (préimpression rs-495493), tableau 1", "txt": "du sillon basilaire à la sortie du V : 17,2 ± 1,3 mm (demi-largeur)"},
+  {"t": "cote", "avec": "Medulla oblongata", "k": "sup", "src": "S p.102", "txt": "au-dessus du bulbe"},
+  {"t": "cote", "avec": "Midbrain", "k": "inf", "src": "S p.103", "txt": "sous le mésencéphale"},
+  {"t": "cote", "avec": "Fourth ventricle", "k": "ant", "min": 0.9, "src": "S p.104", "txt": "devant le 4e ventricule"},
+  {"t": "relie", "avec": ["Middle cerebellar peduncle"], "d": 1, "src": "S p.102", "txt": "se prolonge par les pédoncules cérébelleux moyens"},
+  {"t": "contact", "avec": "Basilar artery", "d": 3, "min": 0.01, "src": "S p.102", "txt": "l'artère basilaire suit le sillon basilaire"},
+  {"t": "oeil", "src": "S p.102", "txt": "fosse trigéminale de chaque côté, où sort le V"}
+ ]},
+ "Medulla oblongata": {"fr": "Moelle allongée (bulbe rachidien)", "la": "Medulla oblongata", "forme": "Cône à base supérieure : pyramides en avant, olives en dehors, tubercules gracile et cunéiforme en arrière, ouvert en haut sur le 4e ventricule.", "dans": ["Pyramid of medulla oblongata", "Olive", "Nucleus ambiguus", "Posterior nucleus of vagus nerve", "Nucleus of hypoglossal nerve", "Inferior salivatory nucleus", "Vestibular nuclei", "Anterior cochlear nucleus", "Posterior cochlear nucleus", "Nucleus of accessory nerve", "Inferior cerebellar peduncle", "Pyramidal tract (cortex to medulla)", "Fourth ventricle", "Central canal'", "White matter of spinal cord", "Pons"], "morceaux": 1, "conflits": [{"sujet": "hauteur", "dits": ["A Gray 1918 (20e éd.), p. 767 : 30 mm", "Le modèle : 40 mm, il descend devant l'atlas et l'axis"], "retenu": "30 mm : vérifier la coupure avec la moelle"}], "regles": [
+  {"t": "taille", "axe": "si", "min": 24, "max": 34, "src": "A Gray 1918 (20e éd.), p. 767", "txt": "environ 30 mm de haut"},
+  {"t": "taille", "axe": "lr", "min": 8, "max": 12, "src": "A Gray 1918 (20e éd.), p. 767", "txt": "environ 20 mm de large en haut, 10 par côté"},
+  {"t": "taille", "axe": "ap", "min": 10, "max": 18, "ou": {"axe": "si", "niv": "Olive"}, "src": "A Gray 1918 (20e éd.), p. 767", "txt": "environ 12,5 mm d'épaisseur, à hauteur de l'olive ; l'axe penché augmente l'étendue"},
+  {"t": "cote", "avec": "Pons", "k": "inf", "src": "S p.102", "txt": "sous le pont"},
+  {"t": "cote", "avec": "White matter of spinal cord", "k": "sup", "src": "S p.119", "txt": "au-dessus de la moelle, à la jonction occipital-C1"},
+  {"t": "contact", "avec": "Atlas (C1)", "d": 15, "ou": {"axe": "si", "soi": [0, 0.1]}, "src": "A Gray 1918 (20e éd.), p. 767", "txt": "sa limite basse est au bord supérieur de l'atlas"},
+  {"t": "oeil", "src": "S p.102", "txt": "fissure médiane antérieure interrompue par la décussation des pyramides ; foramen caecum en haut"}
+ ]},
+ "Base of peduncle": {"fr": "Pied du pédoncule cérébral (base)", "la": "Crus cerebri (basis pedunculi)", "forme": "Croissant blanc aplati, oblique en bas et en dedans, devant la substance noire.", "dans": ["Midbrain", "Pyramidal tract (cortex to medulla)", "Pons"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Substantia nigra", "k": "ant", "min": 0.6, "src": "S p.115 ; IRM à 7 T d'Edlow et al. 2019, Sci Data 6:244, et CIT168 (Pauli et al. 2018)", "txt": "devant la substance noire, et un peu en dehors"},
+  {"t": "cote", "avec": "Red nucleus", "k": "lat", "min": 0.8, "src": "S p.116", "txt": "en dehors et en avant du noyau rouge"},
+  {"t": "contact", "avec": "Midbrain", "d": 1, "min": 0.1, "src": "S p.103", "txt": "partie antérieure du mésencéphale"},
+  {"t": "relie", "avec": ["Pons", "Internal capsule"], "d": 3, "src": "S p.103", "txt": "de la capsule interne au pont"},
+  {"t": "contact", "avec": "Optic tract", "d": 4, "min": 0.01, "src": "S p.103", "txt": "contourné par le tractus optique"},
+  {"t": "oeil", "src": "S p.115", "txt": "de dedans en dehors : corticonucléaire, corticospinal, corticopontin"}
+ ]},
+ "Interpeduncular fossa": {"fr": "Fosse interpédonculaire", "la": "Fossa interpeduncularis", "forme": "Creux triangulaire entre les deux pédoncules ; toit criblé (substance perforée postérieure).", "dans": ["Midbrain"], "morceaux": 1, "regles": [
+  {"t": "taille", "axe": "lr", "min": 4.8, "max": 6.6, "src": "A Sengul et al. 2021 (préimpression rs-495493), tableau 1", "txt": "largeur 11,3 ± 1,0 mm, soit 5,65 par côté (la pièce est paire)"},
+  {"t": "cote", "avec": "Base of peduncle", "k": "med", "src": "S p.103", "txt": "entre les deux pédoncules"},
+  {"t": "contact", "avec": "Oculomotor nerve (III)", "d": 3, "min": 0.01, "src": "S p.101", "txt": "le III en sort"},
+  {"t": "cote", "avec": "Pons", "k": "sup", "min": 0.8, "src": "S p.103", "txt": "au-dessus du pont"}
+ ]},
+ "Pyramid of medulla oblongata": {"fr": "Pyramide bulbaire", "la": "Pyramis medullae oblongatae", "forme": "Cordon blanc saillant, plus large en haut, de chaque côté de la fissure médiane antérieure.", "dans": ["Medulla oblongata", "Pyramidal tract (cortex to medulla)"], "morceaux": 1, "regles": [
+  {"t": "taille", "axe": "lr", "min": 3.8, "max": 6.9, "src": "A Sengul et al. 2021 (préimpression rs-495493), tableau 1", "txt": "largeur 5,4 ± 0,6 mm"},
+  {"t": "taille", "axe": "si", "min": 17.3, "max": 24.2, "src": "A Sengul et al. 2021 (préimpression rs-495493), tableau 1", "txt": "longueur 21,4 ± 1,8 mm"},
+  {"t": "cote", "avec": "Olive", "k": "med", "src": "S p.102", "txt": "en dedans de l'olive"},
+  {"t": "cote", "avec": "Medial lemniscus", "k": "ant", "src": "S p.111", "txt": "devant le lemnisque médial"},
+  {"t": "contact", "avec": "Abducens nerve (VI)", "d": 3, "min": 0.005, "src": "S p.101", "txt": "le VI sort à son extrémité supérieure"},
+  {"t": "contact", "avec": "Pons", "d": 1.5, "src": "S p.102", "txt": "part du bord inférieur du pont"},
+  {"t": "relie", "avec": ["Pyramidal tract (cortex to medulla)"], "d": 1, "src": "S p.102", "txt": "contient le tractus pyramidal"}
+ ]},
+ "Olive": {"fr": "Olive bulbaire (relief)", "la": "Oliva", "forme": "Saillie ovale lisse, allongée de haut en bas, entre les sillons pré- et rétro-olivaire.", "dans": ["Medulla oblongata", "Principal olivary nucleus", "Medial accessory olivary nucleus", "Dorsal accessory olivary nucleus"], "morceaux": 1, "conflits": [{"sujet": "longueur", "dits": ["A Sengul et al. 2021 (préimpression rs-495493), tableau 1 : 14,8 mm", "A Gray 1918 (20e éd.), p. 767-770 : 12,5 mm"], "retenu": "Sengul, intervalle qui contient les deux"}], "regles": [
+  {"t": "taille", "axe": "si", "min": 10.9, "max": 17.8, "src": "A Sengul et al. 2021 (préimpression rs-495493), tableau 1", "txt": "longueur 14,8 ± 1,3 mm"},
+  {"t": "taille", "axe": "lr", "min": 4.0, "max": 6.7, "src": "A Sengul et al. 2021 (préimpression rs-495493), tableau 1", "txt": "largeur 5,2 ± 0,5 mm (vue de face)"},
+  {"t": "cote", "avec": "Pyramid of medulla oblongata", "k": "lat", "src": "S p.102", "txt": "en dehors de la pyramide"},
+  {"t": "cote", "avec": "Pons", "k": "inf", "src": "S p.102", "txt": "sous le pont, séparée par la fossette supra-olivaire"},
+  {"t": "contact", "avec": "Hypoglossal nerve (XII)", "d": 2, "min": 0.005, "src": "S p.101", "txt": "le XII sort devant elle, dans le sillon pré-olivaire"},
+  {"t": "cote", "avec": ["Glossopharyngeal nerve (IX)", "Vagus nerve (X)"], "k": "ant", "min": 0.6, "src": "S p.101", "txt": "le IX et le X sortent derrière elle"}
+ ]},
+ "Superior colliculus": {"fr": "Colliculus supérieur", "la": "Colliculus superior", "forme": "Mamelon arrondi, un peu aplati, de chaque côté du sillon cruciforme.", "dans": ["Midbrain", "groupe:Midbrain"], "morceaux": 1, "regles": [
+  {"t": "volume", "min": 60, "max": 190, "src": "A García-Gomar et al. 2019, Front Neurosci 13:764, tableau 1", "txt": "71 à 75 mm3 in vivo, 86 à 190 dans la littérature"},
+  {"t": "cote", "avec": "Inferior colliculus", "k": "sup", "src": "S p.104", "txt": "au-dessus du colliculus inférieur"},
+  {"t": "cote", "avec": "Aqueduct of midbrain", "k": "post", "src": "S p.116", "txt": "derrière l'aqueduc"},
+  {"t": "relie", "avec": ["Brachium of superior colliculus"], "d": 1.5, "src": "S p.104", "txt": "relié au corps géniculé latéral"},
+  {"t": "cote", "avec": "Pineal gland", "k": "inf", "min": 0.8, "src": "S p.104", "txt": "sous la glande pinéale"},
+  {"t": "taille", "axe": "si", "min": 3.1, "max": 9, "src": "A Sengul et al. 2021 (préimpression rs-495493), tableau 1", "txt": "4,4 ± 1,2 mm mesurés sur la surface"}
+ ]},
+ "Inferior colliculus": {"fr": "Colliculus inférieur", "la": "Colliculus inferior", "forme": "Mamelon plus petit et plus saillant, sous le supérieur.", "dans": ["Midbrain", "groupe:Midbrain"], "morceaux": 1, "regles": [
+  {"t": "volume", "min": 20, "max": 165, "src": "A García-Gomar et al. 2019, Front Neurosci 13:764, tableau 1", "txt": "55 à 60 mm3 in vivo, 73 à 165 dans la littérature"},
+  {"t": "cote", "avec": "Superior colliculus", "k": "inf", "src": "S p.104", "txt": "sous le colliculus supérieur"},
+  {"t": "taille", "axe": "si", "min": 3.4, "max": 8, "src": "A Sengul et al. 2021 (préimpression rs-495493), tableau 1", "txt": "5,1 ± 0,9 mm ; ne monte pas à côté du supérieur"},
+  {"t": "relie", "avec": ["Brachium of inferior colliculus"], "d": 1, "src": "S p.104", "txt": "relié au corps géniculé médial"},
+  {"t": "relie", "avec": ["Lateral lemniscus"], "d": 1, "src": "S p.115", "txt": "le lemnisque latéral s'y termine"},
+  {"t": "contact", "avec": "Trochlear nerve (IV)", "d": 3, "min": 0.01, "src": "S p.115", "txt": "le IV sort juste dessous"}
+ ]},
+ "Brachium of inferior colliculus": {"fr": "Bras du colliculus inférieur", "la": "Brachium colliculi inferioris", "forme": "Bandelette oblique en haut, en avant et en dehors.", "dans": ["Midbrain", "Inferior colliculus", "Medial geniculate body"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": ["Inferior colliculus", "Medial geniculate body"], "d": 1.5, "src": "S p.104", "txt": "du colliculus inférieur au corps géniculé médial"},
+  {"t": "cote", "avec": "Inferior colliculus", "k": "lat", "min": 0.8, "src": "A Gray 1918 (20e éd.), p. 806", "txt": "en dehors du colliculus"},
+  {"t": "contact", "avec": "Midbrain", "d": 1, "src": "S p.104", "txt": "à la surface du mésencéphale"}
+ ]},
+ "Substantia nigra": {"fr": "Substance noire (locus niger)", "la": "Substantia nigra", "forme": "Lame en croissant, concave vers la calotte, plus épaisse en dedans, du haut du pont à la région sous-thalamique.", "dans": ["Midbrain", "Substantia nigra pars compacta", "Substantia nigra pars reticulata"], "morceaux": 1, "conflits": [{"sujet": "volume", "dits": ["A Wegiel 2014 : 160 mm3 (histologie)", "A Keuken 2017 : 225 à 351 mm3 (IRM 7 T)"], "retenu": "130 à 450 mm3"}], "regles": [
+  {"t": "volume", "min": 130, "max": 450, "src": "A Keuken et al. 2017, Brain Struct Funct 222:2487, tableau 1", "txt": "225 ± 48 mm3 (jeunes) à 351 ± 105 (âgés) ; histologie 160 (Wegiel)"},
+  {"t": "entre", "avec": ["Base of peduncle", "Red nucleus"], "d": 9, "min": 0.6, "src": "S p.115", "txt": "entre le pied et la calotte"},
+  {"t": "cote", "avec": "Base of peduncle", "k": "post", "min": 0.8, "src": "S p.115", "txt": "derrière le pied du pédoncule"},
+  {"t": "cote", "avec": "Red nucleus", "k": "ant", "min": 0.8, "src": "S p.116", "txt": "devant le noyau rouge"},
+  {"t": "cote", "avec": "Subthalamic nucleus", "k": "inf", "min": 0.8, "src": "A Gray 1918 (20e éd.), p. 802", "txt": "sous le noyau subthalamique, qu'elle atteint"},
+  {"t": "dans", "avec": ["Midbrain"], "min": 0.4, "src": "S p.115 ; IRM à 7 T d'Edlow et al. 2019, Sci Data 6:244, et CIT168 (Pauli et al. 2018)", "txt": "dans le mésencéphale ; la pièce « mésencéphale » du modèle s'arrête au pied, dont l'arrière est en fait la substance noire"},
+  {"t": "oeil", "src": "A Gray 1918 (20e éd.), p. 802", "txt": "bord antérieur dentelé vers le pied ; du sillon de l'oculomoteur au sillon latéral"}
+ ]},
+ "Red nucleus": {"fr": "Noyau rouge", "la": "Nucleus ruber", "forme": "Ovoïde régulier, rond en coupe, dans la calotte à hauteur du colliculus supérieur, jusqu'au sous-thalamus.", "dans": ["Midbrain"], "morceaux": 1, "regles": [
+  {"t": "volume", "min": 150, "max": 400, "src": "A Keuken et al. 2017, Brain Struct Funct 222:2487, tableau 1", "txt": "281 à 285 ± 49 mm3 (jeunes), 234 (âgés)"},
+  {"t": "cote", "avec": "Substantia nigra", "k": "post", "min": 0.8, "src": "S p.116", "txt": "derrière la substance noire"},
+  {"t": "cote", "avec": "Aqueduct of midbrain", "k": "ant", "src": "S p.116", "txt": "devant l'aqueduc"},
+  {"t": "cote", "avec": "Nucleus of oculomotor nerve", "k": "ant", "min": 0.8, "src": "S p.116", "txt": "devant le noyau du III"},
+  {"t": "contact", "avec": "Oculomotor nerve (III)", "d": 4, "min": 0.005, "src": "S p.116", "txt": "traversé en dedans par les fibres du III"},
+  {"t": "relie", "avec": ["Decussation of superior cerebellar peduncles"], "d": 3, "src": "S p.117", "txt": "reçoit le pédoncule cérébelleux supérieur opposé"},
+  {"t": "taille", "axe": "moyen", "min": 4.5, "max": 8, "src": "A diamètre transversal, environ 5 à 6 mm", "averifier": true, "txt": "rond en coupe axiale"},
+  {"t": "croise", "vrai": false, "src": "S p.116", "txt": "noyau pair"}
+ ]},
+ "Nucleus of oculomotor nerve": {"fr": "Noyau du nerf oculomoteur (III)", "la": "Nucleus nervi oculomotorii", "forme": "Colonne en V contre la ligne médiane, dans la substance grise devant l'aqueduc.", "dans": ["Midbrain", "Periaqueductal gray"], "morceaux": 1, "conflits": [{"sujet": "longueur", "dits": ["A Gray 1918 (20e éd.), p. 806 : « 10 cm », coquille évidente"], "retenu": "10 mm, à vérifier"}], "regles": [
+  {"t": "cote", "avec": "Aqueduct of midbrain", "k": "ant", "src": "S p.116", "txt": "devant l'aqueduc"},
+  {"t": "contact", "avec": "Medial longitudinal fasciculus", "d": 1.5, "min": 0.05, "src": "A Gray 1918 (20e éd.), p. 803", "txt": "contre le faisceau longitudinal médial, qui est devant lui"},
+  {"t": "cote", "avec": "Nucleus of trochlear nerve", "k": "sup", "src": "S p.108", "txt": "au-dessus du noyau du IV"},
+  {"t": "contact", "avec": "Superior colliculus", "d": 14, "src": "S p.108", "txt": "à hauteur du colliculus supérieur"},
+  {"t": "taille", "axe": "si", "min": 6, "max": 12, "src": "A Gray 1918, p. 806 : « 10 cm », lu 10 mm", "averifier": true, "txt": "environ 10 mm de haut"},
+  {"t": "cote", "avec": "Red nucleus", "k": "post", "min": 0.8, "src": "S p.116", "txt": "derrière le noyau rouge"}
+ ]},
+ "Accessory nucleus of oculomotor nerve": {"fr": "Noyau accessoire du nerf oculomoteur (d'Edinger-Westphal)", "la": "Nucleus accessorius nervi oculomotorii", "forme": "Fine colonne contre la ligne médiane, en arrière de la partie haute du noyau du III.", "dans": ["Midbrain", "Periaqueductal gray", "Nucleus of oculomotor nerve"], "morceaux": 1, "conflits": [{"sujet": "côté", "dits": ["S p.116 : en dehors du noyau du III", "A Olszewski et Baxter, Haines (à relire) : en arrière et en dedans"], "retenu": "non tranché : à décider par Maxime. Le modèle le place en dedans, à la même profondeur que le noyau du III ; la règle « derrière » est à vérifier"}], "regles": [
+  {"t": "contact", "avec": "Nucleus of oculomotor nerve", "d": 1.5, "min": 0.1, "src": "S p.116", "txt": "au contact du noyau du III"},
+  {"t": "cote", "avec": "Nucleus of oculomotor nerve", "k": "post", "min": 0.7, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "dorsal et médial au noyau somatique"},
+  {"t": "cote", "avec": "Aqueduct of midbrain", "k": "ant", "min": 0.9, "src": "S p.116", "txt": "devant l'aqueduc"},
+  {"t": "dans", "avec": ["Periaqueductal gray"], "min": 0.6, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "dans la substance grise périaqueducale"}
+ ]},
+ "Nucleus of trochlear nerve": {"fr": "Noyau du nerf trochléaire (IV)", "la": "Nucleus nervi trochlearis", "forme": "Petite masse ovale devant l'aqueduc, sous le noyau du III.", "dans": ["Midbrain", "Periaqueductal gray"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Nucleus of oculomotor nerve", "k": "inf", "src": "S p.108", "txt": "sous le noyau du III"},
+  {"t": "cote", "avec": "Aqueduct of midbrain", "k": "ant", "src": "S p.115", "txt": "devant l'aqueduc"},
+  {"t": "contact", "avec": "Inferior colliculus", "d": 14, "src": "A Gray 1918 (20e éd.), p. 806", "txt": "à hauteur de la partie haute du colliculus inférieur"},
+  {"t": "contact", "avec": "Medial longitudinal fasciculus", "d": 1, "min": 0.05, "src": "S p.115", "txt": "le faisceau longitudinal médial est devant lui"},
+  {"t": "dans", "avec": ["Midbrain"], "min": 0.8, "src": "S p.115", "txt": "dans le mésencéphale, pas dans le pont"}
+ ]},
+ "Periaqueductal gray": {"fr": "Substance grise périaqueducale", "la": "Substantia grisea centralis", "forme": "Manchon gris autour de l'aqueduc, plus épais en arrière.", "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Manchon régulier autour de l'aqueduc : facile et très utile en coupe."}, "dans": ["Midbrain", "Aqueduct of midbrain", "Nucleus of oculomotor nerve", "Nucleus of trochlear nerve", "Accessory nucleus of oculomotor nerve", "Mesencephalic nucleus of trigeminal nerve", "Raphe nuclei", "Dorsal longitudinal fasciculus"], "morceaux": 1, "regles": [
+  {"t": "volume", "min": 210, "max": 380, "src": "A Keuken et al. 2017, Brain Struct Funct 222:2487, tableau 1", "txt": "292 ± 40 mm3 pour les deux côtés"},
+  {"t": "contact", "avec": "Aqueduct of midbrain", "d": 0.5, "min": 0.1, "src": "S p.115", "txt": "entoure l'aqueduc"},
+  {"t": "cote", "avec": ["Superior colliculus", "Inferior colliculus"], "k": "ant", "src": "S p.115", "txt": "devant la lame tectale"},
+  {"t": "dans", "avec": ["Midbrain"], "min": 0.9, "src": "S p.115", "txt": "dans le mésencéphale"},
+  {"t": "taille", "axe": "si", "min": 11, "max": 18, "src": "A Gray 1918 (20e éd.), p. 806", "txt": "sur la longueur de l'aqueduc"}
+ ]},
+ "Substantia nigra pars compacta": {"fr": "Substance noire, partie compacte", "la": "Pars compacta substantiae nigrae", "forme": "Couche postérieure dense et pigmentée, mince et ondulée.", "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Diviser la substance noire refaite."}, "dans": ["Midbrain", "Substantia nigra"], "morceaux": [1, 3], "regles": [
+  {"t": "cote", "avec": "Substantia nigra pars reticulata", "k": "post", "min": 0.8, "src": "S p.115", "txt": "la plus proche de la calotte"},
+  {"t": "dans", "avec": ["Substantia nigra"], "min": 0.95, "src": "S p.115", "txt": "partie de la substance noire"},
+  {"t": "cote", "avec": "Red nucleus", "k": "lat", "min": 0.8, "src": "S p.116 ; IRM à 7 T d'Edlow et al. 2019, Sci Data 6:244, et CIT168 (Pauli et al. 2018)", "txt": "en avant et surtout en dehors du noyau rouge"}
+ ]},
+ "Substantia nigra pars reticulata": {"fr": "Substance noire, partie réticulée", "la": "Pars reticulata substantiae nigrae", "forme": "Couche antérieure, plus large, qui pénètre entre les fibres du pied.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Avec la compacte."}, "dans": ["Midbrain", "Substantia nigra"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Substantia nigra pars compacta", "k": "ant", "min": 0.8, "src": "S p.115", "txt": "contre le pied"},
+  {"t": "contact", "avec": "Base of peduncle", "d": 1, "min": 0.1, "src": "S p.115", "txt": "au contact du pied"},
+  {"t": "rapport", "avec": "Substantia nigra pars compacta", "min": 1, "max": 4, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "plus volumineuse que la compacte"}
+ ]},
+ "Brachium of superior colliculus": {"fr": "Bras du colliculus supérieur", "la": "Brachium colliculi superioris", "forme": "Bandelette entre pulvinar et corps géniculé médial.", "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "Symétrique du bras inférieur."}, "dans": ["Midbrain"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": ["Superior colliculus", "Lateral geniculate body"], "d": 2, "src": "S p.104", "txt": "du colliculus supérieur au corps géniculé latéral"},
+  {"t": "cote", "avec": "Brachium of inferior colliculus", "k": "sup", "min": 0.8, "src": "A Gray 1918 (20e éd.), p. 805", "txt": "au-dessus du bras inférieur"},
+  {"t": "cote", "avec": "Pulvinar", "k": "inf", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 805", "txt": "sous le pulvinar"}
+ ]},
+ "Mesencephalic nucleus of trigeminal nerve": {"fr": "Noyau mésencéphalique du trijumeau", "la": "Nucleus mesencephalicus nervi trigemini", "forme": "Mince colonne sur le bord latéral de la substance grise périaqueducale.", "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "Colonne fine."}, "dans": ["Midbrain", "Pons", "Medulla oblongata", "Periaqueductal gray"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Aqueduct of midbrain", "k": "lat", "src": "A Gray 1918 (20e éd.), p. 806", "txt": "en dehors de l'aqueduc"},
+  {"t": "taille", "axe": "si", "min": 13, "max": 24, "src": "A Gray 1918 (20e éd.), p. 806", "txt": "sur toute la longueur de l'aqueduc et jusqu'au haut du pont"},
+  {"t": "cote", "avec": "Principal sensory nucleus of trigeminal nerve", "k": "sup", "src": "S p.108", "txt": "au-dessus du noyau principal"},
+  {"t": "contact", "avec": "Periaqueductal gray", "d": 0.5, "min": 0.1, "src": "A Gray 1918 (20e éd.), p. 806", "txt": "au bord de la substance grise périaqueducale"}
+ ]},
+ "Principal sensory nucleus of trigeminal nerve": {"fr": "Noyau principal (pontique) du trijumeau", "la": "Nucleus principalis nervi trigemini", "forme": "Ovoïde dans la partie postéro-latérale du milieu du pont.", "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Ovoïde."}, "dans": ["Pons"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Motor nucleus of trigeminal nerve", "k": "lat", "src": "S p.114", "txt": "en dehors du noyau moteur"},
+  {"t": "rapport", "avec": "Motor nucleus of trigeminal nerve", "min": 1.05, "max": 3, "src": "S p.114", "txt": "plus gros que le noyau moteur"},
+  {"t": "cote", "avec": "Spinal nucleus of trigeminal nerve", "k": "sup", "src": "S p.108", "txt": "au-dessus du noyau spinal"},
+  {"t": "dans", "avec": ["Pons"], "min": 0.95, "src": "S p.114", "txt": "dans le pont"},
+  {"t": "relie", "avec": ["Sensory root of trigeminal nerve"], "d": 3, "src": "S p.114", "txt": "reçoit la racine sensitive"}
+ ]},
+ "Motor nucleus of trigeminal nerve": {"fr": "Noyau moteur du trijumeau", "la": "Nucleus motorius nervi trigemini", "forme": "Ovoïde en dedans du noyau principal, près du bord latéral du 4e ventricule.", "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Ovoïde."}, "dans": ["Pons"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Principal sensory nucleus of trigeminal nerve", "k": "med", "src": "S p.114", "txt": "en dedans du noyau sensitif principal"},
+  {"t": "cote", "avec": "Motor nucleus of facial nerve", "k": "sup", "src": "S p.108", "txt": "au-dessus du noyau du VII"},
+  {"t": "cote", "avec": "Fourth ventricle", "k": "ant", "min": 0.8, "src": "A Gray 1918 (20e éd.), p. 786", "txt": "devant le plancher du 4e ventricule"},
+  {"t": "relie", "avec": ["Motor root of trigeminal nerve"], "d": 3, "src": "S p.114", "txt": "donne la racine motrice"},
+  {"t": "dans", "avec": ["Pons"], "min": 0.95, "src": "S p.114", "txt": "dans le pont"}
+ ]},
+ "Spinal nucleus of trigeminal nerve": {"fr": "Noyau spinal du trijumeau (et son tractus)", "la": "Nucleus spinalis nervi trigemini", "forme": "Longue colonne latérale, du milieu du pont aux premiers segments cervicaux, sous le tubercule cendré.", "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Tube continu ; le modèle confond peut-être une partie avec la racine sensitive du V."}, "dans": ["Midbrain", "Pons", "Medulla oblongata", "White matter of spinal cord", "Posterior horn of spinal cord"], "morceaux": 1, "conflits": [{"sujet": "pièce du modèle", "dits": ["« Sensory root of trigeminal nerve » descend dans le bulbe jusqu'à y = -57, tracé d'un noyau ou tractus spinal, pas d'une racine"], "retenu": "à renommer ou à refaire ; voir l'image"}], "regles": [
+  {"t": "relie", "avec": ["Principal sensory nucleus of trigeminal nerve", "Substantia gelatinosa"], "d": 3, "src": "S p.109", "txt": "du noyau principal à la corne postérieure de la moelle cervicale haute"},
+  {"t": "cote", "avec": "Nucleus ambiguus", "k": "lat", "src": "S p.111", "txt": "en dehors du noyau ambigu"},
+  {"t": "cote", "avec": "Cuneate nucleus", "k": "ant", "min": 0.7, "src": "S p.111", "txt": "devant le noyau cunéiforme"},
+  {"t": "cote", "avec": "Principal olivary nucleus", "k": "post", "min": 0.8, "src": "S p.111", "txt": "derrière l'olive"},
+  {"t": "cote", "avec": "Nucleus of solitary tract", "k": "lat", "min": 0.8, "src": "S p.112", "txt": "en dehors du noyau solitaire"},
+  {"t": "taille", "axe": "si", "min": 40, "max": 75, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "du pont à C2"}
+ ]},
+ "Nucleus of abducens nerve": {"fr": "Noyau du nerf abducens (VI)", "la": "Nucleus nervi abducentis", "forme": "Petite boule sous le colliculus facial, contre le plancher du 4e ventricule.", "dans": ["Pons"], "morceaux": 1, "regles": [
+  {"t": "contact", "avec": "Fourth ventricle", "d": 3, "min": 0.05, "src": "S p.113", "txt": "contre le plancher du 4e ventricule"},
+  {"t": "cote", "avec": "Fourth ventricle", "k": "ant", "src": "S p.113", "txt": "devant le plancher"},
+  {"t": "cote", "avec": "Motor nucleus of facial nerve", "k": "med", "min": 0.5, "src": "S p.113", "txt": "en dedans du noyau du VII (disposition en diagonale : seuil 0,5)"},
+  {"t": "cote", "avec": "Nucleus of hypoglossal nerve", "k": "sup", "src": "S p.108", "txt": "au-dessus du noyau du XII"},
+  {"t": "cote", "avec": "Medial longitudinal fasciculus", "k": "lat", "min": 0.8, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "en dehors du faisceau longitudinal médial"},
+  {"t": "dans", "avec": ["Pons"], "min": 0.95, "src": "S p.113", "txt": "dans le bas du pont"},
+  {"t": "volume", "min": 6, "max": 30, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "une dizaine de mm3 ou plus"}
+ ]},
+ "Motor nucleus of facial nerve": {"fr": "Noyau moteur du nerf facial (VII)", "la": "Nucleus nervi facialis", "forme": "Colonne ovoïde dans la partie antéro-latérale de la calotte du pont ; ses fibres contournent le noyau du VI.", "dans": ["Pons"], "morceaux": 1, "conflits": [{"sujet": "genou", "dits": ["S p.113 : une phrase inverse les fibres du VI et du VII", "S p.105 et A Gray 1918 (20e éd.), p. 786 : les fibres du VII contournent le noyau du VI"], "retenu": "le VII contourne le VI"}, {"sujet": "noyau supérieur et inférieur", "dits": ["S p.108 : deux noyaux du VII", "Modèle : un seul"], "retenu": "un seul volume, deux parties dans la fiche"}], "regles": [
+  {"t": "cote", "avec": "Nucleus of abducens nerve", "k": "lat", "min": 0.5, "src": "S p.113", "txt": "en dehors du noyau du VI (disposition en diagonale : seuil 0,5)"},
+  {"t": "cote", "avec": "Nucleus of abducens nerve", "k": "ant", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 786", "txt": "profond, en avant du plan du VI"},
+  {"t": "cote", "avec": "Superior olivary nucleus", "k": "post", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 786", "txt": "derrière l'olive supérieure"},
+  {"t": "cote", "avec": "Nucleus ambiguus", "k": "sup", "src": "S p.108", "txt": "au-dessus du noyau ambigu"},
+  {"t": "cote", "avec": "Spinal nucleus of trigeminal nerve", "k": "med", "min": 0.8, "src": "S p.113", "txt": "en dedans du noyau spinal du V"},
+  {"t": "dans", "avec": ["Pons"], "min": 0.95, "src": "S p.113", "txt": "dans le bas de la calotte du pont, pas dans le pied"},
+  {"t": "volume", "min": 15, "max": 60, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "plusieurs fois le noyau du VI"}
+ ]},
+ "Superior salivatory nucleus": {"fr": "Noyau salivaire supérieur", "la": "Nucleus salivatorius superior", "forme": "Très petit amas près du noyau du VII, dans le bas du pont.", "dans": ["Pons"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Inferior salivatory nucleus", "k": "sup", "src": "S p.108", "txt": "au-dessus du salivaire inférieur"},
+  {"t": "cote", "avec": "Nucleus of abducens nerve", "k": "lat", "min": 0.8, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "en dehors du noyau du VI"},
+  {"t": "dans", "avec": ["Pons"], "min": 0.9, "src": "S p.113", "txt": "dans le pont"},
+  {"t": "contact", "avec": ["Motor nucleus of facial nerve", "Nucleus of solitary tract"], "d": 6, "src": "S p.113", "txt": "entre la colonne motrice et la colonne solitaire"}
+ ]},
+ "Inferior salivatory nucleus": {"fr": "Noyau salivaire inférieur", "la": "Nucleus salivatorius inferior", "forme": "Très petit amas en haut du bulbe, au-dessus du noyau dorsal du X.", "dans": ["Medulla oblongata", "Pons"], "morceaux": 1, "conflits": [{"sujet": "innervation", "dits": ["S p.106-109 : colonne « sympathique »", "Tous les autres : parasympathique"], "retenu": "parasympathique"}], "regles": [
+  {"t": "cote", "avec": "Superior salivatory nucleus", "k": "inf", "src": "S p.108", "txt": "sous le salivaire supérieur"},
+  {"t": "cote", "avec": "Posterior nucleus of vagus nerve", "k": "sup", "min": 0.8, "src": "S p.108", "txt": "au-dessus du noyau dorsal du X"},
+  {"t": "cote", "avec": "Fourth ventricle", "k": "ant", "min": 0.8, "src": "S p.108", "txt": "devant le plancher"},
+  {"t": "contact", "avec": "Posterior nucleus of vagus nerve", "d": 6, "src": "S p.108", "txt": "dans le prolongement de la même colonne viscérale"}
+ ]},
+ "Nucleus ambiguus": {"fr": "Noyau ambigu", "la": "Nucleus ambiguus", "forme": "Colonne très fine, profonde, entre l'olive et le noyau spinal du V.", "dans": ["Medial reticular formation", "Lateral reticular formation", "Medulla oblongata"], "morceaux": 1, "conflits": [{"sujet": "profondeur", "dits": ["S p.112 (dessin et texte) : aligné entre XII et X, près du plancher", "A Gray 1918 (20e éd.), p. 778-779 et S p.111 : profond, derrière l'olive"], "retenu": "profond"}], "regles": [
+  {"t": "cote", "avec": "Principal olivary nucleus", "k": "post", "src": "A Gray 1918 (20e éd.), p. 778-779", "txt": "derrière l'olive"},
+  {"t": "cote", "avec": "Spinal nucleus of trigeminal nerve", "k": "med", "src": "A Gray 1918 (20e éd.), p. 778-779", "txt": "en dedans du noyau spinal du V"},
+  {"t": "cote", "avec": "Nucleus of hypoglossal nerve", "k": "lat", "src": "S p.112", "txt": "en dehors du noyau du XII"},
+  {"t": "cote", "avec": "Posterior nucleus of vagus nerve", "k": "ant", "min": 0.8, "src": "A Gray 1918 (20e éd.), p. 778-779", "txt": "en avant du noyau dorsal du X : profond, pas sous le plancher"},
+  {"t": "taille", "axe": "si", "min": 10, "max": 22, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "sur la plus grande partie du bulbe ouvert"},
+  {"t": "dans", "avec": ["Medulla oblongata"], "min": 0.95, "src": "S p.112", "txt": "dans le bulbe"}
+ ]},
+ "Posterior nucleus of vagus nerve": {"fr": "Noyau dorsal du nerf vague (X)", "la": "Nucleus posterior nervi vagi", "forme": "Colonne fuselée sous l'aile grise, en dehors du noyau du XII.", "dans": ["Medulla oblongata"], "morceaux": 1, "regles": [
+  {"t": "volume", "min": 7, "max": 20, "src": "A Singh et al. 2020, Front Neurosci 13:1425, tableau 1 (volumes de l'atlas de Paxinos 2012)", "txt": "11,8 mm3"},
+  {"t": "cote", "avec": "Nucleus of hypoglossal nerve", "k": "lat", "src": "S p.106", "txt": "en dehors du noyau du XII"},
+  {"t": "cote", "avec": "Nucleus of solitary tract", "k": "med", "min": 0.8, "src": "S p.106", "txt": "en dedans du noyau solitaire"},
+  {"t": "contact", "avec": "Fourth ventricle", "d": 4, "min": 0.02, "src": "S p.105", "txt": "sous l'aile grise (trigone du X)"},
+  {"t": "cote", "avec": ["Principal olivary nucleus"], "k": "post", "src": "S p.112", "txt": "loin derrière l'olive"},
+  {"t": "dans", "avec": ["Medulla oblongata"], "min": 0.95, "src": "S p.112", "txt": "dans le bulbe"}
+ ]},
+ "Nucleus of hypoglossal nerve": {"fr": "Noyau du nerf hypoglosse (XII)", "la": "Nucleus nervi hypoglossi", "forme": "Colonne de près de 2 cm contre la ligne médiane, sous le trigone du XII.", "dans": ["Medulla oblongata", "Central canal'"], "morceaux": 1, "regles": [
+  {"t": "volume", "min": 12, "max": 30, "src": "A Singh et al. 2020, Front Neurosci 13:1425, tableau 1 (volumes de l'atlas de Paxinos 2012)", "txt": "19,1 mm3"},
+  {"t": "taille", "axe": "si", "min": 13, "max": 22, "src": "A Gray 1918 (20e éd.), p. 779", "txt": "environ 2 cm de long"},
+  {"t": "cote", "avec": "Posterior nucleus of vagus nerve", "k": "med", "src": "S p.106", "txt": "en dedans du noyau dorsal du X"},
+  {"t": "contact", "avec": "Fourth ventricle", "d": 4, "min": 0.02, "src": "S p.105", "txt": "sous le trigone hypoglosse"},
+  {"t": "cote", "avec": "Medial longitudinal fasciculus", "k": "post", "min": 0.8, "src": "S p.112", "txt": "derrière le faisceau longitudinal médial"},
+  {"t": "dans", "avec": ["Medulla oblongata"], "min": 0.95, "src": "S p.112", "txt": "dans le bulbe"},
+  {"t": "relie", "avec": ["Hypoglossal nerve (XII)"], "d": 15, "src": "S p.112", "txt": "ses fibres sortent entre pyramide et olive"}
+ ]},
+ "Nucleus of solitary tract": {"fr": "Noyau du tractus solitaire", "la": "Nucleus tractus solitarii", "forme": "Colonne en dehors du noyau dorsal du X ; les deux se rejoignent en V sous l'obex.", "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Colonne fine à côté du X."}, "dans": ["Medulla oblongata", "Pons"], "morceaux": 1, "regles": [
+  {"t": "volume", "min": 20, "max": 45, "src": "A Singh et al. 2020, Front Neurosci 13:1425, tableau 1 (volumes de l'atlas de Paxinos 2012)", "txt": "environ 31 mm3 (somme des parties)"},
+  {"t": "cote", "avec": "Posterior nucleus of vagus nerve", "k": "lat", "min": 0.8, "src": "S p.106", "txt": "en dehors du noyau dorsal du X"},
+  {"t": "cote", "avec": "Spinal nucleus of trigeminal nerve", "k": "med", "min": 0.8, "src": "S p.112", "txt": "en dedans du noyau spinal du V"},
+  {"t": "cote", "avec": "Vestibular nuclei", "k": "med", "min": 0.7, "src": "S p.112", "txt": "en dedans des noyaux vestibulaires"},
+  {"t": "taille", "axe": "si", "min": 15, "max": 30, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "du bas du pont au bulbe fermé"},
+  {"t": "cote", "avec": "Fourth ventricle", "k": "ant", "min": 0.8, "src": "S p.112", "txt": "devant le plancher"}
+ ]},
+ "Vestibular nuclei": {"fr": "Noyaux vestibulaires", "la": "Nuclei vestibulares", "forme": "Plage en losange sous la partie latérale du plancher, à cheval sur le pont et le bulbe.", "dans": ["Superior vestibular nucleus", "Lateral vestibular nucleus", "Medial vestibular nucleus", "Inferior vestibular nucleus", "Pons", "Medulla oblongata"], "morceaux": [1, 4], "conflits": [{"sujet": "nombre", "dits": ["S p.101 et 108 : cinq (supérieur, médian, inférieur, latéral, intermédiaire)", "A Singh 2020 et TA : quatre"], "retenu": "quatre, l'intermédiaire de S cité dans la fiche"}], "regles": [
+  {"t": "volume", "min": 95, "max": 185, "src": "A Singh et al. 2020, Front Neurosci 13:1425, tableau 1 (volumes de l'atlas de Paxinos 2012)", "txt": "136 mm3 pour les quatre noyaux"},
+  {"t": "cote", "avec": ["Nucleus of abducens nerve", "Nucleus of hypoglossal nerve", "Posterior nucleus of vagus nerve"], "k": "lat", "min": 0.9, "src": "S p.106", "txt": "la colonne la plus latérale du plancher"},
+  {"t": "contact", "avec": "Fourth ventricle", "d": 3, "min": 0.1, "src": "S p.108", "txt": "sous l'aire vestibulaire du plancher"},
+  {"t": "cote", "avec": "Spinal nucleus of trigeminal nerve", "k": "post", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 788", "txt": "derrière le noyau spinal du V"},
+  {"t": "cote", "avec": "Inferior cerebellar peduncle", "k": "med", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 788", "txt": "en dedans du pédoncule inférieur"},
+  {"t": "relie", "avec": ["Pons", "Medulla oblongata"], "d": 0.5, "src": "S p.108", "txt": "à cheval sur la jonction pont-bulbe"},
+  {"t": "contact", "avec": "Nucleus of abducens nerve", "d": 9, "src": "S p.113", "txt": "à hauteur du noyau du VI, pas au-dessus du milieu du pont"}
+ ]},
+ "Superior vestibular nucleus": {"fr": "Noyau vestibulaire supérieur (de Bechterew)", "la": "Nucleus vestibularis superior", "forme": "Le plus haut, dans le pont, sous le pédoncule cérébelleux supérieur.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Diviser la pièce des noyaux vestibulaires, une fois replacée."}, "dans": ["Pons", "Medulla oblongata", "Vestibular nuclei"], "morceaux": 1, "regles": [
+  {"t": "volume", "min": 16, "max": 32, "src": "A Singh et al. 2020, Front Neurosci 13:1425, tableau 1 (volumes de l'atlas de Paxinos 2012)", "txt": "23,3 mm3"},
+  {"t": "cote", "avec": ["Inferior vestibular nucleus", "Medial vestibular nucleus"], "k": "sup", "min": 0.8, "src": "S p.108", "txt": "au-dessus des autres"},
+  {"t": "dans", "avec": ["Vestibular nuclei"], "min": 0.9, "src": "A Singh et al. 2020, Front Neurosci 13:1425, tableau 1 (volumes de l'atlas de Paxinos 2012)", "txt": "partie des noyaux vestibulaires"}
+ ]},
+ "Lateral vestibular nucleus": {"fr": "Noyau vestibulaire latéral (de Deiters)", "la": "Nucleus vestibularis lateralis", "forme": "Petit, à grandes cellules, à l'entrée du nerf vestibulaire.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Diviser la pièce des noyaux vestibulaires, une fois replacée."}, "dans": ["Pons", "Medulla oblongata", "Vestibular nuclei"], "morceaux": 1, "regles": [
+  {"t": "volume", "min": 5, "max": 14, "src": "A Singh et al. 2020, Front Neurosci 13:1425, tableau 1 (volumes de l'atlas de Paxinos 2012)", "txt": "8,2 mm3"},
+  {"t": "cote", "avec": "Medial vestibular nucleus", "k": "lat", "min": 0.8, "src": "S p.108", "txt": "en dehors du médial"},
+  {"t": "relie", "avec": ["Vestibulocochlear nerve (VIII)"], "d": 7, "src": "A Gray 1918 (20e éd.), p. 788", "txt": "proche de l'entrée du VIII"},
+  {"t": "dans", "avec": ["Vestibular nuclei"], "min": 0.9, "src": "A Singh et al. 2020, Front Neurosci 13:1425, tableau 1 (volumes de l'atlas de Paxinos 2012)", "txt": "partie des noyaux vestibulaires"}
+ ]},
+ "Medial vestibular nucleus": {"fr": "Noyau vestibulaire médial (de Schwalbe)", "la": "Nucleus vestibularis medialis", "forme": "Le plus grand, triangulaire, sous le plancher.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Diviser la pièce des noyaux vestibulaires, une fois replacée."}, "dans": ["Pons", "Medulla oblongata", "Vestibular nuclei"], "morceaux": 1, "regles": [
+  {"t": "volume", "min": 38, "max": 80, "src": "A Singh et al. 2020, Front Neurosci 13:1425, tableau 1 (volumes de l'atlas de Paxinos 2012)", "txt": "35,9 + 6,2 + 17 = 59 mm3 avec ses parties"},
+  {"t": "cote", "avec": ["Lateral vestibular nucleus", "Inferior vestibular nucleus"], "k": "med", "min": 0.8, "src": "S p.108", "txt": "le plus médial"},
+  {"t": "dans", "avec": ["Vestibular nuclei"], "min": 0.9, "src": "A Singh et al. 2020, Front Neurosci 13:1425, tableau 1 (volumes de l'atlas de Paxinos 2012)", "txt": "partie des noyaux vestibulaires"}
+ ]},
+ "Inferior vestibular nucleus": {"fr": "Noyau vestibulaire inférieur (de Roller)", "la": "Nucleus vestibularis inferior", "forme": "Allongé dans le bulbe, contre le pédoncule inférieur.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Diviser la pièce des noyaux vestibulaires, une fois replacée."}, "dans": ["Pons", "Medulla oblongata", "Vestibular nuclei"], "morceaux": 1, "regles": [
+  {"t": "volume", "min": 28, "max": 55, "src": "A Singh et al. 2020, Front Neurosci 13:1425, tableau 1 (volumes de l'atlas de Paxinos 2012)", "txt": "41,7 mm3"},
+  {"t": "cote", "avec": "Superior vestibular nucleus", "k": "inf", "min": 0.8, "src": "S p.108", "txt": "le plus bas"},
+  {"t": "cote", "avec": "Inferior cerebellar peduncle", "k": "med", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 788", "txt": "en dedans du pédoncule inférieur"},
+  {"t": "dans", "avec": ["Vestibular nuclei"], "min": 0.9, "src": "A Singh et al. 2020, Front Neurosci 13:1425, tableau 1 (volumes de l'atlas de Paxinos 2012)", "txt": "partie des noyaux vestibulaires"}
+ ]},
+ "Anterior cochlear nucleus": {"fr": "Noyau cochléaire antérieur (ventral)", "la": "Nucleus cochlearis anterior", "forme": "Petit amas sur la face antéro-latérale du pédoncule inférieur, à l'entrée du nerf cochléaire.", "dans": ["Pons", "Medulla oblongata", "Inferior cerebellar peduncle"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Posterior cochlear nucleus", "k": "ant", "min": 0.9, "src": "S p.113", "txt": "devant le noyau postérieur"},
+  {"t": "cote", "avec": "Inferior cerebellar peduncle", "k": "ant", "min": 0.8, "src": "S p.113", "txt": "devant le pédoncule inférieur"},
+  {"t": "relie", "avec": ["Vestibulocochlear nerve (VIII)"], "d": 2, "src": "A Gray 1918 (20e éd.), p. 788", "txt": "à l'entrée du nerf"},
+  {"t": "cote", "avec": "Vestibular nuclei", "k": "lat", "min": 0.8, "src": "S p.113", "txt": "en dehors des noyaux vestibulaires"}
+ ]},
+ "Posterior cochlear nucleus": {"fr": "Noyau cochléaire postérieur (dorsal)", "la": "Nucleus cochlearis posterior", "forme": "Petite lame sur la face postérieure du pédoncule inférieur, tubercule acoustique du récessus latéral.", "dans": ["Pons", "Medulla oblongata", "Inferior cerebellar peduncle"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Anterior cochlear nucleus", "k": "post", "min": 0.9, "src": "S p.113", "txt": "derrière le noyau antérieur"},
+  {"t": "cote", "avec": "Inferior cerebellar peduncle", "k": "post", "min": 0.7, "src": "S p.113", "txt": "derrière le pédoncule inférieur"},
+  {"t": "contact", "avec": "Fourth ventricle", "d": 3, "min": 0.05, "src": "A Gray 1918 (20e éd.), p. 800", "txt": "dans le plancher du récessus latéral"},
+  {"t": "cote", "avec": "Vestibular nuclei", "k": "lat", "min": 0.8, "src": "S p.113", "txt": "en dehors des noyaux vestibulaires"}
+ ]},
+ "Locus coeruleus": {"fr": "Locus coeruleus", "la": "Locus caeruleus", "forme": "Colonne fine et pigmentée sous l'angle latéral haut du plancher du 4e ventricule.", "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Tube fin aux cotes bien publiées."}, "dans": ["Pons", "Midbrain", "Periaqueductal gray"], "morceaux": 1, "regles": [
+  {"t": "taille", "axe": "si", "min": 11, "max": 17, "src": "A Fernandes et al. 2012, Surg Radiol Anat 34:879, résumé", "txt": "longueur 12 à 17 mm, moyenne 14,5"},
+  {"t": "taille", "axe": "moyen", "min": 1.5, "max": 3.5, "src": "A Fernandes et al. 2012, Surg Radiol Anat 34:879, résumé", "txt": "largeur 2,5 mm"},
+  {"t": "contact", "avec": "Fourth ventricle", "d": 2, "min": 0.1, "src": "A Fernandes et al. 2012, Surg Radiol Anat 34:879, résumé", "txt": "à 1,1 ± 0,2 mm sous le plancher"},
+  {"t": "cote", "avec": "Fourth ventricle", "k": "ant", "min": 0.8, "src": "S p.104", "txt": "devant le plancher"},
+  {"t": "cote", "avec": "Medial longitudinal fasciculus", "k": "lat", "src": "A Fernandes et al. 2012, Surg Radiol Anat 34:879, résumé", "txt": "centre à 3,2 ± 0,3 mm de la ligne médiane"},
+  {"t": "cote", "avec": "Nucleus of abducens nerve", "k": "sup", "min": 0.9, "src": "A Fernandes et al. 2012, Surg Radiol Anat 34:879, résumé", "txt": "centre à 18,5 ± 1,5 mm au-dessus du sillon bulbo-pontique"},
+  {"t": "cote", "avec": "Motor nucleus of trigeminal nerve", "k": "med", "min": 0.6, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "en dedans du noyau moteur du V"}
+ ]},
+ "Raphe nuclei": {"fr": "Noyaux du raphé", "la": "Nuclei raphes", "forme": "Chapelet de noyaux sur la ligne médiane, du mésencéphale au bulbe.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Lame médiane mince ; dorsal, médian, grand, obscur, pâle."}, "dans": ["Midbrain", "Pons", "Medulla oblongata", "Periaqueductal gray"], "morceaux": [1, 8], "regles": [
+  {"t": "croise", "d": 0.2, "vrai": true, "src": "S p.109", "txt": "sur la ligne médiane"},
+  {"t": "taille", "axe": "si", "min": 45, "max": 75, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "presque toute la hauteur du tronc"},
+  {"t": "cote", "avec": ["Aqueduct of midbrain", "Fourth ventricle"], "k": "ant", "min": 0.8, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "devant l'aqueduc et le 4e ventricule"},
+  {"t": "cote", "avec": ["Medial reticular formation"], "k": "med", "min": 0.8, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "entre les deux formations réticulées médiales"}
+ ]},
+ "Medial reticular formation": {"fr": "Formation réticulée médiale", "la": "Formatio reticularis medialis", "forme": "Zone diffuse au centre de la calotte, de chaque côté du raphé.", "absente": {"interet": 2, "difficulte": 3, "cours": true, "note": "Volume sans limite nette : forme schématique à signaler."}, "dans": ["Midbrain", "Pons", "Medulla oblongata"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Lateral reticular formation", "k": "med", "src": "S p.109", "txt": "en dedans de la latérale"},
+  {"t": "cote", "avec": ["Medial lemniscus"], "k": "post", "min": 0.7, "src": "S p.113", "txt": "derrière le lemnisque médial"},
+  {"t": "cote", "avec": "Fourth ventricle", "k": "ant", "min": 0.8, "src": "S p.113", "txt": "devant le plancher"},
+  {"t": "taille", "axe": "si", "min": 45, "max": 75, "src": "S p.109", "averifier": true, "txt": "du bulbe au mésencéphale"}
+ ]},
+ "Lateral reticular formation": {"fr": "Formation réticulée latérale", "la": "Formatio reticularis lateralis", "forme": "Bande en dehors de la médiale, à cellules petites.", "absente": {"interet": 1, "difficulte": 3, "cours": true, "note": "Avec la médiale ; schématique."}, "dans": ["Midbrain", "Pons", "Medulla oblongata"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Medial reticular formation", "k": "lat", "src": "S p.109", "txt": "en dehors de la médiale"},
+  {"t": "cote", "avec": "Spinal nucleus of trigeminal nerve", "k": "med", "min": 0.7, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "en dedans du noyau spinal du V"},
+  {"t": "relie", "avec": ["Pons", "Medulla oblongata"], "d": 0.5, "src": "S p.109", "txt": "dans le pont et le bulbe"}
+ ]},
+ "Pontine nuclei": {"fr": "Noyaux du pont", "la": "Nuclei pontis", "forme": "Îlots gris dispersés entre les faisceaux pyramidaux et les fibres transversales du pied du pont.", "absente": {"interet": 3, "difficulte": 3, "cours": true, "note": "Îlots entre des fibres : 10 à 20 suffisent pour l'image."}, "dans": ["Pons", "Pyramidal tract (cortex to medulla)", "Middle cerebellar peduncle"], "morceaux": [1, 40], "regles": [
+  {"t": "dans", "avec": ["Pons"], "min": 0.95, "src": "S p.113", "txt": "dans le pied du pont"},
+  {"t": "cote", "avec": ["Medial lemniscus", "Trapezoid body"], "k": "ant", "src": "S p.113", "txt": "devant la calotte"},
+  {"t": "relie", "avec": ["Middle cerebellar peduncle"], "d": 2, "src": "S p.113", "txt": "leurs axones croisent et forment le pédoncule moyen"},
+  {"t": "contact", "avec": "Pyramidal tract (cortex to medulla)", "d": 0.5, "min": 0.05, "src": "S p.113", "txt": "autour des faisceaux pyramidaux dissociés"},
+  {"t": "oeil", "src": "S p.113", "txt": "aspect tacheté, faisceaux pyramidaux « cloutés »"}
+ ]},
+ "Principal olivary nucleus": {"fr": "Noyau olivaire inférieur (principal)", "la": "Nucleus olivaris principalis", "forme": "Ruban gris plissé, en bourse, à hile ouvert en arrière et en dedans.", "absente": {"interet": 3, "difficulte": 3, "cours": true, "note": "Un ruban plissé, comme le denté : la forme la plus reconnaissable du bulbe."}, "dans": ["Medulla oblongata", "Olive"], "morceaux": 1, "regles": [
+  {"t": "volume", "min": 50, "max": 150, "src": "A Wegiel et al. 2014, Acta Neuropathol Commun 2:141, tableau 2", "txt": "107 mm3 corrigé, 59 non corrigé"},
+  {"t": "dans", "avec": ["Olive", "Medulla oblongata"], "min": 0.95, "src": "S p.112", "txt": "sous le relief de l'olive"},
+  {"t": "cote", "avec": "Pyramid of medulla oblongata", "k": "lat", "min": 0.8, "src": "S p.112", "txt": "en dehors de la pyramide"},
+  {"t": "cote", "avec": "Medial lemniscus", "k": "lat", "src": "S p.112", "txt": "en dehors du lemnisque médial"},
+  {"t": "taille", "axe": "si", "min": 9, "max": 18, "src": "A Sengul et al. 2021 (préimpression rs-495493), tableau 1", "txt": "longueur du relief : 14,8 ± 1,3 mm"},
+  {"t": "oeil", "src": "S p.112", "txt": "ruban plissé, hile dorso-médial ; ruban variable d'un côté à l'autre (Baizer 2023)"}
+ ]},
+ "Medial accessory olivary nucleus": {"fr": "Noyau olivaire accessoire médial", "la": "Nucleus olivaris accessorius medialis", "forme": "Lame mince en dedans du hile.", "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "Avec l'olive."}, "dans": ["Medulla oblongata", "Olive"], "morceaux": [1, 3], "regles": [
+  {"t": "entre", "avec": ["Principal olivary nucleus", "Pyramid of medulla oblongata"], "d": 5, "min": 0.6, "src": "A Gray 1918 (20e éd.), p. 779", "txt": "entre l'olive principale et la pyramide"},
+  {"t": "cote", "avec": "Principal olivary nucleus", "k": "med", "min": 0.8, "src": "S p.111", "txt": "en dedans de l'olive principale"}
+ ]},
+ "Dorsal accessory olivary nucleus": {"fr": "Noyau olivaire accessoire postérieur", "la": "Nucleus olivaris accessorius posterior", "forme": "Lame mince derrière l'olive principale.", "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "Avec l'olive."}, "dans": ["Lateral reticular formation", "Medulla oblongata", "Olive"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Principal olivary nucleus", "k": "post", "min": 0.8, "src": "S p.111", "txt": "derrière l'olive principale"},
+  {"t": "cote", "avec": "Nucleus ambiguus", "k": "ant", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 778-779", "txt": "devant le noyau ambigu"}
+ ]},
+ "Superior olivary nucleus": {"fr": "Olive supérieure (complexe olivaire supérieur)", "la": "Nucleus olivaris superior", "forme": "Petit amas dans le bas de la calotte du pont, contre le corps trapézoïde.", "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "Ovoïde."}, "dans": ["Pons", "Trapezoid body"], "morceaux": 1, "regles": [
+  {"t": "volume", "min": 4, "max": 22, "src": "A García-Gomar et al. 2019, Front Neurosci 13:764, tableau 1", "txt": "environ 6 mm3 en histologie, 16 à 20 in vivo"},
+  {"t": "cote", "avec": "Motor nucleus of facial nerve", "k": "ant", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 786", "txt": "devant le noyau du VII"},
+  {"t": "cote", "avec": "Trapezoid body", "k": "post", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 786", "txt": "derrière la partie latérale du corps trapézoïde"},
+  {"t": "cote", "avec": "Medial lemniscus", "k": "lat", "min": 0.8, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "en dehors du lemnisque médial"},
+  {"t": "dans", "avec": ["Pons"], "min": 0.95, "src": "S p.113", "txt": "dans le pont"}
+ ]},
+ "Trapezoid body": {"morceaux": [1, 6], "fr": "Corps trapézoïde", "la": "Corpus trapezoideum", "forme": "Bande transversale de fibres auditives croisées, entre le pied et la calotte du bas du pont.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Bande courbe."}, "dans": ["Pons", "Medial lemniscus"], "regles": [
+  {"t": "croise", "vrai": true, "src": "S p.113", "txt": "décussation auditive"},
+  {"t": "cote", "avec": "Pontine nuclei", "k": "post", "min": 0.8, "src": "S p.113", "txt": "derrière le pied du pont"},
+  {"t": "cote", "avec": "Medial longitudinal fasciculus", "k": "ant", "src": "S p.113", "txt": "devant la calotte"},
+  {"t": "relie", "avec": ["Anterior cochlear nucleus", "Lateral lemniscus"], "d": 3, "src": "S p.113", "txt": "du noyau cochléaire antérieur au lemnisque latéral opposé"},
+  {"t": "contact", "avec": "Medial lemniscus", "d": 1, "min": 0.02, "src": "S p.113", "txt": "le lemnisque médial est juste derrière lui"}
+ ]},
+ "Gracile nucleus": {"fr": "Noyau gracile (tubercule gracile)", "la": "Nucleus gracilis", "forme": "Colonne sous le tubercule gracile, de part et d'autre de l'obex.", "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Colonne et relief du tubercule."}, "dans": ["Medulla oblongata", "Gracile fasciculus"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Cuneate nucleus", "k": "med", "src": "S p.105", "txt": "en dedans du noyau cunéiforme"},
+  {"t": "cote", "avec": "Central canal'", "k": "post", "min": 0.8, "src": "S p.111", "txt": "derrière le canal central"},
+  {"t": "relie", "avec": ["Gracile fasciculus"], "d": 2, "src": "S p.111", "txt": "le faisceau gracile s'y termine"},
+  {"t": "dans", "avec": ["Medulla oblongata"], "min": 0.9, "src": "S p.111", "txt": "dans le bulbe"},
+  {"t": "taille", "axe": "si", "min": 8, "max": 20, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "moitié basse du bulbe"}
+ ]},
+ "Cuneate nucleus": {"fr": "Noyau cunéiforme (tubercule cunéiforme)", "la": "Nucleus cuneatus", "forme": "Colonne en dehors du gracile, un peu plus haute.", "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Colonne et relief."}, "dans": ["Medulla oblongata", "Cuneate fasciculus"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Gracile nucleus", "k": "lat", "src": "S p.105", "txt": "en dehors du noyau gracile"},
+  {"t": "cote", "avec": "Spinal nucleus of trigeminal nerve", "k": "med", "min": 0.7, "src": "S p.111", "txt": "en dedans du noyau spinal du V"},
+  {"t": "relie", "avec": ["Cuneate fasciculus"], "d": 2, "src": "S p.111", "txt": "le faisceau cunéiforme s'y termine"},
+  {"t": "dans", "avec": ["Medulla oblongata"], "min": 0.9, "src": "S p.111", "txt": "dans le bulbe"}
+ ]},
+ "Accessory cuneate nucleus": {"fr": "Noyau cunéiforme accessoire (de Monakow)", "la": "Nucleus cuneatus accessorius", "forme": "Petit amas en dehors du cunéiforme.", "absente": {"interet": 1, "difficulte": 1, "cours": true, "note": "Ovoïde."}, "dans": ["Medulla oblongata"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Cuneate nucleus", "k": "lat", "src": "S p.105", "txt": "en dehors du noyau cunéiforme"},
+  {"t": "cote", "avec": "Spinal nucleus of trigeminal nerve", "k": "post", "min": 0.7, "src": "S p.111", "txt": "derrière le noyau spinal du V"},
+  {"t": "relie", "avec": ["Inferior cerebellar peduncle"], "d": 3, "src": "S p.112", "txt": "envoie ses fibres au cervelet par le pédoncule inférieur"}
+ ]},
+ "Area postrema": {"fr": "Area postrema", "la": "Area postrema", "forme": "Petite languette grise au bord inférieur du 4e ventricule, près de l'obex.", "absente": {"interet": 2, "difficulte": 1, "cours": false, "note": "Zone du vomissement ; très petite."}, "dans": ["Medulla oblongata"], "morceaux": 1, "regles": [
+  {"t": "contact", "avec": "Fourth ventricle", "d": 1, "min": 0.2, "src": "A Gray 1918 (20e éd.), p. 800", "txt": "à la surface du ventricule"},
+  {"t": "cote", "avec": "Posterior nucleus of vagus nerve", "k": "post", "min": 0.7, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "derrière le noyau dorsal du X"},
+  {"t": "contact", "avec": "Gracile nucleus", "d": 3, "src": "A Gray 1918 (20e éd.), p. 800", "txt": "entre le funiculus separans et le tubercule gracile"},
+  {"t": "dans", "avec": ["Medulla oblongata"], "min": 0.7, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "dans le bulbe"}
+ ]},
+ "Superior cerebellar peduncle": {"fr": "Pédoncule cérébelleux supérieur", "la": "Pedunculus cerebellaris superior", "forme": "Cordon aplati du hile du denté au mésencéphale, bord latéral de la moitié haute du 4e ventricule ; croise sous l'aqueduc.", "dans": ["Pons", "Midbrain", "Dentate nucleus", "groupe:Cerebellum"], "morceaux": 1, "conflits": [{"sujet": "retour du néocervelet", "dits": ["S p.125 : vers le noyau rouge « par le PCM »", "S p.117 et A Gray 1918 (20e éd.), p. 792-793 : par le pédoncule supérieur"], "retenu": "pédoncule supérieur"}], "regles": [
+  {"t": "relie", "avec": ["Dentate nucleus", "Midbrain"], "d": 2, "src": "S p.117", "txt": "du noyau denté au mésencéphale"},
+  {"t": "cote", "avec": "Middle cerebellar peduncle", "k": "med", "min": 0.9, "src": "S p.105", "txt": "en dedans du pédoncule moyen"},
+  {"t": "cote", "avec": "Fourth ventricle", "k": "lat", "min": 0.8, "src": "S p.126", "txt": "bord latéral du 4e ventricule"},
+  {"t": "relie", "avec": ["Decussation of superior cerebellar peduncles"], "d": 1.5, "src": "S p.115", "txt": "croise la ligne médiane au niveau des colliculi inférieurs"},
+  {"t": "oeil", "src": "S p.120", "txt": "descend en arrière et en dehors, s'écarte de la ligne médiane"}
+ ]},
+ "Middle cerebellar peduncle": {"fr": "Pédoncule cérébelleux moyen", "la": "Pedunculus cerebellaris medius", "forme": "Le plus gros des trois, bras massif et arrondi du pont vers l'hémisphère, en arrière et en dehors.", "dans": ["Pons", "groupe:Cerebellum"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": ["Pons", "White matter of cerebellum"], "d": 1, "src": "S p.102", "txt": "du pont à la substance blanche du cervelet"},
+  {"t": "cote", "avec": ["Superior cerebellar peduncle", "Inferior cerebellar peduncle"], "k": "lat", "src": "S p.105", "txt": "le plus latéral des trois"},
+  {"t": "rapport", "avec": ["Superior cerebellar peduncle"], "min": 1.8, "max": 10, "src": "A Gray 1918 (20e éd.), p. 792", "txt": "le plus gros des trois"},
+  {"t": "cote", "avec": "Trigeminal nerve (V)", "k": "post", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 785", "txt": "commence derrière la sortie du V"},
+  {"t": "oeil", "src": "S p.102", "txt": "continue sans marche la surface du pont"}
+ ]},
+ "Inferior cerebellar peduncle": {"fr": "Pédoncule cérébelleux inférieur (corps restiforme)", "la": "Pedunculus cerebellaris inferior", "forme": "Cordon qui monte du bulbe, diverge en dehors puis tourne en arrière entre les deux autres.", "dans": ["Medulla oblongata", "Pons", "groupe:Cerebellum", "Anterior cochlear nucleus", "Posterior cochlear nucleus"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": ["Medulla oblongata", "White matter of cerebellum"], "d": 1, "src": "S p.105", "txt": "du bulbe au cervelet"},
+  {"t": "cote", "avec": "Olive", "k": "post", "src": "S p.119", "txt": "derrière l'olive"},
+  {"t": "entre", "avec": ["Superior cerebellar peduncle", "Middle cerebellar peduncle"], "d": 10, "min": 0.6, "ou": {"axe": "si", "soi": [0.75, 1]}, "src": "A Gray 1918 (20e éd.), p. 793", "txt": "passe entre le supérieur et le moyen en entrant dans le cervelet"},
+  {"t": "cote", "avec": "Fourth ventricle", "k": "lat", "min": 0.7, "src": "S p.105", "txt": "bord latéral de la moitié basse du 4e ventricule"},
+  {"t": "cote", "avec": "Vestibular nuclei", "k": "lat", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 788", "txt": "en dehors des noyaux vestibulaires"}
+ ]},
+ "Decussation of superior cerebellar peduncles": {"morceaux": [1, 12], "fr": "Décussation des pédoncules cérébelleux supérieurs (de Wernekink)", "la": "Decussatio pedunculorum cerebellarium superiorum", "forme": "Croisement en X dans la calotte, à hauteur des colliculi inférieurs.", "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Prolonger le pédoncule existant."}, "dans": ["Medial reticular formation", "Lateral reticular formation", "Midbrain", "Pons", "Superior cerebellar peduncle"], "regles": [
+  {"t": "croise", "vrai": true, "src": "S p.115", "txt": "croise la ligne médiane"},
+  {"t": "relie", "avec": ["Superior cerebellar peduncle"], "d": 0.5, "src": "S p.115", "txt": "réunit les deux pédoncules"},
+  {"t": "cote", "avec": "Aqueduct of midbrain", "k": "ant", "src": "A Gray 1918 (20e éd.), p. 793", "txt": "devant l'aqueduc"},
+  {"t": "cote", "avec": "Medial longitudinal fasciculus", "k": "ant", "min": 0.8, "src": "S p.115", "txt": "devant le faisceau longitudinal médial"},
+  {"t": "dans", "avec": ["Midbrain"], "min": 0.8, "src": "S p.115", "txt": "dans la calotte du mésencéphale"}
+ ]},
+ "Decussation of pyramids": {"morceaux": [1, 10], "fr": "Décussation des pyramides", "la": "Decussatio pyramidum", "forme": "Faisceaux entrecroisés au bas du bulbe, qui effacent la fissure médiane antérieure.", "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Une dizaine de faisceaux croisés."}, "dans": ["Medulla oblongata", "White matter of spinal cord", "Pyramid of medulla oblongata"], "regles": [
+  {"t": "croise", "vrai": true, "src": "S p.109", "txt": "croise la ligne médiane"},
+  {"t": "relie", "avec": ["Pyramid of medulla oblongata", "Lateral corticospinal tract"], "d": 3, "src": "S p.109", "txt": "de la pyramide au faisceau corticospinal latéral opposé"},
+  {"t": "cote", "avec": "Olive", "k": "inf", "src": "S p.102", "txt": "sous l'olive"},
+  {"t": "cote", "avec": "Decussation of medial lemniscus", "k": "inf", "min": 0.8, "src": "A Gray 1918 (20e éd.), p. 775", "txt": "au-dessous de la décussation sensitive"},
+  {"t": "oeil", "src": "A Gray 1918 (20e éd.), p. 768", "txt": "les deux tiers des fibres ou plus croisent, en faisceaux successifs"}
+ ]},
+ "Medial lemniscus": {"fr": "Lemnisque médial (ruban de Reil médian)", "la": "Lemniscus medialis", "forme": "Ruban : dressé contre la ligne médiane au bulbe, couché en travers dans le pont, postéro-latéral dans le mésencéphale.", "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Ruban balayé dont le plan tourne : la voie la plus demandée."}, "dans": ["Midbrain", "Pons", "Medulla oblongata", "Trapezoid body", "Thalamus"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": ["Decussation of medial lemniscus", "Thalamus"], "d": 2, "src": "S p.111-117", "txt": "de la décussation sensitive au thalamus (noyau ventral postéro-latéral)"},
+  {"t": "cote", "avec": "Pyramid of medulla oblongata", "k": "post", "src": "S p.111", "txt": "derrière la pyramide"},
+  {"t": "cote", "avec": "Principal olivary nucleus", "k": "med", "src": "A Gray 1918 (20e éd.), p. 775-779", "txt": "entre les deux olives"},
+  {"t": "cote", "avec": "Trapezoid body", "k": "post", "min": 0.7, "src": "S p.113", "txt": "derrière le corps trapézoïde"},
+  {"t": "cote", "avec": "Red nucleus", "k": "lat", "min": 0.8, "src": "A Gray 1918 (20e éd.), p. 803", "txt": "en dehors du noyau rouge au mésencéphale"},
+  {"t": "cote", "avec": "Substantia nigra", "k": "post", "min": 0.8, "src": "S p.116", "txt": "derrière la substance noire"},
+  {"t": "oeil", "src": "S p.112-116", "txt": "plan sagittal au bulbe, frontal dans le pont, oblique en haut ; continu, sans rupture"}
+ ]},
+ "Decussation of medial lemniscus": {"morceaux": [1, 12], "fr": "Décussation du lemnisque médial (sensitive)", "la": "Decussatio lemnisci medialis", "forme": "Fibres arquées internes, en arc devant le canal central.", "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Une dizaine d'arcs."}, "dans": ["Medial reticular formation", "Lateral reticular formation", "Medulla oblongata"], "regles": [
+  {"t": "croise", "vrai": true, "src": "S p.111", "txt": "croise la ligne médiane"},
+  {"t": "relie", "avec": ["Gracile nucleus", "Cuneate nucleus", "Medial lemniscus"], "d": 1.5, "src": "S p.111", "txt": "des noyaux gracile et cunéiforme au lemnisque opposé"},
+  {"t": "cote", "avec": "Central canal'", "k": "ant", "min": 0.7, "src": "S p.111", "txt": "passe devant le canal central"},
+  {"t": "cote", "avec": "Decussation of pyramids", "k": "sup", "min": 0.8, "src": "A Gray 1918 (20e éd.), p. 775", "txt": "au-dessus de la décussation motrice"}
+ ]},
+ "Lateral lemniscus": {"fr": "Lemnisque latéral (ruban de Reil latéral)", "la": "Lemniscus lateralis", "forme": "Bande verticale sur le bord latéral de la calotte du pont, sous le triangle de Reil.", "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Bande courte."}, "dans": ["Pons", "Midbrain", "Inferior colliculus"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": ["Superior olivary nucleus", "Inferior colliculus"], "d": 2, "src": "S p.115", "txt": "de l'olive supérieure au colliculus inférieur"},
+  {"t": "cote", "avec": "Medial lemniscus", "k": "lat", "src": "S p.114", "txt": "en dehors du lemnisque médial"},
+  {"t": "cote", "avec": "Superior cerebellar peduncle", "k": "ant", "min": 0.6, "src": "S p.114", "txt": "en avant et en dehors du pédoncule cérébelleux supérieur"},
+  {"t": "taille", "axe": "si", "min": 12, "max": 30, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "hauteur de la calotte du pont"}
+ ]},
+ "Spinal lemniscus": {"fr": "Lemnisque spinal (faisceau néospinothalamique)", "la": "Lemniscus spinalis", "forme": "Petit faisceau latéral, de la moelle au thalamus.", "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Tube continu ; se fond avec le lemnisque médial en haut (S p.114)."}, "dans": ["Midbrain", "Pons", "Medulla oblongata", "Thalamus", "Medial lemniscus"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": ["Lateral spinothalamic tract", "Thalamus"], "d": 3, "src": "S p.110-117", "txt": "de la moelle au thalamus"},
+  {"t": "cote", "avec": "Principal olivary nucleus", "k": "post", "min": 0.8, "ou": {"axe": "si", "niv": "Olive"}, "src": "S p.112", "txt": "derrière l'olive"},
+  {"t": "cote", "avec": "Medial lemniscus", "k": "lat", "min": 0.9, "src": "S p.112-113", "txt": "en dehors du lemnisque médial"},
+  {"t": "croise", "vrai": false, "src": "S p.110", "txt": "a déjà croisé dans la moelle"}
+ ]},
+ "Trigeminal lemniscus": {"fr": "Lemnisque trigéminal (quinto-thalamique)", "la": "Lemniscus trigeminalis", "forme": "Petit faisceau accolé au lemnisque médial, du pont au thalamus.", "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "Avec le lemnisque médial."}, "dans": ["@Midbrain", "@Pons", "@Medulla oblongata", "Medial reticular formation", "Lateral reticular formation", "@Medial reticular formation", "@Lateral reticular formation", "@Trigeminal lemniscus", "Midbrain", "Pons", "Medulla oblongata", "@Thalamus", "@Medial lemniscus"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": ["Principal sensory nucleus of trigeminal nerve", "@Thalamus"], "d": 4, "src": "S p.115", "txt": "du noyau principal au thalamus (noyau ventral postéro-médial)"},
+  {"t": "contact", "avec": "@Medial lemniscus", "d": 1.5, "min": 0.2, "src": "S p.115", "txt": "accolé au lemnisque médial"},
+  {"t": "croise", "vrai": true, "src": "A Nieuwenhuys et al., The Human Central Nervous System, 4e éd.", "averifier": true, "txt": "la plupart des fibres croisent"}
+ ]},
+ "Medial longitudinal fasciculus": {"fr": "Faisceau longitudinal médial (postérieur, FLP)", "la": "Fasciculus longitudinalis medialis", "forme": "Cordon fin, pair, contre la ligne médiane, juste devant la substance grise centrale, sur toute la hauteur du tronc.", "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "Tube continu ; ophtalmoplégie internucléaire."}, "dans": ["Midbrain", "Pons", "Medulla oblongata", "White matter of spinal cord"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": ["Midbrain", "Pons", "Medulla oblongata"], "d": 0.5, "src": "S p.117", "txt": "sur toute la hauteur du tronc"},
+  {"t": "cote", "avec": ["Nucleus of oculomotor nerve", "Nucleus of trochlear nerve"], "k": "ant", "src": "S p.115", "txt": "devant les noyaux du III et du IV"},
+  {"t": "cote", "avec": ["Fourth ventricle", "Aqueduct of midbrain"], "k": "ant", "src": "S p.117", "txt": "devant l'aqueduc et le plancher"},
+  {"t": "cote", "avec": "Medial lemniscus", "k": "post", "src": "S p.112", "txt": "derrière le lemnisque médial"},
+  {"t": "cote", "avec": "Nucleus of abducens nerve", "k": "med", "min": 0.8, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "en dedans du noyau du VI"},
+  {"t": "taille", "axe": "si", "min": 55, "max": 85, "src": "A hauteur du tronc, d'après les dimensions de Sengul et de Gray", "averifier": true, "txt": "du mésencéphale au bas du bulbe"}
+ ]},
+ "Dorsal longitudinal fasciculus": {"fr": "Faisceau longitudinal dorsal (de Schütz, FLD)", "la": "Fasciculus longitudinalis posterior", "forme": "Fin faisceau sous l'épendyme, de l'hypothalamus aux noyaux végétatifs.", "absente": {"interet": 1, "difficulte": 1, "cours": true, "note": "Tube fin."}, "dans": ["Midbrain", "Pons", "Medulla oblongata", "Periaqueductal gray", "Hypothalamus"], "morceaux": 1, "conflits": [{"sujet": "position", "dits": ["S p.112 : décrit devant, le long des noyaux viscéraux", "A Olszewski et Baxter (à relire) : dorsal, périventriculaire"], "retenu": "le long des noyaux viscéraux, périventriculaire"}], "regles": [
+  {"t": "relie", "avec": ["Hypothalamus", "Posterior nucleus of vagus nerve"], "d": 4, "src": "S p.112-117", "txt": "de l'hypothalamus au noyau dorsal du X"},
+  {"t": "cote", "avec": "Medial longitudinal fasciculus", "k": "post", "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "derrière le faisceau longitudinal médial"},
+  {"t": "contact", "avec": ["Aqueduct of midbrain", "Fourth ventricle"], "d": 2.5, "min": 0.1, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "contre l'aqueduc et le plancher"}
+ ]},
+ "Central tegmental tract": {"fr": "Faisceau central de la calotte", "la": "Tractus tegmentalis centralis", "forme": "Faisceau ovale au centre de la calotte, du noyau rouge à l'olive.", "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "Triangle de Guillain et Mollaret."}, "dans": ["Midbrain", "Pons", "Medulla oblongata", "Medial reticular formation", "Olive"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": ["Red nucleus", "Principal olivary nucleus"], "d": 2, "src": "S p.117", "txt": "du noyau rouge à l'olive bulbaire"},
+  {"t": "cote", "avec": "Medial lemniscus", "k": "post", "min": 0.8, "ou": {"axe": "si", "niv": "Pons"}, "src": "S p.113", "txt": "derrière le lemnisque médial"},
+  {"t": "cote", "avec": "Medial longitudinal fasciculus", "k": "lat", "min": 0.9, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "en dehors du faisceau longitudinal médial"},
+  {"t": "croise", "vrai": false, "src": "A Nieuwenhuys et al., The Human Central Nervous System, 4e éd.", "averifier": true, "txt": "ne croise pas"}
+ ]},
+ "Tectospinal tract of brainstem": {"fr": "Tractus tectospinal (partie du tronc)", "la": "Tractus tectospinalis", "forme": "Fin faisceau croisé, devant le faisceau longitudinal médial.", "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "Tube avec croisement."}, "dans": ["@Midbrain", "@Pons", "@Medulla oblongata", "Medial reticular formation", "Lateral reticular formation", "@Medial reticular formation", "@Lateral reticular formation", "@Tectospinal tract of brainstem", "Midbrain", "Pons", "Medulla oblongata", "White matter of spinal cord", "Superior colliculus", "Periaqueductal gray"], "morceaux": 1, "conflits": [{"sujet": "origine", "dits": ["S p.115 : au niveau du colliculus inférieur", "S p.116 et A Gray 1918 (20e éd.), p. 803 : colliculus supérieur"], "retenu": "colliculus supérieur surtout"}], "regles": [
+  {"t": "relie", "avec": ["Superior colliculus", "Tectospinal tract"], "d": 3, "src": "S p.116", "txt": "du colliculus supérieur à la moelle"},
+  {"t": "croise", "vrai": true, "src": "S p.116", "txt": "croise dans la calotte (Meynert)"},
+  {"t": "cote", "avec": "Medial longitudinal fasciculus", "k": "ant", "min": 0.8, "src": "A Gray 1918 (20e éd.), p. 803", "txt": "devant le faisceau longitudinal médial"},
+  {"t": "cote", "avec": "Medial lemniscus", "k": "post", "min": 0.8, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "derrière le lemnisque médial"}
+ ]},
+ "Rubrospinal tract of brainstem": {"fr": "Tractus rubrospinal (partie du tronc)", "la": "Tractus rubrospinalis", "forme": "Fin faisceau qui croise dès sa sortie du noyau rouge, puis descend en dehors.", "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "Tube fin ; rudimentaire chez l'homme."}, "dans": ["@Midbrain", "@Pons", "@Medulla oblongata", "Medial reticular formation", "Lateral reticular formation", "@Medial reticular formation", "@Lateral reticular formation", "@Rubrospinal tract of brainstem", "Midbrain", "Pons", "Medulla oblongata", "White matter of spinal cord"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": ["Red nucleus", "Rubrospinal tract"], "d": 3, "src": "S p.117", "txt": "du noyau rouge à la moelle"},
+  {"t": "croise", "vrai": true, "src": "S p.117", "txt": "croise dans la calotte (Forel)"},
+  {"t": "cote", "avec": "@Medial lemniscus", "k": "lat", "min": 0.7, "ou": {"axe": "si", "niv": "Medulla oblongata"}, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "en dehors du lemnisque médial au bulbe"},
+  {"t": "contact", "avec": "@Spinal lemniscus", "d": 3, "src": "A Olszewski et Baxter, Cytoarchitecture of the Human Brain Stem", "averifier": true, "txt": "voisin du lemnisque spinal au bulbe"}
+ ]},
+ "Anterior spinocerebellar tract of brainstem": {"fr": "Tractus spinocérébelleux antérieur (partie du tronc)", "la": "Tractus spinocerebellaris anterior", "forme": "Monte sur le bord latéral jusqu'au haut du pont, puis revient en arrière par le pédoncule supérieur.", "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "Tube avec boucle."}, "dans": ["Midbrain", "Pons", "Medulla oblongata", "Superior cerebellar peduncle", "Inferior cerebellar peduncle"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": ["Anterior spinocerebellar tract", "Superior cerebellar peduncle"], "d": 2, "src": "S p.114", "txt": "de la moelle au pédoncule cérébelleux supérieur"},
+  {"t": "cote", "avec": "Principal olivary nucleus", "k": "post", "min": 0.7, "ou": {"axe": "si", "niv": "Olive"}, "src": "A Gray 1918 (20e éd.), p. 767-769", "txt": "derrière l'olive"},
+  {"t": "cote", "avec": "Medial lemniscus", "k": "lat", "src": "S p.112", "txt": "en dehors du lemnisque médial"},
+  {"t": "oeil", "src": "S p.114", "txt": "passe devant la sortie des IX et X, monte plus haut que le V avant de tourner"}
+ ]},
+ "Facial colliculus": {"fr": "Colliculus facial", "la": "Colliculus facialis", "forme": "Bosse ronde près de la ligne médiane, dans la moitié haute du plancher.", "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "Relief du plancher : à modeler dans la surface du V4, ou étiquette."}, "dans": ["Pons", "Medulla oblongata", "Fourth ventricle"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Nucleus of abducens nerve", "k": "post", "min": 0.8, "src": "S p.105", "txt": "derrière le noyau du VI"},
+  {"t": "contact", "avec": "Fourth ventricle", "d": 0.5, "min": 0.2, "src": "S p.105", "txt": "sur le plancher"},
+  {"t": "cote", "avec": "Hypoglossal trigone", "k": "sup", "src": "S p.105", "txt": "au-dessus du trigone du XII"}
+ ]},
+ "Hypoglossal trigone": {"fr": "Trigone du nerf hypoglosse (aile blanche interne)", "la": "Trigonum nervi hypoglossi", "forme": "Triangle à pointe inférieure contre la ligne médiane.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Relief du plancher : à modeler dans la surface du V4, ou étiquette."}, "dans": ["Pons", "Medulla oblongata", "Fourth ventricle"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Nucleus of hypoglossal nerve", "k": "post", "min": 0.8, "src": "S p.105", "txt": "derrière le noyau du XII"},
+  {"t": "cote", "avec": "Vagal trigone", "k": "med", "src": "S p.105", "txt": "en dedans du trigone du X"},
+  {"t": "contact", "avec": "Fourth ventricle", "d": 0.5, "min": 0.2, "src": "S p.105", "txt": "sur le plancher"}
+ ]},
+ "Vagal trigone": {"fr": "Trigone du nerf vague (aile grise)", "la": "Trigonum nervi vagi", "forme": "Petit triangle gris et déprimé.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Relief du plancher : à modeler dans la surface du V4, ou étiquette."}, "dans": ["Pons", "Medulla oblongata", "Fourth ventricle"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Hypoglossal trigone", "k": "lat", "src": "S p.105", "txt": "en dehors du trigone du XII"},
+  {"t": "cote", "avec": "Posterior nucleus of vagus nerve", "k": "post", "min": 0.8, "src": "S p.105", "txt": "derrière le noyau dorsal du X"},
+  {"t": "cote", "avec": "Vestibular area", "k": "med", "src": "S p.105", "txt": "en dedans de l'aile blanche externe"}
+ ]},
+ "Vestibular area": {"fr": "Aire vestibulaire (aile blanche externe)", "la": "Area vestibularis", "forme": "Plage bombée à l'angle latéral du plancher.", "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "Relief du plancher : à modeler dans la surface du V4, ou étiquette."}, "dans": ["Pons", "Medulla oblongata", "Fourth ventricle"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Vagal trigone", "k": "lat", "src": "S p.105", "txt": "en dehors de l'aile grise"},
+  {"t": "cote", "avec": "Vestibular nuclei", "k": "post", "min": 0.7, "src": "S p.105", "txt": "derrière les noyaux vestibulaires"}
+ ]},
+ "Medullary striae of fourth ventricle": {"fr": "Stries médullaires (acoustiques)", "la": "Striae medullares ventriculi quarti", "forme": "Fins cordons blancs transversaux, à la jonction du pont et du bulbe.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Relief du plancher : à modeler dans la surface du V4, ou étiquette."}, "dans": ["Pons", "Medulla oblongata", "Fourth ventricle"], "morceaux": [1, 4], "regles": [
+  {"t": "contact", "avec": "Fourth ventricle", "d": 0.5, "min": 0.2, "src": "S p.105", "txt": "sur le plancher"},
+  {"t": "cote", "avec": "Facial colliculus", "k": "inf", "src": "S p.105", "txt": "sous le colliculus facial"},
+  {"t": "cote", "avec": "Hypoglossal trigone", "k": "sup", "min": 0.8, "src": "S p.105", "txt": "au-dessus du trigone du XII"},
+  {"t": "relie", "avec": ["Inferior cerebellar peduncle"], "d": 1.5, "src": "S p.105", "txt": "contournent le pédoncule inférieur"}
+ ]},
+ "Sulcus limitans": {"fr": "Sillon limitant", "la": "Sulcus limitans", "forme": "Sillon vertical entre les reliefs moteurs et sensitifs.", "absente": {"interet": 2, "difficulte": 2, "cours": false, "note": "Relief du plancher : à modeler dans la surface du V4, ou étiquette."}, "dans": ["Pons", "Medulla oblongata", "Fourth ventricle"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": ["Facial colliculus", "Hypoglossal trigone"], "k": "lat", "src": "A Gray 1918 (20e éd.), p. 799", "txt": "en dehors de l'éminence médiale"},
+  {"t": "cote", "avec": "Vestibular area", "k": "med", "src": "A Gray 1918 (20e éd.), p. 799-800", "txt": "en dedans de l'aire vestibulaire"}
+ ]},
+ "Obex": {"fr": "Obex", "la": "Obex", "forme": "Petite lame à la pointe inférieure du 4e ventricule.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Repère : étiquette."}, "dans": ["Pons", "Medulla oblongata", "Fourth ventricle"], "morceaux": 1, "regles": [
+  {"t": "contact", "avec": "Central canal'", "d": 2, "src": "S p.126", "txt": "là où s'ouvre le canal central"},
+  {"t": "cote", "avec": "Fourth ventricle", "k": "inf", "min": 0.7, "src": "S p.126", "txt": "à l'angle inférieur"},
+  {"t": "croise", "vrai": true, "src": "S p.105", "txt": "médian"}
+ ]},
+ "Basilar sulcus": {"fr": "Sillon basilaire", "la": "Sulcus basilaris", "forme": "Gouttière médiane de la face antérieure du pont.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Relief à creuser dans le pont."}, "dans": ["Pons", "Medulla oblongata", "Fourth ventricle"], "morceaux": 1, "regles": [
+  {"t": "contact", "avec": "Basilar artery", "d": 3, "min": 0.05, "src": "S p.102", "txt": "contient l'artère basilaire"},
+  {"t": "contact", "avec": "Pons", "d": 0.5, "min": 0.2, "src": "S p.102", "txt": "sur la face antérieure du pont"},
+  {"t": "croise", "vrai": true, "src": "S p.102", "txt": "médian"}
+ ]},
+ "Anterior median fissure of medulla oblongata": {"fr": "Fissure médiane antérieure du bulbe", "la": "Fissura mediana anterior", "forme": "Fente entre les pyramides, finie en haut par le foramen caecum.", "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "Relief à creuser."}, "dans": ["Pons", "Medulla oblongata", "Fourth ventricle"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Pyramid of medulla oblongata", "k": "med", "src": "S p.102", "txt": "entre les deux pyramides"},
+  {"t": "croise", "vrai": true, "src": "S p.102", "txt": "médiane"},
+  {"t": "oeil", "src": "S p.102", "txt": "interrompue par la décussation des pyramides"}
+ ]},
+ "Trigeminal tubercle": {"fr": "Tubercule cendré (trigéminal)", "la": "Tuberculum trigeminale (cinereum)", "forme": "Léger relief sous et derrière l'olive.", "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "Relief : étiquette."}, "dans": ["Pons", "Medulla oblongata", "Fourth ventricle"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Olive", "k": "post", "min": 0.7, "src": "S p.111", "txt": "derrière et sous l'olive"},
+  {"t": "cote", "avec": "Spinal nucleus of trigeminal nerve", "k": "lat", "min": 0.7, "src": "S p.111", "txt": "soulevé par le noyau spinal du V"}
+ ]},
+ "Oculomotor nerve (III)": {"fr": "Nerf oculomoteur (III)", "la": "Nervus oculomotorius", "forme": "Origine apparente seulement ; le trajet est dans outils/nerfs/regles.", "dans": ["Midbrain", "Pons", "Medulla oblongata", "Spinal dura"], "morceaux": [1, 60], "regles": [
+  {"t": "contact", "avec": "Midbrain", "d": 1.5, "src": "S p.101", "txt": "sort du mésencéphale"},
+  {"t": "contact", "avec": "Interpeduncular fossa", "d": 3, "src": "S p.101", "txt": "dans la fosse interpédonculaire, en dedans du pied"}
+ ]},
+ "Trochlear nerve (IV)": {"fr": "Nerf trochléaire (IV)", "la": "Nervus trochlearis", "forme": "Origine apparente seulement ; le trajet est dans outils/nerfs/regles.", "dans": ["Midbrain", "Pons", "Medulla oblongata", "Spinal dura"], "morceaux": [1, 60], "regles": [
+  {"t": "contact", "avec": "Inferior colliculus", "d": 3, "src": "S p.101", "txt": "seul nerf qui sort en arrière, sous le colliculus inférieur"},
+  {"t": "oeil", "src": "S p.121", "txt": "de chaque côté du frein du voile médullaire supérieur"}
+ ]},
+ "Trigeminal nerve (V)": {"fr": "Nerf trijumeau (V)", "la": "Nervus trigeminus", "forme": "Origine apparente seulement ; le trajet est dans outils/nerfs/regles.", "dans": ["Midbrain", "Pons", "Medulla oblongata", "Spinal dura"], "morceaux": [1, 60], "regles": [
+  {"t": "contact", "avec": "Pons", "d": 1, "src": "S p.102", "txt": "sort de la fosse trigéminale, face latérale du pont"},
+  {"t": "contact", "avec": "Middle cerebellar peduncle", "d": 4, "src": "A Gray 1918 (20e éd.), p. 785", "txt": "à la limite du pont et du pédoncule moyen"}
+ ]},
+ "Abducens nerve (VI)": {"fr": "Nerf abducens (VI)", "la": "Nervus abducens", "forme": "Origine apparente seulement ; le trajet est dans outils/nerfs/regles.", "dans": ["Midbrain", "Pons", "Medulla oblongata", "Spinal dura"], "morceaux": [1, 60], "regles": [
+  {"t": "contact", "avec": "Pyramid of medulla oblongata", "d": 2.5, "src": "S p.101", "txt": "à l'extrémité supérieure de la pyramide"},
+  {"t": "contact", "avec": "Pons", "d": 1.5, "src": "S p.113", "txt": "dans le sillon bulbo-pontique"}
+ ]},
+ "Facial nerve (VII)": {"fr": "Nerf facial (VII)", "la": "Nervus facialis", "forme": "Origine apparente seulement ; le trajet est dans outils/nerfs/regles.", "dans": ["Midbrain", "Pons", "Medulla oblongata", "Spinal dura"], "morceaux": [1, 60], "regles": [
+  {"t": "contact", "avec": "Olive", "d": 6, "src": "S p.101", "txt": "dans la fossette supra-olivaire"},
+  {"t": "contact", "avec": "Pons", "d": 1.5, "src": "S p.101", "txt": "sous le bord inférieur du pont"}
+ ]},
+ "Vestibulocochlear nerve (VIII)": {"fr": "Nerf vestibulocochléaire (VIII)", "la": "Nervus vestibulocochlearis", "forme": "Origine apparente seulement ; le trajet est dans outils/nerfs/regles.", "dans": ["Midbrain", "Pons", "Medulla oblongata", "Spinal dura"], "morceaux": [1, 60], "regles": [
+  {"t": "contact", "avec": ["Medulla oblongata", "Pons"], "d": 1.5, "src": "S p.101", "txt": "au bord du sillon bulbo-pontique, en arrière de l'olive"},
+  {"t": "cote", "avec": "Facial nerve (VII)", "k": "lat", "min": 0.6, "ou": {"axe": "si", "niv": "Anterior cochlear nucleus"}, "src": "S p.101", "txt": "en dehors du VII à la sortie"}
+ ]},
+ "Glossopharyngeal nerve (IX)": {"fr": "Nerf glossopharyngien (IX)", "la": "Nervus glossopharyngeus", "forme": "Origine apparente seulement ; le trajet est dans outils/nerfs/regles.", "dans": ["Midbrain", "Pons", "Medulla oblongata", "Spinal dura"], "morceaux": [1, 60], "regles": [
+  {"t": "contact", "avec": "Medulla oblongata", "d": 1.5, "src": "S p.101", "txt": "dans le sillon rétro-olivaire"},
+  {"t": "cote", "avec": "Vagus nerve (X)", "k": "sup", "min": 0.6, "ou": {"axe": "si", "niv": "Olive"}, "src": "S p.101", "txt": "au-dessus du X"}
+ ]},
+ "Vagus nerve (X)": {"fr": "Nerf vague (X)", "la": "Nervus vagus", "forme": "Origine apparente seulement ; le trajet est dans outils/nerfs/regles.", "dans": ["Midbrain", "Pons", "Medulla oblongata", "Spinal dura"], "morceaux": [1, 60], "regles": [
+  {"t": "contact", "avec": "Medulla oblongata", "d": 1.5, "src": "S p.101", "txt": "dans le sillon rétro-olivaire"},
+  {"t": "cote", "avec": "Olive", "k": "post", "min": 0.7, "ou": {"axe": "si", "niv": "Olive"}, "src": "S p.101", "txt": "derrière l'olive"}
+ ]},
+ "Accessory nerve (XI)": {"fr": "Nerf accessoire (XI)", "la": "Nervus accessorius", "forme": "Origine apparente seulement ; le trajet est dans outils/nerfs/regles.", "dans": ["Midbrain", "Pons", "Medulla oblongata", "Spinal dura"], "morceaux": [1, 60], "regles": [
+  {"t": "contact", "avec": ["Medulla oblongata", "White matter of spinal cord"], "d": 2, "src": "S p.101", "txt": "racine crânienne rétro-olivaire, racine spinale sur la moelle cervicale"},
+  {"t": "contact", "avec": "Atlas (C1)", "d": 25, "src": "S p.110", "txt": "la racine spinale remonte par le foramen magnum"}
+ ]},
+ "Hypoglossal nerve (XII)": {"fr": "Nerf hypoglosse (XII)", "la": "Nervus hypoglossus", "forme": "Origine apparente seulement ; le trajet est dans outils/nerfs/regles.", "dans": ["Midbrain", "Pons", "Medulla oblongata", "Spinal dura"], "morceaux": [1, 60], "regles": [
+  {"t": "contact", "avec": "Medulla oblongata", "d": 1.5, "src": "S p.101", "txt": "dans le sillon pré-olivaire"},
+  {"t": "oeil", "src": "S p.112", "txt": "sort entre la pyramide et l'olive"}
+ ]}
+}

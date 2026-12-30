@@ -1,0 +1,314 @@
+{
+ "_commun": {"regles": [
+  {"txt": "un faisceau est un volume continu et strié, pas quelques tubes écartés ; les pièces reconstruites actuelles ont 5 à 27 tubes", "src": "S p.75-88"},
+  {"txt": "chaque faisceau est continu de son origine à sa fin et ne traverse ni ventricule ni noyau gris, sauf mention dans sa fiche", "src": "S p.75-88"},
+  {"txt": "paroi latérale du carrefour et de la corne occipitale, de dedans en dehors : tapetum, radiation optique, puis faisceaux occipito-frontal et longitudinal inférieurs, puis faisceau longitudinal supérieur", "src": "S p.77 et 85"},
+  {"txt": "volumes des faisceaux : les valeurs de tractographie dépendent trop de la méthode pour servir de règle ; aucune n’est donnée ici", "src": "A Dick & Tremblay 2012, Brain 135:3529-3550, p.3540"}
+ ]},
+ "Corpus callosum": {"fr": "Corps calleux", "la": "Corpus callosum", "forme": "grande lame blanche arquée : bec effilé, genou replié, tronc, bourrelet épais ; en coupe frontale, elle s’étale en ailes au-dessus des ventricules", "dans": ["White matter of telencephalon", "Forceps minor", "Forceps major", "Tapetum", "Rostrum of corpus callosum", "Genu of corpus callosum", "Trunk of corpus callosum", "Splenium of corpus callosum"], "conflits": [{"sujet": "longueur", "dits": ["Turamanlar 2021 : 68 mm", "Gray 1918 : environ 10 cm", "modèle actuel : 89 mm"], "retenu": "68 à 75 mm en ligne droite ; modèle long, à vérifier"}, {"sujet": "distance au pôle frontal", "dits": ["S p.56 : 3 cm", "Gray 1918 : 4 cm"], "retenu": "S"}], "regles": [
+  {"t": "croise", "vrai": true, "src": "S p.46", "txt": "passe la ligne médiane"},
+  {"t": "cote", "avec": "Lateral ventricle", "k": "sup", "min": 0.7, "src": "S p.56 et 76", "txt": "toit des ventricules latéraux"},
+  {"t": "cote", "avec": ["Fornix", "Septum pellucidum"], "k": "sup", "ou": {"axe": "si", "soi": [0.5, 1]}, "src": "S p.56", "txt": "le tronc est au-dessus du septum et du fornix"},
+  {"t": "cote", "avec": ["Cingulate gyrus and sulcus (Middle anterior part)", "Cingulate gyrus and sulcus (Middle posterior part)", "Cingulate gyrus and sulcus (Posterior dorsal part)"], "k": "inf", "min": 0.8, "src": "S p.50", "txt": "sous le gyrus du cingulum"},
+  {"t": "taille", "axe": "ap", "min": 62, "max": 100, "src": "A Turamanlar et al. 2021, J Sci Perspectives 5(1):71-79, p.6 (68,1 ± 5,1 mm) ; Gray 1918 (environ 10 cm)", "txt": "longueur sur la ligne médiane : 7 à 10 cm selon la mesure"},
+  {"t": "oeil", "src": "A nomogramme IRM d’Inde du Sud, PMC11608913 (extrait lu)", "txt": "épaisseurs sur la ligne médiane : genou 7,9, tronc 5,9, isthme 4,9, bourrelet 8,6 mm", "averifier": true},
+  {"t": "oeil", "src": "S p.56", "txt": "genou à 3 cm du pôle frontal, bourrelet à 6 cm du pôle occipital"}
+ ]},
+ "Rostrum of corpus callosum": {"fr": "Bec (rostre) du corps calleux", "la": "Rostrum corporis callosi", "forme": "pointe effilée sous le genou, qui rejoint la lame terminale", "dans": ["Corpus callosum", "White matter of telencephalon"], "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "découpe du corps calleux existant, avec des plans"}, "regles": [
+  {"t": "dans", "avec": "Corpus callosum", "min": 0.95, "src": "S p.56", "txt": "partie du corps calleux"},
+  {"t": "cote", "avec": "Genu of corpus callosum", "k": "post", "min": 0.7, "src": "S p.56", "txt": "en arrière et en dessous du genou"},
+  {"t": "contact", "avec": "Lamina terminalis", "d": 5, "src": "S p.56", "txt": "se continue avec la lame terminale"},
+  {"t": "cote", "avec": "Septum pellucidum", "k": "inf", "min": 0.7, "src": "S p.56", "txt": "sous l’avant du septum"}
+ ]},
+ "Genu of corpus callosum": {"fr": "Genou du corps calleux", "la": "Genu corporis callosi", "forme": "pli antérieur, convexe en avant", "dans": ["Corpus callosum", "White matter of telencephalon"], "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "découpe du corps calleux existant, avec des plans"}, "regles": [
+  {"t": "dans", "avec": "Corpus callosum", "min": 0.95, "src": "S p.56", "txt": "partie du corps calleux"},
+  {"t": "cote", "avec": "Trunk of corpus callosum", "k": "ant", "src": "S p.56", "txt": "en avant du tronc"},
+  {"t": "contact", "avec": "Forceps minor", "d": 2, "src": "S p.46", "txt": "donne le forceps mineur"},
+  {"t": "cote", "avec": "Lateral ventricle", "k": "ant", "min": 0.6, "src": "S p.56 et 82", "txt": "ferme en avant les cornes frontales"}
+ ]},
+ "Trunk of corpus callosum": {"fr": "Tronc (corps) du corps calleux", "la": "Truncus corporis callosi", "forme": "partie moyenne, presque horizontale, rétrécie en arrière (isthme)", "dans": ["Corpus callosum", "White matter of telencephalon"], "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "découpe du corps calleux existant, avec des plans"}, "regles": [
+  {"t": "dans", "avec": "Corpus callosum", "min": 0.95, "src": "S p.56", "txt": "partie du corps calleux"},
+  {"t": "cote", "avec": "Genu of corpus callosum", "k": "post", "src": "S p.56", "txt": "en arrière du genou"},
+  {"t": "cote", "avec": "Splenium of corpus callosum", "k": "ant", "src": "S p.56", "txt": "en avant du bourrelet"},
+  {"t": "cote", "avec": "Lateral ventricle", "k": "sup", "src": "S p.56", "txt": "toit du ventricule latéral"}
+ ]},
+ "Splenium of corpus callosum": {"fr": "Bourrelet (splénium) du corps calleux", "la": "Splenium corporis callosi", "forme": "extrémité postérieure, la plus épaisse, en surplomb de l’épiphyse et des colliculus", "dans": ["Corpus callosum", "White matter of telencephalon"], "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "découpe du corps calleux existant, avec des plans"}, "regles": [
+  {"t": "dans", "avec": "Corpus callosum", "min": 0.95, "src": "S p.56", "txt": "partie du corps calleux"},
+  {"t": "cote", "avec": "Trunk of corpus callosum", "k": "post", "src": "S p.56", "txt": "en arrière du tronc"},
+  {"t": "contact", "avec": "Forceps major", "d": 2, "src": "S p.46", "txt": "donne le forceps majeur"},
+  {"t": "cote", "avec": ["Pineal gland", "Superior colliculus"], "k": "sup", "src": "S p.65", "txt": "au-dessus de l’épiphyse et des colliculus"},
+  {"t": "contact", "avec": "Great cerebral vein", "d": 6, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "la grande veine cérébrale passe dessous", "averifier": true}
+ ]},
+ "Forceps minor": {"morceaux": [1, 5], "fr": "Forceps mineur (frontal)", "la": "Forceps minor", "forme": "gerbe en U ouverte en avant, du genou vers les deux pôles frontaux", "dans": ["White matter of telencephalon", "Corpus callosum"], "regles": [
+  {"t": "contact", "avec": "Corpus callosum", "d": 1, "src": "S p.46", "txt": "naît du genou"},
+  {"t": "cote", "avec": "Corpus callosum", "k": "ant", "min": 0.6, "src": "S p.46 et 82", "txt": "en avant du genou"},
+  {"t": "cote", "avec": "Lateral ventricle", "k": "ant", "min": 0.6, "src": "S p.46", "txt": "en avant et autour de la corne frontale"},
+  {"t": "relie", "avec": ["Superior frontal gyrus", "Corpus callosum"], "d": 4, "src": "S p.46", "txt": "atteint le cortex préfrontal"},
+  {"t": "oeil", "src": "S p.82", "txt": "en coupe horizontale, U continu d’un hémisphère à l’autre"}
+ ]},
+ "Forceps major": {"morceaux": [1, 5], "fr": "Forceps majeur (occipital)", "la": "Forceps major", "forme": "gerbe en U ouverte en arrière, du bourrelet vers les pôles occipitaux ; elle soulève le bulbe de la corne occipitale", "dans": ["White matter of telencephalon", "Corpus callosum"], "regles": [
+  {"t": "contact", "avec": "Corpus callosum", "d": 1, "src": "S p.46", "txt": "naît du bourrelet"},
+  {"t": "cote", "avec": "Corpus callosum", "k": "post", "min": 0.6, "src": "S p.46", "txt": "en arrière du bourrelet"},
+  {"t": "cote", "avec": "Lateral ventricle", "k": "med", "min": 0.7, "src": "S p.46 et 85", "txt": "en dedans de la corne occipitale"},
+  {"t": "relie", "avec": ["Corpus callosum", ["Occipital pole", "Lingual gyrus", "Cuneus", "Calcarine sulcus", "Inferior occipital gyrus and sulcus*", "Lateral occipital gyrus (Middle occipital gyrus*)"]], "d": 4, "src": "S p.46", "txt": "atteint le cortex occipital"},
+  {"t": "cote", "avec": "Tapetum", "k": "med", "min": 0.8, "src": "S p.46", "txt": "en dedans du tapetum"}
+ ]},
+ "Tapetum": {"fr": "Tapetum", "la": "Tapetum", "forme": "nappe mince de fibres calleuses, couchée sur la paroi latérale du carrefour, de la corne occipitale et de la corne temporale", "dans": ["White matter of telencephalon", "Corpus callosum"], "regles": [
+  {"t": "contact", "avec": "Lateral ventricle", "d": 2, "min": 0.4, "src": "S p.77 et 85", "txt": "contre l’épendyme"},
+  {"t": "cote", "avec": "Lateral ventricle", "k": "lat", "min": 0.8, "src": "S p.46 et 85", "txt": "en dehors du ventricule"},
+  {"t": "cote", "avec": "Optic radiation", "k": "med", "src": "S p.77 et 85", "txt": "en dedans de la radiation optique"},
+  {"t": "contact", "avec": "Corpus callosum", "d": 2, "src": "S p.46", "txt": "naît du corps calleux"},
+  {"t": "hors", "avec": "Lateral ventricle", "max": 0.05, "src": "S p.85", "txt": "dans la paroi, pas dans la cavité"}
+ ]},
+ "Anterior commissure": {"fr": "Commissure antérieure", "la": "Commissura anterior", "forme": "cordon en guidon de vélo : ovale sur la ligne médiane, puis deux bras qui passent sous le noyau lenticulaire et vont en arrière et en dehors vers les lobes temporaux", "dans": ["White matter of telencephalon", "Lamina terminalis", "Hypothalamus", "External segment of globus pallidus", "Putamen"], "conflits": [{"sujet": "contenu", "dits": ["S p.56 : commissure olfactive (« chiasma olfactif »)", "Gray 1918 et Kier 2004 : surtout des fibres temporales, une petite part olfactive"], "retenu": "les deux parties ; le grand bras est temporal"}, {"sujet": "étendue", "dits": ["modèle actuel : 12 mm de chaque côté", "sources : jusqu’au lobe temporal"], "retenu": "à prolonger"}], "regles": [
+  {"t": "croise", "vrai": true, "src": "S p.56 et 65", "txt": "passe la ligne médiane"},
+  {"t": "cote", "avec": "Fornix", "k": "ant", "min": 0.6, "src": "S p.56", "txt": "en avant des colonnes du fornix"},
+  {"t": "contact", "avec": "Lamina terminalis", "d": 1.5, "src": "S p.65", "txt": "dans l’épaisseur de la lame terminale"},
+  {"t": "cote", "avec": "Putamen", "k": "inf", "min": 0.7, "src": "S p.71", "txt": "creuse la face inférieure du noyau lenticulaire"},
+  {"t": "relie", "avec": ["Amygdaloid body", "@Amygdaloid body"], "d": 6, "src": "S p.56", "txt": "atteint le voisinage des deux amygdales"},
+  {"t": "relie", "avec": [["Temporal pole", "Superior temporal gyrus (Lateral part)", "Middle temporal gyrus", "Inferior temporal gyrus"]], "d": 10, "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "ses fibres unissent les lobes temporaux"},
+  {"t": "oeil", "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "ovale d’environ 5 mm de haut sur la ligne médiane"}
+ ]},
+ "Posterior commissure": {"fr": "Commissure postérieure", "la": "Commissura posterior", "forme": "petit cordon transversal au bord supérieur de l’ouverture de l’aqueduc", "dans": ["Midbrain", "Thalamus"], "regles": [
+  {"t": "croise", "vrai": true, "src": "S p.65", "txt": "passe la ligne médiane"},
+  {"t": "cote", "avec": "Pineal gland", "k": "inf", "min": 0.6, "src": "S p.65", "txt": "sous l’épiphyse"},
+  {"t": "cote", "avec": "Habenular commissure", "k": "inf", "src": "S p.65", "txt": "sous la commissure habénulaire"},
+  {"t": "contact", "avec": "Aqueduct of midbrain", "d": 2.5, "src": "S p.65", "txt": "au bord supérieur et postérieur de l’entrée de l’aqueduc"},
+  {"t": "contact", "avec": "Superior colliculus", "d": 4, "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "juste au-dessus et en avant des colliculus supérieurs"},
+  {"t": "contact", "avec": "Third ventricle", "d": 2, "src": "S p.65", "txt": "à l’arrière du 3e ventricule"}
+ ]},
+ "Hippocampal commissure": {"fr": "Commissure hippocampique (psaltérion, lyre)", "la": "Commissura hippocampi", "forme": "lame triangulaire mince de fibres transversales tendue entre les deux piliers postérieurs du fornix, sous le bourrelet", "dans": ["Fornix"], "conflits": [{"sujet": "taille", "dits": ["modèle actuel : 48 mm de large, 30 mm d’avant en arrière, 950 mm³", "Akeret 2022 : 24 × 14 mm"], "retenu": "Akeret"}], "regles": [
+  {"t": "croise", "vrai": true, "src": "S p.57", "txt": "passe la ligne médiane"},
+  {"t": "contact", "avec": "Fornix", "d": 1, "src": "S p.57", "txt": "tendue entre les piliers postérieurs"},
+  {"t": "cote", "avec": "Corpus callosum", "k": "inf", "src": "S p.57", "txt": "sous le corps calleux"},
+  {"t": "taille", "axe": "ap", "min": 6, "max": 24, "src": "A Akeret et al. 2022, Communications Biology 5:742, tableau 1", "txt": "longueur 14 ± 4 mm"},
+  {"t": "taille", "axe": "lr", "min": 14, "max": 37, "src": "A Akeret et al. 2022, Communications Biology 5:742, tableau 1", "txt": "largeur 24 ± 5 mm"},
+  {"t": "oeil", "src": "S p.57", "txt": "mince comme une feuille"}
+ ]},
+ "Longitudinal striae": {"fr": "Stries longitudinales (de Lancisi)", "la": "Striae longitudinales", "forme": "deux filets blancs de chaque côté sur le dessus du corps calleux : médiale près de la ligne médiane, latérale sous le gyrus du cingulum", "dans": ["Corpus callosum", "Indusium griseum"], "morceaux": 2, "regles": [
+  {"t": "contact", "avec": "Corpus callosum", "d": 1, "min": 0.5, "src": "S p.56", "txt": "posées sur le corps calleux"},
+  {"t": "cote", "avec": "Corpus callosum", "k": "sup", "min": 0.7, "src": "S p.56", "txt": "au-dessus"},
+  {"t": "cote", "avec": "Cingulum", "k": "med", "min": 0.8, "src": "S p.56", "txt": "en dedans du cingulum"},
+  {"t": "oeil", "src": "S p.56", "txt": "contournent le bourrelet et rejoignent le gyrus denté"}
+ ]},
+ "Fornix": {"fr": "Fornix (trigone cérébral)", "la": "Fornix", "forme": "arche blanche paire : fimbria, pilier postérieur, corps accolé à l’autre sous le corps calleux, colonne qui plonge devant Monro vers le corps mamillaire", "dans": ["Fimbria of hippocampus", "Column of fornix", "Body of fornix", "Crus of fornix", "Hypothalamus", "Hippocampal commissure", "Mamillary body", "White matter of telencephalon"], "conflits": [{"sujet": "origine postérieure", "dits": ["S p.56 : se termine sur le corps amygdaloïde", "Gray 1918 et anatomie moderne : naît de l’hippocampe"], "retenu": "hippocampe ; la pointe de la fimbria approche l’amygdale"}], "regles": [
+  {"t": "relie", "avec": ["Hippocampus", "Mamillary body"], "d": 2, "src": "S p.56 et 59", "txt": "continu de l’hippocampe au corps mamillaire"},
+  {"t": "cote", "avec": "Thalamus", "k": "sup", "min": 0.6, "src": "S p.56 et 59", "txt": "arqué au-dessus du thalamus"},
+  {"t": "cote", "avec": "Corpus callosum", "k": "inf", "src": "S p.56", "txt": "sous le corps calleux"},
+  {"t": "contact", "avec": "Septum pellucidum", "d": 2, "src": "S p.56", "txt": "le septum s’attache sur son bord supérieur"},
+  {"t": "cote", "avec": "Anterior commissure", "k": "post", "min": 0.8, "src": "S p.56", "txt": "colonnes derrière la commissure antérieure"},
+  {"t": "cote", "avec": "Lateral ventricle", "k": "med", "min": 0.6, "src": "S p.59 et 76", "txt": "en dedans du ventricule latéral"},
+  {"t": "contact", "avec": "Choroid plexus", "d": 2, "src": "S p.59", "txt": "la fissure choroïdienne est entre lui et le thalamus"}
+ ]},
+ "Column of fornix": {"fr": "Colonne (pilier antérieur) du fornix", "la": "Columna fornicis", "forme": "cordon arrondi, vertical, qui s’enfonce dans l’hypothalamus", "dans": ["Fornix", "White matter of telencephalon", "Hypothalamus", "Hippocampal commissure"], "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "découpe du fornix existant"}, "regles": [
+  {"t": "dans", "avec": "Fornix", "min": 0.9, "src": "S p.56", "txt": "partie du fornix"},
+  {"t": "relie", "avec": ["Mamillary body"], "d": 2, "src": "S p.56", "txt": "finit au bord postéro-latéral du corps mamillaire"},
+  {"t": "cote", "avec": "Anterior commissure", "k": "post", "min": 0.8, "src": "S p.56", "txt": "derrière la commissure antérieure"},
+  {"t": "cote", "avec": "Thalamus", "k": "ant", "min": 0.7, "src": "S p.56", "txt": "limite en avant le foramen de Monro, le thalamus en arrière"},
+  {"t": "cote", "avec": "Lateral hypothalamic area", "k": "med", "min": 0.7, "src": "S p.69", "txt": "sépare les noyaux médiaux de l’aire latérale"}
+ ]},
+ "Body of fornix": {"fr": "Corps du fornix", "la": "Corpus fornicis", "forme": "lame triangulaire, étroite en avant, large en arrière, unie à celle de l’autre côté", "dans": ["Fornix", "White matter of telencephalon", "Hypothalamus", "Hippocampal commissure"], "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "découpe du fornix existant"}, "regles": [
+  {"t": "dans", "avec": "Fornix", "min": 0.9, "src": "S p.56", "txt": "partie du fornix"},
+  {"t": "cote", "avec": "Third ventricle", "k": "sup", "src": "S p.56 et 59", "txt": "au-dessus du 3e ventricule et de sa toile choroïdienne"},
+  {"t": "cote", "avec": "Septum pellucidum", "k": "inf", "min": 0.8, "src": "S p.56", "txt": "sous le septum"}
+ ]},
+ "Crus of fornix": {"fr": "Pilier postérieur du fornix", "la": "Crus fornicis", "forme": "bandelette plate qui contourne le pulvinar et devient la fimbria", "dans": ["Fornix", "White matter of telencephalon", "Hypothalamus", "Hippocampal commissure"], "absente": {"interet": 3, "difficulte": 1, "cours": true, "note": "découpe du fornix existant"}, "regles": [
+  {"t": "dans", "avec": "Fornix", "min": 0.9, "src": "S p.56", "txt": "partie du fornix"},
+  {"t": "contact", "avec": "Pulvinar", "d": 4, "src": "S p.56", "txt": "contourne l’arrière du thalamus"},
+  {"t": "contact", "avec": "Fimbria of hippocampus", "d": 2, "src": "S p.56", "txt": "se continue avec la fimbria"},
+  {"t": "contact", "avec": "Hippocampal commissure", "d": 1.5, "src": "S p.57", "txt": "uni à l’autre par le psaltérion"},
+  {"t": "cote", "avec": "Column of fornix", "k": "post", "src": "S p.56", "txt": "en arrière des colonnes"}
+ ]},
+ "Stria terminalis": {"fr": "Strie terminale", "la": "Stria terminalis", "forme": "mince cordon en C dans le sillon thalamo-strié, de l’amygdale au septum", "dans": ["White matter of telencephalon", "Amygdaloid body"], "regles": [
+  {"t": "relie", "avec": ["Amygdaloid body", ["Hypothalamus", "Septal nuclei", "Anterior commissure"]], "d": 4, "src": "S p.63 et 72", "txt": "de l’amygdale au septum et à l’hypothalamus antérieur"},
+  {"t": "contact", "avec": "Caudate nucleus", "d": 1.5, "min": 0.4, "src": "S p.63 et 87", "txt": "dans la concavité du noyau caudé"},
+  {"t": "contact", "avec": "Thalamostriate vein", "d": 2, "src": "S p.63", "txt": "accompagne la veine thalamo-striée"},
+  {"t": "entre", "avec": ["Thalamus", "Caudate nucleus"], "d": 6, "min": 0.5, "src": "S p.63", "txt": "entre thalamus et caudé"},
+  {"t": "cote", "avec": "Caudate nucleus", "k": "med", "min": 0.7, "src": "S p.63", "txt": "en dedans du caudé"}
+ ]},
+ "Stria medullaris thalami": {"fr": "Strie médullaire du thalamus", "la": "Stria medullaris thalami", "forme": "mince crête blanche au bord supéro-médial du thalamus, attache du toit du 3e ventricule", "dans": ["Thalamus"], "conflits": [{"sujet": "nom", "dits": ["S p.61 : distingue une strie médullaire médiale et une « strie habénulaire » latérale", "TA : une seule strie médullaire, qui finit à l’habénula"], "retenu": "TA ; citer le nom du cours"}], "regles": [
+  {"t": "contact", "avec": "Thalamus", "d": 1, "min": 0.4, "src": "S p.61", "txt": "sur le bord médial du thalamus"},
+  {"t": "relie", "avec": ["Habenula"], "d": 1.5, "src": "S p.61", "txt": "finit à l’habénula"},
+  {"t": "cote", "avec": "Third ventricle", "k": "lat", "min": 0.7, "src": "S p.61", "txt": "de chaque côté du 3e ventricule"},
+  {"t": "cote", "avec": "Interthalamic adhesion", "k": "sup", "ou": {"axe": "ap", "niv": "Interthalamic adhesion"}, "src": "S p.65", "txt": "au-dessus de l’adhésion interthalamique"}
+ ]},
+ "Mammillothalamic tract": {"fr": "Faisceau mamillo-thalamique (de Vicq d’Azyr)", "la": "Fasciculus mammillothalamicus", "forme": "cordon arrondi qui monte du corps mamillaire vers les noyaux antérieurs", "dans": ["Hypothalamus", "Thalamus", "Mamillary body", "Ventral anterior nucleus of thalamus", "Anterior nuclei of thalamus"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": ["Mamillary body", "Anterior nuclei of thalamus"], "d": 1, "src": "S p.70 et 83", "txt": "du corps mamillaire aux noyaux antérieurs"},
+  {"t": "cote", "avec": "Column of fornix", "k": "post", "min": 0.7, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en arrière de la colonne du fornix", "averifier": true},
+  {"t": "cote", "avec": "Third ventricle", "k": "lat", "src": "S p.83", "txt": "en dehors du 3e ventricule"},
+  {"t": "croise", "vrai": false, "src": "S p.70", "txt": "reste du même côté"}
+ ]},
+ "Mammillotegmental fasciculus": {"fr": "Faisceau mamillo-tegmental", "la": "Fasciculus mammillotegmentalis", "forme": "fin faisceau qui descend du corps mamillaire au tegmentum du mésencéphale", "dans": ["Hypothalamus", "Midbrain"], "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "cité par le cours"}, "regles": [
+  {"t": "relie", "avec": ["Mamillary body", "Midbrain"], "d": 2, "src": "S p.70", "txt": "du corps mamillaire au tegmentum"},
+  {"t": "cote", "avec": "Red nucleus", "k": "med", "min": 0.6, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en dedans du noyau rouge", "averifier": true}
+ ]},
+ "Medial forebrain bundle": {"fr": "Faisceau médian du télencéphale", "la": "Fasciculus medialis telencephali", "forme": "faisceau lâche antéro-postérieur, du septum au tronc cérébral à travers l’aire latérale de l’hypothalamus", "dans": ["Hypothalamus", "Lateral hypothalamic area", "Midbrain", "White matter of telencephalon"], "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "mal limité même en histologie : forme schématique à signaler"}, "regles": [
+  {"t": "relie", "avec": ["Septal nuclei", "Midbrain"], "d": 3, "src": "S p.58 et 70", "txt": "du septum au mésencéphale"},
+  {"t": "contact", "avec": "Lateral hypothalamic area", "d": 1, "min": 0.3, "src": "S p.70", "txt": "traverse l’aire latérale"},
+  {"t": "cote", "avec": "Column of fornix", "k": "lat", "min": 0.7, "src": "S p.70", "txt": "sépare les noyaux médiaux des noyaux latéraux"}
+ ]},
+ "Cingulum": {"fr": "Faisceau du cingulum", "la": "Cingulum", "forme": "anneau presque complet dans la substance blanche du gyrus du cingulum : du dessous du genou, autour du bourrelet, jusqu’au gyrus parahippocampique", "dans": ["White matter of telencephalon"], "morceaux": 1, "regles": [
+  {"t": "cote", "avec": "Corpus callosum", "k": "sup", "min": 0.6, "src": "S p.75 et 79", "txt": "au-dessus du corps calleux"},
+  {"t": "cote", "avec": ["Superior longitudinal fasciculus", "Corona radiata"], "k": "med", "src": "S p.75 et 82", "txt": "le plus médial des faisceaux d’association"},
+  {"t": "relie", "avec": [["Cingulate gyrus and sulcus (Middle anterior part)", "Cingulate gyrus and sulcus (Middle posterior part)", "Cingulate gyrus and sulcus (Posterior dorsal part)"], "Medial occipitotemporal gyrus (Parahippocampal*)"], "d": 2, "src": "S p.75", "txt": "du lobe frontal au lobe temporal"},
+  {"t": "loin", "avec": "Lateral ventricle", "d": 1, "ou": {"axe": "si", "soi": [0.8, 1]}, "src": "S p.79", "txt": "séparé du ventricule par le corps calleux"},
+  {"t": "oeil", "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "contourne le genou, puis le bourrelet, et finit dans le gyrus parahippocampique"}
+ ]},
+ "Superior longitudinal fasciculus": {"fr": "Faisceau longitudinal supérieur (et faisceau arqué)", "la": "Fasciculus longitudinalis superior", "forme": "grand C ouvert en avant autour du sillon latéral : frontal, pariétal, puis descend dans le lobe temporal (partie arquée)", "nom_douteux": "juste, mais réunit deux faisceaux : écrire « faisceau longitudinal supérieur et faisceau arqué » ou les séparer", "dans": ["White matter of telencephalon"], "morceaux": [1, 3], "conflits": [{"sujet": "découpage", "dits": ["S p.75 : un seul faisceau, jusqu’aux lobes occipital et temporal", "Dick & Tremblay 2012 : SLF I, II, III et faisceau arqué"], "retenu": "S pour le quiz ; séparation possible"}], "regles": [
+  {"t": "cote", "avec": ["Insular lobe", "Putamen"], "k": "sup", "min": 0.7, "src": "S p.75 ; Gray 1918", "txt": "au-dessus de l’insula et du noyau lenticulaire"},
+  {"t": "cote", "avec": "Corona radiata", "k": "lat", "min": 0.55, "src": "S p.75 et 82", "txt": "en dehors de la couronne rayonnante (parties II et III ; la I passe au-dessus)"},
+  {"t": "cote", "avec": "Cingulum", "k": "lat", "src": "S p.75", "txt": "en dehors du cingulum"},
+  {"t": "relie", "avec": [["Opercular part of inferior frontal gyrus", "Triangular part of inferior frontal gyrus", "Orbital part of  inferior frontal gyrus", "Middle frontal gyrus", "Precentral gyrus"], ["Supramarginal gyrus", "Angular gyrus"], ["Superior temporal gyrus (Lateral part)", "Middle temporal gyrus", "Inferior temporal gyrus"]], "d": 4, "src": "S p.75", "txt": "relie lobes frontal, pariétal et temporal"},
+  {"t": "hors", "avec": "Lateral ventricle", "max": 0, "src": "S p.85", "txt": "à distance du ventricule, les autres couches entre les deux"},
+  {"t": "oeil", "src": "S p.75 et 82", "txt": "arqué en arrière du sillon latéral"}
+ ]},
+ "Arcuate fasciculus": {"fr": "Faisceau arqué", "la": "Fasciculus arcuatus", "forme": "partie profonde et arquée, du lobe frontal inférieur au lobe temporal postérieur, autour du bout du sillon latéral", "dans": ["White matter of telencephalon", "Superior longitudinal fasciculus"], "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "le plus utile en clinique (aphasie de conduction)"}, "regles": [
+  {"t": "relie", "avec": [["Opercular part of inferior frontal gyrus", "Triangular part of inferior frontal gyrus", "Orbital part of  inferior frontal gyrus", "Precentral gyrus"], ["Superior temporal gyrus (Lateral part)", "Middle temporal gyrus", "Inferior temporal gyrus"]], "d": 4, "src": "A Dick & Tremblay 2012, Brain 135:3529-3550", "txt": "relie les régions de Broca et de Wernicke"},
+  {"t": "cote", "avec": "Insular lobe", "k": "post", "min": 0.5, "src": "S p.75", "txt": "passe derrière et au-dessus de l’insula"},
+  {"t": "contact", "avec": "Superior longitudinal fasciculus", "d": 2, "src": "S p.75", "txt": "accolé au faisceau longitudinal supérieur"}
+ ]},
+ "Superior fronto-occipital fasciculus": {"fr": "Faisceau occipito-frontal supérieur", "la": "Fasciculus occipitofrontalis superior", "forme": "bande dans l’angle supéro-latéral du ventricule latéral, entre corps calleux et noyau caudé", "dans": ["Anterior limb of internal capsule", "Genu of internal capsule", "Posterior limb of internal capsule", "Base of peduncle", "White matter of telencephalon"], "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "c’est la position que le cours donne au FOF ; son existence chez l’homme est discutée"}, "conflits": [{"sujet": "existence et trajet", "dits": ["S p.75 : FOF le long du ventricule latéral, du pôle frontal au pôle occipital, entre cingulum et FLS", "Dick & Tremblay 2012 p.3540 : distinct de l’inférieur et souvent confondu avec lui"], "retenu": "S pour la place ; dire dans la fiche que c’est discuté"}], "regles": [
+  {"t": "cote", "avec": "Cingulum", "k": "lat", "src": "S p.75 et 82", "txt": "en dehors du cingulum"},
+  {"t": "cote", "avec": "Superior longitudinal fasciculus", "k": "med", "src": "S p.75 et 82", "txt": "en dedans du faisceau longitudinal supérieur"},
+  {"t": "contact", "avec": "Lateral ventricle", "d": 3, "src": "S p.75 et 81", "txt": "le long du ventricule latéral"},
+  {"t": "contact", "avec": "Caudate nucleus", "d": 3, "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "au bord latéral du noyau caudé"}
+ ]},
+ "Inferior fronto-occipital fasciculus": {"fr": "Faisceau occipito-frontal inférieur", "la": "Fasciculus occipitofrontalis inferior", "forme": "long faisceau étranglé au milieu : éventail frontal, passage étroit sous l’insula dans les capsules externe et extrême, puis bord de la paroi ventriculaire jusqu’au lobe occipital", "nom_douteux": "« Faisceau occipito-frontal (FOF) » : la pièce est le faisceau INFÉRIEUR ; le FOF du cours a une autre place (le long du ventricule, entre cingulum et FLS)", "dans": ["White matter of telencephalon", "External capsule", "Extreme capsule"], "morceaux": 1, "conflits": [{"sujet": "de quel faisceau parle le cours", "dits": ["S p.75 et 82 : FOF le long du ventricule, entre cingulum et FLS", "Maldonado 2013 et Dick & Tremblay 2012 : faisceau inférieur, par la capsule externe et la tige temporale"], "retenu": "deux fiches : ici l’inférieur"}], "regles": [
+  {"t": "relie", "avec": [["Opercular part of inferior frontal gyrus", "Triangular part of inferior frontal gyrus", "Orbital part of  inferior frontal gyrus", "Middle frontal gyrus", "Orbital gyri"], ["Occipital pole", "Lingual gyrus", "Cuneus", "Calcarine sulcus", "Inferior occipital gyrus and sulcus*", "Lateral occipital gyrus (Middle occipital gyrus*)"]], "d": 4, "src": "A Maldonado et al. 2013, Journal of Anatomy 223:38-45", "txt": "du lobe frontal au lobe occipital"},
+  {"t": "contact", "avec": ["External capsule", "Extreme capsule"], "d": 1, "src": "A Maldonado et al. 2013, Journal of Anatomy 223:38-45", "txt": "passe dans les capsules externe et extrême"},
+  {"t": "cote", "avec": "Uncinate fasciculus", "k": "sup", "min": 0.7, "src": "A Maldonado et al. 2013, Journal of Anatomy 223:38-45", "txt": "au-dessus et en arrière du faisceau unciné"},
+  {"t": "cote", "avec": "Optic radiation", "k": "lat", "min": 0.7, "src": "S p.85", "txt": "en dehors de la radiation optique"},
+  {"t": "cote", "avec": "Putamen", "k": "inf", "min": 0.5, "ou": {"axe": "ap", "niv": "Putamen"}, "src": "A Kier et al. 2004, AJNR 25:677-691 (résumé lu, page non relue)", "txt": "sous et en dehors du putamen", "averifier": true},
+  {"t": "hors", "avec": ["Putamen", "Claustrum", "Lateral ventricle"], "max": 0.05, "src": "A Maldonado et al. 2013, Journal of Anatomy 223:38-45", "txt": "ne traverse ni putamen ni ventricule"}
+ ]},
+ "Inferior longitudinal fasciculus": {"fr": "Faisceau longitudinal inférieur", "la": "Fasciculus longitudinalis inferior", "forme": "bande antéro-postérieure dans la partie basse du lobe temporal, en dehors du ventricule", "dans": ["White matter of telencephalon"], "morceaux": 1, "conflits": [{"sujet": "capsule externe", "dits": ["S p.81, 84 et 88 : figuré dans la capsule externe", "Dick & Tremblay 2012 : temporo-occipital, sans passage dans la capsule"], "retenu": "temporo-occipital ; signaler la figure du cours"}], "regles": [
+  {"t": "relie", "avec": [["Temporal pole"], ["Occipital pole", "Lingual gyrus", "Cuneus", "Calcarine sulcus", "Inferior occipital gyrus and sulcus*", "Lateral occipital gyrus (Middle occipital gyrus*)"]], "d": 5, "src": "A Dick & Tremblay 2012, Brain 135:3529-3550, p.3540", "txt": "du pôle temporal au lobe occipital"},
+  {"t": "cote", "avec": "Lateral ventricle", "k": "lat", "min": 0.7, "src": "S p.77 ; Gray 1918", "txt": "le long de la paroi latérale des cornes temporale et occipitale"},
+  {"t": "cote", "avec": ["Optic radiation", "Tapetum"], "k": "lat", "min": 0.7, "src": "S p.77 et 88", "txt": "en dehors de la radiation optique et du tapetum"},
+  {"t": "cote", "avec": ["Superior longitudinal fasciculus", "Insular lobe"], "k": "inf", "min": 0.8, "src": "S p.75", "txt": "sous le faisceau longitudinal supérieur et l’insula"},
+  {"t": "hors", "avec": "Lateral ventricle", "max": 0.03, "src": "S p.77", "txt": "pas dans la cavité"}
+ ]},
+ "Uncinate fasciculus": {"fr": "Faisceau unciné", "la": "Fasciculus uncinatus", "forme": "crochet court et épais autour du début du sillon latéral, de la face orbitaire au pôle temporal, par le limen de l’insula", "dans": ["White matter of telencephalon", "External capsule", "Extreme capsule"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": [["Orbital gyri", "Straight gyrus (Gyrus rectus)"], ["Temporal pole", "Amygdaloid body"]], "d": 4, "src": "S p.75", "txt": "du lobe frontal au pôle temporal"},
+  {"t": "contact", "avec": "Insular lobe", "d": 4, "src": "A Kier et al. 2004, AJNR 25:677-691 (résumé lu, page non relue)", "txt": "passe sous le limen de l’insula", "averifier": true},
+  {"t": "cote", "avec": "Inferior fronto-occipital fasciculus", "k": "inf", "min": 0.6, "src": "A Maldonado et al. 2013, Journal of Anatomy 223:38-45", "txt": "en avant et au-dessous du faisceau occipito-frontal inférieur"},
+  {"t": "cote", "avec": "Putamen", "k": "inf", "min": 0.45, "src": "S p.75", "txt": "sous l’avant du putamen (son crochet ; ses éventails vont aux pôles)"},
+  {"t": "oeil", "src": "S p.75", "txt": "crochet concave en avant et en dehors"}
+ ]},
+ "Vertical occipital fasciculus": {"fr": "Faisceau occipital vertical", "la": "Fasciculi occipitales verticales", "forme": "nappe verticale en avant du pôle occipital", "dans": ["White matter of telencephalon"], "absente": {"interet": 1, "difficulte": 2, "cours": false, "note": "complément, hors cours"}, "regles": [
+  {"t": "cote", "avec": ["Optic radiation", "Inferior longitudinal fasciculus"], "k": "lat", "min": 0.7, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en dehors de la radiation optique", "averifier": true},
+  {"t": "relie", "avec": [["Superior occipital gyri", "Transverse occipital sulcus"], ["Inferior occipital gyrus and sulcus*", "Lateral occipitotemporal gyrus"]], "d": 4, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "relie le haut et le bas du lobe occipital", "averifier": true}
+ ]},
+ "Corona radiata": {"fr": "Couronne rayonnante", "la": "Corona radiata", "forme": "éventail continu de fibres entre la capsule interne et tout le cortex", "dans": ["White matter of telencephalon", "Anterior limb of internal capsule", "Genu of internal capsule", "Posterior limb of internal capsule", "Anterior thalamic radiation", "Superior thalamic radiation", "Pyramidal tract (cortex to medulla)"], "morceaux": [1, 39], "regles": [
+  {"t": "contact", "avec": ["Anterior limb of internal capsule", "Genu of internal capsule", "Posterior limb of internal capsule"], "d": 1.5, "src": "S p.46 et 72", "txt": "prolonge en haut la capsule interne"},
+  {"t": "cote", "avec": ["Anterior limb of internal capsule", "Genu of internal capsule", "Posterior limb of internal capsule"], "k": "sup", "min": 0.7, "src": "S p.72", "txt": "au-dessus de la capsule interne"},
+  {"t": "cote", "avec": "Lateral ventricle", "k": "lat", "min": 0.8, "src": "S p.46", "txt": "en dehors du ventricule latéral"},
+  {"t": "cote", "avec": "Corpus callosum", "k": "lat", "min": 0.6, "src": "S p.46", "txt": "croise en dehors les fibres du corps calleux"},
+  {"t": "cote", "avec": "Superior longitudinal fasciculus", "k": "med", "min": 0.55, "src": "S p.75", "txt": "en dedans du faisceau longitudinal supérieur (parties II et III)"},
+  {"t": "oeil", "src": "S p.72", "txt": "éventail plein, pas 27 fils"}
+ ]},
+ "Pyramidal tract (cortex to medulla)": {"fr": "Faisceau pyramidal (cortico-spinal et cortico-nucléaire)", "la": "Tractus pyramidalis", "forme": "éventail né du gyrus précentral, resserré dans la capsule interne, puis pied du pédoncule, pont, pyramide et décussation", "dans": ["White matter of telencephalon", "Corona radiata", "Genu of internal capsule", "Posterior limb of internal capsule", "Base of peduncle", "Midbrain", "Pons", "Medulla oblongata", "Pyramid of medulla oblongata", "Corticospinal fibres", "Corticonuclear fibres"], "morceaux": [1, 6], "conflits": [{"sujet": "place dans la capsule", "dits": ["S p.82 et 88 : genou (face) puis bras postérieur, bras, tronc, jambe", "imagerie (Radiology 2005 ; doi 10.1148/radiol.2343032087, résumé lu) : troisième quart du bras postérieur"], "retenu": "S pour le quiz ; noter la position réelle plus postérieure"}], "regles": [
+  {"t": "relie", "avec": ["Precentral gyrus", "Posterior limb of internal capsule", "Base of peduncle", "Pyramid of medulla oblongata"], "d": 2, "src": "S p.46, 82 et 88", "txt": "continu du cortex à la pyramide"},
+  {"t": "cote", "avec": "Lateral ventricle", "k": "lat", "ou": {"axe": "si", "niv": "Precentral gyrus"}, "src": "S p.46", "txt": "en dehors du ventricule latéral"},
+  {"t": "cote", "avec": "Thalamus", "k": "lat", "min": 0.8, "src": "S p.82", "txt": "en dehors du thalamus"},
+  {"t": "cote", "avec": "Substantia nigra", "k": "ant", "min": 0.7, "ou": {"axe": "si", "niv": "Substantia nigra"}, "src": "S p.74", "txt": "en avant de la substance noire dans le pédoncule"},
+  {"t": "hors", "avec": ["Putamen", "Thalamus", "Internal segment of globus pallidus"], "max": 0.05, "src": "S p.82", "txt": "ne traverse pas les noyaux gris"},
+  {"t": "croise", "vrai": true, "src": "S p.88 et région tronc", "txt": "croise au bas du bulbe"},
+  {"t": "oeil", "src": "S p.88", "txt": "de l’avant vers l’arrière du bras postérieur : bras, tronc, jambe ; la face est au genou"},
+  {"t": "dans", "avec": ["Base of peduncle"], "min": 0.8, "ou": {"axe": "si", "niv": "Base of peduncle"}, "src": "S p.115", "txt": "dans le pied du pédoncule à cet étage"},
+  {"t": "cote", "avec": ["Medial lemniscus"], "k": "ant", "src": "S p.113", "txt": "devant le lemnisque médial à tous les étages du tronc"},
+  {"t": "dans", "avec": ["Pyramid of medulla oblongata"], "min": 0.7, "ou": {"axe": "si", "niv": "Pyramid of medulla oblongata"}, "src": "S p.102", "txt": "dans la pyramide, au bulbe"}
+ ]},
+ "Corticospinal fibres": {"fr": "Fibres cortico-spinales", "la": "Fibrae corticospinales", "forme": "partie du faisceau pyramidal destinée à la moelle", "dans": ["White matter of telencephalon", "Pyramidal tract (cortex to medulla)", "Corona radiata", "Posterior limb of internal capsule", "Base of peduncle", "Midbrain", "Pons", "Medulla oblongata", "Pyramid of medulla oblongata"], "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "séparation du faisceau pyramidal existant"}, "regles": [
+  {"t": "relie", "avec": ["Precentral gyrus", "Posterior limb of internal capsule", "Pyramid of medulla oblongata"], "d": 2, "src": "S p.82 et 88", "txt": "du cortex à la pyramide"},
+  {"t": "dans", "avec": "Pyramidal tract (cortex to medulla)", "min": 0.8, "src": "S p.88", "txt": "dans le faisceau pyramidal"},
+  {"t": "cote", "avec": "Corticonuclear fibres", "k": "post", "min": 0.6, "src": "S p.88", "txt": "en arrière des fibres cortico-nucléaires dans la capsule"}
+ ]},
+ "Corticonuclear fibres": {"morceaux": [1, 3], "fr": "Fibres cortico-nucléaires (faisceau géniculé)", "la": "Fibrae corticonucleares", "forme": "partie du faisceau pyramidal destinée aux noyaux des nerfs crâniens, au genou de la capsule", "dans": ["Anterior limb of internal capsule", "Posterior limb of internal capsule", "White matter of telencephalon", "Pyramidal tract (cortex to medulla)", "Corona radiata", "Genu of internal capsule", "Base of peduncle", "Midbrain", "Pons", "Medulla oblongata"], "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "très demandé : absent du modèle comme faisceau distinct"}, "regles": [
+  {"t": "relie", "avec": ["Precentral gyrus", "Genu of internal capsule", "Base of peduncle"], "d": 2, "src": "S p.88", "txt": "du bas du gyrus précentral au tronc par le genou"},
+  {"t": "cote", "avec": "Corticospinal fibres", "k": "ant", "min": 0.6, "src": "S p.88", "txt": "en avant des fibres cortico-spinales dans la capsule"}
+ ]},
+ "Frontopontine fibres": {"morceaux": [1, 3], "fr": "Fibres fronto-pontiques (cortico-pontines)", "la": "Fibrae frontopontinae", "forme": "faisceau du cortex frontal au pont par le bras antérieur et la partie médiale du pied du pédoncule", "dans": ["Posterior limb of internal capsule", "White matter of telencephalon", "Corona radiata", "Anterior limb of internal capsule", "Genu of internal capsule", "Base of peduncle", "Midbrain", "Pons"], "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "contenu principal du bras antérieur"}, "regles": [
+  {"t": "relie", "avec": ["Superior frontal gyrus", "Anterior limb of internal capsule", "Base of peduncle", "Pons"], "d": 3, "src": "S p.88", "txt": "du cortex frontal au pont par le bras antérieur"},
+  {"t": "cote", "avec": "Pyramidal tract (cortex to medulla)", "k": "med", "min": 0.6, "ou": {"axe": "si", "niv": "Base of peduncle"}, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en dedans du faisceau pyramidal dans le pied du pédoncule", "averifier": true}
+ ]},
+ "Anterior thalamic radiation": {"fr": "Radiation thalamique antérieure", "la": "Radiatio thalami anterior", "forme": "faisceau des noyaux antérieurs et dorso-médial au cortex préfrontal et cingulaire, par le bras antérieur", "dans": ["White matter of telencephalon", "Anterior limb of internal capsule", "Corona radiata", "Thalamus"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": [["Anterior nuclei of thalamus", "Mediodorsal nucleus of thalamus"], "Anterior limb of internal capsule", "Superior frontal gyrus"], "d": 3, "src": "S p.64 et 81", "txt": "du thalamus au cortex préfrontal par le bras antérieur"},
+  {"t": "cote", "avec": "Caudate nucleus", "k": "lat", "min": 0.7, "src": "S p.82", "txt": "en dehors de la tête du caudé"},
+  {"t": "cote", "avec": "Putamen", "k": "med", "min": 0.8, "ou": {"axe": "ap", "niv": "Putamen"}, "src": "S p.82", "txt": "en dedans du putamen"},
+  {"t": "hors", "avec": ["Lateral ventricle", "Caudate nucleus"], "max": 0.05, "src": "S p.82", "txt": "ne traverse ni ventricule ni caudé"}
+ ]},
+ "Superior thalamic radiation": {"fr": "Radiation thalamique supérieure", "la": "Radiatio thalami superior", "forme": "nappe du groupe ventral vers les cortex moteur et pariétal, par le bras postérieur", "dans": ["White matter of telencephalon", "Posterior limb of internal capsule", "Corona radiata", "Thalamus"], "morceaux": [1, 3], "regles": [
+  {"t": "relie", "avec": [["Ventral lateral nucleus of thalamus", "Ventral posterolateral nucleus"], "Posterior limb of internal capsule", ["Precentral gyrus", "Postcentral gyrus"]], "d": 3, "src": "S p.46, 64 et 82", "txt": "du groupe ventral aux gyri pré- et postcentral"},
+  {"t": "cote", "avec": "Lateral ventricle", "k": "lat", "min": 0.8, "src": "S p.46", "txt": "en dehors du ventricule latéral"},
+  {"t": "hors", "avec": ["Lateral ventricle", "Caudate nucleus"], "max": 0.05, "src": "S p.46", "txt": "ne traverse ni ventricule ni caudé"}
+ ]},
+ "Posterior thalamic radiation": {"morceaux": [1, 3], "fr": "Radiation thalamique postérieure (du pulvinar)", "la": "Radiatio thalami posterior", "forme": "fibres du pulvinar vers les cortex pariétal et occipital, au-dessus de la radiation optique", "dans": ["White matter of telencephalon", "Thalamus", "Retrolentiform part of internal capsule"], "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "complète la paroi latérale du carrefour"}, "regles": [
+  {"t": "relie", "avec": ["Pulvinar", ["Superior parietal lobule", "Angular gyrus", "Precuneus"]], "d": 4, "src": "S p.64", "txt": "du pulvinar au cortex pariétal"},
+  {"t": "cote", "avec": "Optic radiation", "k": "sup", "min": 0.7, "src": "S p.75 et 85", "txt": "au-dessus de la radiation optique"},
+  {"t": "cote", "avec": "Lateral ventricle", "k": "lat", "min": 0.7, "src": "S p.85", "txt": "en dehors du carrefour"}
+ ]},
+ "Optic radiation": {"fr": "Radiation optique (de Gratiolet)", "la": "Radiatio optica", "forme": "nappe continue du corps géniculé latéral aux deux lèvres du sillon calcarin : les fibres inférieures avancent d’abord au-dessus de la corne temporale (boucle de Meyer), puis tournent en arrière en dehors du ventricule", "dans": ["White matter of telencephalon", "Thalamus", "Meyer's loop", "Retrolentiform part of internal capsule", "Sublentiform part of internal capsule"], "morceaux": [1, 4], "conflits": [{"sujet": "avancée antérieure", "dits": ["modèle actuel : ne dépasse pas z = -10 mm, pas de boucle", "Ebeling 1988 : pointe à 27 mm (22 à 37) du pôle temporal ; tractographie 24 à 47 mm"], "retenu": "ajouter la boucle"}], "regles": [
+  {"t": "relie", "avec": ["Lateral geniculate body", "Calcarine sulcus"], "d": 3, "src": "S p.64, 72 et 88", "txt": "du corps géniculé latéral au sillon calcarin"},
+  {"t": "cote", "avec": "Lateral ventricle", "k": "lat", "min": 0.7, "src": "S p.46 et 85", "txt": "en dehors du carrefour et de la corne occipitale"},
+  {"t": "cote", "avec": "Tapetum", "k": "lat", "min": 0.8, "src": "S p.77 et 85", "txt": "en dehors du tapetum"},
+  {"t": "cote", "avec": "Putamen", "k": "post", "min": 0.7, "src": "S p.72", "txt": "passe derrière le noyau lenticulaire"},
+  {"t": "contact", "avec": "Meyer's loop", "d": 1.5, "src": "S p.88", "txt": "comprend la boucle temporale"},
+  {"t": "cote", "avec": "Lateral geniculate body", "k": "ant", "min": 0.7, "ou": {"axe": "ap", "soi": [0.9, 1]}, "src": "A Ebeling & Reulen 1988, Acta Neurochirurgica 92:29-36 (valeur citée par un article secondaire)", "txt": "la boucle avance devant le corps géniculé latéral", "averifier": true},
+  {"t": "hors", "avec": "Lateral ventricle", "max": 0.03, "src": "S p.85", "txt": "dans la paroi, pas dans la cavité"}
+ ]},
+ "Meyer's loop": {"morceaux": [1, 3], "fr": "Boucle (anse) de Meyer", "la": "Ansa Meyeri", "forme": "partie antérieure et inférieure de la radiation optique, qui coiffe le bout de la corne temporale puis repart en arrière", "dans": ["White matter of telencephalon", "Optic radiation"], "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "explique la quadranopsie supérieure ; à construire avec la radiation optique"}, "regles": [
+  {"t": "contact", "avec": "Optic radiation", "d": 1, "src": "S p.88", "txt": "partie de la radiation optique"},
+  {"t": "cote", "avec": "Lateral ventricle", "k": "sup", "min": 0.4, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "sur le toit puis en dehors de la corne temporale", "averifier": true},
+  {"t": "cote", "avec": "Amygdaloid body", "k": "post", "min": 0.6, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en arrière et en dehors de l’amygdale", "averifier": true},
+  {"t": "oeil", "src": "A Ebeling & Reulen 1988, Acta Neurochirurgica 92:29-36 (valeur citée par un article secondaire)", "txt": "à mesurer en image : 22 à 37 mm entre la pointe de la boucle et l’extrémité du pôle temporal", "averifier": true}
+ ]},
+ "Acoustic radiation": {"fr": "Radiation auditive", "la": "Radiatio acustica", "forme": "court faisceau transversal du corps géniculé médial au gyrus de Heschl, sous et derrière le noyau lenticulaire", "dans": ["Anterior limb of internal capsule", "Genu of internal capsule", "Posterior limb of internal capsule", "Base of peduncle", "White matter of telencephalon", "Thalamus", "Sublentiform part of internal capsule"], "morceaux": 1, "regles": [
+  {"t": "relie", "avec": ["Medial geniculate body", "Transverse temporal gyri"], "d": 2, "src": "S p.64 et 88", "txt": "du corps géniculé médial au gyrus de Heschl"},
+  {"t": "cote", "avec": "Putamen", "k": "inf", "min": 0.6, "src": "S p.64, 72 et 84", "txt": "passe sous l’arrière du noyau lenticulaire"},
+  {"t": "cote", "avec": "Optic radiation", "k": "sup", "min": 0.6, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "au-dessus de la radiation optique", "averifier": true},
+  {"t": "hors", "avec": ["Putamen", "Lateral ventricle", "Hippocampus"], "max": 0.05, "src": "S p.84", "txt": "ne traverse ni putamen, ni ventricule, ni hippocampe"}
+ ]},
+ "Olfactory radiation": {"fr": "Radiation olfactive (du cours)", "la": "", "forme": "liaison décrite par le cours entre le noyau antérieur du thalamus et l’uncus", "absente": {"interet": 1, "difficulte": 3, "cours": true, "note": "à signaler seulement"}, "conflits": [{"sujet": "existence", "dits": ["S p.64 : du noyau antérieur à l’uncus", "Terminologia Anatomica et traités récents : pas de structure de ce nom (à vérifier)"], "retenu": "ne pas construire"}], "regles": [
+  {"t": "oeil", "src": "S p.64", "txt": "non reconnue par les nomenclatures actuelles : ne pas la construire sans décision"}
+ ]},
+ "Ansa lenticularis": {"morceaux": [1, 3], "fr": "Anse lenticulaire", "la": "Ansa lenticularis", "forme": "nappe qui sort par la face inférieure du pallidum interne, contourne en avant et en bas la capsule interne, puis remonte vers le thalamus", "dans": ["Anterior limb of internal capsule", "Genu of internal capsule", "Posterior limb of internal capsule", "Base of peduncle", "White matter of telencephalon", "Hypothalamus", "Thalamus", "Internal segment of globus pallidus", "Fields of Forel"], "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "avec le faisceau lenticulaire : voie de sortie du pallidum"}, "regles": [
+  {"t": "relie", "avec": ["Internal segment of globus pallidus", "Ventral anterior nucleus of thalamus"], "d": 3, "src": "S p.74", "txt": "du pallidum au noyau ventral antérieur"},
+  {"t": "contact", "avec": ["Genu of internal capsule", "Posterior limb of internal capsule"], "d": 2, "src": "S p.74", "txt": "contourne en avant le faisceau pyramidal"},
+  {"t": "cote", "avec": "Subthalamic nucleus", "k": "ant", "min": 0.7, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en avant du noyau subthalamique", "averifier": true},
+  {"t": "hors", "avec": "Posterior limb of internal capsule", "max": 0.1, "src": "S p.74", "txt": "passe autour de la capsule, pas à travers"}
+ ]},
+ "Lenticular fasciculus": {"morceaux": [1, 4], "fr": "Faisceau lenticulaire (champ H2)", "la": "Fasciculus lenticularis", "forme": "fibres du pallidum interne qui traversent le bras postérieur et passent entre zona incerta et noyau subthalamique", "dans": ["Anterior limb of internal capsule", "Genu of internal capsule", "Base of peduncle", "White matter of telencephalon", "Posterior limb of internal capsule", "Internal segment of globus pallidus", "Fields of Forel", "Midbrain"], "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "avec l’anse lenticulaire"}, "conflits": [{"sujet": "trajet par rapport au faisceau pyramidal", "dits": ["S p.74 : passe en arrière de lui", "Nieuwenhuys (de mémoire) : traverse le bras postérieur"], "retenu": "S : à l’arrière de l’anse ; tracé à travers la capsule, à vérifier"}], "regles": [
+  {"t": "relie", "avec": ["Internal segment of globus pallidus", ["Zona incerta", "Subthalamic nucleus"]], "d": 2, "src": "S p.74", "txt": "du pallidum à la région sous-thalamique"},
+  {"t": "entre", "avec": ["Zona incerta", "Subthalamic nucleus"], "d": 4, "min": 0.3, "src": "S p.67 et 74", "txt": "entre zona incerta et noyau subthalamique"},
+  {"t": "contact", "avec": "Posterior limb of internal capsule", "d": 0.5, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "traverse le bras postérieur", "averifier": true}
+ ]},
+ "Thalamic fasciculus": {"fr": "Faisceau thalamique (champ H1)", "la": "Fasciculus thalamicus", "forme": "nappe horizontale entre le thalamus et la zona incerta", "dans": ["Thalamus", "White matter of telencephalon", "Fields of Forel"], "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "champs de Forel"}, "regles": [
+  {"t": "entre", "avec": [["Ventral lateral nucleus of thalamus", "Ventral anterior nucleus of thalamus", "Thalamus"], "Zona incerta"], "d": 5, "min": 0.5, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "entre thalamus et zona incerta", "averifier": true},
+  {"t": "contact", "avec": "Lenticular fasciculus", "d": 3, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "reçoit l’anse et le faisceau lenticulaire au champ H", "averifier": true}
+ ]},
+ "Nigrostriatal fibres": {"morceaux": [1, 3], "fr": "Fibres nigro-striées", "la": "Fibrae nigrostriatales", "forme": "fibres fines de la substance noire au striatum", "dans": ["Anterior limb of internal capsule", "Genu of internal capsule", "Base of peduncle", "White matter of telencephalon", "Posterior limb of internal capsule", "Midbrain", "Hypothalamus", "Internal segment of globus pallidus", "External segment of globus pallidus"], "absente": {"interet": 2, "difficulte": 2, "cours": false, "note": "schématique ; intérêt médical (Parkinson)"}, "regles": [
+  {"t": "relie", "avec": ["Substantia nigra", ["Caudate nucleus", "Putamen"]], "d": 2, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "de la substance noire au striatum", "averifier": true}
+ ]},
+ "Optic chiasm": {"fr": "Chiasma optique", "la": "Chiasma opticum", "forme": "lame blanche en X aplatie, au-dessus du diaphragme sellaire, en avant de l’infundibulum", "dans": ["Optic tract"], "regles": [
+  {"t": "taille", "axe": "lr", "min": 4.5, "max": 9, "src": "A Wagner et al. 1997, AJNR 18:723 (14,0 ± 1,68 mm) ; Bosler 2021 (12,0 ± 1,5 mm) (résumés lus)", "txt": "demi-largeur de 6 à 7 mm par côté (la pièce est paire ; largeur totale 12 à 14 mm)", "averifier": true},
+  {"t": "contact", "avec": "Optic nerve (II)", "d": 1.5, "src": "S p.47-48", "txt": "reçoit les nerfs optiques"},
+  {"t": "contact", "avec": "Optic tract", "d": 1.5, "src": "S p.48", "txt": "donne les tractus optiques"},
+  {"t": "cote", "avec": "Infundibulum of hypothalamus", "k": "ant", "min": 0.7, "src": "S p.49", "txt": "en avant de la tige pituitaire"},
+  {"t": "cote", "avec": "Hypothalamus", "k": "inf", "min": 0.7, "src": "S p.68", "txt": "sous l’avant de l’hypothalamus"},
+  {"t": "cote", "avec": "Anterior commissure", "k": "inf", "src": "S p.48 et 65", "txt": "sous la commissure antérieure"}
+ ]},
+ "Optic tract": {"fr": "Tractus optique", "la": "Tractus opticus", "forme": "bandelette plate qui contourne le pédoncule cérébral, du chiasma au corps géniculé latéral", "dans": ["Optic chiasm", "White matter of telencephalon"], "regles": [
+  {"t": "relie", "avec": ["Optic chiasm", "Lateral geniculate body"], "d": 1.5, "src": "S p.48", "txt": "du chiasma au corps géniculé latéral"},
+  {"t": "contact", "avec": ["Base of peduncle", "Midbrain"], "d": 2, "src": "S p.48-49", "txt": "contourne le pédoncule"},
+  {"t": "cote", "avec": ["Base of peduncle", "Midbrain"], "k": "lat", "min": 0.7, "src": "S p.48-49", "txt": "en dehors du mésencéphale"},
+  {"t": "cote", "avec": "Hippocampus", "k": "med", "min": 0.7, "src": "S p.77", "txt": "en dedans et au-dessus de l’hippocampe"},
+  {"t": "cote", "avec": "Putamen", "k": "inf", "min": 0.8, "src": "S p.74", "txt": "sous le noyau lenticulaire"},
+  {"t": "croise", "vrai": false, "src": "S p.48", "txt": "reste du même côté"}
+ ]},
+ "White matter of telencephalon": {"fr": "Substance blanche du télencéphale (centre semi-ovale)", "la": "Substantia alba telencephali", "forme": "masse blanche entre le cortex et les noyaux gris ; elle envoie une lame dans chaque gyrus", "dans": ["Corpus callosum", "Cingulum", "Superior longitudinal fasciculus", "Inferior longitudinal fasciculus", "Inferior fronto-occipital fasciculus", "Uncinate fasciculus", "Optic radiation", "Acoustic radiation", "Corona radiata", "Anterior thalamic radiation", "Superior thalamic radiation", "Pyramidal tract (cortex to medulla)", "Tapetum", "Forceps minor", "Forceps major", "Anterior limb of internal capsule", "Genu of internal capsule", "Posterior limb of internal capsule", "External capsule", "Extreme capsule", "Claustrum", "Insular lobe", "Fornix", "Stria terminalis", "Anterior commissure"], "morceaux": [1, 2], "regles": [
+  {"t": "cote", "avec": "Lateral ventricle", "k": "lat", "min": 0.5, "src": "S p.46", "txt": "entoure les ventricules latéraux"},
+  {"t": "hors", "avec": ["Lateral ventricle", "Thalamus", "Caudate nucleus", "Putamen"], "max": 0.03, "src": "S p.76-85", "txt": "laisse libres ventricules et noyaux gris"},
+  {"t": "oeil", "src": "S p.76-85", "txt": "en coupe, lames blanches jusqu’au sommet des gyri"}
+ ]}
+}

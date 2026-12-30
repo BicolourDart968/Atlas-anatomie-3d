@@ -10,7 +10,7 @@
   ["Les colonnes du fornix sont visibles.", true, "Elles bordent le foramen en avant."],
   ["Le corps calleux est coupé au niveau de son splénium.", false, "Il est coupé au niveau de son tronc ; le splénium est son extrémité postérieure."],
   ["Le 3e ventricule est visible.", true, "Le foramen le fait justement communiquer avec chaque ventricule latéral."],
-  ["On distingue le putamen et les globes pâles externe et interne.", true, "Le noyau lenticulaire est coupé avec ses trois parties, de dehors en dedans."],
+  ["On distingue le putamen et le globe pâle.", true, "Le putamen est en dehors, le globe pâle externe en dedans ; le globe pâle interne commence juste en arrière."],
   ["Le pulvinar est visible.", false, "C'est le pôle postérieur du thalamus ; seul le pôle antérieur est proche de ce plan."]]},
 {"theme": "coupes", "enonce": "Sur une coupe frontale postérieure, passant par le splénium et l'atrium :", "ref": "Question d'entraînement, rédigée d'après le cours 7", "coupe": 2, "p": [
   ["Le noyau lenticulaire est visible.", false, "Il n'y a plus de noyaux gris : on est trop en arrière."],

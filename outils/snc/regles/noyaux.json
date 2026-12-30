@@ -1,0 +1,1024 @@
+{
+ "_commun": {
+  "regles": [
+   {
+    "txt": "repère : ligne CA-CP du modèle, 28,6 mm de long contre 23 à 28 mm en général ; les positions « acpc » d’avant en arrière sont donc à lire avec leur tolérance",
+    "src": "mesure du modèle ; A Mavridis et al. 2013 (PMC3876692) : 26,3 mm en IRM, 27,3 mm sur pièces (extrait lu)",
+    "averifier": true
+   },
+   {
+    "txt": "coupe horizontale de Charcot, de dedans en dehors : V3, thalamus, capsule interne, pallidum interne, pallidum externe, putamen, capsule externe, claustrum, capsule extrême, insula",
+    "src": "S p.82-84"
+   },
+   {
+    "txt": "substance noire et noyau rouge : fiches dans la région tronc ; ici seulement leurs rapports avec le diencéphale",
+    "src": "S p.67-68"
+   },
+   {
+    "txt": "les noyaux du thalamus remplissent le thalamus sans trou ni recouvrement ; les lames blanches les séparent",
+    "src": "S p.61-62"
+   },
+   {
+    "txt": "les volumes histologiques sont plus petits que ceux de l’IRM (rétraction des tissus) : la source choisie est nommée dans chaque règle",
+    "src": "A Iglesias et al. 2018, NeuroImage 183:314-326, tableau 4"
+   }
+  ]
+ },
+ "Caudate nucleus": {
+  "fr": "Noyau caudé",
+  "la": "Nucleus caudatus",
+  "forme": "virgule en fer à cheval autour du thalamus : tête renflée qui bombe dans la corne frontale, corps qui s’amincit sur le bord du thalamus, queue fine qui descend derrière le pulvinar et longe le toit de la corne temporale jusqu’à l’amygdale",
+  "dans": ["Nucleus accumbens"],
+  "regles": [
+   {"t": "volume", "min": 2700, "max": 4500, "src": "A Potvin et al. 2016, NeuroImage 137:9-20, tableau 3 p.12", "txt": "environ 3500 mm³ (3552 à gauche, 3481 à droite ; écart type 427)"},
+   {"t": "cote", "avec": "Lateral ventricle", "k": "lat", "min": 0.7, "src": "S p.59 et 76", "txt": "paroi latérale du ventricule"},
+   {"t": "contact", "avec": "Lateral ventricle", "d": 2, "min": 0.2, "src": "S p.59", "txt": "au contact du ventricule sur toute sa longueur"},
+   {"t": "cote", "avec": "Thalamus", "k": "lat", "ou": {"axe": "si", "soi": [0.6, 1]}, "src": "S p.59 et 63", "txt": "le corps est en dehors du thalamus, dans le sillon thalamo-strié"},
+   {"t": "cote", "avec": "Thalamus", "k": "ant", "ou": {"axe": "ap", "soi": [0.7, 1]}, "src": "S p.59", "txt": "la tête est en avant du thalamus"},
+   {"t": "cote", "avec": "Putamen", "k": "med", "min": 0.8, "src": "S p.71", "txt": "en dedans du putamen, la capsule interne entre les deux"},
+   {"t": "cote", "avec": "Pulvinar", "k": "post", "min": 0.7, "ou": {"axe": "ap", "soi": [0, 0.12]}, "src": "S p.59", "txt": "la partie la plus postérieure contourne le pulvinar par derrière"},
+   {"t": "contact", "avec": "Amygdaloid body", "d": 3, "src": "S p.60 et 71", "txt": "la queue finit au contact de l’amygdale"},
+   {"t": "cote", "avec": "Hippocampus", "k": "sup", "min": 0.8, "ou": {"axe": "si", "soi": [0, 0.35]}, "src": "S p.76-77", "txt": "la queue est au-dessus de l’hippocampe, dans le toit de la corne temporale"},
+   {"t": "oeil", "src": "S p.81 et 87", "txt": "la queue est mince : quelques millimètres ; elle ne suit pas la corne occipitale"}
+  ],
+  "conflits": [
+   {"sujet": "volume", "dits": ["modèle actuel : 6721 mm³", "Potvin 2016 : environ 3500 mm³"], "retenu": "Potvin"},
+   {"sujet": "extrémité de la queue", "dits": ["S p.60 et 71 : finit à l’amygdale", "Gray 1918 : finit dans le putamen près du pôle temporal"], "retenu": "S"}
+  ]
+ },
+ "Putamen": {
+  "fr": "Putamen",
+  "la": "Putamen",
+  "forme": "grosse lentille à face latérale convexe et lisse, la plus latérale du noyau lenticulaire ; unie en avant à la tête du caudé",
+  "dans": ["Nucleus accumbens", "Caudolenticular grey bridges"],
+  "regles": [
+   {"t": "volume", "min": 3700, "max": 6400, "src": "A Potvin et al. 2016, NeuroImage 137:9-20, tableau 3 p.12", "txt": "environ 5000 mm³ (5156 à gauche, 4836 à droite ; écart type 664)"},
+   {"t": "cote", "avec": "External segment of globus pallidus", "k": "lat", "src": "S p.71", "txt": "en dehors du pallidum"},
+   {"t": "cote", "avec": "Claustrum", "k": "med", "src": "S p.72", "txt": "en dedans du claustrum"},
+   {"t": "cote", "avec": "External capsule", "k": "med", "src": "S p.72", "txt": "en dedans de la capsule externe"},
+   {"t": "cote", "avec": ["Anterior limb of internal capsule", "Genu of internal capsule", "Posterior limb of internal capsule"], "k": "lat", "min": 0.8, "src": "S p.72", "txt": "en dehors de la capsule interne"},
+   {"t": "contact", "avec": "Caudate nucleus", "d": 3, "src": "S p.71", "txt": "uni au caudé en avant et en bas, et par des ponts gris à travers le bras antérieur"},
+   {"t": "cote", "avec": "Anterior commissure", "k": "sup", "min": 0.8, "src": "S p.71", "txt": "au-dessus de la commissure antérieure, qui creuse sa face inférieure"},
+   {"t": "loin", "avec": "Thalamus", "d": 3, "src": "S p.72", "txt": "séparé du thalamus par la capsule et le pallidum"}
+  ]
+ },
+ "External segment of globus pallidus": {
+  "fr": "Globus pallidus externe (latéral)",
+  "la": "Globus pallidus lateralis",
+  "forme": "coin aplati entre le putamen et le pallidum interne, plus grand que lui",
+  "nom_douteux": "« Globe pâle » est l’ancien nom ; l’index emploie aussi « Globus pallidus » : unifier",
+  "regles": [
+   {"t": "cote", "avec": "Putamen", "k": "med", "src": "S p.71", "txt": "en dedans du putamen"},
+   {"t": "cote", "avec": "Internal segment of globus pallidus", "k": "lat", "src": "S p.71 et 74", "txt": "en dehors du pallidum interne"},
+   {"t": "volume", "min": 600, "max": 1100, "src": "A Yelnik 2002, cité par Wikipédia", "txt": "808 mm³", "averifier": true},
+   {"t": "rapport", "avec": "Internal segment of globus pallidus", "min": 1.2, "max": 2.6, "src": "A Potvin et al. 2016, NeuroImage 137:9-20, tableau 3 p.12 (pallidum entier : 1360 à 1439 mm³) et Ilinsky 2018 (interne : 496 mm³)", "txt": "plus grand que le segment interne"},
+   {"t": "cote", "avec": "Anterior commissure", "k": "sup", "min": 0.8, "src": "S p.71", "txt": "au-dessus de la commissure antérieure"},
+   {"t": "loin", "avec": "Claustrum", "d": 2, "src": "S p.71", "txt": "séparé du claustrum par le putamen"}
+  ]
+ },
+ "Internal segment of globus pallidus": {
+  "fr": "Globus pallidus interne (médial)",
+  "la": "Globus pallidus medialis",
+  "forme": "pointe médiale du noyau lenticulaire, en forme de coin tourné vers le genou de la capsule",
+  "nom_douteux": "« Globe pâle » : même remarque",
+  "regles": [
+   {"t": "volume", "min": 400, "max": 750, "src": "A Ilinsky et al. 2018, eNeuro 5(3) 0060-18.2018, tableau 1 (496 mm³)", "txt": "500 à 650 mm³ selon la méthode"},
+   {"t": "cote", "avec": "External segment of globus pallidus", "k": "med", "src": "S p.74", "txt": "en dedans du pallidum externe"},
+   {"t": "cote", "avec": ["Genu of internal capsule", "Posterior limb of internal capsule"], "k": "lat", "src": "S p.72", "txt": "en dehors de la capsule interne"},
+   {"t": "cote", "avec": "Thalamus", "k": "lat", "src": "S p.72 et 82", "txt": "en dehors du thalamus"},
+   {"t": "contact", "avec": ["Genu of internal capsule", "Posterior limb of internal capsule"], "d": 1.5, "min": 0.15, "src": "S p.72 et 82", "txt": "appuyé contre le genou et le bras postérieur"},
+   {"t": "cote", "avec": "Optic tract", "k": "sup", "min": 0.8, "src": "S p.74", "txt": "au-dessus du tractus optique"}
+  ]
+ },
+ "Claustrum": {
+  "fr": "Claustrum (avant-mur)",
+  "la": "Claustrum",
+  "forme": "lame grise très mince et verticale, parallèle à l’insula ; bord latéral ondulé comme les gyri de l’insula, bord inférieur épaissi vers l’amygdale",
+  "dans": ["White matter of telencephalon"],
+  "morceaux": 1,
+  "regles": [
+   {"t": "volume", "min": 800, "max": 2100, "src": "A Kang et al. 2025, arXiv 2503.01761, tableau 1 p.7 ; littérature au tableau 3 p.9", "txt": "1693 ± 239 à gauche, 1729 ± 272 à droite ; 800 à 960 dans d’autres études"},
+   {"t": "entre", "avec": ["External capsule", "Extreme capsule"], "d": 4, "min": 0.7, "src": "S p.72 et 82", "txt": "entre la capsule externe (en dedans) et la capsule extrême (en dehors)"},
+   {"t": "cote", "avec": "Putamen", "k": "lat", "src": "S p.72", "txt": "en dehors du putamen"},
+   {"t": "cote", "avec": "Insular lobe", "k": "med", "src": "S p.72", "txt": "en dedans de l’insula"},
+   {"t": "oeil", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "mince : 1 à 2 mm de gris sur presque toute sa hauteur, plus épais en bas", "averifier": true},
+   {"t": "oeil", "src": "A Kang et al. 2025, arXiv 2503.01761, p.7", "txt": "aussi étendu d’avant en arrière que le putamen, aussi haut que le putamen et l’amygdale réunis"},
+   {"t": "oeil", "src": "S p.81", "txt": "bord latéral plissé comme l’insula"}
+  ],
+  "conflits": [
+   {"sujet": "volume", "dits": ["Kang 2025 : 1700 mm³", "Milardi 2015 et Bernstein 2016 (cités au tableau 3) : 800 à 960 mm³"], "retenu": "toute la fourchette ; viser une lame continue et plus étendue que l’actuelle (827 mm³ en 2 morceaux)"}
+  ]
+ },
+ "Nucleus accumbens": {
+  "fr": "Noyau accumbens",
+  "la": "Nucleus accumbens",
+  "forme": "petite masse ovoïde qui unit en bas la tête du caudé et le putamen, sous le bras antérieur de la capsule",
+  "dans": ["Caudate nucleus", "Putamen"],
+  "absente": {"interet": 3, "difficulte": 2, "cours": false, "note": "striatum ventral ; à découper dans l’avant du striatum ou à ajouter à la jonction"},
+  "regles": [
+   {"t": "volume", "min": 260, "max": 750, "src": "A Potvin et al. 2016, NeuroImage 137:9-20, tableau 3 p.12", "txt": "446 mm³ à gauche, 511 à droite (écart type 129)"},
+   {"t": "relie", "avec": ["Caudate nucleus", "Putamen"], "d": 1.5, "src": "S p.71", "txt": "à la jonction entre tête du caudé et putamen"},
+   {"t": "cote", "avec": "Anterior limb of internal capsule", "k": "inf", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "sous le bras antérieur de la capsule interne", "averifier": true},
+   {"t": "cote", "avec": "Septal nuclei", "k": "lat", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en dehors du septum", "averifier": true},
+   {"t": "cote", "avec": "Anterior commissure", "k": "ant", "src": "A cibles stéréotaxiques usuelles (extraits de recherche, article non relu)", "txt": "en avant de la commissure antérieure", "averifier": true},
+   {"t": "acpc", "lat": 7, "ant": 17, "sup": -4, "tol": 4, "src": "A cibles stéréotaxiques usuelles (extraits de recherche, article non relu) : 6,5 à 7 mm en dehors, 2,5 à 3 en avant de la CA, 4 à 4,5 en dessous ; reporté sur la ligne CA-CP du modèle", "txt": "position du noyau", "averifier": true},
+   {"t": "contact", "avec": "Anterior perforated substance", "d": 6, "src": "S p.71", "txt": "la tête du caudé fait face à l’espace perforé antérieur"}
+  ]
+ },
+ "Caudolenticular grey bridges": {
+  "fr": "Ponts gris putamino-caudés",
+  "la": "Pontes grisei caudolenticulares",
+  "forme": "fines travées grises qui traversent le bras antérieur de la capsule et le rendent strié",
+  "dans": ["Anterior limb of internal capsule", "Caudate nucleus", "Putamen"],
+  "morceaux": [3, 20],
+  "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "donne le nom de corps strié ; visible en coupe horizontale"},
+  "regles": [
+   {"t": "relie", "avec": ["Caudate nucleus", "Putamen"], "d": 1, "src": "S p.71", "txt": "du caudé au putamen"},
+   {"t": "contact", "avec": "Anterior limb of internal capsule", "d": 0.5, "min": 0.3, "src": "S p.71 et 81", "txt": "traversent le bras antérieur"},
+   {"t": "oeil", "src": "S p.81", "txt": "aspect strié du bras antérieur"}
+  ]
+ },
+ "Medullary laminae of lentiform nucleus": {
+  "fr": "Lames médullaires du noyau lenticulaire",
+  "la": "Laminae medullares nuclei lentiformis",
+  "forme": "deux lames blanches courbes et verticales : latérale entre putamen et pallidum externe, médiale entre les deux pallidums",
+  "dans": ["White matter of telencephalon"],
+  "morceaux": 2,
+  "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "un simple intervalle clair entre les pièces peut suffire en coupe"},
+  "regles": [
+   {"t": "contact", "avec": "Putamen", "d": 1, "src": "S p.74", "txt": "la lame latérale borde le putamen"},
+   {"t": "contact", "avec": "Internal segment of globus pallidus", "d": 1, "src": "S p.74", "txt": "la lame médiale borde le pallidum interne"},
+   {"t": "entre", "avec": [["Putamen", "External segment of globus pallidus"], ["External segment of globus pallidus", "Internal segment of globus pallidus"]], "d": 8, "min": 0.5, "src": "S p.74", "txt": "entre les trois parties"},
+   {"t": "oeil", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "moins de 1 mm d’épaisseur", "averifier": true}
+  ]
+ },
+ "Amygdaloid body": {
+  "fr": "Corps amygdaloïde (amygdale)",
+  "la": "Corpus amygdaloideum",
+  "forme": "amande sous l’uncus, en avant de l’hippocampe et de la corne temporale",
+  "dans": ["Basolateral nuclear group of amygdaloid body", "Corticomedial nuclear group of amygdaloid body", "Central nucleus of amygdaloid body", "Anterior amygdaloid area"],
+  "regles": [
+   {"t": "volume", "min": 1100, "max": 1950, "src": "A Potvin et al. 2016, NeuroImage 137:9-20, tableau 3 p.12", "txt": "environ 1520 mm³ (écart type 192)"},
+   {"t": "cote", "avec": "Hippocampus", "k": "ant", "min": 0.7, "src": "S p.63 et 77", "txt": "en avant de l’hippocampe"},
+   {"t": "cote", "avec": "Temporal pole", "k": "post", "src": "S p.77", "txt": "en arrière du pôle temporal"},
+   {"t": "cote", "avec": ["Putamen", "External segment of globus pallidus"], "k": "inf", "min": 0.8, "src": "S p.72 et 74", "txt": "sous le noyau lenticulaire"},
+   {"t": "contact", "avec": "Lateral ventricle", "d": 3, "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "fait saillie au bout de la corne temporale"},
+   {"t": "contact", "avec": "Stria terminalis", "d": 2, "src": "S p.63 et 72", "txt": "la strie terminale en part"},
+   {"t": "acpc", "lat": 23, "ant": 7, "sup": -19, "tol": 6, "src": "A coordonnées MNI usuelles, de mémoire", "txt": "centre à environ 23 mm de la ligne médiane", "averifier": true}
+  ]
+ },
+ "Basolateral nuclear group of amygdaloid body": {
+  "fr": "Groupe basolatéral de l’amygdale",
+  "la": "Pars basolateralis corporis amygdaloidei",
+  "forme": "masse latérale et inférieure, la plus grande : noyaux latéral, basal et basal accessoire",
+  "dans": ["Amygdaloid body"],
+  "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "découpe interne de l’amygdale"},
+  "regles": [
+   {"t": "dans", "avec": "Amygdaloid body", "src": "A García-Amado & Prensa 2012, PLoS One, tableau 3", "txt": "dans l’amygdale"},
+   {"t": "rapport", "avec": "Amygdaloid body", "min": 0.6, "max": 0.85, "src": "A García-Amado & Prensa 2012, PLoS One, tableau 3 (759 sur 956 mm³)", "txt": "environ 80 % de l’amygdale"},
+   {"t": "cote", "avec": "Corticomedial nuclear group of amygdaloid body", "k": "lat", "src": "S p.74", "txt": "en dehors du groupe corticomédial"},
+   {"t": "oeil", "src": "A García-Amado & Prensa 2012, PLoS One, tableau 3", "txt": "latéral 376, basal 259, basal accessoire 123 mm³"}
+  ]
+ },
+ "Corticomedial nuclear group of amygdaloid body": {
+  "fr": "Groupe corticomédial de l’amygdale",
+  "la": "Pars corticomedialis corporis amygdaloidei",
+  "forme": "bande médiale et supérieure, sous l’uncus",
+  "dans": ["Amygdaloid body"],
+  "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "découpe interne de l’amygdale"},
+  "regles": [
+   {"t": "dans", "avec": "Amygdaloid body", "src": "A García-Amado & Prensa 2012, PLoS One, tableau 3", "txt": "dans l’amygdale"},
+   {"t": "rapport", "avec": "Amygdaloid body", "min": 0.06, "max": 0.16, "src": "A García-Amado & Prensa 2012, PLoS One, tableau 3 (94 sur 956 mm³)", "txt": "environ 10 % de l’amygdale"},
+   {"t": "cote", "avec": "Basolateral nuclear group of amygdaloid body", "k": "med", "src": "S p.74", "txt": "en dedans du groupe basolatéral"}
+  ]
+ },
+ "Central nucleus of amygdaloid body": {
+  "fr": "Noyau central de l’amygdale",
+  "la": "Nucleus centralis amygdalae",
+  "forme": "petit noyau supérieur et postérieur, d’où part la strie terminale",
+  "dans": ["Amygdaloid body"],
+  "absente": {"interet": 1, "difficulte": 2, "cours": false, "note": "découpe interne"},
+  "regles": [
+   {"t": "dans", "avec": "Amygdaloid body", "src": "A García-Amado & Prensa 2012, PLoS One, tableau 3", "txt": "dans l’amygdale"},
+   {"t": "rapport", "avec": "Amygdaloid body", "min": 0.03, "max": 0.1, "src": "A García-Amado & Prensa 2012, PLoS One, tableau 3 (60 sur 956 mm³)", "txt": "environ 6 % de l’amygdale"},
+   {"t": "cote", "avec": "Basolateral nuclear group of amygdaloid body", "k": "sup", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "au-dessus du groupe basolatéral", "averifier": true},
+   {"t": "contact", "avec": "Stria terminalis", "d": 3, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "origine de la strie terminale", "averifier": true}
+  ]
+ },
+ "Anterior amygdaloid area": {
+  "fr": "Aire amygdalienne antérieure",
+  "la": "Area amygdaloidea anterior",
+  "forme": "petite zone à l’avant de l’amygdale",
+  "dans": ["Amygdaloid body"],
+  "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "découpe interne"},
+  "regles": [
+   {"t": "dans", "avec": "Amygdaloid body", "src": "A García-Amado & Prensa 2012, PLoS One, tableau 3", "txt": "dans l’amygdale"},
+   {"t": "cote", "avec": ["Basolateral nuclear group of amygdaloid body", "Corticomedial nuclear group of amygdaloid body"], "k": "ant", "min": 0.7, "src": "S p.74", "txt": "en avant des autres noyaux"}
+  ]
+ },
+ "Septal nuclei": {
+  "fr": "Noyaux septaux",
+  "la": "Nuclei septales",
+  "forme": "petites masses grises paires à la base du septum pellucidum, devant la commissure antérieure",
+  "dans": ["Septum pellucidum"],
+  "morceaux": [1, 2],
+  "regles": [
+   {"t": "cote", "avec": "Septum pellucidum", "k": "inf", "min": 0.7, "src": "S p.58 et 63", "txt": "à la base du septum"},
+   {"t": "cote", "avec": "Anterior commissure", "k": "ant", "min": 0.7, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en avant et au-dessus de la commissure antérieure", "averifier": true},
+   {"t": "cote", "avec": "Corpus callosum", "k": "inf", "src": "S p.56", "txt": "sous le corps calleux"},
+   {"t": "contact", "avec": "Fornix", "d": 4, "src": "S p.58", "txt": "au contact des colonnes du fornix"},
+   {"t": "cote", "avec": "Lamina terminalis", "k": "sup", "min": 0.6, "src": "S p.56", "txt": "au-dessus de la lame terminale"},
+   {"t": "oeil", "src": "S p.58", "txt": "une masse de chaque côté de la ligne médiane, pas une pièce unique"}
+  ]
+ },
+ "Basal nucleus of Meynert": {
+  "fr": "Noyau basal (de Meynert), substance innominée",
+  "la": "Nucleus basalis",
+  "forme": "traînée grise aplatie sous le pallidum, de la bandelette diagonale au tractus optique",
+  "dans": ["White matter of telencephalon"],
+  "absente": {"interet": 2, "difficulte": 2, "cours": false, "note": "intérêt médical (Alzheimer, cholinergique)"},
+  "regles": [
+   {"t": "volume", "min": 34, "max": 68, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "50,8 mm³ par côté (écart type 8,2)"},
+   {"t": "cote", "avec": ["External segment of globus pallidus", "Internal segment of globus pallidus"], "k": "inf", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "sous le pallidum", "averifier": true},
+   {"t": "cote", "avec": "Anterior commissure", "k": "inf", "min": 0.8, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "sous la commissure antérieure", "averifier": true},
+   {"t": "cote", "avec": "Anterior perforated substance", "k": "sup", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "au-dessus de l’espace perforé antérieur", "averifier": true},
+   {"t": "cote", "avec": "Hypothalamus", "k": "lat", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en dehors de l’hypothalamus", "averifier": true}
+  ]
+ },
+ "Diagonal band": {
+  "fr": "Bandelette diagonale (de Broca)",
+  "la": "Stria diagonalis",
+  "forme": "bandelette qui longe le bord postérieur de l’espace perforé antérieur, du septum à l’amygdale",
+  "dans": ["Anterior perforated substance"],
+  "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "voies olfactives et septum"},
+  "regles": [
+   {"t": "volume", "min": 20, "max": 48, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "33,4 mm³ par côté"},
+   {"t": "contact", "avec": "Anterior perforated substance", "d": 1.5, "src": "S p.56", "txt": "traverse l’espace perforé antérieur"},
+   {"t": "contact", "avec": "Optic tract", "d": 4, "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "juste en avant du tractus optique"},
+   {"t": "relie", "avec": ["Septal nuclei", "Amygdaloid body"], "d": 5, "src": "S p.56", "txt": "du septum à l’amygdale"}
+  ]
+ },
+ "Anterior perforated substance": {
+  "fr": "Espace perforé antérieur",
+  "la": "Substantia perforata anterior",
+  "forme": "losange gris criblé de trous, en arrière du trigone olfactif, au-dessus duquel sont les noyaux gris",
+  "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "le nom existe comme repère ; surface à dessiner sur la base"},
+  "regles": [
+   {"t": "cote", "avec": "Anterior commissure", "k": "inf", "src": "S p.48", "txt": "sous la commissure antérieure"},
+   {"t": "cote", "avec": "Optic chiasm", "k": "lat", "src": "S p.47-48", "txt": "en dehors du chiasma"},
+   {"t": "cote", "avec": "Optic tract", "k": "ant", "min": 0.8, "src": "S p.48", "txt": "en avant du tractus optique"},
+   {"t": "cote", "avec": ["Caudate nucleus", "Putamen"], "k": "inf", "src": "S p.71", "txt": "sous la tête du caudé et le putamen"},
+   {"t": "contact", "avec": "Lateral lenticulostriate arteries", "d": 2, "src": "S p.47-48", "txt": "traversé par les artères striées"},
+   {"t": "oeil", "src": "S p.48", "txt": "entre les racines olfactives médiale et latérale"}
+  ]
+ },
+ "Thalamus": {
+  "fr": "Thalamus",
+  "la": "Thalamus",
+  "forme": "œuf oblique en avant et en dedans : petite extrémité antérieure qui borde le foramen de Monro, grosse extrémité postérieure (pulvinar) en surplomb du mésencéphale",
+  "dans": ["Anterior nuclei of thalamus", "Mediodorsal nucleus of thalamus", "Centromedian nucleus", "Ventral anterior nucleus of thalamus", "Ventral lateral nucleus of thalamus", "Ventral posterolateral nucleus", "Ventral posteromedial nucleus", "Pulvinar", "Reticular nucleus of thalamus", "Parafascicular nucleus", "Central lateral nucleus", "Lateral dorsal nucleus", "Lateral posterior nucleus", "Internal medullary lamina of thalamus", "External medullary lamina of thalamus", "Interthalamic adhesion", "Mammillothalamic tract"],
+  "regles": [
+   {"t": "volume", "min": 5400, "max": 9300, "src": "A Potvin et al. 2016, NeuroImage 137:9-20, tableau 3 p.12", "txt": "7955 mm³ à gauche, 7158 à droite (écart type 766)"},
+   {"t": "taille", "axe": "grand", "min": 30, "max": 42, "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "environ 4 cm de long"},
+   {"t": "cote", "avec": "Third ventricle", "k": "lat", "src": "S p.59 et 63", "txt": "paroi latérale du 3e ventricule"},
+   {"t": "cote", "avec": ["Anterior limb of internal capsule", "Genu of internal capsule", "Posterior limb of internal capsule"], "k": "med", "min": 0.8, "src": "S p.60 et 72", "txt": "en dedans de la capsule interne"},
+   {"t": "cote", "avec": "Caudate nucleus", "k": "post", "min": 0.6, "src": "S p.59", "txt": "en arrière de la tête du caudé"},
+   {"t": "cote", "avec": "Midbrain", "k": "sup", "src": "S p.67", "txt": "le pulvinar repose sur le mésencéphale"},
+   {"t": "cote", "avec": ["Fornix", "Corpus callosum"], "k": "inf", "min": 0.8, "src": "S p.59 et 63", "txt": "sous le fornix et le corps calleux"},
+   {"t": "croise", "vrai": false, "src": "S p.63", "txt": "chaque thalamus reste de son côté"}
+  ],
+  "conflits": [
+   {"sujet": "dimensions", "dits": ["S p.55 : 4 × 4 × 2 cm", "Gray 1918 : environ 4 cm de long", "Potvin 2016 : 7 à 8 cm³, incompatible avec 4 × 4 × 2 cm (environ 16 cm³ pour un ovoïde)"], "retenu": "longueur de 4 cm (S et Gray), volume de Potvin"},
+   {"sujet": "volume", "dits": ["Potvin 2016 (FreeSurfer) : 7200 à 8000 mm³", "Iglesias 2018 (somme des noyaux) : 5571 mm³"], "retenu": "fourchette couvrant les deux"}
+  ]
+ },
+ "Anterior nuclei of thalamus": {
+  "fr": "Noyaux antérieurs du thalamus",
+  "la": "Nuclei anteriores thalami",
+  "forme": "saillie du tubercule antérieur, prise dans la fourche de la lame médullaire interne",
+  "dans": ["Thalamus"],
+  "regles": [
+   {"t": "dans", "avec": "Thalamus", "min": 0.85, "src": "S p.62", "txt": "dans le thalamus"},
+   {"t": "cote", "avec": ["Mediodorsal nucleus of thalamus", "Ventral anterior nucleus of thalamus", "Ventral lateral nucleus of thalamus", "Ventral posterolateral nucleus", "Ventral posteromedial nucleus", "Pulvinar"], "k": "ant", "min": 0.75, "src": "S p.61-62", "txt": "le plus antérieur"},
+   {"t": "cote", "avec": "Ventral anterior nucleus of thalamus", "k": "med", "min": 0.7, "src": "S p.62", "txt": "en dedans et au-dessus du ventral antérieur"},
+   {"t": "contact", "avec": "Mammillothalamic tract", "d": 1.5, "src": "S p.70 et 83", "txt": "reçoit le faisceau mamillo-thalamique"},
+   {"t": "contact", "avec": "Lateral ventricle", "d": 4, "src": "S p.59", "txt": "affleure au plancher du ventricule latéral et au foramen de Monro"},
+   {"t": "volume", "min": 70, "max": 240, "src": "A Iglesias et al. 2018, NeuroImage 183:314-326, tableau 4", "txt": "100 mm³ pour l’antéro-ventral seul ; borne haute estimée pour tout le groupe", "averifier": true},
+   {"t": "acpc", "lat": 5.5, "ant": 1, "sup": 11, "tol": 4, "src": "A cibles stéréotaxiques usuelles (extraits de recherche, article non relu)", "txt": "5 à 6 mm en dehors, 10 à 12 au-dessus de la ligne CA-CP", "averifier": true}
+  ]
+ },
+ "Mediodorsal nucleus of thalamus": {
+  "fr": "Noyau dorso-médial (médiodorsal) du thalamus",
+  "la": "Nucleus mediodorsalis thalami",
+  "forme": "masse ovoïde médiale, entre la lame médullaire interne et le 3e ventricule",
+  "nom_douteux": "« dorso-médian » est le nom du cours ; TA : dorso-médial ou médiodorsal ; garder en alias",
+  "dans": ["Thalamus"],
+  "regles": [
+   {"t": "dans", "avec": "Thalamus", "min": 0.85, "src": "S p.62", "txt": "dans le thalamus"},
+   {"t": "volume", "min": 600, "max": 1200, "src": "A Iglesias et al. 2018, NeuroImage 183:314-326, tableau 4", "txt": "851 mm³ (606 + 245)"},
+   {"t": "cote", "avec": ["Ventral anterior nucleus of thalamus", "Ventral lateral nucleus of thalamus", "Ventral posterolateral nucleus", "Ventral posteromedial nucleus"], "k": "med", "src": "S p.62", "txt": "en dedans du groupe ventral"},
+   {"t": "cote", "avec": "Centromedian nucleus", "k": "med", "min": 0.7, "src": "S p.62", "txt": "en dedans du centre médian"},
+   {"t": "contact", "avec": "Third ventricle", "d": 4, "src": "S p.59 et 62", "txt": "borde le 3e ventricule"},
+   {"t": "cote", "avec": "Anterior nuclei of thalamus", "k": "post", "min": 0.8, "src": "S p.61-62", "txt": "en arrière des noyaux antérieurs"},
+   {"t": "cote", "avec": "Pulvinar", "k": "ant", "min": 0.8, "src": "S p.61", "txt": "en avant du pulvinar"}
+  ],
+  "conflits": [
+   {"sujet": "volume", "dits": ["modèle actuel : 1707 mm³", "Iglesias 2018 : 851 mm³"], "retenu": "Iglesias"}
+  ]
+ },
+ "Centromedian nucleus": {
+  "fr": "Noyau centromédian (centre médian de Luys)",
+  "la": "Nucleus centromedianus",
+  "forme": "noyau arrondi, le plus gros des noyaux intralaminaires, dans un dédoublement de la lame médullaire interne",
+  "nom_douteux": "« Noyau intralaminaire (centre médian) » : le cours ne cite qu’un noyau intralaminaire ; il y en a plusieurs. Nom exact : noyau centromédian",
+  "dans": ["Thalamus"],
+  "regles": [
+   {"t": "dans", "avec": "Thalamus", "min": 0.85, "src": "S p.62", "txt": "dans le thalamus"},
+   {"t": "contact", "avec": "Internal medullary lamina of thalamus", "d": 1, "src": "S p.62", "txt": "logé dans la lame médullaire interne"},
+   {"t": "cote", "avec": "Mediodorsal nucleus of thalamus", "k": "lat", "min": 0.7, "src": "A Iglesias et al. 2018, NeuroImage 183:314-326, tableau 2", "txt": "en dehors et au-dessous du dorso-médial"},
+   {"t": "cote", "avec": "Ventral posteromedial nucleus", "k": "med", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en dedans du ventral postéro-médial", "averifier": true},
+   {"t": "cote", "avec": "Pulvinar", "k": "ant", "min": 0.8, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en avant du pulvinar", "averifier": true},
+   {"t": "acpc", "lat": 10, "ant": -12, "sup": 0, "tol": 4, "src": "A cibles stéréotaxiques usuelles (extraits de recherche, article non relu)", "txt": "9 à 10 mm en dehors, au niveau de la ligne CA-CP, 1 mm en avant de la CP", "averifier": true}
+  ]
+ },
+ "Ventral anterior nucleus of thalamus": {
+  "fr": "Noyau ventral antérieur",
+  "la": "Nucleus ventralis anterior thalami",
+  "forme": "premier du groupe ventral, derrière et en dehors des noyaux antérieurs",
+  "dans": ["Thalamus"],
+  "regles": [
+   {"t": "dans", "avec": "Thalamus", "min": 0.85, "src": "S p.62", "txt": "dans le thalamus"},
+   {"t": "volume", "min": 230, "max": 560, "src": "A Iglesias et al. 2018, NeuroImage 183:314-326, tableau 4 (343 mm³) ; A Ilinsky et al. 2018, eNeuro 5(3) 0060-18.2018, tableau 1 (68 + 457 mm³)", "txt": "340 à 525 mm³"},
+   {"t": "cote", "avec": "Ventral lateral nucleus of thalamus", "k": "ant", "min": 0.8, "src": "S p.61", "txt": "en avant du ventral latéral"},
+   {"t": "cote", "avec": "Mediodorsal nucleus of thalamus", "k": "lat", "src": "S p.62", "txt": "en dehors du dorso-médial"},
+   {"t": "contact", "avec": "Mammillothalamic tract", "d": 2, "src": "A Ilinsky et al. 2018, eNeuro 5(3) 0060-18.2018", "txt": "le faisceau mamillo-thalamique traverse ou borde sa partie médiale"},
+   {"t": "oeil", "src": "A Ilinsky et al. 2018, eNeuro 5(3) 0060-18.2018", "txt": "thalamus moteur entièrement au-dessus du plan CA-CP"}
+  ]
+ },
+ "Ventral lateral nucleus of thalamus": {
+  "fr": "Noyau ventral latéral",
+  "la": "Nucleus ventralis lateralis thalami",
+  "forme": "bloc latéral moyen du thalamus",
+  "dans": ["Thalamus"],
+  "regles": [
+   {"t": "dans", "avec": "Thalamus", "min": 0.85, "src": "S p.62", "txt": "dans le thalamus"},
+   {"t": "volume", "min": 600, "max": 1500, "src": "A Ilinsky et al. 2018, eNeuro 5(3) 0060-18.2018, tableau 1", "txt": "844 mm³"},
+   {"t": "cote", "avec": "Ventral anterior nucleus of thalamus", "k": "post", "min": 0.8, "src": "S p.61", "txt": "en arrière du ventral antérieur"},
+   {"t": "cote", "avec": ["Ventral posterolateral nucleus", "Ventral posteromedial nucleus"], "k": "ant", "min": 0.8, "src": "S p.61", "txt": "en avant du ventral postérieur"},
+   {"t": "cote", "avec": "Mediodorsal nucleus of thalamus", "k": "lat", "src": "S p.62", "txt": "en dehors du dorso-médial"},
+   {"t": "cote", "avec": "Posterior limb of internal capsule", "k": "med", "src": "S p.62", "txt": "en dedans du bras postérieur"}
+  ],
+  "conflits": [
+   {"sujet": "volume", "dits": ["modèle actuel : 536 mm³", "Ilinsky 2018 : 844 mm³"], "retenu": "Ilinsky"}
+  ]
+ },
+ "Ventral posterolateral nucleus": {
+  "fr": "Noyau ventral postéro-latéral",
+  "la": "Nucleus ventralis posterolateralis thalami",
+  "forme": "bloc latéral et postérieur du groupe ventral (sensibilité du corps)",
+  "dans": ["Thalamus"],
+  "regles": [
+   {"t": "dans", "avec": "Thalamus", "min": 0.85, "src": "S p.62", "txt": "dans le thalamus"},
+   {"t": "cote", "avec": "Ventral posteromedial nucleus", "k": "lat", "src": "S p.62", "txt": "en dehors du ventral postéro-médial"},
+   {"t": "cote", "avec": "Ventral lateral nucleus of thalamus", "k": "post", "min": 0.8, "src": "S p.61", "txt": "en arrière du ventral latéral"},
+   {"t": "cote", "avec": "Pulvinar", "k": "ant", "min": 0.8, "src": "S p.61", "txt": "en avant du pulvinar"},
+   {"t": "cote", "avec": "Posterior limb of internal capsule", "k": "med", "src": "S p.62", "txt": "en dedans du bras postérieur"},
+   {"t": "cote", "avec": "Lateral geniculate body", "k": "sup", "src": "S p.67", "txt": "au-dessus du corps géniculé latéral"}
+  ]
+ },
+ "Ventral posteromedial nucleus": {
+  "fr": "Noyau ventral postéro-médial",
+  "la": "Nucleus ventralis posteromedialis thalami",
+  "forme": "croissant médial du groupe ventral postérieur (sensibilité de la face)",
+  "dans": ["Thalamus"],
+  "regles": [
+   {"t": "dans", "avec": "Thalamus", "min": 0.85, "src": "S p.62", "txt": "dans le thalamus"},
+   {"t": "cote", "avec": "Ventral posterolateral nucleus", "k": "med", "src": "S p.62", "txt": "en dedans du ventral postéro-latéral"},
+   {"t": "cote", "avec": "Centromedian nucleus", "k": "lat", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "coiffe en dehors le centre médian", "averifier": true},
+   {"t": "cote", "avec": "Ventral lateral nucleus of thalamus", "k": "post", "min": 0.8, "src": "S p.61", "txt": "en arrière du ventral latéral"},
+   {"t": "rapport", "avec": "Ventral posterolateral nucleus", "min": 0.25, "max": 1.0, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "plus petit que le VPL", "averifier": true}
+  ],
+  "conflits": [
+   {"sujet": "proportion", "dits": ["modèle actuel : VPM 348 mm³ et VPL 264 mm³", "atlas thalamiques : VPL plus grand que VPM (Iglesias réunit le VPM médial au VPL)"], "retenu": "VPL plus grand, à vérifier"}
+  ]
+ },
+ "Pulvinar": {
+  "fr": "Pulvinar",
+  "la": "Pulvinar thalami",
+  "forme": "grosse extrémité postérieure, arrondie, en surplomb des corps géniculés et des colliculus",
+  "dans": ["Thalamus"],
+  "regles": [
+   {"t": "dans", "avec": "Thalamus", "min": 0.85, "src": "S p.62", "txt": "dans le thalamus"},
+   {"t": "cote", "avec": ["Mediodorsal nucleus of thalamus", "Ventral posterolateral nucleus", "Ventral posteromedial nucleus", "Ventral lateral nucleus of thalamus"], "k": "post", "min": 0.8, "src": "S p.59 et 61", "txt": "en arrière des autres noyaux"},
+   {"t": "cote", "avec": ["Lateral geniculate body", "Medial geniculate body"], "k": "sup", "src": "S p.67", "txt": "au-dessus des corps géniculés"},
+   {"t": "cote", "avec": "Superior colliculus", "k": "sup", "min": 0.8, "src": "S p.67", "txt": "au-dessus du colliculus supérieur"},
+   {"t": "cote", "avec": "Pineal gland", "k": "lat", "src": "S p.61 et 65", "txt": "en dehors de l’épiphyse"},
+   {"t": "oeil", "src": "S p.59", "txt": "la queue du noyau caudé tourne derrière et en dehors de lui"},
+   {"t": "rapport", "avec": "Thalamus", "min": 0.15, "max": 0.4, "src": "A Iglesias et al. 2018, NeuroImage 183:314-326, tableau 2 (le PuL occupe l’essentiel du thalamus caudal)", "txt": "le plus gros noyau", "averifier": true}
+  ]
+ },
+ "Reticular nucleus of thalamus": {
+  "fr": "Noyau réticulaire du thalamus",
+  "la": "Nucleus reticularis thalami",
+  "forme": "coque grise très mince, courbe, plaquée sur les faces latérale et antérieure du thalamus",
+  "dans": ["Thalamus"],
+  "regles": [
+   {"t": "cote", "avec": ["Ventral anterior nucleus of thalamus", "Ventral lateral nucleus of thalamus", "Ventral posterolateral nucleus"], "k": "lat", "src": "S p.62", "txt": "en dehors du groupe ventral"},
+   {"t": "cote", "avec": ["Genu of internal capsule", "Posterior limb of internal capsule"], "k": "med", "src": "S p.62", "txt": "en dedans de la capsule interne"},
+   {"t": "contact", "avec": "External medullary lamina of thalamus", "d": 1.5, "src": "S p.62", "txt": "séparé des autres noyaux par la lame médullaire externe"},
+   {"t": "oeil", "src": "A Iglesias et al. 2018, NeuroImage 183:314-326, tableau 2", "txt": "enveloppe le thalamus en avant, en dehors et en dessous"},
+   {"t": "oeil", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "épaisseur de l’ordre du millimètre", "averifier": true}
+  ]
+ },
+ "Internal medullary lamina of thalamus": {
+  "fr": "Lame médullaire interne du thalamus",
+  "la": "Lamina medullaris medialis thalami",
+  "forme": "cloison blanche verticale, bifurquée en avant autour des noyaux antérieurs, dédoublée autour du centre médian, arrêtée avant le pulvinar",
+  "dans": ["Thalamus"],
+  "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "organise toute la coupe du thalamus ; peut être la fente entre les noyaux"},
+  "regles": [
+   {"t": "entre", "avec": ["Mediodorsal nucleus of thalamus", ["Ventral anterior nucleus of thalamus", "Ventral lateral nucleus of thalamus", "Ventral posterolateral nucleus", "Ventral posteromedial nucleus"]], "d": 8, "min": 0.4, "src": "S p.62", "txt": "entre le dorso-médial et le groupe ventral"},
+   {"t": "contact", "avec": "Anterior nuclei of thalamus", "d": 1, "src": "S p.62", "txt": "sa fourche antérieure enserre les noyaux antérieurs"},
+   {"t": "contact", "avec": "Centromedian nucleus", "d": 1, "src": "S p.62", "txt": "se dédouble autour du centre médian"},
+   {"t": "cote", "avec": "Pulvinar", "k": "ant", "min": 0.8, "src": "S p.62", "txt": "s’arrête avant le pulvinar"},
+   {"t": "dans", "avec": "Thalamus", "src": "S p.62", "txt": "dans le thalamus"}
+  ]
+ },
+ "External medullary lamina of thalamus": {
+  "fr": "Lame médullaire externe du thalamus",
+  "la": "Lamina medullaris lateralis thalami",
+  "forme": "lame blanche mince, courbe, entre le groupe ventral et le noyau réticulaire",
+  "dans": ["Thalamus"],
+  "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "intervalle clair en coupe"},
+  "regles": [
+   {"t": "entre", "avec": [["Ventral anterior nucleus of thalamus", "Ventral lateral nucleus of thalamus", "Ventral posterolateral nucleus"], "Reticular nucleus of thalamus"], "d": 4, "min": 0.7, "src": "S p.62", "txt": "entre groupe ventral et réticulaire"}
+  ]
+ },
+ "Parafascicular nucleus": {
+  "fr": "Noyau parafasciculaire",
+  "la": "Nucleus parafascicularis thalami",
+  "forme": "petit noyau intralaminaire, en dedans du centre médian",
+  "dans": ["Thalamus"],
+  "absente": {"interet": 1, "difficulte": 2, "cours": false, "note": "complexe CM-Pf"},
+  "regles": [
+   {"t": "dans", "avec": "Thalamus", "min": 0.85, "src": "S p.62", "txt": "dans le thalamus"},
+   {"t": "cote", "avec": "Centromedian nucleus", "k": "med", "src": "A Iglesias et al. 2018, NeuroImage 183:314-326, tableau 2", "txt": "en dedans du centre médian"},
+   {"t": "contact", "avec": "Centromedian nucleus", "d": 1, "src": "A Iglesias et al. 2018, NeuroImage 183:314-326, tableau 2", "txt": "au contact du centre médian"},
+   {"t": "cote", "avec": "Third ventricle", "k": "lat", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en dehors du 3e ventricule", "averifier": true}
+  ]
+ },
+ "Central lateral nucleus": {
+  "fr": "Noyau central latéral",
+  "la": "Nucleus centralis lateralis thalami",
+  "forme": "lame grise dans la lame médullaire interne, au-dessus du dorso-médial",
+  "dans": ["Thalamus"],
+  "absente": {"interet": 1, "difficulte": 2, "cours": false, "note": "noyau intralaminaire"},
+  "regles": [
+   {"t": "dans", "avec": "Thalamus", "min": 0.85, "src": "S p.62", "txt": "dans le thalamus"},
+   {"t": "cote", "avec": "Mediodorsal nucleus of thalamus", "k": "sup", "min": 0.6, "src": "A Iglesias et al. 2018, NeuroImage 183:314-326, tableau 2", "txt": "au-dessus du dorso-médial"},
+   {"t": "contact", "avec": "Internal medullary lamina of thalamus", "d": 1, "src": "S p.62", "txt": "dans la lame médullaire interne"}
+  ]
+ },
+ "Lateral dorsal nucleus": {
+  "fr": "Noyau latéral dorsal",
+  "la": "Nucleus dorsalis lateralis thalami",
+  "forme": "petit noyau du dessus, derrière les noyaux antérieurs",
+  "dans": ["Thalamus"],
+  "absente": {"interet": 1, "difficulte": 2, "cours": false, "note": "complète le dessus du thalamus"},
+  "regles": [
+   {"t": "dans", "avec": "Thalamus", "min": 0.85, "src": "S p.62", "txt": "dans le thalamus"},
+   {"t": "cote", "avec": ["Ventral anterior nucleus of thalamus", "Ventral lateral nucleus of thalamus"], "k": "sup", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "au-dessus du groupe ventral", "averifier": true},
+   {"t": "cote", "avec": "Anterior nuclei of thalamus", "k": "post", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en arrière des noyaux antérieurs", "averifier": true}
+  ]
+ },
+ "Lateral posterior nucleus": {
+  "fr": "Noyau latéral postérieur",
+  "la": "Nucleus lateralis posterior thalami",
+  "forme": "noyau du dessus, entre le latéral dorsal et le pulvinar",
+  "dans": ["Thalamus"],
+  "absente": {"interet": 1, "difficulte": 2, "cours": false, "note": "complète le dessus du thalamus"},
+  "regles": [
+   {"t": "dans", "avec": "Thalamus", "min": 0.85, "src": "S p.62", "txt": "dans le thalamus"},
+   {"t": "cote", "avec": ["Ventral lateral nucleus of thalamus", "Ventral posterolateral nucleus"], "k": "sup", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "au-dessus du groupe ventral", "averifier": true},
+   {"t": "cote", "avec": "Pulvinar", "k": "ant", "min": 0.8, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en avant du pulvinar", "averifier": true}
+  ]
+ },
+ "Lateral geniculate body": {
+  "fr": "Corps géniculé latéral",
+  "la": "Corpus geniculatum laterale",
+  "forme": "petite saillie en selle sous le pulvinar, où aboutit le tractus optique",
+  "dans": ["Thalamus"],
+  "regles": [
+   {"t": "volume", "min": 66, "max": 170, "src": "A Iglesias et al. 2018, NeuroImage 183:314-326, tableau 4 (124 mm³) ; Andrews 1997, J Neurosci 17:2859 (118 mm³, extrait lu)", "txt": "environ 120 mm³ ; 66 à 152 mm³ dans une série plus ancienne", "averifier": true},
+   {"t": "cote", "avec": "Pulvinar", "k": "inf", "src": "S p.67", "txt": "sous le pulvinar"},
+   {"t": "cote", "avec": "Medial geniculate body", "k": "lat", "src": "S p.67", "txt": "en dehors du corps géniculé médial"},
+   {"t": "contact", "avec": "Optic tract", "d": 1.5, "src": "S p.48 et 67", "txt": "reçoit le tractus optique"},
+   {"t": "contact", "avec": "Optic radiation", "d": 2, "src": "S p.64 et 88", "txt": "origine de la radiation optique"},
+   {"t": "cote", "avec": "Hippocampus", "k": "sup", "min": 0.8, "src": "S p.77", "txt": "au-dessus de l’hippocampe"},
+   {"t": "acpc", "lat": 22, "ant": -14, "sup": -6, "tol": 5, "src": "A coordonnées MNI usuelles, de mémoire", "txt": "à environ 22 mm de la ligne médiane", "averifier": true}
+  ]
+ },
+ "Medial geniculate body": {
+  "fr": "Corps géniculé médial",
+  "la": "Corpus geniculatum mediale",
+  "forme": "saillie ovale sous le pulvinar, en dehors du colliculus supérieur",
+  "dans": ["Thalamus"],
+  "regles": [
+   {"t": "volume", "min": 55, "max": 150, "src": "A Iglesias et al. 2018, NeuroImage 183:314-326, tableau 4", "txt": "environ 99 mm³"},
+   {"t": "cote", "avec": "Pulvinar", "k": "inf", "src": "S p.67", "txt": "sous le pulvinar"},
+   {"t": "cote", "avec": "Lateral geniculate body", "k": "med", "src": "S p.67", "txt": "en dedans du corps géniculé latéral"},
+   {"t": "contact", "avec": "Brachium of inferior colliculus", "d": 1.5, "src": "S p.67", "txt": "reçoit le bras du colliculus inférieur"},
+   {"t": "contact", "avec": "Acoustic radiation", "d": 2, "src": "S p.64 et 88", "txt": "origine de la radiation auditive"},
+   {"t": "rapport", "avec": "Lateral geniculate body", "min": 0.5, "max": 1.1, "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination) ; A Iglesias et al. 2018, NeuroImage 183:314-326, tableau 4", "txt": "un peu plus petit que le latéral"}
+  ]
+ },
+ "Interthalamic adhesion": {
+  "fr": "Adhésion interthalamique",
+  "la": "Adhesio interthalamica",
+  "forme": "petit pont gris entre les deux thalamus, à travers le 3e ventricule ; absent chez une partie des sujets",
+  "dans": ["Thalamus", "Third ventricle", "Mediodorsal nucleus of thalamus"],
+  "regles": [
+   {"t": "relie", "avec": ["Thalamus", "@Thalamus"], "d": 1, "src": "S p.63", "txt": "unit les deux thalamus"},
+   {"t": "taille", "axe": "ap", "min": 5, "max": 12, "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "environ 1 cm d’avant en arrière"},
+   {"t": "contact", "avec": "Third ventricle", "d": 1.5, "min": 0.3, "src": "S p.63 et 65", "txt": "traverse le 3e ventricule, qui passe autour"},
+   {"t": "cote", "avec": "Hypothalamus", "k": "sup", "src": "S p.65", "txt": "au-dessus du sillon hypothalamique"},
+   {"t": "oeil", "src": "S p.63", "txt": "gris, sans fibres commissurales"}
+  ]
+ },
+ "Habenula": {
+  "fr": "Habénula (triangle de l’habénula)",
+  "la": "Trigonum habenulare",
+  "forme": "petit triangle pair au bout postérieur de la strie médullaire, en avant de l’épiphyse",
+  "nom_douteux": "le nom affiché est l’anglais/latin « Habenula » ; français : habénula. Une seule pièce médiane au lieu de deux",
+  "morceaux": [2, 3],
+  "regles": [
+   {"t": "contact", "avec": "Stria medullaris thalami", "d": 1.5, "src": "S p.61", "txt": "au bout de la strie médullaire"},
+   {"t": "contact", "avec": "Habenular commissure", "d": 1.5, "src": "S p.61", "txt": "unie à l’autre par la commissure habénulaire"},
+   {"t": "cote", "avec": "Thalamus", "k": "post", "min": 0.5, "src": "S p.61 et 65", "txt": "à l’arrière et en dedans du thalamus"},
+   {"t": "cote", "avec": "Posterior commissure", "k": "sup", "src": "S p.65", "txt": "au-dessus de la commissure postérieure"},
+   {"t": "volume", "min": 35, "max": 75, "src": "A Lawson et al. 2013, NeuroImage (résumé lu)", "txt": "31 à 33 mm³ par côté en histologie, 19 en IRM ; pièce unique : somme des deux côtés", "averifier": true},
+   {"t": "cote", "avec": "Pineal gland", "k": "ant", "src": "S p.61", "txt": "en avant de l’épiphyse"}
+  ]
+ },
+ "Habenular commissure": {
+  "fr": "Commissure habénulaire (interhabénulaire)",
+  "la": "Commissura habenularum",
+  "forme": "petit cordon transversal au bord supérieur de la tige de l’épiphyse",
+  "nom_douteux": "« Commissure interhabénulaire » est le nom du cours ; TA : commissure habénulaire ; garder les deux",
+  "regles": [
+   {"t": "croise", "vrai": true, "src": "S p.61", "txt": "passe la ligne médiane"},
+   {"t": "contact", "avec": "Habenula", "d": 1, "src": "S p.61", "txt": "unit les deux habénulas"},
+   {"t": "contact", "avec": "Pineal gland", "d": 1.5, "src": "S p.61", "txt": "l’épiphyse s’y attache"},
+   {"t": "cote", "avec": "Posterior commissure", "k": "sup", "src": "S p.65", "txt": "au-dessus de la commissure postérieure, le récessus pinéal entre les deux"}
+  ]
+ },
+ "Pineal gland": {
+  "fr": "Glande pinéale (épiphyse)",
+  "la": "Glandula pinealis",
+  "forme": "petit cône à pointe postérieure, couché entre les colliculus supérieurs, sous le splénium",
+  "regles": [
+   {"t": "taille", "axe": "grand", "min": 5, "max": 11, "src": "A Gray 1918, Anatomy of the Human Body, sect. IX « The Fore-brain » (reproduction en ligne theodora.com, sans pagination)", "txt": "environ 8 mm de long"},
+   {"t": "volume", "min": 25, "max": 160, "src": "A volumétrie IRM 3D (résumé lu, auteurs non relus) : médiane 54,6 mm³, moyenne 78 ± 89", "txt": "très variable", "averifier": true},
+   {"t": "contact", "avec": "Habenular commissure", "d": 1.5, "src": "S p.61", "txt": "attachée à la commissure habénulaire"},
+   {"t": "cote", "avec": "Superior colliculus", "k": "sup", "min": 0.6, "src": "S p.61", "txt": "posée entre les colliculus supérieurs"},
+   {"t": "cote", "avec": "Corpus callosum", "k": "inf", "src": "S p.65", "txt": "sous le splénium"},
+   {"t": "cote", "avec": "Third ventricle", "k": "post", "min": 0.8, "src": "S p.65", "txt": "à l’arrière du 3e ventricule"}
+  ]
+ },
+ "Subthalamic nucleus": {
+  "fr": "Noyau subthalamique (corps de Luys)",
+  "la": "Nucleus subthalamicus",
+  "forme": "lentille biconvexe oblique en bas et en dedans, entre la zona incerta et la substance noire",
+  "dans": ["Midbrain"],
+  "regles": [
+   {"t": "volume", "min": 75, "max": 185, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3 (98,9 mm³) ; études histologiques 120 à 175", "txt": "environ 100 mm³ en IRM, 130 ou plus en histologie"},
+   {"t": "cote", "avec": "Zona incerta", "k": "inf", "src": "S p.67", "txt": "sous la zona incerta"},
+   {"t": "cote", "avec": "Substantia nigra", "k": "sup", "min": 0.8, "src": "S p.67 et 74", "txt": "au-dessus de la substance noire"},
+   {"t": "cote", "avec": ["Posterior limb of internal capsule", "Base of peduncle"], "k": "med", "min": 0.8, "src": "S p.74", "txt": "en dedans de la capsule interne et du pied du pédoncule"},
+   {"t": "cote", "avec": "Thalamus", "k": "inf", "src": "S p.67", "txt": "sous le thalamus"},
+   {"t": "cote", "avec": "Red nucleus", "k": "lat", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en dehors, en avant et au-dessus du noyau rouge", "averifier": true},
+   {"t": "acpc", "lat": 12, "ant": -2.5, "sup": -4, "tol": 3, "src": "A cibles stéréotaxiques usuelles (extraits de recherche, article non relu)", "txt": "11 à 12 mm en dehors, 2 à 3 en arrière du milieu CA-CP, 4 en dessous", "averifier": true},
+   {"t": "taille", "axe": "grand", "min": 7, "max": 14, "src": "A Mavridis et al. 2013 (PMC3876692), extrait lu : 7,7 mm en IRM, 8,1 mm sur pièce au plan Z = -4, au plus 8,5 mm", "txt": "grand axe", "averifier": true}
+  ],
+  "conflits": [
+   {"sujet": "volume", "dits": ["IRM : environ 99 mm³", "histologie : 120 à 175 mm³ ; Yelnik 158 mm³"], "retenu": "toute la fourchette ; modèle actuel 72 mm³, trop petit"},
+   {"sujet": "position", "dits": ["modèle : z de 0 à 6 mm, en avant du milieu de CA-CP", "cibles stéréotaxiques : 2 à 3 mm en arrière"], "retenu": "stéréotaxie, à vérifier"}
+  ]
+ },
+ "Zona incerta": {
+  "fr": "Zona incerta",
+  "la": "Zona incerta",
+  "forme": "lame grise mince, entre deux nappes de fibres (H1 au-dessus, H2 en dessous), prolongée en dehors vers le noyau réticulaire",
+  "dans": ["Midbrain", "Thalamus"],
+  "regles": [
+   {"t": "volume", "min": 50, "max": 100, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "74,1 mm³ (écart type 11,1)"},
+   {"t": "cote", "avec": "Subthalamic nucleus", "k": "sup", "src": "S p.67", "txt": "au-dessus du noyau subthalamique"},
+   {"t": "cote", "avec": "Thalamus", "k": "inf", "src": "S p.67", "txt": "sous le thalamus"},
+   {"t": "entre", "avec": ["Thalamic fasciculus", "Lenticular fasciculus"], "d": 4, "min": 0.5, "src": "S p.67", "txt": "entre les champs de Forel"},
+   {"t": "cote", "avec": "Posterior limb of internal capsule", "k": "med", "min": 0.8, "src": "S p.74", "txt": "en dedans de la capsule interne"}
+  ]
+ },
+ "Fields of Forel": {
+  "fr": "Champs de Forel (H, H1, H2)",
+  "la": "Campi Foreli",
+  "forme": "nappes de fibres autour de la zona incerta : H1 au-dessus, H2 au-dessous, H en dedans où elles se rejoignent, devant le noyau rouge",
+  "dans": ["Thalamic fasciculus", "Lenticular fasciculus", "Ansa lenticularis", "Midbrain"],
+  "absente": {"interet": 2, "difficulte": 2, "cours": true, "note": "à construire avec l’anse et les faisceaux lenticulaire et thalamique (région faisceaux)"},
+  "regles": [
+   {"t": "contact", "avec": "Zona incerta", "d": 1.5, "src": "S p.67", "txt": "bordent la zona incerta"},
+   {"t": "cote", "avec": "Thalamus", "k": "inf", "src": "S p.67", "txt": "sous le thalamus"},
+   {"t": "cote", "avec": "Red nucleus", "k": "ant", "min": 0.6, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "le champ H est devant et au-dessus du noyau rouge", "averifier": true},
+   {"t": "oeil", "src": "S p.67", "txt": "entre zona incerta et noyau subthalamique"}
+  ],
+  "conflits": [
+   {"sujet": "nombre", "dits": ["S p.67-68 : champs entre zona incerta et noyau subthalamique", "Nieuwenhuys (de mémoire) : H1 est au-dessus de la zona incerta, H2 au-dessous"], "retenu": "les deux : S décrit H2"}
+  ]
+ },
+ "Hypothalamus": {
+  "fr": "Hypothalamus",
+  "la": "Hypothalamus",
+  "forme": "petit coin gris sous le thalamus, plancher et parois basses du 3e ventricule, du chiasma aux corps mamillaires",
+  "dans": ["Preoptic nucleus", "Supraoptic nucleus", "Paraventricular nucleus of hypothalamus", "Anterior nucleus of hypothalamus", "Dorsomedial nucleus of hypothalamus", "Ventromedial nucleus of hypothalamus", "Arcuate nucleus", "Posterior nucleus of hypothalamus", "Lateral hypothalamic area", "Suprachiasmatic nucleus", "Tuberomammillary nucleus", "Periventricular nucleus of hypothalamus", "Dorsal hypothalamic area", "Tuber cinereum", "Mamillary body", "Lamina terminalis", "Fornix", "Mammillothalamic tract", "Medial forebrain bundle", "Infundibulum of hypothalamus"],
+  "morceaux": [1, 3],
+  "regles": [
+   {"t": "volume", "min": 620, "max": 1050, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "833 mm³ pour les deux côtés (écart type 108)"},
+   {"t": "cote", "avec": "Thalamus", "k": "inf", "src": "S p.65 et 68", "txt": "sous le thalamus"},
+   {"t": "cote", "avec": "Optic chiasm", "k": "sup", "min": 0.7, "src": "S p.68", "txt": "au-dessus et en arrière du chiasma"},
+   {"t": "cote", "avec": "Lamina terminalis", "k": "post", "min": 0.8, "src": "S p.68", "txt": "en arrière de la lame terminale"},
+   {"t": "cote", "avec": ["Subthalamic nucleus", "Substantia nigra"], "k": "ant", "min": 0.7, "src": "S p.68", "txt": "en avant de la région sous-thalamique et du pédoncule"},
+   {"t": "contact", "avec": "Third ventricle", "d": 2, "min": 0.1, "src": "S p.65", "txt": "borde le 3e ventricule"},
+   {"t": "contact", "avec": "Infundibulum of hypothalamus", "d": 4, "src": "S p.49 et 69", "txt": "se continue avec la tige pituitaire"}
+  ],
+  "conflits": [
+   {"sujet": "limite supérieure", "dits": ["S p.68 : bandelette optique", "S p.65 et Gray : sillon hypothalamique"], "retenu": "sillon hypothalamique ; le tractus optique est une limite inférieure et latérale"},
+   {"sujet": "volume", "dits": ["modèle actuel : 1653 mm³", "Neudorfer 2020 : 833 mm³"], "retenu": "Neudorfer"}
+  ]
+ },
+ "Preoptic nucleus": {
+  "fr": "Noyau préoptique (aire préoptique)",
+  "la": "Nucleus preopticus",
+  "forme": "petite masse paramédiane, la plus antérieure, au-dessus du chiasma",
+  "dans": ["Hypothalamus"],
+  "regles": [
+   {"t": "dans", "avec": "Hypothalamus", "min": 0.85, "src": "S p.69-70", "txt": "dans l’hypothalamus"},
+   {"t": "cote", "avec": ["Anterior nucleus of hypothalamus", "Paraventricular nucleus of hypothalamus", "Ventromedial nucleus of hypothalamus", "Dorsomedial nucleus of hypothalamus", "Posterior nucleus of hypothalamus"], "k": "ant", "min": 0.8, "src": "S p.69-70", "txt": "le plus antérieur"},
+   {"t": "cote", "avec": "Optic chiasm", "k": "sup", "src": "S p.69", "txt": "au-dessus du chiasma"},
+   {"t": "cote", "avec": "Anterior commissure", "k": "inf", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "sous la commissure antérieure", "averifier": true},
+   {"t": "contact", "avec": "Lamina terminalis", "d": 3, "src": "S p.69", "txt": "contre la lame terminale"},
+   {"t": "volume", "min": 5.5, "max": 12.1, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "8,8 mm³ pour le seul noyau préoptique médial"}
+  ],
+  "conflits": [
+   {"sujet": "place", "dits": ["S p.69 : dans la lame terminale", "anatomie moderne : juste derrière elle"], "retenu": "au contact, en arrière"}
+  ]
+ },
+ "Supraoptic nucleus": {
+  "fr": "Noyau supraoptique",
+  "la": "Nucleus supraopticus",
+  "forme": "petit croissant à cheval sur le bord latéral du chiasma et du tractus optique",
+  "dans": ["Hypothalamus"],
+  "regles": [
+   {"t": "dans", "avec": "Hypothalamus", "min": 0.85, "src": "S p.69-70", "txt": "dans l’hypothalamus"},
+   {"t": "volume", "min": 10.5, "max": 22.5, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "16,5 mm³ (écart type 2,4)"},
+   {"t": "contact", "avec": ["Optic chiasm", "Optic tract"], "d": 2, "src": "S p.69", "txt": "posé sur le chiasma et le début du tractus optique"},
+   {"t": "cote", "avec": ["Optic chiasm", "Optic tract"], "k": "sup", "min": 0.7, "src": "S p.69", "txt": "au-dessus d’eux"},
+   {"t": "cote", "avec": "Paraventricular nucleus of hypothalamus", "k": "inf", "src": "S p.69", "txt": "sous le paraventriculaire"},
+   {"t": "cote", "avec": "Anterior nucleus of hypothalamus", "k": "lat", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en dehors du noyau antérieur", "averifier": true}
+  ]
+ },
+ "Paraventricular nucleus of hypothalamus": {
+  "fr": "Noyau paraventriculaire",
+  "la": "Nucleus paraventricularis hypothalami",
+  "forme": "lame verticale étroite contre le 3e ventricule",
+  "dans": ["Hypothalamus"],
+  "regles": [
+   {"t": "dans", "avec": "Hypothalamus", "min": 0.85, "src": "S p.69-70", "txt": "dans l’hypothalamus"},
+   {"t": "volume", "min": 25, "max": 54, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "39,5 mm³ (écart type 5,7)"},
+   {"t": "contact", "avec": "Third ventricle", "d": 2, "src": "S p.69", "txt": "contre la paroi du 3e ventricule"},
+   {"t": "cote", "avec": "Supraoptic nucleus", "k": "sup", "src": "S p.69", "txt": "au-dessus du supraoptique"},
+   {"t": "cote", "avec": "Lateral hypothalamic area", "k": "med", "src": "S p.70", "txt": "en dedans de l’aire latérale"},
+   {"t": "cote", "avec": "Fornix", "k": "med", "min": 0.6, "src": "S p.69", "txt": "sous et en dedans de la colonne du fornix"},
+   {"t": "oeil", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "plus haut que large", "averifier": true}
+  ]
+ },
+ "Anterior nucleus of hypothalamus": {
+  "fr": "Noyau antérieur de l’hypothalamus",
+  "la": "Nucleus anterior hypothalami",
+  "forme": "masse arrondie entre la commissure antérieure, le supraoptique et le préoptique",
+  "dans": ["Hypothalamus"],
+  "regles": [
+   {"t": "dans", "avec": "Hypothalamus", "min": 0.85, "src": "S p.69-70", "txt": "dans l’hypothalamus"},
+   {"t": "volume", "min": 20, "max": 43, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "31,2 mm³ (écart type 4,6)"},
+   {"t": "cote", "avec": "Preoptic nucleus", "k": "post", "src": "S p.70", "txt": "en arrière du préoptique"},
+   {"t": "cote", "avec": "Anterior commissure", "k": "inf", "src": "S p.70", "txt": "sous la commissure antérieure"},
+   {"t": "cote", "avec": "Supraoptic nucleus", "k": "med", "min": 0.7, "src": "S p.70", "txt": "en dedans et au-dessus du supraoptique"},
+   {"t": "cote", "avec": ["Ventromedial nucleus of hypothalamus", "Dorsomedial nucleus of hypothalamus"], "k": "ant", "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "en avant des noyaux tubéraux"}
+  ]
+ },
+ "Dorsomedial nucleus of hypothalamus": {
+  "fr": "Noyau dorso-médial de l’hypothalamus",
+  "la": "Nucleus dorsomedialis hypothalami",
+  "forme": "petite masse au-dessus du ventro-médial",
+  "dans": ["Hypothalamus"],
+  "regles": [
+   {"t": "dans", "avec": "Hypothalamus", "min": 0.85, "src": "S p.69-70", "txt": "dans l’hypothalamus"},
+   {"t": "volume", "min": 7, "max": 16, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "11,8 mm³ (écart type 1,6)"},
+   {"t": "cote", "avec": "Ventromedial nucleus of hypothalamus", "k": "sup", "min": 0.8, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "au-dessus du ventro-médial", "averifier": true},
+   {"t": "cote", "avec": "Lateral hypothalamic area", "k": "med", "src": "S p.70", "txt": "en dedans de l’aire latérale"},
+   {"t": "contact", "avec": "Third ventricle", "d": 4, "src": "S p.69", "txt": "près du plancher du 3e ventricule"},
+   {"t": "cote", "avec": "Posterior nucleus of hypothalamus", "k": "ant", "min": 0.8, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "en avant du noyau postérieur"}
+  ],
+  "conflits": [
+   {"sujet": "rapport avec le ventro-médial", "dits": ["S p.69 : dorso-médial en arrière, ventro-médial en avant", "leurs noms et les atlas : dorso-médial au-dessus"], "retenu": "au-dessus, un peu en arrière"}
+  ]
+ },
+ "Ventromedial nucleus of hypothalamus": {
+  "fr": "Noyau ventro-médial de l’hypothalamus",
+  "la": "Nucleus ventromedialis hypothalami",
+  "forme": "ovoïde de la région tubérale, près du plancher",
+  "dans": ["Hypothalamus"],
+  "regles": [
+   {"t": "dans", "avec": "Hypothalamus", "min": 0.85, "src": "S p.69-70", "txt": "dans l’hypothalamus"},
+   {"t": "volume", "min": 20, "max": 43, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "31,7 mm³ (écart type 4,6)"},
+   {"t": "cote", "avec": "Dorsomedial nucleus of hypothalamus", "k": "inf", "min": 0.8, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "sous le dorso-médial", "averifier": true},
+   {"t": "cote", "avec": "Arcuate nucleus", "k": "sup", "min": 0.7, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "au-dessus et en dehors du noyau arqué", "averifier": true},
+   {"t": "cote", "avec": "Lateral hypothalamic area", "k": "med", "src": "S p.70", "txt": "en dedans de l’aire latérale"},
+   {"t": "cote", "avec": "Mamillary body", "k": "ant", "src": "S p.69", "txt": "en avant des corps mamillaires"}
+  ]
+ },
+ "Arcuate nucleus": {
+  "fr": "Noyau arqué (infundibulaire)",
+  "la": "Nucleus arcuatus",
+  "forme": "croissant en U autour de la base de l’infundibulum",
+  "dans": ["Hypothalamus"],
+  "regles": [
+   {"t": "dans", "avec": "Hypothalamus", "min": 0.85, "src": "S p.69-70", "txt": "dans l’hypothalamus"},
+   {"t": "volume", "min": 17, "max": 38, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "27,3 mm³ (écart type 4,1)"},
+   {"t": "contact", "avec": "Third ventricle", "d": 2.5, "src": "S p.69-70", "txt": "dans le plancher du 3e ventricule"},
+   {"t": "cote", "avec": ["Ventromedial nucleus of hypothalamus", "Dorsomedial nucleus of hypothalamus"], "k": "inf", "min": 0.7, "src": "S p.70", "txt": "sous les noyaux tubéraux"},
+   {"t": "cote", "avec": "Mamillary body", "k": "ant", "min": 0.8, "src": "S p.70", "txt": "en avant des corps mamillaires"},
+   {"t": "oeil", "src": "S p.70", "txt": "en U ouvert en avant autour de la tige"}
+  ],
+  "conflits": [
+   {"sujet": "place", "dits": ["S p.69-70 : partie postérieure du plancher", "Neudorfer 2020 : zone tubérale, autour de l’infundibulum"], "retenu": "zone tubérale"}
+  ]
+ },
+ "Posterior nucleus of hypothalamus": {
+  "fr": "Noyau postérieur de l’hypothalamus",
+  "la": "Nucleus posterior hypothalami",
+  "forme": "masse au-dessus et en avant des corps mamillaires",
+  "dans": ["Hypothalamus"],
+  "regles": [
+   {"t": "dans", "avec": "Hypothalamus", "min": 0.85, "src": "S p.69-70", "txt": "dans l’hypothalamus"},
+   {"t": "volume", "min": 17, "max": 35, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "25,9 mm³ (écart type 3,4)"},
+   {"t": "cote", "avec": "Mamillary body", "k": "sup", "min": 0.8, "src": "S p.70", "txt": "au-dessus des corps mamillaires"},
+   {"t": "cote", "avec": ["Ventromedial nucleus of hypothalamus", "Dorsomedial nucleus of hypothalamus", "Anterior nucleus of hypothalamus"], "k": "post", "min": 0.8, "src": "S p.70", "txt": "en arrière des autres noyaux"},
+   {"t": "contact", "avec": "Fornix", "d": 5, "src": "S p.70", "txt": "près de la colonne du fornix"}
+  ]
+ },
+ "Lateral hypothalamic area": {
+  "fr": "Aire hypothalamique latérale",
+  "la": "Area hypothalamica lateralis",
+  "forme": "longue colonne antéro-postérieure en dehors du fornix, sur toute la longueur de l’hypothalamus",
+  "dans": ["Hypothalamus", "Medial forebrain bundle"],
+  "regles": [
+   {"t": "dans", "avec": "Hypothalamus", "min": 0.85, "src": "S p.69-70", "txt": "dans l’hypothalamus"},
+   {"t": "volume", "min": 115, "max": 230, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "171,5 mm³ (écart type 22,3)"},
+   {"t": "cote", "avec": "Fornix", "k": "lat", "min": 0.8, "src": "S p.69", "txt": "en dehors de la colonne du fornix"},
+   {"t": "cote", "avec": ["Paraventricular nucleus of hypothalamus", "Anterior nucleus of hypothalamus", "Dorsomedial nucleus of hypothalamus", "Ventromedial nucleus of hypothalamus", "Posterior nucleus of hypothalamus"], "k": "lat", "src": "S p.69-70", "txt": "en dehors des autres noyaux"},
+   {"t": "contact", "avec": "Medial forebrain bundle", "d": 1, "src": "S p.70", "txt": "traversée par le faisceau médian du télencéphale"},
+   {"t": "cote", "avec": ["Subthalamic nucleus", "Base of peduncle"], "k": "med", "min": 0.7, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "en dedans du noyau subthalamique et du pédoncule"}
+  ],
+  "conflits": [
+   {"sujet": "taille", "dits": ["modèle actuel : 26 mm³", "Neudorfer 2020 : 171,5 mm³"], "retenu": "Neudorfer"}
+  ]
+ },
+ "Suprachiasmatic nucleus": {
+  "fr": "Noyau suprachiasmatique",
+  "la": "Nucleus suprachiasmaticus",
+  "forme": "très petit noyau juste au-dessus du chiasma, contre la ligne médiane",
+  "dans": ["Hypothalamus"],
+  "absente": {"interet": 2, "difficulte": 1, "cours": false, "note": "horloge biologique"},
+  "regles": [
+   {"t": "dans", "avec": "Hypothalamus", "min": 0.85, "src": "S p.69-70", "txt": "dans l’hypothalamus"},
+   {"t": "volume", "min": 2.5, "max": 8, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "4,9 mm³"},
+   {"t": "contact", "avec": "Optic chiasm", "d": 2, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "posé sur le chiasma"},
+   {"t": "contact", "avec": "Third ventricle", "d": 2, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "contre le récessus supraoptique", "averifier": true}
+  ]
+ },
+ "Tuberomammillary nucleus": {
+  "fr": "Noyaux tubéraux et tubéro-mamillaire",
+  "la": "Nucleus tuberomammillaris",
+  "forme": "petite masse inféro-latérale entre tuber et corps mamillaires",
+  "dans": ["Hypothalamus"],
+  "absente": {"interet": 1, "difficulte": 1, "cours": true, "note": "le cours cite les noyaux tubéraux"},
+  "regles": [
+   {"t": "dans", "avec": "Hypothalamus", "min": 0.85, "src": "S p.69-70", "txt": "dans l’hypothalamus"},
+   {"t": "volume", "min": 15, "max": 35, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "24,8 mm³"},
+   {"t": "cote", "avec": "Ventromedial nucleus of hypothalamus", "k": "lat", "min": 0.7, "src": "S p.70", "txt": "en dehors du ventro-médial"},
+   {"t": "contact", "avec": "Mamillary body", "d": 4, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "zone mamillaire"}
+  ]
+ },
+ "Periventricular nucleus of hypothalamus": {
+  "fr": "Noyau périventriculaire",
+  "la": "Nucleus periventricularis hypothalami",
+  "forme": "lame très mince sous la paroi du 3e ventricule",
+  "dans": ["Hypothalamus"],
+  "absente": {"interet": 1, "difficulte": 1, "cours": false, "note": "complète la zone médiale"},
+  "regles": [
+   {"t": "dans", "avec": "Hypothalamus", "min": 0.85, "src": "S p.69-70", "txt": "dans l’hypothalamus"},
+   {"t": "volume", "min": 12, "max": 27, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "19,5 mm³"},
+   {"t": "contact", "avec": "Third ventricle", "d": 1.5, "min": 0.3, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "contre le 3e ventricule"}
+  ]
+ },
+ "Dorsal hypothalamic area": {
+  "fr": "Noyau (aire) dorsal de l’hypothalamus",
+  "la": "Area hypothalamica dorsalis",
+  "forme": "petite zone au-dessus du dorso-médial, derrière le fornix",
+  "dans": ["Hypothalamus"],
+  "absente": {"interet": 1, "difficulte": 1, "cours": true, "note": "cité par le cours"},
+  "regles": [
+   {"t": "dans", "avec": "Hypothalamus", "min": 0.85, "src": "S p.69-70", "txt": "dans l’hypothalamus"},
+   {"t": "cote", "avec": "Dorsomedial nucleus of hypothalamus", "k": "sup", "min": 0.7, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "au-dessus du dorso-médial", "averifier": true},
+   {"t": "cote", "avec": "Fornix", "k": "post", "min": 0.6, "src": "S p.70", "txt": "en arrière du fornix"}
+  ]
+ },
+ "Tuber cinereum": {
+  "fr": "Tuber cinereum",
+  "la": "Tuber cinereum",
+  "forme": "bombement gris de la base entre le chiasma et les corps mamillaires, d’où pend l’infundibulum",
+  "dans": ["Hypothalamus", "Arcuate nucleus"],
+  "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "le nom existe comme repère ; surface inférieure de l’hypothalamus"},
+  "regles": [
+   {"t": "cote", "avec": "Optic chiasm", "k": "post", "src": "S p.49", "txt": "en arrière du chiasma"},
+   {"t": "cote", "avec": "Mamillary body", "k": "ant", "src": "S p.49", "txt": "en avant des corps mamillaires"},
+   {"t": "cote", "avec": "Third ventricle", "k": "inf", "src": "S p.65", "txt": "plancher du 3e ventricule"},
+   {"t": "contact", "avec": "Infundibulum of hypothalamus", "d": 3, "src": "S p.49", "txt": "porte la tige pituitaire"}
+  ]
+ },
+ "Infundibulum of hypothalamus": {
+  "fr": "Infundibulum (tige pituitaire)",
+  "la": "Infundibulum",
+  "forme": "entonnoir creux qui descend en avant du tuber vers l’hypophyse",
+  "dans": ["Hypothalamus"],
+  "absente": {"interet": 2, "difficulte": 1, "cours": true, "note": "le nom existe comme repère ; contrôler la continuité avec la neurohypophyse (couche viscères)"},
+  "regles": [
+   {"t": "relie", "avec": ["Tuber cinereum", "Neurohypophysis"], "d": 2, "src": "S p.49 et 69", "txt": "du tuber à la neurohypophyse"},
+   {"t": "cote", "avec": "Optic chiasm", "k": "post", "min": 0.8, "src": "S p.49", "txt": "derrière le chiasma"}
+  ]
+ },
+ "Mamillary body": {
+  "fr": "Corps mamillaire",
+  "la": "Corpus mammillare",
+  "forme": "deux petites sphères blanches côte à côte, de la taille d’un pois, sous l’arrière de l’hypothalamus",
+  "dans": ["Hypothalamus", "Fornix", "Mammillothalamic tract"],
+  "regles": [
+   {"t": "volume", "min": 45, "max": 102, "src": "A Neudorfer et al. 2020, Scientific Data 7:305, tableaux 1 à 3", "txt": "73,1 mm³ (écart type 11,5)"},
+   {"t": "cote", "avec": "Tuber cinereum", "k": "post", "src": "S p.49", "txt": "en arrière du tuber"},
+   {"t": "cote", "avec": "Third ventricle", "k": "inf", "src": "S p.65", "txt": "sous le plancher du 3e ventricule"},
+   {"t": "cote", "avec": "Interpeduncular fossa", "k": "ant", "min": 0.7, "src": "S p.49", "txt": "en avant de l’espace perforé postérieur"},
+   {"t": "contact", "avec": "Fornix", "d": 1.5, "src": "S p.56 et 70", "txt": "reçoit la colonne du fornix"},
+   {"t": "contact", "avec": "Mammillothalamic tract", "d": 1.5, "src": "S p.70", "txt": "origine du faisceau mamillo-thalamique"},
+   {"t": "croise", "vrai": false, "src": "S p.49", "txt": "les deux corps sont séparés"}
+  ],
+  "conflits": [
+   {"sujet": "volume", "dits": ["modèle actuel : 44 mm³", "Neudorfer 2020 : 73 mm³"], "retenu": "Neudorfer"}
+  ]
+ },
+ "Medial mamillary nucleus": {
+  "fr": "Noyau mamillaire médial",
+  "la": "Nucleus mammillaris medialis",
+  "forme": "grosse partie arrondie du corps mamillaire",
+  "dans": ["Mamillary body", "Hypothalamus"],
+  "absente": {"interet": 1, "difficulte": 1, "cours": true, "note": "découpe interne"},
+  "regles": [
+   {"t": "dans", "avec": "Mamillary body", "min": 0.8, "src": "S p.70", "txt": "dans le corps mamillaire"},
+   {"t": "cote", "avec": "Lateral mamillary nucleus", "k": "med", "src": "S p.70", "txt": "en dedans du noyau latéral"}
+  ],
+  "conflits": [
+   {"sujet": "origine du faisceau mamillo-thalamique", "dits": ["S p.70 : noyau latéral", "Gray 1918 et anatomie moderne : surtout noyau médial"], "retenu": "S pour le quiz, à signaler dans la fiche"}
+  ]
+ },
+ "Lateral mamillary nucleus": {
+  "fr": "Noyau mamillaire latéral",
+  "la": "Nucleus mammillaris lateralis",
+  "forme": "petite coiffe latérale du corps mamillaire",
+  "dans": ["Mamillary body", "Hypothalamus"],
+  "absente": {"interet": 1, "difficulte": 1, "cours": true, "note": "découpe interne"},
+  "regles": [
+   {"t": "dans", "avec": "Mamillary body", "min": 0.8, "src": "S p.70", "txt": "dans le corps mamillaire"},
+   {"t": "cote", "avec": "Medial mamillary nucleus", "k": "lat", "src": "S p.70", "txt": "en dehors du noyau médial"}
+  ]
+ },
+ "Lamina terminalis": {
+  "fr": "Lame terminale",
+  "la": "Lamina terminalis",
+  "forme": "membrane grise très mince, verticale, du chiasma au rostre du corps calleux, paroi antérieure du 3e ventricule",
+  "dans": ["Anterior commissure", "Hypothalamus"],
+  "regles": [
+   {"t": "contact", "avec": "Optic chiasm", "d": 1.5, "src": "S p.56", "txt": "part du chiasma"},
+   {"t": "contact", "avec": "Corpus callosum", "d": 5, "src": "S p.56", "txt": "rejoint le rostre"},
+   {"t": "contact", "avec": "Anterior commissure", "d": 1.5, "src": "S p.65", "txt": "la commissure antérieure est dans son épaisseur"},
+   {"t": "cote", "avec": "Third ventricle", "k": "ant", "min": 0.8, "src": "S p.65", "txt": "paroi antérieure du 3e ventricule"},
+   {"t": "taille", "axe": "petit", "min": 0.2, "max": 3, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "membrane de moins de 1 mm", "averifier": true}
+  ]
+ },
+ "Anterior limb of internal capsule": {
+  "fr": "Bras antérieur de la capsule interne",
+  "la": "Crus anterius capsulae internae",
+  "forme": "lame blanche oblique en avant et en dehors, striée de ponts gris",
+  "dans": ["White matter of telencephalon", "Corona radiata", "Anterior thalamic radiation", "Frontopontine fibres", "Caudolenticular grey bridges"],
+  "regles": [
+   {"t": "entre", "avec": ["Caudate nucleus", ["Putamen", "External segment of globus pallidus"]], "d": 10, "min": 0.6, "src": "S p.72 et 82", "txt": "entre la tête du caudé et le noyau lenticulaire"},
+   {"t": "cote", "avec": "Genu of internal capsule", "k": "ant", "src": "S p.72", "txt": "en avant du genou"},
+   {"t": "cote", "avec": "Putamen", "k": "med", "src": "S p.72", "txt": "en dedans du putamen"},
+   {"t": "oeil", "src": "A « Morphometry of the internal capsule on MR images in adult healthy individuals », Anatomy (DergiPark 705189), tableau 1 p.3", "txt": "épaisseur 3,05 ± 0,55 mm sur la coupe horizontale"},
+   {"t": "oeil", "src": "S p.81 et 88", "txt": "contient les fibres fronto-pontiques et la radiation thalamique antérieure, pas de fibres motrices"}
+  ],
+  "conflits": [
+   {"sujet": "contenu", "dits": ["S p.81 : fibres pyramidales figurées sur la coupe", "S p.88 : seulement fibres cortico-pontiques et thalamiques"], "retenu": "S p.88"}
+  ]
+ },
+ "Genu of internal capsule": {
+  "fr": "Genou de la capsule interne",
+  "la": "Genu capsulae internae",
+  "forme": "sommet du V, tourné en dedans, à la hauteur du foramen de Monro",
+  "dans": ["White matter of telencephalon", "Corona radiata", "Corticonuclear fibres"],
+  "regles": [
+   {"t": "relie", "avec": ["Anterior limb of internal capsule", "Posterior limb of internal capsule"], "d": 1, "src": "S p.72", "txt": "réunit les deux bras"},
+   {"t": "cote", "avec": ["External segment of globus pallidus", "Internal segment of globus pallidus"], "k": "med", "src": "S p.72 et 82", "txt": "au sommet du pallidum"},
+   {"t": "contact", "avec": "Caudate nucleus", "d": 3, "src": "S p.82", "txt": "entre la tête du caudé, devant"},
+   {"t": "contact", "avec": "Thalamus", "d": 3, "src": "S p.82", "txt": "et l’avant du thalamus, derrière"},
+   {"t": "oeil", "src": "A « Morphometry of the internal capsule on MR images in adult healthy individuals », Anatomy (DergiPark 705189), tableau 1 p.3", "txt": "épaisseur 6,0 ± 0,62 mm ; angle d’environ 122°"}
+  ],
+  "conflits": [
+   {"sujet": "angle du V", "dits": ["S p.72 : V ouvert en dehors, dessiné presque à angle droit", "IRM (Anatomy 705189 ; Turamanlar 2021) : 122 à 123°"], "retenu": "122°"}
+  ]
+ },
+ "Posterior limb of internal capsule": {
+  "fr": "Bras postérieur de la capsule interne",
+  "la": "Crus posterius capsulae internae",
+  "forme": "lame blanche oblique en arrière et en dehors, plus longue que le bras antérieur",
+  "dans": ["White matter of telencephalon", "Corona radiata", "Pyramidal tract (cortex to medulla)", "Superior thalamic radiation", "Corticospinal fibres", "Base of peduncle", "Sublentiform part of internal capsule", "Retrolentiform part of internal capsule"],
+  "regles": [
+   {"t": "entre", "avec": ["Thalamus", ["External segment of globus pallidus", "Internal segment of globus pallidus", "Putamen"]], "d": 10, "min": 0.6, "src": "S p.72 et 82", "txt": "entre le thalamus et le noyau lenticulaire"},
+   {"t": "cote", "avec": "Genu of internal capsule", "k": "post", "src": "S p.72", "txt": "en arrière du genou"},
+   {"t": "cote", "avec": "Thalamus", "k": "lat", "src": "S p.72", "txt": "en dehors du thalamus"},
+   {"t": "contact", "avec": "Pyramidal tract (cortex to medulla)", "d": 1, "src": "S p.82 et 88", "txt": "contient le faisceau pyramidal"},
+   {"t": "contact", "avec": "Base of peduncle", "d": 3, "src": "S p.68", "txt": "se continue en bas avec le pied du pédoncule"},
+   {"t": "oeil", "src": "A « Morphometry of the internal capsule on MR images in adult healthy individuals », Anatomy (DergiPark 705189), tableau 1 p.3", "txt": "épaisseur 4,23 ± 0,86 mm (6,4 à 6,7 mm dans une étude indienne de 2025)"}
+  ]
+ },
+ "Retrolentiform part of internal capsule": {
+  "fr": "Partie rétrolenticulaire de la capsule interne",
+  "la": "Pars retrolentiformis capsulae internae",
+  "forme": "fibres derrière le noyau lenticulaire, où passe la radiation optique",
+  "dans": ["White matter of telencephalon", "Optic radiation", "Posterior thalamic radiation"],
+  "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "sans elle, la capsule s’arrête derrière le putamen"},
+  "regles": [
+   {"t": "cote", "avec": ["Putamen", "External segment of globus pallidus"], "k": "post", "src": "S p.72", "txt": "en arrière du noyau lenticulaire"},
+   {"t": "contact", "avec": "Posterior limb of internal capsule", "d": 1.5, "src": "S p.72", "txt": "prolonge le bras postérieur"},
+   {"t": "contact", "avec": "Optic radiation", "d": 1, "src": "S p.72", "txt": "contient la radiation optique"},
+   {"t": "cote", "avec": "Pulvinar", "k": "lat", "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "en dehors du pulvinar", "averifier": true}
+  ]
+ },
+ "Sublentiform part of internal capsule": {
+  "fr": "Partie sous-lenticulaire de la capsule interne",
+  "la": "Pars sublentiformis capsulae internae",
+  "forme": "fibres sous l’arrière du noyau lenticulaire, où passe la radiation auditive",
+  "dans": ["White matter of telencephalon", "Acoustic radiation", "Optic radiation"],
+  "absente": {"interet": 3, "difficulte": 2, "cours": true, "note": "à construire avec la précédente"},
+  "regles": [
+   {"t": "cote", "avec": ["Putamen", "External segment of globus pallidus"], "k": "inf", "src": "S p.64 et 72", "txt": "sous le noyau lenticulaire"},
+   {"t": "contact", "avec": "Acoustic radiation", "d": 1, "src": "S p.72 et 84", "txt": "contient la radiation auditive"},
+   {"t": "contact", "avec": "Posterior limb of internal capsule", "d": 2, "src": "S p.72", "txt": "prolonge le bras postérieur"},
+   {"t": "cote", "avec": "Lateral ventricle", "k": "sup", "min": 0.7, "src": "A Nieuwenhuys, Voogd & van Huijzen 2008, The Human Central Nervous System (de mémoire, page à retrouver)", "txt": "au-dessus de la corne temporale", "averifier": true}
+  ]
+ },
+ "External capsule": {
+  "fr": "Capsule externe",
+  "la": "Capsula externa",
+  "forme": "lame blanche mince et continue, moulée sur la face latérale du putamen",
+  "dans": ["White matter of telencephalon", "Uncinate fasciculus", "Inferior fronto-occipital fasciculus"],
+  "regles": [
+   {"t": "entre", "avec": ["Putamen", "Claustrum"], "d": 4, "min": 0.7, "src": "S p.72 et 82", "txt": "entre putamen et claustrum"},
+   {"t": "contact", "avec": "Putamen", "d": 1.5, "min": 0.3, "src": "S p.72", "txt": "moulée sur le putamen"},
+   {"t": "contact", "avec": ["Uncinate fasciculus", "Inferior fronto-occipital fasciculus"], "d": 2, "src": "A Maldonado et al. 2013, Journal of Anatomy 223:38-45", "txt": "livre passage au faisceau unciné et au faisceau occipito-frontal inférieur"},
+   {"t": "oeil", "src": "S p.82", "txt": "une seule nappe : le modèle actuel a 7 morceaux"}
+  ],
+  "conflits": [
+   {"sujet": "faisceaux contenus", "dits": ["S p.81, 84 et 88 : faisceau longitudinal inférieur", "Maldonado 2013 et Dick & Tremblay 2012 : unciné et occipito-frontal inférieur ; le FLI reste temporo-occipital"], "retenu": "anatomie moderne pour le tracé, S signalé dans la fiche"}
+  ]
+ },
+ "Extreme capsule": {
+  "fr": "Capsule extrême",
+  "la": "Capsula extrema",
+  "forme": "lame blanche mince et plissée sous le cortex de l’insula",
+  "dans": ["White matter of telencephalon", "Uncinate fasciculus", "Inferior fronto-occipital fasciculus"],
+  "regles": [
+   {"t": "entre", "avec": ["Claustrum", "Insular lobe"], "d": 4, "min": 0.7, "src": "S p.72 et 82", "txt": "entre claustrum et insula"},
+   {"t": "contact", "avec": "Insular lobe", "d": 1.5, "min": 0.3, "src": "S p.72", "txt": "suit le cortex de l’insula"},
+   {"t": "cote", "avec": "External capsule", "k": "lat", "src": "S p.72", "txt": "en dehors de la capsule externe"},
+   {"t": "oeil", "src": "S p.82", "txt": "une seule nappe : le modèle actuel a 4 morceaux"}
+  ]
+ }
+}

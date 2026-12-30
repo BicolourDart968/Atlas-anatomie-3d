@@ -1,0 +1,1720 @@
+{
+ "Lingula of cerebellum": {
+  "fr": "Lingula (I)",
+  "la": "Lingula cerebelli",
+  "forme": "Languette de 4 ou 5 folia aplatie sur le voile médullaire supérieur, cachée par le lobule central.",
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Central lobule",
+    "k": "ant",
+    "min": 0.7,
+    "src": "S p.123",
+    "txt": "premier lobule du vermis, devant et sous le lobule central"
+   },
+   {
+    "t": "contact",
+    "avec": "Superior cerebellar peduncle",
+    "d": 4,
+    "min": 0.1,
+    "src": "A Gray 1918 (20e éd.), p. 789",
+    "txt": "entre les deux pédoncules cérébelleux supérieurs"
+   },
+   {
+    "t": "cote",
+    "avec": "Fourth ventricle",
+    "k": "post",
+    "min": 0.7,
+    "src": "A Gray 1918 (20e éd.), p. 789",
+    "txt": "repose sur la face dorsale du voile, toit du 4e ventricule"
+   },
+   {
+    "t": "contact",
+    "avec": [
+     "Central lobule"
+    ],
+    "d": 1.5,
+    "src": "S p.123",
+    "txt": "séparée du lobule central par le sillon précentral"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "nom",
+    "dits": [
+     "S p.123 : noms usuels sans numéros de Larsell",
+     "A Schmahmann 2000 (à relire) : lobules I à X"
+    ],
+    "retenu": "nom usuel de S, numéro de Larsell entre parenthèses"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Central lobule": {
+  "fr": "Lobule central (II-III)",
+  "la": "Lobulus centralis",
+  "forme": "Petit lobule carré dans l'incisure antérieure.",
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Lingula of cerebellum",
+    "k": "sup",
+    "min": 0.7,
+    "src": "A Gray 1918 (20e éd.), p. 789",
+    "txt": "recouvre la lingula"
+   },
+   {
+    "t": "cote",
+    "avec": "Culmen",
+    "k": "ant",
+    "min": 0.8,
+    "src": "S p.123",
+    "txt": "en avant et au-dessous du culmen"
+   },
+   {
+    "t": "cote",
+    "avec": "Wing of central lobule",
+    "k": "med",
+    "min": 0.8,
+    "src": "S p.123",
+    "txt": "se prolonge de chaque côté par l'aile du lobule central"
+   },
+   {
+    "t": "contact",
+    "avec": "Wing of central lobule",
+    "d": 1,
+    "src": "S p.123",
+    "txt": "continu avec l'aile"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Culmen": {
+  "fr": "Culmen (IV-V)",
+  "la": "Culmen",
+  "forme": "Partie la plus haute du vermis supérieur, en avant de la fissure primaire.",
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": [
+     "Declive",
+     "Folium of vermis",
+     "Tuber of vermis",
+     "Pyramis of vermis",
+     "Uvula of vermis",
+     "Nodule of vermis"
+    ],
+    "k": "sup",
+    "min": 0.8,
+    "src": "S p.123",
+    "txt": "point le plus haut du vermis"
+   },
+   {
+    "t": "cote",
+    "avec": "Declive",
+    "k": "ant",
+    "min": 0.8,
+    "src": "S p.123",
+    "txt": "en avant du déclive, dont le sépare la fissure primaire"
+   },
+   {
+    "t": "cote",
+    "avec": "Anterior quadrangular lobule",
+    "k": "med",
+    "min": 0.9,
+    "src": "S p.123",
+    "txt": "se prolonge par le lobule quadrangulaire antérieur"
+   },
+   {
+    "t": "contact",
+    "avec": "Anterior quadrangular lobule",
+    "d": 1,
+    "src": "S p.123",
+    "txt": "continu avec le lobule quadrangulaire antérieur"
+   },
+   {
+    "t": "cote",
+    "avec": "Tentorium cerebelli",
+    "k": "inf",
+    "min": 0.8,
+    "src": "S p.97",
+    "txt": "sous la tente du cervelet"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Declive": {
+  "fr": "Déclive (VI)",
+  "la": "Declive",
+  "forme": "Pente postérieure du vermis supérieur, entre la fissure primaire et la fissure postéro-supérieure.",
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Culmen",
+    "k": "post",
+    "min": 0.8,
+    "src": "S p.123",
+    "txt": "derrière le culmen"
+   },
+   {
+    "t": "cote",
+    "avec": "Folium of vermis",
+    "k": "ant",
+    "min": 0.8,
+    "src": "S p.123",
+    "txt": "devant le folium"
+   },
+   {
+    "t": "cote",
+    "avec": "Folium of vermis",
+    "k": "sup",
+    "min": 0.7,
+    "src": "S p.123",
+    "txt": "au-dessus du folium"
+   },
+   {
+    "t": "cote",
+    "avec": "Posterior quadrangular lobule",
+    "k": "med",
+    "src": "S p.123",
+    "txt": "se prolonge par le lobule quadrangulaire postérieur"
+   },
+   {
+    "t": "contact",
+    "avec": "Posterior quadrangular lobule",
+    "d": 1,
+    "src": "S p.123",
+    "txt": "continu avec lui"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Folium of vermis": {
+  "fr": "Folium (VIIA)",
+  "la": "Folium vermis",
+  "forme": "Lame étroite au point le plus postérieur du vermis, au fond de l'incisure postérieure.",
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": [
+     "Culmen",
+     "Declive",
+     "Pyramis of vermis",
+     "Uvula of vermis",
+     "Nodule of vermis"
+    ],
+    "k": "post",
+    "min": 0.8,
+    "src": "S p.123",
+    "txt": "le plus en arrière du vermis"
+   },
+   {
+    "t": "cote",
+    "avec": "Tuber of vermis",
+    "k": "sup",
+    "min": 0.7,
+    "src": "S p.123",
+    "txt": "au-dessus du tuber, dont le sépare la fissure horizontale"
+   },
+   {
+    "t": "cote",
+    "avec": "Superior semilunar lobule",
+    "k": "med",
+    "src": "S p.123",
+    "txt": "se prolonge par le lobule semi-lunaire supérieur"
+   },
+   {
+    "t": "contact",
+    "avec": "Superior semilunar lobule",
+    "d": 1,
+    "src": "S p.123",
+    "txt": "continu avec lui"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Tuber of vermis": {
+  "fr": "Tuber (VIIB)",
+  "la": "Tuber vermis",
+  "forme": "Premier lobule du vermis inférieur, sous la fissure horizontale.",
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Folium of vermis",
+    "k": "inf",
+    "min": 0.7,
+    "src": "S p.123",
+    "txt": "sous le folium"
+   },
+   {
+    "t": "cote",
+    "avec": "Pyramis of vermis",
+    "k": "post",
+    "min": 0.7,
+    "src": "S p.123",
+    "txt": "en arrière de la pyramide"
+   },
+   {
+    "t": "cote",
+    "avec": "Inferior semilunar lobule",
+    "k": "med",
+    "src": "S p.123",
+    "txt": "se prolonge par le lobule semi-lunaire inférieur"
+   },
+   {
+    "t": "contact",
+    "avec": "Inferior semilunar lobule",
+    "d": 1.5,
+    "src": "S p.123",
+    "txt": "continu avec lui"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "« tubercule » du vermis",
+    "dits": [
+     "S p.123 : un « tubercule » entre tuber et pyramide, prolongé par le lobule grêle",
+     "A Schmahmann 2000 (à relire) : pas de lobule propre ; VIIB = tuber et lobule grêle"
+    ],
+    "retenu": "pas de pièce séparée : le signaler dans la fiche du tuber"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Pyramis of vermis": {
+  "fr": "Pyramide du vermis (VIII)",
+  "la": "Pyramis vermis",
+  "forme": "Saillie conique, la plus grosse du vermis inférieur, entre fissures prépyramidale et secondaire.",
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Tuber of vermis",
+    "k": "ant",
+    "min": 0.7,
+    "src": "S p.123",
+    "txt": "devant le tuber"
+   },
+   {
+    "t": "cote",
+    "avec": "Uvula of vermis",
+    "k": "post",
+    "min": 0.8,
+    "src": "S p.123",
+    "txt": "derrière l'uvule, qui est en avant d'elle"
+   },
+   {
+    "t": "cote",
+    "avec": "Biventral lobule",
+    "k": "med",
+    "src": "S p.123",
+    "txt": "se prolonge par le lobule digastrique (biventral)"
+   },
+   {
+    "t": "contact",
+    "avec": "Biventral lobule",
+    "d": 1.5,
+    "src": "S p.123",
+    "txt": "continue avec lui"
+   },
+   {
+    "t": "rapport",
+    "avec": "Uvula of vermis",
+    "min": 1,
+    "max": 2.5,
+    "src": "A Gray 1918 (20e éd.), p. 790",
+    "txt": "la plus grosse saillie du vermis inférieur"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Uvula of vermis": {
+  "fr": "Uvule (IX)",
+  "la": "Uvula vermis",
+  "forme": "Lobule allongé, entre les deux tonsilles, en avant de la pyramide.",
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Pyramis of vermis",
+    "k": "ant",
+    "min": 0.8,
+    "src": "S p.122",
+    "txt": "en avant de la pyramide"
+   },
+   {
+    "t": "cote",
+    "avec": "Nodule of vermis",
+    "k": "post",
+    "min": 0.8,
+    "src": "S p.122",
+    "txt": "derrière le nodule"
+   },
+   {
+    "t": "cote",
+    "avec": "Tonsil of cerebellum",
+    "k": "med",
+    "src": "S p.122",
+    "txt": "entre les deux tonsilles"
+   },
+   {
+    "t": "contact",
+    "avec": "Tonsil of cerebellum",
+    "d": 2,
+    "min": 0.1,
+    "src": "A Gray 1918 (20e éd.), p. 791",
+    "txt": "séparée de la tonsille par une mince fente"
+   },
+   {
+    "t": "cote",
+    "avec": "Fourth ventricle",
+    "k": "post",
+    "min": 0.8,
+    "src": "S p.122",
+    "txt": "derrière le 4e ventricule"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Nodule of vermis": {
+  "fr": "Nodule (X)",
+  "la": "Nodulus",
+  "forme": "Petit bourgeon à l'extrémité antérieure du vermis inférieur, saillant dans le toit du 4e ventricule.",
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Uvula of vermis",
+    "k": "ant",
+    "min": 0.8,
+    "src": "S p.122",
+    "txt": "en avant de l'uvule"
+   },
+   {
+    "t": "contact",
+    "avec": "Fourth ventricle",
+    "d": 2,
+    "min": 0.1,
+    "src": "S p.126",
+    "txt": "bombe dans le toit du 4e ventricule"
+   },
+   {
+    "t": "cote",
+    "avec": "Peduncle of flocculus",
+    "k": "med",
+    "min": 0.9,
+    "src": "S p.122",
+    "txt": "médian, relié au flocculus de chaque côté"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Central lobule",
+     "Culmen",
+     "Declive"
+    ],
+    "k": "inf",
+    "min": 0.9,
+    "src": "S p.123",
+    "txt": "bout inférieur du vermis"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Inferior medullary velum"
+    ],
+    "d": 1,
+    "src": "S p.122",
+    "txt": "uni au voile médullaire inférieur"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Wing of central lobule": {
+  "fr": "Aile du lobule central (HII-III)",
+  "la": "Ala lobuli centralis",
+  "forme": "Mince lame étalée sur le pédoncule cérébelleux supérieur, à côté du lobule central.",
+  "morceaux": [
+   1,
+   2
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Central lobule",
+    "k": "lat",
+    "src": "S p.123",
+    "txt": "en dehors du lobule central"
+   },
+   {
+    "t": "contact",
+    "avec": "Central lobule",
+    "d": 1,
+    "src": "S p.123",
+    "txt": "continue avec lui"
+   },
+   {
+    "t": "cote",
+    "avec": "Anterior quadrangular lobule",
+    "k": "ant",
+    "min": 0.7,
+    "src": "A Gray 1918 (20e éd.), p. 789",
+    "txt": "devant le lobule quadrangulaire antérieur"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Anterior quadrangular lobule": {
+  "fr": "Lobule quadrangulaire antérieur (HIV-V)",
+  "la": "Lobulus quadrangularis anterior",
+  "forme": "Lobule de la face supérieure, devant la fissure primaire.",
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Posterior quadrangular lobule",
+    "k": "ant",
+    "src": "S p.123",
+    "txt": "devant le quadrangulaire postérieur, dont le sépare la fissure primaire"
+   },
+   {
+    "t": "cote",
+    "avec": "Culmen",
+    "k": "lat",
+    "src": "S p.123",
+    "txt": "en dehors du culmen"
+   },
+   {
+    "t": "cote",
+    "avec": "Tentorium cerebelli",
+    "k": "inf",
+    "min": 0.8,
+    "src": "S p.97",
+    "txt": "sous la tente du cervelet"
+   },
+   {
+    "t": "volume",
+    "min": 3500,
+    "max": 7500,
+    "src": "A J Neurosci Methods 2015 (PMC4970456), tableau 4 (lu par extrait)",
+    "averifier": true,
+    "txt": "lobules I à V : 6,3 ± 1,1 cm3 à droite"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "nom de la fissure",
+    "dits": [
+     "S p.123 : « sillon transverse supérieur » derrière le quadrangulaire antérieur",
+     "A Schmahmann 2000 (à relire) : fissure primaire"
+    ],
+    "retenu": "même sillon : fissure primaire"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Posterior quadrangular lobule": {
+  "fr": "Lobule quadrangulaire postérieur (simple, HVI)",
+  "la": "Lobulus quadrangularis posterior (lobulus simplex)",
+  "forme": "Lobule de la face supérieure entre fissure primaire et fissure postéro-supérieure.",
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Anterior quadrangular lobule",
+    "k": "post",
+    "src": "S p.123",
+    "txt": "derrière le quadrangulaire antérieur"
+   },
+   {
+    "t": "cote",
+    "avec": "Superior semilunar lobule",
+    "k": "ant",
+    "min": 0.8,
+    "src": "S p.123",
+    "txt": "devant le semi-lunaire supérieur"
+   },
+   {
+    "t": "cote",
+    "avec": "Declive",
+    "k": "lat",
+    "src": "S p.123",
+    "txt": "en dehors du déclive"
+   },
+   {
+    "t": "volume",
+    "min": 4800,
+    "max": 8800,
+    "src": "A J Neurosci Methods 2015 (PMC4970456), tableau 4 (lu par extrait)",
+    "averifier": true,
+    "txt": "13,5 ± 2,0 cm3 des deux côtés, 6,75 par côté"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Superior semilunar lobule": {
+  "fr": "Lobule semi-lunaire supérieur (Crus I, HVIIA)",
+  "la": "Lobulus semilunaris superior",
+  "forme": "Le plus grand lobule, en croissant, au-dessus de la fissure horizontale, jusqu'au bord latéral.",
+  "morceaux": [
+   1,
+   2
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Inferior semilunar lobule",
+    "k": "sup",
+    "src": "S p.123",
+    "txt": "au-dessus du semi-lunaire inférieur, dont le sépare la fissure horizontale (de Vicq d'Azyr)"
+   },
+   {
+    "t": "cote",
+    "avec": "Posterior quadrangular lobule",
+    "k": "post",
+    "min": 0.8,
+    "src": "S p.123",
+    "txt": "derrière le quadrangulaire postérieur"
+   },
+   {
+    "t": "cote",
+    "avec": "Folium of vermis",
+    "k": "lat",
+    "src": "S p.123",
+    "txt": "en dehors du folium"
+   },
+   {
+    "t": "volume",
+    "min": 9700,
+    "max": 13300,
+    "src": "A J Neurosci Methods 2015 (PMC4970456), tableau 4 (lu par extrait)",
+    "averifier": true,
+    "txt": "23,0 ± 1,8 cm3 des deux côtés, 11,5 par côté"
+   },
+   {
+    "t": "rapport",
+    "avec": "Inferior semilunar lobule",
+    "min": 1,
+    "max": 1.5,
+    "src": "A J Neurosci Methods 2015 (PMC4970456), tableau 4 (lu par extrait)",
+    "averifier": true,
+    "txt": "plus gros que Crus II"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "volumes des lobules",
+    "dits": [
+     "A J Neurosci Methods 2015, lu par extrait, tableau entier non lu : Crus I 23,0 et Crus II 19,9 cm3 des deux côtés",
+     "Le modèle : 16,1 et 18,1 cm3 par côté, substance blanche comprise"
+    ],
+    "retenu": "valeurs à vérifier dans la source ; juger surtout le rapport entre lobules"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Inferior semilunar lobule": {
+  "fr": "Lobule semi-lunaire inférieur (Crus II, HVIIA)",
+  "la": "Lobulus semilunaris inferior",
+  "forme": "Croissant sous la fissure horizontale, à la partie postérieure de la face inférieure.",
+  "morceaux": [
+   1,
+   2
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Superior semilunar lobule",
+    "k": "inf",
+    "src": "S p.123",
+    "txt": "sous le semi-lunaire supérieur"
+   },
+   {
+    "t": "cote",
+    "avec": "Gracile lobule",
+    "k": "post",
+    "min": 0.8,
+    "src": "A Gray 1918 (20e éd.), p. 790",
+    "txt": "derrière le lobule grêle"
+   },
+   {
+    "t": "cote",
+    "avec": "Tuber of vermis",
+    "k": "lat",
+    "src": "S p.123",
+    "txt": "en dehors du tuber"
+   },
+   {
+    "t": "volume",
+    "min": 8200,
+    "max": 11700,
+    "src": "A J Neurosci Methods 2015 (PMC4970456), tableau 4 (lu par extrait)",
+    "averifier": true,
+    "txt": "19,9 ± 1,7 cm3 des deux côtés, 10 par côté"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Gracile lobule": {
+  "fr": "Lobule grêle (gracile, HVIIB)",
+  "la": "Lobulus gracilis (lobulus paramedianus)",
+  "forme": "Bande étroite de la face inférieure, entre semi-lunaire inférieur et digastrique.",
+  "morceaux": [
+   1,
+   2
+  ],
+  "regles": [
+   {
+    "t": "entre",
+    "avec": [
+     "Inferior semilunar lobule",
+     "Biventral lobule"
+    ],
+    "d": 8,
+    "min": 0.6,
+    "src": "S p.123",
+    "txt": "entre le semi-lunaire inférieur et le lobule digastrique"
+   },
+   {
+    "t": "cote",
+    "avec": "Inferior semilunar lobule",
+    "k": "ant",
+    "min": 0.8,
+    "src": "A Gray 1918 (20e éd.), p. 790",
+    "txt": "devant le semi-lunaire inférieur"
+   },
+   {
+    "t": "cote",
+    "avec": "Biventral lobule",
+    "k": "post",
+    "min": 0.7,
+    "src": "A Gray 1918 (20e éd.), p. 790",
+    "txt": "derrière le lobule digastrique"
+   },
+   {
+    "t": "volume",
+    "min": 2400,
+    "max": 4300,
+    "src": "A J Neurosci Methods 2015 (PMC4970456), tableau 4 (lu par extrait)",
+    "averifier": true,
+    "txt": "6,7 ± 0,9 cm3 des deux côtés, 3,35 par côté"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Biventral lobule": {
+  "fr": "Lobule digastrique (biventral, HVIII)",
+  "la": "Lobulus biventer",
+  "forme": "Lobule en deux ventres (latéral et médial) de la face inférieure, en dehors de la tonsille.",
+  "morceaux": [
+   1,
+   2
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Tonsil of cerebellum",
+    "k": "lat",
+    "min": 0.8,
+    "src": "S p.123",
+    "txt": "en dehors de la tonsille"
+   },
+   {
+    "t": "cote",
+    "avec": "Gracile lobule",
+    "k": "ant",
+    "min": 0.7,
+    "src": "S p.123",
+    "txt": "devant le lobule grêle"
+   },
+   {
+    "t": "cote",
+    "avec": "Flocculus",
+    "k": "post",
+    "min": 0.8,
+    "src": "A Gray 1918 (20e éd.), p. 790",
+    "txt": "derrière le flocculus"
+   },
+   {
+    "t": "cote",
+    "avec": "Pyramis of vermis",
+    "k": "lat",
+    "src": "S p.123",
+    "txt": "en dehors de la pyramide"
+   },
+   {
+    "t": "volume",
+    "min": 4500,
+    "max": 9000,
+    "src": "A J Neurosci Methods 2015 (PMC4970456) : VIII = 13,8 % de la substance grise, valeur en cm3 recalculée",
+    "averifier": true,
+    "txt": "environ 6 à 7 cm3 par côté"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Tonsil of cerebellum": {
+  "fr": "Tonsille (amygdale) du cervelet (HIX)",
+  "la": "Tonsilla cerebelli",
+  "forme": "Masse arrondie de la face inférieure, de part et d'autre de l'uvule, au-dessus du foramen magnum.",
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Uvula of vermis",
+    "k": "lat",
+    "src": "S p.122",
+    "txt": "en dehors de l'uvule"
+   },
+   {
+    "t": "cote",
+    "avec": "Biventral lobule",
+    "k": "med",
+    "min": 0.8,
+    "src": "A Gray 1918 (20e éd.), p. 791",
+    "txt": "en dedans du lobule digastrique"
+   },
+   {
+    "t": "cote",
+    "avec": "Medulla oblongata",
+    "k": "post",
+    "min": 0.8,
+    "src": "S p.103",
+    "txt": "contre la face postérieure du bulbe"
+   },
+   {
+    "t": "contact",
+    "avec": "Medulla oblongata",
+    "d": 4,
+    "min": 0.02,
+    "src": "S p.103",
+    "txt": "au contact de la face postérieure du bulbe"
+   },
+   {
+    "t": "loin",
+    "avec": "Occipital bone",
+    "d": 1,
+    "src": "S p.120",
+    "txt": "ne descend pas dans le foramen magnum et n'entre pas dans l'os"
+   },
+   {
+    "t": "hors",
+    "avec": "Medulla oblongata",
+    "max": 0.01,
+    "src": "S p.103",
+    "txt": "ne traverse pas le bulbe"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "rattachement",
+    "dits": [
+     "S p.123 : portée par le digastrique antérieur",
+     "A Schmahmann 2000 (à relire) : HIX, avec l'uvule"
+    ],
+    "retenu": "HIX ; placer la tonsille entre uvule et digastrique convient aux deux"
+   }
+  ],
+  "dans": [
+   "White matter of cerebellum"
+  ]
+ },
+ "Flocculus": {
+  "fr": "Flocculus (HX)",
+  "la": "Flocculus",
+  "forme": "Petite touffe de folia sous le pédoncule cérébelleux moyen, devant le digastrique, à l'angle ponto-cérébelleux.",
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Middle cerebellar peduncle",
+    "k": "inf",
+    "min": 0.8,
+    "src": "S p.103",
+    "txt": "sous le pédoncule cérébelleux moyen"
+   },
+   {
+    "t": "cote",
+    "avec": "Biventral lobule",
+    "k": "ant",
+    "min": 0.8,
+    "src": "A Gray 1918 (20e éd.), p. 790",
+    "txt": "devant le lobule digastrique"
+   },
+   {
+    "t": "cote",
+    "avec": "Nodule of vermis",
+    "k": "lat",
+    "src": "S p.122",
+    "txt": "relié au nodule par son pédoncule"
+   },
+   {
+    "t": "contact",
+    "avec": "Vestibulocochlear nerve (VIII)",
+    "d": 6,
+    "min": 0.02,
+    "src": "S p.129",
+    "txt": "voisin du VII et du VIII dans l'angle ponto-cérébelleux"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Peduncle of flocculus"
+    ],
+    "d": 1,
+    "src": "S p.122",
+    "txt": "se continue par le pédoncule du flocculus"
+   }
+  ]
+ },
+ "Peduncle of flocculus": {
+  "fr": "Pédoncule du flocculus",
+  "la": "Pedunculus flocculi",
+  "forme": "Mince lame blanche du flocculus au voile médullaire inférieur et au nodule.",
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Flocculus",
+     "Nodule of vermis"
+    ],
+    "d": 2,
+    "src": "S p.122",
+    "txt": "réunit le flocculus au nodule"
+   },
+   {
+    "t": "cote",
+    "avec": "Flocculus",
+    "k": "med",
+    "min": 0.8,
+    "src": "S p.122",
+    "txt": "en dedans du flocculus"
+   },
+   {
+    "t": "cote",
+    "avec": "Middle cerebellar peduncle",
+    "k": "inf",
+    "min": 0.7,
+    "src": "S p.122",
+    "txt": "sous les pédoncules"
+   }
+  ]
+ },
+ "Dentate nucleus": {
+  "fr": "Noyau denté",
+  "la": "Nucleus dentatus",
+  "forme": "Lame grise plissée comme une bourse, creuse, à hile ouvert en avant et en dedans ; pas un ovoïde plein.",
+  "dans": [
+   "White matter of cerebellum",
+   "groupe:Cerebellum"
+  ],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "volume",
+    "min": 230,
+    "max": 560,
+    "src": "A Tellmann et al. 2015, Front Neuroanat 9:54, tableau 2",
+    "txt": "394 ± 95 mm3 de lame grise (IRM : 366) : un ovoïde plein est trop gros"
+   },
+   {
+    "t": "cote",
+    "avec": "Emboliform nucleus",
+    "k": "lat",
+    "src": "S p.124",
+    "txt": "le plus latéral des quatre noyaux"
+   },
+   {
+    "t": "cote",
+    "avec": "Fourth ventricle",
+    "k": "post",
+    "min": 0.8,
+    "src": "S p.124",
+    "txt": "en arrière et en dehors du 4e ventricule"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Superior cerebellar peduncle"
+    ],
+    "d": 2,
+    "src": "S p.124",
+    "txt": "son hile donne le pédoncule cérébelleux supérieur"
+   },
+   {
+    "t": "dans",
+    "avec": [
+     "White matter of cerebellum"
+    ],
+    "min": 0.9,
+    "src": "S p.124",
+    "txt": "dans la substance blanche de l'hémisphère"
+   },
+   {
+    "t": "oeil",
+    "src": "A Tellmann et al. 2015, Front Neuroanat 9:54, tableau 2",
+    "txt": "ruban plissé, sillons fins en arrière et larges en avant ; hile médial"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "volume",
+    "dits": [
+     "A Tellmann 2015 : 394 mm3 (histologie)",
+     "A Wegiel 2014 : 422 mm3 corrigé, 232 non corrigé",
+     "A Dimitrova et Deoni, cités par Tellmann : 840 à 900 mm3 en IRM, jugés surestimés"
+    ],
+    "retenu": "390 mm3"
+   }
+  ]
+ },
+ "Emboliform nucleus": {
+  "fr": "Noyau emboliforme",
+  "la": "Nucleus emboliformis",
+  "forme": "Petit coin allongé d'avant en arrière, devant le hile du denté.",
+  "dans": [
+   "White matter of cerebellum",
+   "groupe:Cerebellum"
+  ],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "volume",
+    "min": 25,
+    "max": 75,
+    "src": "A Tellmann et al. 2015, Front Neuroanat 9:54, tableau 2",
+    "txt": "50 ± 12 mm3"
+   },
+   {
+    "t": "cote",
+    "avec": "Dentate nucleus",
+    "k": "med",
+    "src": "S p.124",
+    "txt": "en dedans du denté"
+   },
+   {
+    "t": "cote",
+    "avec": "Globose nucleus",
+    "k": "lat",
+    "min": 0.8,
+    "src": "S p.124",
+    "txt": "en dehors du globuleux"
+   },
+   {
+    "t": "contact",
+    "avec": "Dentate nucleus",
+    "d": 2,
+    "min": 0.1,
+    "src": "A Gray 1918 (20e éd.), p. 794",
+    "txt": "ferme en partie le hile du denté"
+   }
+  ]
+ },
+ "Globose nucleus": {
+  "fr": "Noyau globuleux",
+  "la": "Nucleus globosus",
+  "forme": "Un ou plusieurs petits amas allongés d'avant en arrière.",
+  "dans": [
+   "White matter of cerebellum",
+   "groupe:Cerebellum"
+  ],
+  "morceaux": [
+   1,
+   3
+  ],
+  "regles": [
+   {
+    "t": "volume",
+    "min": 3,
+    "max": 20,
+    "src": "A Tellmann et al. 2015, Front Neuroanat 9:54, tableau 2",
+    "txt": "9,5 ± 4 à 4,7 mm3"
+   },
+   {
+    "t": "entre",
+    "avec": [
+     "Emboliform nucleus",
+     "Fastigial nucleus"
+    ],
+    "d": 6,
+    "min": 0.6,
+    "src": "S p.124",
+    "txt": "entre l'emboliforme et le fastigial"
+   },
+   {
+    "t": "cote",
+    "avec": "Emboliform nucleus",
+    "k": "med",
+    "min": 0.8,
+    "src": "S p.124",
+    "txt": "en dedans de l'emboliforme"
+   },
+   {
+    "t": "cote",
+    "avec": "Fastigial nucleus",
+    "k": "lat",
+    "min": 0.8,
+    "src": "S p.124",
+    "txt": "en dehors du fastigial"
+   }
+  ]
+ },
+ "Fastigial nucleus": {
+  "fr": "Noyau fastigial (du toit)",
+  "la": "Nucleus fastigii",
+  "forme": "Noyau ovoïde près de la ligne médiane, au-dessus du toit du 4e ventricule.",
+  "dans": [
+   "White matter of cerebellum",
+   "groupe:Cerebellum"
+  ],
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "volume",
+    "min": 25,
+    "max": 70,
+    "src": "A Tellmann et al. 2015, Front Neuroanat 9:54, tableau 2",
+    "txt": "45 mm3 ± 8,5 à 13 (histologie)"
+   },
+   {
+    "t": "cote",
+    "avec": "Globose nucleus",
+    "k": "med",
+    "src": "S p.124",
+    "txt": "le plus médial des quatre"
+   },
+   {
+    "t": "contact",
+    "avec": "Fourth ventricle",
+    "d": 6,
+    "min": 0.1,
+    "src": "S p.124",
+    "txt": "contre le toit du 4e ventricule"
+   },
+   {
+    "t": "cote",
+    "avec": "Fourth ventricle",
+    "k": "post",
+    "min": 0.8,
+    "src": "A Gray 1918 (20e éd.), p. 794-795",
+    "txt": "derrière le sommet du 4e ventricule"
+   },
+   {
+    "t": "croise",
+    "vrai": false,
+    "src": "S p.124",
+    "txt": "noyau pair, de chaque côté de la ligne médiane"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "volume",
+    "dits": [
+     "A Tellmann 2015 : 45 mm3 (histologie)",
+     "A Diedrichsen 2011, cité par Tellmann : 8 à 9 mm3 (IRM)"
+    ],
+    "retenu": "45 mm3"
+   },
+   {
+    "sujet": "taille relative",
+    "dits": [
+     "A Gray 1918 (20e éd.), p. 794-795 : plus gros que globuleux et emboliforme",
+     "A Tellmann 2015 : à peu près égal à l'emboliforme"
+    ],
+    "retenu": "Tellmann"
+   }
+  ]
+ },
+ "Vermis of cerebellum": {
+  "fr": "Vermis",
+  "la": "Vermis cerebelli",
+  "forme": "Crête médiane, haute en dessus, enfoncée dans la vallécule en dessous ; somme des neuf lobules médians.",
+  "absente": {
+   "interet": 3,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Groupe à créer, pas de géométrie."
+  },
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Cerebellar hemisphere",
+    "k": "med",
+    "src": "S p.120",
+    "txt": "entre les deux hémisphères"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.123",
+    "txt": "lingula, lobule central, culmen, déclive, folium, tuber, pyramide, uvule, nodule, dans cet ordre"
+   }
+  ]
+ },
+ "Cerebellar hemisphere": {
+  "fr": "Hémisphère cérébelleux",
+  "la": "Hemispherium cerebelli",
+  "forme": "Masse latérale, avec bord latéral mousse ; somme des lobules de chaque côté.",
+  "absente": {
+   "interet": 3,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Groupe à créer."
+  },
+  "morceaux": [
+   1,
+   30
+  ],
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Vermis of cerebellum",
+    "k": "lat",
+    "src": "S p.120",
+    "txt": "de part et d'autre du vermis"
+   },
+   {
+    "t": "volume",
+    "min": 45000,
+    "max": 75000,
+    "src": "A Wegiel et al. 2014, Acta Neuropathol Commun 2:141, tableau 2",
+    "txt": "56,6 cm3 par moitié après correction"
+   },
+   {
+    "t": "taille",
+    "axe": "lr",
+    "min": 40,
+    "max": 58,
+    "src": "A largeur totale du cervelet, environ 10 cm",
+    "averifier": true,
+    "txt": "moitié de la largeur"
+   }
+  ]
+ },
+ "White matter of cerebellum": {
+  "fr": "Substance blanche du cervelet (arbre de vie)",
+  "la": "Corpus medullare et arbor vitae cerebelli",
+  "forme": "Centre blanc de chaque hémisphère et lames ramifiées jusque dans les folia ; en coupe médiane, un arbre.",
+  "absente": {
+   "interet": 3,
+   "difficulte": 3,
+   "cours": true,
+   "note": "La pièce qui rendra les coupes crédibles : à tirer de la surface des lobules, en laissant une épaisseur de cortex."
+  },
+  "dans": [
+   "groupe:Cerebellum",
+   "Dentate nucleus",
+   "Emboliform nucleus",
+   "Globose nucleus",
+   "Fastigial nucleus"
+  ],
+  "morceaux": [
+   1,
+   3
+  ],
+  "regles": [
+   {
+    "t": "volume",
+    "min": 7500,
+    "max": 14500,
+    "src": "A Wegiel et al. 2014, Acta Neuropathol Commun 2:141, tableau 2",
+    "txt": "10,9 cm3 par moitié après correction"
+   },
+   {
+    "t": "dans",
+    "avec": [
+     "groupe:Cerebellum"
+    ],
+    "min": 0.9,
+    "src": "S p.124",
+    "txt": "entourée partout par le cortex"
+   },
+   {
+    "t": "relie",
+    "avec": [
+     "Superior cerebellar peduncle",
+     "Middle cerebellar peduncle",
+     "Inferior cerebellar peduncle"
+    ],
+    "d": 1.5,
+    "src": "S p.120",
+    "txt": "se continue par les trois pédoncules"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.124",
+    "txt": "ramification en arbre sur une coupe sagittale médiane"
+   }
+  ]
+ },
+ "Primary fissure": {
+  "fr": "Fissure primaire",
+  "la": "Fissura prima",
+  "forme": "Sillon en V ouvert en avant, le plus profond de la face supérieure.",
+  "absente": {
+   "interet": 3,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Creux entre pièces existantes : ligne à tracer ou étiquette."
+  },
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "entre",
+    "avec": [
+     [
+      "Culmen",
+      "Anterior quadrangular lobule"
+     ],
+     [
+      "Declive",
+      "Posterior quadrangular lobule"
+     ]
+    ],
+    "d": 6,
+    "min": 0.7,
+    "src": "S p.123",
+    "txt": "entre culmen et déclive, quadrangulaires antérieur et postérieur"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.123",
+    "txt": "sépare le lobe antérieur du lobe postérieur"
+   }
+  ]
+ },
+ "Posterior superior fissure": {
+  "fr": "Fissure postéro-supérieure",
+  "la": "Fissura posterior superior",
+  "forme": "Sillon courbe de la face supérieure.",
+  "absente": {
+   "interet": 1,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Creux entre pièces existantes : ligne à tracer ou étiquette."
+  },
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "entre",
+    "avec": [
+     [
+      "Declive",
+      "Posterior quadrangular lobule"
+     ],
+     [
+      "Folium of vermis",
+      "Superior semilunar lobule"
+     ]
+    ],
+    "d": 6,
+    "min": 0.7,
+    "src": "S p.123",
+    "txt": "entre quadrangulaire postérieur et semi-lunaire supérieur"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "nom",
+    "dits": [
+     "S p.123 : « sillon circonférentiel supérieur »",
+     "A Schmahmann 2000 (à relire) : fissure postéro-supérieure"
+    ],
+    "retenu": "nom international, celui de S en alias"
+   }
+  ]
+ },
+ "Horizontal fissure": {
+  "fr": "Fissure horizontale (de Vicq d'Azyr)",
+  "la": "Fissura horizontalis",
+  "forme": "Sillon profond du pédoncule cérébelleux moyen à l'incisure postérieure, sur tout le bord du cervelet.",
+  "absente": {
+   "interet": 3,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Creux entre pièces existantes : ligne à tracer ou étiquette."
+  },
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "entre",
+    "avec": [
+     [
+      "Folium of vermis",
+      "Superior semilunar lobule"
+     ],
+     [
+      "Tuber of vermis",
+      "Inferior semilunar lobule"
+     ]
+    ],
+    "d": 6,
+    "min": 0.7,
+    "src": "S p.123",
+    "txt": "entre les deux lobules semi-lunaires"
+   },
+   {
+    "t": "oeil",
+    "src": "A Gray 1918 (20e éd.), p. 788",
+    "txt": "la plus profonde ; commence en avant au pédoncule cérébelleux moyen"
+   }
+  ]
+ },
+ "Prepyramidal fissure": {
+  "fr": "Fissure prépyramidale",
+  "la": "Fissura prebiventralis (praepyramidalis)",
+  "forme": "Sillon de la face inférieure.",
+  "absente": {
+   "interet": 1,
+   "difficulte": 1,
+   "cours": false,
+   "note": "Creux entre pièces existantes : ligne à tracer ou étiquette."
+  },
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "entre",
+    "avec": [
+     [
+      "Tuber of vermis",
+      "Gracile lobule"
+     ],
+     [
+      "Pyramis of vermis",
+      "Biventral lobule"
+     ]
+    ],
+    "d": 6,
+    "min": 0.7,
+    "src": "A Schmahmann et al. 2000, MRI Atlas of the Human Cerebellum",
+    "averifier": true,
+    "txt": "entre tuber et pyramide, grêle et digastrique"
+   }
+  ]
+ },
+ "Secondary fissure": {
+  "fr": "Fissure secondaire (postpyramidale)",
+  "la": "Fissura secunda",
+  "forme": "Sillon entre pyramide et uvule.",
+  "absente": {
+   "interet": 1,
+   "difficulte": 1,
+   "cours": false,
+   "note": "Creux entre pièces existantes : ligne à tracer ou étiquette."
+  },
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "entre",
+    "avec": [
+     [
+      "Pyramis of vermis",
+      "Biventral lobule"
+     ],
+     [
+      "Uvula of vermis",
+      "Tonsil of cerebellum"
+     ]
+    ],
+    "d": 6,
+    "min": 0.7,
+    "src": "A Schmahmann et al. 2000, MRI Atlas of the Human Cerebellum",
+    "averifier": true,
+    "txt": "entre pyramide et uvule, digastrique et tonsille"
+   }
+  ]
+ },
+ "Posterolateral fissure": {
+  "fr": "Fissure postéro-latérale",
+  "la": "Fissura posterolateralis",
+  "forme": "Sillon qui isole le lobe flocculo-nodulaire.",
+  "absente": {
+   "interet": 3,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Creux entre pièces existantes : ligne à tracer ou étiquette."
+  },
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "entre",
+    "avec": [
+     [
+      "Nodule of vermis",
+      "Flocculus",
+      "Peduncle of flocculus"
+     ],
+     [
+      "Uvula of vermis",
+      "Tonsil of cerebellum",
+      "Biventral lobule"
+     ]
+    ],
+    "d": 6,
+    "min": 0.7,
+    "src": "A Schmahmann et al. 2000, MRI Atlas of the Human Cerebellum",
+    "averifier": true,
+    "txt": "entre nodule et uvule, flocculus et reste de l'hémisphère"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.125",
+    "txt": "isole l'archéocervelet (lobe flocculo-nodulaire)"
+   }
+  ]
+ },
+ "Superior medullary velum": {
+  "fr": "Voile médullaire supérieur (valvule de Vieussens)",
+  "la": "Velum medullare superius",
+  "forme": "Lame blanche mince et triangulaire tendue entre les deux pédoncules cérébelleux supérieurs, avec un frein médian en haut.",
+  "absente": {
+   "interet": 3,
+   "difficulte": 2,
+   "cours": true,
+   "note": "Lame de 0,5 à 1 mm à tendre entre des bords existants."
+  },
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Superior cerebellar peduncle"
+    ],
+    "d": 1,
+    "src": "S p.104",
+    "txt": "réunit les deux pédoncules cérébelleux supérieurs"
+   },
+   {
+    "t": "cote",
+    "avec": "Fourth ventricle",
+    "k": "post",
+    "min": 0.7,
+    "src": "S p.126",
+    "txt": "toit de la moitié haute du 4e ventricule"
+   },
+   {
+    "t": "cote",
+    "avec": "Inferior colliculus",
+    "k": "inf",
+    "src": "S p.121",
+    "txt": "sous les colliculi inférieurs"
+   },
+   {
+    "t": "contact",
+    "avec": "Lingula of cerebellum",
+    "d": 1.5,
+    "min": 0.1,
+    "src": "S p.123",
+    "txt": "la lingula repose sur lui"
+   },
+   {
+    "t": "croise",
+    "vrai": true,
+    "src": "S p.115",
+    "txt": "médian ; les fibres du IV y croisent"
+   },
+   {
+    "t": "contact",
+    "avec": "Trochlear nerve (IV)",
+    "d": 2,
+    "min": 0.01,
+    "src": "S p.121",
+    "txt": "le IV sort de chaque côté de son frein"
+   }
+  ]
+ },
+ "Inferior medullary velum": {
+  "fr": "Voile médullaire inférieur (valvule de Tarin)",
+  "la": "Velum medullare inferius",
+  "forme": "Mince croissant blanc de chaque côté du nodule, jusqu'au flocculus.",
+  "absente": {
+   "interet": 2,
+   "difficulte": 2,
+   "cours": true,
+   "note": "Même méthode que le supérieur."
+  },
+  "morceaux": [
+   1,
+   2
+  ],
+  "regles": [
+   {
+    "t": "relie",
+    "avec": [
+     "Nodule of vermis",
+     "Peduncle of flocculus"
+    ],
+    "d": 1,
+    "src": "S p.122",
+    "txt": "uni au nodule et au pédoncule du flocculus"
+   },
+   {
+    "t": "cote",
+    "avec": "Fourth ventricle",
+    "k": "post",
+    "min": 0.7,
+    "src": "S p.126",
+    "txt": "toit de la moitié basse du 4e ventricule"
+   },
+   {
+    "t": "cote",
+    "avec": "Tonsil of cerebellum",
+    "k": "ant",
+    "min": 0.7,
+    "src": "A Gray 1918 (20e éd.), p. 791",
+    "txt": "devant et au-dessus de la tonsille"
+   },
+   {
+    "t": "cote",
+    "avec": "Superior medullary velum",
+    "k": "inf",
+    "src": "S p.126",
+    "txt": "au-dessous du voile supérieur"
+   }
+  ]
+ },
+ "Anterior cerebellar notch": {
+  "fr": "Incisure antérieure du cervelet",
+  "la": "Incisura cerebelli anterior",
+  "forme": "Échancrure large et peu profonde qui reçoit le tronc.",
+  "absente": {
+   "interet": 1,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Relief : étiquette."
+  },
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Posterior cerebellar notch",
+    "k": "ant",
+    "src": "S p.120",
+    "txt": "en avant"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.120",
+    "txt": "large et peu profonde, contre le tronc"
+   }
+  ],
+  "conflits": [
+   {
+    "sujet": "position",
+    "dits": [
+     "S p.122 : incisure antérieure entre nodule et uvule",
+     "A Gray 1918 (20e éd.), p. 788 : échancrure du bord antérieur qui loge le tronc"
+    ],
+    "retenu": "échancrure du bord antérieur"
+   }
+  ]
+ },
+ "Posterior cerebellar notch": {
+  "fr": "Incisure postérieure du cervelet",
+  "la": "Incisura cerebelli posterior",
+  "forme": "Échancrure étroite et profonde du bord postérieur, qui reçoit la faux du cervelet.",
+  "absente": {
+   "interet": 2,
+   "difficulte": 1,
+   "cours": true,
+   "note": "Relief : étiquette."
+  },
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "cote",
+    "avec": "Anterior cerebellar notch",
+    "k": "post",
+    "src": "S p.120",
+    "txt": "en arrière"
+   },
+   {
+    "t": "contact",
+    "avec": "Folium of vermis",
+    "d": 10,
+    "min": 0.2,
+    "src": "S p.123",
+    "txt": "le folium est au fond"
+   },
+   {
+    "t": "oeil",
+    "src": "S p.120",
+    "txt": "étroite et profonde, reçoit la faux du cervelet"
+   }
+  ]
+ },
+ "Vallecula of cerebellum": {
+  "fr": "Vallécule du cervelet",
+  "la": "Vallecula cerebelli",
+  "forme": "Gouttière médiane de la face inférieure où sont le vermis inférieur et, en avant, le bulbe.",
+  "absente": {
+   "interet": 1,
+   "difficulte": 1,
+   "cours": false,
+   "note": "Relief : étiquette."
+  },
+  "morceaux": 1,
+  "regles": [
+   {
+    "t": "entre",
+    "avec": [
+     "@Tonsil of cerebellum",
+     "Tonsil of cerebellum"
+    ],
+    "d": 15,
+    "min": 0.6,
+    "src": "A Gray 1918 (20e éd.), p. 788",
+    "txt": "entre les deux tonsilles"
+   },
+   {
+    "t": "cote",
+    "avec": [
+     "Uvula of vermis"
+    ],
+    "k": "inf",
+    "min": 0.6,
+    "src": "A Gray 1918 (20e éd.), p. 788",
+    "txt": "sous le vermis inférieur"
+   }
+  ]
+ }
+}

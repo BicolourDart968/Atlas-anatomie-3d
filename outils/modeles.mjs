@@ -32,7 +32,19 @@ const modeles = () => JSON.parse(fs.readFileSync(path.join(ROOT, "data/index.jso
   const nom = f.replace(/^.*\//, "").replace(".glb", ""), lite = `lite/${nom}.json`;
   return { nom, src: f.includes("/") ? `data/${nom}.json` : fs.existsSync(path.join(ROOT, lite)) ? lite : `models/${nom}.json` };
 });
-const empreinte = (b, nom) => crypto.createHash("sha256").update(FORMAT + (ALLEGER[nom] ?? "")).update(b).digest("hex").slice(0, 16);
+// Les formes que data/snc.json refait (snc.replaced dans data/index.json) ne sont plus lues dans leur ancien fichier : elles n'y restent pas.
+const index = () => JSON.parse(fs.readFileSync(path.join(ROOT, "data/index.json"), "utf8"));
+const retires = (nom) => {
+  const { files, snc } = index(), k = files.findIndex((f) => f.replace(/^.*\//, "").replace(".glb", "") === nom);
+  return Object.keys(snc.replaced ?? {}).filter((id) => snc.replaced[id][1] === k).sort();
+};
+function elaguer(m, ids) {
+  const g = m.g, garde = g.nodes.filter((n) => !ids.includes(n.extras.zid)), num = [...new Set(garde.map((n) => n.mesh))].sort((a, b) => a - b);
+  g.nodes = garde.map((n) => ({ ...n, mesh: num.indexOf(n.mesh) }));
+  g.meshes = num.map((k) => g.meshes[k]);
+  m.meshes = num.map((k) => m.meshes[k]);
+}
+const empreinte = (b, nom) => crypto.createHash("sha256").update(FORMAT + (ALLEGER[nom] ?? "") + retires(nom).join()).update(b).digest("hex").slice(0, 16);
 export function modelesCheck() {
   for (const { nom, src } of modeles()) {
     const f = path.join(OUT, nom + ".bin"), b = fs.existsSync(f) && fs.readFileSync(f);
@@ -235,6 +247,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   for (const { nom, src } of modeles()) {
     if (seul && seul !== nom) continue;
     const m = src.startsWith("data/") ? lireEntiers(src) : lireDraco(D, src);
+    elaguer(m, retires(nom));
     if (ALLEGER[nom]) reduire(m, ALLEGER[nom]);
     const brut = fs.readFileSync(path.join(ROOT, src)), b = fichier(m, empreinte(brut, nom)), ms = relire(b, m, nom);
     fs.writeFileSync(path.join(OUT, nom + ".bin"), b);
