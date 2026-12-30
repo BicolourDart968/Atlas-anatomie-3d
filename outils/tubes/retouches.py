@@ -17,7 +17,7 @@ PROFILS = {'Musculocutaneous nerve': ([1392, 1383, 1350, 1300, 1240, 1180, 1096]
   'Lateral antebrachial cutaneous nerve': ([1096, 1000, 940, 900, 878], [.72, .62, .52, .42, .22]), 'Axillary nerve': ([1391, 1380, 1350], [1.15, 1.1, 1.05])}
 UNION = 275  # hauteur où le sural médial et la branche communicante forment le nerf sural : le milieu du mollet
 
-def lire(t, g): q = np.array(t, float).reshape(-1, 4); q[:, 0] *= g; return q
+def lire(t, g): q = np.array(t['axe'] if isinstance(t, dict) else t, float).reshape(-1, 4); q[:, 0] *= g; return q
 def ecrire(q, g): q = q.copy(); q[:, 0] *= g; return [round(float(v), 2) for p in q for v in p]
 def descend(q): return q if q[0, 1] > q[-1, 1] else q[::-1]
 def souple(q, pas=4):

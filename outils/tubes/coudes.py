@@ -2,7 +2,7 @@
 import json,numpy as np,sys
 from scipy.interpolate import CubicSpline
 from scipy.spatial import cKDTree
-T=json.load(open('data/tubes.json')); K=[]; E=[]
+T={i:[t['axe'] if isinstance(t,dict) else t for t in L] for i,L in json.load(open('data/tubes.json')).items()}; K=[]; E=[]
 for i,L in T.items():
     for n,t in enumerate(L):
         p=np.array(t).reshape(-1,4); s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p[:,:3],axis=0),axis=1))]

@@ -31,6 +31,16 @@ Ne sont pas refaits : ganglions autres que sympathiques, racines et noyaux.
 - `plexus` : les faisceaux finissent où leurs branches se séparent, sans bout qui dépasse. Leurs tubes d'`outils/ajouts/membres.json` ne servent plus que de secours ;
 - `RAYONS` et `PROFILS` : calibre médian, ou calibre selon la hauteur, pour que l'épaisseur suive la hiérarchie (faisceau, nerf, branche cutanée). Les proportions du plexus et du bras viennent de coupes réelles (Visible Human, un seul corps, ± 0,5 mm).
 
+## Nerfs couchés
+
+`coucher.py` passe en dernier (`generer.py` l'appelle ; seul : `python outils/tubes/coucher.py <dossier>`, à relancer après `retouches.py` ; si le rameau cutané médial a été redessiné, repartir de `generer.py`). Il repose les gros nerfs sur leur plan, avec une section aplatie comme sur les coupes réelles (`outils/nerfs/notes/coupes-reelles.md`) :
+
+- sciatique, y 893 à 588 : sur les jumeaux, l'obturateur interne, le carré fémoral, puis le grand adducteur ;
+- tibial, y 526 à 95 : contre la veine poplitée, sous l'arcade du soléaire, puis sur le tibial postérieur, croisant l'artère en arrière ;
+- fémoral, y 936 à 798 : sur le psoas et l'iliaque, près de l'artère ; ses branches suivent.
+
+Un nerf couché s'écrit `{"axe": [x, y, z, r…], "plat": [k, wx, wy, wz…]}` au lieu de `[x, y, z, r…]` : demi-largeur `r × k` le long de `w`, demi-épaisseur `r / k`, donc la même aire qu'un tube rond de rayon `r`. `tubesAll` (`app.js`) les ouvre ; l'audit compare leur calibre au nerf rond de même section (`aplati`, `outils/nerfs/geo.py`). Les muscles d'abord : si le soléaire ou le carré fémoral change, relancer `coucher.py`.
+
 ## Contrôler
 
 - `python outils/tubes/coudes.py` : coudes de plus de 42° et gros bouts sans suite.
