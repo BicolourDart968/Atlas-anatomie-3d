@@ -16,6 +16,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 | `data/calculs/<qualité>/<couche>.bin` | Corrections, poids des tendons et fascias générés, calculés d'avance par `outils/precalcul.mjs` et décodés en C (`patch` de `moteur.c`) pendant l'assemblage. Fichiers produits, jamais modifiés à la main. S'il en manque un, l'atlas fait les calculs lui-même. |
 | `ouvriers.js` | Le groupe de workers : un par cœur moins un, créés à la demande, arrêtés après 15 s sans travail. `run(tâche, données, {transfer, shared, rank, on})`. `?fils=N` dans l'URL fixe leur nombre (0 : tout dans la page). |
 | `entre.js` | Images intermédiaires pendant le mouvement (`atlas.fx.entre`, inactif par défaut, tactile seulement ; `true` ou 2 à 4 tranches), lu seulement quand on l'active : géométrie dessinée sur plusieurs images, dernière image complète reprojetée d'après sa profondeur à chaque image affichée. Appelé par une ligne d'`aoDraw` ; ses passes d'ombre et de lissage sont `aoShade` (`app.js`) : un changement de la fin d'`aoDraw` doit y être reporté. `atlas.fx.entreS` : état. |
+| `topo.js` | Mode « Coupes à dessiner » (anatomie topologique), lu seulement à son ouverture par `startTopo` d'`app.js` : dessine à la craie, sur un canvas 2D, les coupes de `data/topo.json`, et tient les quatre exercices (observer, nommer, compléter, dessiner). Ne connaît ni three.js ni `app.js` : reçoit une petite `api`. |
 | `sw.js` | Service worker. Un cache par version mise en ligne pour le code et les données (liste `CORE`, à compléter pour tout nouveau module .js, .wasm ou fichier lu au démarrage) ; modèles en cache sous leur empreinte ; jamais de mélange de versions. |
 | `horsligne.js` | Enregistre `sw.js` (https ou localhost), bouton « Garder l'atlas hors ligne », bandeau de nouvelle version, bouton « Ajouter à l'écran d'accueil » (`install`). `app.js` ne le connaît pas. |
 | `manifest.webmanifest`, `icones/` | Installation comme application ; icônes dessinées par `outils/icones.py`. |
@@ -23,7 +24,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 | `draco/` | Décodeur Draco (JS), pour la qualité Détaillée et `outils/modeles.mjs`. |
 | `models/`, `lite/` | Modèles glTF+Draco encodés en base64 dans du JSON, un fichier par couche ou morceau. `models/` = qualité Détaillée, `lite/` = Fluide. **Ne jamais les modifier.** |
 | `data/modeles/<nom>.bin` | Ce que lit la qualité Fluide à la place de `lite/` (et de `models/` pour les couches sans version légère) : la même géométrie au bit près, dans un format décodé en C dans les workers (`mesh` de `moteur.c`, `readModel` de `calculs.js`). Fichiers produits par `node outils/modeles.mjs`. `?draco` dans l'URL relit les glTF, pour comparer (`DRACO=1 node outils/geometrie.mjs`). |
-| `data/` | `index.json` (structures, noms, groupes, repères), `facts.json`, `attach.json`, `cours.json`, `desc/<couche>.json`, `fiches/<desc>.json`, `reliefs*.json`, `trajets.json` puis `hors-os.json` (déplacements des nerfs et vaisseaux) puis `nerfs.json` (nerfs seuls, écrit par `outils/nerfs/corriger.py`), puis `vaisseaux-<qualité>.json` (artères et veines : un déplacement par sommet, écrit par `outils/vaisseaux/refaire.py --assembler` ; lu seulement si `data/calculs` manque), `muscles.json` (déformation des muscles, voir `outils/muscles`), `mouvements.json`, `cas.json` (écrit par `node outils/cas.mjs <dossier>`, format en tête de l'outil), `ajouts.json` (structures ajoutées, fichier produit), `versions.json` (écrit par `node outils/versions.mjs`, jamais à la main). |
+| `data/` | `index.json` (structures, noms, groupes, repères), `facts.json`, `attach.json`, `cours.json`, `desc/<couche>.json`, `fiches/<desc>.json`, `reliefs*.json`, `trajets.json` puis `hors-os.json` (déplacements des nerfs et vaisseaux) puis `nerfs.json` (nerfs seuls, écrit par `outils/nerfs/corriger.py`), puis `vaisseaux-<qualité>.json` (artères et veines : un déplacement par sommet, écrit par `outils/vaisseaux/refaire.py --assembler` ; lu seulement si `data/calculs` manque), `muscles.json` (déformation des muscles, voir `outils/muscles`), `mouvements.json`, `topo.json` (coupes à dessiner, écrit par `node outils/topo.mjs`, jamais à la main), `cas.json` (écrit par `node outils/cas.mjs <dossier>`, format en tête de l'outil), `ajouts.json` (structures ajoutées, fichier produit), `versions.json` (écrit par `node outils/versions.mjs`, jamais à la main). |
 | `outils/` | Outils hors navigateur : `smoke.mjs` (test de non-régression), générateurs Python/Node (reliefs, méninges, attaches, trajets, hors-os), structures ajoutées (`ajouts/`, `ajouts*.mjs`), mouvements par région (`mouvements/`, `mouvements.mjs`), chapitres de quiz (`themes.cjs`). `outils/package.json` ne sert qu'aux outils. |
 
 ## Glossaire des données (dans `app.js`)
@@ -75,6 +76,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 - Maîtrise : `masteryList`, `enterMastery(theme)`, `leaveMastery` (appelée par `leaveBrain`, donc à l'entrée de tout autre mode), `masteryKeep` (filtre de `isShown`), `progressExport`, `progressImport`, `progressErase`.
 - Cas cliniques (`// ---- Clinical cases`) : `startCases`, `caseNext`, `caseSide` (vue de départ où la cible se voit), `caseTap`, `caseNear` (tolérance au doigt pour les cibles fines), `caseAnswer`, `casesEnd` ; filtre `caseKeep` de `isShown` ; `quizState.mode = "cas"`.
 - QCM d'annales (`// ---- QCM of past exams`) : `startQcm`, `qcmNext`, `qcmCorrect`, `qcmSection`, `qcmEnd` ; `quizState.mode = "qcm"` ; questions dans `data/qcm.json` (cinq propositions vrai ou faux justifiées), à compléter à la main, format en tête de `outils/coupes-qcm.mjs`.
+- Coupes à dessiner (`// ---- « Coupes à dessiner »`) : `startTopo`, `leaveTopo` (appelée par `studyEnter`), `topoIn3d` ; panneau `#topo`, `body[data-mode]` = `quiz`. Meilleurs scores : clé localStorage `atlas-topo` ; les réponses passent par `reviewRecord`.
 - Examen : `examState`, `startExam`, `showPin`, `finishExam`, `quitExam` (plans de coupe `renderer.clippingPlanes`).
 - Mouvement (section `// ---- Motion mode`) : `enterMotion`, `leaveMotion`, `motionSelect`, `motionBuild`, `motionSeek`, `motionIntersect`, `motionSegments`, `motionSkin`, `motionMenuBuild` (menu replié par région), `motionRolesOf`. Quiz Mouvements : `motionQuizStart` (score dans `quizState`).
 - Structures ajoutées (`// ---- Added structures`) : `addedMerge`, `addedBuild`, `addedColor`. `?ajouts=cou,tronc` dans l'URL lit les sources de ces régions, `?ajouts=` n'en charge aucune.
@@ -116,6 +118,14 @@ node outils/ajouts-test.mjs              # recherche, fiche, isolement, groupe, 
 ```
 Les muscles et les nerfs entrent seuls dans les chapitres, par leur groupe ; les artères, veines, conduits et ligaments s'écrivent dans `AJOUTER` de `themes.cjs`. Si `app.js`, `data/index.json` ou `data/trajets.json` déplacent la géométrie d'origine, relancer `node outils/ajouts-mesure.mjs tout`.
 
+## Ajouter ou corriger une coupe à dessiner
+Les coupes sont des schémas composés à la main, dans la disposition, les couleurs et les sigles du cours : une coupe du modèle 3D n'a ni les fascias, ni les bourses, ni les branches demandées (essayé, abandonné). Une coupe = un fichier de `outils/topo/coupes/`, un élément par ligne (nom, dessin, rapport en une phrase) ; format en tête de `outils/topo.mjs`. Rien ne s'y dessine sans nom ni rapport. Ne pas mettre les photos du tableau dans le dépôt. `outils/topo/plans.json` : plan de coupe et structures montrés par « Voir en 3D ».
+```
+node outils/topo.mjs                       # refait data/topo.json ; dit un nom inconnu ou un dessin illisible
+node outils/topo/voir.mjs <dossier> genou  # image d'une coupe, ou de toutes (2 s)
+node outils/topo-test.mjs                  # données et exercices, téléphone et bureau (30 s, carte graphique)
+```
+
 ## Corriger un muscle
 Lire `outils/muscles/LISEZMOI.md` : règles anatomiques par région (`regles/*.json`), audit des deux côtés, correcteur, images. État : `outils/muscles/rapport.md`.
 
@@ -135,10 +145,11 @@ node outils/smoke.mjs --compare avant apres
 
 Il sert le dépôt sur un port libre, ouvre l'atlas en 390×844 (téléphone, Fluide) et 1440×900, sélectionne l'humérus, cherche « biceps », « œil » et « compartiment antérieur du bras », ouvre, isole et réaffiche un groupe, lance les quatre quiz (dont Mouvements), un examen (et sa correction), le mode Cerveau, chaque mouvement à 0, 50 et 100 % et une fiche de muscle, mesure le temps d'image en rotation et en mode Mouvement (`temps-image.json`) et échoue s'il y a une erreur console. `Math.random` est rejoué depuis une graine : les quiz sont identiques d'une passe à l'autre ; les épingles d'examen peuvent changer (three.js consomme aussi `Math.random` pendant le chargement). WebGL est logiciel (SwiftShader) : les temps d'image ne valent que pour comparer deux passes sur la même machine. Une passe complète prend environ 10 minutes (plus avec `--detaille`).
 
-`smoke.mjs` ne lance ni les QCM d'annales, ni les cas cliniques, ni « À revoir », ni « Ma maîtrise », et bloque le service worker. Pour ceux-là :
+`smoke.mjs` ne lance ni les coupes à dessiner, ni les QCM d'annales, ni les cas cliniques, ni « À revoir », ni « Ma maîtrise », et bloque le service worker. Pour ceux-là :
 
 ```
 node outils/coupes-qcm.mjs     # coupes frontales commentées et QCM d'annales (20 s, carte graphique)
+node outils/topo-test.mjs      # coupes à dessiner (30 s, carte graphique)
 node outils/leitner.test.mjs   # règles de la répétition espacée
 node outils/hors-ligne.mjs     # après tout changement de sw.js ou horsligne.js (jusqu'à 4 minutes)
 ```
