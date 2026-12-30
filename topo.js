@@ -111,7 +111,7 @@ class Board {
   }
   fit() {
     let { clientWidth: w, clientHeight: h } = this.canvas,
-      k = Math.min((w - 12) / this.coupe.w, (h - 12) / this.coupe.h),
+      k = Math.min((w - 12) / this.coupe.w, (h - 40) / this.coupe.h), // above and below: the names of the sides
       z = this.zoom,
       s = k * z.s;
     return { s, x: (w - this.coupe.w * s) / 2 + z.x - this.coupe.x * s, y: (h - this.coupe.h * s) / 2 + z.y - this.coupe.y * s };
