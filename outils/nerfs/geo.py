@@ -31,6 +31,19 @@ def diametres(V, F, P, E, p, d=.004):
     e = np.repeat(np.arange(len(E)), k); s = (np.concatenate([np.arange(j) for j in k]) + .5) / k[e]; Q = P[E[e, 0]] + s[:, None] * (P[E[e, 1]] - P[E[e, 0]]); K = cKDTree(Q); A = np.bincount(K.query(t.mean(1))[1], n, len(Q)); l = L[e] / k[e]
     return np.array([A[q].sum() / max(l[q].sum(), 1e-9) / np.pi if q else 0 for q in K.query_ball_point(Q[K.query(p)[1]], d)])
 
+def aplati(i, p):
+    """`diametres` divise un périmètre par pi. Pour un nerf couché (data/tubes.json, clé `plat`), rapport qui rend le diamètre du nerf rond de
+    même section aux points p ; 1 pour un tube rond."""
+    global _T
+    if _T is None: f = ROOT + '/data/tubes.json'; _T = json.load(open(f, encoding='utf8')) if os.path.exists(f) else {}
+    k = np.ones(len(p))
+    for t in _T.get(i, []):
+        if not isinstance(t, dict): continue
+        a = np.array(t['axe']).reshape(-1, 4); f = np.array(t['plat']).reshape(-1, 4)[:, 0]; d, j = cKDTree(a[:, :3] / 1e3).query(p); x, y = f[j], 1 / f[j]
+        k = np.where(d < .008, 2 / (3 * (x + y) - np.sqrt((3 * x + y) * (x + 3 * y))), k)  # périmètre de l'ellipse, formule de Ramanujan
+    return k
+_T = None
+
 def epure(P, R, nb, comp, noeud):
     """ligne d'un gros nerf sans éperons ni zigzags : deux nœuds plus proches que 1,3 fois le rayon n'en font qu'un. Autour d'un tube épais,
     `skel` pose des nœuds de côté, pris ensuite pour des fourches ou des virages (nerf sciatique étranglé à chacun d'eux)."""

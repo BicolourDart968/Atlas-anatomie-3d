@@ -2,7 +2,6 @@
 "Tibial nerve": {
   "origine": [{"a": "Sciatic nerve", "src": "R p.7"}],
   "fin": [{"a": "Medial plantar nerve", "src": "R p.7"}, {"a": "Lateral plantar nerve", "src": "R p.7"}, {"a": "Flexor retinaculum of ankle", "d": 8, "src": "A Gray"}],
-  "traverse": ["Soleus muscle"],
   "regles": [
     {"t": "cote", "avec": "Popliteal artery", "k": "lat+post", "d": 25, "ou": ["Femur", 0.75, 0.9], "src": "A Gray", "txt": "dans le haut de la fosse poplitée, latéral et superficiel à l'artère poplitée"},
     {"t": "cote", "avec": "Popliteal vein", "k": "post", "d": 16, "ou": ["Femur", 0.76, 0.99], "src": "S2 p.649", "txt": "dans toute la fosse poplitée, en arrière (superficiel) de la veine poplitée"},
@@ -18,7 +17,7 @@
     {"t": "longe", "avec": ["Tibiofibular trunk", "Posterior tibial artery"], "d": 5, "ou": ["Tibia", 0.17, 0.26], "poids": 8, "src": "R p.9", "txt": "franchit l'arcade du soléaire avec les vaisseaux, contre eux"},
     {"t": "cote", "avec": "Posterior tibial artery", "k": "post", "d": 10, "ou": ["Tibia", 0.28, 0.36], "src": "A Gray", "txt": "croise l'artère tibiale postérieure en arrière"},
     {"t": "cote", "avec": "Posterior tibial artery", "k": "med+post", "d": 10, "ou": ["Tibia", 0.2, 0.27], "poids": 8, "src": "A Gray", "txt": "sous l'arcade, d'abord médial (et postérieur) aux vaisseaux tibiaux postérieurs"},
-    {"t": "hors", "avec": "Soleus muscle", "ou": ["Tibia", 0.215, 1], "poids": 3, "src": "R p.7", "txt": "ne traverse le soléaire qu'à son arcade tendineuse (le maillage n'y laisse que la place des vaisseaux)"},
+    {"t": "hors", "avec": "Soleus muscle", "ou": ["Tibia", 0.15, 1], "poids": 3, "src": "R p.7", "txt": "passe sous l'arcade tendineuse du soléaire, jamais dans le muscle"},
     {"t": "hors", "avec": "Soleus muscle", "ou": ["Tibia", 0.0, 0.15], "src": "R p.7", "txt": "au-dessus de l'arcade, en dehors du soléaire"},
     {"t": "passe", "d": 3, "par": {"xyz": [82.5, 384, -67]}, "poids": 20, "src": "A Gray", "txt": "arrive à l'arcade du soléaire en arrière du tronc tibio-fibulaire"},
     {"t": "passe", "d": 3, "par": {"xyz": [89.5, 362, -58]}, "poids": 20, "src": "R p.7", "txt": "débouche sous le soléaire, en arrière de l'artère"},

@@ -9,7 +9,7 @@ import geo  # avant numpy : un seul fil par processus
 import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra, minimum_spanning_tree
-from geo import Geo, ROOT, TUBES, diametres
+from geo import Geo, ROOT, TUBES, aplati, diametres
 import regles as RG
 
 UNIV = {'continu': "d'un seul tenant, chaque morceau attaché", 'origine': 'naît de son tronc', 'fin': 'atteint sa cible', 'os': "n'entre dans aucun os",
@@ -148,7 +148,7 @@ def auditer(G, cote, J, nerfs_ids, filtre=None):
             corde = np.array([np.linalg.norm(q[min(a + 15, len(q) - 1)] - q[a]) / (.002 * (min(a + 15, len(q) - 1) - a)) for a in range(0, len(q) - 5, 3)]) if len(q) > 6 else np.ones(1)
             note('pli', an.max() <= lim and corde.min() >= .8, 'coude de %d° en (%.0f, %.0f, %.0f), sinuosité %.2f' % (an.max(), *x, corde.min()))
         if r.get('calibre'):
-            z = L.tronc[milieu(P[L.tronc])]; v = calibre(r, f[z]); d = 1e3 * diametres(G.m[i][1], G.m[i][2], P, L.E, P[z]); e = np.abs(d / v - 1); note('calibre', (e <= .15).mean() >= .85, '%.1f à %.1f mm, voulu %s' % (*np.percentile(d, [10, 90]), r['calibre']))
+            z = L.tronc[milieu(P[L.tronc])]; v = calibre(r, f[z]); d = 1e3 * diametres(G.m[i][1], G.m[i][2], P, L.E, P[z]) * aplati(i, P[z]); e = np.abs(d / v - 1); note('calibre', (e <= .15).mean() >= .85, '%.1f à %.1f mm, voulu %s' % (*np.percentile(d, [10, 90]), r['calibre']))
         # un tronc et son prolongement (faisceau -> nerf) : même ligne, épaisseurs voisines
         for t in r.get('suite', []):
             try: d, a, b = jonction(G, L, Ligne(G, X.id(t))); note('suite', d <= 1.5 and max(a, b) / min(a, b) <= 1.35, 'écart %.1f mm, diamètres %.1f et %.1f mm' % (d, a, b), '', 'se prolonge par : ' + t)
