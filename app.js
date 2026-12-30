@@ -1930,10 +1930,12 @@ vec3 vxNormal() {
 }
 
 // ---- Visibility and chunks: what is drawn (isShown, isGhosted, isPickable), index rebuild per chunk, highlight, body zones.
+// Veils (st.veil, atlasIndex.snc.veils: dura and arachnoid of the head, cisterns) would hide all they wrap: drawn only while selected, alone
+// or with their group, never asked in a quiz.
 var highlightGroup = new Group();
 scene.add(highlightGroup);
 var isShown = (i) =>
-    examState.on ? examState.show.has(i) : !i.hidden && (!brainKeep || brainKeep.has(i)) && (!motionKeep || motionKeep.has(i)) && (!masteryKeep || masteryKeep.has(i)) && (!caseKeep || caseKeep.has(i)),
+    examState.on ? examState.show.has(i) : !i.hidden && (!i.veil || isSelectedPart(i)) && (!brainKeep || brainKeep.has(i)) && (!motionKeep || motionKeep.has(i)) && (!masteryKeep || masteryKeep.has(i)) && (!caseKeep || caseKeep.has(i)),
   // The selection is one structure (selected) or one group (selectedGroup, see "Groups"); fading keeps it and its layers.
   isSelectedPart = (i) => i === selected || (!!selectedGroup && selectedGroup.members.has(i)),
   isSelectedLayer = (k) => (selected ? selected.sys === k : !!selectedGroup && selectedGroup.sys.has(k)),
@@ -1952,10 +1954,13 @@ function markAllChunksDirty() {
   chunksDirty = true;
   requestRender();
 }
+var veilsShown = () => (selected ? [selected] : selectedGroup ? [...selectedGroup.members] : []).filter((s) => s.veil);
 // group: a selectedGroup to highlight instead of a structure (its shown members); without it a group selection ends.
 function setHighlight(i, group = null) {
+  let veils = veilsShown();
   selected = i;
   selectedGroup = group;
+  for (let s of new Set([...veils, ...veilsShown()])) markChunkDirty(s);
   highlightGroup.clear();
   if (i && i.meshes.length) highlightGroup.add(glowOf(i));
   if (group) for (let s of group.members) if (s.meshes.length && isShown(s)) highlightGroup.add(glowOf(s));
@@ -3806,7 +3811,8 @@ function updateHiddenChip() {
   }
 }
 function hideStructures(i) {
-  let t = i.filter((e) => !e.hidden);
+  let t = i.filter((e) => !e.hidden && !e.veil);
+  if (selected && selected.veil && i.includes(selected)) deselect(); // a veil closes with its sheet
   if (t.length) {
     for (let e of t) {
       e.hidden = true;
@@ -5105,7 +5111,7 @@ function quizCandidates() {
   for (let t of layers)
     if (!(!t.on || t.state !== "on" || t.xray))
       for (let e of t.structs) {
-        if (!(e.hidden || !e.meshes.length || (brainKeep && !brainKeep.has(e)) || (quizState.th && !quizState.th.has(e.n)))) {
+        if (!(e.hidden || e.veil || !e.meshes.length || (brainKeep && !brainKeep.has(e)) || (quizState.th && !quizState.th.has(e.n)))) {
           if (!i.has(e.n)) i.set(e.n, []);
           i.get(e.n).push(e);
         }
@@ -5962,7 +5968,7 @@ async function toggleBrain() {
     });
   brainFull = groupMembers(b).filter((s) => s.sys === nv.i);
   brainKeep = new Set(brainFull);
-  brainAll = new Set(brainFull);
+  brainAll = new Set([...brainFull, ...groupMembers(G.findIndex((g) => names[g[0]][0] === "Meninges")).filter((s) => s.sys === nv.i)]);
   loadNeuro()
     .then((d) => d.near.n.forEach((id) => [id, otherSide(id)].forEach((k) => structById.has(k) && brainAll && brainAll.add(structById.get(k)))))
     .catch(() => {});
@@ -6276,6 +6282,9 @@ var SNC_FROM = {
   cervelet: "Surface du modèle ; limite avec la substance blanche tirée de l'IRM à 7 T d'Edlow et collègues, 2019. Les plis fins de la surface sont dessinés.",
   modele: "Forme du modèle, retouchée d'après le cours.",
   cours: "Forme redessinée d'après le cours, à sa place et avec ses rapports.",
+  crane: "Surface tirée de la face interne du crâne de l'atlas. Affichée seulement quand elle est choisie, pour ne pas cacher ce qu'elle enveloppe.",
+  citerne: "Espace mesuré entre le cerveau et le crâne de l'atlas ; ses limites avec les citernes voisines sont schématiques. Affichée seulement quand elle est choisie.",
+  moelle: "Section du modèle, conduite le long du canal vertébral avec le calibre de chaque segment (Frostell et collègues, 2016 ; Gray). Les limites des faisceaux sont celles d'un schéma.",
 };
 function neuroSheet(o, i) {
   if (!/^(nervous|arteries|veins|visceral)$/.test(layers[i.sys].key)) return;
@@ -6285,7 +6294,14 @@ function neuroSheet(o, i) {
     .then(() => {
       let near = neighbours(i),
         rap = near && neuro.rap[names[i.n][0]];
-      if (selected !== i || !near) return;
+      if (selected !== i) return;
+      let from = SNC_FROM[atlasIndex.snc.sources?.[names[i.n][0]]],
+        told = () => {
+          if (from) d.append(createEl("p", "en", from));
+          else if (i.i >= atlasIndex.snc.structs && i.i < atlasIndex.snc.end)
+            d.append(createEl("p", "en", "Absente du modèle d'origine : forme schématique reconstruite d'après le cours, à sa place et avec ses rapports."));
+        };
+      if (!near) return told(); // spinal cord, meninges: no table of neighbours
       let btns = createEl("div", "endBtns"),
         show = createEl("button", "btn", "Montrer les rapports en 3D");
       show.onclick = () => studyNear(i);
@@ -6296,9 +6312,7 @@ function neuroSheet(o, i) {
         btns.append(b);
       }
       d.append(btns);
-      let from = SNC_FROM[atlasIndex.snc.sources?.[names[i.n][0]]];
-      if (from) d.append(createEl("p", "en", from));
-      else if (i.i >= atlasIndex.snc.structs && i.i < atlasIndex.snc.end) d.append(createEl("p", "en", "Absente du modèle d'origine : forme schématique reconstruite d'après le cours, à sa place et avec ses rapports."));
+      told();
       if (rap) {
         let l = createEl("dl", "rap");
         for (let [k, t] of rap) l.append(createEl("dt", "", k), studyText(createEl("dd"), t, i.side));
@@ -8905,6 +8919,7 @@ async function main() {
       xray: false,
     });
   });
+  let veils = new Set(i.snc?.veils);
   i.structs.forEach(([n, s, r, o, a], c) => {
     let l = {
       i: c,
@@ -8916,6 +8931,7 @@ async function main() {
       meshes: [],
       node: null,
       hidden: false,
+      veil: veils.has(n),
     };
     structures.push(l);
     layers[o].structs.push(l);
