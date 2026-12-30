@@ -88,7 +88,9 @@ def construire(k):
     pose('Central nucleus of amygdaloid body','Noyau central de l\'amygdale','Nucleus centralis corporis amygdaloidei','Basal forebrain',(.56,.26,.30),grand(volume(lambda p:smax(AL(p)+.1,ce(p)),a,b,.45,1)))
     # -- Faisceaux du télencéphale
     CT='Cerebral tracts';dw=lambda A,m=1.6,*d:ecarter(A,[(P,1.4),(VL,1.4),(C,1.),(T,1.),*d],[(W,m)],pas=3)
-    fx=lambda n,g,**q:faisceau([n],g,[(VL,.35),(P,.35),(C,.35),(T,.35),(k.HI_,.3)],[(W,.35)],**q)
+    from regions.faisceaux import terminaisons
+    libre=lambda p:np.all([F_(p)>1. for F_ in (VL,P,C,T,k.HI_)],0)&(W(p)<-.9)&(p[...,0]>4)
+    fx=lambda n,g,**q:terminaisons([n],faisceau([n],g,[(VL,.35),(P,.35),(C,.35),(T,.35),(k.HI_,.3)],[(W,.35)],**q),libre)
     pose('Arcuate fasciculus','Faisceau arqué','Fasciculus arcuatus',CT,(.22,.50,.80),fx('Arcuate_Fasciculus',[(54,40,22),(49,45,12),(42,47,-4),(38,43,-17),(37,35,-29),(41,25,-38),(49,14,-43),(58,8,-40),(60,6,-32)],k=1.3,rmax=13))
     pose('Superior fronto-occipital fasciculus','Faisceau occipito-frontal supérieur','Fasciculus occipitofrontalis superior',CT,(.40,.56,.78),fibres(ecarter([(15.5,40,33),(15.8,46,18),(16.8,48.4,0),(19,45,-16),(25,36,-31)],[(VL,1.),(C,1.),(T,2.)],[(W,1.)],pas=3),.6,.35,4,.8,.8,pas=3))
     pose("Meyer's loop",'Boucle (anse) de Meyer','Ansa Meyeri',CT,(.96,.80,.20),joindre([tube(ecarter(A,[(VL,.9),(P,.8),(AM,.8),(k.HI_,.8)],[(W,.8)],pas=2.5),.55,6,pas=2.5) for A in ([(21.5,12.5,-13),(27,15.5,-6),(32.5,15.,.5),(37.5,12.,3.),(39.5,9.5,-3),(40,9,-16),(38,8.5,-34),(27,8,-56),(13,9,-73)],[(21.5,13,-13.5),(27.5,16.2,-8),(33,16.2,-2),(38.4,13.6,.5),(40.6,11,-6),(41,10.4,-18),(38.6,10,-36),(28,9.4,-57),(13.5,10.4,-74)],[(21.5,13.4,-14),(28,17,-10),(34,17.4,-5),(39.4,15,-3),(41.6,12.6,-10),(41.6,12,-22),(39,11.4,-38),(28.6,11,-58),(13.8,12,-75)])]))
