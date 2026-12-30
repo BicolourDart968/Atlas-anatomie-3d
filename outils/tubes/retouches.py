@@ -4,7 +4,9 @@ Points écrits pour le côté gauche, en millimètres, rayon en quatrième ; le 
 Relancé sur un fichier déjà retouché, il ne bouge rien de plus de 0,05 mm."""
 import json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'nerfs'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'snc'))
 import numpy as np
+import moelle_axe as M
 from geo import Geo, ROOT
 from scipy.ndimage import gaussian_filter1d
 from scipy.interpolate import PchipInterpolator
@@ -68,6 +70,32 @@ def plexus(J, c, g):
     for n, y, D in (('Radial nerve', 1381, [[112.5, 1390.7, -20.8, 1.9], [117, 1385.6, -20.8, 2.1]]), ('Axillary nerve', 1380, [[112.5, 1390.7, -20.9, 1.5], [118.6, 1386.2, -22.3, 1.5]]), ('Musculocutaneous nerve', 1378, [[122.4, 1392.3, -13.8, 1.5], [126.4, 1388.4, -14.1, 1.5], [130.6, 1383.8, -14.2, 1.45]]), ('Median nerve', 1378, [[122.4, 1392.2, -13.2, 1.5], [126.4, 1387.8, -11.3, 1.5], [129.6, 1383.2, -9.8, 1.5]])):
         k = max(range(len(J[n + '.' + c])), key=lambda k: long(J[n + '.' + c][k])); q = descend(lire(J[n + '.' + c][k], g)); q = q[q[:, 1] < y]; q[:, 3] = np.where((q[:, 1] > 1355) & (n[0] == 'M'), np.minimum(q[:, 3], 1.55), q[:, 3]); J[n + '.' + c][k] = ecrire(np.vstack([souple(D + [q[0]], 2), q[1:]]), g)
 
+def ramollir(q, pas=2.5):
+    """courbe régulière par les points (x, y, z, rayon), sans dépasser"""
+    q = np.array(q, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q[:, :3], axis=0), axis=1))]; n = max(4, int(round(s[-1] / pas)))
+    return PchipInterpolator(s, q)(np.linspace(0, s[-1], n + 1))
+def racines(J, c, g):
+    """Racines des nerfs spinaux. Le modèle les fait sortir de la moelle en face de leur foramen ; en vrai la moelle est plus courte que le canal : elles
+    descendent dans le sac dural, d'autant plus que le nerf est bas. Naissance au segment de outils/snc/moelle_axe.py, sortie inchangée (ganglion)."""
+    for n, a0, a1 in (('Anterior', 42, 12), ('Posterior', -46, -14)):
+        k = f'{n} root of spinal nerve.{c}'; T = [lire(t, g) - [0, 1600, 0, 0] for t in J[k]]; T = [q if q[0, 0] > q[-1, 0] else q[::-1] for q in T]
+        bouts = {}
+        for q in (q for q in T if q[0, 0] > 9): bouts[tuple(q[0, :3].round(1))] = q
+        bouts = sorted(bouts.values(), key=lambda q: -q[0, 1]); assert len(bouts) == len(M.RACINES), (k, len(bouts)); L = []
+        for seg, q in zip(M.RACINES, bouts):
+            y0, e = float(M.niveau(seg)), q[0]; y1 = min(e[1] + 5.5, y0 - 1.5) if e[1] < y0 else y0 - .8 * (y0 - e[1]); r = e[3]  # y1 : où elle perce la dure-mère
+            P = [np.r_[M.bord(y0 + (y1 - y0) * u, a0 + (a1 - a0) * u ** .7) * (1 - u ** 1.6) + M.bord(y0 + (y1 - y0) * u, a1, -.9, True) * u ** 1.6, r * (.62 + .38 * u)] for u in np.linspace(.12, 1, 8 if y0 - y1 > 25 else 4)]
+            P[0][:3] = M.bord(P[0][1], a0 + (a1 - a0) * .2, .55); long = max(1.6, (y0 - y1) * .1)
+            for d in (-1, 0, 1):  # trois radicelles se réunissent
+                h = y0 + (d * min(3.2, 6 * abs(M.SEGMENTS[seg] - .5) + 2)) * (.5 if y0 < -430 else 1)
+                f = [np.r_[M.bord(h, a0, -.25), .2], np.r_[M.bord(h - long * .5, a0 * .95, .3), .24]]
+                if d == 0: L.append(ramollir(np.vstack([f, P, [e]])[::-1]))
+                else: L.append(np.vstack([f, [np.r_[P[0][:3], .26]]]))
+        J[k] = [ecrire(q + [0, 1600, 0, 0], g) for q in L]
+def bulbe(J, c, g):
+    """Le nerf hypoglosse sort entre la pyramide et l'olive, les IX, X et XI derrière l'olive : le modèle les fait traverser l'olive."""
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bulbe.json')
+    J.update({n: T for n, T in json.load(open(f, encoding='utf8')).items() if n.endswith('.' + c)})
 def calibres(J, c):
     for n, (y, r) in PROFILS.items():
         T = [lire(t, 1) for t in J[n + '.' + c]]
@@ -79,7 +107,7 @@ def calibres(J, c):
 
 def retoucher(J, B):
     for c, g in (('l', 1), ('r', -1)):
-        jambe(J, B, c, g); cuisse(J, c, g); plexus(J, c, g)
+        jambe(J, B, c, g); cuisse(J, c, g); plexus(J, c, g); racines(J, c, g); bulbe(J, c, g)
         for n, r in RAYONS.items():
             T = [lire(t, 1) for t in J[n + '.' + c]]; f = r / np.median(np.concatenate([t[:, 3] for t in T]))
             for t in T: t[:, 3] = np.maximum(t[:, 3] * f, .22)
@@ -90,5 +118,9 @@ def retoucher(J, B):
 def sauver(J, f):
     with open(f, 'w', encoding='utf8', newline='\n') as o: o.write('{\n' + ',\n'.join(json.dumps(k) + ':' + json.dumps(v, separators=(',', ':')) for k, v in J.items()) + '\n}\n')
 
-if __name__ == '__main__':
-    f = ROOT + '/data/tubes.json'; J = retoucher(json.load(open(f, encoding='utf8')), Geo(sys.argv[1])); sauver(J, f); print(len(J), 'nerfs')
+if __name__ == '__main__':  # --moelle : seulement les racines et les nerfs du bulbe, sans géométrie à lire
+    f = ROOT + '/data/tubes.json'; J = json.load(open(f, encoding='utf8'))
+    if '--moelle' in sys.argv:
+        for c, g in (('l', 1), ('r', -1)): racines(J, c, g); bulbe(J, c, g)
+    else: J = retoucher(J, Geo(sys.argv[1]))
+    sauver(J, f); print(len(J), 'nerfs')
