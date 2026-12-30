@@ -54,7 +54,7 @@ def construire(k):
     pose('Accessory cuneate nucleus','Noyau cunéiforme accessoire (de Monakow)','Nucleus cuneatus accessorius',BU,GS,bloc(ell((6.3,-32.4,-26.2),(.8,2.1,.9)),[4,-36,-30],[9,-29,-23],.35,.35))
     o=np.array([8.5,-29.3,-14.8])
     pose('Medial accessory olivary nucleus','Noyau olivaire accessoire médial','Nucleus olivaris accessorius medialis',BU,(.82,.50,.18),boule(o+[-3.9,-.8,-.6],(.38,3.6,1.2),rot(1,25)))
-    pose('Dorsal accessory olivary nucleus','Noyau olivaire accessoire postérieur','Nucleus olivaris accessorius posterior',BU,(.82,.50,.18),boule(o+[-1.4,.2,-4.6],(1.5,2.8,.35),rot(0,18)))
+    pose('Dorsal accessory olivary nucleus','Noyau olivaire accessoire postérieur','Nucleus olivaris accessorius posterior',BU,(.82,.50,.18),boule(o+[-4.2,.2,-2.5],(.95,2.8,.3),rot(0,8)))
     # -- Petites voies du tronc
     t=lambda P,r,n=6,m=.45:tube(guide(P,dedans=[(lambda p:TR(ab(p)),m)]),r,n)
     pose('Trigeminal lemniscus','Lemnisque trigéminal (quinto-thalamique)','Lemniscus trigeminalis',VO,(.36,.58,.86),t([(8.6,-8.8,-11.2),(4,-6.6,-9.4),(0,-4.6,-8.9),(-5,-1,-8.4),(-9.,5,-9.2),(-10.8,10.5,-7.8),(-11.4,15.4,-9.8),(-12.,19.2,-10.4)],.5))

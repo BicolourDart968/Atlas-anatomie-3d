@@ -320,7 +320,7 @@
   {"t": "entre", "avec": ["Principal olivary nucleus", "Pyramid of medulla oblongata"], "d": 5, "min": 0.6, "src": "A Gray 1918 (20e éd.), p. 779", "txt": "entre l'olive principale et la pyramide"},
   {"t": "cote", "avec": "Principal olivary nucleus", "k": "med", "min": 0.8, "src": "S p.111", "txt": "en dedans de l'olive principale"}
  ]},
- "Dorsal accessory olivary nucleus": {"fr": "Noyau olivaire accessoire postérieur", "la": "Nucleus olivaris accessorius posterior", "forme": "Lame mince derrière l'olive principale.", "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "Avec l'olive."}, "dans": ["Medulla oblongata", "Olive"], "morceaux": 1, "regles": [
+ "Dorsal accessory olivary nucleus": {"fr": "Noyau olivaire accessoire postérieur", "la": "Nucleus olivaris accessorius posterior", "forme": "Lame mince derrière l'olive principale.", "absente": {"interet": 1, "difficulte": 2, "cours": true, "note": "Avec l'olive."}, "dans": ["Lateral reticular formation", "Medulla oblongata", "Olive"], "morceaux": 1, "regles": [
   {"t": "cote", "avec": "Principal olivary nucleus", "k": "post", "min": 0.8, "src": "S p.111", "txt": "derrière l'olive principale"},
   {"t": "cote", "avec": "Nucleus ambiguus", "k": "ant", "min": 0.7, "src": "A Gray 1918 (20e éd.), p. 778-779", "txt": "devant le noyau ambigu"}
  ]},
