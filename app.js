@@ -397,7 +397,8 @@ try {
 // 1. Depth of the opaque structures (ghosted layers, the fascia veil and the marker do not write depth).
 // 2. Occlusion per pixel at half resolution: 14 samples on a spiral disc of world radius 1.4 cm (wider from far away, so the whole body
 //    keeps its volume), each occluding by how far it rises above the tangent plane, fading to nothing at the radius. Normals from depth
-//    differences.
+//    differences. From near, the disc is held at a tenth of the image: the shadow must then fade at the edge of that disc (R), not at
+//    1.4 cm. Otherwise far samples keep their full weight, and dark grainy veils with a hard edge surround whatever stands in front.
 // 3. The image is multiplied by the occlusion, blurred 4 x 4 (the size of the sample rotation pattern) between pixels of like depth.
 //    Shadows are warm, not grey. The canvas alpha is kept.
 // In motion: 8 samples, and 4 filtered reads for the blur, placed so that they weigh the same 4 x 4.
@@ -537,9 +538,9 @@ void main(){
 if(textureLod(tD,vUv+px*.25,0.).x>=1.){gl_FragColor=vec4(1.);return;}
 vec3 P=P3(vUv),r=P3(vUv+vec2(px.x,0.))-P,l=P-P3(vUv-vec2(px.x,0.)),u=P3(vUv+vec2(0.,px.y))-P,d=P-P3(vUv-vec2(0.,px.y));
 vec3 N=normalize(cross(abs(r.z)<abs(l.z)?r:l,abs(u.z)<abs(d.z)?u:d));
-float rs=min(rad*prj/-P.z,.1),n=fract((mod(gl_FragCoord.x,4.)*5.+mod(gl_FragCoord.y,4.)*7.)/16.),o=0.;
+float rs=min(rad*prj/-P.z,.1),R=rs*-P.z/prj,n=fract((mod(gl_FragCoord.x,4.)*5.+mod(gl_FragCoord.y,4.)*7.)/16.),o=0.;
 int nS=mo>.5?8:14;float nF=float(nS);for(int i=0;i<nS;i++){float f=(float(i)+.5)/nF,a=6.2831853*n+float(i)*2.3999632;vec3 v=P3(vUv+vec2(cos(a)/asp,sin(a))*sqrt(f)*rs)-P;float l2=dot(v,v);
-o+=max(0.,dot(N,v)*inversesqrt(l2+1e-9)-.12)*max(0.,1.-l2/(rad*rad));}
+o+=max(0.,dot(N,v)*inversesqrt(l2+1e-9)-.12)*max(0.,1.-l2/(R*R));}
 gl_FragColor=vec4(vec3(1.-clamp(o/nF*5.,0.,1.)*smoothstep(1.,3.,rs/px.y)),1.);}`,
       {
         mo: FXU.m,
