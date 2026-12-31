@@ -202,7 +202,7 @@ async function run(dir) {
     if (!(await page.$('#sheetBody .link:text-is("Thalamus")'))) errors.push(`${name}: la coupe CF3 ne traverse pas le thalamus`);
     await page.click("#tBrain");
     await shot("8-retour");
-    // Les muscles ont leur couleur : une texture absente les rend noirs sans aucune erreur console.
+    // Les muscles ont leur couleur : une texture absente les rend noirs sans aucune erreur console. Le corps entier en montre 4 % (bureau) à 10 % (téléphone).
     const rouge = await page.evaluate(() => {
       window.atlas.fx.draw();
       const g = window.atlas.renderer.getContext(), w = g.drawingBufferWidth, h = g.drawingBufferHeight, d = new Uint8Array(w * h * 4);
@@ -211,7 +211,7 @@ async function run(dir) {
       for (let k = 0; k < d.length; k += 4) if (d[k] > 90 && d[k] > 1.6 * d[k + 1]) n++;
       return (100 * n) / (w * h);
     });
-    if (rouge < 10) errors.push(`${name}: muscles sans leur couleur (${rouge.toFixed(1)} % de pixels rouges)`);
+    if (rouge < 2) errors.push(`${name}: muscles sans leur couleur (${rouge.toFixed(1)} % de pixels rouges)`);
     // Lobes avec le corps entier : crâne ouvert, un lobe retiré, puis tout remis.
     await page.evaluate(() => window.atlas.setSystem(window.atlas.SYS.find((s) => s.key === "nervous"), true));
     await page.click("#tLobes");
