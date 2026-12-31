@@ -187,6 +187,7 @@ kbd { font: 500 11px/1 var(--body); padding: 3px 5px; border: 1px solid var(--li
 #sysFilter.browse { position: static; flex-wrap: wrap; gap: 8px; padding: 4px 14px 14px; border: 0; }
 #sysFilter.browse .chip { min-height: 36px; border-color: transparent; }
 #results h3 { font: 600 12.5px/1.2 var(--body); color: var(--text-2); padding: 14px 14px 6px; }
+#results summary { padding: 14px; color: var(--text-2); font: 600 12.5px/1.2 var(--body); cursor: pointer; }
 .res { display: flex; gap: 10px; align-items: baseline; width: 100%; min-height: 44px; text-align: left; background: none;
   border: 0; padding: 8px 14px; }
 .res small { color: var(--text-2); display: block; font-style: italic; }
@@ -451,6 +452,11 @@ button.link { min-height: 30px; }
   text-decoration-color: var(--accent); text-underline-offset: 3px; cursor: pointer; }
 #sheetBody dl.rap { grid-template-columns: minmax(84px, auto) 1fr; line-height: 1.45; }
 #sheetBody .en { color: var(--text-3); font-size: 12px; margin-top: 8px; }
+/* Repère choisi : son nom, son latin et sa fiche, au-dessus de la fiche de sa structure. */
+.lmcard { padding: 10px 12px; border-radius: var(--r2); background: var(--raised); }
+#sheetBody .lmcard h4 { margin: 0; }
+#sheetBody .lmcard .la { margin: 0; color: var(--text-2); font-size: 14px; font-style: italic; }
+#sheetBody .lmcard > p:not(.la) { margin: 6px 0 0; }
 /* Coupes frontales : ce qui se voit ou non, et le tableau des trois coupes. */
 .vislist { list-style: none; margin: 0; padding: 0; }
 .vislist li { display: flex; gap: 9px; padding: 6px 0; border-bottom: 1px solid var(--line); }
@@ -1176,6 +1182,7 @@ body.topo3d #topo { top: 36%; }
     <dt>Toucher</dt><dd>Sélectionner une structure ; dans le vide, fermer la fiche</dd>
   </dl>
   <h3>Explorer</h3>
+  <p><b>Rechercher</b> : noms actuels ou anciens (rotule, péroné), abréviations (LCA, n. médian), régions (canal carpien, artères de la jambe). Le modèle est un corps masculin : les organes génitaux féminins et la glande mammaire n'y sont pas.</p>
   <p><b>Fiche</b> : touchez une structure, puis glissez la fiche vers le haut pour la lire, vers le bas pour la fermer. De là, masquez la structure, isolez-la ou estompez le reste.</p>
   <p><b>Couches</b> : touchez une couche pour l'afficher ; le demi-disque la rend transparente. « Fluide » allège les modèles (conseillé sur téléphone), « Détaillée » les montre en entier : en passant de l'une à l'autre, vos couches se rouvrent seules. Sur téléphone, évitez de les afficher toutes à la fois.</p>
   <p><b>Dissection</b> : chaque structure touchée est retirée, pour descendre plan par plan. « Annuler » la remet.</p>
