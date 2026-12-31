@@ -5242,6 +5242,28 @@ function nextQuestion() {
   askQuestion(i, t);
 }
 // Shows a Localiser or Nommer question (quizState.mode) about t, an entry of the candidates i.
+// Wrong answers of « Nommer »: the same kind of structure first (nerve for a nerve), from the chapter, then from the same place in the body.
+var structCentre = (s) => (s.box || (s.box = unionBoxes([s]))).getCenter(new Vector3());
+function nearFirst(s, list) {
+  let c = structCentre(s),
+    far = new Map(list.map((u) => [u, Math.round(Math.min(...u.map((x) => (x.meshes.length ? structCentre(x).distanceTo(c) : 9))) / 0.06)]));
+  return list.sort((x, y) => far.get(x) - far.get(y));
+}
+function wrongNames(s, same, others) {
+  let taken = new Set([displayName(s.n)]),
+    out = [],
+    add = (list) => {
+      for (let u of list) {
+        let name = displayName(u[0].n);
+        if (out.length < 3 && !taken.has(name)) taken.add(name), out.push(u);
+      }
+    };
+  add(same);
+  if (out.length < 3)
+    add(nearFirst(s, layers[s.sys].structs.filter((x) => x.meshes.length && !x.veil && !/bursa|sheath/i.test(x.id) && names[x.n][1]).map((x) => [x])));
+  add(others);
+  return out;
+}
 function askQuestion(i, t) {
   freshScreen();
   Object.assign(quizState, {
@@ -5270,7 +5292,7 @@ function askQuestion(i, t) {
     o = r.filter((u) => u[0].grp === s.grp),
     a = shuffle(r.filter((u) => u[0].grp !== s.grp)),
     c = shuffle(i.filter((u) => u[0].n !== s.n && u[0].sys !== s.sys)),
-    l = [...shuffle(o), ...a, ...c].slice(0, 3);
+    l = wrongNames(s, [...shuffle(o), ...nearFirst(s, a)], c);
   for (let u of shuffle([t, ...l])) {
     let h = createEl("button", "btn", displayName(u[0].n));
     h.onclick = () => answer(h, u === t);
