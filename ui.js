@@ -25,7 +25,7 @@ function toggleLayers() { wide.matches ? setDock(body.classList.contains("dock-o
 function sync() {
   const mode = !exam.hidden ? "exam" : !motion.hidden ? "motion" : !quiz.hidden || !mastery.hidden || !topo.hidden ? "quiz" : "explore", tab = menu.hidden ? "" : menu.dataset.tab;
   body.dataset.mode = mode;
-  $("#modeName").textContent = mode === "exam" ? "Examen de TP" : mode === "motion" ? "Mouvement" : !topo.hidden ? "Coupes à dessiner" : !mastery.hidden ? "Ma maîtrise" : /^QCM/.test($("#quizMode").textContent) ? "QCM d'annales" : quiz.classList.contains("cas") ? "Cas cliniques" : "Quiz";
+  $("#modeName").textContent = mode === "exam" ? "Examen de TP" : mode === "motion" ? "Mouvement" : !topo.hidden ? "Coupes à dessiner" : !mastery.hidden ? "Ma maîtrise" : /^QCM/.test($("#quizMode").textContent) ? "QCM du SNC" : quiz.classList.contains("cas") ? "Cas cliniques" : "Quiz";
   for (const [id, m] of [["#mExplore", "explore"], ["#btnQuiz", "quiz"], ["#mMotion", "motion"]]) $(id).setAttribute("aria-pressed", mode === m);
   $("#btnQuiz").setAttribute("aria-expanded", !!tab);
   // Starting a quiz from inside an exam would leave both running in app.js: the two are locked until the exam is left.
@@ -43,10 +43,10 @@ function modes() {
   // menu is open on the exam settings close it first, so that the toggle reopens it on that page instead of closing it.
   document.addEventListener("click", e => {
     if (!(e.target instanceof Element) || !e.target.closest("#btnQuiz")) return;
-    menu.dataset.tab === "exam" && (menu.hidden = !0), menu.dataset.tab = "quiz";
+    menu.dataset.tab !== "quiz" && (menu.hidden = !0), menu.dataset.tab = "quiz", menu.scrollTop = 0;
   }, !0);
   $("#btnExam").addEventListener("click", () => { menu.dataset.tab = "exam", menu.scrollTop = 0 });
-  $("#examBack").addEventListener("click", () => { menu.dataset.tab = "quiz" });
+  $("#examBack").addEventListener("click", () => { menu.dataset.tab = "cours" });
   // Explorer: back to the model. Leaves the quiz or the exam through app.js's own quit buttons.
   $("#mExplore").addEventListener("click", () => {
     // An exam not yet corrected loses its typed answers: ask first.
@@ -58,6 +58,8 @@ function modes() {
   $("#modeQuit").addEventListener("click", () => {
     const plain = !quiz.hidden && !quiz.classList.contains("cas") && !/^À revoir/.test($("#quizMode").textContent);
     $("#mExplore").click(), plain && $("#tReset").click();
+    // app.js shows the result of the session, if there was one.
+    document.dispatchEvent(new Event("atlas-quitte"));
   });
   sync();
 }

@@ -71,13 +71,17 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 - Recherche : `renderSearch` (champ `#q`, entrées `searchEntries` ; groupes d'abord, un groupe répond aussi aux noms de ses ancêtres, œ/æ = oe/ae).
 - Quiz : `quizState`, `startQuizFromMenu(mode)`, `startQuiz`, `nextQuestion`, `answerFind`, `revealAnswer`, `nextFicheQuestion`, `quitQuiz`.
 - Quiz, affichage : `nextQuestion` tire la question, `askQuestion(i, t)` l'affiche ; `nextFicheQuestion` tire, `askFiche(P, f)` affiche.
-- Révision (`// ---- Spaced repetition`, `// ---- Review of the day`) : `reviewRecord(n, juste)` appelée par chaque réponse, `startReview`, `reviewNext`, `reviewEnd` (appelée par `quitQuiz`), `reviewIndex`, `reviewOfTheme`. Clé localStorage `atlas-revision`, rangée par nom anglais.
+- Chrono de « Nommer » (`// ---- Time limit of the Nommer questions`) : `clockStart(over)` appelée par `askQuestion`, s'arrête seul dès que la question change ; réglage `#qClock`, clé localStorage `atlas-chrono`, 0 par défaut. Test : `node outils/chrono-test.mjs`.
+- Révision (`// ---- Spaced repetition`, `// ---- Review of the day`) : `reviewRecord(n, juste)` appelée par chaque réponse, `startReview(ensemble)`, `reviewNext`, `reviewEnd` (appelée par `quitQuiz`), `reviewIndex`, `reviewOfTheme`. Clé localStorage `atlas-revision`, rangée par nom anglais.
 - Modes d'étude (révision, maîtrise, cas) : `studyEnter` quitte tout ce qui tourne ; `studySave` / `studyRestore` gardent et rendent couches, masquées, annulation, Estomper, transparence et caméra.
-- Maîtrise : `masteryList`, `enterMastery(theme)`, `leaveMastery` (appelée par `leaveBrain`, donc à l'entrée de tout autre mode), `masteryKeep` (filtre de `isShown`), `progressExport`, `progressImport`, `progressErase`.
+- Réviser par cours (`// ---- Courses`) : `#quizMenu` a quatre pages (`data-tab` : `quiz`, `cours`, `rapport`, `exam`). Matières, chapitres et régions : clés `ues`, `matieres`, `regions` de `data/cours.json`, écrites par `node outils/matieres.mjs` (`--voir` pour relire les régions ; à relancer après `themes.cjs`, un chapitre, un cas, une coupe ou un QCM ajouté). `subjectOpen`, `subjectPart()` (partie choisie dans `#qTheme`), `subjectFill`, `reportOpen(séance)` ; `quizState.only` limite aux non maîtrisées. Test : `node outils/cours-test.mjs`.
+- Statistiques (`// ---- Study log`, `suivi.js`, clé `atlas-suivi`) : tout nouvel exercice appelle `studyAnswer(matière, juste)` une fois par question ; `reviewRecord` le fait déjà. `progressFill` remplit « Ma progression ». Test : `node outils/suivi.test.mjs`.
+- Maîtrise : `enterMastery({ t, set })`, `leaveMastery` (appelée par `leaveBrain`, donc à l'entrée de tout autre mode), `masteryKeep` (filtre de `isShown`), `progressExport`, `progressImport`, `progressErase`.
 - Cas cliniques (`// ---- Clinical cases`) : `startCases`, `caseNext`, `caseSide` (vue de départ où la cible se voit), `caseTap`, `caseNear` (tolérance au doigt pour les cibles fines), `caseAnswer`, `casesEnd` ; filtre `caseKeep` de `isShown` ; `quizState.mode = "cas"`.
 - QCM d'annales (`// ---- QCM of past exams`) : `startQcm`, `qcmNext`, `qcmCorrect`, `qcmSection`, `qcmEnd` ; `quizState.mode = "qcm"` ; questions dans `data/qcm.json` (cinq propositions vrai ou faux justifiées), à compléter à la main, format en tête de `outils/coupes-qcm.mjs`.
 - Coupes à dessiner (`// ---- « Coupes à dessiner »`) : `startTopo`, `leaveTopo` (appelée par `studyEnter`), `topoIn3d`, `topoModel` (le modèle à côté du tableau : classe `topo3d` du `body`, qui rétrécit `#view` ; filtre `caseKeep`), corrigé à côté du dessin (`splitBoard` de `topo.js`, classe `topoSplit`) ; panneau `#topo`, `body[data-mode]` = `quiz`. Meilleurs scores : clé localStorage `atlas-topo` ; les réponses passent par `reviewRecord`.
-- Examen : `examState`, `startExam`, `showPin`, `finishExam`, `quitExam` (plans de coupe `renderer.clippingPlanes`).
+- Examen : `examState`, `startExam`, `showPin`, `finishExam`, `quitExam` (plans de coupe `renderer.clippingPlanes`). Une réponse est comparée par `nameMatches` ; les mots de `PRECISIONS` (branche superficielle, long, latéral…) doivent être les bons. Test : `node outils/examen-test.mjs`.
+- Examen chronométré (`// ---- Timed dissection exam`) : `examState.timed`, `startTimed`, `stationShow`, `stationPlace` (écarte les structures `ote`), `finishTimed`, `timedClear` (appelée par `quitExam`) ; `clockRun` sert aussi au chrono de « Nommer ». Questions et réponses dans `outils/stations/source.mjs` ; après un changement, ou si la géométrie change : `node outils/stations.mjs` (`--voir` pour les images) puis `node outils/versions.mjs`. Test : `node outils/examen-chrono-test.mjs`.
 - Mouvement (section `// ---- Motion mode`) : `enterMotion`, `leaveMotion`, `motionSelect`, `motionBuild`, `motionSeek`, `motionIntersect`, `motionSegments`, `motionSkin`, `motionMenuBuild` (menu replié par région), `motionRolesOf`. Quiz Mouvements : `motionQuizStart` (score dans `quizState`).
 - Structures ajoutées (`// ---- Added structures`) : `addedMerge`, `addedBuild`, `addedColor`. `?ajouts=cou,tronc` dans l'URL lit les sources de ces régions, `?ajouts=` n'en charge aucune.
 - Vue éclatée : `explodeSet(k)` (curseur « Écarter » sous le compteur de masqués ; remis à 0 dès qu'on masque ou réaffiche, pas de sélection au tap tant que k > 0).
@@ -123,7 +127,8 @@ Les coupes sont des schémas composés à la main, dans la disposition, les coul
 ```
 node outils/topo.mjs                       # refait data/topo.json ; dit un nom inconnu ou un dessin illisible
 node outils/topo/voir.mjs <dossier> genou  # image d'une coupe, ou de toutes (2 s)
-node outils/topo-test.mjs                  # données et exercices, téléphone et bureau (30 s, carte graphique)
+node outils/matieres.mjs                   # coupe ajoutée : son nombre dans « Réviser »
+node outils/topo-test.mjs                  # données et exercices, téléphone et bureau (80 s, carte graphique)
 ```
 
 ## Corriger un muscle

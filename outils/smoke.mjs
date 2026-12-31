@@ -131,6 +131,7 @@ async function run(dir) {
     // Les trois quiz, sur les couches affichées.
     for (const mode of ["find", "name", "fiche"]) {
       await page.click("#btnQuiz");
+      await page.click('[data-cours="libre"]');
       await page.click(`#quizMenu .opt[data-mode="${mode}"]`);
       await page.waitForFunction(() => !document.querySelector("#quiz").hidden, null, { timeout: 120000 });
       await shot(`4-quiz-${mode}`);
@@ -140,6 +141,7 @@ async function run(dir) {
     // Quiz Mouvements, s'il existe : une question « touchez » (montrer la réponse), puis une question « quel mouvement » (un choix).
     if (await page.$('#quizMenu .opt[data-mode="motion"]')) {
       await page.click("#btnQuiz");
+      await page.click('[data-cours="myo"]');
       await page.click('#quizMenu .opt[data-mode="motion"]');
       await page.waitForFunction(() => document.querySelector("#mvMain .mvprompt") && atlas.motion.ready, null, { timeout: 180000 });
       await shot("4-quiz-mouvements");
@@ -156,6 +158,7 @@ async function run(dir) {
 
     // Examen de dissection : première région, puis correction et sortie.
     await page.click("#btnQuiz");
+    await page.click('[data-cours="tp"]');
     await page.click("#btnExam");
     await page.click("#exStart");
     await page.waitForFunction(() => !document.querySelector("#exam").hidden && document.querySelectorAll("#pins > *").length > 0, null, { timeout: 180000 });

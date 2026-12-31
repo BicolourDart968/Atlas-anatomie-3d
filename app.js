@@ -39,6 +39,7 @@ import {
   yt as Matrix4,
 } from "./vendor/three.bundle.js";
 import * as leitner from "./leitner.js";
+import * as suivi from "./suivi.js";
 import * as moteur from "./moteur.js";
 import { FAR_CELL, FAR_THIN, PLACE, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, packVertices, readModel, readPatches } from "./calculs.js";
 import * as ouvriers from "./ouvriers.js";
@@ -122,6 +123,7 @@ var $ = (i) => document.querySelector(i),
   markedLandmark = null,
   undoStack = [],
   examState = {
+    time: 0, // when the exam was handed in: names its mark in the log
     on: false,
     done: false,
     show: new Set(),
@@ -1574,7 +1576,7 @@ function labelsPlace() {
   for (let s of examState.pins) {
     Ji.copy(s.p).project(camera);
     s.el.hidden = Ji.z > 1;
-    s.el.style.transform = `translate3d(${(((Ji.x + 1) / 2) * cw).toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(-50%,-50%)`;
+    s.el.style.transform = `translate3d(${(((Ji.x + 1) / 2) * cw).toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(-50%,-100%)`;
   }
 }
 
@@ -5081,12 +5083,14 @@ function wireUi() {
     };
   }
   for (let e of document.querySelectorAll("#quizMenu .opt[data-mode]")) e.onclick = () => startQuizFromMenu(e.dataset.mode);
-  $("#qReview").onclick = startReview;
-  $("#qCases").onclick = startCases;
+  clockButtons();
+  $("#qReview").onclick = () => startReview();
+  $("#coReview").onclick = () => startReview(subjectPart()?.set);
+  $("#qCases").onclick = () => startCases(subject.now?.cas);
   $("#qQcm").onclick = startQcm;
   $("#qTopo").onclick = startTopo;
   $("#tpQuit").onclick = leaveTopo;
-  $("#qMastery").onclick = masteryList;
+  $("#qMastery").onclick = progressFill;
   $("#maQuit").onclick = leaveMastery;
   $("#prExport").onclick = progressExport;
   $("#prImport").onclick = () => $("#prFile").click();
@@ -5097,8 +5101,7 @@ function wireUi() {
     e.target.value = "";
   };
   $("#prErase").onclick = progressErase;
-  $("#btnQuiz").addEventListener("click", reviewLabel);
-  $("#qTheme").onchange = reviewLabel;
+  wireSubjects();
   $("#qQuit").onclick = quitQuiz;
   $("#qSkip").onclick = () => {
     if (!quizState.lock && !qcm.on) quizState.total++; // a QCM left out does not count
@@ -5119,6 +5122,9 @@ var quizState = {
   tries: 0,
   lock: false,
   timer: 0,
+  only: false,
+  log: new Map(), // name index → right at the first try, for the report of the session
+  told: null,
 };
 function quizCandidates() {
   let i = new Map();
@@ -5133,7 +5139,8 @@ function quizCandidates() {
   return [...i.values()];
 }
 // study: on the structures of the theme shown in brain mode, which stays on.
-function startQuiz(i, study) {
+// only: ask about the structures not known yet, as long as some are left.
+function startQuiz(i, study, only = false) {
   leaveMotion();
   if (study) quizState.th = null;
   else leaveBrain();
@@ -5151,6 +5158,8 @@ function startQuiz(i, study) {
     score: 0,
     total: 0,
     cur: null,
+    only,
+    log: new Map(),
   });
   $("#quiz").hidden = false;
   $("#tools").hidden = true;
@@ -5162,6 +5171,11 @@ function startQuiz(i, study) {
 }
 function quitQuiz() {
   clearTimeout(quizState.timer);
+  subject.last =
+    review.on || (subject.now && subject.now !== SUBJECT_FREE && !studyTheme)
+      ? { score: quizState.score, total: quizState.total, log: quizState.log, all: review.on && !review.scope }
+      : null;
+  quizState.log = new Map();
   quizState.on = false;
   fadeOthers = false;
   $("#quiz").hidden = true;
@@ -5182,6 +5196,11 @@ function restoreQuizLayers() {
   quizState.lay = null;
   if (l) layers.forEach((r, j) => r.on !== l[j] && setLayer(r, l[j]).catch(() => {}));
 }
+// Of a list of questions, those about structures not known yet when the quiz is limited to them; all of them once there are none.
+function quizLeft(list, nameOf) {
+  let left = quizState.only ? list.filter((x) => leitner.levelOf(reviewCard(nameOf(x))) < 3) : list;
+  return left.length ? left : list;
+}
 function nextQuestion() {
   if (review.on) return reviewNext();
   if (cases.on) return caseNext();
@@ -5192,9 +5211,10 @@ function nextQuestion() {
     quitQuiz();
     return;
   }
-  let t;
-  do t = i[Math.floor(Math.random() * i.length)];
-  while (quizState.cur && t[0].n === quizState.cur[0].n);
+  let t,
+    left = quizLeft(i, (u) => u[0].n);
+  do t = left[Math.floor(Math.random() * left.length)];
+  while (left.length > 1 && quizState.cur && t[0].n === quizState.cur[0].n);
   askQuestion(i, t);
 }
 // Shows a Localiser or Nommer question (quizState.mode) about t, an entry of the candidates i.
@@ -5228,20 +5248,25 @@ function askQuestion(i, t) {
     l = [...shuffle(o), ...a, ...c].slice(0, 3);
   for (let u of shuffle([t, ...l])) {
     let h = createEl("button", "btn", displayName(u[0].n));
-    h.onclick = () => {
-      if (quizState.lock) return;
-      quizState.lock = true;
-      quizState.total++;
-      let f = u === t;
-      if (f) quizState.score++;
-      reviewRecord(t[0].n, f);
-      h.classList.add(f ? "ok" : "bad");
-      if (!f) [...n.children].find((d) => d.textContent === displayName(t[0].n)).classList.add("ok");
-      $("#quizScore").textContent = `${quizState.score} / ${quizState.total}`;
-      quizState.timer = setTimeout(nextQuestion, f ? 900 : 2200);
-    };
+    h.onclick = () => answer(h, u === t);
     n.append(h);
   }
+  // h: the button touched, null when the time is up.
+  function answer(h, f) {
+    if (quizState.lock) return;
+    quizState.lock = true;
+    quizState.total++;
+    if (f) quizState.score++;
+    reviewRecord(t[0].n, f);
+    if (h) h.classList.add(f ? "ok" : "bad");
+    if (!f) [...n.children].find((d) => d.textContent === displayName(t[0].n)).classList.add("ok");
+    $("#quizScore").textContent = `${quizState.score} / ${quizState.total}`;
+    quizState.timer = setTimeout(nextQuestion, f ? 900 : 2200);
+  }
+  clockStart(() => {
+    toast("Temps écoulé.", 1800);
+    answer(null, false);
+  });
   viewOffset = -1;
   updateViewOffset();
   frameStructures(s, 2.6);
@@ -5276,6 +5301,69 @@ function answerFind(i) {
     toast(`Non, ceci est : ${structureLabel(i)}`);
     if (quizState.tries >= 3) revealAnswer();
   }
+}
+
+// ---- Time limit of the Nommer questions, those of « À revoir » included (#qClock in the quiz menu, off by default, key atlas-chrono).
+// The clock belongs to one question: it stops by itself once that question is answered, skipped or left. A step counts for 250 ms at most,
+// so that a page put in the background, whose timers are slowed down, does not use up the time.
+var CLOCK_KEY = "atlas-chrono",
+  clock = { tick: 0 };
+function clockSeconds() {
+  try {
+    return +localStorage.getItem(CLOCK_KEY) || 0;
+  } catch {
+    return clock.seconds || 0;
+  }
+}
+function clockButtons() {
+  for (let b of document.querySelectorAll("#qClock button")) {
+    b.setAttribute("aria-pressed", +b.dataset.s === clockSeconds());
+    b.onclick = () => {
+      clock.seconds = +b.dataset.s;
+      try {
+        localStorage.setItem(CLOCK_KEY, b.dataset.s);
+      } catch {}
+      clockButtons();
+    };
+  }
+}
+function clockStop() {
+  clearInterval(clock.tick);
+  $("#quizClock").hidden = true;
+}
+function clockStart(over) {
+  clockStop();
+  let cur = quizState.cur,
+    total = clockSeconds() * 1000;
+  if (total) clockRun($("#quizClock"), total, 250, () => quizState.on && !quizState.lock && quizState.cur === cur, over);
+}
+// One clock at a time, on the given bar. max: the most a step can count for; alive: false stops it; show(left): called when it moves.
+function clockRun(bar, total, max, alive, over, show) {
+  clearInterval(clock.tick);
+  let left = total,
+    last = performance.now(),
+    draw = () => {
+      bar.firstChild.style.transform = `scaleX(${Math.max(0, left / total)})`;
+      bar.classList.toggle("late", left <= total / 4);
+      if (show) show(Math.max(0, left));
+    };
+  draw();
+  bar.hidden = false;
+  clock.tick = setInterval(() => {
+    if (!alive()) {
+      clearInterval(clock.tick);
+      bar.hidden = true;
+      return;
+    }
+    let now = performance.now();
+    left -= Math.min(max, now - last);
+    last = now;
+    draw();
+    if (left > 0) return;
+    clearInterval(clock.tick);
+    bar.hidden = true;
+    over();
+  }, 100);
 }
 
 // ---- Dissection exam: regions, pins, clipping planes, correction (examState).
@@ -5435,7 +5523,59 @@ var YS = new Set(["muscle", "musculus", "m", "le", "la", "les", "du", "de", "des
     nn: "nerfs",
     art: "artere",
     lig: "ligament",
+    br: "branche",
+    rameau: "branche",
+    rameaux: "branches",
   };
+// Words that tell two neighbours apart (superficial or deep branch, long or short extensor): one line per meaning. A typing slip is
+// allowed in them, never one for another, however long the rest of the name.
+var PRECISIONS = [
+  "superficiel superficielle superficial superficialis",
+  "profond profonde deep profundus profunda",
+  "anterieur anterieure anterior",
+  "posterieur posterieure posterior",
+  "superieur superieure superior",
+  "inferieur inferieure inferior",
+  "medial mediale medialis",
+  "lateral laterale lateralis",
+  "median mediane medianus",
+  "moyen moyenne medius middle",
+  "long longue longus",
+  "court courte brevis short",
+  "grand grande major magnus great",
+  "petit petite minor minimus small",
+  "interne internal internus",
+  "externe external externus",
+  "commun commune common communis",
+  "palmaire palmar palmaris",
+  "dorsal dorsale dorsalis",
+  "plantaire plantar plantaris",
+  "adducteur adductor",
+  "abducteur abductor",
+].map((l) => l.split(" "));
+function precisionOf(word) {
+  let w = word.replace(/s$/, ""),
+    best = -1,
+    least = w.length >= 7 ? 3 : w.length >= 5 ? 2 : 1; // typing slips allowed: one less
+  PRECISIONS.forEach((l, k) => {
+    for (let x of l) {
+      let d = Tm(w, x.replace(/s$/, ""));
+      if (d < least) [least, best] = [d, k];
+    }
+  });
+  return best;
+}
+// {rest: the other words, has: the meanings of PRECISIONS found}. A word of known (the expected name) that is not one of them is never
+// taken for a slip.
+function precisions(words, known = []) {
+  let has = new Set(),
+    rest = words.filter((w) => {
+      let k = known.includes(w) && !PRECISIONS.some((l) => l.includes(w.replace(/s$/, "")) || l.includes(w)) ? -1 : precisionOf(w);
+      if (k >= 0) has.add(k);
+      return k < 0;
+    });
+  return { rest, has };
+}
 function bm(i) {
   return fold(i)
     .replace(/[^a-z0-9]+/g, " ")
@@ -5461,23 +5601,55 @@ function Tm(i, t) {
   }
   return e[t.length];
 }
+// Every name of the atlas as answers are read: an answer that is exactly the name of another structure is not a slip.
+var knownNames = null;
 function answerMatches(i, t) {
+  return nameMatches(i, names[t.n]);
+}
+function nameMatches(i, list) {
   let e = bm(i);
   if (!e.length) return false;
   let n = e.join(" ");
-  for (let s of names[t.n]) {
+  if (list.some((s) => s && bm(s).join(" ") === n)) return true;
+  knownNames ||= new Set(names.flatMap((l) => l.filter(Boolean).map((s) => bm(s).join(" "))));
+  if (knownNames.has(n)) return false;
+  for (let s of list) {
     if (!s) continue;
     let r = bm(s),
       o = r.join(" ");
-    if (
-      n === o ||
-      Tm(n, o) <= Math.max(1, Math.floor(o.length * 0.15)) ||
-      (e.length === r.length && e.every((a) => r.includes(a))) ||
-      (e.length >= 2 && e.length >= r.length - 1 && e.every((a) => r.some((c) => Tm(a, c) <= 1)))
-    )
-      return true;
+    let close =
+        Tm(n, o) <= Math.max(1, Math.floor(o.length * 0.15)) ||
+        (e.length === r.length && e.every((a) => r.includes(a))) ||
+        (e.length >= 2 && e.length >= r.length - 1 && e.every((a) => r.some((c) => Tm(a, c) <= 1))),
+      given = precisions(e, r),
+      due = precisions(r, r);
+    if (given.has.size !== due.has.size || [...given.has].some((k) => !due.has.has(k))) continue;
+    // « Nerf radial superficiel » for « Branche superficielle du nerf radial ».
+    if (close || (due.has.size && sameRest(given.rest, due.rest))) return true;
   }
   return false;
+}
+// The words left once the precisions are out: the same, « branche » or « nerf » aside.
+function sameRest(a, b) {
+  let core = (l) => l.filter((w) => !/^(branches?|branch|divisions?|ramus|rami|nerfs?|nerves?|nervus|nervi)$/.test(w)),
+    x = core(a),
+    y = core(b);
+  return x.length > 0 && x.length === y.length && x.every((w) => y.some((v) => Tm(w, v) <= (v.length > 4 ? 1 : 0)));
+}
+// Why a wrong answer was close: the right nerve or muscle, but not the right branch or part. "" when it was not.
+function answerAdvice(text, st) {
+  let e = bm(text);
+  for (let s of names[st.n]) {
+    if (!s) continue;
+    let r = bm(s),
+      given = precisions(e, r),
+      due = precisions(r, r);
+    if (!due.has.size && !given.has.size) continue;
+    if (!sameRest(given.rest, due.rest)) continue;
+    if ([...given.has].some((k) => !due.has.has(k))) return "Presque : ce n'est pas la bonne branche ou la bonne partie.";
+    return "Incomplet : il fallait préciser la branche ou la partie.";
+  }
+  return "";
 }
 async function startExam() {
   leaveMotion();
@@ -5580,7 +5752,10 @@ async function startExam() {
   let _ = $("#pins");
   _.textContent = "";
   g.forEach((p, y) => {
-    p.el = createEl("button", "pin", String(y + 1));
+    // A triangle on its tip: the tip touches the structure, the wide side carries the number.
+    p.el = createEl("button", "pin");
+    p.el.innerHTML = '<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M3.5 1.5h27a2 2 0 0 1 1.8 2.9L17 39 1.7 4.4a2 2 0 0 1 1.8-2.9z"/></svg>';
+    p.el.append(createEl("span", "", String(y + 1)));
     p.el.setAttribute("aria-label", `\xC9pingle ${y + 1}`);
     p.el.onclick = () => showPin(y);
     _.append(p.el);
@@ -5610,14 +5785,17 @@ function showPin(i, t) {
   let n = examState.pins.filter((s) => s.ans.trim()).length;
   $("#examCount").textContent = `\xC9pingle ${examState.cur + 1} sur ${examState.pins.length} \xB7 ${n} r\xE9ponse${n > 1 ? "s" : ""}`;
   $("#exAns").value = e.ans;
+  $("#exHint").hidden = !/^\(?(Branche|Rameau|Division)/.test(displayName(e.st.n));
   requestRender();
 }
 function updateExamScore() {
   let i = examState.pins.filter((t) => t.ok).length;
   $("#examCount").textContent = `Note : ${i} / ${examState.pins.length}`;
+  if (examState.pins.some((t) => t.ans.trim())) studyExam("Entra\xEEnement", examState.title, i, examState.pins.length);
 }
 function finishExam() {
   examState.done = true;
+  examState.time = Date.now();
   $("#exAns").blur();
   $("#examAsk").hidden = true;
   let i = $("#examRes");
@@ -5635,6 +5813,8 @@ function finishExam() {
       createEl("small", "", [c, layers[s.st.sys].fr].filter(Boolean).join(" \xB7 ")),
       createEl("span", "yours", s.ans.trim() ? `Votre r\xE9ponse : ${s.ans.trim()}` : "Pas de r\xE9ponse"),
     );
+    let advice = s.ok ? "" : answerAdvice(s.ans, s.st);
+    if (advice) h.append(createEl("span", "yours", advice));
     h.onclick = () => showPin(r);
     let f = createEl("button", "verdict"),
       d = () => {
@@ -5672,10 +5852,12 @@ function finishExam() {
     t,
   );
   updateExamScore();
+  if (examState.pins.some((s) => s.ans.trim())) studyAnswer("tp", examState.pins.filter((s) => s.ok).length, examState.pins.length);
   viewOffset = -1;
   showPin(0, true);
 }
 function quitExam(i) {
+  if (examState.timed) timedClear();
   examState.on = false;
   examState.pins = [];
   renderer.clippingPlanes = [];
@@ -5717,18 +5899,249 @@ function wireExamMenu() {
   i.onchange = e;
   i.value = "bras";
   e();
-  $("#exStart").onclick = startExam;
+  $("#exStart").onclick = () => ($("#exMode [data-m='1']").getAttribute("aria-pressed") === "true" ? startTimed() : startExam());
+  wireTimed();
   $("#exAns").addEventListener("input", (n) => {
+    if (examState.timed) return void (examState.list[examState.cur].ans = n.target.value);
     examState.pins[examState.cur].ans = n.target.value;
     examState.pins[examState.cur].el.classList.toggle("filled", !!n.target.value.trim());
   });
   $("#exAns").addEventListener("keydown", (n) => {
-    if (n.key === "Enter") showPin(examState.cur + 1);
+    if (n.key !== "Enter") return;
+    if (!examState.timed) return showPin(examState.cur + 1);
+    n.preventDefault();
+    $("#exAns2").focus();
   });
   $("#exPrev").onclick = () => showPin(examState.cur - 1);
-  $("#exNext").onclick = () => showPin(examState.cur + 1);
-  $("#exEnd").onclick = finishExam;
+  $("#exNext").onclick = () => (examState.timed ? stationNext() : showPin(examState.cur + 1));
+  $("#exEnd").onclick = () => (examState.timed ? finishTimed() : finishExam());
   $("#exQuit").onclick = () => quitExam();
+}
+
+// ---- Timed dissection exam (data/stations.json, made by outils/stations.mjs from the questions asked at the 2025-2026 practicals). Ten
+// stations, one at a time, two minutes each, no way back: name the pinned structure (0.5) and answer its question (0.5); two of them have
+// no pin (dermatome, space, contents) and count 1 for the question alone. The name is corrected here, the question by the student,
+// against the expected answer. examState.timed; examState.list: the stations; examState.pins: the pin of the current one.
+var STATION = { count: 10, bare: 2, ms: 12e4, layers: ["skeletal", "joints", "muscular", "arteries", "veins", "nervous"] },
+  stationBank = null,
+  stationSeen = new Set(),
+  stationMark = (n) => String(n).replace(".", ","),
+  stationNames = (s) => (s.repere ? s.noms : [...names[s.st.n], ...(s.noms || [])]),
+  stationTitle = (s) => (!s.st ? "Question sans \xE9pingle" : s.repere ? s.noms[0][0].toUpperCase() + s.noms[0].slice(1) : displayName(s.st.n));
+function wireTimed() {
+  let set = (timed) => {
+    for (let b of document.querySelectorAll("#exMode button")) b.setAttribute("aria-pressed", (b.dataset.m === "1") === timed);
+    for (let e of document.querySelectorAll("#quizMenu [data-ex]")) e.hidden = (e.dataset.ex === "1") !== timed;
+  };
+  for (let b of document.querySelectorAll("#exMode button")) b.onclick = () => set(b.dataset.m === "1");
+  set(false);
+  $("#exAns2").addEventListener("input", (e) => {
+    if (examState.timed) examState.list[examState.cur].ans2 = e.target.value;
+  });
+}
+// The draw favours what several groups were asked, then what has not come up since the page was opened. One question per structure.
+function stationDraw(zone) {
+  let pool = stationBank
+      .filter((s) => !zone || s.z === zone)
+      .map((s) => ({ s, k: Math.random() ** (1 / (s.g.length * (stationSeen.has(s) ? 0.05 : 1))) }))
+      .sort((a, b) => b.k - a.k)
+      .map((x) => x.s),
+    used = new Set(),
+    pinned = pool.filter((s) => s.s && !used.has(s.s) && used.add(s.s)).slice(0, STATION.count - STATION.bare),
+    list = shuffle([...pinned, ...pool.filter((s) => !s.s).slice(0, STATION.bare)]);
+  for (let s of list) stationSeen.add(s);
+  return list;
+}
+async function startTimed() {
+  let zone = $("#exZone").value,
+    title = $("#exZone").selectedOptions[0].textContent;
+  studyEnter();
+  deselect();
+  toast("Pr\xE9paration de l'examen, chargement des muscles, vaisseaux et nerfs\u2026", 18e4);
+  let ask = quizAsk,
+    n = STATION.layers.map((k) => layers.find((l) => l.key === k));
+  try {
+    let bank = stationBank || fetch("data/stations.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+    await Promise.all(n.map(loadLayer));
+    stationBank = await bank;
+  } catch {
+    toast("Les questions de l'examen n'ont pas pu \xEAtre charg\xE9es. V\xE9rifiez la connexion.", 5e3);
+    return;
+  }
+  while (p1Busy || p1Q.length || layers.some((l) => l.state === "loading")) await new Promise((p) => setTimeout(p, 50));
+  // Another mode opened during the loading: it stays, the exam does not start over it.
+  if (ask !== quizAsk || examState.on) return;
+  studyEnter();
+  let byId = new Map(structures.map((s) => [s.id, s]));
+  for (let s of stationBank) if (s.s) s.st = byId.get(s.s);
+  stationBank = stationBank.filter((s) => !s.s || (s.st && s.st.meshes.length));
+  Object.assign(examState, {
+    on: true,
+    done: false,
+    timed: true,
+    list: stationDraw(zone).map((s) => ({ ...s, ans: "", ans2: "", ok: null, pts: null })),
+    pins: [],
+    cur: 0,
+    all: n.flatMap((l) => l.structs).filter((s) => s.meshes.length && !s.veil && !/bursa|sheath/i.test(names[s.n][0])),
+    byId,
+  });
+  examState.show = new Set(examState.all);
+  fadeOthers = false;
+  for (let l of layers) l.group.visible = n.includes(l);
+  markAllChunksDirty();
+  for (let q of ["#bar", "#tools", "#hiddenChip", "#examRes", "#exPrev", "#exHint"]) $(q).hidden = true;
+  for (let q of ["#exam", "#examAsk", "#exAns2", "#exQ"]) $(q).hidden = false;
+  $("#examTitle").textContent = `Examen \xB7 ${title}`;
+  viewOffset = -1;
+  stationShow(0);
+}
+// The structures covering the pinned one are lifted, as at the dissection table; only what changes is redrawn.
+function stationPlace(s) {
+  let off = new Set((s.ote || []).map((id) => examState.byId.get(id)));
+  for (let t of examState.all) {
+    if (examState.show.has(t) !== off.has(t)) continue;
+    if (off.has(t)) examState.show.delete(t);
+    else examState.show.add(t);
+    markChunkDirty(t);
+  }
+  $("#pins").textContent = "";
+  examState.pins = [];
+  if (!s.st) return requestRender();
+  let el = createEl("div", "pin cur");
+  el.innerHTML = '<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M3.5 1.5h27a2 2 0 0 1 1.8 2.9L17 39 1.7 4.4a2 2 0 0 1 1.8-2.9z"/></svg>';
+  el.append(createEl("span", "", String(examState.cur + 1)));
+  $("#pins").append(el);
+  let p = new Vector3(...s.p);
+  examState.pins = [{ st: s.st, p, el, ans: "" }];
+  updateViewOffset();
+  flyTo(p, 0.11, new Vector3(...s.d));
+}
+function stationShow(i) {
+  examState.cur = i;
+  let s = examState.list[i],
+    last = i === examState.list.length - 1;
+  $("#exAns").hidden = !s.st;
+  $("#exAns").value = $("#exAns2").value = "";
+  $("#exQ").textContent = s.st ? s.q : `Sans \xE9pingle : ${s.q}`;
+  $("#exNext").textContent = last ? "Terminer et corriger" : "Station suivante";
+  $("#exEnd").hidden = true;
+  viewOffset = -1;
+  stationPlace(s);
+  let shown = "";
+  clockRun($("#examClock"), STATION.ms, Infinity, () => examState.timed && !examState.done && examState.cur === i, stationNext, (left) => {
+    let t = Math.ceil(left / 1000),
+      text = `Station ${i + 1} sur ${examState.list.length} \xB7 ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+    if (text !== shown) $("#examCount").textContent = shown = text;
+  });
+}
+function stationNext() {
+  if (examState.cur + 1 < examState.list.length) stationShow(examState.cur + 1);
+  else finishTimed();
+}
+function stationScore() {
+  let sum = 0,
+    due = 0;
+  for (let s of examState.list) {
+    sum += (s.ok ? 0.5 : 0) + (s.pts || 0);
+    due += s.pts === null;
+  }
+  $("#examCount").textContent = `Note : ${stationMark(sum)} / ${examState.list.length}` + (due ? ` \xB7 ${due} \xE0 juger` : "");
+  if (stationTried()) studyExam("Examen", examState.title, sum, examState.list.length);
+}
+// An exam left blank is not a mark.
+function stationTried() {
+  return examState.list.some((s) => s.ans.trim() || s.ans2.trim());
+}
+function finishTimed() {
+  examState.done = true;
+  examState.time = Date.now();
+  clearInterval(clock.tick);
+  $("#examClock").hidden = true;
+  document.activeElement?.blur();
+  $("#examAsk").hidden = true;
+  let box = $("#examRes"),
+    rows = [];
+  box.hidden = false;
+  box.textContent = "";
+  box.append(createEl("p", "en", "Le nom est corrig\xE9 automatiquement. Pour la question, comparez votre r\xE9ponse \xE0 celle attendue et donnez-vous les points."));
+  examState.list.forEach((s, i) => {
+    let row = createEl("div", "row station"),
+      what = createEl("button", "what"),
+      ask = createEl("div", "ask"),
+      choice = createEl("div", "marks"),
+      full = s.st ? 0.5 : 1;
+    s.ok = s.st ? nameMatches(s.ans, stationNames(s)) : null;
+    if (!s.ans2.trim()) s.pts = 0;
+    what.append(createEl("b", "", stationTitle(s)));
+    if (s.st) what.append(createEl("span", "yours", s.ans.trim() ? `Votre r\xE9ponse : ${s.ans.trim()}` : "Pas de r\xE9ponse"));
+    let advice = s.st && !s.repere && !s.ok ? answerAdvice(s.ans, s.st) : "";
+    if (advice) what.append(createEl("span", "yours", advice));
+    what.onclick = () => stationSee(i);
+    let mine = s.ans2.trim();
+    ask.append(
+      createEl("b", "", s.q),
+      createEl("span", "yours", mine ? `Votre r\xE9ponse : ${mine}` : "Pas de r\xE9ponse"),
+      createEl("span", "due", `Attendu : ${s.a}`),
+      createEl("small", "", stationSource(s.g)),
+    );
+    let verdict = createEl("button", "verdict"),
+      marks = (full === 1 ? [1, 0.5, 0] : [0.5, 0]).map((v) => {
+        let b = createEl("button", "", stationMark(v));
+        b.setAttribute("aria-label", `${stationMark(v)} point pour la question ${i + 1}`);
+        b.onclick = () => ((s.pts = v), draw());
+        choice.append(b);
+        return [b, v];
+      }),
+      draw = () => {
+        row.classList.toggle("ok", !!s.ok);
+        verdict.textContent = s.ok ? "Juste" : "Faux";
+        for (let [b, v] of marks) b.setAttribute("aria-pressed", s.pts === v);
+        stationScore();
+      };
+    verdict.title = "Changer la correction";
+    verdict.onclick = () => ((s.ok = !s.ok), draw());
+    row.append(createEl("span", "num", String(i + 1)), what);
+    if (s.st) row.append(verdict);
+    else row.classList.add("bare");
+    row.append(ask, choice);
+    rows.push([row, draw]);
+    box.append(row);
+  });
+  let btns = createEl("div", "endBtns"),
+    again = createEl("button", "btn", "Nouvel examen"),
+    quit = createEl("button", "btn", "Quitter");
+  again.onclick = () => (quitExam(true), startTimed());
+  quit.onclick = () => quitExam();
+  btns.append(again, quit);
+  box.append(btns);
+  for (let [, draw] of rows) draw();
+  let named = examState.list.filter((s) => s.st);
+  if (stationTried()) studyAnswer("tp", named.filter((s) => s.ok).length, named.length);
+  box.scrollTop = 0;
+  viewOffset = -1;
+  stationSee(examState.cur);
+}
+function stationSee(i) {
+  examState.cur = i;
+  let s = examState.list[i];
+  $("#examRes")
+    .querySelectorAll(".row")
+    .forEach((r, k) => r.classList.toggle("cur", k === i));
+  stationPlace(s);
+  setHighlight(s.st || null);
+}
+function stationSource(g) {
+  let n = [...g].filter((x) => x !== "a");
+  return n.length ? `Pos\xE9e au test final, groupe${n.length > 1 ? "s" : ""} ${n.join(", ").replace(/, (\d)$/, " et $1")}` : "Pos\xE9e pendant les dissections";
+}
+// Back to what the training exam expects of the panel.
+function timedClear() {
+  clearInterval(clock.tick);
+  examState.timed = false;
+  examState.list = examState.all = examState.byId = null;
+  for (let q of ["#examClock", "#exAns2", "#exQ"]) $(q).hidden = true;
+  for (let q of ["#exAns", "#exPrev", "#exEnd"]) $(q).hidden = false;
+  $("#exNext").textContent = "Suivante";
 }
 
 // ---- Course chapters (data/cours.json) and the Fiches musculaires quiz.
@@ -5754,19 +6167,7 @@ function initCourse(c) {
         ...f,
       });
   }
-  let sel = $("#qTheme"),
-    og = {};
-  c.themes.forEach((t, j) => {
-    if (!t.set.size) return;
-    if (!og[t.g]) {
-      og[t.g] = createEl("optgroup");
-      og[t.g].label = t.g;
-      sel.append(og[t.g]);
-    }
-    let o = createEl("option", "", t.t);
-    o.value = j;
-    og[t.g].append(o);
-  });
+  let og = {};
   let R = c.exam.map((x) => ({
     g: x.g,
     id: x.id,
@@ -5805,8 +6206,7 @@ async function startQuizFromMenu(m) {
   if (review.on || cases.on || qcm.on) quitQuiz();
   leaveBrain();
   let ask = ++quizAsk;
-  let j = $("#qTheme").value,
-    t = course && j !== "" ? course.themes[+j] : null;
+  let t = subjectPart();
   quizState.th = t ? t.set : null;
   if (m === "fiche" && !courseFiches.length) {
     toast("Fiches indisponibles.");
@@ -5828,7 +6228,7 @@ async function startQuizFromMenu(m) {
       toast("Ce chapitre n'a pas de structure affichable en 3D.");
       return;
     }
-    toast("Chargement des couches du chapitre…", 6e4);
+    toast("Chargement des couches…", 6e4);
     try {
       await Promise.all(layers.map((r) => setLayer(r, need.has(r.i))));
     } catch {
@@ -5840,17 +6240,18 @@ async function startQuizFromMenu(m) {
     if (ask !== quizAsk) return;
     toast("");
   }
-  startQuiz(m);
+  startQuiz(m, false, subject.only && !!t);
   if (quizState.on) {
-    if (t) $("#quizMode").textContent += " \xB7 " + t.t;
+    if (t) $("#quizMode").textContent += " \xB7 " + t.full;
   } else restoreQuizLayers();
 }
 function nextFicheQuestion() {
   let P = courseFiches.filter((f) => !quizState.th || quizState.th.has(f.k));
   if (P.length < 4) P = courseFiches;
-  let f;
-  do f = P[(Math.random() * P.length) | 0];
-  while (quizState.cur && quizState.cur.k === f.k);
+  let f,
+    left = quizLeft(P, (x) => x.k);
+  do f = left[(Math.random() * left.length) | 0];
+  while (left.length > 1 && quizState.cur && quizState.cur.k === f.k);
   askFiche(P, f);
 }
 // Shows a question about the fiche f; the wrong answers come from P first.
@@ -7991,6 +8392,7 @@ function motionQuizPanel() {
         quizState.total++;
         let ok = d === q.mv;
         if (ok) quizState.score++;
+        studyAnswer("myo", ok);
         c.classList.add(ok ? "ok" : "bad");
         [...box.children].find((x) => x.textContent === q.mv.fr).classList.add("ok");
         top.lastChild.textContent = `${quizState.score} / ${quizState.total}`;
@@ -8012,6 +8414,7 @@ function motionQuizReveal() {
   if (q.lock) return;
   q.lock = true;
   quizState.total++;
+  studyAnswer("myo", false);
   for (let m of motion.b.muscles) if (m.role !== "antagoniste") motionTint(m, 0.8);
   // The answer stays lit until « Suivante ».
   toast("Réponse : " + q.movers.map((m) => displayName(m.st.n)).join(", "), 6e3);
@@ -8032,6 +8435,7 @@ function motionQuizTap(st) {
       q.lock = true;
       quizState.total++;
       if (!q.errors) quizState.score++;
+      studyAnswer("myo", !q.errors);
       toast(q.errors ? "Tous trouvés." : "Tous trouvés, sans erreur.", 1500);
       q.timer = setTimeout(motionQuizNext, 1600);
     }
@@ -8072,7 +8476,16 @@ function reviewSave() {
     reviewSave.warned = true;
   }
 }
-function reviewRecord(n, right) {
+// id: the subject, given by the exercises that ask about several structures at once.
+function reviewRecord(n, right, id = "") {
+  // Several touches can answer one question: only the first one counts in the log.
+  if (id || quizState.told !== quizState.cur) {
+    if (!id) {
+      quizState.told = quizState.cur;
+      quizState.log.set(n, right && quizState.log.get(n) !== false);
+    }
+    studyAnswer(id || subjectOf(n), right);
+  }
   reviewProgress.set(names[n][0], leitner.answerCard(reviewCard(n), right, reviewToday()));
   reviewSave();
   // In a review session a mistake comes back a few questions later.
@@ -8094,7 +8507,7 @@ var REVIEW_DUE = 20,
   REVIEW_NEW = 5,
   // Layers the chapter quizzes never show: a name that only exists there is not offered as new.
   REVIEW_OUT = /^(regions|reference|fascia|insertions)$/,
-  review = { on: false, queue: [], cur: null, sys: -1, loading: false, saved: null },
+  review = { on: false, queue: [], cur: null, sys: -1, loading: false, saved: null, scope: null },
   reviewItems = null;
 // English name → {n, sys} for everything that can be asked, sys being the layer to show.
 function reviewIndex() {
@@ -8117,30 +8530,41 @@ function reviewIndex() {
 function reviewOfTheme(t) {
   return [...t.set].map((n) => reviewIndex().get(names[n][0])).filter((q) => q && !REVIEW_OUT.test(layers[q.sys].key));
 }
-function reviewDue() {
+// scope: a set of name indexes, to keep only these.
+function reviewDue(scope = null) {
   return leitner
     .dueNames(reviewProgress, reviewToday())
     .map((en) => reviewIndex().get(en))
-    .filter(Boolean);
+    .filter((q) => q && (!scope || scope.has(q.n)));
 }
 function reviewFresh() {
-  let j = $("#qTheme").value;
-  return course && j !== "" ? reviewOfTheme(course.themes[+j]).filter((q) => !reviewCard(q.n)) : [];
+  let p = subjectPart();
+  return p ? reviewOfTheme(p).filter((q) => !reviewCard(q.n)) : [];
 }
+// « À revoir aujourd'hui » (every subject) and « Séance guidée » (the part chosen in the subject).
 function reviewLabel() {
   if (!atlasIndex) return;
-  let due = reviewDue().length,
+  let p = subjectPart(),
     fresh = Math.min(REVIEW_NEW, reviewFresh().length),
-    some = `${fresh} nouvelle${fresh > 1 ? "s" : ""} du chapitre choisi`;
-  $("#qReview b").textContent = `À revoir aujourd'hui (${due})`;
+    due = reviewDue().length,
+    mine = p ? reviewDue(p.set).length : 0,
+    news = `${fresh} nouvelle${fresh > 1 ? "s" : ""}`;
+  $("#qReview b").textContent = `\xC0 revoir aujourd'hui (${due})`;
   $("#qReview small").textContent = due
-    ? `${due > REVIEW_DUE ? `Par séances de ${REVIEW_DUE}` : "Les structures dont la révision est due"}${fresh ? `, puis ${some}.` : ". Choisissez un chapitre pour en ajouter de nouvelles."}`
+    ? `${due > REVIEW_DUE ? `Par s\xE9ances de ${REVIEW_DUE}` : "Les structures dont la r\xE9vision est due"}${fresh ? `, puis ${news} de : ${subject.now.t}` : ""}.`
     : fresh
-      ? `Rien à revoir : ${some}.`
-      : $("#qTheme").value === ""
-        ? "Rien à revoir. Choisissez un chapitre pour découvrir de nouvelles structures."
-        : "Rien à revoir, et tout ce chapitre a déjà été vu.";
+      ? `Rien \xE0 revoir : ${news} de : ${subject.now.t}.`
+      : p
+        ? "Rien \xE0 revoir pour l'instant."
+        : "Rien \xE0 revoir. Choisissez une mati\xE8re pour commencer.";
   $("#qReview").disabled = !due && !fresh;
+  $("#coReview").hidden = !p;
+  $("#coReview small").textContent = mine
+    ? `${Math.min(mine, REVIEW_DUE)} \xE0 revoir${fresh ? `, puis ${news}` : ""}.`
+    : fresh
+      ? `${news} \xE0 d\xE9couvrir.`
+      : "Tout a \xE9t\xE9 vu, rien \xE0 revoir aujourd'hui.";
+  $("#coReview").disabled = !mine && !fresh;
 }
 // Leaves whatever is running before a study mode (review, cases, mastery), a chapter quiz still loading included.
 function studyEnter() {
@@ -8198,17 +8622,18 @@ function reviewFill() {
   // Layers already loaded first, one layer after the other, the same kind of question in a row.
   let byLayer = (a, b) =>
     (layers[b.sys].state === "on") - (layers[a.sys].state === "on") || a.sys - b.sys || reviewKind(a).localeCompare(reviewKind(b));
-  review.queue = [...reviewDue().slice(0, REVIEW_DUE).sort(byLayer), ...shuffle(reviewFresh()).slice(0, REVIEW_NEW).sort(byLayer)];
+  review.queue = [...reviewDue(review.scope).slice(0, REVIEW_DUE).sort(byLayer), ...shuffle(reviewFresh()).slice(0, REVIEW_NEW).sort(byLayer)];
 }
 function reviewKind(q, shown = structures.some((s) => s.n === q.n)) {
   let kinds = [...(shown ? ["name", "find"] : []), ...(courseFiches.some((f) => f.k === q.n) ? ["fiche"] : [])],
     c = reviewCard(q.n);
   return kinds.length ? kinds[(c ? c[0] : 0) % kinds.length] : "";
 }
-function startReview() {
+// scope: the structures of one part of a subject; none: everything due.
+function startReview(scope = null) {
   studyEnter();
-  Object.assign(review, { on: true, cur: null, sys: -1, loading: false, saved: studySave() });
-  Object.assign(quizState, { on: true, mode: "name", th: null, cur: null, score: 0, total: 0, lock: true });
+  Object.assign(review, { on: true, scope, cur: null, sys: -1, loading: false, saved: studySave() });
+  Object.assign(quizState, { on: true, mode: "name", th: null, cur: null, score: 0, total: 0, lock: true, only: false, log: new Map() });
   reviewFill();
   $("#quiz").hidden = false;
   updateHiddenChip();
@@ -8271,7 +8696,7 @@ async function reviewNext() {
 }
 function reviewSummary() {
   let { score, total } = quizState,
-    left = reviewDue().length,
+    left = reviewDue(review.scope).length,
     more = left || reviewFresh().length;
   quizState.lock = true;
   quizState.cur = null;
@@ -8303,12 +8728,405 @@ function reviewSummary() {
   n.append(b);
 }
 
-// ---- « Ma maîtrise »: progress per chapter (#progress), and a chapter seen in 3D with each structure painted by its level. Levels are told
+// ---- Courses (« Réviser »). The chapters are filed under the subjects of the two anatomy courses of UCLouvain (data/cours.json: ues, matieres,
+// regions; outils/matieres.mjs). The first page of #quizMenu lists the subjects with their mastery, the second one is a subject: which part
+// of it (#qTheme: everything mixed, a region, a chapter), on which structures (#coOnly: all, or not known yet), then its exercises; the third
+// one is the report, known and not known yet. ui.js shows the page named by data-tab. A structure has one level whatever the course: what is
+// known in Ostéologie is known in Dissections too. subject.now: the subject open in the menu, SUBJECT_FREE for the layers on screen.
+var SUBJECT_KEY = "atlas-cours",
+  REGION_FR = { t: "Tête et cou", r: "Tronc", s: "Membre supérieur", i: "Membre inférieur" },
+  SUBJECT_FREE = { id: "libre", t: "Quiz libre", ch: [], ex: ["fiche", "motion"] },
+  subject = { now: null, only: false, last: null };
+var subjectList = () => course?.matieres || [];
+// Parts of a subject: { key, g (heading), t (short name), full (title), set (name indexes) }. The first one is the whole subject.
+function subjectParts(m) {
+  if (m.parts) return m.parts;
+  let themes = m.ch.map((t) => course.themes.find((x) => x.t === t)).filter((t) => t?.set.size),
+    all = new Set(themes.flatMap((t) => [...t.set])),
+    parts = [{ key: "", g: "", t: m.reg || m.par === "Par région" ? "Toutes les régions, mélangées" : "Tout, mélangé", full: m.t, set: all }];
+  if (m.reg)
+    for (let [r, t] of Object.entries(REGION_FR)) {
+      let set = new Set([...all].filter((n) => course.regions[names[n][0]] === r));
+      if (set.size) parts.push({ key: "r:" + r, g: "Par région", t, full: `${m.t} \xB7 ${t}`, set });
+    }
+  for (let c of themes) {
+    let t = c.t.replace(/^(Ostéo|Arthro|Myo|Neuro)logie \xB7 /, "");
+    t = t[0].toUpperCase() + t.slice(1);
+    parts.push({ key: "c:" + c.t, g: m.par, t, full: t === c.t ? t : `${m.t} \xB7 ${t}`, set: c.set });
+  }
+  return (m.parts = parts);
+}
+// The part chosen in the menu, null for the free quiz.
+function subjectPart() {
+  let m = subject.now;
+  if (!m || !m.ch.length) return null;
+  let parts = subjectParts(m);
+  return parts.find((p) => p.key === $("#qTheme").value) || parts[0];
+}
+// The subject an answer about the structure n counts for: the one being studied, else the first one that has it.
+function subjectOf(n) {
+  let has = (m) => m?.ch.length && subjectParts(m)[0].set.has(n);
+  return (has(subject.now) ? subject.now : subjectList().find(has))?.id || "";
+}
+// How many items of a subject are at each level: its structures, or, for a subject without chapters, its sections and cases.
+function subjectCount(m) {
+  if (m.ch.length) return masteryCount(reviewOfTheme(subjectParts(m)[0]));
+  let c = [0, 0, 0, 0];
+  for (let s of Object.values(topoScores())) c[Math.max(0, ...Object.values(s)) >= 80 ? 3 : 2]++;
+  for (let [k, v] of Object.entries(studyLog.x)) if (k.startsWith("cas:")) c[v[0] ? 3 : 1]++;
+  c[0] = Math.max(0, m.nb.coupes + m.nb.cas - c[1] - c[2] - c[3]);
+  return c;
+}
+var plural = (n, one, many = one + "s") => `${n} ${n > 1 ? many : one}`,
+  sumOf = (c) => c.reduce((a, b) => a + b, 0),
+  // « 0 % » after a first success, or « 100 % » with one left, would be wrong.
+  knownShare = (c) => {
+    let p = suivi.percent(c[3], sumOf(c));
+    return `${p === 0 && c[3] ? "moins de 1" : p === 100 && c[3] < sumOf(c) ? 99 : p}\xA0%`;
+  };
+function levelBar(c) {
+  let bar = createEl("span", "pbar");
+  bar.setAttribute("aria-hidden", "true");
+  for (let k of [3, 2, 1, 0]) {
+    if (!c[k]) continue;
+    let s = createEl("span", "lv" + k);
+    s.style.flexGrow = c[k];
+    bar.append(s);
+  }
+  return bar;
+}
+function levelRow(title, c, note, onclick) {
+  let b = createEl("button", "prow"),
+    head = createEl("span", "phd");
+  head.append(createEl("b", "", title), createEl("span", "", knownShare(c)));
+  b.append(head, levelBar(c), createEl("small", "", note));
+  b.onclick = onclick;
+  return b;
+}
+// The subjects under the name of their course; note(m, count) writes the small line.
+function subjectRows(box, note) {
+  box.textContent = "";
+  course?.ues.forEach((u, k) => {
+    let h = createEl("h3", "", `${u.an} \xB7 ${u.t}`);
+    h.append(createEl("span", "code", u.code));
+    box.append(h);
+    for (let m of course.matieres) {
+      if (m.ue !== k) continue;
+      let c = subjectCount(m),
+        b = levelRow(m.t, c, note(m, c), () => subjectOpen(m));
+      b.dataset.cours = m.id;
+      box.append(b);
+    }
+  });
+}
+// First page of the menu, filled each time it is opened.
+function subjectHome() {
+  if (!atlasIndex) return;
+  let due = reviewDue();
+  subjectRows($("#courseList"), (m, c) => {
+    if (!m.ch.length) return `${plural(m.nb.coupes, "coupe")} et ${m.nb.cas} cas, ${sumOf(c) - c[0]} faits`;
+    let set = subjectParts(m)[0].set,
+      d = due.filter((q) => set.has(q.n)).length;
+    return `${plural(sumOf(c), "structure")}${d ? ` \xB7 ${d} à revoir` : ""}`;
+  });
+  let k = suivi.streak(studyLog, reviewToday()),
+    week = suivi.sumDays(studyLog, reviewToday() - 6, reviewToday());
+  $("#qMastery small").textContent = week.n
+    ? `${k ? `${plural(k, "jour")} d'affilée \xB7 ` : ""}${plural(week.n, "réponse")} en 7 jours`
+    : "Jours de travail, réussite et maîtrise par matière.";
+  reviewLabel();
+}
+function menuPage(tab) {
+  $("#progress").hidden = true;
+  $("#quizMenu").hidden = false;
+  $("#btnQuiz").setAttribute("aria-expanded", "true");
+  $("#quizMenu").dataset.tab = tab;
+  $("#quizMenu").scrollTop = 0;
+}
+function subjectOpen(m, key) {
+  subject.now = m;
+  subject.last = null;
+  let sel = $("#qTheme"),
+    group = null;
+  sel.textContent = "";
+  if (m.ch.length)
+    for (let p of subjectParts(m)) {
+      if (p.g && group?.label !== p.g) sel.append((group = Object.assign(createEl("optgroup"), { label: p.g })));
+      (p.g ? group : sel).append(Object.assign(createEl("option", "", p.t), { value: p.key }));
+    }
+  if (key) sel.value = key;
+  let u = course?.ues[m.ue];
+  $("#coTitle").textContent = m.t;
+  $("#coUe").textContent = u ? `${u.an} \xB7 ${u.t} (${u.code})` : "Sur les couches affichées à l'écran, sans cours.";
+  $("#coPick").hidden = !m.ch.length;
+  $("#coClock").hidden = !m.ch.length && m !== SUBJECT_FREE;
+  for (let b of document.querySelectorAll("#coTiles .tile")) {
+    let ex = b.dataset.ex;
+    b.hidden = ex === "base" ? !m.ch.length && m !== SUBJECT_FREE : ex === "3d" ? !m.ch.length : !m.ex.includes(ex);
+  }
+  subjectFill();
+  menuPage("cours");
+  try {
+    if (m !== SUBJECT_FREE) localStorage.setItem(SUBJECT_KEY, m.id);
+  } catch {}
+}
+// What depends on the part chosen and on the answers given.
+function subjectFill() {
+  let m = subject.now,
+    p = subjectPart(),
+    box = $("#coStat"),
+    list = $("#coParts");
+  box.textContent = list.textContent = "";
+  if (!m) return;
+  for (let b of document.querySelectorAll("#coOnly button")) b.setAttribute("aria-pressed", (b.dataset.o === "1") === subject.only);
+  if (m !== SUBJECT_FREE) {
+    let c = p ? masteryCount(reviewOfTheme(p)) : subjectCount(m),
+      week = suivi.sumDays(studyLog, reviewToday() - 6, reviewToday(), m.id);
+    box.append(
+      createEl("b", "", `${knownShare(c)} maîtrisé`),
+      levelBar(c),
+      createEl("small", "", masteryWords(c)),
+      createEl(
+        "small",
+        "",
+        week.n ? `En 7 jours : ${plural(week.n, "réponse")}, ${suivi.percent(week.ok, week.n)}\xA0% justes.` : "Pas encore de réponse ces 7 derniers jours.",
+      ),
+    );
+  }
+  let score = (sel, prefix, word, nb) => {
+    let r = suivi.sumResults(studyLog, prefix);
+    $(sel).textContent = r.done ? `${plural(Math.min(r.done, nb), "fait")} sur ${nb}, ${suivi.percent(r.right, r.total)}\xA0% justes` : word;
+  };
+  score("#qQcm small", "qcm:", "Vrai ou faux, chaque réponse justifiée", m.nb?.qcm);
+  score("#qCases small", "cas:" + (m.cas || ""), "Un patient, une lésion", m.nb?.cas);
+  let seen = Object.keys(topoScores()).length;
+  $("#qTopo small").textContent = seen ? `${plural(seen, "coupe travaillée", "coupes travaillées")}` : "Nommer, compléter, dessiner";
+  reviewLabel();
+  if (!p) return;
+  let group = "";
+  for (let x of subjectParts(m)) {
+    if (x.g !== group) list.append(createEl("h3", "", (group = x.g)));
+    let c = masteryCount(reviewOfTheme(x));
+    let b = levelRow(x.t, c, masteryWords(c), () => {
+      $("#qTheme").value = x.key;
+      subjectFill();
+      reportOpen();
+    });
+    list.append(b);
+  }
+}
+// The report of the chosen part: what is not known yet, what is known. After a session (session: { score, total, log, all }) it opens on its
+// result, alone when the session went through every subject (all).
+function reportOpen(session = null) {
+  let p = session?.all ? null : subjectPart(),
+    box = $("#rpBody");
+  box.textContent = "";
+  $("#rpTitle").textContent = session ? "Séance terminée" : "Rapport";
+  if (session) {
+    let missed = [...session.log].filter(([, ok]) => !ok).map(([n]) => n);
+    box.append(createEl("p", "big", `${session.score} sur ${session.total}`));
+    if (missed.length) {
+      box.append(createEl("h3", "", "À retravailler"), reportList(missed));
+      box.append(createEl("p", "", `${missed.length > 1 ? "Elles reviendront" : "Elle reviendra"} dans « À revoir aujourd'hui ».`));
+    } else box.append(createEl("p", "", "Aucune erreur."));
+  }
+  if (p) {
+    let by = [[], [], [], []];
+    for (let q of reviewOfTheme(p)) by[leitner.levelOf(reviewCard(q.n))].push(q.n);
+    let c = by.map((l) => l.length),
+      seg = createEl("div", "seg2"),
+      lists = createEl("div"),
+      show = (known) => {
+        for (let b of seg.children) b.setAttribute("aria-pressed", (b.dataset.k === "1") === known);
+        lists.textContent = "";
+        for (let [k, label] of known
+          ? [[3, "Encore justes après 7 jours"]]
+          : [
+              [1, "Fragiles : dernière réponse fausse"],
+              [2, "En cours : dernière réponse juste"],
+              [0, "Jamais vues"],
+            ]) {
+          if (!by[k].length) continue;
+          let d = createEl("details"),
+            s = createEl("summary");
+          s.append(createEl("span", "sw lv" + k), `${label} (${by[k].length})`);
+          d.open = k > 0 || !c[1] && !c[2];
+          d.append(s, reportList(by[k]));
+          lists.append(d);
+        }
+        if (!lists.children.length)
+          lists.append(
+            createEl("p", "", known ? "Rien encore : une structure est maîtrisée quand vous la retrouvez encore après 7 jours." : "Tout est maîtrisé ici."),
+          );
+      };
+    seg.setAttribute("role", "group");
+    seg.setAttribute("aria-label", "Structures du rapport");
+    for (let [k, label] of [
+      [0, `Non maîtrisées (${c[0] + c[1] + c[2]})`],
+      [1, `Maîtrisées (${c[3]})`],
+    ]) {
+      let b = createEl("button", "", label);
+      b.dataset.k = k;
+      b.onclick = () => show(k === 1);
+      seg.append(b);
+    }
+    let btns = createEl("div", "endBtns"),
+      go = createEl("button", "btn primary", "S'exercer sur les non maîtrisées"),
+      see = createEl("button", "btn", "Voir en 3D");
+    go.disabled = !(c[0] + c[1] + c[2]);
+    go.onclick = () => {
+      subject.only = true;
+      startQuizFromMenu("name");
+    };
+    see.onclick = () => enterMastery({ t: p.full, set: p.set });
+    btns.append(go, see);
+    box.append(createEl("h3", "", p.full), levelBar(c), btns, seg, lists);
+    show(false);
+  }
+  menuPage("rapport");
+}
+// Names of structures, each a button that shows it on the model when the model has it.
+function reportList(ns) {
+  let ul = createEl("ul", "rplist");
+  for (let n of [...ns].sort((a, b) => displayName(a).localeCompare(displayName(b), "fr"))) {
+    let li = createEl("li"),
+      sys = reviewIndex().get(names[n][0])?.sys,
+      of = structures.filter((s) => s.n === n && s.sys === sys),
+      st = of.find((s) => s.side !== 2) || of[0],
+      b = createEl(st ? "button" : "span", "", displayName(n));
+    if (st)
+      b.onclick = () => {
+        closeOverlays();
+        selectStructure(st, { focus: true });
+      };
+    li.append(b);
+    ul.append(li);
+  }
+  return ul;
+}
+function wireSubjects() {
+  $("#coFree").onclick = () => subjectOpen(SUBJECT_FREE);
+  $("#coBack").onclick = () => {
+    subjectHome();
+    menuPage("quiz");
+  };
+  $("#rpBack").onclick = () => (subject.now ? subjectOpen(subject.now, $("#qTheme").value) : (subjectHome(), menuPage("quiz")));
+  $("#qTheme").onchange = subjectFill;
+  for (let b of document.querySelectorAll("#coOnly button"))
+    b.onclick = () => {
+      subject.only = b.dataset.o === "1";
+      subjectFill();
+    };
+  $("#coReport").onclick = () => reportOpen();
+  $("#co3d").onclick = () => {
+    let p = subjectPart();
+    if (p) enterMastery({ t: p.full, set: p.set });
+  };
+  $("#coStudy").onclick = async () => {
+    closeOverlays();
+    leaveMotion();
+    if (!brainSaved) await toggleBrain();
+    if (brainSaved) $("#tStudy").click();
+  };
+  $("#btnQuiz").addEventListener("click", subjectHome);
+  // ui.js, once an activity is left by « Quitter »: the result of a session of three answers or more, and what was missed.
+  document.addEventListener("atlas-quitte", () => {
+    let s = subject.last;
+    subject.last = null;
+    if (s && s.log.size && s.total >= 3) reportOpen(s);
+  });
+}
+// The subject of the last visit: « À revoir » takes its new structures there.
+function subjectResume() {
+  let id = null;
+  try {
+    id = localStorage.getItem(SUBJECT_KEY);
+  } catch {}
+  let m = subjectList().find((x) => x.id === id);
+  if (m) subject.now = m;
+}
+
+// ---- Study log (suivi.js, localStorage key atlas-suivi): what was done, by day and by subject, the last result of each case and QCM, the marks
+// of the exams. studyAnswer is called once per question by every exercise. « Ma progression » (#progress) sums it up.
+var LOG_KEY = "atlas-suivi",
+  TOPO_KEY = "atlas-topo",
+  studyLog = suivi.emptyLog();
+function logLoad() {
+  try {
+    studyLog = suivi.cleanLog(JSON.parse(localStorage.getItem(LOG_KEY)), leitner.dayNumber());
+  } catch {}
+}
+function logSave() {
+  try {
+    localStorage.setItem(LOG_KEY, JSON.stringify(studyLog));
+  } catch {}
+}
+function studyAnswer(id, right, total = 1) {
+  suivi.addAnswer(studyLog, reviewToday(), id, right, total);
+  logSave();
+}
+function studyResult(key, right, total) {
+  suivi.addResult(studyLog, key, right, total, reviewToday());
+  logSave();
+}
+function studyExam(kind, zone, mark, outOf) {
+  suivi.addExam(studyLog, examState.time, kind, zone, mark, outOf);
+  logSave();
+}
+// Best score of each section, by exercise (kept by topo.js).
+function topoScores() {
+  try {
+    let s = JSON.parse(localStorage.getItem(TOPO_KEY));
+    return s && typeof s === "object" && !Array.isArray(s) ? s : {};
+  } catch {
+    return {};
+  }
+}
+logLoad();
+addEventListener("storage", (e) => (e.key === LOG_KEY || e.key === null) && logLoad());
+// Fills #progress (ui.js opens it).
+function progressFill() {
+  let today = reviewToday(),
+    week = suivi.sumDays(studyLog, today - 6, today),
+    prev = suivi.sumDays(studyLog, today - 13, today - 7),
+    days = suivi.streak(studyLog, today),
+    known = [...reviewProgress].filter(([en, c]) => leitner.levelOf(c) === 3 && reviewIndex().has(en)).length,
+    box = $("#progStats");
+  box.textContent = "";
+  for (let [value, label] of [
+    [days, days > 1 ? "jours d'affilée" : "jour d'affilée"],
+    [week.n, week.n > 1 ? "réponses en 7 jours" : "réponse en 7 jours"],
+    [week.n ? `${suivi.percent(week.ok, week.n)}\xA0%` : "–", prev.n ? `justes (${suivi.percent(prev.ok, prev.n)}\xA0% les 7 jours d'avant)` : "de réponses justes"],
+    [known, known > 1 ? "structures maîtrisées" : "structure maîtrisée"],
+  ]) {
+    let d = createEl("div");
+    d.append(createEl("b", "", String(value)), createEl("small", "", label));
+    box.append(d);
+  }
+  subjectRows($("#progList"), (m) => {
+    let r = suivi.sumDays(studyLog, today - 29, today, m.id);
+    return r.n ? `30 jours : ${plural(r.n, "réponse")}, ${suivi.percent(r.ok, r.n)}\xA0% justes` : "Pas de réponse depuis 30 jours";
+  });
+  let ex = $("#progExams");
+  ex.textContent = "";
+  if (studyLog.e.length) ex.append(createEl("h3", "", "Derniers examens de TP"));
+  for (let [time, kind, zone, mark, outOf] of studyLog.e.slice(-5).reverse()) {
+    let row = createEl("div", "exrow");
+    row.append(
+      createEl("span", "", `${new Date(time).toLocaleDateString("fr-BE", { day: "numeric", month: "short" })} \xB7 ${kind} \xB7 ${zone}`),
+      createEl("b", "", `${String(mark).replace(".", ",")} / ${outOf}`),
+    );
+    ex.append(row);
+  }
+  $("#prExport").disabled = $("#prErase").disabled = !reviewProgress.size && !Object.keys(studyLog.j).length && !Object.keys(topoScores()).length;
+}
+
+// ---- « Ma maîtrise »: a chapter or a region seen in 3D with each structure painted by its level. Levels are told
 // apart by a pattern as well as a colour, the same in the legend (index.html, .lv0 to .lv3) and on the model: plain grey never asked,
 // orange stripes fragile, yellow dots in progress, green grid known; a touch gives the level in words. In the mode the chunks are drawn
 // with one plain material (masteryMat) that reads the level from the attribute lvl (one byte per vertex, deleted on leaving) and only the
 // structures of the chapter are shown (masteryKeep, a filter of isShown).
-var MASTERY_LEVELS = ["Jamais vu", "Fragile", "En cours", "Acquis"],
+var MASTERY_LEVELS = ["Jamais vu", "Fragile", "En cours", "Maîtrisé"],
   masteryKeep = null,
   masterySaved = null,
   masteryMaterial = null;
@@ -8348,37 +9166,7 @@ function masteryCount(items) {
   return c;
 }
 var masteryWords = (c) =>
-  [`${c[3]} acquis`, `${c[2]} en cours`, `${c[1]} fragile${c[1] > 1 ? "s" : ""}`, `${c[0]} jamais vu${c[0] > 1 ? "s" : ""}`].join(" \xB7 ");
-// Fills #progress (ui.js opens it): one row per chapter.
-function masteryList() {
-  let box = $("#progList"),
-    group = "";
-  box.textContent = "";
-  $("#prExport").disabled = $("#prErase").disabled = !reviewProgress.size;
-  if (!course) return;
-  let seen = [...reviewProgress.keys()].filter((en) => reviewIndex().has(en)).length,
-    due = reviewDue().length;
-  $("#progSum").textContent = seen
-    ? `${seen} structure${seen > 1 ? "s" : ""} déjà interrogée${seen > 1 ? "s" : ""}, ${due} à revoir aujourd'hui. Touchez un chapitre pour le voir en 3D.`
-    : "Rien encore : répondez aux quiz Localiser, Nommer ou Fiches. Touchez un chapitre pour le voir en 3D.";
-  for (let t of course.themes) {
-    let items = reviewOfTheme(t);
-    if (!items.length) continue;
-    if (t.g !== group) box.append(createEl("h3", "", (group = t.g)));
-    let c = masteryCount(items),
-      b = createEl("button", "prow"),
-      bar = createEl("span", "pbar");
-    for (let k of [3, 2, 1, 0]) {
-      if (!c[k]) continue;
-      let s = createEl("span", "lv" + k);
-      s.style.flexGrow = c[k];
-      bar.append(s);
-    }
-    b.append(createEl("b", "", t.t), bar, createEl("small", "", masteryWords(c)));
-    b.onclick = () => enterMastery(t);
-    box.append(b);
-  }
-}
+  [`${c[3]} maîtrisé${c[3] > 1 ? "s" : ""}`, `${c[2]} en cours`, `${c[1]} fragile${c[1] > 1 ? "s" : ""}`, `${c[0]} jamais vu${c[0] > 1 ? "s" : ""}`].join(" \xB7 ");
 async function enterMastery(t) {
   $("#progress").hidden = true;
   studyEnter();
@@ -8449,33 +9237,52 @@ function leaveMastery() {
 // the way to another device. An import is merged (leitner.merge): for each structure the most recent card stays, nothing is lost.
 function progressExport() {
   let a = createEl("a");
-  a.href = URL.createObjectURL(new Blob([leitner.serialize(reviewProgress)], { type: "application/json" }));
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ ...JSON.parse(leitner.serialize(reviewProgress)), suivi: studyLog, coupes: topoScores() })], { type: "application/json" }));
   a.download = `atlas-progression-${new Date().toLocaleDateString("sv")}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
 }
 async function progressImport(file) {
-  let p = leitner.parse(await file.text().catch(() => ""), reviewToday());
+  let text = await file.text().catch(() => ""),
+    p = leitner.parse(text, reviewToday()),
+    more = p ? JSON.parse(text) : {},
+    log = suivi.cleanLog(more.suivi, reviewToday()),
+    done = Object.keys(log.j).length || Object.keys(log.x).length || log.e.length;
   for (let en of p ? [...p.keys()] : []) reviewIndex().has(en) || p.delete(en);
-  if (!p || !p.size) {
+  if (!p || (!p.size && !done)) {
     toast("Ce fichier ne contient pas de progression de l'atlas.", 4e3);
     return;
   }
   leaveMastery();
   toast(`Progression importée (${p.size} structure${p.size > 1 ? "s" : ""}) et fusionnée avec celle de cet appareil.`, 4e3);
   reviewProgress = leitner.merge(reviewProgress, p);
+  studyLog = suivi.mergeLogs(studyLog, log);
+  logSave();
+  topoMerge(more.coupes);
   reviewSave.warned = false;
   reviewSave();
-  masteryList();
+  progressFill();
+}
+// The best score of each section, from an exported file.
+function topoMerge(from) {
+  let mine = topoScores();
+  if (!from || typeof from !== "object") return;
+  for (let [id, by] of Object.entries(from))
+    for (let what of ["nommer", "completer", "dessiner"])
+      if (by?.[what] >= 0 && by[what] <= 100) (mine[id] ||= {})[what] = Math.max(by[what], mine[id][what] ?? 0);
+  try {
+    localStorage.setItem(TOPO_KEY, JSON.stringify(mine));
+  } catch {}
 }
 function progressErase() {
-  if (!confirm("Effacer toute votre progression sur cet appareil ? C'est définitif : exportez-la d'abord si vous voulez la garder.")) return;
+  if (!confirm("Effacer toute votre progression (niveaux, statistiques, notes) sur cet appareil ? C'est définitif : exportez-la d'abord si vous voulez la garder.")) return;
   leaveMastery();
   reviewProgress = new Map();
+  studyLog = suivi.emptyLog();
   try {
-    localStorage.removeItem(REVIEW_KEY);
+    for (let k of [REVIEW_KEY, LOG_KEY, TOPO_KEY]) localStorage.removeItem(k);
   } catch {}
-  masteryList();
+  progressFill();
   toast("Progression effacée.");
 }
 
@@ -8494,7 +9301,7 @@ var CASE_THEMES = {
   // token: changes at each screen, so that a loading that finishes late does nothing.
   cases = { on: false, all: null, theme: "", deck: [], count: 0, cur: null, targets: [], done: false, token: 0, saved: null },
   caseKeep = null;
-async function startCases() {
+async function startCases(theme = "") {
   // studySave would note an atlas without layers, and give that back.
   if (!structures.length) return toast("L'atlas se charge encore. Réessayez dans un instant.");
   studyEnter();
@@ -8518,7 +9325,7 @@ async function startCases() {
       return;
     }
   }
-  if (token === cases.token) caseMenu();
+  if (token === cases.token) theme ? caseStart(theme) : caseMenu();
 }
 // Called by quitQuiz.
 function casesEnd() {
@@ -8723,6 +9530,8 @@ function caseAnswer(right) {
   cases.done = quizState.lock = true;
   quizState.total++;
   if (right) quizState.score++;
+  studyResult("cas:" + c.id, right ? 1 : 0, 1);
+  studyAnswer(subject.now?.cas === c.theme ? subject.now.id : "topo", !!right);
   for (let r of layers) r.xray = [...caseKeep].some((s) => s.sys === r.i);
   setHighlight(null, { members: new Set(cases.targets), sys: new Set(cases.targets.map((s) => s.sys)) });
   markAllChunksDirty();
@@ -8772,7 +9581,7 @@ async function startQcm() {
   $("#tools").hidden = true;
   $("#bar").hidden = true;
   updateHiddenChip();
-  caseScreen("QCM d'annales", "Chargement des questions…");
+  caseScreen("QCM du SNC", "Chargement des questions…");
   if (!qcm.all) {
     try {
       let r = await fetch("data/qcm.json");
@@ -8799,7 +9608,7 @@ function qcmMenu() {
   qcm.cur = null;
   quizState.lock = true;
   quizState.score = quizState.total = 0;
-  caseScreen("QCM d'annales", "Système nerveux central", "Jugez chaque proposition vraie ou fausse : la correction justifie les cinq.");
+  caseScreen("QCM du SNC", "Système nerveux central", "Jugez chaque proposition vraie ou fausse : la correction justifie les cinq.");
   for (let t of ["", ...Object.keys(qcm.all.themes)]) {
     let n = qcm.all.questions.filter((q) => !t || q.theme === t).length;
     caseChoice(`${t ? qcm.all.themes[t] : "Toutes les questions"} · ${n}`, () => qcmStart(t));
@@ -8857,6 +9666,8 @@ function qcmCorrect() {
   let good = q.p.filter(([, value], k) => qcm.answers[k] === value).length;
   quizState.score += good;
   quizState.total += q.p.length;
+  studyResult("qcm:" + suivi.textKey(q.enonce), good, q.p.length);
+  studyAnswer("neu", good, q.p.length);
   caseScreen($("#quizMode").textContent, `${good} sur ${q.p.length}`, q.enonce);
   let box = $("#quizChoices");
   q.p.forEach(([text, value, why], k) => {
@@ -8886,7 +9697,7 @@ async function qcmSection(k) {
 function qcmSummary() {
   let { score, total } = quizState;
   quizState.lock = true;
-  caseScreen("QCM d'annales", "Série terminée", `${score} proposition${score > 1 ? "s" : ""} juste${score > 1 ? "s" : ""} sur ${total}.`);
+  caseScreen("QCM du SNC", "Série terminée", `${score} proposition${score > 1 ? "s" : ""} juste${score > 1 ? "s" : ""} sur ${total}.`);
   caseChoice("Recommencer cette série", () => qcmStart(qcm.theme));
   caseChoice("Choisir un autre thème", qcmMenu);
   viewOffset = -1;
@@ -8907,7 +9718,7 @@ async function startTopo() {
     if (token !== topo.token) return;
     await topo.module.open({
       box: $("#topo"),
-      record: (en, right) => structsByEnglishName.has(en) && reviewRecord(structsByEnglishName.get(en)[0].n, right),
+      record: (en, right) => structsByEnglishName.has(en) && reviewRecord(structsByEnglishName.get(en)[0].n, right, "topo"),
       view3d: (c) => topoIn3d(c).catch(() => toast("La vue 3D n'a pas pu être chargée.", 4e3)),
       model: topoModel,
       light: topoLight,
@@ -9097,7 +9908,8 @@ async function main() {
   }
   searchEntries.sort((n, s) => n.f.localeCompare(s.f));
   buildLayerList();
-  reviewLabel();
+  subjectResume();
+  subjectHome();
   window.atlas = {
     QUALITY: quality,
     renderer: renderer,
@@ -9109,11 +9921,17 @@ async function main() {
     setSystem: (l, on) => setLayer(l, on, true),
     startQuiz: startQuiz,
     quiz: quizState,
+    quizLabel: displayName,
     review: review,
     cases: cases,
     startExam: startExam,
     finishExam: finishExam,
+    names: names,
+    Raycaster: Raycaster,
+    stationSee: stationSee,
+    stationGrade: (text, s) => nameMatches(text, stationNames(s)),
     exam: examState,
+    grade: (text, st) => (answerMatches(text, st) ? "juste" : answerAdvice(text, st) || "faux"),
     camera: camera,
     controls: controls,
     pick: pickStructure,

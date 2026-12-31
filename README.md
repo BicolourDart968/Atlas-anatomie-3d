@@ -13,15 +13,18 @@ Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : 4 131 struct
 - Mode Mouvement : 53 mouvements (tête et cou, rachis, épaule, coude, main, hanche, genou, pied) joués sur le modèle, avec les muscles moteurs, synergistes et antagonistes, qui raccourcissent ou s'allongent ; et un quiz « Mouvements ».
 - Neuroanatomie : le bouton « Cerveau » isole l'encéphale. « Lobes » retire un hémisphère entier, un lobe ou tout le cortex d'un coup. « Étudier » ouvre 11 thèmes du cours et 8 coupes frontales et horizontale (ou un plan mobile), dont trois (genou du corps calleux, foramens de Monro, postérieure) qui disent quelles structures médianes et latérales sont visibles ou non et par où elles passent, et montre les rapports de chaque structure, dans la fiche et en 3D.
 - Vue éclatée : quand une partie est isolée, le curseur « Écarter » écarte les structures pour voir les profondes.
-- Mode dissection, quiz « Localiser », « Nommer » et « Fiches musculaires » (origine, terminaison, action, innervation), par chapitre du cours de bac 1 ou sur les couches affichées.
+- Mode dissection, quiz « Localiser », « Nommer » et « Fiches musculaires » (origine, terminaison, action, innervation).
+- « Réviser » est rangé par cours de l'UCLouvain : WMDS1103 (bac 1, par système) et WMDS1258 (bac 2 : neuroanatomie, dissections, coupes et cas cliniques). Dans chaque matière, on choisit une région, un chapitre ou tout mélangé, et toutes les structures ou seulement celles qui ne sont pas maîtrisées ; un rapport liste les maîtrisées et les non maîtrisées. « Quiz libre » interroge sur les couches affichées.
+- « Ma progression » : jours d'affilée, réponses et réussite des 7 derniers jours, maîtrise et travail par matière, notes des derniers examens.
 - Fiches en français pour chaque structure : situation, rapports, fonction, vascularisation et innervation, clinique.
 - Révision espacée : chaque réponse aux quiz « Localiser », « Nommer » et « Fiches » programme la prochaine révision (1, 3, 7, 16, puis 35 jours) ; « À revoir aujourd'hui » interroge ce qui est dû.
-- « Ma maîtrise » : progrès par chapitre, et chaque chapitre coloré en 3D selon le niveau. La progression reste sur l'appareil ; elle s'exporte, s'importe et s'efface.
+- Chrono facultatif pour « Nommer » (20, 10 ou 5 secondes par question), réglé dans le menu « Réviser ».
+- « Maîtrise en 3D » : une région ou un chapitre coloré selon le niveau de chaque structure. La progression reste sur l'appareil ; elle s'exporte, s'importe et s'efface.
 - Cas cliniques : 72 courtes histoires de patients. On touche la structure lésée ou on choisit le déficit, puis la correction s'affiche en 3D. Contenu écrit par IA pour réviser, non relu par un médecin.
-- QCM d'annales : 23 questions vrai ou faux sur le système nerveux central, chaque proposition justifiée ; reformulées d'après des annales de Nice (année et numéro cités) ou rédigées par IA d'après le cours.
+- QCM du système nerveux central : 61 questions vrai ou faux, chaque proposition justifiée ; reformulées d'après des annales de Nice (année et numéro cités) ou rédigées par IA d'après le cours.
 - Hors ligne : l'atlas s'installe comme une application. Ce qui a déjà été ouvert reste disponible sans réseau ; Réglages > « Garder l'atlas hors ligne » télécharge tout (environ 33 Mo en Fluide). Sur iPhone, l'ajouter d'abord à l'écran d'accueil.
 - Icône sur l'écran d'accueil : Réglages > « Ajouter à l'écran d'accueil ».
-- Examen de dissection : épingles numérotées dans les régions des TP (abords postérieur et antérieur des membres pelvien et thoracique), placées sur les structures du dossier de TP, en plan superficiel ou profond.
+- Examen de TP, deux versions. « Examen » : 10 stations de 2 minutes, sans retour en arrière ; nom de la structure (0,5 point, corrigé automatiquement) et question d'action, de trajet ou d'innervation (0,5 point, à juger face à la réponse attendue). Ses 176 questions viennent des dissections de 2025-2026 ; les réponses sont rédigées par IA. « Entraînement », sans limite de temps : épingles numérotées dans les régions des TP (abords postérieur et antérieur des membres pelvien et thoracique), placées sur les structures du dossier de TP, en plan superficiel ou profond.
 - Vocabulaire du cours reconnu (« nerf honteux », « malléole tibiale », « EIAS »…). `COUVERTURE.md` liste ce que le cours contient et ce qui manque en 3D.
 - Deux qualités : « Fluide » (modèles allégés, par défaut sur téléphone) et « Détaillée ».
 
@@ -41,7 +44,7 @@ puis ouvrir http://localhost:8765/. Sous Windows, `Lancer (Windows).bat` fait la
 - `moteur.js`, `moteur.wasm` : calculs de géométrie en C compilé (WebAssembly), source dans `outils/moteur.c`.
 - `data/calculs/` : corrections anatomiques calculées d'avance (`outils/precalcul.mjs`), que l'atlas applique en chargeant chaque couche.
 - `calculs.js`, `ouvriers.js` : assemblage et corrections de la géométrie, répartis sur les cœurs disponibles (Web Workers).
-- `leitner.js`, `sw.js`, `horsligne.js`, `manifest.webmanifest`, `icones/` : révision espacée, installation et usage hors ligne.
+- `leitner.js`, `suivi.js`, `sw.js`, `horsligne.js`, `manifest.webmanifest`, `icones/` : révision espacée, statistiques, installation et usage hors ligne.
 - `vendor/three.bundle.js` : three.js et ses modules, tels quels.
 - `models/`, `lite/` : modèles 3D complets et allégés (glb compressé Draco, encodé en base64 dans du JSON).
 - `data/` : index des structures, fiches, descriptions et mouvements.
