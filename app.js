@@ -6258,6 +6258,11 @@ function initCourse(c) {
   names.forEach((x, k) => by.has(x[0]) || by.set(x[0], k));
   let id = (e) => by.get(e),
     ok = (k) => k != null;
+  // A more precise French name than that of index.json, for two structures that have the same.
+  for (let [e, fr] of Object.entries(c.noms || {})) {
+    let k = id(e);
+    if (ok(k)) names[k][1] = fr;
+  }
   for (let [e, al] of Object.entries(c.alias)) {
     let k = id(e);
     if (ok(k)) names[k].push(...al);
