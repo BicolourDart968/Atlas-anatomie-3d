@@ -337,7 +337,7 @@
       },
       "fiche": {
         "from": "Reçoit les nerfs splanchniques et des rameaux du nerf vague",
-        "course": "Un de chaque côté du tronc cœliaque, appliqué sur le pilier du diaphragme ; le droit est caché par la veine cave inférieure.",
+        "course": "Un de chaque côté du tronc cœliaque, appliqué sur le pilier du diaphragme ; à droite, la veine cave inférieure le recouvre.",
         "supplies": "Estomac, foie, rate, pancréas et intestin, le long des branches du tronc cœliaque"
       },
       "mesure": {
@@ -402,7 +402,7 @@
         }
       ],
       "fiche": {
-        "from": "Citerne du chyle, devant L1 et L2",
+        "from": "Citerne du chyle, à la hauteur de L1 et L2",
         "course": "Entre dans le thorax par l'hiatus aortique, derrière l'aorte, monte devant les vertèbres entre la veine azygos (à droite) et l'aorte (à gauche), derrière l'œsophage. Il passe à gauche vers T5, longe le bord gauche de l'œsophage, puis décrit une crosse à la base du cou, en arrière de la carotide commune et de la veine jugulaire interne.",
         "into": ["Internal jugular vein", "Left subclavian vein"],
         "drains": "Tout le corps sous le diaphragme, et au-dessus la moitié gauche du thorax, de la tête et du cou, avec le membre supérieur gauche",
@@ -476,7 +476,7 @@
         "from": "Réunion des troncs jugulaire, subclavier et bronchomédiastinal droits",
         "course": "Très court (environ 2 cm) : descend devant le scalène antérieur, en dehors de la veine jugulaire interne droite, jusqu'à l'angle qu'elle forme avec la veine subclavière.",
         "into": ["Internal jugular vein", "Right subclavian vein"],
-        "drains": "Moitié droite de la tête, du cou et du thorax, membre supérieur droit"
+        "drains": "Membre supérieur droit et, du même côté, tête, cou et thorax"
       },
       "mesure": {
         "bouts": [["#1", "Right subclavian vein"], [null, "#0"], [null, "#0"]],
@@ -512,7 +512,7 @@
         "to": ["Aortic arch"],
         "course": "Cordon fibreux court entre l'origine de l'artère pulmonaire gauche et la face inférieure de l'arc de l'aorte.",
         "features": "Reste du conduit artériel, qui faisait passer le sang du tronc pulmonaire dans l'aorte avant la naissance",
-        "clinical": "Le nerf laryngé récurrent gauche contourne l'aorte contre lui. S'il reste ouvert après la naissance : persistance du canal artériel."
+        "clinical": "Repère du nerf laryngé récurrent gauche, qui fait sa boucle sous l'aorte à son contact. S'il reste ouvert après la naissance : persistance du canal artériel."
       },
       "mesure": {
         "bouts": [[["Left pulmonary artery", "Bifurcation of pulmonary trunk"], "Aortic arch"]],
@@ -701,8 +701,8 @@
       "fiche": {
         "from": ["Proper hepatic artery"],
         "course": "Descend vers le pylore puis suit la petite courbure de l'estomac de droite à gauche, dans le petit omentum, jusqu'à l'artère gastrique gauche.",
-        "supplies": "Pylore et petite courbure de l'estomac",
-        "features": "Forme avec la gastrique gauche l'arcade artérielle de la petite courbure"
+        "supplies": "Estomac : petite courbure, du côté du pylore",
+        "features": "S'unit à la gastrique gauche le long de la petite courbure : une seule arcade"
       },
       "mesure": {
         "bouts": [[["Proper hepatic artery", "Common hepatic artery"], "Left gastric artery"]],
@@ -822,7 +822,7 @@
         }
       ],
       "fiche": {
-        "from": "Peau de la partie basse et latérale de l'abdomen",
+        "from": "Peau du bas de l'abdomen, sur le côté",
         "course": "Descend sous la peau de l'épine iliaque antéro-supérieure vers l'aine, à côté de l'artère du même nom.",
         "into": ["Great saphenous vein"]
       },
