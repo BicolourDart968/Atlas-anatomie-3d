@@ -126,7 +126,7 @@ function thin(L, lite, fin = 1, bend = 1) {
 }
 
 // Closed solid of revolution-like rings around a line: tube (section = circle, q = [r]) or fuseau (section = ellipse, q = [half-width,
-// half-thickness], the direction of the width given at some of the points and interpolated between them). The ends are rounded, 2 mm deep
+// half-thickness], the direction of the width given at some of the points and interpolated between them, then its curvature). The ends are rounded, 2 mm deep
 // at most. Fibres run from ring to ring; a round section is flagged by a negative amplitude (see fibRd in app.js).
 function rings(f, lite) {
   let P = f.tube || f.fuseau,
@@ -146,14 +146,20 @@ function rings(f, lite) {
         s = dot(u, v) < 0 ? -t : t;
       return [0, 1, 2].map((c) => u[c] * (1 - t) + v[c] * s);
     },
+    // Curvature of the section across its width (1/mm), towards cross(line, width): a flat nerve hugs the artery it lies on.
+    bendAt = (k) => {
+      let a = Math.floor(k),
+        c = (i) => P[Math.min(P.length - 1, i)][8] || 0;
+      return c(a) + (c(a + 1) - c(a)) * (k - a);
+    },
     F = K.map((i) => {
       let t = unit(sub(L[Math.min(L.length - 1, i + 1)].p, L[Math.max(0, i - 1)].p));
-      let w = across(has.length ? widthAt(L[i].k) : N || (Math.abs(t[0]) < 0.8 ? [1, 0, 0] : [0, 0, 1]), t);
+      let raw = across(has.length ? widthAt(L[i].k) : N || (Math.abs(t[0]) < 0.8 ? [1, 0, 0] : [0, 0, 1]), t);
       // A width has no sense of direction: keep the one of the previous ring, or the surface would twist by half a turn.
-      N = N && dot(w, N) < 0 ? along([0, 0, 0], w, -1) : w;
+      N = N && dot(raw, N) < 0 ? along([0, 0, 0], raw, -1) : raw;
       let l = L[i].q[0],
         e = L[i].q[1] ?? l;
-      return { p: L[i].p, t, w: N, h: cross(t, N), l, e, f: L[i].s / L[L.length - 1].s };
+      return { p: L[i].p, t, w: N, h: cross(t, N), l, e, b: along([0, 0, 0], cross(t, raw), bendAt(L[i].k)), f: L[i].s / L[L.length - 1].s };
     }),
     big = Math.max(...F.map((r) => r.l)),
     nu = Math.round(f.rond ? (lite ? 5 + 2 * Math.sqrt(big) : 7 + 5 * Math.sqrt(big)) : lite ? 4 + 2 * Math.sqrt(big) : 5 + 3 * Math.sqrt(big)),
@@ -177,7 +183,7 @@ function rings(f, lite) {
       let a = (i / nu) * 2 * Math.PI,
         c = Math.cos(a),
         s = Math.sin(a);
-      put(along(along(r.p, r.w, r.l * c), r.h, r.e * s), c, s, r.f);
+      put(along(along(along(r.p, r.w, r.l * c), r.h, r.e * s), r.b, (r.l * c) ** 2), c, s, r.f);
     }
   let n = F.length,
     tip = n * nu;

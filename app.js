@@ -2552,12 +2552,12 @@ function tubesAll() {
     st.tube = true;
     let formes = P9[id].map((t) =>
         t.axe
-          ? // A flat nerve: the radius r becomes half-width r * k and half-thickness r / k, the width lying along w.
+          ? // A flat nerve: the radius r becomes half-width r * k and half-thickness r / k, the width lying along w, curved by creux.
             {
               fuseau: Array.from({ length: t.axe.length / 4 }, (_, i) => {
                 let [x, y, z, r] = t.axe.slice(i * 4, i * 4 + 4),
                   [k, ...w] = t.plat.slice(i * 4, i * 4 + 4);
-                return [x, y, z, r * k, r / k, ...w];
+                return [x, y, z, r * k, r / k, ...w, t.creux?.[i] || 0];
               }),
               rond: 1,
             }
