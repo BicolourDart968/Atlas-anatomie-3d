@@ -2101,6 +2101,29 @@ canvas.addEventListener("webglcontextrestored", () => {
   coupeJob = null; // its first slices are lost
   requestRender(); // nothing else asks for an image
 });
+// Not given back within a few seconds while the page is in view: say so, and offer to reload where the student was.
+var viewLost = 0;
+function viewLostCheck() {
+  if (!viewLost) return;
+  if (document.hidden) return void (viewLost = setTimeout(viewLostCheck, 2000));
+  atlasFatal(
+    "L'affichage 3D s'est arrêté. Rechargez pour le retrouver, avec les mêmes couches et la même vue.",
+    () => {
+      if (!examState.on) resumeKeep();
+      location.reload();
+    },
+    true,
+  );
+}
+canvas.addEventListener("webglcontextlost", () => {
+  clearTimeout(viewLost);
+  viewLost = setTimeout(viewLostCheck, 4000);
+});
+canvas.addEventListener("webglcontextrestored", () => {
+  clearTimeout(viewLost);
+  viewLost = 0;
+  $("#fatal").hidden = true;
+});
 function farCopy(c, level) {
   let { geo, verts } = c.views[level],
     from = c.geo.attributes,
@@ -9916,9 +9939,12 @@ async function main() {
     fibDraw();
     if (resume) return void (await resumeLayers(resume));
     toast("Touchez une structure pour voir son nom.", 3500);
-  } catch {}
+  } catch {
+    toast("");
+    atlasFatal("Le squelette n'a pas pu être chargé. Vérifiez la connexion, puis rechargez la page.");
+  }
 }
 main().catch((i) => {
   console.error(i);
-  toast("Les donn\xE9es de l'atlas n'ont pas pu \xEAtre charg\xE9es. Rechargez la page.", 6e4);
+  atlasFatal("Les données de l'atlas n'ont pas pu être chargées. Vérifiez la connexion, puis rechargez la page.");
 });

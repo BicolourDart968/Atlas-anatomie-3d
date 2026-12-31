@@ -26,6 +26,25 @@ window.atlasQuality = (function () {
 ["moteur.wasm", "data/index.json", "data/ajouts.json", "data/facts.json", "data/cours.json", "data/attach.json"].forEach(function (f) { early("preload", f); });
 if (window.atlasQuality === "detaille" || /[?&]draco(&|$)/.test(location.search)) early("preload", "draco/draco_decoder.js");
 early("preload", /[?&]draco(&|$)/.test(location.search) && window.atlasQuality === "fluide" ? "lite/skeletal.json" : window.atlasQuality === "fluide" ? "data/modeles/skeletal.bin" : "models/skeletal.json", "low");
+/* ---- What stops the atlas is said, and stays on screen with a button: a file that does not arrive (this handler also sees the ones app.js
+   imports), data missing, 3D view lost. later: the message can be put away. */
+window.atlasFatal = function (text, reload, later) {
+  if (document.readyState === "loading") return document.addEventListener("DOMContentLoaded", function () { window.atlasFatal(text, reload, later); });
+  var box = document.getElementById("fatal"), panel = document.createElement("div"), p = document.createElement("p");
+  function button(label, act, main) {
+    var b = document.createElement("button");
+    b.className = main ? "btn primary" : "btn"; b.textContent = label; b.onclick = act;
+    panel.appendChild(b);
+  }
+  p.textContent = text; panel.appendChild(p);
+  button("Recharger", reload || function () { location.reload(); }, true);
+  if (later) button("Plus tard", function () { box.hidden = true; });
+  box.textContent = ""; box.appendChild(panel); box.hidden = false;
+};
+addEventListener("error", function (e) {
+  var src = e.target && e.target.tagName === "SCRIPT" && e.target.src || "";
+  if (/\/(app|ui)\.js/.test(src)) window.atlasFatal("L'atlas n'a pas pu démarrer : un fichier n'est pas arrivé. Vérifiez la connexion, puis rechargez la page.");
+}, true);
 function early(rel, href, priority) {
   var l = document.createElement("link");
   l.rel = rel;
@@ -219,6 +238,8 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 #newVersion[hidden] { display: none; }
 #fatal { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; z-index: 100;
   background: var(--bg); font-size: 16px; }
+#fatal > div { max-width: 440px; }
+#fatal .btn { margin: 14px 5px 0; }
 
 /* Barre d'outils de la vue : icône et nom. #tools (dissection, cerveau) est masqué par app.js pendant quiz et examen ; recentrer et
    les vues restent. À droite sous le pouce sur téléphone, en rang en haut à gauche sur grand écran (la droite reçoit la fiche). */
@@ -1177,7 +1198,7 @@ body.topo3d #topo { top: 36%; }
   <p>Outil de révision, pas un avis médical.</p>
 </section>
 
-<div id="fatal" hidden></div>
+<div id="fatal" role="alert" hidden></div>
 
 <script type="module" src="app.js"></script>
 <script type="module" src="ui.js"></script>
