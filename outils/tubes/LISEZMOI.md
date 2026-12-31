@@ -43,7 +43,7 @@ Ne sont pas refaits : ganglions autres que sympathiques, racines et noyaux.
 - tibial, y 526 à 95 : contre la veine poplitée, sous l'arcade du soléaire, puis sur le tibial postérieur, croisant l'artère en arrière ;
 - fémoral, y 936 à 798 : sur le psoas et l'iliaque, près de l'artère ; ses branches suivent.
 
-Un nerf couché s'écrit `{"axe": [x, y, z, r…], "plat": [k, wx, wy, wz…]}` au lieu de `[x, y, z, r…]` : demi-largeur `r × k` le long de `w`, demi-épaisseur `r / k`, donc la même aire qu'un tube rond de rayon `r`. `tubesAll` (`app.js`) les ouvre ; l'audit compare leur calibre au nerf rond de même section (`aplati`, `outils/nerfs/geo.py`). Les muscles d'abord : si le soléaire ou le carré fémoral change, relancer `coucher.py`.
+Un nerf couché s'écrit `{"axe": [x, y, z, r…], "plat": [k, wx, wy, wz…]}` au lieu de `[x, y, z, r…]` : demi-largeur `r × k` le long de `w`, demi-épaisseur `r / k`, donc la même aire qu'un tube rond de rayon `r`. `creux` (facultatif, un nombre par point) courbe ce ruban dans sa largeur, en 1/mm, vers le produit vectoriel ligne × `w` : le nerf épouse l'artère. `tubesAll` (`app.js`) les ouvre ; l'audit compare leur calibre au nerf rond de même section (`aplati`, `outils/nerfs/geo.py`). Les muscles d'abord : si le soléaire ou le carré fémoral change, relancer `coucher.py`.
 
 ## Plexus brachial
 
@@ -54,9 +54,10 @@ Un nerf couché s'écrit `{"axe": [x, y, z, r…], "plat": [k, wx, wy, wz…]}` 
 - le faisceau médial finit au bas de la 2e côte (y 1378) et donne l'ulnaire et la racine médiale du médian ;
 - la pointe du M est devant l'artère, entre la 2e et la 3e côte (y 1370) ; l'ulnaire reste contre le bord médial de l'artère ;
 - `racines`, `fourches` : racines, troncs, divisions et faisceaux se fondent l'un dans l'autre (côte à côte puis dans l'axe, pendant que l'un s'amincit et que l'autre grossit) ; aucun bout rond ne doit se voir. Contrôler clavicule masquée : `CACHE="skeletal:(Clavicle|Scapula)" node outils/tubes/voir.mjs …`. `--troncs` ne refait que cette partie, sans toucher aux branches ;
-- `CALIBRES` : rayon au plus de chaque nerf ; `PLAT` : aplatissement au contact de l'artère.
+- chaque nerf au contact est un ruban (demi-largeur, demi-épaisseur) courbé comme l'artère. À une fourche, les branches commencent côte à côte dans la largeur du ruban et le tronc s'efface dessous : c'est ce qui évite le ressaut au bout d'un faisceau ;
+- `CALIBRES` : rayon au plus des faisceaux et des nerfs du bras ; `COLLATERALES` : celui des collatérales de tous les plexus et des branches cutanées, nettement plus fines pour que médian, ulnaire et musculo-cutané se lisent d'abord.
 
-Le nerf cutané médial du bras garde son tracé : seul son bout supérieur (au-dessus de y 1379) est ramené au faisceau médial.
+Le nerf cutané médial du bras garde son tracé et son calibre ; seuls ses 5 premiers millimètres s'affinent, dans le faisceau médial.
 
 ## Contrôler
 
