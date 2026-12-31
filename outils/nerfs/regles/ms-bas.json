@@ -1,5 +1,5 @@
 {
-"_":"Branches des nerfs médian, ulnaire et radial à l'avant-bras et à la main, et nerfs cutanés de l'avant-bras. R : Renard ; S : synthèse ; S2 : synthèse corrigée ; A : anatomie classique. Avant-bras en supination, paume en avant ; doigts inclinés de 45° : palmaire = ant+sup, dorsal = post+inf ; pouce : palmaire = med+ant.",
+"_":"Branches des nerfs médian, ulnaire et radial à l'avant-bras et à la main, et nerfs cutanés de l'avant-bras. R : dossier de TP ; S : synthèse ; S2 : synthèse corrigée ; A : anatomie classique. Avant-bras en supination, paume en avant ; doigts inclinés de 45° : palmaire = ant+sup, dorsal = post+inf ; pouce : palmaire = med+ant.",
 "Anterior interosseous nerve of forearm": {
   "origine": [{"a": "Median nerve", "src": "R p.29"}],
   "regles": [

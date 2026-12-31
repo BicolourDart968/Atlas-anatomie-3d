@@ -10,6 +10,7 @@ import { chromium } from "playwright";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, ".."), OUT = path.join(HERE, "captures", "examen");
 const errors = [], check = (ok, what) => ok || errors.push(what);
+if (!fs.existsSync(path.join(ROOT, "data", "stations.json"))) { console.log("Pas de data/stations.json : l'examen chronométré n'est pas proposé, rien à contrôler."); process.exit(0); }
 const bank = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "stations.json"), "utf8"));
 for (const s of bank) {
   check(/^[sit]$/.test(s.z) && s.q && s.a && /^[1-5]*a?$/.test(s.g) && s.g, `station incomplète : ${s.q}`);

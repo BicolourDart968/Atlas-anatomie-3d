@@ -1,5 +1,5 @@
 // Contrôle des rapports anatomiques sur la géométrie chargée dans l'atlas.
-// Source des rapports : dossier de TP d'A. Renard (data/), corrigé par la synthèse du cours quand Renard se trompe (noté « corr. »).
+// Source des rapports : dossier de TP (data/), corrigé par la synthèse du cours quand les deux diffèrent (noté « corr. »).
 // Usage, dans la console de l'atlas en qualité détaillée (#detaille) :
 //   let r = await import('./outils/rapports.js'); await r.couches(); console.table(await r.rapports())      // rapports({cote:'r'}) pour la droite
 // Chaque rapport est mesuré sur la ligne centrale de la structure (un point tous les 4 à 8 mm) : ok = le rapport tient sur la part attendue.

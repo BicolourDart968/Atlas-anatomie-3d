@@ -1,5 +1,5 @@
 {
- "_lisezmoi": "Avant-bras et main. Sources : « fiche » = data/fiches/muscular.json et data/facts.json ; « R » = dossier de TP de Renard, chapitres coude, avant-bras, poignet et main ; « Gray, de mémoire » = anatomie classique, non relue. Avant-bras en supination, paume en avant, doigts un peu fléchis. Directions en nombres : [0.09, 0.32, 0.94] = normale de la paume ; [0.1, 0.5, 0.85] = face palmaire des phalanges ; [0.67, 0.57, 0.47] = côté radial du pouce ; [-0.64, 0.11, 0.76] = face palmaire du pouce, toutes mesurées sur les os.",
+ "_lisezmoi": "Avant-bras et main. Sources : « fiche » = data/fiches/muscular.json et data/facts.json ; « R » = dossier de TP, chapitres coude, avant-bras, poignet et main ; « Gray, de mémoire » = anatomie classique, non relue. Avant-bras en supination, paume en avant, doigts un peu fléchis. Directions en nombres : [0.09, 0.32, 0.94] = normale de la paume ; [0.1, 0.5, 0.85] = face palmaire des phalanges ; [0.67, 0.57, 0.47] = côté radial du pouce ; [-0.64, 0.11, 0.76] = face palmaire du pouce, toutes mesurées sur les os.",
  "Superficial head of pronator teres": {
   "nom": "Chef superficiel du rond pronateur",
   "origine": [

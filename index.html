@@ -49,10 +49,10 @@ if (/[?&]mesure(=|&|$)/.test(location.search)) document.write('<script src="outi
   }, 30);
 })(/[?&]essai=([^&]*)/.exec(location.search));
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
+/* Police servie par l'atlas, sans service extérieur : rien ne l'attend, le texte s'affiche d'abord avec celle de l'appareil. */
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400 700; font-display: swap; src: url(polices/ibm-plex-sans.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400 700; font-style: italic; font-display: swap; src: url(polices/ibm-plex-sans-italique.woff2) format("woff2"); }
 /* Mise en page : une coque d'application où chaque chose a sa place.
    Grand écran : barre du haut (nom, couches, recherche, modes, aide, réglages), panneau « Couches » ancré à gauche, scène 3D,
    et à droite, posés sur la scène, la fiche de la structure, le quiz ou l'examen.
@@ -1069,8 +1069,8 @@ body.topo3d #topo { top: 36%; }
   <section data-pane="exam">
     <div class="phead"><button class="iconb" id="examBack" aria-label="Retour à Réviser" title="Retour"><svg class="ic"><use href="#i-back"/></svg></button><h2>Examen de TP</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
     <div class="form"><div class="seg2" id="exMode" role="group" aria-label="Type d'examen"><button data-m="0" aria-pressed="true">Entraînement</button><button data-m="1" aria-pressed="false">Examen</button></div></div>
-    <p data-ex="0">Des épingles numérotées, sur les structures du dossier de TP. Écrivez leur nom, sans limite de temps ; la correction vient à la fin.</p>
-    <p data-ex="1" hidden>10 stations de 2 minutes, sans retour en arrière. Nom de la structure : 0,5 point. Question (action, trajet, innervation…) : 0,5 point. Deux stations n'ont qu'une question, sur 1 point. Questions posées aux dissections de 2025-2026 ; réponses rédigées par IA.</p>
+    <p data-ex="0">Des épingles numérotées, sur les structures à connaître. Écrivez leur nom, sans limite de temps ; la correction vient à la fin.</p>
+    <p data-ex="1" hidden>10 stations de 2 minutes, sans retour en arrière. Nom de la structure : 0,5 point. Question (action, trajet, innervation…) : 0,5 point. Deux stations n'ont qu'une question, sur 1 point. Réponses rédigées par IA.</p>
     <div class="form" data-ex="0">
       <label for="exRegion">Région</label><select id="exRegion"></select>
       <label for="exView">Vue</label><select id="exView"></select>
@@ -1167,7 +1167,13 @@ body.topo3d #topo { top: 36%; }
     <small>Sur iPhone, ajoutez d'abord l'atlas à l'écran d'accueil, puis téléchargez depuis l'icône.</small>
   </div>
   <h3>Crédits et licences</h3>
-  <p>Modèles 3D : « BodyParts3D, © The Database Center for Life Science », licence CC BY-SA 2.1 Japon, modifiés par Z-Anatomy (CC BY-SA 4.0). Ventricules et noyaux profonds du cerveau : Allen Human Reference Atlas – 3D, 2020 (Ding et coll., Allen Institute for Brain Science) et atlas de l'hypothalamus de Neudorfer et coll., 2020 (doi 10.5281/zenodo.3942115), CC BY 4.0, recalés et lissés. Noyau rouge et substance noire : atlas CIT168 (Pauli et coll., 2018), CC BY 4.0. Trajet des faisceaux de la substance blanche : atlas HCP1065 (Yeh, 2022), CC BY-SA 4.0. Arbre de vie du cervelet et noyau denté : IRM à 7 T d’Edlow et coll., 2019 (OpenNeuro ds002179), CC0. Textes descriptifs : Wikipédia en anglais (CC BY-SA). Les fiches en français sont rédigées par IA d'après ces articles (adaptation, CC BY-SA) et le cours ; elles sont à vérifier en cas de doute.</p>
+  <p><b>Projet personnel et gratuit.</b> Il n'est ni produit, ni validé, ni soutenu par l'UCLouvain ou ses enseignants. Les codes de cours servent seulement à se repérer.</p>
+  <p><b>Modèles 3D.</b> « BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International » (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> ; version d'origine : <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" target="_blank" rel="noopener">CC BY-SA 2.1 Japon</a>), modifiés par <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>), avec ses noms français (traduction : Gauthier Kervyn), dans l'export web de <a href="https://github.com/jaydenpcastro-ship-it/z-anatomy-atlas" target="_blank" rel="noopener">z-anatomy-atlas</a>. Modèles de référence cités par Z-Anatomy : « Brainder » et « White matter », Anderson Winkler (CC BY-SA 3.0) ; « Cranial Nerves and Foramina », University of Dundee, CAHID (CC BY 4.0) ; « Anatomy of the Inner Ear », University of Dundee School of Medicine (CC BY-NC-SA 4.0) ; « Kidney », Lissie Cowley (CC BY-NC 4.0) ; « Kidney », cgmac (CC BY). Modifications ici : maillages allégés, trajets et muscles corrigés, 59 structures ajoutées.</p>
+  <p><b>Cerveau</b> (formes recalées et lissées). © 2019 Allen Institute for Brain Science, Allen Human Reference Atlas – 3D, 2020 (Ding et coll., RRID:SCR_017764, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) ; Neudorfer et coll., 2020 (doi 10.5281/zenodo.3942115, CC BY 4.0) ; CIT168, Pauli et coll., 2018 (doi 10.1038/sdata.2018.63, CC BY 4.0) ; HCP1065, Yeh, 2022 (doi 10.1038/s41467-022-32595-4, CC BY-SA 4.0) ; Edlow et coll., 2019 (OpenNeuro ds002179, CC0). Pour HCP1065, Neudorfer et CIT168 : <span lang="en">Data were provided in part by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University.</span></p>
+  <p><b>Textes.</b> Descriptions : Wikipédia en anglais, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Fiches en français : rédigées par IA, d'après ces articles (adaptation) et le cours, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> ; à vérifier en cas de doute. Origines, terminaisons, innervations et relations : z-anatomy-atlas, traduites et corrigées.</p>
+  <p><b>Logiciels.</b> three.js, © 2010-2024 three.js authors, et three-mesh-bvh, © 2018 Garrett Johnson (MIT) ; Draco, Google (Apache 2.0) ; IBM Plex Sans, © 2017 IBM Corp. (OFL 1.1). Textes complets dans le dossier <a href="https://github.com/BicolourDart968/Atlas-anatomie-3d/tree/main/LICENCES" target="_blank" rel="noopener">LICENCES</a>.</p>
+  <p><b>Ce que la licence couvre.</b> CC BY-SA 4.0 vaut pour les modèles 3D, les descriptions et les fiches en français. Elle ne couvre pas l'oreille interne et les reins (licence en cours de vérification), les textes venus de z-anatomy-atlas, ni les questions, QCM et cas cliniques.</p>
+  <p><b>Vos données.</b> Votre progression reste sur votre appareil ; vous pouvez l'effacer dans « Ma progression ». Le site est hébergé par GitHub, qui reçoit l'adresse IP des visiteurs.</p>
   <p>Outil de révision, pas un avis médical.</p>
 </section>
 

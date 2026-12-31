@@ -1,3 +1,4 @@
+// Les questions (outils/stations/source.mjs) ne sont pas dans le dépôt : sans elles, l'atlas ne propose que l'entraînement.
 // Écrit data/stations.json, les stations de l'examen chronométré, depuis outils/stations/source.mjs (environ 1 minute, carte graphique) :
 //   node outils/stations.mjs            écrit le fichier, puis relancer node outils/versions.mjs
 //   node outils/stations.mjs --voir     en plus, une image par station dans outils/captures/stations

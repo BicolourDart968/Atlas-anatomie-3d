@@ -1,5 +1,5 @@
 {
-"_": "Avant-bras et main. Sources : R p. et S p. = numéro de la page du fichier du cours (Renard, synthèse), A = anatomie classique. `libre` : nerfs dont la position est en cours de reprise ailleurs ; le vaisseau n'est pas dévié pour eux, l'audit compte quand même les contacts.",
+"_": "Avant-bras et main. Sources : R p. et S p. = numéro de la page du fichier du cours (dossier de TP, synthèse), A = anatomie classique. `libre` : nerfs dont la position est en cours de reprise ailleurs ; le vaisseau n'est pas dévié pour eux, l'audit compte quand même les contacts.",
 "(Ulnar recurrent artery)": {
  "origine": [{"a": "Ulnar artery", "pres": {"xyz": [227, 1057, -22]}, "src": "R p.29"}, {"a": "Superior ulnar collateral artery", "src": "R p.28"}],
  "mineur": true,

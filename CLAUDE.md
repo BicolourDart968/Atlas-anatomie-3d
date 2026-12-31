@@ -21,6 +21,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 | `horsligne.js` | Enregistre `sw.js` (https ou localhost), bouton « Garder l'atlas hors ligne », bandeau de nouvelle version (cherchée à l'ouverture et à chaque retour sur la fenêtre, `look`), bouton « Ajouter à l'écran d'accueil » (`install`). `app.js` ne le connaît pas. |
 | `manifest.webmanifest`, `icones/` | Installation comme application ; icônes dessinées par `outils/icones.py`. |
 | `vendor/three.bundle.js` | three.js r170 + OrbitControls, GLTFLoader, DRACOLoader, three-mesh-bvh, minifiés tels que sortis d'esbuild. Ne pas modifier ni remplacer ; `app.js` importe ses classes sous des alias lisibles (`C as Vector3`…). |
+| `polices/`, `LICENCES/` | IBM Plex Sans servie par l'atlas (aucun service extérieur) ; licences des logiciels et de la police. |
 | `draco/` | Décodeur Draco (JS), pour la qualité Détaillée et `outils/modeles.mjs`. |
 | `models/`, `lite/` | Modèles glTF+Draco encodés en base64 dans du JSON, un fichier par couche ou morceau. `models/` = qualité Détaillée, `lite/` = Fluide. **Ne jamais les modifier.** |
 | `data/modeles/<nom>.bin` | Ce que lit la qualité Fluide à la place de `lite/` (et de `models/` pour les couches sans version légère) : la même géométrie au bit près, dans un format décodé en C dans les workers (`mesh` de `moteur.c`, `readModel` de `calculs.js`). Fichiers produits par `node outils/modeles.mjs`. `?draco` dans l'URL relit les glTF, pour comparer (`DRACO=1 node outils/geometrie.mjs`). |
@@ -78,7 +79,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 - Statistiques (`// ---- Study log`, `suivi.js`, clé `atlas-suivi`) : tout nouvel exercice appelle `studyAnswer(matière, juste)` une fois par question ; `reviewRecord` le fait déjà. `progressFill` remplit « Ma progression ». Test : `node outils/suivi.test.mjs`.
 - Maîtrise : `enterMastery({ t, set })`, `leaveMastery` (appelée par `leaveBrain`, donc à l'entrée de tout autre mode), `masteryKeep` (filtre de `isShown`), `progressExport`, `progressImport`, `progressErase`.
 - Cas cliniques (`// ---- Clinical cases`) : `startCases`, `caseNext`, `caseSide` (vue de départ où la cible se voit), `caseTap`, `caseNear` (tolérance au doigt pour les cibles fines), `caseAnswer`, `casesEnd` ; filtre `caseKeep` de `isShown` ; `quizState.mode = "cas"`.
-- QCM d'annales (`// ---- QCM of past exams`) : `startQcm`, `qcmNext`, `qcmCorrect`, `qcmSection`, `qcmEnd` ; `quizState.mode = "qcm"` ; questions dans `data/qcm.json` (cinq propositions vrai ou faux justifiées), à compléter à la main, format en tête de `outils/coupes-qcm.mjs`.
+- QCM (`// ---- QCM of past exams`) : `startQcm`, `qcmNext`, `qcmCorrect`, `qcmSection`, `qcmEnd` ; `quizState.mode = "qcm"` ; questions dans `data/qcm.json` (cinq propositions vrai ou faux justifiées), à compléter à la main, format en tête de `outils/coupes-qcm.mjs`.
 - Coupes à dessiner (`// ---- « Coupes à dessiner »`) : `startTopo`, `leaveTopo` (appelée par `studyEnter`), `topoIn3d`, `topoModel` (le modèle à côté du tableau : classe `topo3d` du `body`, qui rétrécit `#view` ; filtre `caseKeep`), corrigé à côté du dessin (`splitBoard` de `topo.js`, classe `topoSplit`) ; panneau `#topo`, `body[data-mode]` = `quiz`. Meilleurs scores : clé localStorage `atlas-topo` ; les réponses passent par `reviewRecord`.
 - Examen : `examState`, `startExam`, `showPin`, `finishExam`, `quitExam` (plans de coupe `renderer.clippingPlanes`). Une réponse est comparée par `nameMatches` ; les mots de `PRECISIONS` (branche superficielle, long, latéral…) doivent être les bons. Test : `node outils/examen-test.mjs`.
 - Examen chronométré (`// ---- Timed dissection exam`) : `examState.timed`, `startTimed`, `stationShow`, `stationPlace` (écarte les structures `ote`), `finishTimed`, `timedClear` (appelée par `quitExam`) ; `clockRun` sert aussi au chrono de « Nommer ». Questions et réponses dans `outils/stations/source.mjs` ; après un changement, ou si la géométrie change : `node outils/stations.mjs` (`--voir` pour les images) puis `node outils/versions.mjs`. Test : `node outils/examen-chrono-test.mjs`.
@@ -97,7 +98,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 - **Langage compilé permis là où il y gagne** (décision de Maxime, décembre 2026) : une boucle de calcul lourde peut être écrite en C dans `outils/moteur.c` et livrée compilée dans `moteur.wasm`. Conditions : gain mesuré avec `profil.mjs`, géométrie inchangée (`geometrie.mjs --compare`), `moteur.wasm` commité avec sa source (`smoke.mjs` échoue si l'un ne vient pas de l'autre), pas de SIMD (Safari avant 16.4), pas de copie de secours en JavaScript. L'interface, les quiz et ce qui touche au DOM ou à three.js restent en JavaScript.
 - Hors de ce fichier compilé, pas d'étape de build, et pas de dépendance chargée par le site : il est servi tel quel.
 - Ne pas toucher à `models/` ni `lite/`. Un prétraitement se fait à l'exécution (avec cache) ou par un outil de `outils/` qui écrit un JSON léger dans `data/`.
-- Garder l'attribution des licences (BodyParts3D CC BY-SA 2.1 JP, Z-Anatomy CC BY-SA 4.0, Wikipédia CC BY-SA) dans `index.html` et le README.
+- Garder l'attribution des licences (BodyParts3D CC BY 4.0 (d'origine CC BY-SA 2.1 JP), Z-Anatomy CC BY-SA 4.0, Wikipédia CC BY-SA) dans `index.html` et le README.
 - `ui.js` ne remplace pas les handlers d'`app.js`.
 - Interface neutre : la couleur est réservée aux structures (pastilles des couches, sélection, rôles des muscles). Un bouton actif ou principal est clair sur sombre (`--solid`), jamais orange. Une commande qui ne sert que dans un état donné (annuler, réafficher, écarter, coupe) va dans `#ctx` et disparaît hors de cet état.
 - Ne pas ajouter d'appel à `Math.random` dans les quiz existants : leurs questions changeraient avec la graine de `smoke.mjs`.
@@ -123,6 +124,8 @@ node outils/ajouts-test.mjs              # recherche, fiche, isolement, groupe, 
 Les muscles et les nerfs entrent seuls dans les chapitres, par leur groupe ; les artères, veines, conduits et ligaments s'écrivent dans `AJOUTER` de `themes.cjs`. Si `app.js`, `data/index.json` ou `data/trajets.json` déplacent la géométrie d'origine, relancer `node outils/ajouts-mesure.mjs tout`.
 
 ## Ajouter ou corriger une coupe à dessiner
+**Les coupes (`data/topo.json`, `outils/topo/coupes/`, `plans.json`) et les questions de l'examen chronométré (`data/stations.json`, `outils/stations/source.mjs`) ne sont pas dans le dépôt, qui est public : ne pas les y remettre sans l'accord de Maxime.** Le code reste ; `matieres.mjs` remet leur entrée dans le menu dès que leur fichier est présent. Aucun document de cours, photo ou annale dans le dépôt (`*.pdf` est ignoré par git).
+
 Les coupes sont des schémas composés à la main, dans la disposition, les couleurs et les sigles du cours : une coupe du modèle 3D n'a ni les fascias, ni les bourses, ni les branches demandées (essayé, abandonné). Une coupe = un fichier de `outils/topo/coupes/`, un élément par ligne (nom, dessin, rapport en une phrase) ; format en tête de `outils/topo.mjs`. Rien ne s'y dessine sans nom ni rapport. Ne pas mettre les photos du tableau dans le dépôt. `outils/topo/plans.json` : plan de coupe et structures montrés par « Voir en 3D ».
 ```
 node outils/topo.mjs                       # refait data/topo.json ; dit un nom inconnu ou un dessin illisible
@@ -150,10 +153,10 @@ node outils/smoke.mjs --compare avant apres
 
 Il sert le dépôt sur un port libre, ouvre l'atlas en 390×844 (téléphone, Fluide) et 1440×900, sélectionne l'humérus, cherche « biceps », « œil » et « compartiment antérieur du bras », ouvre, isole et réaffiche un groupe, lance les quatre quiz (dont Mouvements), un examen (et sa correction), le mode Cerveau, chaque mouvement à 0, 50 et 100 % et une fiche de muscle, mesure le temps d'image en rotation et en mode Mouvement (`temps-image.json`) et échoue s'il y a une erreur console. `Math.random` est rejoué depuis une graine : les quiz sont identiques d'une passe à l'autre ; les épingles d'examen peuvent changer (three.js consomme aussi `Math.random` pendant le chargement). WebGL est logiciel (SwiftShader) : les temps d'image ne valent que pour comparer deux passes sur la même machine. Une passe complète prend environ 10 minutes (plus avec `--detaille`).
 
-`smoke.mjs` ne lance ni les coupes à dessiner, ni les QCM d'annales, ni les cas cliniques, ni « À revoir », ni « Ma maîtrise », et bloque le service worker. Pour ceux-là :
+`smoke.mjs` ne lance ni les coupes à dessiner, ni les QCM, ni les cas cliniques, ni « À revoir », ni « Ma maîtrise », et bloque le service worker. Pour ceux-là :
 
 ```
-node outils/coupes-qcm.mjs     # coupes frontales commentées et QCM d'annales (20 s, carte graphique)
+node outils/coupes-qcm.mjs     # coupes frontales commentées et QCM (20 s, carte graphique)
 node outils/topo-test.mjs      # coupes à dessiner (30 s, carte graphique)
 node outils/leitner.test.mjs   # règles de la répétition espacée
 node outils/hors-ligne.mjs     # après tout changement de sw.js ou horsligne.js (jusqu'à 4 minutes)

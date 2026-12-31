@@ -1,5 +1,5 @@
 {
-"_source": "R p. = page imprimée du dossier de Renard ; S p. = synthèse ; S2 p. = page imprimée de la synthèse corrigée (page du fichier moins 41, moins 42 à partir de la page 584 du fichier) ; A = anatomie classique",
+"_source": "R p. = page imprimée du dossier de TP ; S p. = synthèse ; S2 p. = page imprimée de la synthèse corrigée (page du fichier moins 41, moins 42 à partir de la page 584 du fichier) ; A = anatomie classique",
 "_ordre": "les nerfs avant leurs troncs : corriger.py n'attache un bout de faisceau à un nerf que si ce nerf n'est pas déjà attaché à lui",
 "Median nerve": {
   "origine": [{"a": "Lateral cord of brachial plexus", "pres": {"xyz": [117.1, 1389.9, -7.4]}, "src": "S p.308 / S2 p.532 (racine latérale)"}, {"a": "Medial cord of brachial plexus", "src": "S p.307-308 / S2 p.532 (racine médiale)"}],
