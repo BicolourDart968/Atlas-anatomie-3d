@@ -6317,8 +6317,8 @@ async function toggleBrain() {
       hid: new Set(structures.filter((s) => s.hidden)),
       nc: undoStack.slice(),
       ti: fadeOthers,
-      t: controls.target.clone(),
-      p: camera.position.clone(),
+      t: (cameraTween ? cameraTween.toT : controls.target).clone(),
+      p: (cameraTween ? cameraTween.toP : camera.position).clone(),
     });
   brainFull = groupMembers(b).filter((s) => s.sys === nv.i);
   brainKeep = new Set(brainFull);
@@ -7450,8 +7450,8 @@ async function enterMotion(opts = {}) {
     hid: new Set(structures.filter((s) => s.hidden)),
     nc: undoStack.slice(),
     fade: fadeOthers,
-    t: controls.target.clone(),
-    p: camera.position.clone(),
+    t: (cameraTween ? cameraTween.toT : controls.target).clone(),
+    p: (cameraTween ? cameraTween.toP : camera.position).clone(),
   };
   let entry = motion.saved; // the mode can be left, and entered again, during each wait below: only the latest entry goes on
   Object.assign(motion, { on: true, ready: false, playing: false, quiz: null, card: null, b: null, mv: null });
