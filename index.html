@@ -454,9 +454,9 @@ button.link { min-height: 30px; }
   font-size: 12.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
 #quizScore, #examCount { color: var(--text); font-weight: 600; }
 /* Hauteur nette nulle : le panneau ne bouge pas quand le chrono apparaît ou disparaît. */
-#quizClock { height: 3px; margin: 2px 0 -5px; border-radius: 2px; background: var(--line); overflow: hidden; }
-#quizClock i { display: block; height: 100%; background: var(--solid); transform-origin: left; }
-#quizClock.late i { background: var(--bad); }
+.clock { height: 3px; margin: 2px 0 -5px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.clock i { display: block; height: 100%; background: var(--solid); transform-origin: left; }
+.clock.late i { background: var(--bad); }
 #quizPrompt { font: 600 20px/1.25 var(--body); margin: 8px 0 12px; text-wrap: balance; }
 #quizPrompt small { display: block; font: 400 13px var(--body); color: var(--text-2); margin-top: 4px; }
 #quizChoices { display: grid; gap: 6px; }
@@ -473,7 +473,14 @@ button.link { min-height: 30px; }
 #exAns { width: 100%; height: 44px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r2); padding: 0 12px;
   font-size: 16px; }
 #exHint { display: block; margin-top: 6px; color: var(--text-2); font-size: 12.5px; }
-#exAns:focus-visible { outline-offset: -1px; }
+#examClock { margin: 0 0 10px; }
+#exMode { grid-column: 1 / -1; }
+#exMode button { flex: 1; }
+#exQ { display: block; margin: 10px 0 6px; font: 600 15px/1.35 var(--body); text-wrap: pretty; }
+#exAns2 { display: block; width: 100%; background: var(--bg); color: inherit; border: 1px solid var(--line); border-radius: var(--r2); padding: 9px 12px;
+  font: 16px/1.35 var(--body); resize: none; }
+#exAns2[hidden], #exQ[hidden] { display: none; }
+:is(#exAns, #exAns2):focus-visible { outline-offset: -1px; }
 #examRes { overflow: auto; overscroll-behavior: contain; min-height: 0; margin: 0 -16px; padding: 0 16px; }
 #examRes .row { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: start; padding: 9px 0;
   border-top: 1px solid var(--line); }
@@ -488,6 +495,16 @@ button.link { min-height: 30px; }
   padding: 4px 10px; font-size: 13px; }
 #examRes .row.ok .verdict { border-color: var(--ok); color: var(--ok); }
 #examRes .en { color: var(--text-3); font-size: 12px; margin: 10px 0 0; }
+#examRes .station { row-gap: 8px; }
+#examRes .station > :is(.ask, .marks) { grid-column: 2 / -1; }
+#examRes .station .ask b { font-weight: 600; font-size: 14px; }
+#examRes .station .ask small { display: block; margin-top: 2px; color: var(--text-3); font-size: 12px; }
+#examRes .due { display: block; margin-top: 4px; font-size: 14px; }
+#examRes .station.bare .num { background: var(--text-2); }
+#examRes .marks { display: flex; gap: 6px; }
+#examRes .marks button { min-width: 52px; min-height: 36px; border: 1px solid var(--line); border-radius: 8px; background: none; color: inherit;
+  font: 600 14px var(--body); font-variant-numeric: tabular-nums; }
+#examRes .marks button[aria-pressed="true"] { background: var(--solid); color: var(--on-solid); border-color: var(--solid); }
 .endBtns { padding-top: 0; }
 
 /* Au doigt, les petits contrôles gardent leur taille mais répondent sur 40 px de haut au moins. */
@@ -893,7 +910,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 
   <div id="quiz" hidden>
     <div id="quizTop"><span id="quizMode"></span><span id="quizScore"></span></div>
-    <div id="quizClock" hidden aria-hidden="true"><i></i></div>
+    <div id="quizClock" class="clock" hidden aria-hidden="true"><i></i></div>
     <p id="quizPrompt"></p>
     <div id="quizChoices"></div>
     <div id="quizBtns">
@@ -922,9 +939,12 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 
   <div id="exam" hidden>
     <div id="examTop"><span id="examTitle"></span><span id="examCount"></span></div>
+    <div id="examClock" class="clock" hidden aria-hidden="true"><i></i></div>
     <div id="examAsk">
       <input id="exAns" type="text" placeholder="Nom de la structure épinglée" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Votre réponse pour l'épingle en cours">
       <small id="exHint" hidden>L'épingle est sur une branche : précisez laquelle.</small>
+      <label id="exQ" for="exAns2" hidden></label>
+      <textarea id="exAns2" rows="2" hidden placeholder="Votre réponse, en quelques mots" autocomplete="off" spellcheck="false"></textarea>
       <div id="examBtns">
         <button class="btn" id="exPrev">Précédente</button>
         <button class="btn" id="exNext">Suivante</button>
@@ -980,12 +1000,20 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   </section>
   <section data-pane="exam">
     <div class="phead"><button class="iconb" id="examBack" aria-label="Retour à Réviser" title="Retour"><svg class="ic"><use href="#i-back"/></svg></button><h2>Examen de TP</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
-    <p>Des épingles numérotées, sur les structures du dossier de TP. Écrivez leur nom ; la correction vient à la fin.</p>
-    <div class="form">
+    <div class="form"><div class="seg2" id="exMode" role="group" aria-label="Type d'examen"><button data-m="0" aria-pressed="true">Entraînement</button><button data-m="1" aria-pressed="false">Examen</button></div></div>
+    <p data-ex="0">Des épingles numérotées, sur les structures du dossier de TP. Écrivez leur nom, sans limite de temps ; la correction vient à la fin.</p>
+    <p data-ex="1" hidden>10 stations de 2 minutes, sans retour en arrière. Nom de la structure : 0,5 point. Question (action, trajet, innervation…) : 0,5 point. Deux stations n'ont qu'une question, sur 1 point. Questions posées aux dissections de 2025-2026 ; réponses rédigées par IA.</p>
+    <div class="form" data-ex="0">
       <label for="exRegion">Région</label><select id="exRegion"></select>
       <label for="exView">Vue</label><select id="exView"></select>
       <label for="exPlan">Plan</label>
       <select id="exPlan"><option value="0">Superficiel</option><option value="1">Profond, muscles superficiels retirés</option></select>
+    </div>
+    <div class="form" data-ex="1" hidden>
+      <label for="exZone">Région</label>
+      <select id="exZone"><option value="">Tout le corps</option><option value="s">Membre supérieur</option><option value="i">Membre inférieur</option><option value="t">Tronc et cou</option></select>
+    </div>
+    <div class="form">
       <button class="btn primary" id="exStart">Commencer l'examen</button>
     </div>
   </section>

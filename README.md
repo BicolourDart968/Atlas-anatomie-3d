@@ -22,7 +22,7 @@ Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : 4 131 struct
 - QCM d'annales : 23 questions vrai ou faux sur le système nerveux central, chaque proposition justifiée ; reformulées d'après des annales de Nice (année et numéro cités) ou rédigées par IA d'après le cours.
 - Hors ligne : l'atlas s'installe comme une application. Ce qui a déjà été ouvert reste disponible sans réseau ; Réglages > « Garder l'atlas hors ligne » télécharge tout (environ 33 Mo en Fluide). Sur iPhone, l'ajouter d'abord à l'écran d'accueil.
 - Icône sur l'écran d'accueil : Réglages > « Ajouter à l'écran d'accueil ».
-- Examen de dissection : épingles numérotées dans les régions des TP (abords postérieur et antérieur des membres pelvien et thoracique), placées sur les structures du dossier de TP, en plan superficiel ou profond.
+- Examen de TP, deux versions. « Examen » : 10 stations de 2 minutes, sans retour en arrière ; nom de la structure (0,5 point, corrigé automatiquement) et question d'action, de trajet ou d'innervation (0,5 point, à juger face à la réponse attendue). Ses 176 questions viennent des dissections de 2025-2026 ; les réponses sont rédigées par IA. « Entraînement », sans limite de temps : épingles numérotées dans les régions des TP (abords postérieur et antérieur des membres pelvien et thoracique), placées sur les structures du dossier de TP, en plan superficiel ou profond.
 - Vocabulaire du cours reconnu (« nerf honteux », « malléole tibiale », « EIAS »…). `COUVERTURE.md` liste ce que le cours contient et ce qui manque en 3D.
 - Deux qualités : « Fluide » (modèles allégés, par défaut sur téléphone) et « Détaillée ».
 
