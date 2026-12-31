@@ -106,7 +106,7 @@ async function run([name, viewport]) {
   const others = (await page.evaluate(() => [...atlas.quiz.th])).filter((n) => !names[n] || cours.regions[names[n][0]] !== "s");
   check(!others.length, `${name} : hors du membre supérieur : ${others.map((n) => names[n]?.[0] || n)}`);
   await page.click("#modeQuit");
-  check(!(await page.isVisible("#quizMenu")), `${name} : un rapport s'ouvre sans réponse`);
+  check(!(await page.isVisible("#rpBody")) && (await page.isVisible("#coTiles")), `${name} : quitter sans réponse ne ramène pas à la matière`);
 
   // Séance guidée, dans la matière seulement.
   await page.click("#btnQuiz");

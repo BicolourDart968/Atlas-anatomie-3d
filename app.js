@@ -5290,6 +5290,7 @@ function askQuestion(i, t) {
     );
     return;
   }
+  $("#qSkip").hidden = false;
   let s = t[Math.floor(Math.random() * t.length)];
   fadeOthers = true;
   setHighlight(s);
@@ -5319,6 +5320,7 @@ function askQuestion(i, t) {
     // Time to look at the structure and at its name; a button goes on sooner.
     let on = createEl("button", "btn primary", "Suivante");
     on.onclick = nextQuestion;
+    $("#qSkip").hidden = true;
     n.append(on);
   }
   clockStart(() => {

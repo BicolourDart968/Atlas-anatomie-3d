@@ -358,12 +358,12 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 .opt b { display: block; font-weight: 600; }
 .opt small { display: block; color: var(--text-2); font-size: 13px; line-height: 1.35; }
 /* La révision du jour passe avant tout le reste quand il y en a une ; sinon elle s'efface. */
-#qReview, #qMastery, #coReview, #coFree, #btnHelp { width: calc(100% - 32px); margin: 0 16px; border-radius: var(--r2); background: var(--raised); }
+#qReview, #qMastery, #qExam, #coReview, #coFree, #btnHelp { width: calc(100% - 32px); margin: 0 16px; border-radius: var(--r2); background: var(--raised); }
 :is(#qReview, #coReview):not(:disabled) { background: var(--solid); color: var(--on-solid); }
 :is(#qReview, #coReview):not(:disabled) :is(small, .ic) { color: #4c565f; }
 :is(#qReview, #coReview):disabled { background: none; border: 1px solid var(--line); }
 :is(#qReview, #coReview):disabled b { color: var(--text-2); }
-#qMastery { margin: 8px 16px 0; }
+#qMastery, #qExam { margin: 8px 16px 0; }
 #coFree { margin-bottom: 16px; }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 16px; }
 .tiles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -667,7 +667,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 #quiz.cas #quizBtns { position: sticky; bottom: -14px; background: var(--surface); margin: 2px 0 -14px; padding: 5px 0 9px; }
 /* QCM d'annales : une proposition par ligne, deux boutons ; à la correction, un filet vert ou rouge. */
 #quiz.cas .qcmp { padding: 6px 0; border-bottom: 1px solid var(--line); }
-@media (max-width: 899px) and (orientation: portrait) { #quiz.qcm { max-height: 88%; } } /* rien à voir en 3D : la place va aux questions */
+@media (max-width: 899px) and (orientation: portrait) { #quiz.cas.qcm { max-height: 88%; } } /* rien à voir en 3D : la place va aux questions */
 #quiz.cas .qcmp.ok, #quiz.cas .qcmp.bad { padding-left: 9px; border-left: 3px solid var(--ok); margin-bottom: 5px; }
 #quiz.cas .qcmp.bad { border-left-color: var(--bad); }
 .qcmvf { display: flex; gap: 6px; margin-top: 4px; }
@@ -752,7 +752,7 @@ body.topo3d #topo { top: 36%; }
 /* Téléphone couché : la scène est basse, les feuilles se rangent à droite et le modèle reste entier à gauche (SIDE_PANEL et
    updateViewOffset dans app.js le recentrent, même condition). */
 @media (max-width: 899px) and (max-height: 480px) and (orientation: landscape) {
-  #sheet, #quiz, #exam, #motion, #mastery { left: auto; right: 0; top: 0; bottom: 0; width: min(46%, 372px); max-height: none;
+  #sheet, #quiz, #quiz.cas, #exam, #motion, #mastery { left: auto; right: 0; top: 0; bottom: 0; width: min(46%, 372px); max-height: none;
     border-top: 0; border-left: 1px solid var(--line); border-radius: 0; }
   #sheet.mini { top: auto; border-top: 1px solid var(--line); border-radius: 16px 0 0 0; }
   #toolbar { right: auto; left: 8px; }
