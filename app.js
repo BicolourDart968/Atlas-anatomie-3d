@@ -3893,9 +3893,10 @@ async function selectStructure(i, t = {}) {
     toast(`Chargement : ${e.fr}\u2026`, 6e4);
     try {
       await setLayer(e, true, true);
-    } finally {
-      toast("");
+    } catch {
+      return; // loadLayer has said it, and its message must stay
     }
+    toast("");
   }
   if (i.hidden) {
     i.hidden = false;
