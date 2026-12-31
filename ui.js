@@ -92,6 +92,7 @@ function modes() {
   $("#modeQuit").addEventListener("click", () => {
     const plain = !quiz.hidden && !quiz.classList.contains("cas") && !/^À revoir/.test($("#quizMode").textContent);
     $("#mExplore").click(), plain && $("#tReset").click();
+    if (!exam.hidden) return; // the student stayed in the exam
     // app.js shows the result of the session, if there was one.
     document.dispatchEvent(new Event("atlas-quitte"));
   });
