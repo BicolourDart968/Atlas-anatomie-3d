@@ -4062,7 +4062,8 @@ function rlfPick(o, p, tol, nf) {
 // à un échantillon de ses sommets, repère monde). Courbe : le point au 1/6 s'il est aussi sur l'os, sinon son
 // point le plus proche. À une articulation (base d'une phalange contre la trochlée de la précédente), parmi les
 // points à 3 mm près, le premier qui est plus près de cet os que des autres os portant ce relief. Renvoie le
-// point (monde) et le relief.
+// point (monde), ramené sur la surface de l'os (une sphère posée au milieu d'une tête ou d'un trou n'y est pas), la
+// normale de l'os à cet endroit et le relief.
 // Échantillon (~1500) des sommets d'une structure, repère monde, et distance d'un point à cet échantillon.
 function rlfE(s) {
   let m = s.meshes[0],
@@ -4106,7 +4107,13 @@ function rlfVol(o, nom, st, sx, mp) {
     D = rlfD,
     V = E(st),
     W = (p) => [p[0] * sx, p[1], p[2]],
-    K = [];
+    K = [],
+    set = (c) => {
+      let g = st.meshes[0].geometry;
+      if (!g.boundsTree) computeBoundsTree.call(g);
+      if (c) c.p = g.boundsTree.closestPointToPoint(new Vector3().fromArray(c.p)).point.toArray();
+      return c;
+    };
   for (let r of Object.values(o.reliefs)) {
     if (r.nom !== nom) continue;
     for (let e of r.el) {
@@ -4115,7 +4122,8 @@ function rlfVol(o, nom, st, sx, mp) {
           s = Math.max(1, Math.floor(n / 24)),
           L = [];
         for (let j = 0; j < n; j += s) L.push(W(e.ech.slice(j * 3, j * 3 + 3)));
-        let f = W(e.ech.slice(Math.floor(n / 6) * 3, Math.floor(n / 6) * 3 + 3)),
+        let k = Math.floor(n / 6),
+          f = W(e.ech.slice(k * 3, k * 3 + 3)),
           ds = L.map((p) => D(p, V)),
           i = ds.indexOf(Math.min(...ds)),
           d6 = D(f, V);
@@ -4124,20 +4132,23 @@ function rlfVol(o, nom, st, sx, mp) {
             ? {
                 d: d6,
                 p: f,
+                n: e.en && W(e.en.slice(k * 3, k * 3 + 3)),
                 r,
               }
             : {
                 d: ds[i],
                 p: L[i],
+                n: e.en && W(e.en.slice(i * s * 3, i * s * 3 + 3)),
                 r,
               },
         );
       } else
-        for (let q of e.spheres) {
+        for (let [i, q] of e.spheres.entries()) {
           let p = W(q);
           K.push({
             d: D(p, V),
             p,
+            n: e.normales && W(e.normales[i]),
             r,
           });
         }
@@ -4149,20 +4160,33 @@ function rlfVol(o, nom, st, sx, mp) {
     let O = structures
       .filter((s) => s !== st && s.meshes.length && mp.get(s.id) && Object.values(mp.get(s.id).reliefs).some((r) => r.nom === nom))
       .map(E);
-    return A.find((c) => O.every((V) => c.d <= D(c.p, V))) || K[0];
+    return set(A.find((c) => O.every((V) => c.d <= D(c.p, V))) || K[0]);
   }
-  return K[0];
+  return set(K[0]);
 }
 var rlfCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-function rlfShow(nom, p, go) {
+// n : normale de l'os au point. Un relief qui tourne le dos à la vue la fait tourner jusqu'à lui faire face.
+function rlfShow(nom, p, go, n) {
   markedLandmark = {
     p,
   };
   landmarkMarker.visible = true;
   $("#mark").textContent = rlfCap(nom);
   $("#mark").hidden = false;
-  if (go) flyTo(new Vector3().fromArray(p), 0.05);
+  if (go) flyTo(new Vector3().fromArray(p), 0.05, n && rlfFace(n));
   requestRender();
+}
+function rlfFace(n) {
+  let v = camera.position.clone().sub(controls.target).normalize(),
+    d = new Vector3().fromArray(n).normalize();
+  if (d.dot(v) > 0.35) return null;
+  // Never straight from above or below, where the view has no upright.
+  if (Math.hypot(d.x, d.z) < 0.4) {
+    v.y = 0;
+    if (v.length() < 0.01) v.set(0, 0, 1);
+    d.add(v.normalize().multiplyScalar(0.5));
+  }
+  return d.normalize();
 }
 async function rlfOs(st, hit, tch) {
   let m = await rlfLoad(),
@@ -4196,7 +4220,7 @@ async function rlfOs(st, hit, tch) {
     b.onclick = () => {
       let f = rlfVol(o, r.nom, st, sx, m),
         q = f.r;
-      rlfShow(q.parent && o.reliefs[q.parent] ? o.reliefs[q.parent].nom + " — " + q.nom : q.nom, f.p, true);
+      rlfShow(q.parent && o.reliefs[q.parent] ? o.reliefs[q.parent].nom + " — " + q.nom : q.nom, f.p, true, f.n);
     };
     d.append(b);
   }
