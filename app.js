@@ -3851,6 +3851,7 @@ function showAllStructures() {
   updateHiddenChip();
 }
 function deselect() {
+  placeUnfade();
   markedLandmark = null;
   landmarkMarker.visible = false;
   $("#mark").hidden = true;
@@ -4526,6 +4527,12 @@ function groupCrumbs(path) {
 async function selectGroup(g, opts = {}) {
   let members = groupMembers(g);
   if (!members.length) return;
+  await openTogether(members, { g });
+  fillGroupSheet(g);
+  if (opts.focus) frameGroup(members);
+}
+// Several structures chosen together: their layers opened, all of them lit. what goes into selectedGroup.
+async function openTogether(members, what) {
   if (brainKeep && !members.every((s) => brainKeep.has(s) || studyAdd(s))) leaveBrain();
   let sys = new Set(members.map((s) => s.sys)),
     need = [...sys].map((k) => layers[k]).filter((l) => !l.on || l.state !== "on");
@@ -4540,9 +4547,77 @@ async function selectGroup(g, opts = {}) {
   markedLandmark = null;
   landmarkMarker.visible = false;
   $("#mark").hidden = true;
-  setHighlight(null, { g, members: new Set(members), sys });
-  fillGroupSheet(g);
-  if (opts.focus) frameGroup(members);
+  setHighlight(null, { ...what, members: new Set(members), sys });
+}
+// ---- Places of data/recherche.json (carpal tunnel, arteries of the leg…): a text and the structures found there, on the left side. What is
+// not of the place is faded, else it would hide it; placeFaded: until the sheet is closed or something else is searched.
+var placeFaded = false;
+function placeUnfade() {
+  if (!placeFaded) return;
+  placeFaded = false;
+  if (!fadeOthers) return;
+  fadeOthers = false;
+  $("#aFade").setAttribute("aria-pressed", false);
+  markAllChunksDirty();
+  updateHiddenChip();
+}
+async function selectPlace(p) {
+  await openTogether(p.sts, { g: null, place: p });
+  toast("");
+  placeFaded ||= !fadeOthers;
+  fadeOthers = true;
+  markAllChunksDirty();
+  requestRender();
+  $("#sheet").hidden = false;
+  $("#sName").textContent = p.fr;
+  $("#sSub").textContent = "";
+  sheetActions(true);
+  let o = $("#sheetBody");
+  o.textContent = "";
+  o.append(createEl("span", "chip", "R\xE9gion"));
+  if (p.note) o.append(createEl("p", "", p.note));
+  o.append(createEl("h3", "", `${p.note ? "Structures \xE0 voir" : "Structures principales"} (${p.sts.length})`));
+  memberList(o, p.sts);
+  placeFrame(p);
+}
+function placeFrame(p) {
+  let all = unionBoxes(p.sts),
+    box = p.frame && unionBoxes(p.frame);
+  // A region: what its structures take up inside its box (the vessels go on beyond).
+  if (p.box) box = new Box3(new Vector3(p.box[0], p.box[2], p.box[4]), new Vector3(p.box[1], p.box[3], p.box[5])).intersect(all);
+  if (box.isEmpty()) box = all;
+  let ball = box.getBoundingSphere(new Sphere());
+  if (!p.relief) return flyTo(ball.center, Math.max(ball.radius, 0.03) * 1.2, new Vector3().fromArray(p.vue).normalize());
+  // A hole of a bone: the point of its relief.
+  let st = p.frame[0],
+    now = selectedGroup;
+  rlfLoad().then((m) => {
+    let o = m.get(st.id),
+      f = o && rlfVol(o, p.relief[1], st, st.side === 2 ? -1 : 1, m);
+    if (selectedGroup !== now) return;
+    if (f) rlfShow(p.fr, f.p, true, f.n);
+    else frameStructures(st);
+  });
+}
+// The structures of these English names, left side or median, without the muscle attachments; a muscle modelled by its heads gives them.
+function namedStructures(list) {
+  let out = [];
+  for (let en of list) {
+    let some = structures.filter((s) => s.side !== 2 && names[s.n][0] === en && layers[s.sys].key !== "insertions");
+    if (!some.length) {
+      let g = atlasIndex.groups.findIndex(([n]) => names[n][0] === en);
+      if (g >= 0) some = groupMembers(g).filter((s) => s.side !== 2 && layers[s.sys].key !== "insertions");
+    }
+    if (!some.length) {
+      let end = " of " + en.toLowerCase().replace(/ muscle$/, "");
+      some = structures.filter((s) => {
+        let n = names[s.n][0].toLowerCase().replace(/ muscle$/, "");
+        return s.side !== 2 && layers[s.sys].key === "muscular" && n.endsWith(end) && /^(.* )?(head|part) of /.test(n);
+      });
+    }
+    out.push(...some);
+  }
+  return [...new Set(out)];
 }
 // Seen from the side, a left+right group spans the whole chest: frame only the side facing the camera.
 function frameGroup(members) {
@@ -4589,6 +4664,9 @@ function fillGroupSheet(g) {
     if (d && selectedGroup && selectedGroup.g === g) appendDescription(desc, d);
   });
   o.append(createEl("h3", "", `Structures incluses (${members.length})`));
+  memberList(o, members);
+}
+function memberList(o, members) {
   let list = createEl("div", "glist"),
     rows = members
       .map((st) => {
@@ -4981,7 +5059,8 @@ function buildLayerList() {
 var searchSystem = -1;
 // Last results opened, on this device: "kind|English name" (indices move from one version of the data to the next).
 const RECENT_KEY = "atlas-recherches",
-  recentId = (a) => (a.g != null ? "g" : a.lm ? "l" : layers[a.sys].key) + "|" + names[a.n][0];
+  recentId = (a) => (a.place ? "p|" + a.place.fr : recentName(a)),
+  recentName = (a) => (a.g != null ? "g" : a.lm ? "l" : layers[a.sys].key) + "|" + names[a.n][0];
 function recentList() {
   try {
     let r = JSON.parse(localStorage.getItem(RECENT_KEY));
@@ -4996,24 +5075,59 @@ function recentAdd(a) {
     localStorage.setItem(RECENT_KEY, JSON.stringify([id, ...recentList().filter((x) => x !== id)].slice(0, 5)));
   } catch {}
 }
-// One result: a group, a landmark or a structure.
+// What finds the results (recherche.js) and its words (data/recherche.json), read when the search field is first used.
+var searchFind = null,
+  searchAsked = null;
+function searchLoad() {
+  let words = () => fetch("data/recherche.json").then((r) => (r.ok ? r.json() : Promise.reject()));
+  return (searchAsked ||= Promise.all([import("./recherche.js"), words()])
+    .then(([{ searchTool, regionPlaces }, data]) => {
+      let places = data.lieux.map((l) => {
+        let frame = namedStructures(l.relief ? [l.relief[0]] : l.cadre || []);
+        return { ...l, frame, sts: [...new Set([...namedStructures(l.n), ...frame])] };
+      });
+      if (course) places.push(...regionPlaces(data, course.exam, namedStructures, (s) => layers[s.sys].key));
+      for (let place of places) {
+        let { fr, sts } = place;
+        searchEntries.push({ place, sts, count: sts.length, sysSet: new Set(sts.map((s) => s.sys)), f: fold(fr), k: fold(fr) });
+      }
+      searchFind = searchTool(
+        searchEntries.map((a) => {
+          let p = a.place,
+            kind = p ? "place" : a.g != null ? "group" : a.lm ? "landmark" : layers[a.sys].key === "insertions" ? "insertion" : "part";
+          // « Canal ulnaire (loge de Guyon) » answers to both its names.
+          let all = p ? [p.fr, ...p.fr.split(/ \(|\)/), ...(p.aussi || [])] : names[a.n];
+          return { a, kind, names: all, fr: p ? p.fr : displayName(a.n), more: a.pk, count: a.count };
+        }),
+        data,
+      );
+    })
+    .catch(() => {
+      searchAsked = null;
+    }));
+}
+// One result: a place, a group, a landmark or a structure.
 function searchRow(a) {
-  let [c, l, u] = names[a.n],
+  let [c, l, u] = a.place ? ["", a.place.fr, a.place.note ? "" : "structures principales"] : names[a.n],
     h = createEl("button", "res"),
     f = createEl("span", "", l || c),
-    grp = a.g != null;
+    grp = a.g != null,
+    kind = a.place
+      ? "r\xE9gion"
+      : grp
+        ? `groupe \xB7 ${a.count} structure${a.count > 1 ? "s" : ""}`
+        : (a.lm ? "rep\xE8re \xB7 " : "") + layers[a.sys].fr;
   f.append(createEl("small", "", u || (l ? c : "")));
-  h.append(
-    f,
-    createEl("span", "tag", grp ? `groupe \xB7 ${a.count} structure${a.count > 1 ? "s" : ""}` : (a.lm ? "rep\xE8re \xB7 " : "") + layers[a.sys].fr),
-  );
+  h.append(f, createEl("span", "tag", kind));
   h.onclick = async () => {
     recentAdd(a);
     closeOverlays();
+    placeUnfade();
     searchSystem = -1;
     $("#q").blur();
     $("#q").value = "";
-    if (grp) selectGroup(a.g, { focus: true });
+    if (a.place) selectPlace(a.place);
+    else if (grp) selectGroup(a.g, { focus: true });
     else if (a.lm) {
       await selectStructure(structures[a.lm.t]);
       showLandmark(a.lm);
@@ -5055,26 +5169,29 @@ function renderSearch() {
     return;
   }
   i.append(e);
-  let s = t.split(/\s+/).filter(Boolean),
-    r = [];
-  let gr = [];
-  for (let a of searchEntries) {
-    let grp = a.g != null;
-    if (searchSystem >= 0 && (grp ? !a.sysSet.has(searchSystem) : a.sys !== searchSystem)) continue;
-    if (grp && !t) continue;
-    let own = s.every((l) => a.k.includes(l));
-    // A group also answers through the names of its ancestors (« œil » : Bulbe oculaire), after those that answer by their own.
-    if (!own && !(grp && s.every((l) => a.k.includes(l) || a.pk.includes(l)))) continue;
-    let c = !own ? 3 : t ? (a.f.startsWith(t) ? 0 : a.f.includes(" " + t) ? 1 : 2) : 0;
-    (grp ? gr : r).push([c, a]);
+  let inSystem = (a) => searchSystem < 0 || (a.sysSet ? a.sysSet.has(searchSystem) : a.sys === searchSystem),
+    // Without recherche.js (first letters typed, or no network): the names that contain every word.
+    res = t && searchFind ? searchFind($("#q").value) : null,
+    words = t.split(/\s+/).filter(Boolean),
+    plainFind = () => searchEntries.filter((a) => (t || (a.g == null && !a.place)) && words.every((w) => a.k.includes(w))),
+    found = (res ? res.found.map((x) => x.a) : plainFind()).filter(inSystem);
+  if (res?.note) i.append(createEl("p", "hint", res.note));
+  if (res?.instead) i.append(createEl("p", "hint", `R\xE9sultats pour \xAB\xA0${res.instead}\xA0\xBB :`));
+  // The muscle attachments repeat the names of the muscles: folded under them.
+  let attached = (a) => a.sts && !a.place && layers[a.sys].key === "insertions",
+    under = t && searchSystem < 0 ? found.filter(attached) : [];
+  if (under.length === found.length) under = [];
+  let groups = 0,
+    list = found.filter((a) => (!under.length || !attached(a)) && (!t || (a.g == null && !a.place) || ++groups <= 10)),
+    o = t ? 80 : 1e3;
+  if (!found.length && !res?.note) i.append(createEl("p", "hint", "Aucune structure ne correspond. Essayez le nom latin ou anglais."));
+  i.append(...list.slice(0, o).map(searchRow));
+  if (list.length > o) i.append(createEl("p", "hint", `${list.length - o} autres r\xE9sultats, pr\xE9cisez la recherche.`));
+  if (under.length) {
+    let d = createEl("details");
+    d.append(createEl("summary", "", `Insertions musculaires (${under.length})`), ...under.slice(0, o).map(searchRow));
+    i.append(d);
   }
-  r.sort((a, c) => a[0] - c[0]);
-  gr.sort((a, c) => a[0] - c[0] || c[1].count - a[1].count);
-  for (let [, a] of gr.slice(0, 6)) i.append(searchRow(a));
-  let o = t ? 80 : 1e3;
-  if (!r.length && !gr.length) i.append(createEl("p", "hint", "Aucune structure ne correspond. Essayez le nom latin ou anglais."));
-  for (let [, a] of r.slice(0, o)) i.append(searchRow(a));
-  if (r.length > o) i.append(createEl("p", "hint", `${r.length - o} autres r\xE9sultats, pr\xE9cisez la recherche.`));
 }
 
 // ---- Wiring of the buttons of index.html.
@@ -5094,6 +5211,7 @@ function wireUi() {
       closeOverlays("#results");
       $("#results").hidden = false;
       renderSearch();
+      if (!searchFind) searchLoad().then(() => searchFind && !$("#results").hidden && renderSearch());
     };
   i.addEventListener("focus", () => {
     // A system chosen in an earlier search must not filter this one unseen.
@@ -5157,6 +5275,7 @@ function wireUi() {
     updateHiddenChip();
   };
   $("#aFade").onclick = () => {
+    placeFaded = false;
     fadeOthers = !fadeOthers;
     if (fadeOthers) undoStack.push(FADE_MARK);
     $("#aFade").setAttribute("aria-pressed", fadeOthers);
@@ -5164,7 +5283,9 @@ function wireUi() {
     updateHiddenChip();
   };
   $("#aFocus").onclick = () =>
-    (selected || selectedGroup) && (selected ? frameStructures(selected) : frameGroup([...selectedGroup.members]));
+    selected
+      ? frameStructures(selected)
+      : selectedGroup && (selectedGroup.place ? placeFrame(selectedGroup.place) : frameGroup([...selectedGroup.members]));
   $("#aOther").onclick = () => {
     if (!selected) return;
     let e = structures.find((n) => n.n === selected.n && n.sys === selected.sys && n.side && n.side !== selected.side);
@@ -9979,7 +10100,8 @@ async function main() {
   }
   let e = new Map();
   for (let n of structures) {
-    let s = n.n + "|" + n.sys;
+    // By the displayed name: two arteries of the brain have another English name on each side.
+    let s = displayName(n.n) + "|" + n.sys;
     if (e.has(s)) e.get(s).sts.push(n);
     else {
       let r = {
@@ -10022,7 +10144,7 @@ async function main() {
   });
   for (let n of searchEntries) {
     n.f = fold(displayName(n.n));
-    n.k = fold(names[n.n].join(" "));
+    n.k = fold(names[n.n].join(" ") + " ") + (n.pk || "");
   }
   searchEntries.sort((n, s) => n.f.localeCompare(s.f));
   buildLayerList();
@@ -10036,6 +10158,7 @@ async function main() {
     S: structures,
     SYS: layers,
     select: selectStructure,
+    search: { load: searchLoad, find: (text) => searchFind(text), entries: searchEntries, names: namedStructures },
     landmarks: { all: landmarks, place: landmarkPlace, show: showLandmark },
     setSystem: (l, on) => setLayer(l, on, true),
     startQuiz: startQuiz,

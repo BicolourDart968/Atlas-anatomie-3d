@@ -75,7 +75,7 @@ for (const quality of ["fluide", "detaille"]) {
       check((await page.locator("#mark").isVisible()) === point, `« ${text} » : ${point ? "pas de point" : "un point"}`);
       check(await page.evaluate(() => document.querySelectorAll(".lmcard .fiche p").length > 1), `« ${text} » : pas de fiche`);
       await page.screenshot({ path: path.join(OUT, `${k + 1}-${text.normalize("NFD").replace(/[^a-z ]/g, "").replace(/ /g, "-")}.png`) });
-      if (k === 0) {
+      if (k === 0 || k === 8) {
         await page.click("#sToggle");
         await page.waitForTimeout(600);
         await page.screenshot({ path: path.join(OUT, `${k + 1}-fiche.png`) });
