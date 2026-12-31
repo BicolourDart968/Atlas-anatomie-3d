@@ -68,7 +68,8 @@ def placer(js, b):
     s = ca[:, 2]
     cond = [(ca[(s >= lo) & (s <= hi)].mean(0), .007) for lo, hi in zip(np.quantile(s, [0, .5]), np.quantile(s, [.5, 1]))]
     out['condyle_occipital'] = zone(cond, hauteur=0, cartilage=True, **sym)
-    out['canal_hypoglosse'] = zone([(o.projeter(K.repere(443)[None])[0], .004)], hauteur=0, **sym)
+    # canal hypoglosse : bord de l'orifice externe du canal percé dans l'os, au-dessus du condyle
+    out['canal_hypoglosse'] = zone([(K.bord_trou(o, [.0203, 1.5631, -.0131], [.75, 0, .66], .0015), .004)], hauteur=0, **sym)
     cc = K.depuis(o, [K.repere(260) * [1, 0, 1] + [0, 1.54, 0]], [0, -1, 0])[0]
     out['canal_condylaire'] = zone([(cc, .0035)], hauteur=-.0012, **sym)
     out['processus_jugulaire'] = zone([(o.projeter(K.repere(536)[None])[0], .007)], hauteur=0, **sym)
