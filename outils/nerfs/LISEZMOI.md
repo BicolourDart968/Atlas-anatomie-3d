@@ -76,7 +76,7 @@ origine ; `{"dela": repère, "vers": "inf"}` au-delà d'un repère.
 
 ## Écrire une règle
 
-1. Une règle vient d'une source : `R p.` (Renard), `S p.` (synthèse), ou `A` + ouvrage pour l'anatomie classique que le cours ne dit pas.
+1. Une règle vient d'une source : `R p.` (dossier de TP), `S p.` (synthèse), ou `A` + ouvrage pour l'anatomie classique que le cours ne dit pas.
 2. Dire **de quel côté** et **où**, jamais seulement « longe » : c'est ainsi que le nerf médian était faux avec des règles toutes justes.
 3. Tout le trajet est décrit, d'un repère au suivant : origine, chaque passage obligé (canal, arcade, sillon), chaque croisement, fin.
 4. Ne jamais desserrer un seuil pour faire passer un nerf. Un écart qui vient du modèle se déclare dans `limites`.

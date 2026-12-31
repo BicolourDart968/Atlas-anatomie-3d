@@ -6,7 +6,7 @@ Ce fichier compare deux documents du cours avec le modèle 3D : la synthèse d'a
 
 - **TP de dissection** : 323 structures du dossier sont dans l'atlas (259 dans les régions disséquées, 70 repères de l'examen de surface). Environ 30 éléments n'existent pas en 3D (liste plus bas). La plupart sont de petits rameaux nerveux, des espaces ou des repères qui n'ont pas de forme propre.
 - **Synthèse** : les chapitres des quiz ont été refaits en décembre 2026 (voir « Contrôle anatomique » plus bas) : ils suivent maintenant la hiérarchie anatomique de l'atlas. Ce qui manque est surtout en splanchnologie : le modèle 3D est masculin, donc pas d'organes génitaux féminins. Il manque aussi l'essentiel des méninges (la faux du cerveau, la tente du cervelet et la dure-mère spinale existent) et les ligaments du péritoine. 59 structures absentes du modèle ont été ajoutées (voir « Structures ajoutées au modèle »).
-- **Neuroanatomie** : les cours 1 à 10 de la synthèse ont leurs propres chapitres ; le relevé cours par cours, avec ce qui manque, est dans `NEUROANATOMIE.md`. 66 structures absentes du modèle (capsules, claustrum, insula, noyaux du thalamus et de l'hypothalamus, faisceaux, noyaux du cervelet, veines profondes, artères striées) ont été reconstruites en 3D d'après ces cours, sous une forme schématique signalée dans leur fiche.
+- **Neuroanatomie** : les cours 1 à 10 de la synthèse ont leurs propres chapitres. 66 structures absentes du modèle (capsules, claustrum, insula, noyaux du thalamus et de l'hypothalamus, faisceaux, noyaux du cervelet, veines profondes, artères striées) ont été reconstruites en 3D d'après ces cours, sous une forme schématique signalée dans leur fiche.
 - **Vocabulaire** : beaucoup d'écarts n'étaient que des différences de nom entre le cours et l'atlas, par exemple « malléole tibiale » et « malléole médiale », « nerf honteux » et « nerf pudendal », « EIAS », « extenseur commun des doigts », « semi-tendineux ». 157 synonymes du cours ont été ajoutés : ils marchent dans la recherche, dans les quiz et dans la correction des examens de dissection.
 - **Mouvements** : 53 mouvements du mode Mouvement, avec les muscles par rôle et les limites du calcul (voir « Mouvements » à la fin).
 
@@ -116,11 +116,11 @@ Relecture complète après les remarques d'un étudiant (« il manque le coraco-
 
 ## Rapports des structures (décembre 2026)
 
-Les trajets des nerfs, des artères et des veines sont replacés d'après le dossier de TP d'A. Renard, qui donne pour chaque structure ses rapports (entre quels muscles elle passe, sous quel rétinaculum, le long de quelle artère). La synthèse du cours corrige Renard là où il se trompe.
+Les trajets des nerfs, des artères et des veines sont replacés d'après le dossier de TP, qui donne pour chaque structure ses rapports (entre quels muscles elle passe, sous quel rétinaculum, le long de quelle artère). La synthèse du cours corrige le dossier de TP là où il se trompe.
 
 ### Méthode
 
-1. **La liste.** `outils/rapports-liste.js` écrit chaque phrase de Renard comme un rapport mesurable, avec sa page : 309 rapports (dont 7 ajoutés ensuite sur la veine fémorale, les veines ulnaires, la veine basilique et l'artère interosseuse commune, qui se traversaient ou se raccordaient mal) (dont 3 ajoutés en décembre 2026 : le nerf médian, le nerf cutané médial de l'avant-bras et la veine basilique ne traversent pas l'artère brachiale). Exemple pour le nerf médian : accompagne l'artère brachiale au bras, au-devant du septum intermusculaire médial, au milieu du pli du coude, entre les deux chefs du rond pronateur, sous le fléchisseur superficiel des doigts, sur le fléchisseur profond et le long fléchisseur du pouce, sous le rétinaculum des fléchisseurs.
+1. **La liste.** `outils/rapports-liste.js` écrit chaque phrase du dossier de TP comme un rapport mesurable, avec sa page : 309 rapports (dont 7 ajoutés ensuite sur la veine fémorale, les veines ulnaires, la veine basilique et l'artère interosseuse commune, qui se traversaient ou se raccordaient mal) (dont 3 ajoutés en décembre 2026 : le nerf médian, le nerf cutané médial de l'avant-bras et la veine basilique ne traversent pas l'artère brachiale). Exemple pour le nerf médian : accompagne l'artère brachiale au bras, au-devant du septum intermusculaire médial, au milieu du pli du coude, entre les deux chefs du rond pronateur, sous le fléchisseur superficiel des doigts, sur le fléchisseur profond et le long fléchisseur du pouce, sous le rétinaculum des fléchisseurs.
 2. **La mesure.** `outils/rapports.js` mesure chaque rapport sur la géométrie chargée, le long de la ligne centrale de la structure (un point tous les 4 à 8 mm) : dans ou hors d'un muscle, entre deux muscles, recouvert par un muscle, à quelle distance d'une autre structure, de quel côté.
 3. **La correction.** `outils/trajets.js` déplace la ligne centrale de chaque structure jusqu'à ce que ses rapports tiennent (3 cm au plus), garde les branches attachées à leur tronc, refuse un déplacement qui ferait perdre un rapport, et écrit `data/trajets.json`. L'atlas applique ce fichier au chargement, des deux côtés et dans les deux qualités.
 
@@ -144,12 +144,12 @@ Les trajets des nerfs, des artères et des veines sont replacés d'après le dos
 - **Artères circonflexes de l'humérus** : l'antérieure rejoint l'artère axillaire (2 cm d'écart), la postérieure sort de l'os et passe au-dessus du grand rond.
 - **Artère interosseuse récurrente** : rattachée à l'artère interosseuse postérieure (1 cm d'écart).
 
-### Renard corrigé par la synthèse
+### Dossier de TP et synthèse : les écarts
 
-- Nerf ulnaire : dans le sillon bicipital médial en haut du bras seulement, puis derrière le septum intermusculaire (Renard l'y met dès le départ).
-- Artère tibiale antérieure et nerf fibulaire profond : entre le tibial antérieur et le long **extenseur** des orteils (Renard écrit deux fois « fléchisseur »).
-- Artère tibiale postérieure derrière la malléole : entre les tendons du long **fléchisseur** des orteils et du long fléchisseur de l'hallux (Renard écrit « extenseur »).
-- Veine petite saphène : à la face **postérieure** de la jambe (Renard écrit « latérale »).
+- Nerf ulnaire : dans le sillon bicipital médial en haut du bras seulement, puis derrière le septum intermusculaire (dossier de TP l'y met dès le départ).
+- Artère tibiale antérieure et nerf fibulaire profond : entre le tibial antérieur et le long **extenseur** des orteils (dossier de TP écrit deux fois « fléchisseur »).
+- Artère tibiale postérieure derrière la malléole : entre les tendons du long **fléchisseur** des orteils et du long fléchisseur de l'hallux (dossier de TP écrit « extenseur »).
+- Veine petite saphène : à la face **postérieure** de la jambe (dossier de TP écrit « latérale »).
 
 ### Ce que « 308 sur 309 » veut dire, et ses limites
 
@@ -164,7 +164,7 @@ Un rapport tient quand la mesure atteint son seuil (par exemple 70 % du tronçon
   - « sort sous le piriforme » (nerf sciatique, nerf pudendal, nerf cutané postérieur de la cuisse, vaisseaux glutéaux inférieurs et pudendaux internes) : ne passe ni au-dessus du muscle ni à travers lui, mesuré là où la structure arrive dans la région glutéale ;
   - nerf et artère glutéaux supérieurs entre le moyen et le petit fessier, branche antérieure du nerf obturateur entre le long et le court adducteur, artère poplitée sur le poplité, arcade palmaire profonde derrière les tendons, artère circonflexe antérieure sous le coraco-brachial, artère ulnaire sous le rond pronateur, artère occipitale sous le splénius : mesurés là où la structure est au contact du muscle ;
   - canal honteux sur la partie périnéale du nerf pudendal ; canal obturateur sur la branche antérieure (le tronc du modèle s'arrête au bord du canal) ; canal de Guyon sur le rameau superficiel du nerf ulnaire (le tronc s'arrête au-dessus du poignet) ; passage sous le deltoïde sur les rameaux musculaires du nerf axillaire (le tronc s'arrête à l'entrée de l'espace axillaire latéral) ; milieu de la ligne des malléoles sur l'artère dorsale du pied ;
-  - « descend le long du nerf thoraco-dorsal » : mesuré sur l'artère, comme Renard l'écrit ;
+  - « descend le long du nerf thoraco-dorsal » : mesuré sur l'artère, comme le dossier de TP l'écrit ;
   - nerf fibulaire profond « sous le long fibulaire » : il passe dans l'origine du muscle, au col de la fibula ;
   - artère interosseuse postérieure « derrière la membrane » : la membrane la recouvre en avant ; veine céphalique dans le sillon delto-pectoral : au contact des deux muscles.
 - **Qualité fluide.** Les muscles allégés ont des surfaces décalées de 1 à 2 mm et les lignes centrales ont moins de points : 18 rapports n'atteignent pas leur seuil (nerf radial dans le sillon, artère ulnaire au rond pronateur, nerfs ilio-inguinal et ilio-hypogastrique, artères fémorales dans la cuisse, arcade plantaire…). Les trajets appliqués sont les mêmes.

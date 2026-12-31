@@ -1,5 +1,5 @@
 {
- "_note": "Épaule et bras. Sources : fiche (data/fiches, data/facts.json), Renard (dossier de TP), Gray de mémoire. Repères de zone mesurés sur les os : le sillon intertuberculaire est lu le long de [1, 0.24, 0] (oblique en bas et en dehors), le sillon du nerf radial en travers de [0.878, 0.48, 0], l'épine de la scapula le long de [0.308, 0, -0.951], son bord latéral le long de [0.925, -0.38, 0].",
+ "_note": "Épaule et bras. Sources : fiche (data/fiches, data/facts.json), dossier de TP, Gray de mémoire. Repères de zone mesurés sur les os : le sillon intertuberculaire est lu le long de [1, 0.24, 0] (oblique en bas et en dehors), le sillon du nerf radial en travers de [0.878, 0.48, 0], l'épine de la scapula le long de [0.308, 0, -0.951], son bord latéral le long de [0.925, -0.38, 0].",
  "Ascending part of trapezius muscle": {
   "nom": {"en": "Descending part of trapezius muscle", "fr": "Partie descendante du trapèze", "la": "Pars descendens musculi trapezii"},
   "origine": [
@@ -30,7 +30,7 @@
    {"a": "Vertebra T3", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T3 (par le ligament supra-épineux, d'où 3 mm)"}
   ],
   "fin": [
-   {"a": "Scapula", "zone": [["f", 0, 0.12], ["lat", 0.08, 0.3], ["ant", 0.2, 0.75], ["face", "med+sup", 80]], "src": "Renard", "txt": "bord médial de l'acromion"},
+   {"a": "Scapula", "zone": [["f", 0, 0.12], ["lat", 0.08, 0.3], ["ant", 0.2, 0.75], ["face", "med+sup", 80]], "src": "dossier de TP", "txt": "bord médial de l'acromion"},
    {"a": "Scapula", "zone": [["f", 0, 0.3], ["Scapula", 0, 0.2, [0.308, 0, -0.951]], ["face", "sup+post", 80]], "src": "fiche", "txt": "lèvre supérieure de l'épine de la scapula"}
   ],
   "regles": [
@@ -81,7 +81,7 @@
    {"a": "Vertebra T11", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T11 (par le ligament supra-épineux, d'où 3 mm)"},
    {"a": "Vertebra T12", "zone": [["post", 0, 0.25]], "d": 3, "src": "fiche", "txt": "processus épineux de T12 (par le ligament supra-épineux, d'où 3 mm)"},
    {"a": "Posterior layer of thoracolumbar fascia", "src": "fiche", "txt": "fascia thoraco-lombaire (processus épineux lombaux et crête sacrale)"},
-   {"a": "Hip bone", "zone": [["sup", 0, 0.18], ["ant", 0.55, 1], ["face", "sup", 60]], "src": "Renard", "txt": "partie postérieure de la crête iliaque"},
+   {"a": "Hip bone", "zone": [["sup", 0, 0.18], ["ant", 0.55, 1], ["face", "sup", 60]], "src": "dossier de TP", "txt": "partie postérieure de la crête iliaque"},
    {"a": "Ninth rib", "zone": [["face", "lat+post", 90]], "src": "fiche", "txt": "face externe de la 9e côte"},
    {"a": "Tenth rib", "zone": [["face", "lat+post", 90]], "src": "fiche", "txt": "face externe de la 10e côte"},
    {"a": "Eleventh rib", "zone": [["face", "lat+post", 90]], "src": "fiche", "txt": "face externe de la 11e côte"},
@@ -171,7 +171,7 @@
  "Clavicular head of pectoralis major muscle": {
   "nom": {"fr": "Chef claviculaire du grand pectoral", "la": "Pars clavicularis musculi pectoralis majoris"},
   "origine": [
-   {"a": "Clavicle", "zone": [["f", 0, 0.55], ["face", "ant", 90]], "src": "Gray, de mémoire", "txt": "face antérieure de la moitié médiale de la clavicule (deux tiers médiaux pour Renard)"}
+   {"a": "Clavicle", "zone": [["f", 0, 0.55], ["face", "ant", 90]], "src": "Gray, de mémoire", "txt": "face antérieure de la moitié médiale de la clavicule (deux tiers médiaux pour le dossier de TP)"}
   ],
   "fin": [
    {"a": "Humerus", "zone": [["f", 0.1, 0.35], ["Humerus", 0.13, 0.235, [1, 0.24, 0]], ["face", "ant+lat", 80]], "src": "fiche", "txt": "lèvre latérale du sillon intertuberculaire (crête du tubercule majeur)"}
@@ -313,7 +313,7 @@
    {"t": "sur", "avec": "External intercostal muscles", "k": "lat", "src": "Gray, de mémoire", "txt": "en dehors des intercostaux externes"},
    {"t": "sous", "avec": "Latissimus dorsi muscle", "k": "lat", "src": "Gray, de mémoire", "txt": "le grand dorsal croise sa partie basse"},
    {"t": "sous", "avec": "Pectoralis minor muscle", "k": "ant", "src": "Gray, de mémoire", "txt": "ses digitations hautes passent sous le petit pectoral"},
-   {"t": "passe", "par": {"os": "Long thoracic nerve"}, "d": 4, "src": "Renard", "txt": "le nerf thoracique long descend sur sa face superficielle"}
+   {"t": "passe", "par": {"os": "Long thoracic nerve"}, "d": 4, "src": "dossier de TP", "txt": "le nerf thoracique long descend sur sa face superficielle"}
   ],
   "corrige": {"cede": 1.8, "pas": 4, "ordres": [{"t": "pousse", "ou": [{"pres": "Subscapularis muscle", "d": 2.5}, {"dela": {"xyz": [100, 1290, 0]}, "vers": "sup"}], "mm": [-2, 0, 2.5]}]}
  },
@@ -366,7 +366,7 @@
  "Scapular spinal part of deltoid muscle": {
   "nom": {"fr": "Partie scapulaire épineuse du deltoïde", "la": "Pars spinalis scapularis musculi deltoidei"},
   "origine": [
-   {"a": "Scapula", "zone": [["f", 0, 0.3], ["Scapula", 0, 0.2, [0.308, 0, -0.951]], ["face", "inf+post", 80]], "src": "Renard", "txt": "lèvre inférieure de l'épine de la scapula"}
+   {"a": "Scapula", "zone": [["f", 0, 0.3], ["Scapula", 0, 0.2, [0.308, 0, -0.951]], ["face", "inf+post", 80]], "src": "dossier de TP", "txt": "lèvre inférieure de l'épine de la scapula"}
   ],
   "fin": [
    {"a": "Humerus", "zone": [["f", 0.33, 0.52], ["lat", 0.3, 0.45], ["face", "lat", 70]], "src": "fiche", "txt": "tubérosité deltoïdienne de l'humérus"}
@@ -597,7 +597,7 @@
   "volume_src": "de mémoire : environ 145 cm³ à l'IRM",
   "regles": [
    {"t": "insere", "a": "Humerus", "zone": [["f", 0.5, 0.85], ["face", "ant", 60]], "min": 0.7, "src": "fiche", "txt": "s'attache sur la moitié distale de la face antérieure"},
-   {"t": "etendue", "sur": "Humerus", "debut": [0.36, 0.52], "src": "Renard", "txt": "commence sous la tubérosité deltoïdienne, dont il encadre la pointe"},
+   {"t": "etendue", "sur": "Humerus", "debut": [0.36, 0.52], "src": "dossier de TP", "txt": "commence sous la tubérosité deltoïdienne, dont il encadre la pointe"},
    {"t": "sous", "avec": "Long head of biceps brachii", "k": "ant", "src": "fiche", "txt": "couvert par le chef long du biceps"},
    {"t": "sous", "avec": "Short head of biceps brachii", "k": "ant", "src": "fiche", "txt": "couvert par le chef court du biceps"},
    {"t": "cote", "avec": "Brachioradialis muscle", "k": "med", "src": "fiche", "txt": "en dedans du brachio-radial"},
@@ -646,7 +646,7 @@
    {"t": "loin", "avec": "Humerus", "d": 2, "ou": [["Humerus", 0.38, 0.6], {"pres": "Radial nerve", "d": 1.5}], "src": "fiche", "txt": "laisse au nerf radial et à l'artère profonde du bras leur place contre l'os : décollé de l'humérus au droit du nerf"},
    {"t": "sur", "avec": "Medial head of triceps brachii", "k": "post", "src": "fiche", "txt": "recouvre une partie du chef médial"},
    {"t": "cote", "avec": "Long head of triceps brachii", "k": "lat", "src": "Gray, de mémoire", "txt": "en dehors du chef long"},
-   {"t": "cote", "avec": "Brachialis muscle", "k": "post", "src": "Renard", "txt": "en arrière du brachial, dont le sépare le septum intermusculaire latéral"}
+   {"t": "cote", "avec": "Brachialis muscle", "k": "post", "src": "dossier de TP", "txt": "en arrière du brachial, dont le sépare le septum intermusculaire latéral"}
   ],
   "corrige": {"ordres": [{"t": "pousse", "ou": [["Humerus", 0.37, 0.62], {"pres": "Radial nerve", "d": 3}], "mm": [1.5, 0, -3.5]}, {"t": "pousse", "ou": [{"dela": {"xyz": [230, 1112, -50]}, "vers": "inf"}], "mm": [1.5, 0, -2.5]}]}
  },
@@ -670,7 +670,7 @@
    {"t": "sous", "avec": "Long head of triceps brachii", "k": "post", "src": "fiche", "txt": "recouvert par le chef long"},
    {"t": "sous", "avec": "Lateral head of triceps brachii", "k": "post", "src": "fiche", "txt": "recouvert par le chef latéral"},
    {"t": "sur", "avec": "Humerus", "k": "post", "src": "fiche", "txt": "en arrière de l'humérus"},
-   {"t": "cote", "avec": "Brachialis muscle", "k": "post", "src": "Renard", "txt": "en arrière du brachial, dont le sépare le septum intermusculaire médial"}
+   {"t": "cote", "avec": "Brachialis muscle", "k": "post", "src": "dossier de TP", "txt": "en arrière du brachial, dont le sépare le septum intermusculaire médial"}
   ],
   "corrige": {"cede": 0.5, "ordres": [{"t": "etire", "sur": "Humerus", "k": [-0.2, 0.97, 0.1], "de": 0.27, "a": 0.418, "fixe": 0.72}, {"t": "etire", "sur": "Humerus", "de": 0.99, "a": 0.935, "fixe": 0.8}]}
  }

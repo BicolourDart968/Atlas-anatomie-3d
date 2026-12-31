@@ -97,7 +97,7 @@ pour l'empêcher).
 
 ## Écrire une règle
 
-1. Une règle vient d'une source : `fiche` (data/fiches, data/facts.json, data/desc), `S p.` ou `R p.` (synthèse, Renard) si le texte est dans le dépôt,
+1. Une règle vient d'une source : `fiche` (data/fiches, data/facts.json, data/desc), `S p.` ou `R p.` (synthèse, dossier de TP) si le texte est dans le dépôt,
    `Gray` pour l'anatomie classique, avec « de mémoire » pour ce qui n'a pas été relu. Aucune référence inventée.
 2. Elle décrit le corps, jamais la position actuelle du modèle. `decrire.py` sert à trouver où est un relief sur l'os.
 3. Origine et terminaison avec leur relief, superficiel ou profond par rapport à quels voisins, de quel côté, par quelle gouttière.

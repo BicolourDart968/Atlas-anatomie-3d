@@ -1,5 +1,5 @@
-// Rapports des nerfs, artères et veines, d'après le dossier de TP d'A. Renard (R p. = page imprimée du dossier).
-// « corr. S p. » : Renard se trompe ou reste vague, l'énoncé suit la synthèse du cours (page).
+// Rapports des nerfs, artères et veines, d'après le dossier de TP (R p. = page imprimée du dossier).
+// « corr. S p. » : le dossier diffère des ouvrages ou reste vague, l'énoncé suit la synthèse du cours (page).
 // R(structure, source, énoncé, contrôle, fenêtre) : voir rapports.js.
 export default function (R, C, W) {
   const BI = ['Long head of biceps brachii', 'Short head of biceps brachii'], CB = 'Coracobrachialis', BR = 'Brachialis', BRD = 'Brachioradialis';
@@ -107,7 +107,7 @@ export default function (R, C, W) {
   R(n, 'R p.23', 'passe sous l\'élévateur de la scapula et les rhomboïdes', C.sous(['Levator scapulae', 'Rhomboid minor', 'Rhomboid major'], 'post', .5));
   R('Long thoracic nerve', 'R p.23', 'court sur le muscle dentelé antérieur', C.longe('Serratus anterior', .005, .6));
   R('Thoracodorsal nerve', 'R p.23', 'naît du faisceau postérieur', C.rejoint('Posterior cord of brachial plexus', .004));
-  // Renard le dit de l'artère (« descend à la verticale le long du nerf thoraco-dorsal ») : mesuré sur elle.
+  // Le dossier de TP le dit de l'artère (« descend à la verticale le long du nerf thoraco-dorsal ») : mesuré sur elle.
   R('Thoracodorsal artery', 'R p.38', 'descend le long du nerf thoraco-dorsal', C.longe('Thoracodorsal nerve', .012, .5));
   for (let b of ['Superior subscapular nerve', 'Inferior subscapular nerve']) R(b, 'R p.23', 'naît du faisceau postérieur', C.rejoint('Posterior cord of brachial plexus', .004));
   n = 'Medial antebrachial cutaneous nerve';
