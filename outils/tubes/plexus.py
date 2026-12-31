@@ -28,12 +28,12 @@ CALIBRES = {'Roots' + B: ([1500, 1400], [1.12, 1.12]), 'Superior trunk' + B: ([1
   'Median nerve': ([1400, 1100, 950], [1.15, 1.15, 1.1]), 'Ulnar nerve': ([1400, 1100, 875], [.97, .97, .92]), 'Radial nerve': ([1400, 1200, 1100], [1.13, 1.1, 1.02]),
   'Musculocutaneous nerve': ([1400, 1300, 1180, 1096], [.82, .75, .65, .55]), 'Axillary nerve': ([1400, 1340], [.8, .75])}
 # collatérales des plexus et branches cutanées : rayon au plus, partout. Nettement plus fines que les nerfs du bras, pour que ceux-ci se lisent d'abord
-COLLATERALES = {'Inferior subscapular nerve': .6, 'Superior subscapular nerve': .6, 'Thoracodorsal nerve': .6, 'Lateral pectoral nerve': .55, 'Medial pectoral nerve': .5, 'Long thoracic nerve': 9,
-  'Dorsal scapular nerve': 9, 'Subclavian nerve': 9, 'Suprascapular nerve': 9, 'Muscular branches of axillary nerve': 9, 'Superior lateral brachial cutaneous nerve': 9,
-  'Medial antebrachial cutaneous nerve': .72, 'Anterior branch of medial antebrachial cutaneous nerve': 9, 'Posterior branch of medial antebrachial cutaneous nerve': 9, 'Lateral antebrachial cutaneous nerve': 9, 'Posterior antebrachial cutaneous nerve': 9,
-  'Supraclavicular nerves': 9, 'Transverse cervical nerve': 9, 'Great auricular nerve': 9, 'Lesser occipital nerve': 9, 'Phrenic nerve': 9,
-  'Iliohypogastric nerve': 9, 'Ilio-inguinal nerve': 9, 'Genitofemoral nerve': 9, 'Genital branch of genitofemoral nerve': 9, 'Femoral branch of genitofemoral nerve': 9, 'Lateral femoral cutaneous nerve': 9,
-  'Superior gluteal nerve': 9, 'Inferior gluteal nerve': 9, 'Posterior femoral cutaneous nerve': 9, 'Inferior clunial nerves': 9, 'Pudendal nerve': 9, 'Nerve to piriformis muscle': 9, 'Nerve to quadratus femoris muscle': 9}
+COLLATERALES = {'Inferior subscapular nerve': .36, 'Superior subscapular nerve': .36, 'Thoracodorsal nerve': .38, 'Lateral pectoral nerve': .34, 'Medial pectoral nerve': .32, 'Long thoracic nerve': .4,
+  'Dorsal scapular nerve': .34, 'Subclavian nerve': .28, 'Suprascapular nerve': .55, 'Muscular branches of axillary nerve': .5, 'Superior lateral brachial cutaneous nerve': .36,
+  'Medial antebrachial cutaneous nerve': .48, 'Anterior branch of medial antebrachial cutaneous nerve': .42, 'Posterior branch of medial antebrachial cutaneous nerve': .4, 'Lateral antebrachial cutaneous nerve': .5, 'Posterior antebrachial cutaneous nerve': .4,
+  'Supraclavicular nerves': .42, 'Transverse cervical nerve': .45, 'Great auricular nerve': .55, 'Lesser occipital nerve': .5, 'Phrenic nerve': .62,
+  'Iliohypogastric nerve': .52, 'Ilio-inguinal nerve': .4, 'Genitofemoral nerve': .42, 'Genital branch of genitofemoral nerve': .38, 'Femoral branch of genitofemoral nerve': .38, 'Lateral femoral cutaneous nerve': .7,
+  'Superior gluteal nerve': .85, 'Inferior gluteal nerve': .85, 'Posterior femoral cutaneous nerve': .8, 'Inferior clunial nerves': .48, 'Pudendal nerve': .95, 'Nerve to piriformis muscle': .4, 'Nerve to quadratus femoris muscle': .4}
 
 # faisceaux : tracés entiers
 FAISCEAUX = {
@@ -65,7 +65,7 @@ PETITES = {
   'Superior subscapular nerve': ('Posterior cord' + B, 1393, [], (0, -31, 'z')),
   'Thoracodorsal nerve': ('Posterior cord' + B, 1389, [], (0, 1368, 'y')),
   'Inferior subscapular nerve': ('Posterior cord' + B, 1386, [], (0, -34, 'z')),
-  'Medial antebrachial cutaneous nerve': ('Medial cord' + B, 1388, [[115.2, 1377.5, -7.6, .72], [118.8, 1371.5, -6.8, .72], [124, 1363, -8.6, .72], [128.8, 1354, -10.2, .72]], (0, 1342, 'y')),
+  'Medial antebrachial cutaneous nerve': ('Medial cord' + B, 1388, [[115.2, 1377.5, -7.6, .48], [118.8, 1371.5, -6.8, .48], [124, 1363, -8.6, .48], [128.8, 1354, -10.2, .48]], (0, 1342, 'y')),
 }
 
 def unite(v): return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
