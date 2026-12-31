@@ -1574,7 +1574,9 @@ function labelsPlace() {
   if (markedLandmark) {
     Ji.copy(landmarkMarker.position).project(camera);
     n.hidden = Ji.z > 1;
-    n.style.transform = `translate3d(${(((Ji.x + 1) / 2) * cw).toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(10px,-50%)`;
+    let x = ((Ji.x + 1) / 2) * cw,
+      left = x + 10 + n.offsetWidth > cw - (cw < 900 ? 84 : 8); // it would go under the toolbar: on the other side of the point
+    n.style.transform = `translate3d(${x.toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(${left ? "calc(-100% - 10px)" : "10px"},-50%)`;
   }
   for (let s of examState.pins) {
     Ji.copy(s.p).project(camera);
