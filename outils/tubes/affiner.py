@@ -13,6 +13,7 @@ ICI = os.path.dirname(os.path.abspath(__file__)); [sys.path.insert(0, os.path.jo
 import numpy as np
 from commun import GeoV, ROOT, cKDTree, rayon_anneau
 from retouches import sauver
+from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import gaussian_filter1d
 
 # rayon (mm) du gros du nerf ; un nerf déjà plus fin garde le sien
@@ -55,6 +56,14 @@ def ouvrir(t):
     a = np.array(t, float).reshape(-1, 4); return np.c_[a, np.ones(len(a)), np.zeros((len(a), 4))]
 def serrer(q):
     s = abscisse(q); q = q[np.r_[True, np.diff(s) > 1e-6]]; s = abscisse(q); n = max(2, int(np.ceil(s[-1] / PAS)) + 1); return np.stack([np.interp(np.linspace(0, s[-1], n), s, q[:, k]) for k in range(9)], 1)
+def division(q):
+    """avant sa division, le sciatique perd peu à peu, sur 12 cm, son aplatissement et son rayon, jusqu'à la largeur de ses deux branches"""
+    q = q.copy(); y = q[:, 1]; b = y < 685; h = [541, 547, 555, 565, 580, 600, 640, 685]; m = np.where(b & (np.linalg.norm(q[:, 5:8], axis=1) > .5) & (q[:, 4] > 1.1))[0]; bas = m[y[m].argmin()]
+    q[b & (y < y[bas]), 5:8] = q[bas, 5:8]
+    d = 14 / max(np.median(np.diff(abscisse(q))), .1); f = np.clip(np.minimum((y - 556) / 25, (740 - y) / 25), 0, 1)[:, None]; q[:, :3] += (gaussian_filter1d(q[:, :3], d, axis=0, mode='nearest') - q[:, :3]) * f  # axe sans cassure
+    y = q[:, 1]; b = y < 685
+    q[b, 3] = np.minimum(q[b, 3], PchipInterpolator(h, [.7, 1.9, 2.75, 3.2, 3.45, 3.7, 3.98, 4.15])(y[b])); q[b, 4] = PchipInterpolator(h, [1, 1, 1, 1.04, 1.12, 1.27, 1.62, 1.95])(y[b]); return q
+
 def largeur(q):
     """le sens de la largeur ne se retourne jamais d'un point au suivant ; là où le nerf est rond, il passe doucement d'une partie aplatie à l'autre"""
     if q[:, 4].max() < 1.03: return q
@@ -221,6 +230,8 @@ if __name__ == '__main__':
             D = [(np.linalg.norm(Q[j][max(k - 8, 0):k + 9, :3] - q[e, :3], axis=1) - Q[j][max(k - 8, 0):k + 9, 3], j, max(k - 8, 0)) for _, j, k in v]
             if min(d.min() for d, _, _ in D) < -.15: continue
             _, j, k = min(v); T = Q[j][max(k - 8, 0):k + 9]; m = T[np.linalg.norm(T[:, :3] - q[e, :3], axis=1).argmin()]; l = abscisse(q); l = l if e == 0 else l[-1] - l; q[:, :3] += (m[:3] - q[e, :3]) * np.exp(-(l / 6) ** 2)[:, None]; raccro.append(N[i])
+    for i in range(len(Q)):
+        if N[i][:-2] == 'Sciatic nerve' and Q[i][:, 1].min() < 545: Q[i] = division(Q[i])
     print(len(raccro), 'bouts raccrochés'); print(n, 'tubes aplatis contre une artère'); neuf = {}
     for i, q in enumerate(Q): neuf.setdefault(N[i], []).append(T0[i] if fixe[i] and N[i][:-2] not in CALIBRES and np.abs(q[:, :3] - Q0[i][:, :3]).max() < .1 else fermer(q))
     sauver(neuf, sys.argv[2] if len(sys.argv) > 2 else f); d = [np.linalg.norm(a[:, :3] - b[:, :3], axis=1).max() for a, b in zip(Q, Q0)]
