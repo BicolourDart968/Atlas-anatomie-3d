@@ -6329,8 +6329,9 @@ function askFiche(P, f) {
   } else {
     e.append(T[1] + " : " + displayName(f.k) + " ?");
     show();
+    // Also left out: the answers of other muscles that would be right here too, or right but less complete (proches, data/cours.json).
     let o = [],
-      seen = new Set([f[T[0]]]);
+      seen = new Set([f[T[0]], ...(course.proches?.[T[0]]?.[names[f.k][0]] || []).map((m) => course.fiches[m]?.[T[0]])]);
     for (let x of shuffle([...P, ...courseFiches])) {
       if (!seen.has(x[T[0]]) && o.length < 3) {
         seen.add(x[T[0]]);
