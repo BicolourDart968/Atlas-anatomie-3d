@@ -7708,8 +7708,8 @@ function motionPanel() {
   $("#mvTitle").textContent = mv.fr;
   $("#mvZone").textContent = mv.zone;
   $("#mvNote").textContent = mv.segments
-    ? "Angles et longueurs calculés sur un modèle simplifié (axes fixes, longueur suivie le long du muscle)."
-    : "Angles et raccourcissements calculés sur un modèle simplifié (axe fixe, muscle en ligne droite de l'origine à la terminaison).";
+    ? "Pourcentages : longueur du muscle comparée au début du mouvement (− plus court, + plus long). Angles et longueurs calculés sur un modèle simplifié (axes fixes, longueur suivie le long du muscle)."
+    : "Pourcentages : longueur du muscle comparée au début du mouvement (− plus court, + plus long). Angles et longueurs calculés sur un modèle simplifié (axe fixe, muscle en ligne droite de l'origine à la terminaison).";
   let tl = createEl("div", "mvtl"),
     play = createEl("button", "iconb");
   play.id = "mvPlay";
@@ -8561,9 +8561,9 @@ function reviewLabel() {
     news = `${fresh} nouvelle${fresh > 1 ? "s" : ""}`;
   $("#qReview b").textContent = `\xC0 revoir aujourd'hui (${due})`;
   $("#qReview small").textContent = due
-    ? `${due > REVIEW_DUE ? `Par s\xE9ances de ${REVIEW_DUE}` : "Les structures dont la r\xE9vision est due"}${fresh ? `, puis ${news} de : ${subject.now.t}` : ""}.`
+    ? `${due > REVIEW_DUE ? `Par s\xE9ances de ${REVIEW_DUE}` : "Les structures dont la r\xE9vision est due"}${fresh ? `, puis ${news} dans \xAB ${subject.now.t} \xBB` : ""}.`
     : fresh
-      ? `Rien \xE0 revoir : ${news} de : ${subject.now.t}.`
+      ? `Rien \xE0 revoir. ${news[0].toUpperCase()}${news.slice(1)} \xE0 d\xE9couvrir dans \xAB ${subject.now.t} \xBB.`
       : p
         ? "Rien \xE0 revoir pour l'instant."
         : "Rien \xE0 revoir. Choisissez une mati\xE8re pour commencer.";
@@ -9114,9 +9114,9 @@ function progressFill() {
     d.append(createEl("b", "", String(value)), createEl("small", "", label));
     box.append(d);
   }
-  subjectRows($("#progList"), (m) => {
+  subjectRows($("#progList"), (m, c) => {
     let r = suivi.sumDays(studyLog, today - 29, today, m.id);
-    return r.n ? `30 jours : ${plural(r.n, "réponse")}, ${suivi.percent(r.ok, r.n)}\xA0% justes` : "Pas de réponse depuis 30 jours";
+    return r.n ? `30 jours : ${plural(r.n, "réponse")}, ${suivi.percent(r.ok, r.n)}\xA0% justes` : sumOf(c) > c[0] ? "Aucune réponse ici ces 30 derniers jours" : "Pas encore commencé";
   });
   let ex = $("#progExams");
   ex.textContent = "";
