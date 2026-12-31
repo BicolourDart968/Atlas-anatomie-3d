@@ -5220,6 +5220,7 @@ function nextQuestion() {
 }
 // Shows a Localiser or Nommer question (quizState.mode) about t, an entry of the candidates i.
 function askQuestion(i, t) {
+  freshScreen();
   Object.assign(quizState, {
     cur: t,
     tries: 0,
@@ -5303,6 +5304,25 @@ function answerFind(i) {
     if (quizState.tries >= 3) revealAnswer();
   }
 }
+
+// ---- Double taps. The button of the next question lies where the last tap was: a second tap there, before the new screen can be read,
+// would answer it or skip it. Each new question calls freshScreen; that second tap is dropped, a tap anywhere else counts.
+var freshAt = -1e4,
+  lastTap = null,
+  freshScreen = () => (freshAt = performance.now());
+document.addEventListener(
+  "click",
+  (e) => {
+    if (!e.isTrusted || !e.detail) return; // keyboard, or a click made by the code
+    let now = performance.now(),
+      before = lastTap;
+    lastTap = { x: e.clientX, y: e.clientY, t: now };
+    if (!before || before.t > freshAt || now - freshAt > 600 || Math.hypot(e.clientX - before.x, e.clientY - before.y) > 40) return;
+    e.preventDefault();
+    e.stopPropagation();
+  },
+  true,
+);
 
 // ---- Time limit of the Nommer questions, those of « À revoir » included (#qClock in the quiz menu, off by default, key atlas-chrono).
 // The clock belongs to one question: it stops by itself once that question is answered, skipped or left. A step counts for 250 ms at most,
@@ -5909,6 +5929,7 @@ function stationPlace(s) {
   flyTo(p, 0.11, new Vector3(...s.d));
 }
 function stationShow(i) {
+  freshScreen();
   examState.cur = i;
   let s = examState.list[i],
     last = i === examState.list.length - 1;
@@ -6144,6 +6165,7 @@ function nextFicheQuestion() {
 }
 // Shows a question about the fiche f; the wrong answers come from P first.
 function askFiche(P, f) {
+  freshScreen();
   Object.assign(quizState, {
     cur: f,
     tries: 0,
@@ -9236,6 +9258,7 @@ function caseButtons(skip, reveal, next = false) {
 }
 // Empties the panel and writes its head: mode line and one or two paragraphs.
 function caseScreen(mode, ...lines) {
+  freshScreen();
   $("#quizMode").textContent = mode;
   $("#quizScore").textContent = quizState.total ? `${quizState.score} / ${quizState.total}` : "";
   $("#quizPrompt").textContent = "";
