@@ -68,10 +68,10 @@ async function dump(name) {
     for (const c of atlas.CHUNKS) {
       const n = c.pos.length / 3, neuf = { place: new Uint16Array(c.place.length), vx: new Uint32Array(c.vx.length) };
       packVertices(neuf, 0, n, { pos: c.pos, ...c.full });
-      // L'octet de brillance (chunkFinish) : 255 pour toute une structure brillante, 0 pour les autres. Il n'est pas dans packVertices.
+      // L'octet de brillance (chunkFinish) : glossOf d'app.js (254 pour un nerf, 127 pour un vaisseau, 0 pour les autres). Il n'est pas dans packVertices.
       if (!c.full.apw && !c.full.bo)
         for (const s of c.structs) {
-          const eclat = atlas.glossy(s) ? 0xff000000 : 0;
+          const eclat = atlas.gloss(s) << 24;
           for (let v = s.v0; v < s.v1; v++) neuf.vx[v * 2 + 1] |= eclat;
         }
       for (const s of c.structs)
