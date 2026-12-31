@@ -5107,7 +5107,7 @@ function wireUi() {
         try {
           localStorage.setItem("atlas-qualite", e.dataset.q);
         } catch {}
-        location.hash = e.dataset.q;
+        history.replaceState(history.state, "", "#" + e.dataset.q); // no entry to come back to
         location.reload();
       }
     };
