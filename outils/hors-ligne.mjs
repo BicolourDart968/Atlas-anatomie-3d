@@ -153,6 +153,17 @@ try {
   await page.waitForFunction(() => window.v === 3);
   await shown(page);
   await settled(page);
+
+  // ---- Fenêtre restée ouverte : au retour, elle cherche une nouvelle version (deux fois par minute au plus).
+  const back = () => page.evaluate(() => dispatchEvent(new Event("focus"))), code = site.hits["app.js"], pages = site.hits["index.html"];
+  check("retour sans mise en ligne : une seule requête, pas de bandeau", await until(async () => (await back(), site.hits["index.html"] > pages), 45000) && (await page.waitForTimeout(2000), site.hits["index.html"] === pages + 1 && site.hits["app.js"] === code && !(await page.isVisible("#newVersion"))), [pages, site.hits["index.html"], code, site.hits["app.js"]]);
+  deploy({ "app.js": (s) => s + "\nwindow.retour = 1;" });
+  check("retour après une mise en ligne : le bandeau s'affiche", await until(async () => (await back(), page.isVisible("#newVersion")), 60000));
+  check("la page ouverte garde sa version jusqu'au rechargement", !(await page.evaluate(() => fetch("app.js").then((r) => r.text()))).includes("window.retour"));
+  await page.click("#newVersion .btn");
+  await page.waitForFunction(() => window.retour === 1);
+  await shown(page);
+  await settled(page);
   await page.click('[data-pop="settings"]');
   await page.waitForFunction(() => /Mo\)/.test(document.querySelector("#offlineGo").textContent));
   console.log("      bouton :", await page.textContent("#offlineGo"));

@@ -278,6 +278,13 @@ const ACTIONS = {
     }
     await announce();
   },
+  // The user comes back to a page left open: one request without content tells whether the site was published again since the current
+  // snapshot. The old copies stay for that page: tidy() waits for its reload.
+  async look() {
+    const before = (await getState()).current;
+    if (!before || near(stampOf(await fetch(abs("./"), { method: "HEAD", cache: "no-cache" })), (await getState()).stamps[before])) return;
+    if ((await build()) !== before) await announce();
+  },
   async store({ path }) {
     if (FONT_HOSTS.some((h) => path.startsWith(`https://${h}/`))) return fontFile(path).then(() => "ok", () => "reseau");
     const s = await getState(), man = await manifest(s.current);
