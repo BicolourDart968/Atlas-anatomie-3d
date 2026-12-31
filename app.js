@@ -5774,14 +5774,15 @@ function finishExam() {
   let n = createEl("button", "btn", "Quitter");
   n.onclick = () => quitExam();
   t.append(e, n);
-  i.append(
+  i.prepend(
     createEl(
       "p",
       "en",
       "La correction automatique tol\xE8re les fautes de frappe et les abr\xE9viations a., v., n. Touchez \xAB Juste \xBB ou \xAB Faux \xBB pour la rectifier, et une ligne pour voir la structure. Les noms manqu\xE9s reviendront dans \xAB \xC0 revoir aujourd'hui \xBB.",
     ),
-    t,
   );
+  i.append(t);
+  i.scrollTop = 0;
   updateExamScore();
   if (examState.pins.some((s) => s.ans.trim())) examRecord(examState.pins.map((s) => [s.st.n, s.ok]));
   viewOffset = -1;
@@ -5913,6 +5914,7 @@ async function startTimed() {
     on: true,
     done: false,
     timed: true,
+    title,
     list: stationDraw(zone).map((s) => ({ ...s, ans: "", ans2: "", ok: null, pts: null })),
     pins: [],
     cur: 0,
@@ -5980,8 +5982,8 @@ function stationScore() {
     sum += (s.ok ? 0.5 : 0) + (s.pts || 0);
     due += s.pts === null;
   }
-  $("#examCount").textContent = `Note : ${stationMark(sum)} / ${examState.list.length}` + (due ? ` \xB7 ${due} \xE0 juger` : "");
-  if (stationTried()) studyExam("Examen", examState.title, sum, examState.list.length);
+  $("#examCount").textContent = `Note : ${stationMark(sum)} / ${examState.list.length}` + (due ? ` pour l'instant, encore ${plural(due, "question")} \xE0 juger` : "");
+  if (stationTried()) studyExam(due ? "Examen, pas entièrement jugé" : "Examen", examState.title, sum, examState.list.length);
 }
 // An exam left blank is not a mark.
 function stationTried() {
@@ -5998,7 +6000,7 @@ function finishTimed() {
     rows = [];
   box.hidden = false;
   box.textContent = "";
-  box.append(createEl("p", "en", "Le nom est corrig\xE9 automatiquement. Pour la question, comparez votre r\xE9ponse \xE0 celle attendue et donnez-vous les points."));
+  box.append(createEl("p", "en", "Le nom est corrig\xE9 automatiquement : touchez \xAB Juste \xBB ou \xAB Faux \xBB pour le rectifier. Les noms manqu\xE9s reviendront dans \xAB \xC0 revoir aujourd'hui \xBB. Pour la question, comparez votre r\xE9ponse \xE0 celle attendue et donnez-vous les points."));
   examState.list.forEach((s, i) => {
     let row = createEl("div", "row station"),
       what = createEl("button", "what"),
