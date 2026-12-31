@@ -29,3 +29,6 @@ If you use, share, sell, mix, fix or modify these files;
 please be sure attribute these files as follows:
 "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan"
 mixed and modified by 'Z-anatomy.com'
+
+Note (2026): the BodyParts3D page now gives CC Attribution 4.0 International; the files used here were released under the 2.1 Japan licence quoted above.
+Full credits of this project, brain atlases included: README.md, « Licence et attribution ».
