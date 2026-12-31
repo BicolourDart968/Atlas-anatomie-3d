@@ -303,6 +303,7 @@ function frameWholeBody(i) {
   camGo(n, new Vector3(0, 0.9, e), i);
 }
 var viewOffset = -1;
+var SIDE_PANEL = matchMedia("(max-width: 899px) and (max-height: 480px) and (orientation: landscape)"); // phone on its side, as in index.html
 function updateViewOffset() {
   let i = canvas.clientWidth,
     t = canvas.clientHeight,
@@ -310,7 +311,8 @@ function updateViewOffset() {
     x = 0; // wide screen, brain mode: the model moves out from under the sheet
   if (i < 900) {
     let n = [$("#exam"), $("#motion"), $("#quiz"), $("#mastery"), $("#sheet")].find((x) => !x.hidden);
-    if (n) e = Math.round(n.offsetHeight / 2);
+    if (n && SIDE_PANEL.matches && !n.classList.contains("mini")) x = Math.round(n.offsetWidth / 2);
+    else if (n) e = Math.round(n.offsetHeight / 2);
   } else if (brainSaved && !$("#sheet").hidden) x = Math.round($("#sheet").offsetWidth / 2);
   if (e + x * 1e4 !== viewOffset) {
     viewOffset = e + x * 1e4;
