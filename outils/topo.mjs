@@ -10,9 +10,13 @@
 //            n nerf, g nœud lymphatique, s veine superficielle, c nerf cutané, w voie d'abord
 //   dessin : morceaux séparés par « ; », chacun précédé au besoin de « @couleur » :
 //            A points          surface fermée ; un « ! » après un point en fait un angle
+//            E points          craie estompée au doigt, sans contour : fond d'une cavité (noir ou gris)
 //            AAlargeur points  trait fermé, sans remplissage ; Llargeur points : trait ouvert ; Tlargeur : trait en tirets
 //            O x,y rx ry angle  section de vaisseau ou de nerf ; S : la même, veine satellite sans nom ; D : plein
 //            Hnombre,largeur points | points   fibres tendues d'un trait à l'autre
+//            Q x,y rx ry angle   ovale plein sans attirer la légende (D et O l'attirent) ; QQlargeur : son contour seul
+//            Fnombre,largeur points | points   faisceau : traits qui courent côte à côte, du premier au second
+//            Hnombre,largeur,longueur points   hachures en travers d'un trait
 //            W points          flèche
 // Sortie : {recettes, coupes: [{…, x, y, w, h, items: [{k, s, fr, en, r, e, q, l, c, d: [[type, couleur, largeur, points ou ellipse]…]}]}]}.
 import crypto from "node:crypto";
@@ -21,7 +25,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), DATA = path.join(HERE, "..", "data"), OUT = path.join(DATA, "topo.json"), DIR = path.join(HERE, "topo", "coupes");
-const ORDER = ["cou5", "cou7", "supraclaviculaire", "thorax", "sein", "mediastin", "thorax3", "thorax6", "thorax7", "aisselle", "epaule", "bras", "coude", "avantbras1", "avantbras2", "poignet", "paume", "doigt", "hanche", "cuisse", "genou"];
+const ORDER = ["temporale", "voute", "orbitaire", "frontal", "charcot", "occipital", "flechsig", "bulbe", "pont", "vieussens", "mesinf", "mesencephale", "posterieure", "parotide", "infratemporale", "massif", "olfactif", "paupiere", "limbe", "globe", "orbite", "plancher", "bouche", "orale", "joue", "langue", "cou1", "paquet", "cou5", "cou7", "supraclaviculaire", "thorax", "sein", "mediastin", "thorax3", "thorax6", "thorax7", "canal", "abdomen", "bourse", "winslow", "t11", "t12", "l1", "l2", "l4", "l5", "reingauche", "reindroit", "pelvisf", "pelvism", "canalanal", "rectum", "prostate", "sagittalm", "perineem", "scrotum", "sagittalf", "uterus", "aisselle", "epaule", "bras", "coude", "avantbras1", "avantbras2", "poignet", "paume", "doigt", "hanche", "cuisse", "genou"];
 const files = ORDER.map((id) => path.join(DIR, id + ".mjs")).filter((f) => fs.existsSync(f)), PLANS = path.join(HERE, "topo", "plans.json");
 const hash = crypto.createHash("sha256");
 for (const f of [...files, PLANS, fileURLToPath(import.meta.url)]) hash.update(fs.readFileSync(f, "utf8").replace(/\r/g, ""));
@@ -52,32 +56,49 @@ function curve(text, closed) {
 }
 const along = (d, t) => { const n = d.length / 2 - 1, x = t * n, i = Math.min(n - 1, Math.floor(x)), f = x - i; return [d[i * 2] + (d[i * 2 + 2] - d[i * 2]) * f, d[i * 2 + 1] + (d[i * 2 + 3] - d[i * 2 + 1]) * f]; };
 function draw(text, k, color) {
-  return text.split(";").map((part) => {
-    let [, own, type, num, rest] = /^\s*(?:@(\w+)\s+)?(AA|[ALTOSDHW])([\d.,]*)\s+(.*)$/s.exec(part) || [];
+  return text.split(";").flatMap((part) => {
+    let [, own, type, num, rest] = /^\s*(?:@(\w+)\s+)?(AA|QQ|[AELTOSDHFWQ])([\d.,]*)\s+(.*)$/s.exec(part) || [];
     if (!type) throw new Error(`dessin illisible : « ${part} »`);
     const c = own || (type === "S" ? "bleu" : color || COLOR[k]);
-    if ("OSD".includes(type)) { const [xy, rx, ry, a = 0] = rest.trim().split(/\s+/), [x, y] = xy.split(","); return [type, c, 0, [+x, +y, +rx, +ry, Math.round((a * Math.PI) / 1.8) / 100]]; }
+    if ("OSD".includes(type)) { const [xy, rx, ry, a = 0] = rest.trim().split(/\s+/), [x, y] = xy.split(","); return [[type, c, 0, [+x, +y, +rx, +ry, Math.round((a * Math.PI) / 1.8) / 100]]]; }
     if (type === "H") {
-      const [n, w = 4] = num.split(",").map(Number), [p, q] = rest.split("|").map((t) => curve(t, false));
-      return [type, c, w, Array.from({ length: n }, (_, i) => [...along(p, i / (n - 1)), ...along(q, i / (n - 1))].map(Math.round))];
+      const [n, w = 4, long = 0] = num.split(",").map(Number), [p, q] = rest.split("|").map((t) => curve(t, false));
+      if (!q !== long > 0) throw new Error("hachures : deux traits, ou un trait et une longueur");
+      if (!q) return [[type, c, w, Array.from({ length: n }, (_, i) => { const t = i / (n - 1), [x, y] = along(p, t), [x0, y0] = along(p, Math.max(0, t - 0.02)), [x1, y1] = along(p, Math.min(1, t + 0.02)), g = long / 2 / (Math.hypot(x1 - x0, y1 - y0) || 1); return [x + (y1 - y0) * g, y - (x1 - x0) * g, x - (y1 - y0) * g, y + (x1 - x0) * g].map(Math.round); })]];
+      return [[type, c, w, Array.from({ length: n }, (_, i) => [...along(p, i / (n - 1)), ...along(q, i / (n - 1))].map(Math.round))]];
     }
-    return [type, c, +num || (k === "p" ? 15 : k === "o" ? 9 : 10), curve(rest, type[0] === "A")];
+    if (type[0] === "Q") {
+      const [x, y, rx, ry = rx, a = 0] = rest.trim().split(/[\s,]+/).map(Number), r = (a * Math.PI) / 180;
+      return [[type === "Q" ? "A" : "AA", c, +num || (type === "Q" ? 0 : 7), Array.from({ length: 20 }, (_, i) => { const u = (i * Math.PI) / 10, p = rx * Math.cos(u), q = ry * Math.sin(u); return [x + p * Math.cos(r) - q * Math.sin(r), y + p * Math.sin(r) + q * Math.cos(r)].map(Math.round); }).flat()]];
+    }
+    if (type === "F") {
+      const [n, w = 8] = num.split(",").map(Number), [p, q] = rest.split("|").map((t) => curve(t, false));
+      return Array.from({ length: n }, (_, i) => ["L", c, w, Array.from({ length: 21 }, (_, j) => { const [a, b] = along(p, j / 20), [x, y] = along(q, j / 20), f = i / (n - 1); return [a + (x - a) * f, b + (y - b) * f].map(Math.round); }).flat()]);
+    }
+    return [[type, c, +num || (k === "p" ? 15 : k === "o" ? 9 : 10), curve(rest, type[0] === "A" || type === "E")]];
   });
 }
 const inside = (d, x, y) => { let o = false; for (let i = 0, j = d.length - 2; i < d.length; j = i, i += 2) if (d[i + 1] > y !== d[j + 1] > y && x < ((d[j] - d[i]) * (y - d[i + 1])) / (d[j + 1] - d[i + 1]) + d[i]) o = !o; return o; };
 // Les points d'un trait ; ceux d'un ovale sont sur son bord.
-const points = ([t, , , d]) => (t === "H" ? d.flatMap((l) => [0, 0.25, 0.5, 0.75, 1].flatMap((k) => [l[0] + (l[2] - l[0]) * k, l[1] + (l[3] - l[1]) * k])) : "OSD".includes(t) ? Array.from({ length: 13 }, (_, k) => (k === 12 ? d.slice(0, 2) : [d[0] + Math.cos(k / 2) * d[2], d[1] + Math.sin(k / 2) * d[3]])).flat() : d);
+const nodes = ([t, , , d]) => (t === "H" ? d.flatMap((l) => [0, 0.25, 0.5, 0.75, 1].flatMap((k) => [l[0] + (l[2] - l[0]) * k, l[1] + (l[3] - l[1]) * k])) : "OSD".includes(t) ? Array.from({ length: 13 }, (_, k) => (k === 12 ? d.slice(0, 2) : [d[0] + Math.cos(k / 2) * d[2], d[1] + Math.sin(k / 2) * d[3]])).flat() : d);
+// Les mêmes, avec un point au moins tous les 12 le long d'un trait.
+const points = (x) => { const d = nodes(x); if ("HOSD".includes(x[0])) return d; const p = d.slice(0, 2); for (let k = 2; k < d.length; k += 2) { const n = Math.ceil(Math.hypot(d[k] - d[k - 2], d[k + 1] - d[k - 1]) / 12) || 1; for (let j = 1; j <= n; j++) p.push(d[k - 2] + ((d[k] - d[k - 2]) * j) / n, d[k - 1] + ((d[k + 1] - d[k - 1]) * j) / n); } return p; };
+// Les surfaces d'une structure : ses aplats, à défaut son estompe (comme `prepare` de topo.js).
+const surfaces = (i) => (i.d.some((x) => "OD".includes(x[0])) ? [] : i.d.filter((x) => x[0] === (i.d.some((x) => x[0] === "A") ? "A" : "E")).map((x) => x[3]));
 // Où montrer et toucher une structure : son symbole ; sinon le point de sa surface ou de son trait le plus loin des autres traits.
 function spot(i, items) {
   const o = i.d.find((x) => "OD".includes(x[0]));
   if (o) return o[3].slice(0, 2);
   const others = items.filter((x) => x !== i && x.k !== "w").flatMap((x) => x.d.flatMap(points)), gap = (list, x, y) => { let m = 1e9; for (let k = 0; k < list.length; k += 2) m = Math.min(m, Math.hypot(list[k] - x, list[k + 1] - y)); return m; };
-  const fills = i.d.filter((x) => x[0] === "A").map((x) => x[3]), tries = [];
+  const over = items.slice(items.indexOf(i) + 1).filter((x) => x.k !== "w").flatMap(surfaces), free = (x, y) => !over.some((d) => inside(d, x, y));
+  const fills = i.d.some((x) => "ALTH".includes(x[0][0]) && x[0] !== "A") && !i.d.some((x) => x[0] === "A") ? [] : surfaces(i), tries = [];
   for (const d of fills) {
     const X = d.filter((_, k) => !(k % 2)), Y = d.filter((_, k) => k % 2);
-    for (let x = Math.min(...X); x < Math.max(...X); x += 6) for (let y = Math.min(...Y); y < Math.max(...Y); y += 6) inside(d, x, y) && tries.push([Math.min(gap(d, x, y), gap(others, x, y)), x, y]);
+    for (let x = Math.min(...X); x < Math.max(...X); x += 6) for (let y = Math.min(...Y); y < Math.max(...Y); y += 6) inside(d, x, y) && free(x, y) && tries.push([Math.min(gap(d, x, y), gap(others, x, y)), x, y]);
   }
-  if (!tries.length) for (const x of i.d.filter((x, _, d) => x[0] !== "S" && x[0] !== "A" && (x[0] !== "W" || d.every((y) => y[0] === "W")))) { const p = points(x); for (let k = 0; k < p.length; k += 2) tries.push([gap(others, p[k], p[k + 1]), p[k], p[k + 1]]); }
+  // À défaut de trait : une flèche, puis un fond de cavité.
+  const lines = [(t) => !"SAEW".includes(t), (t) => t === "W", (t) => t === "E"].map((ok) => i.d.filter((x) => x[0] === "AA" || ok(x[0]))).find((x) => x.length) || [];
+  if (!tries.length) for (const x of lines) { const p = points(x); for (let k = 0; k < p.length; k += 2) tries.push([gap(others, p[k], p[k + 1]), p[k], p[k + 1]]); }
   return tries.sort((a, b) => b[0] - a[0])[0].slice(1);
 }
 

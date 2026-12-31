@@ -24,14 +24,16 @@ const BOARD = "#17211b",
     fascia: "#86b1e6",
     bleu: "#3f8ae8",
     ciel: "#9cc8f5",
+    petrole: "#3f7f80",
     cartilage: "#a9c4ee",
     tendon: "#93b7e0",
     rouge: "#c7604d",
     brun: "#a98463",
     olive: "#bcae45",
-    violet: "#a55fae",
+    violet: "#c680ba",
     rouge2: "#f58b7c",
     rose: "#ea5fc6",
+    pale: "#f3a0b4",
     orange: "#f3ab6c",
     vert: "#a6e05f",
     sapin: "#46b274",
@@ -39,6 +41,7 @@ const BOARD = "#17211b",
     noeud: "#5d9c7c",
     jaune: "#f5e63a",
     gris: "#aab3b0",
+    noir: "#070b09",
     blanc: "#f7f7f2",
     bad: "#ff8f8f",
   },
@@ -58,7 +61,7 @@ const sigle = (i) => i.s.replace(/\s+/g, " "),
 function prepare(c) {
   for (let i of c.items) {
     i.o = i.d.find((d) => d[0] === "O" || d[0] === "D")?.[3];
-    i.areas = i.o ? [] : i.d.filter((d) => d[0] === "A").map((d) => d[3]);
+    i.areas = i.o ? [] : i.d.filter((d) => d[0] === (i.d.some((d) => d[0] === "A") ? "A" : "E")).map((d) => d[3]);
   }
   return c;
 }
@@ -216,7 +219,7 @@ class Board {
     g.setTransform(1, 0, 0, 1, 0, 0);
     return i.d.some(([t, , w, d]) => {
       if (t === "H") return d.some((l) => ((g.lineWidth = w + 2 * more), g.isPointInStroke(open2(l), x, y)));
-      if (t !== "L" && t !== "AA" && t !== "T") return false;
+      if (t !== "L" && t !== "AA" && t !== "T" && t !== "W") return false;
       g.lineWidth = w + 2 * more;
       return g.isPointInStroke(t === "AA" ? closed(d) : open2(d), x, y);
     });
@@ -235,9 +238,10 @@ class Board {
     let line = (more) => list.findLast((i) => this.onLine(i, x, y, more)),
       drawn = line(1);
     if (drawn) return drawn;
-    if (near?.d < 5 * px) return near.i;
-    let area = list.filter((i) => this.inside(i, x, y)).at(-1);
-    if (area && area.k !== "o") return area;
+    let area = list.filter((i) => this.inside(i, x, y)).at(-1),
+      solid = area && area.k !== "o";
+    if (near?.d < (solid ? 2.5 : 5) * px) return near.i;
+    if (solid) return area;
     return line(3 * px) || (near?.d < (area ? 8 : 15) * px ? near.i : null) || area || line(7 * px) || line(12 * px) || null;
   }
   draw() {
@@ -362,6 +366,8 @@ function drawSection(g, C, show, f, dpr) {
     l.fillStyle = c;
     l.fill(closed(d));
   };
+  // The depth of a cavity, smudged in black or grey, under everything.
+  chalk(() => each(["E"], (i, t, c, width, d) => ((l.fillStyle = c), l.fill(closed(d)))), 0.5, 0.45);
   chalk(() => each(["A"], fills), 0, 0.2);
   chalk(() => each(["A"], fills), 0.95, 0.5);
   chalk(
@@ -381,7 +387,7 @@ function drawSection(g, C, show, f, dpr) {
       });
     },
     0.75,
-    0.75,
+    0.4,
   );
   // The chalk is pressed harder near the edge.
   chalk(
@@ -440,14 +446,15 @@ function drawSection(g, C, show, f, dpr) {
     each(["W"], (i, t, c, width, d) => {
       let n = d.length,
         k = Math.max(0, n - 10),
-        a = Math.atan2(d[n - 1] - d[k + 1], d[n - 2] - d[k]);
+        a = Math.atan2(d[n - 1] - d[k + 1], d[n - 2] - d[k]),
+        head = Math.min(50, Math.max(28, Math.hypot(d[n - 2] - d[0], d[n - 1] - d[1]) * 0.35));
       l.strokeStyle = c;
       line(12);
       l.stroke(open2(d));
       for (let b of [0.5, -0.5]) {
         l.beginPath();
         l.moveTo(d[n - 2], d[n - 1]);
-        l.lineTo(d[n - 2] - Math.cos(a + b) * 62, d[n - 1] - Math.sin(a + b) * 62);
+        l.lineTo(d[n - 2] - Math.cos(a + b) * head, d[n - 1] - Math.sin(a + b) * head);
         l.stroke();
       }
     });
@@ -460,7 +467,7 @@ function drawSection(g, C, show, f, dpr) {
     let edge = (2.4 * dpr) / f.s;
     for (let [t, , width, d] of i.d) {
       if (t === "S" || (i.o && t !== "O" && t !== "D")) continue;
-      let shape = t === "O" || t === "D" ? oval(d, 9) : t === "A" ? closed(d) : null;
+      let shape = t === "O" || t === "D" ? oval(d, 9) : t === "A" || t === "E" ? closed(d) : null;
       g.globalAlpha = shape ? 0.28 : 0.6;
       if (shape) g.fill(shape);
       g.lineWidth = shape ? edge : width + 2 * edge;
@@ -514,7 +521,7 @@ function drawSection(g, C, show, f, dpr) {
   }
   for (let i of items) {
     if (show.marks?.get(i) === "ask") text("?", [...i.c, i.o ? Math.max(60, i.o[3] * 1.8) : 72], "#ffffff");
-    else if (labelled(i)) text(i.s, i.l, i.k === "m" || i.k === "o" ? CHALK.blanc : CHALK[i.col]);
+    else if (labelled(i)) text(i.s, i.l, i.k === "m" || i.k === "o" || i.col === "brun" || i.col === "noir" ? CHALK.blanc : CHALK[i.col]);
   }
 }
 
