@@ -185,7 +185,7 @@
       },
       "fiche": {
         "from": "Ganglions sympathiques thoraciques T5 à T9",
-        "course": "Descend en avant et en dedans sur la face latérale des corps vertébraux, dans le médiastin postérieur, traverse le pilier du diaphragme et finit dans le ganglion cœliaque du même côté.",
+        "course": "Descend en avant et en dedans sur la face latérale des corps vertébraux, dans le médiastin postérieur, traverse le pilier du diaphragme et finit dans le ganglion cœliaque du même côté. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "supplies": "Estomac, foie, rate, pancréas et première partie de l'intestin, par le plexus cœliaque",
         "clinical": "Ses fibres sont préganglionnaires : elles font relais surtout dans le ganglion cœliaque. Il conduit aussi la douleur des viscères de l'étage supérieur de l'abdomen."
       },
@@ -291,7 +291,7 @@
       },
       "fiche": {
         "from": "Ganglions sympathiques thoraciques T10 et T11",
-        "course": "Descend en dehors et en arrière du nerf grand splanchnique, traverse le pilier du diaphragme et rejoint le bas du ganglion cœliaque (ganglion aortico-rénal).",
+        "course": "Descend en dehors et en arrière du nerf grand splanchnique, traverse le pilier du diaphragme et rejoint le bas du ganglion cœliaque (ganglion aortico-rénal). Dans l'atlas : forme schématique, ajoutée au modèle.",
         "supplies": "Intestin et rein, par les plexus mésentérique supérieur et rénal"
       },
       "mesure": {
@@ -337,7 +337,7 @@
       },
       "fiche": {
         "from": "Reçoit les nerfs splanchniques et des rameaux du nerf vague",
-        "course": "Un de chaque côté du tronc cœliaque, appliqué sur le pilier du diaphragme ; à droite, la veine cave inférieure le recouvre.",
+        "course": "Un de chaque côté du tronc cœliaque, appliqué sur le pilier du diaphragme ; à droite, la veine cave inférieure le recouvre. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "supplies": "Estomac, foie, rate, pancréas et intestin, le long des branches du tronc cœliaque"
       },
       "mesure": {
@@ -403,7 +403,7 @@
       ],
       "fiche": {
         "from": "Citerne du chyle, à la hauteur de L1 et L2",
-        "course": "Entre dans le thorax par l'hiatus aortique, derrière l'aorte, monte devant les vertèbres entre la veine azygos (à droite) et l'aorte (à gauche), derrière l'œsophage. Il passe à gauche vers T5, longe le bord gauche de l'œsophage, puis décrit une crosse à la base du cou, en arrière de la carotide commune et de la veine jugulaire interne.",
+        "course": "Entre dans le thorax par l'hiatus aortique, derrière l'aorte, monte devant les vertèbres entre la veine azygos (à droite) et l'aorte (à gauche), derrière l'œsophage. Il passe à gauche vers T5, longe le bord gauche de l'œsophage, puis décrit une crosse à la base du cou, en arrière de la carotide commune et de la veine jugulaire interne. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "into": ["Internal jugular vein", "Left subclavian vein"],
         "drains": "Tout le corps sous le diaphragme, et au-dessus la moitié gauche du thorax, de la tête et du cou, avec le membre supérieur gauche",
         "clinical": "Sa blessure, dans la chirurgie de l'œsophage ou du cou, donne un épanchement de lymphe laiteuse (chylothorax)."
@@ -442,7 +442,7 @@
       ],
       "fiche": {
         "from": "Troncs lymphatiques lombaires et intestinaux",
-        "course": "Renflement allongé devant L1 et L2, à droite de l'aorte, caché par la veine cave inférieure et le pilier droit du diaphragme. Se continue en haut par le conduit thoracique.",
+        "course": "Renflement allongé devant L1 et L2, à droite de l'aorte, caché par la veine cave inférieure et le pilier droit du diaphragme. Se continue en haut par le conduit thoracique. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "into": ["Thoracic duct"],
         "drains": "Membres inférieurs, bassin et viscères abdominaux"
       },
@@ -474,7 +474,7 @@
       ],
       "fiche": {
         "from": "Réunion des troncs jugulaire, subclavier et bronchomédiastinal droits",
-        "course": "Très court (environ 2 cm) : descend devant le scalène antérieur, en dehors de la veine jugulaire interne droite, jusqu'à l'angle qu'elle forme avec la veine subclavière.",
+        "course": "Très court (environ 2 cm) : descend devant le scalène antérieur, en dehors de la veine jugulaire interne droite, jusqu'à l'angle qu'elle forme avec la veine subclavière. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "into": ["Internal jugular vein", "Right subclavian vein"],
         "drains": "Membre supérieur droit et, du même côté, tête, cou et thorax"
       },
@@ -510,7 +510,7 @@
       "fiche": {
         "from": ["Left pulmonary artery"],
         "to": ["Aortic arch"],
-        "course": "Cordon fibreux court entre l'origine de l'artère pulmonaire gauche et la face inférieure de l'arc de l'aorte.",
+        "course": "Cordon fibreux court entre l'origine de l'artère pulmonaire gauche et la face inférieure de l'arc de l'aorte. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "features": "Reste du conduit artériel, qui faisait passer le sang du tronc pulmonaire dans l'aorte avant la naissance",
         "clinical": "Repère du nerf laryngé récurrent gauche, qui fait sa boucle sous l'aorte à son contact. S'il reste ouvert après la naissance : persistance du canal artériel."
       },
@@ -563,7 +563,7 @@
       ],
       "fiche": {
         "from": ["Internal thoracic artery", "Musculophrenic artery"],
-        "course": "Deux par espace, le long du bord inférieur de la côte du dessus et du bord supérieur de celle du dessous. Les six premiers espaces dépendent de l'artère thoracique interne, les suivants de la musculo-phrénique.",
+        "course": "Deux par espace, le long du bord inférieur de la côte du dessus et du bord supérieur de celle du dessous. Les six premiers espaces dépendent de l'artère thoracique interne, les suivants de la musculo-phrénique. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "supplies": "Partie antérieure des espaces intercostaux, muscles pectoraux, sein et peau",
         "clinical": "Elles s'unissent aux intercostales postérieures, venues de l'aorte : si l'aorte est rétrécie (coarctation), le sang la contourne par ces anastomoses.",
         "features": "L'atlas montre ici la branche du bord supérieur de la côte, dans les cinq premiers espaces ; celle du bord inférieur y prolonge l'artère intercostale postérieure."
@@ -620,7 +620,7 @@
       ],
       "fiche": {
         "from": ["Gastroduodenal artery"],
-        "course": "Suit la grande courbure de l'estomac de droite à gauche, dans le grand omentum, et s'unit à la gastro-omentale gauche.",
+        "course": "Suit la grande courbure de l'estomac de droite à gauche, dans le grand omentum, et s'unit à la gastro-omentale gauche. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "supplies": "Les deux faces de l'estomac le long de la grande courbure, et le grand omentum"
       },
       "mesure": {
@@ -664,7 +664,7 @@
       ],
       "fiche": {
         "from": ["Splenic artery"],
-        "course": "Naît près du hile de la rate, gagne la grande courbure de l'estomac et la suit de gauche à droite, dans le grand omentum, jusqu'à la gastro-omentale droite.",
+        "course": "Naît près du hile de la rate, gagne la grande courbure de l'estomac et la suit de gauche à droite, dans le grand omentum, jusqu'à la gastro-omentale droite. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "supplies": "Les deux faces de l'estomac le long de la grande courbure, et le grand omentum"
       },
       "mesure": {
@@ -700,7 +700,7 @@
       ],
       "fiche": {
         "from": ["Proper hepatic artery"],
-        "course": "Descend vers le pylore puis suit la petite courbure de l'estomac de droite à gauche, dans le petit omentum, jusqu'à l'artère gastrique gauche.",
+        "course": "Descend vers le pylore puis suit la petite courbure de l'estomac de droite à gauche, dans le petit omentum, jusqu'à l'artère gastrique gauche. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "supplies": "Estomac : petite courbure, du côté du pylore",
         "features": "S'unit à la gastrique gauche le long de la petite courbure : une seule arcade"
       },
@@ -739,7 +739,7 @@
       ],
       "fiche": {
         "from": ["External iliac artery"],
-        "course": "Naît juste au-dessus du ligament inguinal, le suit par derrière en montant vers l'épine iliaque antéro-supérieure, puis longe la crête iliaque.",
+        "course": "Naît juste au-dessus du ligament inguinal, le suit par derrière en montant vers l'épine iliaque antéro-supérieure, puis longe la crête iliaque. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "supplies": "Muscles larges de l'abdomen et muscle iliaque",
         "clinical": "Son anastomose avec l'artère ilio-lombaire est une voie de détour quand l'artère iliaque externe est bouchée."
       },
@@ -782,7 +782,7 @@
       ],
       "fiche": {
         "from": ["Femoral artery"],
-        "course": "Naît sous le ligament inguinal, traverse le fascia et monte sous la peau, parallèle au ligament, vers l'épine iliaque antéro-supérieure.",
+        "course": "Naît sous le ligament inguinal, traverse le fascia et monte sous la peau, parallèle au ligament, vers l'épine iliaque antéro-supérieure. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "supplies": "Peau et graisse de la région inguinale, nœuds inguinaux superficiels"
       },
       "mesure": {
@@ -823,7 +823,7 @@
       ],
       "fiche": {
         "from": "Peau du bas de l'abdomen, sur le côté",
-        "course": "Descend sous la peau de l'épine iliaque antéro-supérieure vers l'aine, à côté de l'artère du même nom.",
+        "course": "Descend sous la peau de l'épine iliaque antéro-supérieure vers l'aine, à côté de l'artère du même nom. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "into": ["Great saphenous vein"]
       },
       "mesure": {
@@ -864,7 +864,7 @@
       },
       "fiche": {
         "from": ["Suprarenal gland"],
-        "course": "Une seule veine par glande. La droite, très courte, va droit à la veine cave inférieure ; la gauche descend jusqu'à la veine rénale gauche.",
+        "course": "Une seule veine par glande. La droite, très courte, va droit à la veine cave inférieure ; la gauche descend jusqu'à la veine rénale gauche. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "into": ["Inferior vena cava (abdominal part)", "Left renal vein"],
         "clinical": "Pendant l'ablation de la surrénale droite, cette veine courte et large saigne facilement."
       },
@@ -903,7 +903,7 @@
       },
       "fiche": {
         "from": ["Thoracic aorta", "Posterior intercostal arteries"],
-        "course": "Suivent la face postérieure des bronches principales jusqu'au hile, puis les ramifications des bronches dans le poumon. En général deux à gauche, nées de l'aorte, et une à droite, née d'une artère intercostale postérieure.",
+        "course": "Suivent la face postérieure des bronches principales jusqu'au hile, puis les ramifications des bronches dans le poumon. En général deux à gauche, nées de l'aorte, et une à droite, née d'une artère intercostale postérieure. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "supplies": "Paroi des bronches, tissu du poumon et plèvre viscérale : ce sont les vaisseaux nourriciers du poumon"
       },
       "mesure": {
@@ -947,7 +947,7 @@
       ],
       "fiche": {
         "from": ["Superficial epigastric vein"],
-        "course": "Monte sous la peau de la paroi latérale du tronc, de la veine épigastrique superficielle à la veine thoracique latérale.",
+        "course": "Monte sous la peau de la paroi latérale du tronc, de la veine épigastrique superficielle à la veine thoracique latérale. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "into": ["Lateral thoracic vein"],
         "clinical": "Relie le territoire de la veine cave inférieure (par la fémorale) à celui de la cave supérieure (par l'axillaire) : elle se dilate quand l'une des deux est bouchée."
       },

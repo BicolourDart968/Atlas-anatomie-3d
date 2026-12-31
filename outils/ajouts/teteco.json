@@ -24,7 +24,7 @@
       "fiche": {
         "o": "Tubercule de la face médiale d'une masse latérale de l'atlas",
         "i": "Tubercule symétrique, de l'autre côté",
-        "course": "Tendu en travers du foramen vertébral, il passe en arrière de la dent de l'axis et l'applique contre l'arc antérieur de l'atlas. Sa face antérieure, cartilagineuse, s'articule avec la dent. Avec deux bandelettes verticales (non représentées), il forme le ligament cruciforme.",
+        "course": "Tendu en travers du foramen vertébral, il passe en arrière de la dent de l'axis et l'applique contre l'arc antérieur de l'atlas. Sa face antérieure, cartilagineuse, s'articule avec la dent. Avec deux bandelettes verticales (non représentées), il forme le ligament cruciforme. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "clinical": "Sa rupture libère la dent, qui peut alors reculer vers la moelle épinière."
       },
       "mesure": {
@@ -46,7 +46,7 @@
       "fiche": {
         "o": "Dent de l'axis, sur le côté de son sommet",
         "i": "Face médiale du condyle occipital du même côté",
-        "course": "Court et épais, il monte en dehors, au-dessus du ligament transverse de l'atlas.",
+        "course": "Court et épais, il monte en dehors, au-dessus du ligament transverse de l'atlas. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "clinical": "Les deux ligaments alaires limitent la rotation de la tête : chacun se tend quand la tête tourne du côté opposé."
       },
       "mesure": {
@@ -68,7 +68,7 @@
       "fiche": {
         "o": "Cartilage thyroïde, dans l'angle rentrant",
         "i": "Processus vocal du cartilage aryténoïde",
-        "course": "Bord supérieur libre et épaissi du cône élastique. Il forme, avec le muscle vocal situé sur son côté latéral, l'armature du pli vocal. Les deux ligaments vocaux bordent la partie antérieure de la fente glottique.",
+        "course": "Bord supérieur libre et épaissi du cône élastique. Il forme, avec le muscle vocal situé sur son côté latéral, l'armature du pli vocal. Les deux ligaments vocaux bordent la partie antérieure de la fente glottique. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "clinical": "Les muscles crico-thyroïdiens le tendent en basculant le cartilage thyroïde, ce qui rend la voix plus aiguë."
       },
       "mesure": {
@@ -91,7 +91,7 @@
       "fiche": {
         "o": "Cartilage thyroïde, dans l'angle rentrant, au-dessus du ligament vocal et sous l'attache de l'épiglotte",
         "i": "Face antérolatérale du cartilage aryténoïde, au-dessus du processus vocal",
-        "course": "Bord inférieur libre de la membrane quadrangulaire (non représentée). Il soutient le pli vestibulaire, plus écarté de la ligne médiane que le pli vocal, dont le ventricule du larynx le sépare."
+        "course": "Bord inférieur libre de la membrane quadrangulaire (non représentée). Il soutient le pli vestibulaire, plus écarté de la ligne médiane que le pli vocal, dont le ventricule du larynx le sépare. Dans l'atlas : forme schématique, ajoutée au modèle."
       },
       "mesure": {
         "bouts": [["Thyroid cartilage", "Arytenoid cartilage"]],
@@ -123,7 +123,7 @@
         "i": "Processus vocal et face antérolatérale du cartilage aryténoïde",
         "a": "Règle la tension et l'épaisseur du pli vocal, donc la hauteur et le timbre de la voix",
         "n": "Nerf vague (X), par le nerf laryngé récurrent",
-        "course": "Partie la plus médiale du muscle thyro-aryténoïdien, contre le côté latéral du ligament vocal"
+        "course": "Partie la plus médiale du muscle thyro-aryténoïdien, contre le côté latéral du ligament vocal Dans l'atlas : forme schématique, ajoutée au modèle."
       },
       "mesure": {
         "bouts": [["Thyroid cartilage", "Arytenoid cartilage"]],
@@ -161,7 +161,7 @@
         "i": "Face supérieure de l'aponévrose palatine, où il s'unit à celui du côté opposé",
         "a": "Élève le voile du palais et ferme le passage vers le nasopharynx pendant la déglutition et la parole",
         "n": "Nerf vague (X), par le plexus pharyngien",
-        "course": "Descend en avant et en dedans, sous la trompe auditive, franchit le bord supérieur du constricteur supérieur du pharynx et entre dans le voile. Droite et gauche s'y rejoignent, comme une sangle."
+        "course": "Descend en avant et en dedans, sous la trompe auditive, franchit le bord supérieur du constricteur supérieur du pharynx et entre dans le voile. Droite et gauche s'y rejoignent, comme une sangle. Dans l'atlas : forme schématique, ajoutée au modèle."
       },
       "mesure": {
         "bouts": [["Temporal bone", {"a": "Soft palate", "max": 2}]],
@@ -219,7 +219,7 @@
         "i": "Aponévrose palatine, par un tendon qui se réfléchit sous l'hamulus ptérygoïdien",
         "a": "Tend le voile du palais et ouvre la trompe auditive à la déglutition",
         "n": "Nerf mandibulaire (V3)",
-        "course": "Triangulaire, il descend le long de la lame médiale du processus ptérygoïde, en dedans du muscle ptérygoïdien médial. Son tendon tourne à angle droit sous l'hamulus et s'étale vers la ligne médiane."
+        "course": "Triangulaire, il descend le long de la lame médiale du processus ptérygoïde, en dedans du muscle ptérygoïdien médial. Son tendon tourne à angle droit sous l'hamulus et s'étale vers la ligne médiane. Dans l'atlas : forme schématique, ajoutée au modèle."
       },
       "mesure": {
         "bouts": [["Sphenoid bone", "#1"], ["#0", "#2"], ["#1", null]],
@@ -258,7 +258,7 @@
         "i": "Langue, en arrière, sur le bord latéral",
         "a": "Élève la racine de la langue, abaisse le voile du palais et rétrécit l'isthme du gosier",
         "n": "Nerf vague (X), par le plexus pharyngien, à la différence des autres muscles de la langue",
-        "course": "Soulève la muqueuse en un repli, l'arc palato-glosse, qui limite en avant la loge de la tonsille palatine"
+        "course": "Soulève la muqueuse en un repli, l'arc palato-glosse, qui limite en avant la loge de la tonsille palatine Dans l'atlas : forme schématique, ajoutée au modèle."
       },
       "mesure": {
         "bouts": [["Soft palate", "Tongue"]],
@@ -300,7 +300,7 @@
         "i": "Bord latéral de la langue, jusque près de son apex ; quelques fibres se mêlent au muscle hyo-glosse",
         "a": "Recule la langue et la soulève",
         "n": "Nerf hypoglosse (XII)",
-        "course": "Le plus antérieur et le plus court des trois muscles attachés au processus styloïde. Il descend en avant et en dedans, entre les artères carotides interne et externe, passe sous le bord inférieur du constricteur supérieur du pharynx et gagne la langue."
+        "course": "Le plus antérieur et le plus court des trois muscles attachés au processus styloïde. Il descend en avant et en dedans, entre les artères carotides interne et externe, passe sous le bord inférieur du constricteur supérieur du pharynx et gagne la langue. Dans l'atlas : forme schématique, ajoutée au modèle."
       },
       "mesure": {
         "bouts": [["Temporal bone", "Tongue"]],
