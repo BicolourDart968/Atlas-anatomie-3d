@@ -23,11 +23,11 @@ Limite : la synthèse est très longue. Une structure citée une seule fois, sou
 | Chapitre | Structures 3D |
 |---|---|
 | Ostéologie : colonne et thorax, tête, membre supérieur, membre inférieur | 51, 20, 32, 32 |
-| Arthrologie : colonne et tête, membre supérieur, membre inférieur | 19, 39, 52 |
-| Myologie : tête et cou, thorax et abdomen, dos et nuque, membre supérieur, membre inférieur | 66, 35, 36, 72, 77 |
-| Neurologie : SNC, nerfs spinaux et plexus, nerfs crâniens et SNA | 42, 77, 43 |
-| Cœur, artères, veines, lymphatique | 35, 94, 54, 30 |
-| Appareils respiratoire, digestif, urogénital | 25, 30, 15 |
+| Arthrologie : colonne et tête, membre supérieur, membre inférieur | 21, 39, 52 |
+| Myologie : tête et cou, thorax et abdomen, dos et nuque, membre supérieur, membre inférieur | 71, 41, 36, 73, 78 |
+| Neurologie : SNC, nerfs spinaux et plexus, nerfs crâniens et SNA | 44, 92, 48 |
+| Cœur, artères, veines, lymphatique | 36, 109, 57, 33 |
+| Appareils respiratoire, digestif, urogénital | 27, 30, 15 |
 | TP : pelvien postérieur, pelvien antérieur, thoracique antérieur, thoracique postérieur | 70, 64, 68, 69 |
 | TP : examen de surface (repères) | 70 |
 

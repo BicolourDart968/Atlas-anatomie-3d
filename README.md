@@ -1,6 +1,6 @@
 # Atlas d'anatomie 3D
 
-Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : 4 131 structures et 1 120 repères osseux nommés en français, latin et anglais.
+Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : plus de 4 300 structures et 1 205 repères osseux nommés en français, latin et anglais.
 
 **Ouvrir l'atlas : https://bicolourdart968.github.io/Atlas-anatomie-3d/**
 
@@ -11,12 +11,13 @@ Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : 4 131 struct
 - Groupes : chaque niveau de la hiérarchie (« Compartiment antérieur du bras »…) s'ouvre en fiche de groupe, avec la liste des structures incluses, et peut être isolé, estompé ou cadré d'un coup.
 - Recherche par nom dans les trois langues ; les groupes sont proposés en premier (« œil » se tape aussi « oeil »).
 - Mode Mouvement : 53 mouvements (tête et cou, rachis, épaule, coude, main, hanche, genou, pied) joués sur le modèle, avec les muscles moteurs, synergistes et antagonistes, qui raccourcissent ou s'allongent ; et un quiz « Mouvements ».
-- Neuroanatomie : le bouton « Cerveau » isole l'encéphale. « Lobes » retire un hémisphère entier, un lobe ou tout le cortex d'un coup. « Étudier » ouvre 11 thèmes du cours et 8 coupes frontales et horizontale (ou un plan mobile), dont trois (genou du corps calleux, foramens de Monro, postérieure) qui disent quelles structures médianes et latérales sont visibles ou non et par où elles passent, et montre les rapports de chaque structure, dans la fiche et en 3D.
+- Neuroanatomie : le bouton « Cerveau » isole l'encéphale. « Lobes » retire un hémisphère entier, un lobe ou tout le cortex d'un coup. « Étudier » ouvre 12 thèmes du cours et 8 coupes frontales et horizontale (ou un plan mobile), dont trois (genou du corps calleux, foramens de Monro, postérieure) qui disent quelles structures médianes et latérales sont visibles ou non et par où elles passent, et montre les rapports de chaque structure, dans la fiche et en 3D.
 - Vue éclatée : quand une partie est isolée, le curseur « Écarter » écarte les structures pour voir les profondes.
 - Mode dissection, quiz « Localiser », « Nommer » et « Fiches musculaires » (origine, terminaison, action, innervation).
 - « Réviser » est rangé par cours de l'UCLouvain : WMDS1103 (bac 1, par système) et WMDS1258 (bac 2 : neuroanatomie, dissections, coupes et cas cliniques). Dans chaque matière, on choisit une région, un chapitre ou tout mélangé, et toutes les structures ou seulement celles qui ne sont pas maîtrisées ; un rapport liste les maîtrisées et les non maîtrisées. « Quiz libre » interroge sur les couches affichées.
 - « Ma progression » : jours d'affilée, réponses et réussite des 7 derniers jours, maîtrise et travail par matière, notes des derniers examens.
-- Fiches en français pour chaque structure : situation, rapports, fonction, vascularisation et innervation, clinique.
+- Fiches en français pour la plupart des structures (plus de 8 sur 10) : situation, rapports, fonction, vascularisation et innervation, clinique.
+- Reliefs osseux : la fiche d'un os liste ses reliefs ; toucher un nom le montre sur l'os.
 - Révision espacée : chaque réponse aux quiz « Localiser », « Nommer » et « Fiches » programme la prochaine révision (1, 3, 7, 16, puis 35 jours) ; « À revoir aujourd'hui » interroge ce qui est dû.
 - Chrono facultatif pour « Nommer » (20, 10 ou 5 secondes par question), réglé dans le menu « Réviser ».
 - « Maîtrise en 3D » : une région ou un chapitre coloré selon le niveau de chaque structure. La progression reste sur l'appareil ; elle s'exporte, s'importe et s'efface.
