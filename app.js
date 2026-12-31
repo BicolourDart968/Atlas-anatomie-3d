@@ -9022,6 +9022,15 @@ function reportList(ns) {
 }
 function wireSubjects() {
   $("#coFree").onclick = () => subjectOpen(SUBJECT_FREE);
+  $("#qExam").onclick = () => {
+    subjectOpen(subjectList().find((m) => m.ex.includes("exam")));
+    menuPage("exam");
+  };
+  // An activity started from the page of a subject goes back to it when it is left.
+  $("#quizMenu").addEventListener("click", (e) => {
+    if (e.target.closest("#coTiles .tile, #coReview, #exStart")) subject.from = subject.now;
+    else if (e.target.closest("#coFree, #qReview")) subject.from = null;
+  });
   $("#coBack").onclick = () => {
     subjectHome();
     menuPage("quiz");
@@ -9047,9 +9056,11 @@ function wireSubjects() {
   $("#btnQuiz").addEventListener("click", subjectHome);
   // ui.js, once an activity is left by « Quitter »: the result of a session of three answers or more, and what was missed.
   document.addEventListener("atlas-quitte", () => {
-    let s = subject.last;
-    subject.last = null;
+    let s = subject.last,
+      from = subject.from;
+    subject.last = subject.from = null;
     if (s && s.log.size && s.total >= 3) reportOpen(s);
+    else if (from && from !== SUBJECT_FREE && from === subject.now) subjectOpen(from, $("#qTheme").value);
   });
 }
 // The subject of the last visit: « À revoir » takes its new structures there.
