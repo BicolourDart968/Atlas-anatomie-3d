@@ -79,7 +79,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 - Maîtrise : `enterMastery({ t, set })`, `leaveMastery` (appelée par `leaveBrain`, donc à l'entrée de tout autre mode), `masteryKeep` (filtre de `isShown`), `progressExport`, `progressImport`, `progressErase`.
 - Cas cliniques (`// ---- Clinical cases`) : `startCases`, `caseNext`, `caseSide` (vue de départ où la cible se voit), `caseTap`, `caseNear` (tolérance au doigt pour les cibles fines), `caseAnswer`, `casesEnd` ; filtre `caseKeep` de `isShown` ; `quizState.mode = "cas"`.
 - QCM d'annales (`// ---- QCM of past exams`) : `startQcm`, `qcmNext`, `qcmCorrect`, `qcmSection`, `qcmEnd` ; `quizState.mode = "qcm"` ; questions dans `data/qcm.json` (cinq propositions vrai ou faux justifiées), à compléter à la main, format en tête de `outils/coupes-qcm.mjs`.
-- Coupes à dessiner (`// ---- « Coupes à dessiner »`) : `startTopo`, `leaveTopo` (appelée par `studyEnter`), `topoIn3d` ; panneau `#topo`, `body[data-mode]` = `quiz`. Meilleurs scores : clé localStorage `atlas-topo` ; les réponses passent par `reviewRecord`.
+- Coupes à dessiner (`// ---- « Coupes à dessiner »`) : `startTopo`, `leaveTopo` (appelée par `studyEnter`), `topoIn3d`, `topoModel` (le modèle à côté du tableau : classe `topo3d` du `body`, qui rétrécit `#view` ; filtre `caseKeep`), corrigé à côté du dessin (`splitBoard` de `topo.js`, classe `topoSplit`) ; panneau `#topo`, `body[data-mode]` = `quiz`. Meilleurs scores : clé localStorage `atlas-topo` ; les réponses passent par `reviewRecord`.
 - Examen : `examState`, `startExam`, `showPin`, `finishExam`, `quitExam` (plans de coupe `renderer.clippingPlanes`). Une réponse est comparée par `nameMatches` ; les mots de `PRECISIONS` (branche superficielle, long, latéral…) doivent être les bons. Test : `node outils/examen-test.mjs`.
 - Examen chronométré (`// ---- Timed dissection exam`) : `examState.timed`, `startTimed`, `stationShow`, `stationPlace` (écarte les structures `ote`), `finishTimed`, `timedClear` (appelée par `quitExam`) ; `clockRun` sert aussi au chrono de « Nommer ». Questions et réponses dans `outils/stations/source.mjs` ; après un changement, ou si la géométrie change : `node outils/stations.mjs` (`--voir` pour les images) puis `node outils/versions.mjs`. Test : `node outils/examen-chrono-test.mjs`.
 - Mouvement (section `// ---- Motion mode`) : `enterMotion`, `leaveMotion`, `motionSelect`, `motionBuild`, `motionSeek`, `motionIntersect`, `motionSegments`, `motionSkin`, `motionMenuBuild` (menu replié par région), `motionRolesOf`. Quiz Mouvements : `motionQuizStart` (score dans `quizState`).
@@ -127,7 +127,8 @@ Les coupes sont des schémas composés à la main, dans la disposition, les coul
 ```
 node outils/topo.mjs                       # refait data/topo.json ; dit un nom inconnu ou un dessin illisible
 node outils/topo/voir.mjs <dossier> genou  # image d'une coupe, ou de toutes (2 s)
-node outils/topo-test.mjs                  # données et exercices, téléphone et bureau (30 s, carte graphique)
+node outils/matieres.mjs                   # coupe ajoutée : son nombre dans « Réviser »
+node outils/topo-test.mjs                  # données et exercices, téléphone et bureau (80 s, carte graphique)
 ```
 
 ## Corriger un muscle

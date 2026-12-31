@@ -32,7 +32,7 @@ export default {
     ["m", "E2", "Muscle extenseur de l'index (tendon)", "Extensor indicis", "bleu", "A 410,865 431,865 461,889 459,905 435,903 412,885", [336, 1075, 43], "À côté du tendon de l'extenseur des doigts pour l'index."],
     ["m", "ECD", "Muscle extenseur des doigts (tendons)", "Extensor digitorum", "tendon", "A 358,862 386,860 430,896 428,912 388,905 363,885; A 708,961 739,950 784,963 797,979 773,990 726,983; A 1008,909 1047,887 1095,880 1082,903 1042,921 1010,923; A 1212,797 1238,778 1275,773 1270,791 1232,813 1214,811", [672, 1131, 43], "Un tendon pour chaque doigt long, pas pour le pouce."],
     ["m", "E5", "Muscle extenseur du petit doigt (tendon)", "Extensor digiti minimi", "tendon", "A 1270,748 1294,730 1324,735 1317,753 1288,764", [1400, 896, 43], "À côté du tendon de l'extenseur des doigts pour le petit doigt."],
-    ["a", "RPS", "Rameau palmaire superficiel de l'artère radiale", "", "rose", "O 390,398 19 12 10; S 430,396 11 8; L7 381,388 361,356 349,318; L7 349,325 314,309 276,314; L7 354,323 381,305 412,302", [392, 233, 40], "Il traverse les muscles du pouce pour rejoindre l'arcade superficielle."],
+    ["a", "RPS", "Rameau palmaire superficiel de l'artère radiale", "", "rose", "O 390,398 19 12 10; S 430,394 10 7; S 364,410 7 6; L7 381,388 361,356 349,318; L7 349,325 314,309 276,314; L7 354,323 381,305 412,302", [392, 233, 40], "Il traverse les muscles du pouce pour rejoindre l'arcade superficielle."],
     ["a", "APS", "Arcade palmaire superficielle", "Superficial palmar arch", "orange", "A 726,486! 784,470 874,448 952,432 997,432! 986,446 896,459 806,486 730,500!; @bleu L9 719,475 773,461 833,450; @bleu L9 889,457 941,452 981,455", [896, 253, 45], "Devant les tendons ; l'artère ulnaire en est l'origine principale."],
     ["a", "APP", "Arcade palmaire profonde", "Deep palmar arch", "rose", "O 599,634 56 15 22; S 633,607 16 7 10", [641, 237, 45], "Derrière les tendons, contre les métacarpiens ; l'artère radiale en est l'origine principale."],
     ["a", "AR", "Artère radiale", "Radial artery", "rose", "O 457,674 38 15 -14; S 511,672 20 8 -8", [60, 960, 40], "Elle traverse le premier espace puis l'adducteur du pouce."],
@@ -49,5 +49,6 @@ export default {
     ["c", "BDNR", "Branches dorsales du nerf radial", "Dorsal digital branches of radial nerve", "sapin", "L9 125,652 132,685; L10 343,905 379,927; L10 607,970 645,990", [168, 952, 43], "Peau du dos, moitié latérale."],
     ["c", "BDNU", "Branches dorsales du nerf ulnaire", "Dorsal branch of ulnar nerve", "bleu", "L12 1216,849 1198,871; L10 959,972 997,970; L12 1364,688 1357,715", [1254, 1008, 45], "Peau du dos, moitié médiale."],
     ["w", "", "Voie palmaire", "", "blanc", "W 762,168 766,246 771,336", null, "À travers la peau et l'aponévrose palmaires : on tombe sur l'arcade superficielle, puis sur les tendons."],
+    ["w", "", "Voie dorsale", "", "blanc", "L10 705,1094 686,1035 690,990 722,955 788,935; L10 749,927 788,935! 760,964", null, "Vers un métacarpien, en contournant les tendons extenseurs."],
   ],
 };

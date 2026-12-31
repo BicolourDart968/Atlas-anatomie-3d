@@ -14,7 +14,7 @@ const shuffle = (a) => {
   return a;
 };
 const KEY = "atlas-topo";
-let api, coupes, box, board, screen, cancelled;
+let api, coupes, box, board, twin, screen, cancelled;
 
 // ---- Colours of the board, those of the course.
 const BOARD = "#17211b",
@@ -24,14 +24,16 @@ const BOARD = "#17211b",
     fascia: "#86b1e6",
     bleu: "#3f8ae8",
     ciel: "#9cc8f5",
+    petrole: "#3f7f80",
     cartilage: "#a9c4ee",
     tendon: "#93b7e0",
     rouge: "#c7604d",
     brun: "#a98463",
     olive: "#bcae45",
-    violet: "#a55fae",
+    violet: "#c680ba",
     rouge2: "#f58b7c",
     rose: "#ea5fc6",
+    pale: "#f3a0b4",
     orange: "#f3ab6c",
     vert: "#a6e05f",
     sapin: "#46b274",
@@ -39,6 +41,7 @@ const BOARD = "#17211b",
     noeud: "#5d9c7c",
     jaune: "#f5e63a",
     gris: "#aab3b0",
+    noir: "#070b09",
     blanc: "#f7f7f2",
     bad: "#ff8f8f",
   },
@@ -58,7 +61,7 @@ const sigle = (i) => i.s.replace(/\s+/g, " "),
 function prepare(c) {
   for (let i of c.items) {
     i.o = i.d.find((d) => d[0] === "O" || d[0] === "D")?.[3];
-    i.areas = i.o ? [] : i.d.filter((d) => d[0] === "A").map((d) => d[3]);
+    i.areas = i.o ? [] : i.d.filter((d) => d[0] === (i.d.some((d) => d[0] === "A") ? "A" : "E")).map((d) => d[3]);
   }
   return c;
 }
@@ -136,6 +139,8 @@ class Board {
     this.frame ||= requestAnimationFrame(() => {
       this.frame = 0;
       this.draw();
+      // The other half of a split board moves with this one.
+      if (this.mate) ((this.mate.zoom = this.zoom), this.mate.draw());
     });
   }
   down(e) {
@@ -214,7 +219,7 @@ class Board {
     g.setTransform(1, 0, 0, 1, 0, 0);
     return i.d.some(([t, , w, d]) => {
       if (t === "H") return d.some((l) => ((g.lineWidth = w + 2 * more), g.isPointInStroke(open2(l), x, y)));
-      if (t !== "L" && t !== "AA" && t !== "T") return false;
+      if (t !== "L" && t !== "AA" && t !== "T" && t !== "W") return false;
       g.lineWidth = w + 2 * more;
       return g.isPointInStroke(t === "AA" ? closed(d) : open2(d), x, y);
     });
@@ -233,9 +238,10 @@ class Board {
     let line = (more) => list.findLast((i) => this.onLine(i, x, y, more)),
       drawn = line(1);
     if (drawn) return drawn;
-    if (near?.d < 5 * px) return near.i;
-    let area = list.filter((i) => this.inside(i, x, y)).at(-1);
-    if (area && area.k !== "o") return area;
+    let area = list.filter((i) => this.inside(i, x, y)).at(-1),
+      solid = area && area.k !== "o";
+    if (near?.d < (solid ? 2.5 : 5) * px) return near.i;
+    if (solid) return area;
     return line(3 * px) || (near?.d < (area ? 8 : 15) * px ? near.i : null) || area || line(7 * px) || line(12 * px) || null;
   }
   draw() {
@@ -263,7 +269,7 @@ class Board {
     for (let p of this.pins || []) {
       let r = 11 / f.s;
       g.lineWidth = 2 / f.s;
-      g.strokeStyle = g.fillStyle = p.state ? (p.state === "ok" ? CHALK.ner : CHALK.bad) : CHALK.white;
+      g.strokeStyle = g.fillStyle = p.state ? (p.state === "ok" ? CHALK.vert : CHALK.bad) : CHALK.blanc;
       if (p.to) {
         g.setLineDash([5 / f.s, 4 / f.s]);
         g.beginPath();
@@ -360,6 +366,8 @@ function drawSection(g, C, show, f, dpr) {
     l.fillStyle = c;
     l.fill(closed(d));
   };
+  // The depth of a cavity, smudged in black or grey, under everything.
+  chalk(() => each(["E"], (i, t, c, width, d) => ((l.fillStyle = c), l.fill(closed(d)))), 0.5, 0.45);
   chalk(() => each(["A"], fills), 0, 0.2);
   chalk(() => each(["A"], fills), 0.95, 0.5);
   chalk(
@@ -379,7 +387,7 @@ function drawSection(g, C, show, f, dpr) {
       });
     },
     0.75,
-    0.75,
+    0.4,
   );
   // The chalk is pressed harder near the edge.
   chalk(
@@ -438,14 +446,15 @@ function drawSection(g, C, show, f, dpr) {
     each(["W"], (i, t, c, width, d) => {
       let n = d.length,
         k = Math.max(0, n - 10),
-        a = Math.atan2(d[n - 1] - d[k + 1], d[n - 2] - d[k]);
+        a = Math.atan2(d[n - 1] - d[k + 1], d[n - 2] - d[k]),
+        head = Math.min(50, Math.max(28, Math.hypot(d[n - 2] - d[0], d[n - 1] - d[1]) * 0.35));
       l.strokeStyle = c;
       line(12);
       l.stroke(open2(d));
       for (let b of [0.5, -0.5]) {
         l.beginPath();
         l.moveTo(d[n - 2], d[n - 1]);
-        l.lineTo(d[n - 2] - Math.cos(a + b) * 62, d[n - 1] - Math.sin(a + b) * 62);
+        l.lineTo(d[n - 2] - Math.cos(a + b) * head, d[n - 1] - Math.sin(a + b) * head);
         l.stroke();
       }
     });
@@ -458,7 +467,7 @@ function drawSection(g, C, show, f, dpr) {
     let edge = (2.4 * dpr) / f.s;
     for (let [t, , width, d] of i.d) {
       if (t === "S" || (i.o && t !== "O" && t !== "D")) continue;
-      let shape = t === "O" || t === "D" ? oval(d, 9) : t === "A" ? closed(d) : null;
+      let shape = t === "O" || t === "D" ? oval(d, 9) : t === "A" || t === "E" ? closed(d) : null;
       g.globalAlpha = shape ? 0.28 : 0.6;
       if (shape) g.fill(shape);
       g.lineWidth = shape ? edge : width + 2 * edge;
@@ -512,7 +521,7 @@ function drawSection(g, C, show, f, dpr) {
   }
   for (let i of items) {
     if (show.marks?.get(i) === "ask") text("?", [...i.c, i.o ? Math.max(60, i.o[3] * 1.8) : 72], "#ffffff");
-    else if (labelled(i)) text(i.s, i.l, i.k === "m" || i.k === "o" ? CHALK.blanc : CHALK[i.col]);
+    else if (labelled(i)) text(i.s, i.l, i.k === "m" || i.k === "o" || i.col === "brun" || i.col === "noir" ? CHALK.blanc : CHALK[i.col]);
   }
 }
 
@@ -541,7 +550,7 @@ const EXERCISES = [
   ["completer", "Compléter", "Il manque des vaisseaux, des nerfs et des muscles : remettez-les à leur place."],
   ["dessiner", "Dessiner", "Tableau vide : dessinez, puis comparez étape par étape."],
 ];
-let choice = { zone: "", how: "nommer" };
+let choice = { zone: "", how: "nommer", model: false, split: false };
 function panel(title, sub, text) {
   $("#tpTitle", box).textContent = title;
   $("#tpSub", box).textContent = sub || "";
@@ -558,6 +567,32 @@ function onBoard(yes) {
   box.classList.toggle("tpMenu", !yes);
   box.classList.toggle("tpDraw", choice.how === "dessiner"); // the board as large as the text allows
   $("#tpTools", box).hidden = true;
+  $("#tpViews", box).hidden = !yes;
+  $("#tpSplit", box).hidden = true;
+  splitBoard(null);
+}
+// The board in two (wide screens): the student's drawing on the left, the section on the right with what show says. show null: one board again.
+const wide = matchMedia("(min-width: 900px)");
+function splitBoard(show) {
+  document.body.classList.toggle("topoSplit", !!show);
+  $("#tpTwin", box).hidden = $("#tpMine", box).hidden = $("#tpTrue", box).hidden = !show;
+  board.mate = show ? twin : null;
+  twin.mate = show ? board : null;
+  twin.coupe = show ? board.coupe : null;
+  if (!show) return;
+  twin.show = show;
+  twin.zoom = board.zoom;
+  twin.draw();
+}
+// The 3D model of the region beside the board, in any exercise: app.js shows it in the place left by the class topo3d.
+async function model(c) {
+  let b = $("#tpModel", box);
+  b.setAttribute("aria-pressed", choice.model);
+  b.textContent = "Modèle 3D à côté";
+  if (!choice.model || !c) return api.model(null);
+  b.textContent = "Modèle 3D : chargement…";
+  let ok = await api.model(c).catch(() => false);
+  if (ok !== null) b.textContent = ok ? "Modèle 3D à côté" : "Modèle 3D indisponible"; // null: another request has replaced this one
 }
 function orient(C) {
   let [up, right] = C.bords,
@@ -577,6 +612,7 @@ function orient(C) {
 function menu() {
   screen = "menu";
   onBoard(false);
+  model(null);
   board.coupe = null;
   let { body, foot } = panel(
       "Coupes à dessiner",
@@ -626,6 +662,8 @@ function start(c) {
   board.free = false;
   board.hideStrokes = false;
   orient(c);
+  model(c);
+  $("#tpModel", box).onclick = () => ((choice.model = !choice.model), model(c));
   ({ voir: look, nommer: naming, completer: missing, dessiner: drawing })[(screen = choice.how)](c);
 }
 const asked = (c) => c.items.filter((i) => i.q !== 0);
@@ -659,8 +697,11 @@ function look(c) {
   let choose = (i) => {
     board.show = i ? { marks: new Map([[i, "ok"]]) } : {};
     board.draw();
+    api.light(i?.en);
     page(i);
   };
+  // A touch on the model beside: the same structure on the section.
+  board.fromModel = (en) => choose(c.items.find((i) => i.en === en) || null);
   board.tap = (x, y) => choose(board.hit(x, y));
   page(null);
 }
@@ -685,6 +726,7 @@ function naming(c) {
       good += right;
       if (i.en) api.record(i.en, right);
       known.add(i);
+      api.light(i.en);
       board.tap = null;
       board.show = { names: known, marks: new Map([...(right || !pick ? [] : [[pick, "bad"]]), [i, "ok"]]) };
       board.draw();
@@ -699,6 +741,7 @@ function naming(c) {
       foot.append(go);
       go.focus({ preventScroll: true });
     };
+    api.light();
     board.show = { names: known, marks: new Map(show ? [[i, "ask"]] : []) };
     board.draw();
     let { body, foot } = panel(show ? "Quelle est cette structure ?" : `Touchez : ${i.fr}`, `${n} sur ${deck.length} · ${c.titre}`);
@@ -874,15 +917,28 @@ function drawing(c) {
     button("Corriger", () => compare(1), "btn primary"),
   );
 
+  // What the correction shows, over the student's drawing or beside it.
+  let shown = {},
+    split = $("#tpSplit", box),
+    view = () => {
+      let two = choice.split && wide.matches && board.strokes.length > 0;
+      split.hidden = !board.strokes.length;
+      split.setAttribute("aria-pressed", two);
+      board.show = two ? { upto: 0 } : shown;
+      splitBoard(two ? shown : null);
+      board.draw();
+      return two;
+    };
   let had = new Set();
   let steps = [1, 2, 3, 4, 5, 6, 7].filter((e) => c.items.some((i) => i.e === e));
   let compare = (e) => {
     tools.hidden = true;
     board.pen = null;
     board.free = true;
-    board.show = { upto: e };
-    board.draw();
-    let k = steps.indexOf(e),
+    shown = { upto: e };
+    split.onclick = () => ((choice.split = !choice.split), (board.hideStrokes = false), compare(e));
+    let two = view(),
+      k = steps.indexOf(e),
       { body, foot } = panel(
         STEPS[e],
         `Étape ${k + 1} sur ${steps.length} · ${c.titre}`,
@@ -899,7 +955,7 @@ function drawing(c) {
       list.append(l);
     }
     body.append(list);
-    if (board.strokes.length) {
+    if (board.strokes.length && !two) {
       let b = button("Masquer mon dessin", () => {
         board.hideStrokes = !board.hideStrokes;
         b.textContent = board.hideStrokes ? "Montrer mon dessin" : "Masquer mon dessin";
@@ -922,9 +978,14 @@ function drawing(c) {
       out = all.filter((i) => !had.has(i));
     for (let i of all) if (i.en) api.record(i.en, had.has(i));
     keepScore(c.id, "dessiner", had.size, all.length);
-    board.hideStrokes = true;
-    board.show = { marks: new Map(out.map((i) => [i, "bad"])) };
-    board.draw();
+    shown = { marks: new Map(out.map((i) => [i, "bad"])) };
+    split.onclick = () => {
+      choice.split = !choice.split;
+      board.hideStrokes = !choice.split;
+      view();
+    };
+    board.hideStrokes = !(choice.split && wide.matches);
+    view();
     let { body, foot } = panel(
       `${had.size} sur ${all.length}`,
       c.titre,
@@ -946,6 +1007,7 @@ export async function open(given) {
   box = api.box;
   cancelled = false;
   board ||= new Board($("#tpBoard", box));
+  twin ||= new Board($("#tpTwin", box));
   if (!coupes) {
     let r = await fetch("data/topo.json");
     if (!r.ok) throw new Error("HTTP " + r.status);
@@ -959,8 +1021,11 @@ export function close() {
   cancelled = true;
   if (!box) return;
   box.hidden = true;
+  splitBoard(null);
   board.coupe = null;
   board.strokes = [];
 }
-export const state = () => ({ screen, board, coupes });
+// A structure touched on the model beside: only « Observer » answers, elsewhere it would give the solution.
+export const touched = (en) => screen === "voir" && board.fromModel?.(en);
+export const state = () => ({ screen, board, twin, coupes });
 export { drawSection, prepare }; // outils/topo/voir.mjs
