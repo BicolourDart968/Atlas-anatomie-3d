@@ -137,6 +137,24 @@ async function run([name, viewport]) {
   check(/^1 sur \d+$/.test(await title()), `${name} : dessiner, ${await title()}`);
   await shot("dessiner-fin");
 
+  // Le modèle à côté du tableau, filtré, puis rendu ; une structure touchée sur la coupe s'y allume.
+  await foot("Autre coupe");
+  await how("Observer");
+  await section("genou");
+  await page.click("#tpModel");
+  await page.waitForFunction(() => document.querySelector("#tpModel").textContent === "Modèle 3D à côté" && document.body.classList.contains("topo3d"));
+  await page.waitForTimeout(1800);
+  const [v, b] = [await page.locator("#view").boundingBox(), await page.locator("#topo").boundingBox()];
+  check(name === "bureau" ? Math.abs(v.x + v.width - b.x) < 2 : Math.abs(v.y + v.height - b.y) < 2, `${name} : le modèle et le tableau se recouvrent`);
+  await page.click('.tpList button:has-text("Fémur")');
+  await page.waitForTimeout(400);
+  await shot("modele");
+  await (name === "telephone" ? page.touchscreen.tap(v.x + v.width / 2, v.y + v.height / 2) : page.mouse.click(v.x + v.width / 2, v.y + v.height / 2));
+  await page.waitForTimeout(300);
+  check((await title()) && (await page.isHidden("#sheet")), `${name} : toucher le modèle ouvre une fiche`);
+  await page.click("#tpModel");
+  check(await page.evaluate(() => !document.body.classList.contains("topo3d") && document.querySelector("#tools").hidden), `${name} : le modèle reste après l'avoir fermé`);
+
   // La 3D, puis le retour et la sortie.
   await foot("Voir en 3D");
   await page.waitForFunction(() => document.querySelector("#toast").textContent.startsWith("Ce que la coupe"));

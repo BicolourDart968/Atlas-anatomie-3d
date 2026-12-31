@@ -543,7 +543,7 @@ const EXERCISES = [
   ["completer", "Compléter", "Il manque des vaisseaux, des nerfs et des muscles : remettez-les à leur place."],
   ["dessiner", "Dessiner", "Tableau vide : dessinez, puis comparez étape par étape."],
 ];
-let choice = { zone: "", how: "nommer", split: false };
+let choice = { zone: "", how: "nommer", model: false, split: false };
 function panel(title, sub, text) {
   $("#tpTitle", box).textContent = title;
   $("#tpSub", box).textContent = sub || "";
@@ -577,6 +577,16 @@ function splitBoard(show) {
   twin.zoom = board.zoom;
   twin.draw();
 }
+// The 3D model of the region beside the board, in any exercise: app.js shows it in the place left by the class topo3d.
+async function model(c) {
+  let b = $("#tpModel", box);
+  b.setAttribute("aria-pressed", choice.model);
+  b.textContent = "Modèle 3D à côté";
+  if (!choice.model || !c) return api.model(null);
+  b.textContent = "Modèle 3D : chargement…";
+  let ok = await api.model(c).catch(() => false);
+  if (ok !== null) b.textContent = ok ? "Modèle 3D à côté" : "Modèle 3D indisponible"; // null: another request has replaced this one
+}
 function orient(C) {
   let [up, right] = C.bords,
     other = {
@@ -595,6 +605,7 @@ function orient(C) {
 function menu() {
   screen = "menu";
   onBoard(false);
+  model(null);
   board.coupe = null;
   let { body, foot } = panel(
       "Coupes à dessiner",
@@ -644,6 +655,8 @@ function start(c) {
   board.free = false;
   board.hideStrokes = false;
   orient(c);
+  model(c);
+  $("#tpModel", box).onclick = () => ((choice.model = !choice.model), model(c));
   ({ voir: look, nommer: naming, completer: missing, dessiner: drawing })[(screen = choice.how)](c);
 }
 const asked = (c) => c.items.filter((i) => i.q !== 0);
@@ -677,8 +690,11 @@ function look(c) {
   let choose = (i) => {
     board.show = i ? { marks: new Map([[i, "ok"]]) } : {};
     board.draw();
+    api.light(i?.en);
     page(i);
   };
+  // A touch on the model beside: the same structure on the section.
+  board.fromModel = (en) => choose(c.items.find((i) => i.en === en) || null);
   board.tap = (x, y) => choose(board.hit(x, y));
   page(null);
 }
@@ -703,6 +719,7 @@ function naming(c) {
       good += right;
       if (i.en) api.record(i.en, right);
       known.add(i);
+      api.light(i.en);
       board.tap = null;
       board.show = { names: known, marks: new Map([...(right || !pick ? [] : [[pick, "bad"]]), [i, "ok"]]) };
       board.draw();
@@ -717,6 +734,7 @@ function naming(c) {
       foot.append(go);
       go.focus({ preventScroll: true });
     };
+    api.light();
     board.show = { names: known, marks: new Map(show ? [[i, "ask"]] : []) };
     board.draw();
     let { body, foot } = panel(show ? "Quelle est cette structure ?" : `Touchez : ${i.fr}`, `${n} sur ${deck.length} · ${c.titre}`);
@@ -1000,5 +1018,7 @@ export function close() {
   board.coupe = null;
   board.strokes = [];
 }
+// A structure touched on the model beside: only « Observer » answers, elsewhere it would give the solution.
+export const touched = (en) => screen === "voir" && board.fromModel?.(en);
 export const state = () => ({ screen, board, twin, coupes });
 export { drawSection, prepare }; // outils/topo/voir.mjs
