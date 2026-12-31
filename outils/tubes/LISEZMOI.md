@@ -7,7 +7,8 @@
 1. Géométrie corrigée **sans** les tubes : `node outils/hors-os/extraire.mjs <dossier> "?avant-tubes" detaille`.
 2. `python outils/tubes/generer.py <dossier>` écrit `data/tubes.json` (environ une minute, trois processus).
 3. `python outils/tubes/plexus.py <dossier>` repose le plexus brachial (ci-dessous). Sans cette étape, l'ancien « M » revient.
-4. `node outils/precalcul.mjs` refait `data/calculs` et `data/versions.json`.
+4. `python outils/tubes/affiner.py <dossier>`, en tout dernier et une seule fois : calibres et raccords (ci-dessous).
+5. `node outils/precalcul.mjs` refait `data/calculs` et `data/versions.json`.
 
 ## Ce que fait generer.py
 
@@ -49,7 +50,7 @@ Un nerf couché s'écrit `{"axe": [x, y, z, r…], "plat": [k, wx, wy, wz…]}` 
 
 `plexus.py` passe après tous les autres, y compris quand `retouches.py` ou `coucher.py` est lancé seul. Il pose les faisceaux, le « M » et le début des branches terminales contre l'artère axillaire, d'après l'application Anatomy Learning (demande de Maxime, décembre 2026) :
 
-- l'artère d'abord : `outils/vaisseaux/aligner.py` lui donne un arc régulier sous la clavicule. Si elle bouge, relancer `plexus.py` ;
+- l'artère d'abord : `outils/vaisseaux/aligner.py` lui donne un arc régulier sous la clavicule. `outils/vaisseaux/calibrer.py` son calibre. `plexus.py` lit ce rayon le long de l’artère. Si elle bouge, relancer `plexus.py` puis `affiner.py` ;
 - le musculo-cutané quitte le faisceau latéral environ 20 mm au-dessus de la pointe du M ;
 - le faisceau médial finit au bas de la 2e côte (y 1378) et donne l'ulnaire et la racine médiale du médian ;
 - la pointe du M est devant l'artère, entre la 2e et la 3e côte (y 1370) ; l'ulnaire reste contre le bord médial de l'artère ;
@@ -58,6 +59,15 @@ Un nerf couché s'écrit `{"axe": [x, y, z, r…], "plat": [k, wx, wy, wz…]}` 
 - `CALIBRES` : rayon au plus des faisceaux et des nerfs du bras ; `COLLATERALES` : celui des collatérales de tous les plexus et des branches cutanées, nettement plus fines pour que médian, ulnaire et musculo-cutané se lisent d'abord.
 
 Le nerf cutané médial du bras garde son tracé et son calibre ; seuls ses 5 premiers millimètres s'affinent, dans le faisceau médial.
+
+## Calibres, raccords, nerfs contre une artère
+
+`affiner.py` passe après `plexus.py`, sur sa sortie (demande de Maxime, décembre 2026 : collatérales nettement plus fines, aucun ressaut entre un gros nerf et un petit). Le relancer sur son propre résultat adoucirait encore les tracés : repartir de `plexus.py`.
+
+- `CALIBRES` : rayon au plus de chaque nerf, collatérales surtout. `GROS` : sciatique, tibial et fibulaire commun gardent le leur. `FIXES` : racines, ganglions, sympathique, nerfs du crâne et plexus haut, laissés tels quels. Ces calibres sont **plus fins que l'anatomie** (`outils/nerfs/calibres.json`) : c'est un choix de lisibilité, donc la règle « calibre » de l'audit n'est plus tenue pour ces nerfs-là ;
+- `chaines` : les tubes bout à bout font une seule ligne, dont l'axe et le rayon sont adoucis à travers le raccord ; les branches suivent leur tronc et n'y sont jamais plus grosses que lui ;
+- `contre` : au contact d'une artère, la section s'aplatit et se courbe contre elle, à aire égale ;
+- `Voisins.pousser` : la ligne adoucie n'entre pas dans un vaisseau, ni plus loin qu'avant dans un os ou un muscle.
 
 ## Contrôler
 
