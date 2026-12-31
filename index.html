@@ -667,6 +667,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 #quiz.cas #quizBtns { position: sticky; bottom: -14px; background: var(--surface); margin: 2px 0 -14px; padding: 5px 0 9px; }
 /* QCM d'annales : une proposition par ligne, deux boutons ; à la correction, un filet vert ou rouge. */
 #quiz.cas .qcmp { padding: 6px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 899px) and (orientation: portrait) { #quiz.qcm { max-height: 88%; } } /* rien à voir en 3D : la place va aux questions */
 #quiz.cas .qcmp.ok, #quiz.cas .qcmp.bad { padding-left: 9px; border-left: 3px solid var(--ok); margin-bottom: 5px; }
 #quiz.cas .qcmp.bad { border-left-color: var(--bad); }
 .qcmvf { display: flex; gap: 6px; margin-top: 4px; }

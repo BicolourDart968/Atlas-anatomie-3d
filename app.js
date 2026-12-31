@@ -9360,7 +9360,7 @@ function casesEnd() {
   cases.token++;
   Object.assign(cases, { on: false, deck: [], cur: null, targets: [], saved: null });
   caseKeep = null;
-  $("#quiz").classList.remove("cas");
+  $("#quiz").classList.remove("cas", "qcm");
   caseButtons(true, false);
   studyRestore(s);
 }
@@ -9604,7 +9604,7 @@ async function startQcm() {
   let token = ++qcm.token;
   Object.assign(qcm, { on: true, cur: null, done: false });
   Object.assign(quizState, { on: true, mode: "qcm", th: null, cur: null, score: 0, total: 0, tries: 0, lock: true });
-  $("#quiz").classList.add("cas");
+  $("#quiz").classList.add("cas", "qcm");
   $("#quiz").hidden = false;
   $("#tools").hidden = true;
   $("#bar").hidden = true;
@@ -9629,7 +9629,7 @@ async function startQcm() {
 function qcmEnd() {
   qcm.token++;
   Object.assign(qcm, { on: false, deck: [], cur: null });
-  $("#quiz").classList.remove("cas");
+  $("#quiz").classList.remove("cas", "qcm");
   caseButtons(true, false);
 }
 function qcmMenu() {
