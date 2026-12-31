@@ -5314,7 +5314,12 @@ function askQuestion(i, t) {
     if (h) h.classList.add(f ? "ok" : "bad");
     if (!f) [...n.children].find((d) => d.textContent === displayName(t[0].n)).classList.add("ok");
     $("#quizScore").textContent = `${quizState.score} / ${quizState.total}`;
-    quizState.timer = setTimeout(nextQuestion, f ? 900 : 2200);
+    quizState.timer = setTimeout(nextQuestion, f ? 900 : 6000);
+    if (f) return;
+    // Time to look at the structure and at its name; a button goes on sooner.
+    let on = createEl("button", "btn primary", "Suivante");
+    on.onclick = nextQuestion;
+    n.append(on);
   }
   clockStart(() => {
     toast("Temps écoulé.", 1800);
