@@ -59,6 +59,16 @@ Un nerf couché s'écrit `{"axe": [x, y, z, r…], "plat": [k, wx, wy, wz…]}` 
 
 Le nerf cutané médial du bras garde son tracé et son calibre ; seuls ses 5 premiers millimètres s'affinent, dans le faisceau médial.
 
+## Passages repris à la main
+
+`passages.py` passe en tout dernier (après `plexus.py` et `affiner.py`), sans dossier de relevé : `python outils/tubes/passages.py [nom…]`. Il ne change que les points d'un passage faux et garde le calibre en place ; relancé, il ne change plus rien. Après une régénération ou une fusion qui réécrit ces lignes, le relancer.
+
+- `hypoglosse` : le XII passe par le centre de son canal (il traversait le condyle occipital) ;
+- `cutane_lateral` : fin du musculo-cutané et début du cutané latéral de l'avant-bras entre biceps et brachial, puis au bord latéral du tendon du biceps ;
+- `cutane_femoral` : cutané fémoral latéral droit, derrière le rein et le côlon ascendant ;
+- `vague` : tronc vagal antérieur le long de la petite courbure, hors du foie ;
+- `retinaculum` : rétinaculum des fléchisseurs, une bande de la couche des muscles, du pisiforme et de l'hamulus au scaphoïde et au trapèze. La gaine commune des fléchisseurs, dessous, est abaissée par `outils/muscles/gaine.py`.
+
 ## Contrôler
 
 - `python outils/tubes/coudes.py` : coudes de plus de 42° et gros bouts sans suite.
