@@ -43,10 +43,10 @@ function modes() {
   // menu is open on the exam settings close it first, so that the toggle reopens it on that page instead of closing it.
   document.addEventListener("click", e => {
     if (!(e.target instanceof Element) || !e.target.closest("#btnQuiz")) return;
-    menu.dataset.tab === "exam" && (menu.hidden = !0), menu.dataset.tab = "quiz";
+    menu.dataset.tab !== "quiz" && (menu.hidden = !0), menu.dataset.tab = "quiz", menu.scrollTop = 0;
   }, !0);
   $("#btnExam").addEventListener("click", () => { menu.dataset.tab = "exam", menu.scrollTop = 0 });
-  $("#examBack").addEventListener("click", () => { menu.dataset.tab = "quiz" });
+  $("#examBack").addEventListener("click", () => { menu.dataset.tab = "cours" });
   // Explorer: back to the model. Leaves the quiz or the exam through app.js's own quit buttons.
   $("#mExplore").addEventListener("click", () => {
     // An exam not yet corrected loses its typed answers: ask first.
@@ -58,6 +58,8 @@ function modes() {
   $("#modeQuit").addEventListener("click", () => {
     const plain = !quiz.hidden && !quiz.classList.contains("cas") && !/^À revoir/.test($("#quizMode").textContent);
     $("#mExplore").click(), plain && $("#tReset").click();
+    // app.js shows the result of the session, if there was one.
+    document.dispatchEvent(new Event("atlas-quitte"));
   });
   sync();
 }
