@@ -3604,12 +3604,27 @@ function sceneParts(scene) {
   });
   return list;
 }
+// ---- Progress of the first file, the skeleton: on a slow network it takes seconds, with nothing else on the screen. onReceived is set by main
+// for that file only; the others show their progress in the layers panel.
+var onReceived = null;
+async function receive(r, total, told) {
+  if (!told || !r.body || !total) return r.arrayBuffer();
+  let reader = r.body.getReader(),
+    parts = [],
+    n = 0;
+  for (let c; !(c = await reader.read()).done; told(Math.min(1, n / total))) parts.push(c.value), (n += c.value.length);
+  let all = new Uint8Array(n);
+  n = 0;
+  for (let p of parts) all.set(p, n), (n += p.length);
+  return all.buffer;
+}
 function loadModelFile(i, t) {
+  let told = onReceived;
   if (!Rc[i] && PACKED)
     Rc[i] = fetch("data/modeles/" + atlasIndex.files[i].replace(/^.*\//, "").replace(".glb", ".bin"))
       .then((r) => {
         if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.arrayBuffer();
+        return receive(r, !r.headers.get("content-encoding") && +r.headers.get("content-length"), told);
       })
       .then((b) => {
         startMark("reçu");
@@ -3627,7 +3642,8 @@ function loadModelFile(i, t) {
     Rc[i] = fetch(e + atlasIndex.files[i].replace(".glb", ".json"))
       .then((n) => {
         if (!n.ok) throw new Error("HTTP " + n.status);
-        return n.json();
+        // The size sent is that of the compressed file: the one received is known from the model's, written in base64.
+        return told ? receive(n, (atlasIndex.systems[0].bytes[0] * 4) / 3, told).then((b) => JSON.parse(new TextDecoder().decode(b))) : n.json();
       })
       .then((n) => {
         startMark("reçu");
@@ -10005,8 +10021,11 @@ async function main() {
   toast("Chargement du squelette\u2026", 6e4);
   let resume = resumeRead();
   if (resume) resumeView(resume);
+  onReceived = (part) => toast(`Chargement du squelette\u2026 ${Math.round(part * 100)}\xA0%`, 6e4);
   try {
-    await setLayer(layers[0], true);
+    let ready = setLayer(layers[0], true);
+    onReceived = null; // read by loadModelFile, already called
+    await ready;
     fibDraw();
     if (resume) return void (await resumeLayers(resume));
     toast("Touchez une structure pour voir son nom.", 3500);
