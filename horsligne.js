@@ -23,7 +23,7 @@ async function whenShown() {
 function handOver() {
   new PerformanceObserver((list) => {
     for (const { name } of list.getEntries()) {
-      const path = name.startsWith("https://fonts.") ? name : name.startsWith(document.baseURI.replace(/[^/]*$/, "")) && name.slice(document.baseURI.replace(/[^/]*$/, "").length).split("?")[0];
+      const path = name.startsWith(document.baseURI.replace(/[^/]*$/, "")) && name.slice(document.baseURI.replace(/[^/]*$/, "").length).split("?")[0];
       if (path) worker.postMessage({ do: "store", path });
     }
   }).observe({ type: "resource", buffered: true });

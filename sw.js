@@ -8,13 +8,12 @@
 // GitHub Pages stamps every file of a deployment with the same Last-Modified, within seconds: sameDeploy() relies on it. Other servers
 // (the local ones) carry no such mark, there a file is trusted as it comes.
 const CORE = ["./", "app.js", "ui.js", "ajouts.js", "leitner.js", "suivi.js", "moteur.js", "moteur.wasm", "calculs.js", "ouvriers.js", "visibles.js", "entre.js", "topo.js", "horsligne.js", "data/versions.json", "data/index.json",
-  "data/attach.json", "data/facts.json", "data/cours.json", "data/ajouts.json"];
+  "data/attach.json", "data/facts.json", "data/cours.json", "data/ajouts.json", "polices/ibm-plex-sans.woff2", "polices/ibm-plex-sans-italique.woff2"];
 const VERSIONS = "data/versions.json";
 const FIRST_ANSWER = 3000, WHOLE_CORE = 10000, ONE_FILE = 4000; // ms before the cached copy is used
 const SCOPE = self.registration.scope;
 // Cache storage is shared by every site of the same github.io account: only names starting with P are ours.
-const P = "atlas3d " + new URL(SCOPE).pathname + " ", SNAP = P + "code ", HEAVY = P + "modeles", FONTS = P + "polices", STATE = P + "etat";
-const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
+const P = "atlas3d " + new URL(SCOPE).pathname + " ", SNAP = P + "code ", HEAVY = P + "modeles", STATE = P + "etat";
 
 const abs = (path) => new URL(path, SCOPE).href;
 const relative = (url) => {
@@ -191,14 +190,6 @@ async function lazyFile(path, id) {
   return Promise.race([online, wait(ONE_FILE)]).catch(() => null).then((o) => (o && o.r && o.r.ok ? o : { r: copy, stored: "ok" }));
 }
 
-async function fontFile(url) {
-  const cache = await caches.open(FONTS), hit = await cache.match(url);
-  if (hit) return hit;
-  const r = await fetch(url, { mode: "cors", credentials: "omit" });
-  if (r.ok) await cache.put(url, r.clone()).catch(() => {});
-  return r;
-}
-
 // Puts one file in the caches, for the same answers.
 async function store(path, id) {
   try {
@@ -248,7 +239,6 @@ async function answer(e, path) {
 
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
-  if (FONT_HOSTS.includes(new URL(e.request.url).hostname)) return e.respondWith(fontFile(e.request.url));
   const path = relative(e.request.url);
   if (path === null) return;
   if (e.request.mode === "navigate") return path === "./" ? e.respondWith(openPage(e)) : undefined;
@@ -286,7 +276,6 @@ const ACTIONS = {
     if ((await build()) !== before) await announce();
   },
   async store({ path }) {
-    if (FONT_HOSTS.some((h) => path.startsWith(`https://${h}/`))) return fontFile(path).then(() => "ok", () => "reseau");
     const s = await getState(), man = await manifest(s.current);
     return man.files[path] || path.startsWith("data/") ? store(path, s.current) : "ok";
   },
