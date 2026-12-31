@@ -932,5 +932,24 @@
   ],
   "r": 0.18,
   "ens": []
+ },
+ "canalanal": {
+  "p": [
+   0,
+   0.85,
+   -0.03
+  ],
+  "r": 0.16,
+  "ens": [
+   "Pubococcygeus muscle",
+   "Iliococcygeus muscle",
+   "Pubo-analis muscle",
+   "External anal sphincter",
+   "Internal pudendal artery",
+   "Obturator internus",
+   "Sacrum",
+   "Coccyx",
+   "Hip bone"
+  ]
  }
 }
