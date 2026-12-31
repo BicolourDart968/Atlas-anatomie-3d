@@ -98,14 +98,16 @@ async function run([name, viewport, quality]) {
   await page.click("#qSkip");
   await answer(false);
   await page.click("#qSkip");
+  await page.waitForTimeout(750); // two quick taps at the same place are one: see « Double taps » in app.js
   await page.click("#qReveal");
   check((await page.textContent("#quizScore")) === "5 / 15", `${name} : score ${await page.textContent("#quizScore")}, attendu 5 / 15`);
   await page.click("#qSkip");
   // Passer les questions jusqu'à une question liée à une coupe, puis l'ouvrir.
   const current = () => qcm.questions.find((x) => x.enonce === text)?.coupe, next = async () => (text = await page.textContent("#quizPrompt"));
   let text = "";
-  for (await next(); current() == null; await next()) await page.click("#qSkip");
+  for (await next(); current() == null; await next()) { await page.waitForTimeout(750); await page.click("#qSkip"); }
   const linked = plans[current()];
+  await page.waitForTimeout(750);
   await page.click("#qReveal");
   await page.click('#quizChoices button:has-text("Voir la coupe")');
   await cutOpened(linked);

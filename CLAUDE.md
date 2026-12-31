@@ -74,6 +74,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 - Quiz : `quizState`, `startQuizFromMenu(mode)`, `startQuiz`, `nextQuestion`, `answerFind`, `revealAnswer`, `nextFicheQuestion`, `quitQuiz`.
 - Quiz, affichage : `nextQuestion` tire la question, `askQuestion(i, t)` l'affiche ; `nextFicheQuestion` tire, `askFiche(P, f)` affiche.
 - Chrono de « Nommer » (`// ---- Time limit of the Nommer questions`) : `clockStart(over)` appelée par `askQuestion`, s'arrête seul dès que la question change ; réglage `#qClock`, clé localStorage `atlas-chrono`, 0 par défaut. Test : `node outils/chrono-test.mjs`.
+- « Retour » (`backSync`, `backClose` d'`ui.js`) ferme ce qui est ouvert : un nouveau panneau ou mode s'ajoute à `isOpen` et `backClose`. Un nouvel écran de question appelle `freshScreen()` (`// ---- Double taps`). `atlasFatal(texte)` (`index.html`) : ce qui arrête l'atlas.
 - Révision (`// ---- Spaced repetition`, `// ---- Review of the day`) : `reviewRecord(n, juste)` appelée par chaque réponse, `startReview(ensemble)`, `reviewNext`, `reviewEnd` (appelée par `quitQuiz`), `reviewIndex`, `reviewOfTheme`. Clé localStorage `atlas-revision`, rangée par nom anglais.
 - Modes d'étude (révision, maîtrise, cas) : `studyEnter` quitte tout ce qui tourne ; `studySave` / `studyRestore` gardent et rendent couches, masquées, annulation, Estomper, transparence et caméra.
 - Réviser par cours (`// ---- Courses`) : `#quizMenu` a quatre pages (`data-tab` : `quiz`, `cours`, `rapport`, `exam`). Matières, chapitres et régions : clés `ues`, `matieres`, `regions` de `data/cours.json`, écrites par `node outils/matieres.mjs` (`--voir` pour relire les régions ; à relancer après `themes.cjs`, un chapitre, un cas, une coupe ou un QCM ajouté). `subjectOpen`, `subjectPart()` (partie choisie dans `#qTheme`), `subjectFill`, `reportOpen(séance)` ; `quizState.only` limite aux non maîtrisées. Test : `node outils/cours-test.mjs`.
@@ -160,6 +161,8 @@ Il sert le dépôt sur un port libre, ouvre l'atlas en 390×844 (téléphone, Fl
 node outils/coupes-qcm.mjs     # coupes frontales commentées et QCM (20 s, carte graphique)
 node outils/topo-test.mjs      # coupes à dessiner (30 s, carte graphique)
 node outils/leitner.test.mjs   # règles de la répétition espacée
+node outils/reponses.test.mjs  # correction des réponses écrites (30 s)
+node outils/retour-test.mjs    # bouton Retour, double appui, révision après l'examen, pannes (40 s, carte graphique)
 node outils/hors-ligne.mjs     # après tout changement de sw.js ou horsligne.js (jusqu'à 4 minutes)
 ```
 

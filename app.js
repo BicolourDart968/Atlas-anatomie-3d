@@ -5340,7 +5340,7 @@ document.addEventListener(
     let now = performance.now(),
       before = lastTap;
     lastTap = { x: e.clientX, y: e.clientY, t: now };
-    if (!before || before.t > freshAt || now - freshAt > 600 || Math.hypot(e.clientX - before.x, e.clientY - before.y) > 40) return;
+    if (!before || before.t > freshAt || now - before.t > 700 || Math.hypot(e.clientX - before.x, e.clientY - before.y) > 40) return;
     e.preventDefault();
     e.stopPropagation();
   },
@@ -6010,7 +6010,7 @@ function stationScore() {
     sum += (s.ok ? 0.5 : 0) + (s.pts || 0);
     due += s.pts === null;
   }
-  $("#examCount").textContent = `Note : ${stationMark(sum)} / ${examState.list.length}` + (due ? ` pour l'instant, encore ${plural(due, "question")} \xE0 juger` : "");
+  $("#examCount").textContent = `Note${due ? " provisoire" : ""} : ${stationMark(sum)} / ${examState.list.length}` + (due ? ` \xB7 ${due} \xE0 juger` : "");
   if (stationTried()) studyExam(due ? "Examen, pas entièrement jugé" : "Examen", examState.title, sum, examState.list.length);
 }
 // An exam left blank is not a mark.
