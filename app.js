@@ -9151,7 +9151,7 @@ async function startQcm() {
   $("#tools").hidden = true;
   $("#bar").hidden = true;
   updateHiddenChip();
-  caseScreen("QCM d'annales", "Chargement des questions…");
+  caseScreen("QCM du SNC", "Chargement des questions…");
   if (!qcm.all) {
     try {
       let r = await fetch("data/qcm.json");
@@ -9178,7 +9178,7 @@ function qcmMenu() {
   qcm.cur = null;
   quizState.lock = true;
   quizState.score = quizState.total = 0;
-  caseScreen("QCM d'annales", "Système nerveux central", "Jugez chaque proposition vraie ou fausse : la correction justifie les cinq.");
+  caseScreen("QCM du SNC", "Système nerveux central", "Jugez chaque proposition vraie ou fausse : la correction justifie les cinq.");
   for (let t of ["", ...Object.keys(qcm.all.themes)]) {
     let n = qcm.all.questions.filter((q) => !t || q.theme === t).length;
     caseChoice(`${t ? qcm.all.themes[t] : "Toutes les questions"} · ${n}`, () => qcmStart(t));
@@ -9265,7 +9265,7 @@ async function qcmSection(k) {
 function qcmSummary() {
   let { score, total } = quizState;
   quizState.lock = true;
-  caseScreen("QCM d'annales", "Série terminée", `${score} proposition${score > 1 ? "s" : ""} juste${score > 1 ? "s" : ""} sur ${total}.`);
+  caseScreen("QCM du SNC", "Série terminée", `${score} proposition${score > 1 ? "s" : ""} juste${score > 1 ? "s" : ""} sur ${total}.`);
   caseChoice("Recommencer cette série", () => qcmStart(qcm.theme));
   caseChoice("Choisir un autre thème", qcmMenu);
   viewOffset = -1;
