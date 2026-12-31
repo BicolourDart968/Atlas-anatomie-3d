@@ -1,4 +1,6 @@
 // Écrit data/topo.json, les coupes du mode « Coupes à dessiner », d'après outils/topo/coupes/*.mjs :
+// Les sources (outils/topo/coupes, plans.json) ne sont pas dans le dépôt : sans data/topo.json, l'atlas ne propose pas ce mode.
+// Après un retour des coupes : node outils/topo.mjs, node outils/matieres.mjs, node outils/versions.mjs.
 //   node outils/topo.mjs           --check : le fichier correspond-il aux sources ? (appelé par outils/topo-test.mjs)
 // Ce sont des schémas composés à la main, dans la disposition et avec les couleurs et les sigles du cours (synthèse corrigée, cours 44 à 50) : une coupe
 // du modèle 3D n'a ni les fascias, ni les bourses, ni les branches que le cours demande de dessiner, et ne passe qu'à un seul niveau.

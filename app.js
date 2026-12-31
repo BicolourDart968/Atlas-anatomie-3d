@@ -2475,7 +2475,7 @@ function p3Join(st, g) {
   if (selected === st) setHighlight(st);
   chunksDirty = true;
 }
-// 4. Courses rebuilt from the relations of the course (dissection file of A. Renard, checked against the synthesis): outils/rapports-liste.js
+// 4. Courses rebuilt from the relations of the course (dissection file, checked against the synthesis): outils/rapports-liste.js
 // states each relation (between which muscles, under which retinaculum, along which artery), outils/rapports.js measures it on the
 // geometry, outils/trajets.js moves the centre line of each nerve and vessel until the relations hold and writes data/trajets.json:
 // per structure, nodes of its centre line and their displacement, flat [x,y,z,dx,dy,dz,...] in tenths of a millimetre, left side
@@ -5918,7 +5918,8 @@ function wireExamMenu() {
   $("#exQuit").onclick = () => quitExam();
 }
 
-// ---- Timed dissection exam (data/stations.json, made by outils/stations.mjs from the questions asked at the 2025-2026 practicals). Ten
+// ---- Timed dissection exam (data/stations.json, made by outils/stations.mjs ; not in the repository: the menu
+// offers this exam only when the file is there). Ten
 // stations, one at a time, two minutes each, no way back: name the pinned structure (0.5) and answer its question (0.5); two of them have
 // no pin (dermatome, space, contents) and count 1 for the question alone. The name is corrected here, the question by the student,
 // against the expected answer. examState.timed; examState.list: the stations; examState.pins: the pin of the current one.
@@ -6082,7 +6083,6 @@ function finishTimed() {
       createEl("b", "", s.q),
       createEl("span", "yours", mine ? `Votre r\xE9ponse : ${mine}` : "Pas de r\xE9ponse"),
       createEl("span", "due", `Attendu : ${s.a}`),
-      createEl("small", "", stationSource(s.g)),
     );
     let verdict = createEl("button", "verdict"),
       marks = (full === 1 ? [1, 0.5, 0] : [0.5, 0]).map((v) => {
@@ -6129,10 +6129,6 @@ function stationSee(i) {
     .forEach((r, k) => r.classList.toggle("cur", k === i));
   stationPlace(s);
   setHighlight(s.st || null);
-}
-function stationSource(g) {
-  let n = [...g].filter((x) => x !== "a");
-  return n.length ? `Pos\xE9e au test final, groupe${n.length > 1 ? "s" : ""} ${n.join(", ").replace(/, (\d)$/, " et $1")}` : "Pos\xE9e pendant les dissections";
 }
 // Back to what the training exam expects of the panel.
 function timedClear() {
@@ -8772,9 +8768,9 @@ function subjectOf(n) {
 function subjectCount(m) {
   if (m.ch.length) return masteryCount(reviewOfTheme(subjectParts(m)[0]));
   let c = [0, 0, 0, 0];
-  for (let s of Object.values(topoScores())) c[Math.max(0, ...Object.values(s)) >= 80 ? 3 : 2]++;
+  if (m.nb.coupes) for (let s of Object.values(topoScores())) c[Math.max(0, ...Object.values(s)) >= 80 ? 3 : 2]++;
   for (let [k, v] of Object.entries(studyLog.x)) if (k.startsWith("cas:")) c[v[0] ? 3 : 1]++;
-  c[0] = Math.max(0, m.nb.coupes + m.nb.cas - c[1] - c[2] - c[3]);
+  c[0] = Math.max(0, (m.nb.coupes || 0) + m.nb.cas - c[1] - c[2] - c[3]);
   return c;
 }
 var plural = (n, one, many = one + "s") => `${n} ${n > 1 ? many : one}`,
@@ -8864,6 +8860,7 @@ function subjectOpen(m, key) {
     let ex = b.dataset.ex;
     b.hidden = ex === "base" ? !m.ch.length && m !== SUBJECT_FREE : ex === "3d" ? !m.ch.length : !m.ex.includes(ex);
   }
+  $("#exMode").parentElement.hidden = !m.ex.includes("stations"); // the timed exam needs data/stations.json (outils/matieres.mjs)
   subjectFill();
   menuPage("cours");
   try {
@@ -9703,7 +9700,8 @@ function qcmSummary() {
   viewOffset = -1;
 }
 
-// ---- « Coupes à dessiner » (topo.js and data/topo.json, fetched when the mode is opened): the sections of the examination of topographic
+// ---- « Coupes à dessiner » (topo.js and data/topo.json, fetched when the mode is opened ; the sections are not in the repository, the menu
+// offers the mode only when the file is there): the sections of the examination of topographic
 // anatomy, drawn in chalk. The mode has its own panel over the 3D view, which does not move meanwhile. Here: its way in and out, the link with
 // the Leitner boxes, « Voir en 3D », which isolates on the model, on the right side, what the section crosses, and the same model beside the
 // board (topoModel): the 3D view takes the left of the screen, or its top on a phone (class topo3d), filtered by caseKeep.

@@ -6,10 +6,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { mergeIndex } from "../ajouts.js";
-import { checkTopo } from "./topo.mjs";
 import { launch, serve } from "./topo/serveur.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), DATA = path.join(HERE, "..", "data"), OUT = path.join(HERE, "captures", "topo-test");
+if (!fs.existsSync(path.join(DATA, "topo.json"))) { console.log("Pas de data/topo.json : le mode « Coupes à dessiner » n'est pas proposé, rien à contrôler."); process.exit(0); }
+const { checkTopo } = await import("./topo.mjs");
 const errors = [], check = (ok, what) => ok || errors.push(what), read = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8"));
 
 // ---- Fichier

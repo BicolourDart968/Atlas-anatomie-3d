@@ -9,6 +9,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const data = path.join(path.dirname(fileURLToPath(import.meta.url)), "../data"), read = (f) => fs.readFileSync(path.join(data, f), "utf8");
+// Coupes à dessiner et stations de l'examen chronométré : absentes du dépôt ; leur entrée du menu revient d'elle-même quand leur fichier est là.
+const has = (f) => fs.existsSync(path.join(data, f)), COUPES = has("topo.json"), STATIONS = has("stations.json");
 const before = read("cours.json"), cours = JSON.parse(before), cases = JSON.parse(read("cas.json")), count = { cas: (m) => cases.filter((c) => !m.cas || c.theme === m.cas).length, coupes: () => JSON.parse(read("topo.json")).coupes.length, qcm: () => JSON.parse(read("qcm.json")).questions.length };
 
 const UES = [
@@ -25,8 +27,8 @@ const MATIERES = [
   { id: "vai", ue: 0, t: "Cœur et vaisseaux", ch: ["Cœur", "Artères", "Veines", "Lymphatique"], par: "Par partie du système", reg: 1, ex: [] },
   { id: "vis", ue: 0, t: "Viscères", ch: ["Appareil"], par: "Par appareil", reg: 1, ex: [] },
   { id: "neu", ue: 1, t: "Neuroanatomie", ch: ["Cours "], par: "Par leçon", ex: ["study", "qcm", "cas"], cas: "tete-cou-neuro", nb: ["qcm", "cas"] },
-  { id: "tp", ue: 1, t: "Dissections", ch: ["Membre pelvien", "Membre thoracique", "Examen de surface"], par: "Par abord", ex: ["fiche", "exam"] },
-  { id: "topo", ue: 1, t: "Coupes et cas cliniques", ch: [], par: "", ex: ["coupes", "cas"], nb: ["coupes", "cas"] },
+  { id: "tp", ue: 1, t: "Dissections", ch: ["Membre pelvien", "Membre thoracique", "Examen de surface"], par: "Par abord", ex: ["fiche", "exam", ...(STATIONS ? ["stations"] : [])] },
+  { id: "topo", ue: 1, t: COUPES ? "Coupes et cas cliniques" : "Cas cliniques", ch: [], par: "", ex: [...(COUPES ? ["coupes"] : []), "cas"], nb: [...(COUPES ? ["coupes"] : []), "cas"] },
 ];
 
 // Région d'une structure : la première règle qui va ; sinon celle qui termine la liste de son chapitre. t tête et cou, r tronc, s et i membres.

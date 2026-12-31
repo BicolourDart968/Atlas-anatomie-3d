@@ -56,7 +56,7 @@ async function run([name, viewport]) {
     await page.click(`#courseList [data-cours="${m.id}"]`);
     check((await text("#coTitle")) === m.t, `${name} : ${m.t} ne s'ouvre pas`);
     const tiles = await page.locator("#coTiles .tile:visible").count();
-    check(tiles === m.ex.length + (m.ch.length ? 4 : 0), `${name} : ${m.t}, ${tiles} exercices`);
+    check(tiles === m.ex.filter((x) => x !== "stations").length + (m.ch.length ? 4 : 0), `${name} : ${m.t}, ${tiles} exercices`);
     const wide = await page.evaluate(() => { const q = document.querySelector("#quizMenu"); return q.scrollWidth - q.clientWidth; });
     check(wide <= 0, `${name} : ${m.t} déborde de ${wide} px`);
     if (["vai", "neu", "topo"].includes(m.id)) await shot("matiere-" + m.id);
