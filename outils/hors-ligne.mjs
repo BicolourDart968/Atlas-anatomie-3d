@@ -132,11 +132,13 @@ try {
   const ms = await reload(page);
   check(`réseau muet : la copie en ${ms} ms`, ms < 6000);
   site.mode = "ok";
+  srv.closeAllConnections(); // les requêtes sans réponse occupent les six connexions du navigateur : la suite échouait selon le moment
   deploy({ "app.js": (s) => s + "\nwindow.v = 3;", "index.html": (s) => s.replace('data-v="2"', 'data-v="3"') });
   site.own.set("data/facts.json", site.stamp - 3600e3);
   await reload(page);
   check("mise en ligne à moitié faite : pas de mélange", (await versions()).startsWith("2,2,2"), await versions());
-  check("page ancienne : un fichier de la nouvelle version est refusé", (await status(page, "data/desc/muscular.json")) === 503);
+  const refused = await status(page, "data/desc/muscular.json");
+  check("page ancienne : un fichier de la nouvelle version est refusé", refused === 503, refused);
   // Un autre onglet reçoit la nouvelle version : celui-ci est prévenu.
   site.own.clear();
   const tab = await ctx.newPage();
