@@ -164,6 +164,29 @@ function views() {
   for (const b of $$("[data-view]")) b.addEventListener("click", () => { setView(b.dataset.view), closePops() });
 }
 
+// ---- Keyboard: Enter takes the first result of the search, the arrows move among the results; a panel opened from the keyboard takes the
+// focus (it lies far from its button in the page), and gives it back when Escape closes it.
+function keyboard() {
+  const q = $("#q"), rows = () => [...results.querySelectorAll(".res")].filter(b => b.offsetParent);
+  q.addEventListener("keydown", e => {
+    if (e.key === "Enter") rows()[0]?.click();
+    else if (e.key === "ArrowDown") e.preventDefault(), rows()[0]?.focus();
+  });
+  results.addEventListener("keydown", e => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const l = rows(), k = l.indexOf(document.activeElement) + (e.key === "ArrowDown" ? 1 : -1);
+    e.preventDefault(), k < 0 ? q.focus() : l[k]?.focus();
+  });
+  let opener = null;
+  const enter = (button, panel) => button.addEventListener("click", e => {
+    if (e.detail || panel().hidden) return;
+    opener = button, [...panel().querySelectorAll("button:not([data-close]):not([disabled])")].find(b => b.offsetParent)?.focus();
+  });
+  enter($("#btnQuiz"), () => menu);
+  for (const b of $$("[data-pop]")) enter(b, () => $("#" + b.dataset.pop));
+  addEventListener("keydown", e => { e.key === "Escape" && opener && (opener.focus(), opener = null) });
+}
+
 // ---- Shortcuts. app.js owns the arrows, + = - _, R and Home (and the wheel on the canvas); none of those is used here. Digits are
 // read by key position (e.code), so the top row works without Shift on an AZERTY keyboard.
 function keys() {
@@ -200,4 +223,4 @@ function layerList() {
   o.observe($("#layerList"), { childList: !0 });
 }
 
-for (const part of [backButton, modes, menus, sheetDrag, dock, views, keys, layerList]) try { part() } catch (e) { console.error("ui.js", part.name, e) }
+for (const part of [backButton, modes, menus, sheetDrag, dock, views, keyboard, keys, layerList]) try { part() } catch (e) { console.error("ui.js", part.name, e) }

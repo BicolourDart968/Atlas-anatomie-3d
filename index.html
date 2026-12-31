@@ -226,6 +226,7 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 .pin.cur { --pin: var(--accent); color: #fff; width: 41px; height: 48px; z-index: 1; }
 .pin.cur path { stroke: #fff; }
 .pin.cur span { top: 6px; font-size: 15px; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #mark { position: absolute; left: 0; top: 0; will-change: transform; z-index: 3; transform: translate(10px, -50%);
   background: var(--accent); color: #fff; padding: 2px 8px; border-radius: var(--r1); font-size: 13px; pointer-events: none;
   white-space: nowrap; }
@@ -431,7 +432,7 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 #sheetBody dd { margin: 0; }
 #sheetBody .crumbs { color: var(--text-2); font-size: 12.5px; line-height: 1.4; margin-bottom: 10px; }
 /* Fil d'Ariane cliquable : chaque niveau sélectionne son groupe. Liste des structures d'un groupe, filtrable. */
-#sheetBody .crumbs button { background: none; border: 0; padding: 2px 0; color: inherit; font: inherit; text-align: left;
+#sheetBody .crumbs button { background: none; border: 0; padding: 4px 0; color: inherit; font: inherit; text-align: left;
   text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 #sheetBody .crumbs button:active { color: var(--text); }
 #sheetBody .gcount { color: var(--text-2); font-size: 13.5px; }
@@ -547,6 +548,7 @@ button.link { min-height: 30px; }
    durée du mouvement avec le curseur courant). */
 #motion { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--surface); max-height: 52%; overflow: auto;
   overscroll-behavior: contain; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; padding: 8px 12px 10px; box-shadow: var(--shadow); }
+#mvSeek, #cutBar input { height: 28px; }
 #mvTop { display: flex; align-items: center; gap: 8px; }
 #mvPick { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; min-height: 44px;
   padding: 5px 14px 5px 12px; text-align: left; color: var(--text); background: var(--raised); border: 1px solid var(--line); border-radius: var(--r2); }
@@ -989,7 +991,8 @@ body.topo3d #topo { top: 36%; }
   <div id="quiz" hidden>
     <div id="quizTop"><span id="quizMode"></span><span id="quizScore"></span></div>
     <div id="quizClock" class="clock" hidden aria-hidden="true"><i></i></div>
-    <p id="quizPrompt"></p>
+    <p id="quizPrompt" aria-live="polite"></p>
+    <span id="quizSaid" class="unseen" role="status"></span>
     <div id="quizChoices"></div>
     <div id="quizBtns">
       <button class="btn" id="qReveal">Montrer la réponse</button>

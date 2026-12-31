@@ -7622,7 +7622,7 @@ async function motionSelect(id, opts = {}) {
   if (motion.quiz) return;
   motionPanel();
   motionSeek(0);
-  motion.playing = !opts.paused;
+  motion.playing = !opts.paused && !camRM.matches; // the device asks for fewer animations: the student starts it
   motionPlayIcon();
 }
 function motionTint(m, a, color) {
@@ -8488,6 +8488,7 @@ function reviewRecord(n, right, id = "") {
     if (!id) {
       quizState.told = quizState.cur;
       quizState.log.set(n, right && quizState.log.get(n) !== false);
+      $("#quizSaid").textContent = right ? "Juste." : `Faux : ${displayName(n)}.`; // for screen readers
     }
     studyAnswer(id || subjectOf(n), right);
   }
