@@ -5702,6 +5702,26 @@ function updateExamScore() {
   $("#examCount").textContent = `Note : ${i} / ${examState.pins.length}`;
   if (examState.pins.some((t) => t.ans.trim())) studyExam("Entra\xEEnement", examState.title, i, examState.pins.length);
 }
+// The names of a corrected exam go to the spaced repetition and to the statistics; a correction changed by hand replaces the first one.
+function examRecord(rows) {
+  examState.cards = new Map();
+  for (let [n, ok] of rows) {
+    if (n !== null) {
+      if (!examState.cards.has(n)) examState.cards.set(n, reviewCard(n));
+      reviewProgress.set(names[n][0], leitner.answerCard(examState.cards.get(n), ok, reviewToday()));
+    }
+    studyAnswer("tp", ok);
+  }
+  reviewSave();
+}
+function examRevise(n, ok) {
+  if (!examState.cards) return; // a blank exam is not recorded
+  if (n !== null) {
+    reviewProgress.set(names[n][0], leitner.answerCard(examState.cards.get(n), ok, reviewToday()));
+    reviewSave();
+  }
+  studyAnswer("tp", ok ? 1 : -1, 0);
+}
 function finishExam() {
   examState.done = true;
   examState.time = Date.now();
@@ -5737,6 +5757,7 @@ function finishExam() {
       };
     f.onclick = () => {
       s.ok = !s.ok;
+      examRevise(s.st.n, s.ok);
       d();
       updateExamScore();
     };
@@ -5757,18 +5778,19 @@ function finishExam() {
     createEl(
       "p",
       "en",
-      "La correction automatique tol\xE8re les fautes de frappe et les abr\xE9viations a., v., n. Touchez \xAB Juste \xBB ou \xAB Faux \xBB pour la rectifier, et une ligne pour voir la structure.",
+      "La correction automatique tol\xE8re les fautes de frappe et les abr\xE9viations a., v., n. Touchez \xAB Juste \xBB ou \xAB Faux \xBB pour la rectifier, et une ligne pour voir la structure. Les noms manqu\xE9s reviendront dans \xAB \xC0 revoir aujourd'hui \xBB.",
     ),
     t,
   );
   updateExamScore();
-  if (examState.pins.some((s) => s.ans.trim())) studyAnswer("tp", examState.pins.filter((s) => s.ok).length, examState.pins.length);
+  if (examState.pins.some((s) => s.ans.trim())) examRecord(examState.pins.map((s) => [s.st.n, s.ok]));
   viewOffset = -1;
   showPin(0, true);
 }
 function quitExam(i) {
   if (examState.timed) timedClear();
   examState.on = false;
+  examState.cards = null;
   examState.pins = [];
   renderer.clippingPlanes = [];
   $("#pins").textContent = "";
@@ -6012,7 +6034,7 @@ function finishTimed() {
         stationScore();
       };
     verdict.title = "Changer la correction";
-    verdict.onclick = () => ((s.ok = !s.ok), draw());
+    verdict.onclick = () => ((s.ok = !s.ok), examRevise(s.repere ? null : s.st.n, s.ok), draw());
     row.append(createEl("span", "num", String(i + 1)), what);
     if (s.st) row.append(verdict);
     else row.classList.add("bare");
@@ -6029,7 +6051,7 @@ function finishTimed() {
   box.append(btns);
   for (let [, draw] of rows) draw();
   let named = examState.list.filter((s) => s.st);
-  if (stationTried()) studyAnswer("tp", named.filter((s) => s.ok).length, named.length);
+  if (stationTried()) examRecord(named.map((s) => [s.repere ? null : s.st.n, s.ok]));
   box.scrollTop = 0;
   viewOffset = -1;
   stationSee(examState.cur);
