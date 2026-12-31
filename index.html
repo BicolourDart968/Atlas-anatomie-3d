@@ -429,6 +429,11 @@ button.link { min-height: 30px; }
   text-decoration-color: var(--accent); text-underline-offset: 3px; cursor: pointer; }
 #sheetBody dl.rap { grid-template-columns: minmax(84px, auto) 1fr; line-height: 1.45; }
 #sheetBody .en { color: var(--text-3); font-size: 12px; margin-top: 8px; }
+/* Repère choisi : son nom, son latin et sa fiche, au-dessus de la fiche de sa structure. */
+.lmcard { padding: 10px 12px; border-radius: var(--r2); background: var(--raised); }
+#sheetBody .lmcard h4 { margin: 0; }
+#sheetBody .lmcard .la { margin: 0; color: var(--text-2); font-size: 14px; font-style: italic; }
+#sheetBody .lmcard > p:not(.la) { margin: 6px 0 0; }
 /* Coupes frontales : ce qui se voit ou non, et le tableau des trois coupes. */
 .vislist { list-style: none; margin: 0; padding: 0; }
 .vislist li { display: flex; gap: 9px; padding: 6px 0; border-bottom: 1px solid var(--line); }

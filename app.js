@@ -4143,11 +4143,15 @@ function rlfVol(o, nom, st, sx, mp) {
               },
         );
       } else
-        for (let [i, q] of e.spheres.entries()) {
-          let p = W(q);
+        {
+          // The spheres of a process go from its root to its tip: the middle one of those on this bone.
+          let ds = e.spheres.map((q) => D(W(q), V)),
+            d = Math.min(...ds),
+            on = [...ds.keys()].filter((i) => ds[i] <= d + 0.006),
+            i = on[on.length >> 1];
           K.push({
-            d: D(p, V),
-            p,
+            d,
+            p: W(e.spheres[i]),
             n: e.normales && W(e.normales[i]),
             r,
           });
@@ -4165,7 +4169,7 @@ function rlfVol(o, nom, st, sx, mp) {
   return set(K[0]);
 }
 var rlfCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-// n : normale de l'os au point. Un relief qui tourne le dos à la vue la fait tourner jusqu'à lui faire face.
+// n : normale de l'os au point ; un relief caché fait tourner la vue vers elle.
 function rlfShow(nom, p, go, n) {
   markedLandmark = {
     p,
@@ -4173,23 +4177,42 @@ function rlfShow(nom, p, go, n) {
   landmarkMarker.visible = true;
   $("#mark").textContent = rlfCap(nom);
   $("#mark").hidden = false;
-  if (go) flyTo(new Vector3().fromArray(p), 0.05, n && rlfFace(n));
+  if (go) {
+    let at = new Vector3().fromArray(p),
+      { dir, clear } = rlfView(at, n);
+    flyTo(at, 0.05, dir);
+    // The dot is drawn over what hides it: say so.
+    if (!clear) toast("Caché derrière d'autres structures : touchez « Isoler » pour le voir.", 5000);
+  }
   requestRender();
 }
-function rlfFace(n) {
-  let v = camera.position.clone().sub(controls.target).normalize(),
-    d = new Vector3().fromArray(n).normalize();
-  if (d.dot(v) > 0.35) return null;
-  // Never straight from above or below, where the view has no upright.
-  if (Math.hypot(d.x, d.z) < 0.4) {
-    v.y = 0;
-    if (v.length() < 0.01) v.set(0, 0, 1);
-    d.add(v.normalize().multiplyScalar(0.5));
+// From where to look at a point: as now if nothing hides it, else turned towards the side the bone faces there (n), halfway or fully.
+function rlfView(at, n) {
+  let now = camera.position.clone().sub(controls.target).normalize(),
+    far = fitDistance(0.05) * 1.15,
+    tries = [now],
+    ms = [];
+  if (n) {
+    let d = new Vector3().fromArray(n).normalize();
+    // Never straight from above or below, where the view has no upright.
+    if (Math.hypot(d.x, d.z) < 0.4) d.add(new Vector3(now.x, 0, now.z || 0.01).normalize().multiplyScalar(0.5)).normalize();
+    let half = d.clone().add(now);
+    if (half.length() > 0.2) tries.push(half.normalize());
+    tries.push(d);
   }
-  return d.normalize();
+  for (let l of layers)
+    if (l.on && l.state === "on") for (let m of l.meshes) if (isPickable(m.userData.st) && !isGhosted(m.userData.st)) ms.push(m);
+  for (let dir of tries) {
+    // focusPoint, not firstHit: no raycast tree is built for the meshes the ray enters.
+    let eye = at.clone().addScaledVector(dir, far);
+    raycaster.set(eye, dir.clone().negate());
+    let h = focusPoint(ms);
+    if (!h || h.distanceTo(eye) > far - 0.004) return { dir, clear: true };
+  }
+  return { dir: tries.at(-1), clear: false };
 }
 async function rlfOs(st, hit, tch) {
-  let m = await rlfLoad(),
+  let [m, { relief: same }] = await Promise.all([rlfLoad(), landmarkLoad()]),
     o = m.get(st.id);
   if (!o || selected !== st) return;
   let sx = /\.r$/.test(st.id) ? -1 : 1;
@@ -4214,13 +4237,21 @@ async function rlfOs(st, hit, tch) {
   let V = rlfE(st),
     L = [...new Map(Object.values(o.reliefs).map((r) => [r.nom, r])).values()].filter((r) => rlfLa(o, r.nom, V, sx));
   $("#sheetBody").append(createEl("h3", "", `Reliefs (${L.length})`));
-  let d = createEl("div", "links");
+  let d = createEl("div", "links"),
+    lms = landmarksByStruct.get(st.i) || [];
   for (let r of L) {
-    let b = createEl("button", "link", rlfCap(r.nom));
+    let b = createEl("button", "link", rlfCap(r.nom)),
+      // The landmark that is this relief, for its fiche: the one of the same name first.
+      all = lms.filter((l) => same[names[l.n][0]] === r.nom),
+      lm = all.find((l) => names[l.n].some((x) => x && fold(x) === fold(r.nom))) || all[0];
     b.onclick = () => {
-      let f = rlfVol(o, r.nom, st, sx, m),
-        q = f.r;
-      rlfShow(q.parent && o.reliefs[q.parent] ? o.reliefs[q.parent].nom + " — " + q.nom : q.nom, f.p, true, f.n);
+      let p = r.parent && o.reliefs[r.parent],
+        label = p ? p.nom + " — " + r.nom : r.nom;
+      if (lm) return void showLandmark(lm, label);
+      $("#sheetBody .lmcard")?.remove();
+      landmarkShown = null;
+      let f = rlfVol(o, r.nom, st, sx, m);
+      rlfShow(label, f.p, true, f.n);
     };
     d.append(b);
   }
@@ -4228,12 +4259,61 @@ async function rlfOs(st, hit, tch) {
 }
 
 // ---- Structure sheet (fillSheet): layer chip, breadcrumbs, fiche from facts.json, landmarks, description.
-function showLandmark(i) {
-  markedLandmark = i;
-  landmarkMarker.visible = true;
-  $("#mark").textContent = displayName(i.n);
-  $("#mark").hidden = false;
-  flyTo(new Vector3().fromArray(i.p), 0.06);
+// ---- Landmarks. Their positions in data/index.json are those of the labels of the source drawings, up to 7 cm off the bone.
+// data/reperes.json (checked by outils/reperes.mjs) says where a landmark can be shown: « relief », the relief of data/reliefs-geo that is
+// the same thing, or « point », its own position when it is on the structure. Any other shows the whole structure without a point, and
+// says so. The fiche of a landmark goes on top of the sheet of its structure.
+var landmarkData = null,
+  landmarkShown = null;
+function landmarkLoad() {
+  return (landmarkData ||= fetch("data/reperes.json")
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .catch(() => ((landmarkData = null), { relief: {}, point: [] })));
+}
+// Where to show a landmark: {p, n}, or null when the place is not known.
+async function landmarkPlace(lm) {
+  let { relief, point } = await landmarkLoad(),
+    en = names[lm.n][0],
+    st = structures[lm.t];
+  if (point.includes(en)) return { p: lm.p };
+  if (!relief[en]) return null;
+  let m = await rlfLoad(),
+    o = m.get(st.id);
+  return (o && rlfVol(o, relief[en], st, st.side === 2 ? -1 : 1, m)) || null;
+}
+// label: the name of the relief, when it was opened from the list of reliefs.
+async function showLandmark(lm, label = displayName(lm.n)) {
+  let st = structures[lm.t],
+    note = landmarkCard(lm, label);
+  landmarkShown = lm;
+  markedLandmark = null;
+  landmarkMarker.visible = false;
+  $("#mark").hidden = true;
+  requestRender();
+  let f = await landmarkPlace(lm);
+  if (selected !== st || landmarkShown !== lm) return;
+  if (f) return rlfShow(label, f.p, true, f.n);
+  note.hidden = false;
+  toast(`${rlfCap(label)} : emplacement exact non indiqué.`, 4000);
+  frameStructures(st);
+}
+// Name, note and fiche of the landmark; returns the note, shown only when there is no point.
+function landmarkCard(lm, label) {
+  let st = structures[lm.t],
+    layer = layers[st.sys],
+    card = createEl("div", "lmcard"),
+    note = createEl("p", "", `Emplacement exact non indiqué dans l'atlas. Structure montrée en entier : ${structureLabel(st)}.`),
+    fiche = createEl("div", "fiche"),
+    la = names[lm.n][2];
+  $("#sheetBody .lmcard")?.remove();
+  note.hidden = true;
+  card.append(createEl("h4", "", rlfCap(label)));
+  if (la) card.append(createEl("p", "la", la));
+  card.append(note, fiche);
+  $("#sheetBody").prepend(card);
+  $("#sheet").scrollTop = 0;
+  showFiche(fiche, [layer], names[lm.n][0], "h3");
+  return note;
 }
 function structureLink(i, t) {
   let e = structsByEnglishName.get(i);
@@ -9887,6 +9967,8 @@ async function main() {
       p: [r, o, a],
     };
     landmarks.push(c);
+    // « Fémur » as a landmark of the femur: the structure itself, offered nowhere.
+    if (n === structures[s].n) continue;
     if (!landmarksByStruct.has(s)) landmarksByStruct.set(s, []);
     landmarksByStruct.get(s).push(c);
   }
@@ -9904,12 +9986,19 @@ async function main() {
       searchEntries.push(r);
     }
   }
-  for (let n of landmarks)
+  // One entry for the two sides, as for the structures.
+  let seen = new Set();
+  for (let n of landmarks) {
+    let s = structures[n.t],
+      k = n.n + "|" + s.n;
+    if (n.n === s.n || seen.has(k)) continue;
+    seen.add(k);
     searchEntries.push({
       n: n.n,
-      sys: structures[n.t].sys,
+      sys: s.sys,
       lm: n,
     });
+  }
   atlasIndex.groups.forEach(([n], g) => {
     let m = groupMembers(g);
     if (m.length)
@@ -9942,6 +10031,7 @@ async function main() {
     S: structures,
     SYS: layers,
     select: selectStructure,
+    landmarks: { all: landmarks, place: landmarkPlace, show: showLandmark },
     setSystem: (l, on) => setLayer(l, on, true),
     startQuiz: startQuiz,
     quiz: quizState,
