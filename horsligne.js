@@ -39,6 +39,15 @@ const PROBLEMS = {
   reseau: "Téléchargement interrompu. Vérifiez la connexion, puis reprenez : ce qui est déjà téléchargé est gardé.",
 };
 let running = false, stop = false;
+
+// An installed atlas can stay open for days: look for a new version each time the user comes back to it, twice a minute at most.
+let looked = 0;
+function look() {
+  if (document.hidden || Date.now() - looked < 30000) return;
+  looked = Date.now();
+  worker.postMessage({ do: "look" });
+}
+
 async function showStatus(problem) {
   const quality = atlas.QUALITY, s = await ask({ do: "status", quality });
   if (running || !s) return s;
@@ -103,6 +112,8 @@ async function start() {
   $("#offlineForget").onclick = forget;
   const settings = $("#settings");
   new MutationObserver(() => settings.hidden || running || showStatus()).observe(settings, { attributes: true, attributeFilter: ["hidden"] });
+  document.addEventListener("visibilitychange", look);
+  addEventListener("focus", look);
   // A page brought back by the back button may have been left behind by an update.
   addEventListener("pageshow", (e) => e.persisted && worker.postMessage({ do: "page", stamp: Date.parse(document.lastModified) }));
 }
