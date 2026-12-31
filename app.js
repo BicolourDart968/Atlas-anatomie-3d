@@ -4274,8 +4274,8 @@ var descCache = {};
 function loadDescriptions(i) {
   if (!descCache[i])
     descCache[i] = fetch(`data/desc/${i}.json`)
-      .then((t) => (t.ok ? t.json() : {}))
-      .catch(() => ({}));
+      .then((t) => (t.ok ? t.json() : Promise.reject(t.status)))
+      .catch(() => (delete descCache[i], {})); // asked again at the next sheet
   return descCache[i];
 }
 function fillSheet(i) {
@@ -4283,6 +4283,7 @@ function fillSheet(i) {
   let [t, e, n] = names[i.n],
     s = layers[i.sys];
   $("#sheet").hidden = false;
+  $("#sheet").scrollTop = $("#sheetBody").scrollTop = 0;
   $("#sName").textContent = structureLabel(i);
   let r = $("#sSub");
   r.textContent = "";
@@ -4388,8 +4389,8 @@ var ficheFrCache = {};
 function loadFiches(d) {
   if (!ficheFrCache[d])
     ficheFrCache[d] = fetch(`data/fiches/${d}.json`)
-      .then((t) => (t.ok ? t.json() : {}))
-      .catch(() => ({}));
+      .then((t) => (t.ok ? t.json() : Promise.reject(t.status)))
+      .catch(() => (delete ficheFrCache[d], {}));
   return ficheFrCache[d];
 }
 // Fills box with the fiche of an English name, from the first desc file of the layers that has it. factsTitle, the heading of the
@@ -4491,6 +4492,7 @@ function fillGroupSheet(g) {
   let [en, fr, la] = names[atlasIndex.groups[g][0]],
     members = groupMembers(g);
   $("#sheet").hidden = false;
+  $("#sheet").scrollTop = $("#sheetBody").scrollTop = 0;
   $("#sName").textContent = fr || en;
   let sub = $("#sSub");
   sub.textContent = "";
