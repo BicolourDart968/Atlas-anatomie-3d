@@ -40,6 +40,7 @@ import {
 } from "./vendor/three.bundle.js";
 import * as leitner from "./leitner.js";
 import * as suivi from "./suivi.js";
+import { grader } from "./reponses.js";
 import * as moteur from "./moteur.js";
 import { FAR_CELL, FAR_THIN, PLACE, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, packVertices, readModel, readPatches } from "./calculs.js";
 import * as ouvriers from "./ouvriers.js";
@@ -5513,143 +5514,30 @@ function Sm(i, t, e, n, s) {
   }
   return a;
 }
-var YS = new Set(["muscle", "musculus", "m", "le", "la", "les", "du", "de", "des", "d", "l", "of", "the", "gauche", "droit", "droite"]),
-  ZS = {
-    a: "artere",
-    aa: "arteres",
-    v: "veine",
-    vv: "veines",
-    n: "nerf",
-    nn: "nerfs",
-    art: "artere",
-    lig: "ligament",
-    br: "branche",
-    rameau: "branche",
-    rameaux: "branches",
-  };
-// Words that tell two neighbours apart (superficial or deep branch, long or short extensor): one line per meaning. A typing slip is
-// allowed in them, never one for another, however long the rest of the name.
-var PRECISIONS = [
-  "superficiel superficielle superficial superficialis",
-  "profond profonde deep profundus profunda",
-  "anterieur anterieure anterior",
-  "posterieur posterieure posterior",
-  "superieur superieure superior",
-  "inferieur inferieure inferior",
-  "medial mediale medialis",
-  "lateral laterale lateralis",
-  "median mediane medianus",
-  "moyen moyenne medius middle",
-  "long longue longus",
-  "court courte brevis short",
-  "grand grande major magnus great",
-  "petit petite minor minimus small",
-  "interne internal internus",
-  "externe external externus",
-  "commun commune common communis",
-  "palmaire palmar palmaris",
-  "dorsal dorsale dorsalis",
-  "plantaire plantar plantaris",
-  "adducteur adductor",
-  "abducteur abductor",
-].map((l) => l.split(" "));
-function precisionOf(word) {
-  let w = word.replace(/s$/, ""),
-    best = -1,
-    least = w.length >= 7 ? 3 : w.length >= 5 ? 2 : 1; // typing slips allowed: one less
-  PRECISIONS.forEach((l, k) => {
-    for (let x of l) {
-      let d = Tm(w, x.replace(/s$/, ""));
-      if (d < least) [least, best] = [d, k];
-    }
-  });
-  return best;
-}
-// {rest: the other words, has: the meanings of PRECISIONS found}. A word of known (the expected name) that is not one of them is never
-// taken for a slip.
-function precisions(words, known = []) {
-  let has = new Set(),
-    rest = words.filter((w) => {
-      let k = known.includes(w) && !PRECISIONS.some((l) => l.includes(w.replace(/s$/, "")) || l.includes(w)) ? -1 : precisionOf(w);
-      if (k >= 0) has.add(k);
-      return k < 0;
-    });
-  return { rest, has };
-}
-function bm(i) {
-  return fold(i)
-    .replace(/[^a-z0-9]+/g, " ")
-    .split(" ")
-    .map((t) => ZS[t] || t)
-    .filter((t) => t && !YS.has(t));
-}
-function Tm(i, t) {
-  let e = Array.from(
-    {
-      length: t.length + 1,
+// Written answers are corrected by reponses.js. Another structure close to this one that the same words would name as well makes an answer
+// incomplete; place: the region of the exam, which an answer may add.
+var ANSWER_KINDS = { skeletal: "os", muscular: "muscle", arteries: "artere", veins: "veine", nervous: "nerf" },
+  ANSWER_ADVICE = {
+    juste: "",
+    faux: "",
+    voisin: "Presque : ce n'est pas la bonne branche ou la bonne partie.",
+    incomplet: "Incomplet : ce nom ne suffit pas à désigner cette structure.",
+  },
+  answers = null;
+function answerGrade(text, st, list = names[st.n], place = "") {
+  answers ||= grader(names);
+  let zone = st.box && st.box.clone().expandByScalar(0.05),
+    near = new Map();
+  return answers.grade(text, list, {
+    kind: ANSWER_KINDS[layers[st.sys].key],
+    own: [st.n],
+    place,
+    near: (n) => {
+      if (!near.has(n))
+        near.set(n, !zone || (structsByEnglishName.get(names[n][0]) || []).some((s) => s.box && (s.side === st.side || !s.side || !st.side) && zone.intersectsBox(s.box)));
+      return near.get(n);
     },
-    (n, s) => s,
-  );
-  for (let n = 1; n <= i.length; n++) {
-    let s = e[0];
-    e[0] = n;
-    for (let r = 1; r <= t.length; r++) {
-      let o = e[r];
-      e[r] = Math.min(e[r] + 1, e[r - 1] + 1, s + (i[n - 1] === t[r - 1] ? 0 : 1));
-      s = o;
-    }
-  }
-  return e[t.length];
-}
-// Every name of the atlas as answers are read: an answer that is exactly the name of another structure is not a slip.
-var knownNames = null;
-function answerMatches(i, t) {
-  return nameMatches(i, names[t.n]);
-}
-function nameMatches(i, list) {
-  let e = bm(i);
-  if (!e.length) return false;
-  let n = e.join(" ");
-  if (list.some((s) => s && bm(s).join(" ") === n)) return true;
-  knownNames ||= new Set(names.flatMap((l) => l.filter(Boolean).map((s) => bm(s).join(" "))));
-  if (knownNames.has(n)) return false;
-  for (let s of list) {
-    if (!s) continue;
-    let r = bm(s),
-      o = r.join(" ");
-    let close =
-        Tm(n, o) <= Math.max(1, Math.floor(o.length * 0.15)) ||
-        (e.length === r.length && e.every((a) => r.includes(a))) ||
-        (e.length >= 2 && e.length >= r.length - 1 && e.every((a) => r.some((c) => Tm(a, c) <= 1))),
-      given = precisions(e, r),
-      due = precisions(r, r);
-    if (given.has.size !== due.has.size || [...given.has].some((k) => !due.has.has(k))) continue;
-    // « Nerf radial superficiel » for « Branche superficielle du nerf radial ».
-    if (close || (due.has.size && sameRest(given.rest, due.rest))) return true;
-  }
-  return false;
-}
-// The words left once the precisions are out: the same, « branche » or « nerf » aside.
-function sameRest(a, b) {
-  let core = (l) => l.filter((w) => !/^(branches?|branch|divisions?|ramus|rami|nerfs?|nerves?|nervus|nervi)$/.test(w)),
-    x = core(a),
-    y = core(b);
-  return x.length > 0 && x.length === y.length && x.every((w) => y.some((v) => Tm(w, v) <= (v.length > 4 ? 1 : 0)));
-}
-// Why a wrong answer was close: the right nerve or muscle, but not the right branch or part. "" when it was not.
-function answerAdvice(text, st) {
-  let e = bm(text);
-  for (let s of names[st.n]) {
-    if (!s) continue;
-    let r = bm(s),
-      given = precisions(e, r),
-      due = precisions(r, r);
-    if (!due.has.size && !given.has.size) continue;
-    if (!sameRest(given.rest, due.rest)) continue;
-    if ([...given.has].some((k) => !due.has.has(k))) return "Presque : ce n'est pas la bonne branche ou la bonne partie.";
-    return "Incomplet : il fallait préciser la branche ou la partie.";
-  }
-  return "";
+  });
 }
 async function startExam() {
   leaveMotion();
@@ -5736,6 +5624,7 @@ async function startExam() {
     show: a,
     pins: g,
     cur: 0,
+    place: i.fr,
     title: `${i.fr} \xB7 vue ${t.fr} \xB7 plan ${e ? "profond" : "superficiel"}`,
   });
   fadeOthers = false;
@@ -5802,7 +5691,8 @@ function finishExam() {
   i.hidden = false;
   i.textContent = "";
   examState.pins.forEach((s, r) => {
-    s.ok = answerMatches(s.ans, s.st);
+    let grade = answerGrade(s.ans, s.st, undefined, examState.place);
+    s.ok = grade === "juste";
     let [o, a, c] = names[s.st.n],
       l = createEl("div", "row");
     l.dataset.i = r;
@@ -5813,7 +5703,7 @@ function finishExam() {
       createEl("small", "", [c, layers[s.st.sys].fr].filter(Boolean).join(" \xB7 ")),
       createEl("span", "yours", s.ans.trim() ? `Votre r\xE9ponse : ${s.ans.trim()}` : "Pas de r\xE9ponse"),
     );
-    let advice = s.ok ? "" : answerAdvice(s.ans, s.st);
+    let advice = ANSWER_ADVICE[grade];
     if (advice) h.append(createEl("span", "yours", advice));
     h.onclick = () => showPin(r);
     let f = createEl("button", "verdict"),
@@ -5928,6 +5818,7 @@ var STATION = { count: 10, bare: 2, ms: 12e4, layers: ["skeletal", "joints", "mu
   stationSeen = new Set(),
   stationMark = (n) => String(n).replace(".", ","),
   stationNames = (s) => (s.repere ? s.noms : [...names[s.st.n], ...(s.noms || [])]),
+  stationGrade = (text, s) => answerGrade(text, s.st, stationNames(s)),
   stationTitle = (s) => (!s.st ? "Question sans \xE9pingle" : s.repere ? s.noms[0][0].toUpperCase() + s.noms[0].slice(1) : displayName(s.st.n));
 function wireTimed() {
   let set = (timed) => {
@@ -6071,11 +5962,12 @@ function finishTimed() {
       ask = createEl("div", "ask"),
       choice = createEl("div", "marks"),
       full = s.st ? 0.5 : 1;
-    s.ok = s.st ? nameMatches(s.ans, stationNames(s)) : null;
+    let grade = s.st ? stationGrade(s.ans, s) : "";
+    s.ok = s.st ? grade === "juste" : null;
     if (!s.ans2.trim()) s.pts = 0;
     what.append(createEl("b", "", stationTitle(s)));
     if (s.st) what.append(createEl("span", "yours", s.ans.trim() ? `Votre r\xE9ponse : ${s.ans.trim()}` : "Pas de r\xE9ponse"));
-    let advice = s.st && !s.repere && !s.ok ? answerAdvice(s.ans, s.st) : "";
+    let advice = s.st && !s.repere ? ANSWER_ADVICE[grade] : "";
     if (advice) what.append(createEl("span", "yours", advice));
     what.onclick = () => stationSee(i);
     let mine = s.ans2.trim();
@@ -9927,9 +9819,9 @@ async function main() {
     names: names,
     Raycaster: Raycaster,
     stationSee: stationSee,
-    stationGrade: (text, s) => nameMatches(text, stationNames(s)),
+    stationGrade: (text, s) => stationGrade(text, s) === "juste",
     exam: examState,
-    grade: (text, st) => (answerMatches(text, st) ? "juste" : answerAdvice(text, st) || "faux"),
+    grade: (text, st) => ((g) => ANSWER_ADVICE[g] || g)(answerGrade(text, st)),
     camera: camera,
     controls: controls,
     pick: pickStructure,
