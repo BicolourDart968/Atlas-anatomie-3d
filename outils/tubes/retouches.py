@@ -49,7 +49,7 @@ def jambe(J, B, c, g):
     """bifurcation du sciatique, puis nerf sural : médial (du tibial) + communicante (du fibulaire commun) = sural"""
     T = {n: J[n + '.' + c] for n in ('Sciatic nerve', 'Tibial nerve', 'Common fibular nerve', 'Medial sural cutaneous nerve', 'Sural nerve')}
     def tronc(n): k = max(range(len(T[n])), key=lambda k: long(T[n][k])); return k, descend(lire(T[n][k], g))
-    k, q = tronc('Sciatic nerve'); q = q[q[:, 1] > 575]; T['Sciatic nerve'][k] = ecrire(np.vstack([q, [[74.9, 570, -36.1, 4.3], [75.4, 562, -37.2, 3.9], [76.3, 554, -39.2, 3.2], [77.6, 545, -42, 2.2], [78.5, 539, -44.2, 1.2]]]), g)
+    k, q = tronc('Sciatic nerve'); q = q[q[:, 1] > 575]; T['Sciatic nerve'][k] = ecrire(np.vstack([q, [[74.9, 570, -36.1, 4.3], [75.2, 562, -37.4, 3.6], [75.4, 554, -38.9, 2.6], [75.9, 546, -40.8, 1.4], [76.3, 541, -42, .7]]]), g)
     k, q = tronc('Tibial nerve'); q = q[q[:, 1] < 492]; T['Tibial nerve'][k] = ecrire(np.vstack([souple([[74.4, 569, -36.2, 2.8], [74.9, 555, -38.6, 2.85], [76.6, 540, -42.4, 2.9], [78.6, 523, -47.6, 2.9], [80.4, 508, -52.8, 2.87], q[0]]), q[1:]]), g)
     k, q = tronc('Common fibular nerve'); q = q[q[:, 1] < 496]; T['Common fibular nerve'][k] = ecrire(np.vstack([souple([[76.4, 569, -36.6, 2.1], [78.8, 555, -40.6, 2.1], [80.9, 540, -45.8, 2.1], [82.8, 524, -51.2, 2.1], [85.4, 508, -55.6, 2.1], q[0]]), q[1:]]), g)
     tib = lire(T['Tibial nerve'][tronc('Tibial nerve')[0]], g); fib = lire(T['Common fibular nerve'][tronc('Common fibular nerve')[0]], g)
