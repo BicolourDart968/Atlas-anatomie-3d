@@ -95,6 +95,8 @@ beaucoup), `libre` (voisins que le calcul ignore), `pas` (mm entre nœuds), `ord
 `origine` et `fin` non tenues tirent toutes seules le bout du muscle vers la zone quand il en est à 8 mm au plus (`"tire": true` pour tirer de plus loin, `false`
 pour l'empêcher).
 
+La gaine commune des fléchisseurs a son propre outil, `gaine.py DOSSIER` : son toit suit une hauteur choisie, sous le long palmaire et sous le rétinaculum tracé par `outils/tubes/passages.py`. Le correcteur ne la connaît pas.
+
 ## Écrire une règle
 
 1. Une règle vient d'une source : `fiche` (data/fiches, data/facts.json, data/desc), `S p.` ou `R p.` (synthèse, Renard) si le texte est dans le dépôt,
