@@ -5491,7 +5491,59 @@ var YS = new Set(["muscle", "musculus", "m", "le", "la", "les", "du", "de", "des
     nn: "nerfs",
     art: "artere",
     lig: "ligament",
+    br: "branche",
+    rameau: "branche",
+    rameaux: "branches",
   };
+// Words that tell two neighbours apart (superficial or deep branch, long or short extensor): one line per meaning. A typing slip is
+// allowed in them, never one for another, however long the rest of the name.
+var PRECISIONS = [
+  "superficiel superficielle superficial superficialis",
+  "profond profonde deep profundus profunda",
+  "anterieur anterieure anterior",
+  "posterieur posterieure posterior",
+  "superieur superieure superior",
+  "inferieur inferieure inferior",
+  "medial mediale medialis",
+  "lateral laterale lateralis",
+  "median mediane medianus",
+  "moyen moyenne medius middle",
+  "long longue longus",
+  "court courte brevis short",
+  "grand grande major magnus great",
+  "petit petite minor minimus small",
+  "interne internal internus",
+  "externe external externus",
+  "commun commune common communis",
+  "palmaire palmar palmaris",
+  "dorsal dorsale dorsalis",
+  "plantaire plantar plantaris",
+  "adducteur adductor",
+  "abducteur abductor",
+].map((l) => l.split(" "));
+function precisionOf(word) {
+  let w = word.replace(/s$/, ""),
+    best = -1,
+    least = w.length >= 7 ? 3 : w.length >= 5 ? 2 : 1; // typing slips allowed: one less
+  PRECISIONS.forEach((l, k) => {
+    for (let x of l) {
+      let d = Tm(w, x.replace(/s$/, ""));
+      if (d < least) [least, best] = [d, k];
+    }
+  });
+  return best;
+}
+// {rest: the other words, has: the meanings of PRECISIONS found}. A word of known (the expected name) that is not one of them is never
+// taken for a slip.
+function precisions(words, known = []) {
+  let has = new Set(),
+    rest = words.filter((w) => {
+      let k = known.includes(w) && !PRECISIONS.some((l) => l.includes(w.replace(/s$/, "")) || l.includes(w)) ? -1 : precisionOf(w);
+      if (k >= 0) has.add(k);
+      return k < 0;
+    });
+  return { rest, has };
+}
 function bm(i) {
   return fold(i)
     .replace(/[^a-z0-9]+/g, " ")
@@ -5517,23 +5569,52 @@ function Tm(i, t) {
   }
   return e[t.length];
 }
+// Every name of the atlas as answers are read: an answer that is exactly the name of another structure is not a slip.
+var knownNames = null;
 function answerMatches(i, t) {
   let e = bm(i);
   if (!e.length) return false;
   let n = e.join(" ");
+  if (names[t.n].some((s) => s && bm(s).join(" ") === n)) return true;
+  knownNames ||= new Set(names.flatMap((l) => l.filter(Boolean).map((s) => bm(s).join(" "))));
+  if (knownNames.has(n)) return false;
   for (let s of names[t.n]) {
     if (!s) continue;
     let r = bm(s),
       o = r.join(" ");
-    if (
-      n === o ||
-      Tm(n, o) <= Math.max(1, Math.floor(o.length * 0.15)) ||
-      (e.length === r.length && e.every((a) => r.includes(a))) ||
-      (e.length >= 2 && e.length >= r.length - 1 && e.every((a) => r.some((c) => Tm(a, c) <= 1)))
-    )
-      return true;
+    let close =
+        Tm(n, o) <= Math.max(1, Math.floor(o.length * 0.15)) ||
+        (e.length === r.length && e.every((a) => r.includes(a))) ||
+        (e.length >= 2 && e.length >= r.length - 1 && e.every((a) => r.some((c) => Tm(a, c) <= 1))),
+      given = precisions(e, r),
+      due = precisions(r, r);
+    if (given.has.size !== due.has.size || [...given.has].some((k) => !due.has.has(k))) continue;
+    // « Nerf radial superficiel » for « Branche superficielle du nerf radial ».
+    if (close || (due.has.size && sameRest(given.rest, due.rest))) return true;
   }
   return false;
+}
+// The words left once the precisions are out: the same, « branche » or « nerf » aside.
+function sameRest(a, b) {
+  let core = (l) => l.filter((w) => !/^(branches?|branch|divisions?|ramus|rami|nerfs?|nerves?|nervus|nervi)$/.test(w)),
+    x = core(a),
+    y = core(b);
+  return x.length > 0 && x.length === y.length && x.every((w) => y.some((v) => Tm(w, v) <= (v.length > 4 ? 1 : 0)));
+}
+// Why a wrong answer was close: the right nerve or muscle, but not the right branch or part. "" when it was not.
+function answerAdvice(text, st) {
+  let e = bm(text);
+  for (let s of names[st.n]) {
+    if (!s) continue;
+    let r = bm(s),
+      given = precisions(e, r),
+      due = precisions(r, r);
+    if (!due.has.size && !given.has.size) continue;
+    if (!sameRest(given.rest, due.rest)) continue;
+    if ([...given.has].some((k) => !due.has.has(k))) return "Presque : ce n'est pas la bonne branche ou la bonne partie.";
+    return "Incomplet : il fallait préciser la branche ou la partie.";
+  }
+  return "";
 }
 async function startExam() {
   leaveMotion();
@@ -5669,6 +5750,7 @@ function showPin(i, t) {
   let n = examState.pins.filter((s) => s.ans.trim()).length;
   $("#examCount").textContent = `\xC9pingle ${examState.cur + 1} sur ${examState.pins.length} \xB7 ${n} r\xE9ponse${n > 1 ? "s" : ""}`;
   $("#exAns").value = e.ans;
+  $("#exHint").hidden = !/^\(?(Branche|Rameau|Division)/.test(displayName(e.st.n));
   requestRender();
 }
 function updateExamScore() {
@@ -5694,6 +5776,8 @@ function finishExam() {
       createEl("small", "", [c, layers[s.st.sys].fr].filter(Boolean).join(" \xB7 ")),
       createEl("span", "yours", s.ans.trim() ? `Votre r\xE9ponse : ${s.ans.trim()}` : "Pas de r\xE9ponse"),
     );
+    let advice = s.ok ? "" : answerAdvice(s.ans, s.st);
+    if (advice) h.append(createEl("span", "yours", advice));
     h.onclick = () => showPin(r);
     let f = createEl("button", "verdict"),
       d = () => {
@@ -9130,7 +9214,9 @@ async function main() {
     cases: cases,
     startExam: startExam,
     finishExam: finishExam,
+    names: names,
     exam: examState,
+    grade: (text, st) => (answerMatches(text, st) ? "juste" : answerAdvice(text, st) || "faux"),
     camera: camera,
     controls: controls,
     pick: pickStructure,
