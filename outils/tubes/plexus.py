@@ -1,6 +1,7 @@
 """Pose le plexus brachial sur l'artère axillaire : faisceaux, « M », branches terminales, affinés et aplatis contre elle.
 
-    python outils/tubes/plexus.py DOSSIER [SORTIE]     DOSSIER : géométrie affichée, artère déjà posée (outils/vaisseaux/aligner.py)
+    python outils/tubes/plexus.py DOSSIER [SORTIE] [--troncs]     DOSSIER : géométrie affichée, artère déjà posée (outils/vaisseaux/aligner.py)
+    --troncs : racines, troncs, divisions et faisceaux seulement ; les branches ne bougent pas du tout
 
 Passe en tout dernier sur data/tubes.json, après retouches.py et coucher.py ; relancé sur son résultat, il ne bouge plus que de 1 mm au plus, près des raccords.
 Un nerf au contact se décrit autour de l'artère : [y de l'axe de l'artère, angle, rayon, écart], l'angle étant 0 devant, 90 en dehors et
@@ -29,9 +30,9 @@ CALIBRES = {'Roots' + B: ([1500, 1400], [1.45, 1.45]), 'Superior trunk' + B: ([1
 
 # faisceaux et racines : tracés entiers
 FAISCEAUX = {
-  'Lateral cord' + B: [[1403, 150, 1.2, 2.6], [1400, 130, 1.6, 1.4], [1396, 106, 1.75, .4], [1392, 90, 1.75, None], [1388, 78, 1.6, None], [1385, 70, 1.25, None]],
-  'Medial cord' + B: [[1404, 170, 1.2, .5], [1400, 182, 1.5, .1], [1397, 210, 1.7, None], [1393.5, 244, 1.75, None], [1390, 264, 1.75, None], [1386, 270, 1.7, None], [1382.5, 270, 1.5, None], [1380, 270, 1.2, None]],
-  'Posterior cord' + B: [[1403, 162, 1.3, 3.4], [1399, 164, 1.65, 1.4], [1395, 168, 1.8, None], [1390, 175, 1.8, None], [1386, 180, 1.7, None], [1383, 180, 1.4, None]],
+  'Lateral cord' + B: [[1403, 150, .8, 2.6], [1400, 130, 1.6, 1.4], [1396, 106, 1.75, .4], [1392, 90, 1.75, None], [1388, 78, 1.6, None], [1385, 70, 1.25, None]],
+  'Medial cord' + B: [[1404, 170, .8, .5], [1400, 182, 1.5, .1], [1397, 210, 1.7, None], [1393.5, 244, 1.75, None], [1390, 264, 1.75, None], [1386, 270, 1.7, None], [1382.5, 270, 1.5, None], [1380, 270, 1.2, None]],
+  'Posterior cord' + B: [[1403, 162, .8, 3.4], [1399, 164, 1.65, 1.4], [1395, 168, 1.8, None], [1390, 175, 1.8, None], [1386, 180, 1.7, None], [1383, 180, 1.4, None]],
 }
 # branches : [début redessiné], puis la hauteur y sous laquelle le nerf garde son tracé, atteinte en douceur
 BRANCHES = {
@@ -45,9 +46,13 @@ BRANCHES = {
   'Axillary nerve': ([[1387.5, 176, .85, None], [1384.5, 168, .95, 1.2], [1381, 158, .95, 4]], 1376),
 }
 RACINE_MEDIALE = [[1385, 272, .9, None], [1382.5, 289, 1, None], [1379.5, 310, 1, None], [1376.5, 331, 1, None], [1373.5, 349, 1, None], [1370.5, 363, 1, None], [1367.5, 371, .95, None], [1365, 375, .8, None]]
-# divisions : elles gardent leur tracé jusqu'à x, puis entrent dans l'axe de leur faisceau
-DIVISIONS = {'Anterior division of superior trunk' + B: ('Lateral cord' + B, 91.6), 'Anterior division of middle trunk' + B: ('Lateral cord' + B, 89), 'Anterior division of inferior trunk' + B: ('Medial cord' + B, 87.5),
-  'Posterior division of superior trunk' + B: ('Posterior cord' + B, 92), 'Posterior division of middle trunk' + B: ('Posterior cord' + B, 91), 'Posterior division of inferior trunk' + B: ('Posterior cord' + B, 89.5)}
+# divisions : (faisceau, point de passage entre la fourche et l'axe du faisceau). Les antérieures du haut et du milieu passent au-dessus de la postérieure du bas
+DIVISIONS = {'Anterior division of superior trunk' + B: ('Lateral cord' + B, [92, 1411.2, -13, 1.15]), 'Anterior division of middle trunk' + B: ('Lateral cord' + B, [92, 1409.6, -15.8, 1.15]),
+  'Anterior division of inferior trunk' + B: ('Medial cord' + B, [92, 1406.6, -10, 1.15]), 'Posterior division of superior trunk' + B: ('Posterior cord' + B, [92, 1412, -18, 1.15]),
+  'Posterior division of middle trunk' + B: ('Posterior cord' + B, [92, 1409.8, -19.2, 1.15]), 'Posterior division of inferior trunk' + B: ('Posterior cord' + B, [92, 1405.6, -13.4, 1.15])}
+# fourches : bout redessiné de chaque tronc, qui garde son tracé avant x
+FOURCHES = {'superior': (72, [[78, 1421.2, -17.3], [83, 1418.9, -16.4], [86, 1417, -15.9]]), 'middle': (72, [[78, 1423.6, -22.4], [83, 1420.6, -21.5], [86, 1418.4, -20.9]]),
+  'inferior': (77, [[81, 1418.6, -12.4], [84, 1416.4, -12.3], [87, 1413.6, -12.1]])}
 # petites branches : (faisceau, y où elle naît, points de passage, hauteur sous laquelle elle garde son tracé)
 PETITES = {
   'Superior subscapular nerve': ('Posterior cord' + B, 1393, [], (0, -31, 'z')),
@@ -96,12 +101,44 @@ def caler(t, Y, R):
     """calibre au plus R(Y), sans toucher au reste du tube"""
     a = np.array(t['axe'] if isinstance(t, dict) else t, float).reshape(-1, 4); a[:, 3] = np.minimum(a[:, 3], np.interp(-a[:, 1], -np.array(Y, float), R)); v = [round(float(x), 2) for x in a.ravel()]; return {**t, 'axe': v} if isinstance(t, dict) else v
 
-def plexus(J, G, c):
+def cote(w, p, t):
+    """côté de l'axe (point p, direction t) par lequel arrive un nerf qui vient de w"""
+    e = np.asarray(w)[:3] - p[:3]; return unite(e - t * (e @ t))
+
+def racines(J, c, g):
+    """les racines se fondent dans leur tronc au lieu de finir en bout rond à son début : côte à côte d'abord, puis dans son axe, pendant qu'il grossit"""
+    R = [lire(t, g) for t in J['Roots' + B + '.' + c]]; R = [q if q[0, 0] < q[-1, 0] else q[::-1] for q in R]
+    for n in FOURCHES:
+        k = f'{n.capitalize()} trunk{B}'; r = CALIBRES[k][1][0]; k += '.' + c; T = lire(J[k][0], g); T = T[np.argsort(T[:, 0])]; s = abscisse(T[:, :3]); A = PchipInterpolator(s, T); d = unite(A(4)[:3] - T[0, :3])
+        L = [i for i, q in enumerate(R) if np.linalg.norm(A(np.linspace(0, 18, 37))[:, :3] - q[-1, :3], axis=1).min() < 2]; u = np.array([5, 7.5, 10, 13, 16.])
+        for i in L:
+            q = R[i]; v = q[:, :3] - T[0, :3]; q = q[(np.linalg.norm(v, axis=1) > 6) & (v @ d < 0)]; b = A(u); b[:, :3] += cote(q[-1], T[0], d) * (np.array([1, .85, .6, .35, .15]) * (len(L) > 1))[:, None]; b[:, 3] = [1.45, 1.42, 1.35, 1.2, .9]; R[i] = joindre(q, b)
+        x = np.r_[np.arange(0, 18, 2), s[s > 18.5]]; T = A(x); T[:, 3] = np.interp(x, [0, 3, 12, 18], [.35, .7, r - .2, r]) if len(L) > 1 else np.interp(x, [0, 10], [.8, r]); J[k] = [ecrire(T, g)]
+    J['Roots' + B + '.' + c] = [ecrire(q, g) for q in R]
+
+def fourches(J, F, c, g):
+    """chaque tronc s'élargit en ses deux divisions, qui courent d'abord côte à côte dans son bout : ni marche ni bout rond"""
+    for n, (x, P) in FOURCHES.items():
+        k = f'{n.capitalize()} trunk{B}'; r = CALIBRES[k][1][0]; k += '.' + c; T = lire(J[k][0], g); T = T[np.argsort(T[:, 0])]; T = np.vstack([T[T[:, 0] < x], [[*p, r] for p in P]]); s = abscisse(T[:, :3]); L = s[-1]
+        A = PchipInterpolator(s, T); D = [(a, f'{a} division of {n} trunk{B}', *DIVISIONS[f'{a} division of {n} trunk{B}']) for a in ('Anterior', 'Posterior')]
+        t = unite(T[-1, :3] - T[-2, :3]); e = np.subtract(D[0][3], D[1][3])[:3]; e = unite(e - t * (e @ t))  # sens où elles s'écartent
+        for (a0, i, f, w), sg in zip(D, (1, -1)):
+            u = np.linspace(L - 9, L, 5); a = A(u); a[:, :3] += e * sg * np.interp(u, [L - 9, L - 2, L], [.3, .85, 1.05])[:, None]; a[:, 3] = 1.15; m = F[f][3:8].copy(); m[:, :3] += cote(w, m[0], unite(m[1, :3] - m[0, :3])) * (np.array([.95, .85, .65, .4, .15]) * (n != 'inferior' or a0 == 'Posterior'))[:, None]; m[:, 3] = [1.1, 1.1, 1.05, .95, .75]
+            Z = np.vstack([a, w, m]); s2 = abscisse(Z[:, :3]); J[i + '.' + c] = [ecrire(np.vstack([a, CubicHermiteSpline(s2, Z, pente(s2, Z))(np.linspace(s2[4], s2[6], 9))[1:-1], m]), g)]
+        T = np.vstack([T[s < L - 11], A(np.linspace(L - 10, L, 5))]); s = abscisse(T[:, :3]); T[:, 3] = np.interp(s, [s[-1] - 8, s[-1]], [r, .7]); J[k] = [ecrire(T, g)]
+
+def pente(s, Z): D = np.gradient(Z, s, axis=0); D[:, :3] = unite(D[:, :3]); return D
+
+def plexus(J, G, c, troncs=False):
     g = 1 if c == 'l' else -1; A = Artere(G, c); F = {}
-    for n, (Y, R) in CALIBRES.items(): J[n + '.' + c] = [caler(t, Y, R) for t in J[n + '.' + c]]
-    for n, L in FAISCEAUX.items(): F[n] = q = contact(A, L); J[n + '.' + c] = [poser(q, *aplatir(A, q), g)]
-    for n, (f, x) in DIVISIONS.items():
-        q = lire(J[n + '.' + c][0], g); q = q[np.argsort(q[:, 0])]; q = q[(q[:, 0] < x) | (np.arange(len(q)) < 2)]; m = F[f][2:5].copy(); m[:, 3] = 1.05; J[n + '.' + c] = [ecrire(joindre(q, m), g)]
+    for n, (Y, R) in CALIBRES.items():
+        if troncs and B not in n: continue
+        J[n + '.' + c] = [caler(t, Y, R) for t in J[n + '.' + c]]
+    for n, L in FAISCEAUX.items():
+        F[n] = q = contact(A, L); q = q[2:].copy(); s = abscisse(q[:, :3]); q[:, 3] = np.minimum(q[:, 3], np.interp(s, [0, 11], [.95 if n[0] == 'M' else .6, 1.8]))  # il grossit à mesure que ses divisions s'y fondent
+        J[n + '.' + c] = [poser(q, *aplatir(A, q), g)]
+    fourches(J, F, c, g); racines(J, c, g)
+    if troncs: return J
     for n, (L, y) in BRANCHES.items():
         T = J[n + '.' + c]; k = max(range(len(T)), key=lambda k: long(T[k])); b = descend(lire(T[k], g)); q = joindre(contact(A, L), b[b[:, 1] < y]); T[k] = poser(q, *aplatir(A, q), g)
         if n == 'Median nerve': q = contact(A, RACINE_MEDIALE); J[n + '.' + c] = [T[k], poser(q, *aplatir(A, q, 1.25), g)]
@@ -119,8 +156,8 @@ def pectoraux(J, F, A, c, g):
     p = np.array([[*d[:3], .5], [*A.point(1387.5, 305, .5, .1, 1)[0], .5], [*A.point(1387.5, 350, .5, .2, 1)[0], .5], [116.3, 1386.2, 1, .5], [118.3, 1383, 6.5, .5]]); T[k] = ecrire(fil(p, p[1, :3] - p[0, :3], b, 1.5), g)
 
 if __name__ == '__main__':
-    sys.stdout.reconfigure(encoding='utf8'); f = ROOT + '/data/tubes.json'; J = json.load(open(f, encoding='utf8')); G = GeoV(sys.argv[1]); avant = json.dumps(J)
-    for c in 'lr': plexus(J, G, c)
+    sys.stdout.reconfigure(encoding='utf8'); troncs = '--troncs' in sys.argv; sys.argv = [a for a in sys.argv if a != '--troncs']; f = ROOT + '/data/tubes.json'; J = json.load(open(f, encoding='utf8')); G = GeoV(sys.argv[1]); avant = json.dumps(J)
+    for c in 'lr': plexus(J, G, c, troncs)
     sauver(J, sys.argv[2] if len(sys.argv) > 2 else f); V = json.loads(avant)
     for n in J:
         if J[n] != V[n]: a, b = (np.vstack([lire(t, 1) for t in X[n]]) for X in (V, J)); print('  %-60s %5.1f mm' % (n, cKDTree(a[:, :3]).query(b[:, :3])[0].max()))

@@ -53,6 +53,7 @@ Un nerf couché s'écrit `{"axe": [x, y, z, r…], "plat": [k, wx, wy, wz…]}` 
 - le musculo-cutané quitte le faisceau latéral environ 20 mm au-dessus de la pointe du M ;
 - le faisceau médial finit au bas de la 2e côte (y 1378) et donne l'ulnaire et la racine médiale du médian ;
 - la pointe du M est devant l'artère, entre la 2e et la 3e côte (y 1370) ; l'ulnaire reste contre le bord médial de l'artère ;
+- `racines`, `fourches` : racines, troncs, divisions et faisceaux se fondent l'un dans l'autre (côte à côte puis dans l'axe, pendant que l'un s'amincit et que l'autre grossit) ; aucun bout rond ne doit se voir. Contrôler clavicule masquée : `CACHE="skeletal:(Clavicle|Scapula)" node outils/tubes/voir.mjs …`. `--troncs` ne refait que cette partie, sans toucher aux branches ;
 - `CALIBRES` : rayon au plus de chaque nerf ; `PLAT` : aplatissement au contact de l'artère.
 
 Le nerf cutané médial du bras garde son tracé : seul son bout supérieur (au-dessus de y 1379) est ramené au faisceau médial.
