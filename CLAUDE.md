@@ -71,6 +71,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages (rien à const
 - Recherche : `renderSearch` (champ `#q`, entrées `searchEntries` ; groupes d'abord, un groupe répond aussi aux noms de ses ancêtres, œ/æ = oe/ae).
 - Quiz : `quizState`, `startQuizFromMenu(mode)`, `startQuiz`, `nextQuestion`, `answerFind`, `revealAnswer`, `nextFicheQuestion`, `quitQuiz`.
 - Quiz, affichage : `nextQuestion` tire la question, `askQuestion(i, t)` l'affiche ; `nextFicheQuestion` tire, `askFiche(P, f)` affiche.
+- Chrono de « Nommer » (`// ---- Time limit of the Nommer questions`) : `clockStart(over)` appelée par `askQuestion`, s'arrête seul dès que la question change ; réglage `#qClock`, clé localStorage `atlas-chrono`, 0 par défaut. Test : `node outils/chrono-test.mjs`.
 - Révision (`// ---- Spaced repetition`, `// ---- Review of the day`) : `reviewRecord(n, juste)` appelée par chaque réponse, `startReview`, `reviewNext`, `reviewEnd` (appelée par `quitQuiz`), `reviewIndex`, `reviewOfTheme`. Clé localStorage `atlas-revision`, rangée par nom anglais.
 - Modes d'étude (révision, maîtrise, cas) : `studyEnter` quitte tout ce qui tourne ; `studySave` / `studyRestore` gardent et rendent couches, masquées, annulation, Estomper, transparence et caméra.
 - Maîtrise : `masteryList`, `enterMastery(theme)`, `leaveMastery` (appelée par `leaveBrain`, donc à l'entrée de tout autre mode), `masteryKeep` (filtre de `isShown`), `progressExport`, `progressImport`, `progressErase`.

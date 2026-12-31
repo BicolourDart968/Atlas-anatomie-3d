@@ -449,6 +449,10 @@ button.link { min-height: 30px; }
 #quizTop, #examTop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; color: var(--text-2);
   font-size: 12.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
 #quizScore, #examCount { color: var(--text); font-weight: 600; }
+/* Hauteur nette nulle : le panneau ne bouge pas quand le chrono apparaît ou disparaît. */
+#quizClock { height: 3px; margin: 2px 0 -5px; border-radius: 2px; background: var(--line); overflow: hidden; }
+#quizClock i { display: block; height: 100%; background: var(--solid); transform-origin: left; }
+#quizClock.late i { background: var(--bad); }
 #quizPrompt { font: 600 20px/1.25 var(--body); margin: 8px 0 12px; text-wrap: balance; }
 #quizPrompt small { display: block; font: 400 13px var(--body); color: var(--text-2); margin-top: 4px; }
 #quizChoices { display: grid; gap: 6px; }
@@ -884,6 +888,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 
   <div id="quiz" hidden>
     <div id="quizTop"><span id="quizMode"></span><span id="quizScore"></span></div>
+    <div id="quizClock" hidden aria-hidden="true"><i></i></div>
     <p id="quizPrompt"></p>
     <div id="quizChoices"></div>
     <div id="quizBtns">
@@ -951,6 +956,11 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
       <button class="opt tile" data-mode="find"><svg class="ic"><use href="#i-target"/></svg><b>Localiser</b><small>Toucher la structure nommée</small></button>
       <button class="opt tile" data-mode="name"><svg class="ic"><use href="#i-tag"/></svg><b>Nommer</b><small>Reconnaître la structure montrée</small></button>
       <button class="opt tile" data-mode="fiche"><svg class="ic"><use href="#i-cards"/></svg><b>Fiches musculaires</b><small>Origine, action, innervation</small></button>
+    </div>
+    <div class="setting" id="qClock">
+      <h3 id="hClock">Chrono de « Nommer »</h3>
+      <div class="seg2" role="group" aria-labelledby="hClock"><button data-s="0">Sans</button><button data-s="20">20 s</button><button data-s="10">10 s</button><button data-s="5">5 s</button></div>
+      <small>Temps par question, aussi dans « À revoir ». Temps écoulé : réponse fausse.</small>
     </div>
     <h3>Tout le programme</h3>
     <div class="tiles two">

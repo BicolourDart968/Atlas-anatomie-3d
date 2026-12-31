@@ -5077,6 +5077,7 @@ function wireUi() {
     };
   }
   for (let e of document.querySelectorAll("#quizMenu .opt[data-mode]")) e.onclick = () => startQuizFromMenu(e.dataset.mode);
+  clockButtons();
   $("#qReview").onclick = startReview;
   $("#qCases").onclick = startCases;
   $("#qQcm").onclick = startQcm;
@@ -5224,20 +5225,25 @@ function askQuestion(i, t) {
     l = [...shuffle(o), ...a, ...c].slice(0, 3);
   for (let u of shuffle([t, ...l])) {
     let h = createEl("button", "btn", displayName(u[0].n));
-    h.onclick = () => {
-      if (quizState.lock) return;
-      quizState.lock = true;
-      quizState.total++;
-      let f = u === t;
-      if (f) quizState.score++;
-      reviewRecord(t[0].n, f);
-      h.classList.add(f ? "ok" : "bad");
-      if (!f) [...n.children].find((d) => d.textContent === displayName(t[0].n)).classList.add("ok");
-      $("#quizScore").textContent = `${quizState.score} / ${quizState.total}`;
-      quizState.timer = setTimeout(nextQuestion, f ? 900 : 2200);
-    };
+    h.onclick = () => answer(h, u === t);
     n.append(h);
   }
+  // h: the button touched, null when the time is up.
+  function answer(h, f) {
+    if (quizState.lock) return;
+    quizState.lock = true;
+    quizState.total++;
+    if (f) quizState.score++;
+    reviewRecord(t[0].n, f);
+    if (h) h.classList.add(f ? "ok" : "bad");
+    if (!f) [...n.children].find((d) => d.textContent === displayName(t[0].n)).classList.add("ok");
+    $("#quizScore").textContent = `${quizState.score} / ${quizState.total}`;
+    quizState.timer = setTimeout(nextQuestion, f ? 900 : 2200);
+  }
+  clockStart(() => {
+    toast("Temps écoulé.", 1800);
+    answer(null, false);
+  });
   viewOffset = -1;
   updateViewOffset();
   frameStructures(s, 2.6);
@@ -5272,6 +5278,60 @@ function answerFind(i) {
     toast(`Non, ceci est : ${structureLabel(i)}`);
     if (quizState.tries >= 3) revealAnswer();
   }
+}
+
+// ---- Time limit of the Nommer questions, those of « À revoir » included (#qClock in the quiz menu, off by default, key atlas-chrono).
+// The clock belongs to one question: it stops by itself once that question is answered, skipped or left. A step counts for 250 ms at most,
+// so that a page put in the background, whose timers are slowed down, does not use up the time.
+var CLOCK_KEY = "atlas-chrono",
+  clock = { tick: 0 };
+function clockSeconds() {
+  try {
+    return +localStorage.getItem(CLOCK_KEY) || 0;
+  } catch {
+    return clock.seconds || 0;
+  }
+}
+function clockButtons() {
+  for (let b of document.querySelectorAll("#qClock button")) {
+    b.setAttribute("aria-pressed", +b.dataset.s === clockSeconds());
+    b.onclick = () => {
+      clock.seconds = +b.dataset.s;
+      try {
+        localStorage.setItem(CLOCK_KEY, b.dataset.s);
+      } catch {}
+      clockButtons();
+    };
+  }
+}
+function clockStop() {
+  clearInterval(clock.tick);
+  $("#quizClock").hidden = true;
+}
+function clockStart(over) {
+  clockStop();
+  let total = clockSeconds() * 1000;
+  if (!total) return;
+  let cur = quizState.cur,
+    left = total,
+    last = performance.now(),
+    bar = $("#quizClock"),
+    show = () => {
+      bar.firstChild.style.transform = `scaleX(${Math.max(0, left / total)})`;
+      bar.classList.toggle("late", left <= total / 4);
+    };
+  show();
+  bar.hidden = false;
+  clock.tick = setInterval(() => {
+    if (!quizState.on || quizState.lock || quizState.cur !== cur) return clockStop();
+    let now = performance.now();
+    left -= Math.min(250, now - last);
+    last = now;
+    show();
+    if (left > 0) return;
+    clockStop();
+    over();
+  }, 100);
 }
 
 // ---- Dissection exam: regions, pins, clipping planes, correction (examState).
