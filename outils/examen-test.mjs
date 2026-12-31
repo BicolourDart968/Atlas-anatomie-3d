@@ -62,7 +62,7 @@ async function open(name, viewport) {
 }
 async function menu(page, region, view = "ant") {
   await page.click("#btnQuiz");
-  await page.click("#btnExam");
+  await page.click('[data-cours="tp"]'); await page.click("#btnExam");
   await page.selectOption("#exRegion", region);
   await page.selectOption("#exView", view);
 }

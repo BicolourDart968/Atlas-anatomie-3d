@@ -137,7 +137,7 @@ if (process.argv.some((a) => a.startsWith("--voir"))) {
   await view.goto(`http://127.0.0.1:${server.address().port}/#fluide`);
   await view.waitForFunction(() => window.atlas?.SYS?.some((l) => l.key === "skeletal" && l.state === "on"));
   await view.click("#btnQuiz");
-  await view.click("#btnExam");
+  await view.click('[data-cours="tp"]'); await view.click("#btnExam");
   await view.click('#exMode [data-m="1"]');
   await view.click("#exStart");
   await view.waitForFunction(() => atlas.exam.timed && atlas.exam.list);

@@ -29,6 +29,7 @@ async function run([name, viewport]) {
   const running = () => page.isVisible("#quizClock");
   const start = async (mode) => {
     if (!(await page.isVisible("#quizMenu"))) await page.click("#btnQuiz");
+    if (await page.isVisible("#coFree")) await page.click("#coFree");
     await page.click(`#quizMenu [data-mode="${mode}"]`);
     await page.waitForSelector("#quiz", { state: "visible" });
   };
@@ -40,6 +41,7 @@ async function run([name, viewport]) {
   await page.click("#modeQuit");
 
   await page.click("#btnQuiz");
+  await page.click("#coFree");
   await page.click('#qClock [data-s="5"]');
   await page.locator("#qClock").scrollIntoViewIfNeeded();
   await page.screenshot({ path: path.join(OUT, `${name}-reglage.png`) });

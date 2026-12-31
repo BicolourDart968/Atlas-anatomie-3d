@@ -22,7 +22,7 @@ window.atlasQuality = (function () {
   } catch (e) {}
   return matchMedia("(pointer: coarse)").matches || Math.min(innerWidth, innerHeight) < 700 || (navigator.deviceMemory && navigator.deviceMemory <= 4) ? "fluide" : "detaille";
 })();
-["app.js", "vendor/three.bundle.js", "leitner.js", "ajouts.js", "moteur.js", "calculs.js", "ouvriers.js"].forEach(function (f) { early("modulepreload", f); });
+["app.js", "vendor/three.bundle.js", "leitner.js", "suivi.js", "ajouts.js", "moteur.js", "calculs.js", "ouvriers.js"].forEach(function (f) { early("modulepreload", f); });
 ["moteur.wasm", "data/index.json", "data/ajouts.json", "data/facts.json", "data/cours.json", "data/attach.json"].forEach(function (f) { early("preload", f); });
 if (window.atlasQuality === "detaille" || /[?&]draco(&|$)/.test(location.search)) early("preload", "draco/draco_decoder.js");
 early("preload", /[?&]draco(&|$)/.test(location.search) && window.atlasQuality === "fluide" ? "lite/skeletal.json" : window.atlasQuality === "fluide" ? "data/modeles/skeletal.bin" : "models/skeletal.json", "low");
@@ -317,7 +317,10 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 .pop h3 { font: 600 12.5px/1.2 var(--body); color: var(--text-2); margin: 16px 16px 8px; }
 .pop .phead + h3, .pop .phead + div > h3:first-child { margin-top: 4px; }
 /* « Réviser » et les réglages de l'examen partagent #quizMenu : ui.js y pose data-tab pour n'en montrer qu'un. Sans ui.js, les deux se suivent. */
-#quizMenu[data-tab="quiz"] [data-pane="exam"], #quizMenu[data-tab="exam"] [data-pane="quiz"] { display: none; }
+#quizMenu[data-tab="quiz"] [data-pane]:not([data-pane="quiz"]),
+#quizMenu[data-tab="cours"] [data-pane]:not([data-pane="cours"]),
+#quizMenu[data-tab="rapport"] [data-pane]:not([data-pane="rapport"]),
+#quizMenu[data-tab="exam"] [data-pane]:not([data-pane="exam"]) { display: none; }
 #quizMenu:not([data-tab]) [data-pane="exam"] { border-top: 1px solid var(--line); }
 .form { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; padding: 0 16px 14px; }
 .form label { color: var(--text-2); font-size: 13.5px; }
@@ -333,12 +336,13 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 .opt b { display: block; font-weight: 600; }
 .opt small { display: block; color: var(--text-2); font-size: 13px; line-height: 1.35; }
 /* La révision du jour passe avant tout le reste quand il y en a une ; sinon elle s'efface. */
-#qReview, #qMastery, #btnHelp { width: calc(100% - 32px); margin: 0 16px; border-radius: var(--r2); background: var(--raised); }
-#qReview:not(:disabled) { background: var(--solid); color: var(--on-solid); }
-#qReview:not(:disabled) :is(small, .ic) { color: #4c565f; }
-#qReview:disabled { background: none; border: 1px solid var(--line); }
-#qReview:disabled b { color: var(--text-2); }
-#qMastery { margin: 16px; }
+#qReview, #qMastery, #coReview, #coFree, #btnHelp { width: calc(100% - 32px); margin: 0 16px; border-radius: var(--r2); background: var(--raised); }
+:is(#qReview, #coReview):not(:disabled) { background: var(--solid); color: var(--on-solid); }
+:is(#qReview, #coReview):not(:disabled) :is(small, .ic) { color: #4c565f; }
+:is(#qReview, #coReview):disabled { background: none; border: 1px solid var(--line); }
+:is(#qReview, #coReview):disabled b { color: var(--text-2); }
+#qMastery { margin: 8px 16px 0; }
+#coFree { margin-bottom: 16px; }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 16px; }
 .tiles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tile { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; padding: 12px; border-radius: var(--r2);
@@ -586,6 +590,30 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 .prow:active { background: var(--raised); }
 .prow b { font-weight: 600; }
 .prow small { color: var(--text-2); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.phd { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+.phd > span { flex: none; color: var(--text-2); }
+/* Réviser, par cours : la liste des matières, une matière, le rapport ; et les chiffres de « Ma progression ». */
+.code { float: right; font-weight: 400; }
+#coOnly { grid-column: 1 / -1; }
+#coOnly button, #rpBody .seg2 button { flex: 1; padding: 0 8px; }
+#coStat { display: grid; gap: 6px; margin: 0 16px 14px; }
+#coStat:empty { display: none; }
+#coStat small, #progStats small { color: var(--text-2); font-size: 13px; line-height: 1.35; }
+#coUe:has(+ #coPick:not([hidden])) { margin-bottom: 10px; }
+#coClock { margin-top: 16px; }
+#rpBody { padding-bottom: 12px; }
+#rpBody :is(.pbar, .seg2, .endBtns) { margin: 0 16px 12px; }
+#rpBody .big { color: var(--text); font: 600 28px/1.2 var(--body); margin-bottom: 4px; }
+#rpBody summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border-top: 1px solid var(--line); cursor: pointer; }
+.rplist { list-style: none; margin: 0 0 8px; padding: 0; }
+.rplist :is(button, span) { display: flex; align-items: center; width: 100%; min-height: 40px; padding: 4px 16px; background: none; border: 0; text-align: left; }
+.rplist button:active { background: var(--raised); }
+.rplist span { color: var(--text-2); }
+#progStats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 16px 4px; }
+#progStats div { padding: 10px 12px; border-radius: var(--r2); background: var(--raised); }
+#progStats b { display: block; font: 600 22px/1.2 var(--body); font-variant-numeric: tabular-nums; }
+.exrow { display: flex; justify-content: space-between; gap: 12px; margin: 0 16px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.exrow b { flex: none; font-variant-numeric: tabular-nums; }
 .pbar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
 .pbar span { min-width: 4px; flex: 0 1 0; }
 #mastery { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--surface); max-height: 52%; overflow: auto;
@@ -976,27 +1004,44 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   <section data-pane="quiz">
     <div class="phead"><h2>Réviser</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
     <button class="opt" id="qReview" disabled><svg class="ic"><use href="#i-review"/></svg><span><b>À revoir aujourd'hui</b><small>Les structures dont la révision est due.</small></span></button>
-    <h3 id="hTheme">Par chapitre</h3>
-    <div class="form"><select id="qTheme" aria-labelledby="hTheme"><option value="">Couches affichées à l'écran</option></select></div>
-    <div class="tiles">
-      <button class="opt tile" data-mode="find"><svg class="ic"><use href="#i-target"/></svg><b>Localiser</b><small>Toucher la structure nommée</small></button>
-      <button class="opt tile" data-mode="name"><svg class="ic"><use href="#i-tag"/></svg><b>Nommer</b><small>Reconnaître la structure montrée</small></button>
-      <button class="opt tile" data-mode="fiche"><svg class="ic"><use href="#i-cards"/></svg><b>Fiches musculaires</b><small>Origine, action, innervation</small></button>
+    <button class="opt" id="qMastery" data-pop="progress" aria-expanded="false" aria-controls="progress"><svg class="ic"><use href="#i-bars"/></svg><span><b>Ma progression</b><small>Jours de travail, réussite et maîtrise par matière.</small></span></button>
+    <div id="courseList"></div>
+    <h3>Sans cours</h3>
+    <button class="opt" id="coFree" data-cours="libre"><svg class="ic"><use href="#i-layers"/></svg><span><b>Quiz libre</b><small>Sur les couches affichées à l'écran.</small></span></button>
+  </section>
+  <section data-pane="cours">
+    <div class="phead"><button class="iconb" id="coBack" aria-label="Retour aux matières" title="Retour"><svg class="ic"><use href="#i-back"/></svg></button><h2 id="coTitle"></h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <p id="coUe"></p>
+    <div id="coPick">
+      <div class="form"><label for="qTheme">Réviser</label><select id="qTheme"></select></div>
+      <div class="form"><div class="seg2" id="coOnly" role="group" aria-label="Structures interrogées"><button data-o="0" aria-pressed="true">Toutes</button><button data-o="1" aria-pressed="false">Non maîtrisées</button></div></div>
     </div>
-    <div class="setting" id="qClock">
+    <div id="coStat"></div>
+    <button class="opt" id="coReview"><svg class="ic"><use href="#i-review"/></svg><span><b>Séance guidée</b><small></small></span></button>
+    <h3>S'exercer</h3>
+    <div class="tiles two" id="coTiles">
+      <button class="opt tile" data-ex="base" data-mode="find"><svg class="ic"><use href="#i-target"/></svg><b>Localiser</b><small>Toucher la structure nommée</small></button>
+      <button class="opt tile" data-ex="base" data-mode="name"><svg class="ic"><use href="#i-tag"/></svg><b>Nommer</b><small>Reconnaître la structure montrée</small></button>
+      <button class="opt tile" data-ex="fiche" data-mode="fiche"><svg class="ic"><use href="#i-cards"/></svg><b>Fiches musculaires</b><small>Origine, action, innervation</small></button>
+      <button class="opt tile" data-ex="motion" data-mode="motion"><svg class="ic"><use href="#i-motion"/></svg><b>Mouvements</b><small>Trouver les muscles qui agissent</small></button>
+      <button class="opt tile" data-ex="study" id="coStudy"><svg class="ic"><use href="#i-brain"/></svg><b>Étudier</b><small>Thèmes et coupes du cours, en 3D</small></button>
+      <button class="opt tile" data-ex="qcm" id="qQcm"><svg class="ic"><use href="#i-cards"/></svg><b>QCM du SNC</b><small>Vrai ou faux</small></button>
+      <button class="opt tile" data-ex="exam" id="btnExam"><svg class="ic"><use href="#i-exam"/></svg><b>Examen de TP</b><small>Épingles à nommer, corrigées</small></button>
+      <button class="opt tile" data-ex="coupes" id="qTopo"><svg class="ic"><use href="#i-pen"/></svg><b>Coupes à dessiner</b><small>Nommer, compléter, dessiner</small></button>
+      <button class="opt tile" data-ex="cas" id="qCases"><svg class="ic"><use href="#i-case"/></svg><b>Cas cliniques</b><small>Un patient, une lésion</small></button>
+      <button class="opt tile" data-ex="3d" id="coReport"><svg class="ic"><use href="#i-bars"/></svg><b>Rapport</b><small>Structures maîtrisées ou non</small></button>
+      <button class="opt tile" data-ex="3d" id="co3d"><svg class="ic"><use href="#i-cube"/></svg><b>Maîtrise en 3D</b><small>Le modèle coloré par niveau</small></button>
+    </div>
+    <div id="coClock"><div class="setting" id="qClock">
       <h3 id="hClock">Chrono de « Nommer »</h3>
       <div class="seg2" role="group" aria-labelledby="hClock"><button data-s="0">Sans</button><button data-s="20">20 s</button><button data-s="10">10 s</button><button data-s="5">5 s</button></div>
       <small>Temps par question, aussi dans « À revoir ». Temps écoulé : réponse fausse.</small>
-    </div>
-    <h3>Tout le programme</h3>
-    <div class="tiles two">
-      <button class="opt tile" data-mode="motion"><svg class="ic"><use href="#i-motion"/></svg><b>Mouvements</b><small>Trouver les muscles qui agissent</small></button>
-      <button class="opt tile" id="qCases"><svg class="ic"><use href="#i-case"/></svg><b>Cas cliniques</b><small>Un patient, une lésion</small></button>
-      <button class="opt tile" id="qQcm"><svg class="ic"><use href="#i-cards"/></svg><b>QCM du SNC</b><small>Vrai ou faux, annales et entraînement</small></button>
-      <button class="opt tile" id="qTopo"><svg class="ic"><use href="#i-pen"/></svg><b>Coupes à dessiner</b><small>Anatomie topologique, membres</small></button>
-      <button class="opt tile" id="btnExam"><svg class="ic"><use href="#i-exam"/></svg><b>Examen de TP</b><small>Épingles à nommer, corrigées</small></button>
-    </div>
-    <button class="opt" id="qMastery" data-pop="progress" aria-expanded="false" aria-controls="progress"><svg class="ic"><use href="#i-bars"/></svg><span><b>Ma maîtrise</b><small>Progrès par chapitre, colorés sur le modèle.</small></span></button>
+    </div></div>
+    <div id="coParts"></div>
+  </section>
+  <section data-pane="rapport">
+    <div class="phead"><button class="iconb" id="rpBack" aria-label="Retour à la matière" title="Retour"><svg class="ic"><use href="#i-back"/></svg></button><h2 id="rpTitle">Rapport</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div id="rpBody"></div>
   </section>
   <section data-pane="exam">
     <div class="phead"><button class="iconb" id="examBack" aria-label="Retour à Réviser" title="Retour"><svg class="ic"><use href="#i-back"/></svg></button><h2>Examen de TP</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
@@ -1019,11 +1064,14 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
   </section>
 </div>
 
-<section id="progress" class="pop" hidden aria-label="Ma maîtrise">
-  <div class="phead"><h2>Ma maîtrise</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
-  <p id="progSum"></p>
+<section id="progress" class="pop" hidden aria-label="Ma progression">
+  <div class="phead"><h2>Ma progression</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div id="progStats"></div>
+  <div id="progList"></div>
+  <div id="progExams"></div>
+  <h3>Les niveaux</h3>
   <dl class="levels">
-    <dt><span class="sw lv3"></span>Acquis</dt><dd>encore juste après 7 jours</dd>
+    <dt><span class="sw lv3"></span>Maîtrisé</dt><dd>encore juste après 7 jours</dd>
     <dt><span class="sw lv2"></span>En cours</dt><dd>dernière réponse juste</dd>
     <dt><span class="sw lv1"></span>Fragile</dt><dd>dernière réponse fausse</dd>
     <dt><span class="sw lv0"></span>Jamais vu</dt><dd>pas encore interrogé</dd>
@@ -1035,7 +1083,6 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
     <input type="file" id="prFile" accept=".json,application/json" hidden>
   </div>
   <p>Tout reste sur cet appareil, et le navigateur peut l'effacer : exportez votre progression de temps en temps.</p>
-  <div id="progList"></div>
 </section>
 
 <section id="help" class="pop" hidden aria-label="Aide">
