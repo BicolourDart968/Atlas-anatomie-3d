@@ -1574,7 +1574,7 @@ function labelsPlace() {
   for (let s of examState.pins) {
     Ji.copy(s.p).project(camera);
     s.el.hidden = Ji.z > 1;
-    s.el.style.transform = `translate3d(${(((Ji.x + 1) / 2) * cw).toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(-50%,-50%)`;
+    s.el.style.transform = `translate3d(${(((Ji.x + 1) / 2) * cw).toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(-50%,-100%)`;
   }
 }
 
@@ -5636,7 +5636,10 @@ async function startExam() {
   let _ = $("#pins");
   _.textContent = "";
   g.forEach((p, y) => {
-    p.el = createEl("button", "pin", String(y + 1));
+    // A triangle on its tip: the tip touches the structure, the wide side carries the number.
+    p.el = createEl("button", "pin");
+    p.el.innerHTML = '<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M3.5 1.5h27a2 2 0 0 1 1.8 2.9L17 39 1.7 4.4a2 2 0 0 1 1.8-2.9z"/></svg>';
+    p.el.append(createEl("span", "", String(y + 1)));
     p.el.setAttribute("aria-label", `\xC9pingle ${y + 1}`);
     p.el.onclick = () => showPin(y);
     _.append(p.el);
