@@ -5661,14 +5661,12 @@ async function startExam() {
     h = new Set();
   // Deep: the muscles in front are lifted, then those behind them, as long as that shows more of the structures to know.
   if (e)
-    for (let pass = 0, from = l; pass < 4; pass++) {
-      let lifted = new Set(h);
-      for (let [p, y] of from) if (layers[p.sys].key === "muscular" && y.frac >= 0.25) lifted.add(p);
-      if (lifted.size === h.size) break;
-      let next = Sm(c, a, lifted, r, o);
-      if (pass && examNames(next) <= examNames(u)) break;
-      [h, u, from] = [lifted, next, next];
-      if (examNames(u) >= XS * 2) break;
+    for (let pass = 0, off = h; pass < 4 && (!pass || examNames(u) < XS * 1.5); pass++) {
+      off = new Set(off);
+      let muscles = [...a].filter((y) => layers[y.sys].key === "muscular" && !off.has(y));
+      for (let [p, y] of Sm(muscles, a, off, r, o)) if (y.frac >= 0.25) off.add(p);
+      let next = Sm(c, a, off, r, o);
+      if (!pass || examNames(next) > examNames(u)) [h, u] = [off, next];
     }
   let f = shuffle([...u.entries()]);
   if (e) f.sort((p, y) => l.has(p[0]) - l.has(y[0]));
@@ -5694,7 +5692,7 @@ async function startExam() {
     d.add(p.n);
     g.push({
       st: p,
-      p: x.clone().addScaledVector(o, -0.002),
+      p: x.clone().addScaledVector(eye.clone().sub(x).normalize(), 0.002),
       ans: "",
       ok: null,
     });
