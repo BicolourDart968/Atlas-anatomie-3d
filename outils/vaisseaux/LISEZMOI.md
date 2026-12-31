@@ -26,6 +26,8 @@ python outils/vaisseaux/refaire.py DOSSIER_NU --assembler DOSSIER_FLUIDE        
 python outils/vaisseaux/aligner.py DOSSIER DOSSIER_FLUIDE --essai ESSAI && python outils/vaisseaux/aligner.py DOSSIER DOSSIER_FLUIDE
 # puis, sur un nouveau relevé, la limite axillaire / brachiale au bord inférieur du grand rond (y 1296) : même ligne, seuls les deux noms se partagent autrement
 python outils/vaisseaux/limite.py DOSSIER DOSSIER_FLUIDE
+# puis, sur un nouveau relevé, les passages repris à la main (passages.json : ophtalmique dans le canal optique, tibiale antérieure sous le rétinaculum, thoraciques internes devant les poumons)
+python outils/vaisseaux/passages.py DOSSIER DOSSIER_FLUIDE
 python outils/tubes/plexus.py ESSAI
 node outils/precalcul.mjs && node outils/versions.mjs
 ```
