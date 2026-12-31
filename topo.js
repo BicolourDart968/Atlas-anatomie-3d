@@ -14,7 +14,7 @@ const shuffle = (a) => {
   return a;
 };
 const KEY = "atlas-topo";
-let api, coupes, box, board, screen, cancelled;
+let api, coupes, box, board, twin, screen, cancelled;
 
 // ---- Colours of the board, those of the course.
 const BOARD = "#17211b",
@@ -136,6 +136,8 @@ class Board {
     this.frame ||= requestAnimationFrame(() => {
       this.frame = 0;
       this.draw();
+      // The other half of a split board moves with this one.
+      if (this.mate) ((this.mate.zoom = this.zoom), this.mate.draw());
     });
   }
   down(e) {
@@ -263,7 +265,7 @@ class Board {
     for (let p of this.pins || []) {
       let r = 11 / f.s;
       g.lineWidth = 2 / f.s;
-      g.strokeStyle = g.fillStyle = p.state ? (p.state === "ok" ? CHALK.ner : CHALK.bad) : CHALK.white;
+      g.strokeStyle = g.fillStyle = p.state ? (p.state === "ok" ? CHALK.vert : CHALK.bad) : CHALK.blanc;
       if (p.to) {
         g.setLineDash([5 / f.s, 4 / f.s]);
         g.beginPath();
@@ -541,7 +543,7 @@ const EXERCISES = [
   ["completer", "Compléter", "Il manque des vaisseaux, des nerfs et des muscles : remettez-les à leur place."],
   ["dessiner", "Dessiner", "Tableau vide : dessinez, puis comparez étape par étape."],
 ];
-let choice = { zone: "", how: "nommer" };
+let choice = { zone: "", how: "nommer", split: false };
 function panel(title, sub, text) {
   $("#tpTitle", box).textContent = title;
   $("#tpSub", box).textContent = sub || "";
@@ -558,6 +560,22 @@ function onBoard(yes) {
   box.classList.toggle("tpMenu", !yes);
   box.classList.toggle("tpDraw", choice.how === "dessiner"); // the board as large as the text allows
   $("#tpTools", box).hidden = true;
+  $("#tpViews", box).hidden = !yes;
+  $("#tpSplit", box).hidden = true;
+  splitBoard(null);
+}
+// The board in two (wide screens): the student's drawing on the left, the section on the right with what show says. show null: one board again.
+const wide = matchMedia("(min-width: 900px)");
+function splitBoard(show) {
+  document.body.classList.toggle("topoSplit", !!show);
+  $("#tpTwin", box).hidden = $("#tpMine", box).hidden = $("#tpTrue", box).hidden = !show;
+  board.mate = show ? twin : null;
+  twin.mate = show ? board : null;
+  twin.coupe = show ? board.coupe : null;
+  if (!show) return;
+  twin.show = show;
+  twin.zoom = board.zoom;
+  twin.draw();
 }
 function orient(C) {
   let [up, right] = C.bords,
@@ -874,15 +892,28 @@ function drawing(c) {
     button("Corriger", () => compare(1), "btn primary"),
   );
 
+  // What the correction shows, over the student's drawing or beside it.
+  let shown = {},
+    split = $("#tpSplit", box),
+    view = () => {
+      let two = choice.split && wide.matches && board.strokes.length > 0;
+      split.hidden = !board.strokes.length;
+      split.setAttribute("aria-pressed", two);
+      board.show = two ? { upto: 0 } : shown;
+      splitBoard(two ? shown : null);
+      board.draw();
+      return two;
+    };
   let had = new Set();
   let steps = [1, 2, 3, 4, 5, 6, 7].filter((e) => c.items.some((i) => i.e === e));
   let compare = (e) => {
     tools.hidden = true;
     board.pen = null;
     board.free = true;
-    board.show = { upto: e };
-    board.draw();
-    let k = steps.indexOf(e),
+    shown = { upto: e };
+    split.onclick = () => ((choice.split = !choice.split), (board.hideStrokes = false), compare(e));
+    let two = view(),
+      k = steps.indexOf(e),
       { body, foot } = panel(
         STEPS[e],
         `Étape ${k + 1} sur ${steps.length} · ${c.titre}`,
@@ -899,7 +930,7 @@ function drawing(c) {
       list.append(l);
     }
     body.append(list);
-    if (board.strokes.length) {
+    if (board.strokes.length && !two) {
       let b = button("Masquer mon dessin", () => {
         board.hideStrokes = !board.hideStrokes;
         b.textContent = board.hideStrokes ? "Montrer mon dessin" : "Masquer mon dessin";
@@ -922,9 +953,14 @@ function drawing(c) {
       out = all.filter((i) => !had.has(i));
     for (let i of all) if (i.en) api.record(i.en, had.has(i));
     keepScore(c.id, "dessiner", had.size, all.length);
-    board.hideStrokes = true;
-    board.show = { marks: new Map(out.map((i) => [i, "bad"])) };
-    board.draw();
+    shown = { marks: new Map(out.map((i) => [i, "bad"])) };
+    split.onclick = () => {
+      choice.split = !choice.split;
+      board.hideStrokes = !choice.split;
+      view();
+    };
+    board.hideStrokes = !(choice.split && wide.matches);
+    view();
     let { body, foot } = panel(
       `${had.size} sur ${all.length}`,
       c.titre,
@@ -946,6 +982,7 @@ export async function open(given) {
   box = api.box;
   cancelled = false;
   board ||= new Board($("#tpBoard", box));
+  twin ||= new Board($("#tpTwin", box));
   if (!coupes) {
     let r = await fetch("data/topo.json");
     if (!r.ok) throw new Error("HTTP " + r.status);
@@ -959,8 +996,9 @@ export function close() {
   cancelled = true;
   if (!box) return;
   box.hidden = true;
+  splitBoard(null);
   board.coupe = null;
   board.strokes = [];
 }
-export const state = () => ({ screen, board, coupes });
+export const state = () => ({ screen, board, twin, coupes });
 export { drawSection, prepare }; // outils/topo/voir.mjs

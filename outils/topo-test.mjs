@@ -121,7 +121,16 @@ async function run([name, viewport]) {
   await shot("dessiner");
   await foot("Corriger");
   await page.locator(".tpTicks input").first().check();
+  // Le corrigé à côté du dessin, sur grand écran : le dessin seul à gauche, l'étape à droite, le même cadrage.
+  const large = name === "bureau", halves = () => page.evaluate(() => { const { board: b, twin: t } = T(); return { two: !!t.coupe && t.canvas.clientWidth === b.canvas.clientWidth, left: b.show.upto, right: t.show.upto, mine: b.strokes.length, same: b.zoom.s === t.zoom.s }; });
+  check((await page.isVisible("#tpSplit")) === large, `${name} : bouton du corrigé à côté`);
+  if (large) await page.click("#tpSplit");
   for (let k = 0; k < 3; k++) await foot("Étape suivante");
+  if (large) {
+    await page.mouse.move(box.x + 100, box.y + 300), await page.mouse.wheel(0, -200), await page.waitForTimeout(200);
+    const h = await halves();
+    check(h.two && h.left === 0 && h.right === 4 && h.mine === 1 && h.same, `corrigé à côté : ${JSON.stringify(h)}`);
+  }
   await shot("etape");
   while (await page.isVisible('#tpFoot button:text-is("Étape suivante")')) await foot("Étape suivante");
   await foot("Terminer");
