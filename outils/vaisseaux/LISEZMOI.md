@@ -24,6 +24,8 @@ node outils/hors-os/extraire.mjs DOSSIER_FLUIDE "?avant-vaisseaux" fluide (même
 python outils/vaisseaux/refaire.py DOSSIER_NU --assembler DOSSIER_FLUIDE          # data/vaisseaux-detaille.json et -fluide.json
 # puis l'arc sous-clavière, axillaire, brachiale, sur la géométrie affichée (aligner.py, en tête) ; les nerfs du plexus se posent dessus :
 python outils/vaisseaux/aligner.py DOSSIER DOSSIER_FLUIDE --essai ESSAI && python outils/vaisseaux/aligner.py DOSSIER DOSSIER_FLUIDE
+# puis, sur un nouveau relevé, la limite axillaire / brachiale au bord inférieur du grand rond (y 1296) : même ligne, seuls les deux noms se partagent autrement
+python outils/vaisseaux/limite.py DOSSIER DOSSIER_FLUIDE
 python outils/tubes/plexus.py ESSAI
 node outils/precalcul.mjs && node outils/versions.mjs
 ```
