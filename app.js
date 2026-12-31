@@ -7420,6 +7420,7 @@ function motionBuild(mv) {
     m.peak = Math.max(0.02, ...s.map(Math.abs));
   }
   motion.cache.set(key, b);
+  if (motion.cache.size > 4) motion.cache.delete(motion.cache.keys().next().value); // 2 to 4 MB each: only the last ones are kept
   return b;
 }
 var mvM = new Matrix4();
@@ -7572,6 +7573,8 @@ function leaveMotion() {
   motionU.mvC.value.fill(0);
   motionAttributes(null);
   setMotionDefine(false);
+  motion.cache.clear();
+  for (let c of chunks) c.mvwAttr = null;
   $("#motion").hidden = true;
   $("#bar").hidden = false;
   $("#tools").hidden = false;
