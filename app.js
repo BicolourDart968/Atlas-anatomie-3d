@@ -41,7 +41,7 @@ import {
 import * as leitner from "./leitner.js";
 import * as suivi from "./suivi.js";
 import * as moteur from "./moteur.js";
-import { FAR_CELL, FAR_THIN, PLACE, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, packVertices, readModel, readPatches } from "./calculs.js";
+import { FAR_CELL, FAR_THIN, PLACE, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, packVertices, readModel, readPatches, renormal } from "./calculs.js";
 import * as ouvriers from "./ouvriers.js";
 
 // ---- Shared helpers and global state: structures, layers, names, selection, undo stack (undoStack), exam state.
@@ -2520,7 +2520,7 @@ function p4All() {
           kind: "follow",
           msg: { list: L.map(({ st, moves, sg, add }) => ({ pos: st.chunk.pos.slice(st.v0 * 3, st.v1 * 3), moves, sg, add })) },
         }),
-        done: (out) => L.forEach(({ st }, k) => (st.chunk.pos.set(out[k], st.v0 * 3), p1Done(st))),
+        done: (out) => L.forEach(({ st }, k) => (st.chunk.pos.set(out[k], st.v0 * 3), vesselLight(st), p1Done(st))),
       });
     };
   for (let sd of ["l", "r"])
@@ -2695,6 +2695,14 @@ function p1Part(st) {
       i1: st.i1,
     }
   );
+}
+// A vessel moved in the page gets the normals of its new shape (renormal, calculs.js; assemble does it for data/calculs).
+var isVessel = (st) => /^(arteries|veins)$/.test(layers[st.sys].key);
+function vesselLight(st) {
+  let c = st.chunk;
+  if (!isVessel(st) || !c.full) return;
+  renormal(c.pos, c.full.normal, c.all, st.v0, st.v1, st.i0, st.i1);
+  chunkWrite(c, st.v0, st.v1, { normal: c.full.normal });
 }
 function p1Done(st) {
   let c = st.chunk,
@@ -3216,6 +3224,7 @@ function chunkSpec(i) {
   return {
     muscle,
     bone,
+    vessel: isVessel(i[0].st),
     keep: KEEP || (!t.ready && READY.test(t.key)),
     structs: i.map(({ st, parts }) => ({
       id: st.id,

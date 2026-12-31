@@ -24,7 +24,10 @@ node outils/hors-os/extraire.mjs DOSSIER_FLUIDE "?avant-vaisseaux" fluide (même
 python outils/vaisseaux/refaire.py DOSSIER_NU --assembler DOSSIER_FLUIDE          # data/vaisseaux-detaille.json et -fluide.json
 # puis l'arc sous-clavière, axillaire, brachiale, sur la géométrie affichée (aligner.py, en tête) ; les nerfs du plexus se posent dessus :
 python outils/vaisseaux/aligner.py DOSSIER DOSSIER_FLUIDE --essai ESSAI && python outils/vaisseaux/aligner.py DOSSIER DOSSIER_FLUIDE
-python outils/tubes/plexus.py ESSAI
+# puis, sur la géométrie affichée d'après aligner.py, carotides et axillaire régulières, collatérales plus fines (calibrer.py, en tête) ;
+# une seule fois : relancé sur son résultat, il adoucirait encore les axes
+python outils/vaisseaux/calibrer.py DOSSIER DOSSIER_FLUIDE --essai ESSAI
+python outils/tubes/plexus.py ESSAI && python outils/tubes/affiner.py ESSAI
 node outils/precalcul.mjs && node outils/versions.mjs
 ```
 

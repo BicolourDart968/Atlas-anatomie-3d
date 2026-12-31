@@ -3,7 +3,7 @@
     python outils/tubes/plexus.py DOSSIER [SORTIE] [--troncs]     DOSSIER : géométrie affichée, artère déjà posée (outils/vaisseaux/aligner.py)
     --troncs : racines, troncs, divisions et faisceaux seulement ; les branches ne bougent pas du tout
 
-Passe en tout dernier sur data/tubes.json, après retouches.py et coucher.py ; relancé sur son résultat, il ne bouge plus que de 1 mm au plus, près des raccords.
+Passe sur data/tubes.json après retouches.py et coucher.py, juste avant affiner.py ; relancé sur son résultat, il ne bouge plus que de 1 mm au plus, près des raccords.
 Un nerf au contact se décrit autour de l'artère : [y de l'axe de l'artère, angle, demi-largeur, demi-épaisseur, écart], l'angle étant 0 devant, 90 en
 dehors et au-dessus, -90 en dedans et au-dessous, 180 derrière. C'est un ruban posé à plat, courbé comme l'artère (`creux`). Écart : vide entre les
 deux surfaces. À une fourche, chaque branche commence dans le ruban du tronc, à sa place dans la largeur (1 mm de côté = 17°), pendant que le tronc
@@ -12,13 +12,13 @@ import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'vaisseaux'))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'nerfs'))
 import numpy as np
-from commun import GeoV, ROOT, cKDTree
-from aligner import lignes, reparti, tangente, abscisse
+from commun import GeoV, ROOT, cKDTree, rayon_anneau
+from aligner import lignes, reparti, tangente, abscisse, troncs as arteres
 from retouches import lire, ecrire, descend, long, sauver
 from scipy.interpolate import CubicHermiteSpline, PchipInterpolator
 from scipy.ndimage import gaussian_filter1d
 
-JEU, RA = .15, 2.5  # vide au contact ; rayon de l'artère
+JEU = .15  # vide au contact
 E = .77  # troncs, divisions et racines : échelle de leur calibre et de leurs décalages
 B = ' of brachial plexus'
 
@@ -74,9 +74,12 @@ class Artere:
     def __init__(s, G, c):
         P = lignes(G, c)[0]; k = (P[:, 0] > 60) & (P[:, 1] > 1230); s.P = P[k]; s.T = tangente(gaussian_filter1d(s.P, 20, axis=0, mode='nearest')); s.y = s.P[:, 1]
         z = np.array([0, 0, 1.]); s.A = unite(z - s.T * (s.T @ z)[:, None]); L = np.cross(s.T, s.A); s.L = L * np.sign(L[:, 0:1])  # devant ; en dehors et au-dessus
+        X = []  # rayon de l'artère le long de son axe (calibrer.py le fait varier)
+        for i in arteres(c): k, w, f, T, cc = G.tubes(i); A = G.m[i][1][k][max((t for t in T if t), key=lambda t: len(t['R']))['R']][4:-4] * 1e3; X.append(np.c_[A.mean(1) * [1 if c == 'l' else -1, 1, 1], rayon_anneau(A)])
+        X = np.vstack(X); s.r = gaussian_filter1d(X[cKDTree(X[:, :3]).query(s.P)[1], 3], 20, mode='nearest')
     def point(s, y, th, h, e=0):
         """point de l'axe d'un nerf autour de l'artère, h : sa demi-épaisseur"""
-        j = np.abs(s.y - y).argmin(); a = np.radians(th); u = s.A[j] * np.cos(a) + s.L[j] * np.sin(a); return s.P[j] + u * (RA + JEU + e + h)
+        j = np.abs(s.y - y).argmin(); a = np.radians(th); u = s.A[j] * np.cos(a) + s.L[j] * np.sin(a); return s.P[j] + u * (s.r[j] + JEU + e + h)
 
 def contact(A, L, pas=2):
     """points écrits autour de l'artère -> (x, y, z, r, k) tous les `pas` mm ; demi-largeur r x k, demi-épaisseur r / k"""
@@ -106,7 +109,7 @@ def naissance(q):
 def poser(A, q, g):
     """ruban : large et courbé contre l'artère là où il la touche, rond ailleurs. k inconnu (nan) : déduit de la distance à l'artère"""
     d, j = cKDTree(A.P).query(q[:, :3]); T = tangente(q[:, :3]); u = unite(A.P[j] - q[:, :3]); u = unite(u - T * (u * T).sum(1)[:, None]); W = np.cross(T, u); k = q[:, 4]; n = np.isnan(k)
-    e = d - RA - q[:, 3] / np.where(n, 1.3, k); c = np.clip(1 - (e - .3) / 2.5, 0, 1) * (q[:, 1] > 1285); k = np.where(n, 1 + .4 * c, k); k[n] = gaussian_filter1d(k, 1.5, mode='nearest')[n]; c = gaussian_filter1d(c / (2 * d), 1, mode='nearest')
+    e = d - A.r[j] - q[:, 3] / np.where(n, 1.3, k); c = np.clip(1 - (e - .3) / 2.5, 0, 1) * (q[:, 1] > 1285); k = np.where(n, 1 + .4 * c, k); k[n] = gaussian_filter1d(k, 1.5, mode='nearest')[n]; c = gaussian_filter1d(c / (2 * d), 1, mode='nearest')
     m = [g, 1, 1]; return {'axe': [round(float(v), 2) for p in q for v in (*(p[:3] * m), p[3])], 'plat': [round(float(v), 3) for a, w in zip(k, W) for v in (a, *(w * m))], 'creux': [round(float(v) * -g, 3) for v in c]}
 
 def nu(q): return np.c_[q, np.full(len(q), np.nan)]

@@ -317,6 +317,29 @@ function nWeld(p, o, l, v0, v1, i0, i1) {
   moteur.weldNormals(p, o, l, v0, v1, i0, i1);
 }
 
+// Normals of a vessel moved after decoding: those of the model still point as before the move, and the light would jump from one vessel to the
+// next. From the winding of the triangles (outward), not from the old normals, which may be more than 90 degrees off.
+export function renormal(pos, normal, index, v0, v1, i0, i1) {
+  let N = new Float64Array((v1 - v0) * 3);
+  for (let j = i0; j < i1; j += 3) {
+    let a = index[j] * 3,
+      b = index[j + 1] * 3,
+      c = index[j + 2] * 3,
+      ux = pos[b] - pos[a],
+      uy = pos[b + 1] - pos[a + 1],
+      uz = pos[b + 2] - pos[a + 2],
+      vx = pos[c] - pos[a],
+      vy = pos[c + 1] - pos[a + 1],
+      vz = pos[c + 2] - pos[a + 2],
+      n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
+    for (let k of [a, b, c]) for (let d = 0; d < 3; d++) N[k - v0 * 3 + d] += n[d];
+  }
+  for (let k = 0; k < N.length; k += 3) {
+    let h = Math.hypot(N[k], N[k + 1], N[k + 2]);
+    if (h) for (let d = 0; d < 3; d++) normal[v0 * 3 + k + d] = (N[k + d] / h) * 32767;
+  }
+}
+
 // ---- Phase 1 anatomical fixes (thoracic wall, axilla, shoulder, arm, abdominal wall). Vessels and nerves are moved after decoding,
 // against the real surfaces of the muscles they must lie on or under; the Draco data stay as they are, so models/ and lite/ match.
 // Ray casts through muscle volumes. Each triangle is projected to (s, t, depth) by proj and bucketed by its (s, t) footprint; a query
@@ -2487,7 +2510,7 @@ export function readModel(buffer) {
 // ---- Assembly of a chunk (chunkSpec in app.js says what comes in): the structures one after the other in the same arrays. A generator, which
 // stops after each structure: the page, when it has to do it itself, stays responsive. at (of a structure): the number of its first vertex in
 // the chunk, when it is not its place here (chunksMake in app.js); its triangles count from there. A mesh that serves both sides is opened once.
-export function* assemble({ muscle, bone, structs, keep }) {
+export function* assemble({ muscle, bone, vessel, structs, keep }) {
   let n = 0,
     s = 0;
   for (let v of structs)
@@ -2550,6 +2573,7 @@ export function* assemble({ muscle, bone, structs, keep }) {
       if (/^(gluteus maximus|.*deltoid) muscle/i.test(id)) for (let k = v0; k < u; k++) fib[k * 4 + 3] *= 2;
     }
     boxes.push(patch ? patched(patch, id, pos, index, apw, v0, u, i0, h) : null);
+    if (vessel && patch && patch.what & 1) renormal(pos, normal, index, v0, u, i0, h);
     yield;
   }
   let place = new Uint16Array(n * 4),
