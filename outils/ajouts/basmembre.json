@@ -20,7 +20,7 @@
           }
       ],
       "fiche": {
-        "course": "Noyau fibro-musculaire médian, entre l'anus et le bulbe du pénis (entre l'anus et le vagin chez la femme). Presque tous les muscles du périnée s'y accrochent.",
+        "course": "Noyau fibro-musculaire médian, entre l'anus et le bulbe du pénis (entre l'anus et le vagin chez la femme). Presque tous les muscles du périnée s'y accrochent. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "muscles": [
           "Bulbospongiosus muscle",
           "Superficial transverse perineal muscle",
@@ -59,6 +59,7 @@
           }
       ],
       "fiche": {
+        "course": "Dans l'atlas : forme schématique, ajoutée au modèle.",
         "o": "Face médiale de la tubérosité ischiatique et de la branche de l'ischium",
         "i": "Centre tendineux du périnée, avec le muscle opposé",
         "a": "Fixe le centre tendineux et soutient le plancher pelvien",
@@ -110,6 +111,7 @@
         ]
       },
       "fiche": {
+        "course": "Dans l'atlas : forme schématique, ajoutée au modèle.",
         "o": "Face médiale de la branche de l'ischium, en avant de la tubérosité",
         "i": "Corps caverneux, dont il enveloppe le pilier, jusque sous la symphyse pubienne",
         "a": "Comprime le pilier du corps caverneux et maintient l'érection",
@@ -191,6 +193,7 @@
         ]
       },
       "fiche": {
+        "course": "Dans l'atlas : forme schématique, ajoutée au modèle.",
         "o": "Centre tendineux du périnée et raphé médian, sous le bulbe du pénis",
         "i": "Entoure le bulbe et le corps spongieux ; ses fibres antérieures contournent les corps caverneux jusqu'au dos du pénis. Chez la femme, il entoure l'orifice du vagin et finit près du clitoris.",
         "a": "Vide l'urètre à la fin de la miction et à l'éjaculation, participe à l'érection",
@@ -227,7 +230,7 @@
       "fiche": {
         "o": "Branche ischio-pubienne de l'os coxal",
         "i": "Branche ischio-pubienne opposée ; son bord postérieur s'appuie sur le centre tendineux du périnée",
-        "course": "Lame transversale tendue sous la prostate, au-dessus du bulbe et des piliers du pénis, en arrière de l'urètre membraneux.",
+        "course": "Lame transversale tendue sous la prostate, au-dessus du bulbe et des piliers du pénis, en arrière de l'urètre membraneux. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "a": "Porte les organes uro-génitaux et participe à la continence",
         "n": "Nerf pudendal (nerf périnéal, S2 à S4)"
       },
@@ -286,6 +289,7 @@
           }
       ],
       "fiche": {
+        "course": "Dans l'atlas : forme schématique, ajoutée au modèle.",
         "o": "Bord médial de l'aponévrose palmaire et rétinaculum des fléchisseurs",
         "i": "Peau du bord médial de la paume, sur l'éminence hypothénar",
         "a": "Plisse la peau de l'éminence hypothénar et creuse la paume, ce qui aide à serrer",
@@ -322,6 +326,7 @@
           }
       ],
       "fiche": {
+        "course": "Dans l'atlas : forme schématique, ajoutée au modèle.",
         "o": "Face antérieure de la partie distale du fémur, sous le vaste intermédiaire",
         "i": "Bord supérieur de la bourse supra-patellaire (cul-de-sac de la membrane synoviale du genou)",
         "a": "Tire la bourse supra-patellaire vers le haut pendant l'extension, pour qu'elle ne soit pas pincée sous la patella",
@@ -466,6 +471,7 @@
         ]
       },
       "fiche": {
+        "course": "Dans l'atlas : forme schématique, ajoutée au modèle.",
         "o": "Bord inférieur des muscles oblique interne et transverse de l'abdomen, ligament inguinal",
         "i": "Anses autour du cordon spermatique et du testicule, jusqu'au pubis (tubercule et crête pubiens)",
         "a": "Remonte le testicule vers l'anneau inguinal superficiel (réflexe crémastérien)",
