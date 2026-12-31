@@ -191,8 +191,8 @@
         ]
       },
       "fiche": {
-        "o": "Centre tendineux du périnée et raphé médian, sous le bulbe du pénis",
-        "i": "Entoure le bulbe et le corps spongieux ; ses fibres antérieures contournent les corps caverneux jusqu'au dos du pénis. Chez la femme, il entoure l'orifice du vagin et finit près du clitoris.",
+        "o": "Raphé médian, à la face inférieure du bulbe du pénis, et centre tendineux du périnée",
+        "i": "La plupart des fibres se referment autour du bulbe et du corps spongieux ; les plus antérieures passent autour des corps caverneux et gagnent le dos du pénis. Chez la femme, il entoure l'orifice du vagin et finit près du clitoris.",
         "a": "Vide l'urètre à la fin de la miction et à l'éjaculation, participe à l'érection",
         "n": "Nerf pudendal (nerf périnéal, S2 à S4)"
       },
@@ -225,10 +225,10 @@
           }
       ],
       "fiche": {
-        "o": "Branche ischio-pubienne de l'os coxal",
+        "o": "Os coxal, sur la branche ischio-pubienne",
         "i": "Branche ischio-pubienne opposée ; son bord postérieur s'appuie sur le centre tendineux du périnée",
         "course": "Lame transversale tendue sous la prostate, au-dessus du bulbe et des piliers du pénis, en arrière de l'urètre membraneux.",
-        "a": "Porte les organes uro-génitaux et participe à la continence",
+        "a": "Soutient par-dessous les organes uro-génitaux ; aide à la continence",
         "n": "Nerf pudendal (nerf périnéal, S2 à S4)"
       },
       "mesure": {

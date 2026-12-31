@@ -77,7 +77,7 @@
         "course": "Sort du bassin par la grande ouverture sciatique, sous le muscle piriforme, en dedans du nerf sciatique et avec l'artère glutéale inférieure, puis se divise à la face profonde du grand fessier.",
         "motor": "Grand fessier",
         "muscles": ["Gluteus maximus muscle"],
-        "branches": "Rameaux pour le grand fessier ; le nerf cutané postérieur de la cuisse en naît souvent",
+        "branches": "Rameaux pour le grand fessier et, souvent, départ du nerf cutané postérieur de la cuisse",
         "clinical": "Son atteinte affaiblit l'extension de la hanche : difficulté à se relever d'un siège et à monter un escalier."
       },
       "mesure": {
@@ -205,7 +205,7 @@
       "fiche": {
         "from": "Nerf fibulaire commun, dans la fosse poplitée",
         "course": "Descend sur le chef latéral du gastrocnémien, traverse le fascia et se ramifie sous la peau.",
-        "sensory": "Face postéro-latérale de la jambe, sur ses deux tiers supérieurs"
+        "sensory": "Peau de la jambe en arrière et en dehors, sauf le tiers inférieur"
       },
       "mesure": {
         "bouts": [["Common fibular nerve",null],["#0",null]],
@@ -260,7 +260,7 @@
       "fiche": {
         "from": "Branche antérieure du nerf obturateur (L2 à L4)",
         "course": "Apparaît entre le long adducteur et le gracile, traverse le fascia lata et descend sous la peau.",
-        "sensory": "Face médiale de la cuisse, sur ses deux tiers inférieurs",
+        "sensory": "Peau de la cuisse en dedans, sauf le tiers supérieur",
         "clinical": "Une douleur de la hanche peut se projeter à la face médiale de la cuisse et du genou par le nerf obturateur."
       },
       "mesure": {
@@ -314,7 +314,7 @@
       "fiche": {
         "from": "Artère interosseuse commune, branche de l'artère ulnaire",
         "course": "Descend sur la face antérieure de la membrane interosseuse avec le nerf interosseux antérieur, entre le fléchisseur profond des doigts et le long fléchisseur du pouce, puis derrière le carré pronateur ; un rameau perfore la membrane pour gagner la face dorsale.",
-        "supplies": "Muscles profonds de la loge antérieure de l'avant-bras, radius et ulna",
+        "supplies": "Radius, ulna et plan profond des fléchisseurs de l'avant-bras",
         "into": "Réseaux carpiens palmaire et dorsal"
       },
       "mesure": {
@@ -367,7 +367,7 @@
       "fiche": {
         "from": "Artère radiale, là où elle devient l'arcade palmaire profonde",
         "course": "Longe la face palmaire du premier métacarpien, sous l'adducteur du pouce, puis se divise à la base de la phalange proximale, derrière le tendon du long fléchisseur du pouce.",
-        "branches": "Les deux artères digitales palmaires du pouce",
+        "branches": "Deux artères digitales palmaires, une par bord du pouce",
         "supplies": "Pouce"
       },
       "mesure": {

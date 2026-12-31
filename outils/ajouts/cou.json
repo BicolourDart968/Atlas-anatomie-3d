@@ -35,7 +35,7 @@
         }
       ],
       "fiche": {
-        "from": "Nerf vague (X), sous la base du crâne",
+        "from": "Nerf vague (X), peu après sa sortie du crâne",
         "course": "Se détache du vague en haut du cou, descend en dedans des artères carotides, contre le pharynx, et se divise au niveau de l'os hyoïde. Le rameau interne perce la membrane thyro-hyoïdienne et se termine sous la muqueuse du récessus piriforme. Le rameau externe, plus fin, suit le muscle constricteur inférieur du pharynx, près de l'artère thyroïdienne supérieure, jusqu'au muscle crico-thyroïdien.",
         "motor": "Rameau externe : muscle crico-thyroïdien, qui tend les plis vocaux",
         "sensory": "Rameau interne : muqueuse du larynx au-dessus des plis vocaux, récessus piriforme",
@@ -127,7 +127,7 @@
       },
       "fiche": {
         "from": "Nerf vague (X) : dans le thorax à gauche, à la base du cou à droite",
-        "course": "À gauche, il naît au bord inférieur de l'arc de l'aorte, contourne le ligament artériel par la gauche puis en arrière, et passe sous l'arc. À droite, il contourne par en dessous l'artère subclavière. Les deux remontent dans l'angle entre la trachée et l'œsophage, en arrière de la glande thyroïde, et entrent dans le larynx derrière l'articulation crico-thyroïdienne.",
+        "course": "À gauche, il naît au bord inférieur de l'arc de l'aorte, contourne le ligament artériel par la gauche puis en arrière, et passe sous l'arc. À droite, c'est sous l'artère subclavière qu'il fait sa boucle. Les deux remontent dans l'angle entre la trachée et l'œsophage, en arrière de la glande thyroïde, et entrent dans le larynx derrière l'articulation crico-thyroïdienne.",
         "motor": "Tous les muscles propres du larynx sauf le crico-thyroïdien",
         "sensory": "Muqueuse du larynx sous les plis vocaux, trachée et œsophage cervicaux",
         "muscles": ["Posterior crico-arytenoid muscle", "Lateral crico-arytenoid muscle"],
@@ -642,7 +642,7 @@
         }
       ],
       "fiche": {
-        "from": "Artère carotide externe, au-dessus du muscle digastrique",
+        "from": "Artère carotide externe, là où elle vient de croiser le muscle digastrique",
         "course": "Monte en arrière, sous la parotide, puis dans le sillon entre l'oreille et le processus mastoïde. Elle s'y divise en rameaux auriculaire et occipital.",
         "supplies": "Auricule, cuir chevelu derrière l'oreille, une partie de l'oreille moyenne (artère stylo-mastoïdienne)",
         "clinical": "Elle nourrit les lambeaux pris derrière l'oreille ; on la rencontre dans les incisions rétro-auriculaires."
