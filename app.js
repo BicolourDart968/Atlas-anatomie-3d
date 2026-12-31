@@ -4475,9 +4475,10 @@ async function selectGroup(g, opts = {}) {
     toast(`Chargement : ${need.map((l) => l.fr).join(", ")}\u2026`, 6e4);
     try {
       await Promise.all(need.map((l) => setLayer(l, true)));
-    } finally {
-      toast("");
+    } catch {
+      return; // loadLayer has said it, and its message must stay
     }
+    toast("");
   }
   markedLandmark = null;
   landmarkMarker.visible = false;
