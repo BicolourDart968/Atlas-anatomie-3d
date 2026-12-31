@@ -104,9 +104,10 @@ export function line(P, step = 1) {
   return L;
 }
 
-// Keeps the samples a mesh needs: a ring where the line has turned, where the section has changed, or after a given length.
-function thin(L, lite, fin = 1) {
-  let turn = Math.cos(((lite ? 14 : 8) * fin * Math.PI) / 180),
+// Keeps the samples a mesh needs: a ring where the line has turned, where the section has changed, or after a given length. bend: less than 1,
+// more rings in the bends only.
+function thin(L, lite, fin = 1, bend = 1) {
+  let turn = Math.cos(((lite ? 14 : 8) * fin * bend * Math.PI) / 180),
     K = [0],
     dir = (i) => unit(sub(L[Math.min(L.length - 1, i + 1)].p, L[Math.max(0, i - 1)].p)),
     d0 = dir(0);
@@ -130,7 +131,7 @@ function thin(L, lite, fin = 1) {
 function rings(f, lite) {
   let P = f.tube || f.fuseau,
     L = line(P.map((p) => (p[3] == null ? [...p.slice(0, 3), f.r || 1] : p))),
-    K = thin(L, lite, f.rond ? (lite ? 0.85 : 0.6) : 1),
+    K = thin(L, lite, f.rond ? (lite ? 0.85 : 0.6) : 1, f.rond && lite ? 0.65 : 1),
     given = P.map((p) => (p.length > 5 ? p.slice(5, 8) : null)),
     has = given.map((g, i) => (g ? i : -1)).filter((i) => i >= 0),
     N = null,
