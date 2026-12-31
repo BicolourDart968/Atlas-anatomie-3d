@@ -9821,6 +9821,8 @@ async function main() {
     stationSee: stationSee,
     stationGrade: (text, s) => stationGrade(text, s) === "juste",
     exam: examState,
+    // Has something been written in the exam that is running?
+    examTyped: () => examState.on && !examState.done && (examState.list || examState.pins).some((s) => s.ans.trim() || (s.ans2 || "").trim()),
     grade: (text, st) => ((g) => ANSWER_ADVICE[g] || g)(answerGrade(text, st)),
     camera: camera,
     controls: controls,

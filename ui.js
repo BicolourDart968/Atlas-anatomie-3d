@@ -33,12 +33,46 @@ function sync() {
   // app.js opened one of its overlays (search results, layers sheet, quiz menu): the menus of this file give way.
   (!results.hidden || !menu.hidden || !layers.hidden && !wide.matches) && closePops();
   for (const b of $$("[data-pop][aria-expanded]")) b.setAttribute("aria-expanded", !$("#" + b.dataset.pop).hidden);
+  backSync();
+}
+
+// ---- « Retour » (button or gesture of the phone, of the browser): closes what is open instead of leaving the atlas. While something is
+// open, one entry of ours lies on top of the history; going back takes it off, which closes one thing, and puts it again if something
+// is still open. Closed by hand, the entry is taken off a moment later: a mode that opens as another closes keeps it.
+const back = { held: !!history.state?.atlas, leaving: false, timer: 0 };
+const examTyped = () => !exam.hidden && $("#examRes").hidden && !!window.atlas?.examTyped();
+const brainOn = () => $("#tBrain").getAttribute("aria-pressed") === "true";
+const overlayOpen = () => !results.hidden || !menu.hidden || !layers.hidden && !wide.matches;
+const isOpen = () => body.dataset.mode !== "explore" || pops.some(p => !p.hidden) || overlayOpen() || !$("#sheet").hidden || brainOn();
+function backSync() {
+  if (back.leaving) return;
+  clearTimeout(back.timer);
+  if (isOpen()) back.held || (back.held = true, history.pushState({ atlas: 1 }, ""));
+  else if (back.held) back.timer = setTimeout(() => { isOpen() || (back.held = false, back.leaving = true, history.back()) }, 400);
+}
+function backClose() {
+  if (pops.some(p => !p.hidden)) closePops();
+  else if (!menu.hidden && menu.dataset.tab !== "quiz") menu.dataset.tab = menu.dataset.tab === "exam" ? "cours" : "quiz";
+  else if (overlayOpen()) closeOverlays();
+  else if (body.dataset.mode !== "explore") $("#modeQuit").click();
+  else if (!$("#sheet").hidden) $("#sClose").click();
+  else if (brainOn()) $("#tBrain").click();
+}
+function backButton() {
+  addEventListener("popstate", () => {
+    if (back.leaving) back.leaving = false;
+    else if (back.held) back.held = false, backClose();
+    setTimeout(sync);
+  });
+  // Closing or reloading the page in the middle of an exam: the browser asks first.
+  addEventListener("beforeunload", e => { examTyped() && (e.preventDefault(), e.returnValue = "") });
 }
 
 function modes() {
   menu.dataset.tab = "quiz";
   const o = new MutationObserver(sync);
-  for (const el of [quiz, exam, motion, mastery, topo, menu, layers, results, ...pops]) o.observe(el, { attributes: !0, attributeFilter: ["hidden", "data-tab"] });
+  for (const el of [quiz, exam, motion, mastery, topo, menu, layers, results, $("#sheet"), ...pops]) o.observe(el, { attributes: !0, attributeFilter: ["hidden", "data-tab"] });
+  o.observe($("#tBrain"), { attributes: !0, attributeFilter: ["aria-pressed"] });
   // #btnQuiz toggles #quizMenu in app.js. Before that handler runs (capture, from the document): back to its first page, and when the
   // menu is open on the exam settings close it first, so that the toggle reopens it on that page instead of closing it.
   document.addEventListener("click", e => {
@@ -166,4 +200,4 @@ function layerList() {
   o.observe($("#layerList"), { childList: !0 });
 }
 
-for (const part of [modes, menus, sheetDrag, dock, views, keys, layerList]) try { part() } catch (e) { console.error("ui.js", part.name, e) }
+for (const part of [backButton, modes, menus, sheetDrag, dock, views, keys, layerList]) try { part() } catch (e) { console.error("ui.js", part.name, e) }
