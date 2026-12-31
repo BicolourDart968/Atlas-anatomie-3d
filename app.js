@@ -5024,7 +5024,7 @@ function wireUi() {
       updateHiddenChip();
     } else if (e) showStructures(e);
   };
-  $("#tReset").onclick = () => (topo.saved ? topoFly(topo.cur) : motion.on ? motionFrame() : brainSaved ? frameBrain() : masteryKeep ? frameMastery() : cases.on ? caseFrame() : frameWholeBody());
+  $("#tReset").onclick = () => (topo.saved ? topoFly(topo.cur) : motion.on ? motionFrame() : brainSaved ? frameBrain() : masteryKeep ? frameMastery() : cases.on ? caseFrame() : examState.on ? examState.frame() : frameWholeBody());
   $("#mMotion").onclick = () => (motion.on ? leaveMotion() : enterMotion());
   $("#mvQuit").onclick = leaveMotion;
   $("#hiddenChip").onclick = showAllStructures;
@@ -5559,6 +5559,8 @@ function answerGrade(text, st, list = names[st.n], place = "") {
     },
   });
 }
+// A mode opened while an exam was loading: it stays, the exam does not start over it.
+var otherMode = () => examState.on || motion.on || quizState.on || !!brainSaved || !!masteryKeep || !!topo.saved;
 async function startExam() {
   leaveMotion();
   let i = examRegions.find((p) => p.id === $("#exRegion").value),
@@ -5568,6 +5570,7 @@ async function startExam() {
   closeOverlays();
   if (quizState.on) quitQuiz();
   deselect();
+  let ask = ++quizAsk;
   toast("Pr\xE9paration de la r\xE9gion, chargement des muscles, vaisseaux et nerfs\u2026", 18e4);
   let ks = new Set(EXAM_LAYERS);
   if (i.ns)
@@ -5582,7 +5585,7 @@ async function startExam() {
   }
   // The pins are set on the surface: wait for the anatomical fixes, which move nerves and vessels by up to 3 cm.
   while (p1Busy || p1Q.length || layers.some((l) => l.state === "loading")) await new Promise((p) => setTimeout(p, 50));
-  // A quiz or another mode opened during the loading would stay on under the exam.
+  if (ask !== quizAsk || otherMode()) return void toast("");
   studyEnter();
   await new Promise((p) => setTimeout(p, 40));
   scene.updateMatrixWorld(true);
@@ -5679,7 +5682,8 @@ async function startExam() {
   viewOffset = -1;
   updateViewOffset();
   let m = r.getBoundingSphere(new Sphere());
-  flyTo(m.center, m.radius * 0.8, o.clone().negate());
+  examState.frame = () => flyTo(m.center, m.radius * 0.8, o.clone().negate());
+  examState.frame();
   showPin(0, true);
 }
 function showPin(i, t) {
@@ -5904,8 +5908,7 @@ async function startTimed() {
     return;
   }
   while (p1Busy || p1Q.length || layers.some((l) => l.state === "loading")) await new Promise((p) => setTimeout(p, 50));
-  // Another mode opened during the loading: it stays, the exam does not start over it.
-  if (ask !== quizAsk || examState.on) return;
+  if (ask !== quizAsk || otherMode()) return void toast("");
   studyEnter();
   let byId = new Map(structures.map((s) => [s.id, s]));
   for (let s of stationBank) if (s.s) s.st = byId.get(s.s);
@@ -5942,7 +5945,8 @@ function stationPlace(s) {
   }
   $("#pins").textContent = "";
   examState.pins = [];
-  if (!s.st) return requestRender();
+  examState.frame = () => frameWholeBody();
+  if (!s.st) return examState.frame();
   let el = createEl("div", "pin cur");
   el.innerHTML = '<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M3.5 1.5h27a2 2 0 0 1 1.8 2.9L17 39 1.7 4.4a2 2 0 0 1 1.8-2.9z"/></svg>';
   el.append(createEl("span", "", String(examState.cur + 1)));
@@ -5950,7 +5954,8 @@ function stationPlace(s) {
   let p = new Vector3(...s.p);
   examState.pins = [{ st: s.st, p, el, ans: "" }];
   updateViewOffset();
-  flyTo(p, 0.11, new Vector3(...s.d));
+  examState.frame = () => flyTo(p, 0.11, new Vector3(...s.d));
+  examState.frame();
 }
 function stationShow(i) {
   freshScreen();
