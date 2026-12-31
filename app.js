@@ -5584,6 +5584,7 @@ function answerGrade(text, st, list = names[st.n], place = "") {
 }
 // A mode opened while an exam was loading: it stays, the exam does not start over it.
 var otherMode = () => examState.on || motion.on || quizState.on || !!brainSaved || !!masteryKeep || !!topo.saved;
+var examNames = (found) => new Set([...found.keys()].map((s) => s.n)).size;
 async function startExam() {
   leaveMotion();
   let i = examRegions.find((p) => p.id === $("#exRegion").value),
@@ -5636,21 +5637,39 @@ async function startExam() {
   let l = Sm(c, a, new Set(), r, o),
     u = l,
     h = new Set();
-  if (e) {
-    for (let [p, y] of l) {
-      if (layers[p.sys].key === "muscular" && y.frac >= 0.25) h.add(p);
+  // Deep: the muscles in front are lifted, then those behind them, as long as that shows more of the structures to know.
+  if (e)
+    for (let pass = 0, from = l; pass < 4; pass++) {
+      let lifted = new Set(h);
+      for (let [p, y] of from) if (layers[p.sys].key === "muscular" && y.frac >= 0.25) lifted.add(p);
+      if (lifted.size === h.size) break;
+      let next = Sm(c, a, lifted, r, o);
+      if (pass && examNames(next) <= examNames(u)) break;
+      [h, u, from] = [lifted, next, next];
+      if (examNames(u) >= XS * 2) break;
     }
-    u = Sm(c, a, h, r, o);
-  }
   let f = shuffle([...u.entries()]);
   if (e) f.sort((p, y) => l.has(p[0]) - l.has(y[0]));
+  // The structures were looked for along parallel rays: from the place the camera takes, one in front may still hide the point. The pin
+  // goes to the point nearest the middle of the structure that is seen from there, away from the other pins if one is.
+  let ball = r.getBoundingSphere(new Sphere()),
+    eye = ball.center.clone().addScaledVector(o, -Math.min(4, Math.max(0.05, fitDistance(ball.radius * 0.8) * 1.15))),
+    solid = [...a].filter((y) => !h.has(y)).flatMap((y) => y.meshes),
+    seen = (st, p) => {
+      Mm.set(eye, p.clone().sub(eye).normalize());
+      let hit = Mm.intersectObjects(solid, false).find((k) => r.containsPoint(k.point));
+      return hit && hit.object.userData.st === st && hit.point.distanceTo(p) < 0.004;
+    },
+    apart = (p) => g.every((q) => p.clone().sub(q.p).projectOnPlane(o).length() > ball.radius * 0.07);
   let d = new Set(),
     g = [];
   for (let [p, y] of f) {
     if (d.has(p.n) || g.length >= XS) continue;
-    d.add(p.n);
     let v = y.vis.reduce((T, w) => T.add(w), new Vector3()).divideScalar(y.vis.length),
-      x = y.vis.reduce((T, w) => (w.distanceToSquared(v) < T.distanceToSquared(v) ? w : T));
+      free = y.vis.sort((T, w) => T.distanceToSquared(v) - w.distanceToSquared(v)).filter((w) => seen(p, w)),
+      x = free.find(apart) || free[0];
+    if (!x) continue;
+    d.add(p.n);
     g.push({
       st: p,
       p: x.clone().addScaledVector(o, -0.002),
@@ -5705,6 +5724,8 @@ async function startExam() {
   viewOffset = -1;
   updateViewOffset();
   let m = r.getBoundingSphere(new Sphere());
+  if (i.ns && g.length < XS)
+    toast(`${plural(g.length, "structure")} à nommer : ce sont les seules bien visibles dans ce plan, sur ${i.ns.size} au programme de la région.`, 5e3);
   examState.frame = () => flyTo(m.center, m.radius * 0.8, o.clone().negate());
   examState.frame();
   showPin(0, true);
