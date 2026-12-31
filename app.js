@@ -1574,7 +1574,7 @@ function labelsPlace() {
   for (let s of examState.pins) {
     Ji.copy(s.p).project(camera);
     s.el.hidden = Ji.z > 1;
-    s.el.style.transform = `translate3d(${(((Ji.x + 1) / 2) * cw).toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(-50%,-50%)`;
+    s.el.style.transform = `translate3d(${(((Ji.x + 1) / 2) * cw).toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(-50%,-100%)`;
   }
 }
 
@@ -5077,6 +5077,7 @@ function wireUi() {
     };
   }
   for (let e of document.querySelectorAll("#quizMenu .opt[data-mode]")) e.onclick = () => startQuizFromMenu(e.dataset.mode);
+  clockButtons();
   $("#qReview").onclick = startReview;
   $("#qCases").onclick = startCases;
   $("#qQcm").onclick = startQcm;
@@ -5224,20 +5225,25 @@ function askQuestion(i, t) {
     l = [...shuffle(o), ...a, ...c].slice(0, 3);
   for (let u of shuffle([t, ...l])) {
     let h = createEl("button", "btn", displayName(u[0].n));
-    h.onclick = () => {
-      if (quizState.lock) return;
-      quizState.lock = true;
-      quizState.total++;
-      let f = u === t;
-      if (f) quizState.score++;
-      reviewRecord(t[0].n, f);
-      h.classList.add(f ? "ok" : "bad");
-      if (!f) [...n.children].find((d) => d.textContent === displayName(t[0].n)).classList.add("ok");
-      $("#quizScore").textContent = `${quizState.score} / ${quizState.total}`;
-      quizState.timer = setTimeout(nextQuestion, f ? 900 : 2200);
-    };
+    h.onclick = () => answer(h, u === t);
     n.append(h);
   }
+  // h: the button touched, null when the time is up.
+  function answer(h, f) {
+    if (quizState.lock) return;
+    quizState.lock = true;
+    quizState.total++;
+    if (f) quizState.score++;
+    reviewRecord(t[0].n, f);
+    if (h) h.classList.add(f ? "ok" : "bad");
+    if (!f) [...n.children].find((d) => d.textContent === displayName(t[0].n)).classList.add("ok");
+    $("#quizScore").textContent = `${quizState.score} / ${quizState.total}`;
+    quizState.timer = setTimeout(nextQuestion, f ? 900 : 2200);
+  }
+  clockStart(() => {
+    toast("Temps écoulé.", 1800);
+    answer(null, false);
+  });
   viewOffset = -1;
   updateViewOffset();
   frameStructures(s, 2.6);
@@ -5272,6 +5278,69 @@ function answerFind(i) {
     toast(`Non, ceci est : ${structureLabel(i)}`);
     if (quizState.tries >= 3) revealAnswer();
   }
+}
+
+// ---- Time limit of the Nommer questions, those of « À revoir » included (#qClock in the quiz menu, off by default, key atlas-chrono).
+// The clock belongs to one question: it stops by itself once that question is answered, skipped or left. A step counts for 250 ms at most,
+// so that a page put in the background, whose timers are slowed down, does not use up the time.
+var CLOCK_KEY = "atlas-chrono",
+  clock = { tick: 0 };
+function clockSeconds() {
+  try {
+    return +localStorage.getItem(CLOCK_KEY) || 0;
+  } catch {
+    return clock.seconds || 0;
+  }
+}
+function clockButtons() {
+  for (let b of document.querySelectorAll("#qClock button")) {
+    b.setAttribute("aria-pressed", +b.dataset.s === clockSeconds());
+    b.onclick = () => {
+      clock.seconds = +b.dataset.s;
+      try {
+        localStorage.setItem(CLOCK_KEY, b.dataset.s);
+      } catch {}
+      clockButtons();
+    };
+  }
+}
+function clockStop() {
+  clearInterval(clock.tick);
+  $("#quizClock").hidden = true;
+}
+function clockStart(over) {
+  clockStop();
+  let cur = quizState.cur,
+    total = clockSeconds() * 1000;
+  if (total) clockRun($("#quizClock"), total, 250, () => quizState.on && !quizState.lock && quizState.cur === cur, over);
+}
+// One clock at a time, on the given bar. max: the most a step can count for; alive: false stops it; show(left): called when it moves.
+function clockRun(bar, total, max, alive, over, show) {
+  clearInterval(clock.tick);
+  let left = total,
+    last = performance.now(),
+    draw = () => {
+      bar.firstChild.style.transform = `scaleX(${Math.max(0, left / total)})`;
+      bar.classList.toggle("late", left <= total / 4);
+      if (show) show(Math.max(0, left));
+    };
+  draw();
+  bar.hidden = false;
+  clock.tick = setInterval(() => {
+    if (!alive()) {
+      clearInterval(clock.tick);
+      bar.hidden = true;
+      return;
+    }
+    let now = performance.now();
+    left -= Math.min(max, now - last);
+    last = now;
+    draw();
+    if (left > 0) return;
+    clearInterval(clock.tick);
+    bar.hidden = true;
+    over();
+  }, 100);
 }
 
 // ---- Dissection exam: regions, pins, clipping planes, correction (examState).
@@ -5431,7 +5500,59 @@ var YS = new Set(["muscle", "musculus", "m", "le", "la", "les", "du", "de", "des
     nn: "nerfs",
     art: "artere",
     lig: "ligament",
+    br: "branche",
+    rameau: "branche",
+    rameaux: "branches",
   };
+// Words that tell two neighbours apart (superficial or deep branch, long or short extensor): one line per meaning. A typing slip is
+// allowed in them, never one for another, however long the rest of the name.
+var PRECISIONS = [
+  "superficiel superficielle superficial superficialis",
+  "profond profonde deep profundus profunda",
+  "anterieur anterieure anterior",
+  "posterieur posterieure posterior",
+  "superieur superieure superior",
+  "inferieur inferieure inferior",
+  "medial mediale medialis",
+  "lateral laterale lateralis",
+  "median mediane medianus",
+  "moyen moyenne medius middle",
+  "long longue longus",
+  "court courte brevis short",
+  "grand grande major magnus great",
+  "petit petite minor minimus small",
+  "interne internal internus",
+  "externe external externus",
+  "commun commune common communis",
+  "palmaire palmar palmaris",
+  "dorsal dorsale dorsalis",
+  "plantaire plantar plantaris",
+  "adducteur adductor",
+  "abducteur abductor",
+].map((l) => l.split(" "));
+function precisionOf(word) {
+  let w = word.replace(/s$/, ""),
+    best = -1,
+    least = w.length >= 7 ? 3 : w.length >= 5 ? 2 : 1; // typing slips allowed: one less
+  PRECISIONS.forEach((l, k) => {
+    for (let x of l) {
+      let d = Tm(w, x.replace(/s$/, ""));
+      if (d < least) [least, best] = [d, k];
+    }
+  });
+  return best;
+}
+// {rest: the other words, has: the meanings of PRECISIONS found}. A word of known (the expected name) that is not one of them is never
+// taken for a slip.
+function precisions(words, known = []) {
+  let has = new Set(),
+    rest = words.filter((w) => {
+      let k = known.includes(w) && !PRECISIONS.some((l) => l.includes(w.replace(/s$/, "")) || l.includes(w)) ? -1 : precisionOf(w);
+      if (k >= 0) has.add(k);
+      return k < 0;
+    });
+  return { rest, has };
+}
 function bm(i) {
   return fold(i)
     .replace(/[^a-z0-9]+/g, " ")
@@ -5457,23 +5578,55 @@ function Tm(i, t) {
   }
   return e[t.length];
 }
+// Every name of the atlas as answers are read: an answer that is exactly the name of another structure is not a slip.
+var knownNames = null;
 function answerMatches(i, t) {
+  return nameMatches(i, names[t.n]);
+}
+function nameMatches(i, list) {
   let e = bm(i);
   if (!e.length) return false;
   let n = e.join(" ");
-  for (let s of names[t.n]) {
+  if (list.some((s) => s && bm(s).join(" ") === n)) return true;
+  knownNames ||= new Set(names.flatMap((l) => l.filter(Boolean).map((s) => bm(s).join(" "))));
+  if (knownNames.has(n)) return false;
+  for (let s of list) {
     if (!s) continue;
     let r = bm(s),
       o = r.join(" ");
-    if (
-      n === o ||
-      Tm(n, o) <= Math.max(1, Math.floor(o.length * 0.15)) ||
-      (e.length === r.length && e.every((a) => r.includes(a))) ||
-      (e.length >= 2 && e.length >= r.length - 1 && e.every((a) => r.some((c) => Tm(a, c) <= 1)))
-    )
-      return true;
+    let close =
+        Tm(n, o) <= Math.max(1, Math.floor(o.length * 0.15)) ||
+        (e.length === r.length && e.every((a) => r.includes(a))) ||
+        (e.length >= 2 && e.length >= r.length - 1 && e.every((a) => r.some((c) => Tm(a, c) <= 1))),
+      given = precisions(e, r),
+      due = precisions(r, r);
+    if (given.has.size !== due.has.size || [...given.has].some((k) => !due.has.has(k))) continue;
+    // « Nerf radial superficiel » for « Branche superficielle du nerf radial ».
+    if (close || (due.has.size && sameRest(given.rest, due.rest))) return true;
   }
   return false;
+}
+// The words left once the precisions are out: the same, « branche » or « nerf » aside.
+function sameRest(a, b) {
+  let core = (l) => l.filter((w) => !/^(branches?|branch|divisions?|ramus|rami|nerfs?|nerves?|nervus|nervi)$/.test(w)),
+    x = core(a),
+    y = core(b);
+  return x.length > 0 && x.length === y.length && x.every((w) => y.some((v) => Tm(w, v) <= (v.length > 4 ? 1 : 0)));
+}
+// Why a wrong answer was close: the right nerve or muscle, but not the right branch or part. "" when it was not.
+function answerAdvice(text, st) {
+  let e = bm(text);
+  for (let s of names[st.n]) {
+    if (!s) continue;
+    let r = bm(s),
+      given = precisions(e, r),
+      due = precisions(r, r);
+    if (!due.has.size && !given.has.size) continue;
+    if (!sameRest(given.rest, due.rest)) continue;
+    if ([...given.has].some((k) => !due.has.has(k))) return "Presque : ce n'est pas la bonne branche ou la bonne partie.";
+    return "Incomplet : il fallait préciser la branche ou la partie.";
+  }
+  return "";
 }
 async function startExam() {
   leaveMotion();
@@ -5576,7 +5729,10 @@ async function startExam() {
   let _ = $("#pins");
   _.textContent = "";
   g.forEach((p, y) => {
-    p.el = createEl("button", "pin", String(y + 1));
+    // A triangle on its tip: the tip touches the structure, the wide side carries the number.
+    p.el = createEl("button", "pin");
+    p.el.innerHTML = '<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M3.5 1.5h27a2 2 0 0 1 1.8 2.9L17 39 1.7 4.4a2 2 0 0 1 1.8-2.9z"/></svg>';
+    p.el.append(createEl("span", "", String(y + 1)));
     p.el.setAttribute("aria-label", `\xC9pingle ${y + 1}`);
     p.el.onclick = () => showPin(y);
     _.append(p.el);
@@ -5606,6 +5762,7 @@ function showPin(i, t) {
   let n = examState.pins.filter((s) => s.ans.trim()).length;
   $("#examCount").textContent = `\xC9pingle ${examState.cur + 1} sur ${examState.pins.length} \xB7 ${n} r\xE9ponse${n > 1 ? "s" : ""}`;
   $("#exAns").value = e.ans;
+  $("#exHint").hidden = !/^\(?(Branche|Rameau|Division)/.test(displayName(e.st.n));
   requestRender();
 }
 function updateExamScore() {
@@ -5631,6 +5788,8 @@ function finishExam() {
       createEl("small", "", [c, layers[s.st.sys].fr].filter(Boolean).join(" \xB7 ")),
       createEl("span", "yours", s.ans.trim() ? `Votre r\xE9ponse : ${s.ans.trim()}` : "Pas de r\xE9ponse"),
     );
+    let advice = s.ok ? "" : answerAdvice(s.ans, s.st);
+    if (advice) h.append(createEl("span", "yours", advice));
     h.onclick = () => showPin(r);
     let f = createEl("button", "verdict"),
       d = () => {
@@ -5672,6 +5831,7 @@ function finishExam() {
   showPin(0, true);
 }
 function quitExam(i) {
+  if (examState.timed) timedClear();
   examState.on = false;
   examState.pins = [];
   renderer.clippingPlanes = [];
@@ -5713,18 +5873,241 @@ function wireExamMenu() {
   i.onchange = e;
   i.value = "bras";
   e();
-  $("#exStart").onclick = startExam;
+  $("#exStart").onclick = () => ($("#exMode [data-m='1']").getAttribute("aria-pressed") === "true" ? startTimed() : startExam());
+  wireTimed();
   $("#exAns").addEventListener("input", (n) => {
+    if (examState.timed) return void (examState.list[examState.cur].ans = n.target.value);
     examState.pins[examState.cur].ans = n.target.value;
     examState.pins[examState.cur].el.classList.toggle("filled", !!n.target.value.trim());
   });
   $("#exAns").addEventListener("keydown", (n) => {
-    if (n.key === "Enter") showPin(examState.cur + 1);
+    if (n.key !== "Enter") return;
+    if (!examState.timed) return showPin(examState.cur + 1);
+    n.preventDefault();
+    $("#exAns2").focus();
   });
   $("#exPrev").onclick = () => showPin(examState.cur - 1);
-  $("#exNext").onclick = () => showPin(examState.cur + 1);
-  $("#exEnd").onclick = finishExam;
+  $("#exNext").onclick = () => (examState.timed ? stationNext() : showPin(examState.cur + 1));
+  $("#exEnd").onclick = () => (examState.timed ? finishTimed() : finishExam());
   $("#exQuit").onclick = () => quitExam();
+}
+
+// ---- Timed dissection exam (data/stations.json, made by outils/stations.mjs from the questions asked at the 2025-2026 practicals). Ten
+// stations, one at a time, two minutes each, no way back: name the pinned structure (0.5) and answer its question (0.5); two of them have
+// no pin (dermatome, space, contents) and count 1 for the question alone. The name is corrected here, the question by the student,
+// against the expected answer. examState.timed; examState.list: the stations; examState.pins: the pin of the current one.
+var STATION = { count: 10, bare: 2, ms: 12e4, layers: ["skeletal", "joints", "muscular", "arteries", "veins", "nervous"] },
+  stationBank = null,
+  stationSeen = new Set(),
+  stationMark = (n) => String(n).replace(".", ","),
+  stationNames = (s) => (s.repere ? s.noms : [...names[s.st.n], ...(s.noms || [])]),
+  stationTitle = (s) => (!s.st ? "Question sans \xE9pingle" : s.repere ? s.noms[0][0].toUpperCase() + s.noms[0].slice(1) : displayName(s.st.n));
+function wireTimed() {
+  let set = (timed) => {
+    for (let b of document.querySelectorAll("#exMode button")) b.setAttribute("aria-pressed", (b.dataset.m === "1") === timed);
+    for (let e of document.querySelectorAll("#quizMenu [data-ex]")) e.hidden = (e.dataset.ex === "1") !== timed;
+  };
+  for (let b of document.querySelectorAll("#exMode button")) b.onclick = () => set(b.dataset.m === "1");
+  set(false);
+  $("#exAns2").addEventListener("input", (e) => {
+    if (examState.timed) examState.list[examState.cur].ans2 = e.target.value;
+  });
+}
+// The draw favours what several groups were asked, then what has not come up since the page was opened. One question per structure.
+function stationDraw(zone) {
+  let pool = stationBank
+      .filter((s) => !zone || s.z === zone)
+      .map((s) => ({ s, k: Math.random() ** (1 / (s.g.length * (stationSeen.has(s) ? 0.05 : 1))) }))
+      .sort((a, b) => b.k - a.k)
+      .map((x) => x.s),
+    used = new Set(),
+    pinned = pool.filter((s) => s.s && !used.has(s.s) && used.add(s.s)).slice(0, STATION.count - STATION.bare),
+    list = shuffle([...pinned, ...pool.filter((s) => !s.s).slice(0, STATION.bare)]);
+  for (let s of list) stationSeen.add(s);
+  return list;
+}
+async function startTimed() {
+  let zone = $("#exZone").value,
+    title = $("#exZone").selectedOptions[0].textContent;
+  studyEnter();
+  deselect();
+  toast("Pr\xE9paration de l'examen, chargement des muscles, vaisseaux et nerfs\u2026", 18e4);
+  let ask = quizAsk,
+    n = STATION.layers.map((k) => layers.find((l) => l.key === k));
+  try {
+    let bank = stationBank || fetch("data/stations.json").then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+    await Promise.all(n.map(loadLayer));
+    stationBank = await bank;
+  } catch {
+    toast("Les questions de l'examen n'ont pas pu \xEAtre charg\xE9es. V\xE9rifiez la connexion.", 5e3);
+    return;
+  }
+  while (p1Busy || p1Q.length || layers.some((l) => l.state === "loading")) await new Promise((p) => setTimeout(p, 50));
+  // Another mode opened during the loading: it stays, the exam does not start over it.
+  if (ask !== quizAsk || examState.on) return;
+  studyEnter();
+  let byId = new Map(structures.map((s) => [s.id, s]));
+  for (let s of stationBank) if (s.s) s.st = byId.get(s.s);
+  stationBank = stationBank.filter((s) => !s.s || (s.st && s.st.meshes.length));
+  Object.assign(examState, {
+    on: true,
+    done: false,
+    timed: true,
+    list: stationDraw(zone).map((s) => ({ ...s, ans: "", ans2: "", ok: null, pts: null })),
+    pins: [],
+    cur: 0,
+    all: n.flatMap((l) => l.structs).filter((s) => s.meshes.length && !s.veil && !/bursa|sheath/i.test(names[s.n][0])),
+    byId,
+  });
+  examState.show = new Set(examState.all);
+  fadeOthers = false;
+  for (let l of layers) l.group.visible = n.includes(l);
+  markAllChunksDirty();
+  for (let q of ["#bar", "#tools", "#hiddenChip", "#examRes", "#exPrev", "#exHint"]) $(q).hidden = true;
+  for (let q of ["#exam", "#examAsk", "#exAns2", "#exQ"]) $(q).hidden = false;
+  $("#examTitle").textContent = `Examen \xB7 ${title}`;
+  viewOffset = -1;
+  stationShow(0);
+}
+// The structures covering the pinned one are lifted, as at the dissection table; only what changes is redrawn.
+function stationPlace(s) {
+  let off = new Set((s.ote || []).map((id) => examState.byId.get(id)));
+  for (let t of examState.all) {
+    if (examState.show.has(t) !== off.has(t)) continue;
+    if (off.has(t)) examState.show.delete(t);
+    else examState.show.add(t);
+    markChunkDirty(t);
+  }
+  $("#pins").textContent = "";
+  examState.pins = [];
+  if (!s.st) return requestRender();
+  let el = createEl("div", "pin cur");
+  el.innerHTML = '<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M3.5 1.5h27a2 2 0 0 1 1.8 2.9L17 39 1.7 4.4a2 2 0 0 1 1.8-2.9z"/></svg>';
+  el.append(createEl("span", "", String(examState.cur + 1)));
+  $("#pins").append(el);
+  let p = new Vector3(...s.p);
+  examState.pins = [{ st: s.st, p, el, ans: "" }];
+  updateViewOffset();
+  flyTo(p, 0.11, new Vector3(...s.d));
+}
+function stationShow(i) {
+  examState.cur = i;
+  let s = examState.list[i],
+    last = i === examState.list.length - 1;
+  $("#exAns").hidden = !s.st;
+  $("#exAns").value = $("#exAns2").value = "";
+  $("#exQ").textContent = s.st ? s.q : `Sans \xE9pingle : ${s.q}`;
+  $("#exNext").textContent = last ? "Terminer et corriger" : "Station suivante";
+  $("#exEnd").hidden = true;
+  viewOffset = -1;
+  stationPlace(s);
+  let shown = "";
+  clockRun($("#examClock"), STATION.ms, Infinity, () => examState.timed && !examState.done && examState.cur === i, stationNext, (left) => {
+    let t = Math.ceil(left / 1000),
+      text = `Station ${i + 1} sur ${examState.list.length} \xB7 ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+    if (text !== shown) $("#examCount").textContent = shown = text;
+  });
+}
+function stationNext() {
+  if (examState.cur + 1 < examState.list.length) stationShow(examState.cur + 1);
+  else finishTimed();
+}
+function stationScore() {
+  let sum = 0,
+    due = 0;
+  for (let s of examState.list) {
+    sum += (s.ok ? 0.5 : 0) + (s.pts || 0);
+    due += s.pts === null;
+  }
+  $("#examCount").textContent = `Note : ${stationMark(sum)} / ${examState.list.length}` + (due ? ` \xB7 ${due} \xE0 juger` : "");
+}
+function finishTimed() {
+  examState.done = true;
+  clearInterval(clock.tick);
+  $("#examClock").hidden = true;
+  document.activeElement?.blur();
+  $("#examAsk").hidden = true;
+  let box = $("#examRes"),
+    rows = [];
+  box.hidden = false;
+  box.textContent = "";
+  box.append(createEl("p", "en", "Le nom est corrig\xE9 automatiquement. Pour la question, comparez votre r\xE9ponse \xE0 celle attendue et donnez-vous les points."));
+  examState.list.forEach((s, i) => {
+    let row = createEl("div", "row station"),
+      what = createEl("button", "what"),
+      ask = createEl("div", "ask"),
+      choice = createEl("div", "marks"),
+      full = s.st ? 0.5 : 1;
+    s.ok = s.st ? nameMatches(s.ans, stationNames(s)) : null;
+    if (!s.ans2.trim()) s.pts = 0;
+    what.append(createEl("b", "", stationTitle(s)));
+    if (s.st) what.append(createEl("span", "yours", s.ans.trim() ? `Votre r\xE9ponse : ${s.ans.trim()}` : "Pas de r\xE9ponse"));
+    let advice = s.st && !s.repere && !s.ok ? answerAdvice(s.ans, s.st) : "";
+    if (advice) what.append(createEl("span", "yours", advice));
+    what.onclick = () => stationSee(i);
+    let mine = s.ans2.trim();
+    ask.append(
+      createEl("b", "", s.q),
+      createEl("span", "yours", mine ? `Votre r\xE9ponse : ${mine}` : "Pas de r\xE9ponse"),
+      createEl("span", "due", `Attendu : ${s.a}`),
+      createEl("small", "", stationSource(s.g)),
+    );
+    let verdict = createEl("button", "verdict"),
+      marks = (full === 1 ? [1, 0.5, 0] : [0.5, 0]).map((v) => {
+        let b = createEl("button", "", stationMark(v));
+        b.setAttribute("aria-label", `${stationMark(v)} point pour la question ${i + 1}`);
+        b.onclick = () => ((s.pts = v), draw());
+        choice.append(b);
+        return [b, v];
+      }),
+      draw = () => {
+        row.classList.toggle("ok", !!s.ok);
+        verdict.textContent = s.ok ? "Juste" : "Faux";
+        for (let [b, v] of marks) b.setAttribute("aria-pressed", s.pts === v);
+        stationScore();
+      };
+    verdict.title = "Changer la correction";
+    verdict.onclick = () => ((s.ok = !s.ok), draw());
+    row.append(createEl("span", "num", String(i + 1)), what);
+    if (s.st) row.append(verdict);
+    else row.classList.add("bare");
+    row.append(ask, choice);
+    rows.push([row, draw]);
+    box.append(row);
+  });
+  let btns = createEl("div", "endBtns"),
+    again = createEl("button", "btn", "Nouvel examen"),
+    quit = createEl("button", "btn", "Quitter");
+  again.onclick = () => (quitExam(true), startTimed());
+  quit.onclick = () => quitExam();
+  btns.append(again, quit);
+  box.append(btns);
+  for (let [, draw] of rows) draw();
+  box.scrollTop = 0;
+  viewOffset = -1;
+  stationSee(examState.cur);
+}
+function stationSee(i) {
+  examState.cur = i;
+  let s = examState.list[i];
+  $("#examRes")
+    .querySelectorAll(".row")
+    .forEach((r, k) => r.classList.toggle("cur", k === i));
+  stationPlace(s);
+  setHighlight(s.st || null);
+}
+function stationSource(g) {
+  let n = [...g].filter((x) => x !== "a");
+  return n.length ? `Pos\xE9e au test final, groupe${n.length > 1 ? "s" : ""} ${n.join(", ").replace(/, (\d)$/, " et $1")}` : "Pos\xE9e pendant les dissections";
+}
+// Back to what the training exam expects of the panel.
+function timedClear() {
+  clearInterval(clock.tick);
+  examState.timed = false;
+  examState.list = examState.all = examState.byId = null;
+  for (let q of ["#examClock", "#exAns2", "#exQ"]) $(q).hidden = true;
+  for (let q of ["#exAns", "#exPrev", "#exEnd"]) $(q).hidden = false;
+  $("#exNext").textContent = "Suivante";
 }
 
 // ---- Course chapters (data/cours.json) and the Fiches musculaires quiz.
@@ -8768,7 +9151,7 @@ async function startQcm() {
   $("#tools").hidden = true;
   $("#bar").hidden = true;
   updateHiddenChip();
-  caseScreen("QCM d'annales", "Chargement des questions…");
+  caseScreen("QCM du SNC", "Chargement des questions…");
   if (!qcm.all) {
     try {
       let r = await fetch("data/qcm.json");
@@ -8795,7 +9178,7 @@ function qcmMenu() {
   qcm.cur = null;
   quizState.lock = true;
   quizState.score = quizState.total = 0;
-  caseScreen("QCM d'annales", "Système nerveux central", "Jugez chaque proposition vraie ou fausse : la correction justifie les cinq.");
+  caseScreen("QCM du SNC", "Système nerveux central", "Jugez chaque proposition vraie ou fausse : la correction justifie les cinq.");
   for (let t of ["", ...Object.keys(qcm.all.themes)]) {
     let n = qcm.all.questions.filter((q) => !t || q.theme === t).length;
     caseChoice(`${t ? qcm.all.themes[t] : "Toutes les questions"} · ${n}`, () => qcmStart(t));
@@ -8882,7 +9265,7 @@ async function qcmSection(k) {
 function qcmSummary() {
   let { score, total } = quizState;
   quizState.lock = true;
-  caseScreen("QCM d'annales", "Série terminée", `${score} proposition${score > 1 ? "s" : ""} juste${score > 1 ? "s" : ""} sur ${total}.`);
+  caseScreen("QCM du SNC", "Série terminée", `${score} proposition${score > 1 ? "s" : ""} juste${score > 1 ? "s" : ""} sur ${total}.`);
   caseChoice("Recommencer cette série", () => qcmStart(qcm.theme));
   caseChoice("Choisir un autre thème", qcmMenu);
   viewOffset = -1;
@@ -9067,7 +9450,12 @@ async function main() {
     cases: cases,
     startExam: startExam,
     finishExam: finishExam,
+    names: names,
+    Raycaster: Raycaster,
+    stationSee: stationSee,
+    stationGrade: (text, s) => nameMatches(text, stationNames(s)),
     exam: examState,
+    grade: (text, st) => (answerMatches(text, st) ? "juste" : answerAdvice(text, st) || "faux"),
     camera: camera,
     controls: controls,
     pick: pickStructure,

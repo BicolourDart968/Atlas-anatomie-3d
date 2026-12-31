@@ -25,7 +25,7 @@ function toggleLayers() { wide.matches ? setDock(body.classList.contains("dock-o
 function sync() {
   const mode = !exam.hidden ? "exam" : !motion.hidden ? "motion" : !quiz.hidden || !mastery.hidden || !topo.hidden ? "quiz" : "explore", tab = menu.hidden ? "" : menu.dataset.tab;
   body.dataset.mode = mode;
-  $("#modeName").textContent = mode === "exam" ? "Examen de TP" : mode === "motion" ? "Mouvement" : !topo.hidden ? "Coupes à dessiner" : !mastery.hidden ? "Ma maîtrise" : /^QCM/.test($("#quizMode").textContent) ? "QCM d'annales" : quiz.classList.contains("cas") ? "Cas cliniques" : "Quiz";
+  $("#modeName").textContent = mode === "exam" ? "Examen de TP" : mode === "motion" ? "Mouvement" : !topo.hidden ? "Coupes à dessiner" : !mastery.hidden ? "Ma maîtrise" : /^QCM/.test($("#quizMode").textContent) ? "QCM du SNC" : quiz.classList.contains("cas") ? "Cas cliniques" : "Quiz";
   for (const [id, m] of [["#mExplore", "explore"], ["#btnQuiz", "quiz"], ["#mMotion", "motion"]]) $(id).setAttribute("aria-pressed", mode === m);
   $("#btnQuiz").setAttribute("aria-expanded", !!tab);
   // Starting a quiz from inside an exam would leave both running in app.js: the two are locked until the exam is left.
