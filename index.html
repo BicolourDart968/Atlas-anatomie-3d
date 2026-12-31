@@ -491,6 +491,9 @@ button.link { min-height: 30px; }
 #quizChoices dt { color: var(--text-2); }
 #quizChoices dd { margin: 0; }
 #quizChoices .btn.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 25%, var(--surface)); }
+/* Une coche et une croix : la couleur ne suffit pas à tout le monde. Le second texte est lu par les lecteurs d'écran. */
+:is(#quizChoices, .mvchoices) .btn.ok::before { content: "✓\00a0\00a0"; content: "✓\00a0\00a0" / "Bonne réponse : "; font-weight: 700; }
+:is(#quizChoices, .mvchoices) .btn.bad::before { content: "✗\00a0\00a0"; content: "✗\00a0\00a0" / "Mauvaise réponse : "; font-weight: 700; }
 #quizChoices .btn.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 25%, var(--surface)); }
 #quizBtns, #examBtns, .endBtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 #quizBtns .btn, #examBtns .btn, .endBtns .btn { font-size: 13.5px; }
@@ -516,9 +519,9 @@ button.link { min-height: 30px; }
 #examRes .what { text-align: left; background: none; border: 0; padding: 0; }
 #examRes .what small { display: block; color: var(--text-2); font-size: 12.5px; }
 #examRes .yours { display: block; font-size: 13px; margin-top: 2px; }
-#examRes .verdict { border: 1px solid var(--bad); color: var(--bad); background: none; border-radius: 8px; min-height: 32px;
+#examRes .verdict { border: 1px solid var(--bad); color: #ff919c; background: none; border-radius: 8px; min-height: 32px;
   padding: 4px 10px; font-size: 13px; }
-#examRes .row.ok .verdict { border-color: var(--ok); color: var(--ok); }
+#examRes .row.ok .verdict { border-color: var(--ok); color: #6fd09c; }
 #examRes .en { color: var(--text-3); font-size: 12px; margin: 10px 0 0; }
 #examRes .station { row-gap: 8px; }
 #examRes .station > :is(.ask, .marks) { grid-column: 2 / -1; }
