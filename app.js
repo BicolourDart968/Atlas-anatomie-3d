@@ -75,6 +75,7 @@ var $ = (i) => document.querySelector(i),
     lymphoid: "#7fbf7a",
     nervous: "#e6c84f",
     visceral: "#b98ad0",
+    female: "#d98aa0",
     regions: "#7f8c99",
     reference: "#5fa8d3",
   },
@@ -332,7 +333,7 @@ function frameStructures(i, t = 1.4, hit) {
   let e = unionBoxes(Array.isArray(i) ? i : [i]);
   if (e.isEmpty()) return;
   let n = e.getBoundingSphere(new Sphere());
-  flyTo(n.center, Math.max(n.radius, 0.01) * t, null, hit);
+  flyTo(n.center, Math.max(n.radius, brainSaved?.female ? 0.035 : 0.01) * t, null, hit); // wider in the female pelvis: its vessels would hide an ovary
 }
 
 // ---- Navigation: wheel zoom toward the pointer, keyboard.
@@ -784,7 +785,7 @@ var RUN_LEAST = 8000,
     new Promise((go) => addEventListener("load", () => setTimeout(go, 1500)))
       .then(() => fetch("data/envers.json"))
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
-      .then((ids) => void (openSheets = new Set(ids)))
+      .then(async (ids) => void (openSheets = new Set(ids.concat((await femaleFile)?.ouvertes || []))))
       .catch((e) => console.warn("Faces arrière", e)); // everything keeps its back faces
 // The runs of a view of a chunk: groups (materialIndex 1: with back faces), or a boolean if it is all of one kind (true: no back faces).
 function backRuns(c) {
@@ -3769,6 +3770,26 @@ var added = null,
       urls = q == null ? ["data/ajouts.json"] : q.split(",").flatMap((r) => (/^[\w-]+$/.test(r) ? `outils/ajouts/${r}.json` : []));
     return Promise.all(urls.map((u) => fetch(u).then((r) => (r.ok ? r.json() : null)))).catch((e) => (console.error("Ajouts", e), []));
   })();
+// ---- The female pelvis: a layer of its own (key « female »), put at the end of the index, after everything else, so that no number moves. data/femme.json
+// (names, groups, structures) is read at the start, for the search; the shapes only when the mode opens (section « Female pelvis »).
+var femaleFile = fetch("data/femme.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null),
+  female = { names: Infinity, from: {} }; // names: index of its first name; from: {English name: where its shape comes from}
+async function femaleMerge() {
+  let f = await femaleFile;
+  if (!f) return;
+  let { names: N, groups: G, systems, structs, files } = atlasIndex,
+    n = N.length,
+    g = G.length,
+    sys = systems.length;
+  N.push(...f.names);
+  G.push(...f.groups.map(([k, up]) => [k + n, up < 0 ? -1 : up + g]));
+  structs.push(...f.structs.map(([id, k, side, grp]) => [id, k + n, side, sys, grp + g, files.length]));
+  systems.push({ key: "female", fr: "Bassin féminin", desc: "femme", files: [files.length], bytes: [f.bytes], shared: false, n: f.structs.length });
+  files.push("../data/bassin.glb");
+  female = { names: n, from: f.sources };
+}
 async function addedMerge() {
   atlasIndex.snc.end = atlasIndex.structs.length; // the rebuilt CNS structures stop here
   let F = (await addedFile).filter(Boolean),
@@ -3913,7 +3934,10 @@ function deselect() {
   requestRender();
 }
 async function selectStructure(i, t = {}) {
-  if (brainKeep && !brainKeep.has(i) && !studyAdd(i)) leaveBrain();
+  if (isFemale(i)) {
+    if (!brainSaved?.female && !(await toggleFemale())) return;
+    studyAdd(i);
+  } else if (brainKeep && !brainKeep.has(i) && !studyAdd(i)) leaveBrain();
   let e = layers[i.sys];
   if (!e.on || e.state !== "on") {
     toast(`Chargement : ${e.fr}\u2026`, 6e4);
@@ -4403,6 +4427,7 @@ function fillFicheList(i, t, e) {
 }
 var descCache = {};
 function loadDescriptions(i) {
+  if (i === "femme") return Promise.resolve({}); // the female pelvis has sheets only, no Wikipedia text
   if (!descCache[i])
     descCache[i] = fetch(`data/desc/${i}.json`)
       .then((t) => (t.ok ? t.json() : Promise.reject(t.status)))
@@ -4431,6 +4456,7 @@ function fillSheet(i) {
   o.append(a);
   if (i.grp >= 0) o.append(groupCrumbs(groupPath(i.grp)));
   neuroSheet(o, i);
+  femaleSheet(o, i);
   let u = [];
   if (facts.muscles[t]) u.push(facts.muscles[t]);
   for (let d of Object.keys(facts.rel)) {
@@ -4532,7 +4558,7 @@ function showFiche(box, lays, en, heading, factsTitle) {
     if (!f) return;
     box.append(createEl(heading, "", "Fiche"));
     for (let [k, label] of FICHE_FR_FIELDS) if (f[k]) box.append(createEl("h5", "", label), createEl("p", "", f[k]));
-    box.append(createEl("p", "en", "Fiche rédigée par IA d'après Wikipédia (CC BY-SA) et le cours, à vérifier en cas de doute."));
+    box.append(createEl("p", "en", lays.some((l) => l.key === "female") ? "Fiche rédigée par IA, à vérifier dans un ouvrage d'anatomie en cas de doute." : "Fiche rédigée par IA d'après Wikipédia (CC BY-SA) et le cours, à vérifier en cas de doute."));
     if (factsTitle) {
       factsTitle.textContent = "En résumé";
       factsTitle.hidden = false;
@@ -4588,7 +4614,10 @@ async function selectGroup(g, opts = {}) {
 }
 // Several structures chosen together: their layers opened, all of them lit. what goes into selectedGroup.
 async function openTogether(members, what) {
-  if (brainKeep && !members.every((s) => brainKeep.has(s) || studyAdd(s))) leaveBrain();
+  if (members.every(isFemale)) {
+    if (!brainSaved?.female && !(await toggleFemale())) return;
+    members.forEach(studyAdd);
+  } else if (brainKeep && !members.every((s) => brainKeep.has(s) || studyAdd(s))) leaveBrain();
   let sys = new Set(members.map((s) => s.sys)),
     need = [...sys].map((k) => layers[k]).filter((l) => !l.on || l.state !== "on");
   if (need.length) {
@@ -5108,7 +5137,7 @@ function buildLayerList() {
     t.bar = createEl("span", "bar");
     e.append(n, s, o, a, t.bar);
     if (t.key === "fascia") p2Slider(e);
-    i.append(e);
+    if (t.key !== "female") i.append(e); // opened by its mode only
   }
 }
 
@@ -5295,6 +5324,7 @@ function wireUi() {
     }
   };
   $("#tBrain").onclick = toggleBrain;
+  $("#tFemale").onclick = toggleFemale;
   lobeMenuBuild();
   wireCut();
   $("#tUndo").onclick = () => {
@@ -5859,7 +5889,7 @@ var ANSWER_KINDS = { skeletal: "os", muscular: "muscle", arteries: "artere", vei
   },
   answers = null;
 function answerGrade(text, st, list = names[st.n], place = "") {
-  answers ||= grader(names);
+  answers ||= grader(names.slice(0, female.names)); // the female pelvis is never asked in an exam
   let zone = st.box && st.box.clone().expandByScalar(0.05),
     near = new Map();
   return answers.grade(text, list, {
@@ -6643,22 +6673,30 @@ function frameBrain(dir) {
   let b = unionBoxes([...(brainKeep || groupMembers(atlasIndex.groups.findIndex((g) => names[g[0]][0] === "Brain")).filter((s) => s.chunk))]);
   if (b.isEmpty()) return;
   let s = b.getBoundingSphere(new Sphere());
-  flyTo(s.center, s.radius * 0.9, (dir || new Vector3(1, 0.2, 0.5)).normalize());
+  flyTo(s.center, s.radius * 0.9, (dir || (brainSaved?.female ? new Vector3(0.45, 0.5, 1) : new Vector3(1, 0.2, 0.5))).normalize());
+}
+// What « Cerveau » and « Bassin féminin » put away, and leaveBrain gives back.
+function soloState() {
+  return {
+    lay: layers.map((r) => r.on),
+    hid: new Set(structures.filter((s) => s.hidden)),
+    nc: undoStack.slice(),
+    ti: fadeOthers,
+    t: (cameraTween ? cameraTween.toT : controls.target).clone(),
+    p: (cameraTween ? cameraTween.toP : camera.position).clone(),
+  };
 }
 async function toggleBrain() {
-  if (brainSaved) return leaveBrain();
+  if (brainSaved) {
+    let other = brainSaved.female;
+    leaveBrain();
+    if (!other) return;
+  }
   let nv = layers.find((r) => r.key === "nervous");
   if (!nv) return;
   let G = atlasIndex.groups,
     b = G.findIndex((g) => names[g[0]][0] === "Brain"),
-    st = (brainSaved = {
-      lay: layers.map((r) => r.on),
-      hid: new Set(structures.filter((s) => s.hidden)),
-      nc: undoStack.slice(),
-      ti: fadeOthers,
-      t: (cameraTween ? cameraTween.toT : controls.target).clone(),
-      p: (cameraTween ? cameraTween.toP : camera.position).clone(),
-    });
+    st = (brainSaved = soloState());
   brainFull = groupMembers(b).filter((s) => s.sys === nv.i);
   brainKeep = new Set(brainFull);
   brainAll = new Set([...brainFull, ...groupMembers(G.findIndex((g) => names[g[0]][0] === "Meninges")).filter((s) => s.sys === nv.i)]);
@@ -6667,26 +6705,32 @@ async function toggleBrain() {
     .catch(() => {});
   $("#tBrain").setAttribute("aria-pressed", true);
   if (selected && !brainKeep.has(selected)) deselect();
-  for (let r of layers) {
-    if (r !== nv && r.on) setLayer(r, false);
-  }
-  undoStack.length = 0;
-  markAllChunksDirty();
-  updateHiddenChip();
-  if (nv.state !== "on") toast(`Chargement : ${nv.fr}\u2026`, 6e4);
-  let face = new Texture();
-  face.colorSpace = "srgb";
-  shaderWarm("cut", [materials.plain, highlightMaterial, cutMaterial(face)], { planes: [new Plane(new Vector3(0, 0, -1), 0)] });
-  try {
-    await setLayer(nv, true);
-  } catch {
-    if (brainSaved === st) leaveBrain();
-    return;
-  }
+  if (!(await soloShow(nv))) return;
   if (brainSaved === st) {
     toast("Encéphale seul. Touchez de nouveau « Cerveau » pour revenir.", 3500);
     frameBrain();
   }
+}
+// Leaves one layer on. False when it could not load, or when the mode was left meanwhile.
+async function soloShow(layer) {
+  let st = brainSaved;
+  for (let r of layers) {
+    if (r !== layer && r.on) setLayer(r, false);
+  }
+  undoStack.length = 0;
+  markAllChunksDirty();
+  updateHiddenChip();
+  if (layer.state !== "on") toast(`Chargement : ${layer.fr}\u2026`, 6e4);
+  let face = new Texture();
+  face.colorSpace = "srgb";
+  shaderWarm("cut", [materials.plain, highlightMaterial, cutMaterial(face)], { planes: [new Plane(new Vector3(0, 0, -1), 0)] });
+  try {
+    await setLayer(layer, true);
+  } catch {
+    if (brainSaved === st) leaveBrain();
+    return false;
+  }
+  return brainSaved === st;
 }
 // ---- Lobes (#tLobes, in brain mode, or whenever the nervous layer is shown among the others; there, « Ouvrir le crâne » takes away what
 // covers the brain: the bones of the vault with their muscles, insertions and regions, the base stays): takes away or puts back at once a whole hemisphere, or one lobe of one side, never gyrus by
@@ -6747,7 +6791,7 @@ function lobeSet(ks, sides, on) {
 }
 function lobeReady() {
   let nv = layers.find((r) => r.key === "nervous");
-  return !!brainKeep || (!!nv && nv.on && nv.state === "on" && !quizState.on && !examState.on && !motion.on && !masteryKeep);
+  return brainSaved ? !brainSaved.female : (!!nv && nv.on && nv.state === "on" && !quizState.on && !examState.on && !motion.on && !masteryKeep);
 }
 var skullParts = null;
 function skullList() {
@@ -6764,8 +6808,13 @@ function skullList() {
 function lobeSync() {
   let ready = lobeReady();
   $("#tLobes").hidden = !ready;
-  $("#tStudy").hidden = !brainKeep;
-  if (!brainKeep) $("#studyMenu").hidden = true;
+  let pelvis = !!brainSaved?.female;
+  $("#tStudy").hidden = !brainKeep || pelvis;
+  if ($("#tStudy").hidden) $("#studyMenu").hidden = true;
+  $("#tPelvis").hidden = !pelvis;
+  if (!pelvis) $("#pelvisMenu").hidden = true;
+  $("#tBrain").hidden = pelvis; // one mode at a time in the toolbar: four buttons at most on a phone
+  $("#tFemale").hidden = !!brainSaved && !pelvis;
   if (!ready) return void ($("#lobeMenu").hidden = true);
   let bones = layers.find((r) => r.key === "skeletal");
   $("#lobeSkull").hidden = !!brainKeep || !bones.on;
@@ -6814,7 +6863,7 @@ function leaveBrain() {
   cutClose();
   brainSaved = brainKeep = brainAll = studyTheme = null;
   toast("");
-  $("#tBrain").setAttribute("aria-pressed", false);
+  for (let id of ["#tBrain", "#tFemale"]) $(id).setAttribute("aria-pressed", false);
   for (let s of structures) {
     if (s.hidden !== b.hid.has(s)) s.hidden = !s.hidden;
   }
@@ -6922,7 +6971,7 @@ async function studyOpen(t) {
   studyTheme = t;
   deselect();
   if (!(await studyShow(new Set(t ? studyMembers(t) : brainFull))) || studyTheme !== t) return;
-  for (let b of document.querySelectorAll("#studyThemes button")) b.setAttribute("aria-pressed", (t ? t.id : "") === b.dataset.t);
+  for (let b of document.querySelectorAll("#studyThemes button, #pelvisThemes button")) b.setAttribute("aria-pressed", (t ? t.id : "") === b.dataset.t);
   if (!t) return frameBrain();
   frameBrain(new Vector3().fromArray(t.vue));
   studySheet(t);
@@ -6950,7 +6999,7 @@ function studyLink(st, txt) {
   return b;
 }
 function studySheet(t) {
-  let o = studyHead(t.fr, `${t.cours} · synthèse corrigée`, "Étude du système nerveux central");
+  let o = brainSaved?.female ? studyHead(t.fr, "Texte rédigé par IA, à vérifier dans un ouvrage d'anatomie", "Bassin féminin") : studyHead(t.fr, `${t.cours} · synthèse corrigée`, "Étude du système nerveux central");
   for (let p of t.txt) o.append(studyText(createEl("p"), p, 1));
   let q = createEl("div", "endBtns");
   for (let [m, fr] of [
@@ -7023,7 +7072,7 @@ function neuroSheet(o, i) {
 }
 // The structure in place among its neighbours, seen through (« Estomper » makes them solid). What contains it stays out of the way.
 async function studyNear(i) {
-  if (!brainSaved) await toggleBrain();
+  if (!brainSaved || brainSaved.female) await toggleBrain();
   let set = new Set([i]);
   for (let [k, sts] of neighbours(i)) for (let s of sts) if (k !== "D" && names[s.n][0] !== "White matter of telencephalon") set.add(s);
   if (!(await studyShow(set))) return;
@@ -7293,9 +7342,79 @@ function cutPick(x, y) {
   return i ? { st: cut.list[i - 1], p } : null;
 }
 function wireCut() {
+  wireFemale();
   $("#cutBar input").oninput = (e) => cutMove(e.target.value / 1e3);
   $("#cutX").onclick = cutClose;
   for (let b of document.querySelectorAll("#cutBar [data-a]")) b.onclick = () => cutOpen(+b.dataset.a);
+}
+
+// ---- Female pelvis (#tFemale), built like « Cerveau » and sharing its state (brainSaved.female, brainKeep, sections, theme sheets, quiz): the
+// body of the atlas is that of a man, so this pelvis stands alone, with its own bones, where his is. Its layer loads on opening. A
+// structure of it chosen from the search opens the mode; a structure of the other body leaves it. Themes and texts: data/femme-etude.json.
+var femaleStudy = null;
+const isFemale = (s) => layers[s.sys].key === "female";
+// Where each shape comes from (data/femme.json, sources, written by outils/femme/generer.py).
+const FEMALE_FROM = {
+  hra: "Forme reconstruite sur le corps d'une femme de 59 ans (Visible Human ; Human Reference Atlas, HuBMAP), allégée. Après la ménopause, l'utérus et les ovaires sont plus petits que chez une jeune adulte.",
+  atlas: "Forme prise au corps masculin de l'atlas et amenée sur les os de ce bassin : attaches et trajet sont justes, épaisseur et courbure approchées.",
+  schema: "Absente de la reconstruction d'origine : forme schématique, dessinée d'après les ouvrages entre les repères de ce bassin.",
+};
+async function toggleFemale() {
+  if (brainSaved) {
+    let other = !brainSaved.female;
+    leaveBrain();
+    if (!other) return false;
+  }
+  let layer = layers.find((l) => l.key === "female");
+  if (!layer) return void toast("Le bassin féminin n'a pas pu être lu. Rechargez la page.", 4000);
+  let st = (brainSaved = { ...soloState(), female: true });
+  brainFull = layer.structs;
+  brainKeep = new Set(brainFull);
+  brainAll = new Set(brainFull);
+  $("#tFemale").setAttribute("aria-pressed", true);
+  if (selected && !isFemale(selected)) deselect();
+  femaleMenu();
+  if (!(await soloShow(layer)) || brainSaved !== st) return false;
+  toast("Bassin féminin seul. Touchez de nouveau « Bassin » pour revenir.", 3500);
+  frameBrain();
+  return true;
+}
+function femaleMenu() {
+  femaleStudy ||= fetch("data/femme-etude.json")
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then(({ themes }) => {
+      for (let t of [...themes, null]) {
+        let b = createEl("button", "", t ? t.fr : "Tout le bassin");
+        b.dataset.t = t ? t.id : "";
+        b.onclick = () => {
+          $("#pelvisMenu").hidden = true;
+          studyOpen(t).catch(() => {});
+        };
+        $("#pelvisThemes").append(b);
+      }
+    })
+    .catch(() => (femaleStudy = null));
+}
+function wireFemale() {
+  let act = (fr, f) => {
+    let b = createEl("button", "", fr);
+    b.onclick = () => (($("#pelvisMenu").hidden = true), f());
+    return b;
+  };
+  for (let [a, fr] of [
+    [0, "Sagittale médiane"],
+    [2, "Frontale"],
+    [1, "Horizontale"],
+  ])
+    $("#pelvisCuts").append(act(fr, () => cutOpen(a)));
+  $("#pelvisQuiz").append(
+    act("Localiser", () => startQuiz("find", true)),
+    act("Nommer", () => startQuiz("name", true)),
+  );
+}
+function femaleSheet(o, i) {
+  let from = isFemale(i) && FEMALE_FROM[female.from[names[i.n][0]]];
+  if (from) o.append(createEl("p", "en", from));
 }
 
 // ---- Exploded view: in isolation, the « Écarter » slider pushes each shown structure away from the centre of the shown set, along
@@ -8759,6 +8878,7 @@ function reviewSave() {
 }
 // id: the subject, given by the exercises that ask about several structures at once.
 function reviewRecord(n, right, id = "") {
+  if (n >= female.names) return void ($("#quizSaid").textContent = right ? "Juste." : `Faux : ${displayName(n)}.`); // its mode is not in the review nor in the statistics
   // Several touches can answer one question: only the first one counts in the log.
   if (id || quizState.told !== quizState.cur) {
     if (!id) {
@@ -8797,7 +8917,7 @@ function reviewIndex() {
   if (!structures.length) return new Map();
   if (!reviewItems) {
     reviewItems = new Map();
-    let add = (n, sys) => reviewItems.has(names[n][0]) || reviewItems.set(names[n][0], { n, sys });
+    let add = (n, sys) => n >= female.names || reviewItems.has(names[n][0]) || reviewItems.set(names[n][0], { n, sys });
     for (let s of structures) REVIEW_OUT.test(layers[s.sys].key) || add(s.n, s.sys);
     for (let f of courseFiches)
       add(
@@ -9317,7 +9437,7 @@ function wireSubjects() {
   $("#coStudy").onclick = async () => {
     closeOverlays();
     leaveMotion();
-    if (!brainSaved) await toggleBrain();
+    if (!brainSaved || brainSaved.female) await toggleBrain();
     if (brainSaved) $("#tStudy").click();
   };
   $("#btnQuiz").addEventListener("click", subjectHome);
@@ -10114,6 +10234,7 @@ async function main() {
   atlasIndex = i;
   facts = t;
   await addedMerge();
+  await femaleMerge();
   names = i.names;
   initCourse(kc);
   i.systems.forEach((n, s) => {

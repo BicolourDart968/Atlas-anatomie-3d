@@ -8,7 +8,7 @@
 // GitHub Pages stamps every file of a deployment with the same Last-Modified, within seconds: sameDeploy() relies on it. Other servers
 // (the local ones) carry no such mark, there a file is trusted as it comes.
 const CORE = ["./", "app.js", "ui.js", "ajouts.js", "leitner.js", "suivi.js", "reponses.js", "moteur.js", "moteur.wasm", "calculs.js", "ouvriers.js", "visibles.js", "entre.js", "topo.js", "recherche.js", "horsligne.js", "data/versions.json", "data/index.json",
-  "data/attach.json", "data/facts.json", "data/cours.json", "data/recherche.json", "data/ajouts.json", "polices/ibm-plex-sans.woff2", "polices/ibm-plex-sans-italique.woff2"];
+  "data/attach.json", "data/facts.json", "data/cours.json", "data/recherche.json", "data/ajouts.json", "data/femme.json", "polices/ibm-plex-sans.woff2", "polices/ibm-plex-sans-italique.woff2"];
 const VERSIONS = "data/versions.json";
 const FIRST_ANSWER = 3000, WHOLE_CORE = 10000, ONE_FILE = 4000; // ms before the cached copy is used
 const SCOPE = self.registration.scope;
@@ -144,10 +144,10 @@ async function tidyUp() {
 }
 
 // Every file of a quality kept offline, as [path, bytes]. A layer without a light version uses the detailed one, as in app.js. The light
-// quality reads the rebuilt nerves and vessels (data/snc*.json) in data/modeles.
+// quality reads the rebuilt nerves and vessels (data/snc*.json) and the female pelvis (data/bassin.json) in data/modeles.
 function wanted(man, quality) {
   return [...Object.entries(man.files).map(([p, f]) => [p, f[0]]).filter(([p]) =>
-    p.startsWith("data/calculs/") ? p.startsWith("data/calculs/" + quality + "/") : quality === "fluide" ? !/^(models|lite|draco)\//.test(p) : !/^(lite|data\/modeles)\//.test(p)), ...Object.entries(man.data).filter(([p]) => quality !== "fluide" || !p.startsWith("data/snc"))];
+    p.startsWith("data/calculs/") ? p.startsWith("data/calculs/" + quality + "/") : quality === "fluide" ? !/^(models|lite|draco)\//.test(p) : !/^(lite|data\/modeles)\//.test(p)), ...Object.entries(man.data).filter(([p]) => quality !== "fluide" || !/^data\/(snc|bassin\.)/.test(p))];
 }
 
 // ---- Heavy files

@@ -7,7 +7,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const body = document.body, menu = $("#quizMenu"), layers = $("#layers"), results = $("#results"), quiz = $("#quiz"), exam = $("#exam"),
   motion = $("#motion"), mastery = $("#mastery"), topo = $("#topo");
-const pops = [$("#help"), $("#settings"), $("#viewMenu"), $("#progress"), $("#lobeMenu"), $("#studyMenu")];
+const pops = [$("#help"), $("#settings"), $("#viewMenu"), $("#progress"), $("#lobeMenu"), $("#studyMenu"), $("#pelvisMenu")];
 // From 1200 px the layers panel is docked beside the 3D view (see the stylesheet): app.js's hidden attribute on it is then ignored.
 const wide = matchMedia("(min-width: 1200px)");
 const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } };
@@ -41,9 +41,9 @@ function sync() {
 // is still open. Closed by hand, the entry is taken off a moment later: a mode that opens as another closes keeps it.
 const back = { held: !!history.state?.atlas, leaving: false, timer: 0 };
 const examTyped = () => !exam.hidden && $("#examRes").hidden && !!window.atlas?.examTyped();
-const brainOn = () => $("#tBrain").getAttribute("aria-pressed") === "true";
+const soloOn = () => ["#tBrain", "#tFemale"].map(s => $(s)).find(b => b.getAttribute("aria-pressed") === "true"); // « Cerveau » or « Bassin féminin »
 const overlayOpen = () => !results.hidden || !menu.hidden || !layers.hidden && !wide.matches;
-const isOpen = () => body.dataset.mode !== "explore" || pops.some(p => !p.hidden) || overlayOpen() || !$("#sheet").hidden || brainOn();
+const isOpen = () => body.dataset.mode !== "explore" || pops.some(p => !p.hidden) || overlayOpen() || !$("#sheet").hidden || !!soloOn();
 function backSync() {
   if (back.leaving) return;
   clearTimeout(back.timer);
@@ -56,7 +56,7 @@ function backClose() {
   else if (overlayOpen()) closeOverlays();
   else if (body.dataset.mode !== "explore") $("#modeQuit").click();
   else if (!$("#sheet").hidden) $("#sClose").click();
-  else if (brainOn()) $("#tBrain").click();
+  else soloOn()?.click();
 }
 function backButton() {
   addEventListener("popstate", () => {
@@ -72,7 +72,7 @@ function modes() {
   menu.dataset.tab = "quiz";
   const o = new MutationObserver(sync);
   for (const el of [quiz, exam, motion, mastery, topo, menu, layers, results, $("#sheet"), ...pops]) o.observe(el, { attributes: !0, attributeFilter: ["hidden", "data-tab"] });
-  o.observe($("#tBrain"), { attributes: !0, attributeFilter: ["aria-pressed"] });
+  for (const s of ["#tBrain", "#tFemale"]) o.observe($(s), { attributes: !0, attributeFilter: ["aria-pressed"] });
   // #btnQuiz toggles #quizMenu in app.js. Before that handler runs (capture, from the document): back to its first page, and when the
   // menu is open on the exam settings close it first, so that the toggle reopens it on that page instead of closing it.
   document.addEventListener("click", e => {
@@ -202,6 +202,7 @@ function keys() {
     else if (k === "c") mode !== "exam" && mode !== "quiz" && toggleLayers();
     else if (k === "d") mode === "explore" && $("#tDissect").click();
     else if (k === "e") mode === "explore" && $("#tBrain").click();
+    else if (k === "b") mode === "explore" && $("#tFemale").click();
   });
 }
 
