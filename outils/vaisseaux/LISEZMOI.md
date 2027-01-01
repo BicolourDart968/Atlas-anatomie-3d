@@ -36,6 +36,8 @@ python outils/vaisseaux/limite.py DOSSIER DOSSIER_FLUIDE
 # puis, sur un nouveau relevé, les passages repris à la main (passages.json : ophtalmique dans le canal optique, tibiale antérieure sous le rétinaculum, thoraciques internes devant les poumons)
 python outils/vaisseaux/passages.py DOSSIER DOSSIER_FLUIDE
 python outils/tubes/passages.py  # nerfs repris à la main
+# après tout le reste, sur un nouveau relevé (?calcul, détaillé puis fluide) : les jonctions, une seule fois par relevé
+python outils/vaisseaux/jonctions.py DOSSIER DOSSIER_FLUIDE
 node outils/precalcul.mjs && node outils/versions.mjs
 ```
 
@@ -79,3 +81,5 @@ node outils/precalcul.mjs && node outils/versions.mjs
 `retracer.py` (demande de Maxime, janvier 2027 : plus d'artère qui perce un os et en ressort, plus de moignon, calibres plus fins). Tout est en tête du fichier : `TRACES` (lignes redessinées ou tubes rentrés dans leur tronc), `AMINCIS`, `RENTREES` (artères du cerveau qui sortaient de la voûte), `SORTIES`, `ECARTES` (veine dégagée d'un muscle), `RACCORDS` (fémorale et poplitée, faciale et angulaire sur une seule ligne). Au-dessus du cou, le bout libre d'une artère fine est effilé.
 
 Restent dans l'os celles qui ont un canal : alvéolaire inférieure, infra-orbitaire, palatines, ethmoïdales, méningée moyenne, ophtalmique, carotide interne. Le troisième tube de « Superior medial genicular artery », qui partait de la fémorale et tournait devant le fémur, est rentré : c'était une artère descendante du genou mal nommée.
+
+`jonctions.py` (demande de Maxime, janvier 2027 : plus de marche ni de dent entre un tronc et ses branches). Un bout « attaché » dont le dernier anneau dépasse du vaisseau qui le continue est un ressaut (`--mesure --liste` les donne). Chaque bifurcation est redessinée : les branches partent de l'axe du tronc, leur rayon passe progressivement du sien au leur, les deux tubes partagent les mêmes sommets à la jonction, et le creux entre les branches est arrondi. En Fluide, les tubes se touchent anneau contre anneau, sans recouvrement ; les structures ajoutées, qui y ont leurs propres anneaux, sont reposées une par une (`reposer`). Ne sont pas touchés : les rameaux qui sortent du flanc d'un vaisseau, les bouts ouverts dans le cœur, les branches qui repartent en arrière et les virages de plus de 100° (`VIRAGE`). Une branche garde un peu du calibre de son tronc au départ : l'audit y signale donc des calibres trop forts, c'est voulu.
