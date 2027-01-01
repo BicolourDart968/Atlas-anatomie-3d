@@ -28,6 +28,9 @@ python outils/vaisseaux/aligner.py DOSSIER DOSSIER_FLUIDE --essai ESSAI && pytho
 # une seule fois : relancé sur son résultat, il adoucirait encore les axes
 python outils/vaisseaux/calibrer.py DOSSIER DOSSIER_FLUIDE --essai ESSAI
 python outils/tubes/plexus.py ESSAI && python outils/tubes/affiner.py ESSAI
+# puis, sur un nouveau relevé avec ?calcul (détaillé puis fluide) : les artères reprises une par une (retracer.py une seule fois par relevé), puis les nerfs, sur un autre relevé qui a ces artères
+python outils/vaisseaux/retracer.py DOSSIER DOSSIER_FLUIDE
+python outils/tubes/reprises.py NOUVEAU_DOSSIER
 # en tout dernier, jamais avant calibrer.py (ses rayons sont comptés depuis cette limite), sur un nouveau relevé : la limite axillaire / brachiale au bord inférieur du grand rond (y 1296) : même ligne, seuls les deux noms se partagent autrement
 python outils/vaisseaux/limite.py DOSSIER DOSSIER_FLUIDE
 # puis, sur un nouveau relevé, les passages repris à la main (passages.json : ophtalmique dans le canal optique, tibiale antérieure sous le rétinaculum, thoraciques internes devant les poumons)
@@ -70,3 +73,9 @@ node outils/precalcul.mjs && node outils/versions.mjs
 - Un vaisseau peut porter le nom d'un autre dans le modèle (la « veine intercostale supérieure droite » contient toutes les intercostales
   droites). Le signaler, ne pas le renommer.
 - Ne jamais desserrer un seuil. Un écart qui vient du modèle va dans `limites`, avec la raison.
+
+## Artères reprises une par une
+
+`retracer.py` (demande de Maxime, janvier 2027 : plus d'artère qui perce un os et en ressort, plus de moignon, calibres plus fins). Tout est en tête du fichier : `TRACES` (lignes redessinées ou tubes rentrés dans leur tronc), `AMINCIS`, `RENTREES` (artères du cerveau qui sortaient de la voûte), `SORTIES`, `ECARTES` (veine dégagée d'un muscle), `RACCORDS` (fémorale et poplitée, faciale et angulaire sur une seule ligne). Au-dessus du cou, le bout libre d'une artère fine est effilé.
+
+Restent dans l'os celles qui ont un canal : alvéolaire inférieure, infra-orbitaire, palatines, ethmoïdales, méningée moyenne, ophtalmique, carotide interne. Le troisième tube de « Superior medial genicular artery », qui partait de la fémorale et tournait devant le fémur, est rentré : c'était une artère descendante du genou mal nommée.

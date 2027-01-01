@@ -2,15 +2,16 @@
 "_": "Plexus lombaire et sacré, fesse, périnée, cuisse, saphène. A = anatomie classique (Gray, 42e éd. ; Rouvière). Les repères xyz sont les foramens intervertébraux (le modèle n'a pas de nerfs spinaux lombaires).",
 "Iliohypogastric nerve": {"fige": "tube redessiné sur son trajet dans calculs.js (P3_NERFS)",
   "origine": [{"par": {"xyz": [16, 1131, -38]}, "d": 3, "src": "A Gray (rameau de T12 à la racine L1)"}, {"par": {"xyz": [14, 1099, -28]}, "d": 3, "src": "S p.318 (L1)"}],
-  "fin": [{"a": "Internal abdominal oblique muscle", "d": 2}],
-  "traverse": ["Psoas major", "Transversus abdominis muscle"],
+  "fin": [{"a": "External abdominal oblique muscle", "d": 3, "src": "A Gray (rameau cutané antérieur, au-dessus de l'anneau inguinal superficiel)"}],
+  "traverse": ["Psoas major", "Transversus abdominis muscle", "Internal abdominal oblique muscle", "External abdominal oblique muscle"],
   "regles": [
-    {"t": "cote", "avec": "Psoas major", "k": "lat+post", "d": 12, "ou": {"soi": [0.16, 0.27]}, "src": "A Gray", "txt": "émerge au bord latéral du grand psoas, en haut"},
-    {"t": "sous", "avec": "Kidney", "k": "ant", "d": 60, "ou": {"soi": [0.22, 0.42]}, "src": "A Gray", "txt": "descend derrière le rein"},
-    {"t": "sur", "avec": "Quadratus lumborum muscle", "k": "ant", "d": 25, "ou": {"soi": [0.12, 0.32]}, "src": "A Gray", "txt": "croise la face antérieure du carré des lombes"},
-    {"t": "longe", "avec": "Transversus abdominis muscle", "d": 12, "ou": {"soi": [0.42, 0.62]}, "src": "A Gray", "txt": "gagne la face profonde du transverse et le perfore au-dessus de la crête iliaque"},
-    {"t": "entre", "avec": ["Transversus abdominis muscle", "Internal abdominal oblique muscle"], "d": 5, "ou": {"soi": [0.66, 1]}, "src": "R p.12", "txt": "chemine entre le transverse et l'oblique interne"},
-    {"t": "cote", "avec": "Hip bone", "k": "sup", "d": 20, "ou": {"soi": [0.85, 1]}, "src": "S p.318", "txt": "au-dessus de la crête iliaque"}
+    {"t": "cote", "avec": "Psoas major", "k": "lat+post", "d": 12, "ou": {"soi": [0.09, 0.15]}, "src": "A Gray", "txt": "émerge au bord latéral du grand psoas, en haut"},
+    {"t": "sous", "avec": "Kidney", "k": "ant", "d": 60, "ou": {"soi": [0.12, 0.21]}, "src": "A Gray", "txt": "descend derrière le rein"},
+    {"t": "sur", "avec": "Quadratus lumborum muscle", "k": "ant", "d": 25, "ou": {"soi": [0.07, 0.18]}, "src": "A Gray", "txt": "croise la face antérieure du carré des lombes"},
+    {"t": "longe", "avec": "Transversus abdominis muscle", "d": 12, "ou": {"soi": [0.23, 0.34]}, "src": "A Gray", "txt": "gagne la face profonde du transverse et le perfore au-dessus de la crête iliaque"},
+    {"t": "entre", "avec": ["Transversus abdominis muscle", "Internal abdominal oblique muscle"], "d": 5, "ou": {"soi": [0.37, 0.72]}, "src": "R p.12", "txt": "chemine entre le transverse et l'oblique interne"},
+    {"t": "cote", "avec": "Hip bone", "k": "sup", "d": 20, "ou": {"soi": [0.47, 0.55]}, "src": "S p.318", "txt": "au-dessus de la crête iliaque"},
+    {"t": "loin", "avec": "Ilio-inguinal nerve", "d": 3, "ou": {"soi": [0.16, 1]}, "src": "S p.318", "txt": "deux nerfs distincts : il ne se colle pas à l'ilio-inguinal"}
   ],
   "detache": ["Lateral femoral cutaneous nerve"]
 },
@@ -116,7 +117,7 @@
     {"t": "loin", "avec": "Vertebra L1", "d": 2, "toutes": true, "poids": 0.01, "src": "S p.320", "txt": "aucune de ses racines ne vient de L1"},
     {"t": "passe", "par": {"xyz": [73, 887, 52]}, "d": 22, "k": "post", "src": "R p.17", "txt": "passe sous (derrière) le ligament inguinal"},
     {"t": "passe", "par": {"xyz": [65.5, 888, 37.5]}, "d": 5, "poids": 8, "src": "R p.17 ; coupes du Visible Human", "txt": "en dehors de l'artère, contre le psoas, au niveau du ligament"},
-    {"t": "longe", "avec": "Femoral artery", "d": 9, "ou": [{"dela": {"xyz": [0, 888, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 842, 0]}, "vers": "sup"}], "src": "coupes du Visible Human (1 à 5 mm en réel)", "txt": "tout près de l'artère fémorale au pli de l'aine"},
+    {"t": "longe", "avec": "Femoral artery", "d": 9, "ou": [{"dela": {"xyz": [0, 888, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 866, 0]}, "vers": "sup"}], "src": "coupes du Visible Human (1 à 5 mm en réel)", "txt": "tout près de l'artère fémorale au pli de l'aine"},
     {"t": "longe", "avec": ["Psoas major", "Iliacus muscle"], "d": 3, "ou": [{"dela": {"xyz": [0, 888, 0]}, "vers": "inf"}, {"dela": {"xyz": [0, 862, 0]}, "vers": "sup"}], "src": "R p.17 ; coupes du Visible Human", "txt": "posé sur le psoas et l'iliaque sous le ligament inguinal"},
     {"t": "passe", "par": {"xyz": [78, 845, 42]}, "d": 5, "poids": 5, "src": "A Gray", "txt": "dans le triangle fémoral puis avec le rameau du vaste médial, en dehors du saphène"},
     {"t": "passe", "par": {"xyz": [80, 815, 41]}, "d": 5, "poids": 5, "src": "A Gray", "txt": "dans le triangle fémoral puis avec le rameau du vaste médial, en dehors du saphène"},
@@ -209,7 +210,7 @@
   ]
 },
 "Obturator nerve": {
-  "origine": [{"a": "Lateral femoral cutaneous nerve", "src": "S p.321 (racine L2 commune avec le nerf fémoral)"}, {"par": {"xyz": [17, 1036, -18]}, "d": 4, "src": "S p.321 (racine L3)"}],
+  "origine": [{"a": "Femoral nerve", "src": "S p.321 (racine L2 commune avec le nerf fémoral)"}, {"par": {"xyz": [17, 1036, -18]}, "d": 4, "src": "S p.321 (racine L3)"}],
   "traverse": ["Psoas major"],
   "regles": [
     {"t": "longe", "avec": "Psoas major", "d": 8, "ou": {"soi": [0.03, 0.5]}, "src": "R p.18", "txt": "se forme dans le grand psoas et le quitte par son bord médial"},

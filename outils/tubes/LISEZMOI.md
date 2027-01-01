@@ -8,6 +8,7 @@
 2. `python outils/tubes/generer.py <dossier>` écrit `data/tubes.json` (environ une minute, trois processus).
 3. `python outils/tubes/plexus.py <dossier>` repose le plexus brachial (ci-dessous). Sans cette étape, l'ancien « M » revient.
 4. `python outils/tubes/affiner.py <dossier>`, en tout dernier et une seule fois : calibres et raccords (ci-dessous).
+5. `python outils/tubes/reprises.py <dossier>` : nerfs redessinés un par un (ci-dessous). Ses lignes sont absolues, on peut le relancer.
 5. `node outils/precalcul.mjs` refait `data/calculs` et `data/versions.json`.
 
 ## Ce que fait generer.py
@@ -85,3 +86,14 @@ Le nerf cutané médial du bras garde son tracé et son calibre ; seuls ses 5 pr
 - `node outils/tubes/clics.mjs` : chaque nerf répond au clic.
 - `node outils/tubes/voir.mjs <nom> "x,y,z" <champ mm> <az:el> [couches]` : image avec les couches entières, **rien de masqué**. Regarder aussi **avec les muscles** (`skeletal,muscular,nervous`) : un nerf qui flotte ou qui perce un muscle ne se voit pas sans eux. `CACHE="motif"` et `NERF="nom"` masquent des plans ou sélectionnent un nerf. Une capture qui isole une structure ne montre ni les doublons ni les raccords.
 - `node outils/hors-os/extraire.mjs <dossier> "?calcul" detaille` puis `python outils/nerfs/audit.py <dossier> --deja` : règles de trajet. Les tubes ayant moins d’anneaux que les anciens maillages, l’audit y prend moins de points : un pourcentage qui baisse un peu se vérifie à l’écart en mm.
+
+## Nerfs repris un par un
+
+`reprises.py` (demande de Maxime, janvier 2027) passe après `affiner.py` et `outils/vaisseaux/retracer.py`, sur un relevé qui a déjà ces artères, et ne touche que ses nerfs. Un tracé = des points à gauche, leur miroir à droite, puis chaque côté est poussé hors de ses os, vaisseaux et muscles ; `libre` dit ce qu'il peut traverser, `entre` les deux muscles entre lesquels il chemine.
+
+- obturateur : les racines L2, L3 et L4 passent devant celles du fémoral et font un seul tronc au bord médial du grand psoas (il y avait deux brins emmêlés) ;
+- iliohypogastrique et ilio-inguinal : même racine L1, puis l'un au-dessus de l'autre ; le premier s'arrêtait sur le second, il va maintenant jusqu'au-dessus de l'anneau inguinal superficiel ;
+- fémoral : le tronc finit sous le ligament inguinal, en éventail (`EVENTAIL` : sartorius, droit fémoral, trois vastes, pectiné), avec le saphène et les rameaux cutanés (`CONTINUES`). Source : fiche du nerf et `data/facts.json` ;
+- suprascapulaire : un tronc d'un seul tenant par les deux incisures, rameaux fins dans chaque fosse ;
+- petit occipital : le crochet sous le nerf accessoire, plus large ;
+- rameaux mentonniers, infra-orbitaires et supra-orbitaires : fins dès leur sortie du foramen ; rameaux dentaires de l'alvéolaire inférieur : fins et dans l'os (`dents`), ils perçaient la mandibule devant.
