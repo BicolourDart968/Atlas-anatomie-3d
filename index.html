@@ -22,10 +22,29 @@ window.atlasQuality = (function () {
   } catch (e) {}
   return matchMedia("(pointer: coarse)").matches || Math.min(innerWidth, innerHeight) < 700 || (navigator.deviceMemory && navigator.deviceMemory <= 4) ? "fluide" : "detaille";
 })();
-["app.js", "vendor/three.bundle.js", "leitner.js", "suivi.js", "ajouts.js", "moteur.js", "calculs.js", "ouvriers.js"].forEach(function (f) { early("modulepreload", f); });
-["moteur.wasm", "data/index.json", "data/ajouts.json", "data/facts.json", "data/cours.json", "data/attach.json"].forEach(function (f) { early("preload", f); });
+["app.js", "vendor/three.bundle.js", "leitner.js", "suivi.js", "reponses.js", "ajouts.js", "moteur.js", "calculs.js", "ouvriers.js"].forEach(function (f) { early("modulepreload", f); });
+["moteur.wasm", "data/index.json", "data/ajouts.json", "data/femme.json", "data/facts.json", "data/cours.json", "data/attach.json"].forEach(function (f) { early("preload", f); });
 if (window.atlasQuality === "detaille" || /[?&]draco(&|$)/.test(location.search)) early("preload", "draco/draco_decoder.js");
 early("preload", /[?&]draco(&|$)/.test(location.search) && window.atlasQuality === "fluide" ? "lite/skeletal.json" : window.atlasQuality === "fluide" ? "data/modeles/skeletal.bin" : "models/skeletal.json", "low");
+/* ---- What stops the atlas is said, and stays on screen with a button: a file that does not arrive (this handler also sees the ones app.js
+   imports), data missing, 3D view lost. later: the message can be put away. */
+window.atlasFatal = function (text, reload, later) {
+  if (document.readyState === "loading") return document.addEventListener("DOMContentLoaded", function () { window.atlasFatal(text, reload, later); });
+  var box = document.getElementById("fatal"), panel = document.createElement("div"), p = document.createElement("p");
+  function button(label, act, main) {
+    var b = document.createElement("button");
+    b.className = main ? "btn primary" : "btn"; b.textContent = label; b.onclick = act;
+    panel.appendChild(b);
+  }
+  p.textContent = text; panel.appendChild(p);
+  button("Recharger", reload || function () { location.reload(); }, true);
+  if (later) button("Plus tard", function () { box.hidden = true; });
+  box.textContent = ""; box.appendChild(panel); box.hidden = false;
+};
+addEventListener("error", function (e) {
+  var src = e.target && e.target.tagName === "SCRIPT" && e.target.src || "";
+  if (/\/(app|ui)\.js/.test(src)) window.atlasFatal("L'atlas n'a pas pu démarrer : un fichier n'est pas arrivé. Vérifiez la connexion, puis rechargez la page.");
+}, true);
 function early(rel, href, priority) {
   var l = document.createElement("link");
   l.rel = rel;
@@ -168,6 +187,7 @@ kbd { font: 500 11px/1 var(--body); padding: 3px 5px; border: 1px solid var(--li
 #sysFilter.browse { position: static; flex-wrap: wrap; gap: 8px; padding: 4px 14px 14px; border: 0; }
 #sysFilter.browse .chip { min-height: 36px; border-color: transparent; }
 #results h3 { font: 600 12.5px/1.2 var(--body); color: var(--text-2); padding: 14px 14px 6px; }
+#results summary { padding: 14px; color: var(--text-2); font: 600 12.5px/1.2 var(--body); cursor: pointer; }
 .res { display: flex; gap: 10px; align-items: baseline; width: 100%; min-height: 44px; text-align: left; background: none;
   border: 0; padding: 8px 14px; }
 .res small { color: var(--text-2); display: block; font-style: italic; }
@@ -207,6 +227,7 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 .pin.cur { --pin: var(--accent); color: #fff; width: 41px; height: 48px; z-index: 1; }
 .pin.cur path { stroke: #fff; }
 .pin.cur span { top: 6px; font-size: 15px; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #mark { position: absolute; left: 0; top: 0; will-change: transform; z-index: 3; transform: translate(10px, -50%);
   background: var(--accent); color: #fff; padding: 2px 8px; border-radius: var(--r1); font-size: 13px; pointer-events: none;
   white-space: nowrap; }
@@ -219,6 +240,8 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 #newVersion[hidden] { display: none; }
 #fatal { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; z-index: 100;
   background: var(--bg); font-size: 16px; }
+#fatal > div { max-width: 440px; }
+#fatal .btn { margin: 14px 5px 0; }
 
 /* Barre d'outils de la vue : icône et nom. #tools (dissection, cerveau) est masqué par app.js pendant quiz et examen ; recentrer et
    les vues restent. À droite sous le pouce sur téléphone, en rang en haut à gauche sur grand écran (la droite reçoit la fiche). */
@@ -250,12 +273,12 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 #lobeGrid button[aria-pressed="true"] { background: var(--soft); border-color: var(--text-2); }
 #lobeGrid button[aria-pressed="false"] { color: var(--text-3); text-decoration: line-through; }
 /* Étude du système nerveux central : thèmes sur deux colonnes, coupes du cours, barre du plan de coupe. */
-#studyMenu { top: auto; left: 8px; right: 8px; bottom: 8px; z-index: 6; max-height: calc(100% - 16px); overflow: auto; }
-#studyThemes, #studyCuts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-#studyCuts { grid-template-columns: repeat(3, 1fr); }
-#studyMenu button { border: 1px solid var(--line-2); font-size: 13.5px; line-height: 1.2; padding: 4px 10px; }
-#studyCuts button { justify-content: center; padding: 4px; font-weight: 600; }
-#studyThemes button[aria-pressed="true"] { background: var(--soft); border-color: var(--text-2); }
+#studyMenu, #pelvisMenu { top: auto; left: 8px; right: 8px; bottom: 8px; z-index: 6; max-height: calc(100% - 16px); overflow: auto; }
+#studyThemes, #studyCuts, #pelvisThemes, #pelvisCuts, #pelvisQuiz { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+#studyCuts, #pelvisCuts { grid-template-columns: repeat(3, 1fr); }
+#studyMenu button, #pelvisMenu button { border: 1px solid var(--line-2); font-size: 13.5px; line-height: 1.2; padding: 4px 10px; }
+#studyCuts button, #pelvisCuts button, #pelvisQuiz button { justify-content: center; padding: 4px; font-weight: 600; }
+#studyThemes button[aria-pressed="true"], #pelvisThemes button[aria-pressed="true"] { background: var(--soft); border-color: var(--text-2); }
 #cutBar { display: flex; align-items: center; gap: 4px;
   min-height: var(--ctl); padding: 3px 4px; background: var(--surface); border-color: var(--line-2); }
 #cutBar button { min-height: calc(var(--ctl) - 8px); padding: 0 8px; background: none; border: 0; border-radius: 8px; font-size: 12.5px; font-weight: 600; }
@@ -336,12 +359,12 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 .opt b { display: block; font-weight: 600; }
 .opt small { display: block; color: var(--text-2); font-size: 13px; line-height: 1.35; }
 /* La révision du jour passe avant tout le reste quand il y en a une ; sinon elle s'efface. */
-#qReview, #qMastery, #coReview, #coFree, #btnHelp { width: calc(100% - 32px); margin: 0 16px; border-radius: var(--r2); background: var(--raised); }
+#qReview, #qMastery, #qExam, #coReview, #coFree, #btnHelp { width: calc(100% - 32px); margin: 0 16px; border-radius: var(--r2); background: var(--raised); }
 :is(#qReview, #coReview):not(:disabled) { background: var(--solid); color: var(--on-solid); }
 :is(#qReview, #coReview):not(:disabled) :is(small, .ic) { color: #4c565f; }
 :is(#qReview, #coReview):disabled { background: none; border: 1px solid var(--line); }
 :is(#qReview, #coReview):disabled b { color: var(--text-2); }
-#qMastery { margin: 8px 16px 0; }
+#qMastery, #qExam { margin: 8px 16px 0; }
 #coFree { margin-bottom: 16px; }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 16px; }
 .tiles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -410,7 +433,7 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 #sheetBody dd { margin: 0; }
 #sheetBody .crumbs { color: var(--text-2); font-size: 12.5px; line-height: 1.4; margin-bottom: 10px; }
 /* Fil d'Ariane cliquable : chaque niveau sélectionne son groupe. Liste des structures d'un groupe, filtrable. */
-#sheetBody .crumbs button { background: none; border: 0; padding: 2px 0; color: inherit; font: inherit; text-align: left;
+#sheetBody .crumbs button { background: none; border: 0; padding: 4px 0; color: inherit; font: inherit; text-align: left;
   text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 #sheetBody .crumbs button:active { color: var(--text); }
 #sheetBody .gcount { color: var(--text-2); font-size: 13.5px; }
@@ -429,6 +452,11 @@ button.link { min-height: 30px; }
   text-decoration-color: var(--accent); text-underline-offset: 3px; cursor: pointer; }
 #sheetBody dl.rap { grid-template-columns: minmax(84px, auto) 1fr; line-height: 1.45; }
 #sheetBody .en { color: var(--text-3); font-size: 12px; margin-top: 8px; }
+/* Repère choisi : son nom, son latin et sa fiche, au-dessus de la fiche de sa structure. */
+.lmcard { padding: 10px 12px; border-radius: var(--r2); background: var(--raised); }
+#sheetBody .lmcard h4 { margin: 0; }
+#sheetBody .lmcard .la { margin: 0; color: var(--text-2); font-size: 14px; font-style: italic; }
+#sheetBody .lmcard > p:not(.la) { margin: 6px 0 0; }
 /* Coupes frontales : ce qui se voit ou non, et le tableau des trois coupes. */
 .vislist { list-style: none; margin: 0; padding: 0; }
 .vislist li { display: flex; gap: 9px; padding: 6px 0; border-bottom: 1px solid var(--line); }
@@ -470,6 +498,9 @@ button.link { min-height: 30px; }
 #quizChoices dt { color: var(--text-2); }
 #quizChoices dd { margin: 0; }
 #quizChoices .btn.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 25%, var(--surface)); }
+/* Une coche et une croix : la couleur ne suffit pas à tout le monde. Le second texte est lu par les lecteurs d'écran. */
+:is(#quizChoices, .mvchoices) .btn.ok::before { content: "✓\00a0\00a0"; content: "✓\00a0\00a0" / "Bonne réponse : "; font-weight: 700; }
+:is(#quizChoices, .mvchoices) .btn.bad::before { content: "✗\00a0\00a0"; content: "✗\00a0\00a0" / "Mauvaise réponse : "; font-weight: 700; }
 #quizChoices .btn.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 25%, var(--surface)); }
 #quizBtns, #examBtns, .endBtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 #quizBtns .btn, #examBtns .btn, .endBtns .btn { font-size: 13.5px; }
@@ -495,9 +526,9 @@ button.link { min-height: 30px; }
 #examRes .what { text-align: left; background: none; border: 0; padding: 0; }
 #examRes .what small { display: block; color: var(--text-2); font-size: 12.5px; }
 #examRes .yours { display: block; font-size: 13px; margin-top: 2px; }
-#examRes .verdict { border: 1px solid var(--bad); color: var(--bad); background: none; border-radius: 8px; min-height: 32px;
+#examRes .verdict { border: 1px solid var(--bad); color: #ff919c; background: none; border-radius: 8px; min-height: 32px;
   padding: 4px 10px; font-size: 13px; }
-#examRes .row.ok .verdict { border-color: var(--ok); color: var(--ok); }
+#examRes .row.ok .verdict { border-color: var(--ok); color: #6fd09c; }
 #examRes .en { color: var(--text-3); font-size: 12px; margin: 10px 0 0; }
 #examRes .station { row-gap: 8px; }
 #examRes .station > :is(.ask, .marks) { grid-column: 2 / -1; }
@@ -523,6 +554,8 @@ button.link { min-height: 30px; }
    durée du mouvement avec le curseur courant). */
 #motion { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--surface); max-height: 52%; overflow: auto;
   overscroll-behavior: contain; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; padding: 8px 12px 10px; box-shadow: var(--shadow); }
+#mvSeek, #cutBar input { height: 28px; }
+#quizChoices > .primary { justify-content: center; text-align: center; }
 #mvTop { display: flex; align-items: center; gap: 8px; }
 #mvPick { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; min-height: 44px;
   padding: 5px 14px 5px 12px; text-align: left; color: var(--text); background: var(--raised); border: 1px solid var(--line); border-radius: var(--r2); }
@@ -616,6 +649,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 .exrow b { flex: none; font-variant-numeric: tabular-nums; }
 .pbar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
 .pbar span { min-width: 4px; flex: 0 1 0; }
+.pbar .lv0 { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line-2); } /* jamais vu : le fond de la barre, pas un progrès */
 #mastery { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--surface); max-height: 52%; overflow: auto;
   border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; padding: 10px 16px 12px; box-shadow: var(--shadow); }
 #maTop { display: flex; align-items: center; gap: 8px; }
@@ -639,6 +673,7 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 #quiz.cas #quizBtns { position: sticky; bottom: -14px; background: var(--surface); margin: 2px 0 -14px; padding: 5px 0 9px; }
 /* QCM d'annales : une proposition par ligne, deux boutons ; à la correction, un filet vert ou rouge. */
 #quiz.cas .qcmp { padding: 6px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 899px) and (orientation: portrait) { #quiz.cas.qcm { max-height: 88%; } } /* rien à voir en 3D : la place va aux questions */
 #quiz.cas .qcmp.ok, #quiz.cas .qcmp.bad { padding-left: 9px; border-left: 3px solid var(--ok); margin-bottom: 5px; }
 #quiz.cas .qcmp.bad { border-left-color: var(--bad); }
 .qcmvf { display: flex; gap: 6px; margin-top: 4px; }
@@ -720,13 +755,18 @@ body.topo3d #topo { top: 36%; }
   body.topo3d.topoSplit #view { width: calc((100% - 372px) / 3); }
   body.topo3d.topoSplit #topo { left: calc((100% - 372px) / 3); }
 }
-/* Téléphone couché : la scène est basse, les feuilles peuvent en prendre une plus grande part (cf recentre le modèle au-dessus). */
-@media (max-width: 899px) and (max-height: 480px) {
-  #sheet { max-height: 64%; }
-  #quiz, #exam, #motion { max-height: 82%; }
+/* Téléphone couché : la scène est basse, les feuilles se rangent à droite et le modèle reste entier à gauche (SIDE_PANEL et
+   updateViewOffset dans app.js le recentrent, même condition). */
+@media (max-width: 899px) and (max-height: 480px) and (orientation: landscape) {
+  #sheet, #quiz, #quiz.cas, #exam, #motion, #mastery { left: auto; right: 0; top: 0; bottom: 0; width: min(46%, 372px); max-height: none;
+    border-top: 0; border-left: 1px solid var(--line); border-radius: 0; }
+  #sheet.mini { top: auto; border-top: 1px solid var(--line); border-radius: 16px 0 0 0; }
+  #toolbar { right: auto; left: 8px; }
+  #toolbar .menu { right: auto; left: 0; top: calc(100% + 8px); }
+  #ctx { top: 68px; }
   #toolbar, .tgroup { flex-direction: row; }
   #tools { border: 0; border-left: 1px solid var(--line); margin: 0 0 0 3px; padding: 0 0 0 3px; }
-  #ctx { max-width: calc(100% - 400px); }
+  #ctx { max-width: calc(54% - 16px); }
 }
 
 /* Mode Mouvement sur téléphone : même sortie en haut que les autres activités ; la navigation reste. */
@@ -768,7 +808,7 @@ body.topo3d #topo { top: 36%; }
   #lobeMenu { top: 76px; left: 12px; right: auto; bottom: auto; width: 230px; }
   #lobeGrid { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: 1fr 52px 52px; padding: 0 2px 2px 10px; }
   #lobeGrid span { font-size: inherit; text-align: left; }
-  #studyMenu { top: 76px; left: 12px; right: auto; bottom: auto; width: 380px; max-height: calc(100% - 88px); }
+  #studyMenu, #pelvisMenu { top: 76px; left: 12px; right: auto; bottom: auto; width: 380px; max-height: calc(100% - 88px); }
   #ctx { top: 76px; left: 12px; max-width: 420px; }
   #cutBar input { width: 220px; }
   #toast { top: auto; bottom: 16px; }
@@ -833,6 +873,7 @@ body.topo3d #topo { top: 36%; }
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-scalpel" viewBox="0 0 24 24"><path d="m3 21 8-8"/><path d="m11 13 9-10c.8 4.5-.8 8.7-5 12l-4-2Z"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-pelvis" viewBox="0 0 24 24"><path d="M8.6 8.2h6.8l-1.9 6.2v5.4h-3v-5.4L8.6 8.2Z"/><path d="M8.8 8.6C6.6 5.6 3.4 6 3.2 9.4M15.2 8.6c2.2-3 5.4-2.6 5.6.8"/><ellipse cx="4" cy="12" rx="1.5" ry="2.1"/><ellipse cx="20" cy="12" rx="1.5" ry="2.1"/></symbol>
   <symbol id="i-brain" viewBox="0 0 24 24"><path d="M3.6 11.2c-.6-2 .4-3.9 2.1-4.5.4-1.7 2-2.8 3.8-2.4 1-1.2 2.7-1.5 4.1-.8 1.4-.5 3 0 3.8 1.2 1.7.1 3 1.4 3.1 3.1 1 .8 1.4 2.1 1 3.3-.5 1.7-2 2.9-3.8 2.9H7.1c-1.7 0-3-1.1-3.5-2.8Z"/><path d="M7.5 11.6c1.6 0 3.1-.8 4.1-2.1"/><path d="M14.6 14a2.9 2.9 0 0 0 5.6-.3M11 14l.7 6.4"/></symbol>
   <symbol id="i-frame" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="2.5"/></symbol>
   <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9l8 4.5 8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
@@ -901,6 +942,8 @@ body.topo3d #topo { top: 36%; }
     <div id="tools" class="tgroup">
       <button class="tool" id="tDissect" aria-pressed="false" title="Dissection : chaque structure touchée est retirée (D)"><svg class="ic"><use href="#i-scalpel"/></svg><span>Dissection</span></button>
       <button class="tool" id="tBrain" aria-pressed="false" title="Cerveau : n'afficher que l'encéphale, sans crâne ni méninges. Touchez de nouveau pour revenir (E)"><svg class="ic"><use href="#i-brain"/></svg><span>Cerveau</span></button>
+      <button class="tool" id="tFemale" aria-pressed="false" title="Bassin féminin : os, utérus, ovaires, vagin, vulve, ligaments et plancher pelvien d'un bassin de femme, seuls. Touchez de nouveau pour revenir (B)"><svg class="ic"><use href="#i-pelvis"/></svg><span>Bassin&nbsp;♀</span></button>
+      <button class="tool" id="tPelvis" hidden data-pop="pelvisMenu" aria-expanded="false" aria-controls="pelvisMenu" title="Étudier le bassin féminin : thèmes, coupes et quiz"><svg class="ic"><use href="#i-cards"/></svg><span>Étudier</span></button>
       <button class="tool" id="tLobes" hidden data-pop="lobeMenu" aria-expanded="false" aria-controls="lobeMenu" title="Lobes : retirer un hémisphère entier ou un lobe d'un coup, pour voir le limen cérébri"><svg class="ic"><use href="#i-eye-off"/></svg><span>Lobes</span></button>
       <button class="tool" id="tStudy" hidden data-pop="studyMenu" aria-expanded="false" aria-controls="studyMenu" title="Étudier le système nerveux central : thèmes du cours, coupes et rapports de chaque structure"><svg class="ic"><use href="#i-cards"/></svg><span>Étudier</span></button>
     </div>
@@ -924,6 +967,14 @@ body.topo3d #topo { top: 36%; }
     <div id="studyThemes"></div>
     <h3>Coupes</h3>
     <div id="studyCuts"></div>
+  </div>
+  <div id="pelvisMenu" class="menu" hidden role="group" aria-label="Étude du bassin féminin">
+    <h3>Thèmes</h3>
+    <div id="pelvisThemes"></div>
+    <h3>Coupes</h3>
+    <div id="pelvisCuts"></div>
+    <h3>Quiz</h3>
+    <div id="pelvisQuiz"></div>
   </div>
   <!-- Ce qui dépend de l'état de la vue : rien tant que tout est affiché. -->
   <div id="ctx">
@@ -960,7 +1011,8 @@ body.topo3d #topo { top: 36%; }
   <div id="quiz" hidden>
     <div id="quizTop"><span id="quizMode"></span><span id="quizScore"></span></div>
     <div id="quizClock" class="clock" hidden aria-hidden="true"><i></i></div>
-    <p id="quizPrompt"></p>
+    <p id="quizPrompt" aria-live="polite"></p>
+    <span id="quizSaid" class="unseen" role="status"></span>
     <div id="quizChoices"></div>
     <div id="quizBtns">
       <button class="btn" id="qReveal">Montrer la réponse</button>
@@ -1028,6 +1080,7 @@ body.topo3d #topo { top: 36%; }
     <div class="phead"><h2>Réviser</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
     <button class="opt" id="qReview" disabled><svg class="ic"><use href="#i-review"/></svg><span><b>À revoir aujourd'hui</b><small>Les structures dont la révision est due.</small></span></button>
     <button class="opt" id="qMastery" data-pop="progress" aria-expanded="false" aria-controls="progress"><svg class="ic"><use href="#i-bars"/></svg><span><b>Ma progression</b><small>Jours de travail, réussite et maîtrise par matière.</small></span></button>
+    <button class="opt" id="qExam"><svg class="ic"><use href="#i-exam"/></svg><span><b>Examen de TP</b><small>Des épingles à nommer, région par région.</small></span></button>
     <div id="courseList"></div>
     <h3>Sans cours</h3>
     <button class="opt" id="coFree" data-cours="libre"><svg class="ic"><use href="#i-layers"/></svg><span><b>Quiz libre</b><small>Sur les couches affichées à l'écran.</small></span></button>
@@ -1140,10 +1193,12 @@ body.topo3d #topo { top: 36%; }
     <dt>Toucher</dt><dd>Sélectionner une structure ; dans le vide, fermer la fiche</dd>
   </dl>
   <h3>Explorer</h3>
+  <p><b>Rechercher</b> : noms actuels ou anciens (rotule, péroné), abréviations (LCA, n. médian), régions (canal carpien, artères de la jambe). Le modèle est un corps masculin ; les organes génitaux féminins sont dans « Bassin ♀ », la glande mammaire n'y est pas.</p>
   <p><b>Fiche</b> : touchez une structure, puis glissez la fiche vers le haut pour la lire, vers le bas pour la fermer. De là, masquez la structure, isolez-la ou estompez le reste.</p>
   <p><b>Couches</b> : touchez une couche pour l'afficher ; le demi-disque la rend transparente. « Fluide » allège les modèles (conseillé sur téléphone), « Détaillée » les montre en entier : en passant de l'une à l'autre, vos couches se rouvrent seules. Sur téléphone, évitez de les afficher toutes à la fois.</p>
   <p><b>Dissection</b> : chaque structure touchée est retirée, pour descendre plan par plan. « Annuler » la remet.</p>
   <p><b>Cerveau</b> : ne garde que l'encéphale, à faire tourner et disséquer. Un nouvel appui rend la vue d'avant.</p>
+  <p><b>Bassin ♀</b> : un bassin de femme, avec ses os, à la place du corps. « Étudier » y ouvre des thèmes, des coupes et un quiz. Chaque fiche dit si la forme est reconstruite sur un corps ou schématique.</p>
   <h3>Réviser</h3>
   <p>Quiz sur les couches affichées ou un chapitre du cours, révision du jour, cas cliniques, QCM du système nerveux central, examen de TP et progression. « Quitter », en haut à gauche, ramène au modèle.</p>
   <h3>Mouvement</h3>
@@ -1169,15 +1224,17 @@ body.topo3d #topo { top: 36%; }
   <h3>Crédits et licences</h3>
   <p><b>Projet personnel et gratuit.</b> Il n'est ni produit, ni validé, ni soutenu par l'UCLouvain ou ses enseignants. Les codes de cours servent seulement à se repérer.</p>
   <p><b>Modèles 3D.</b> « BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International » (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> ; version d'origine : <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" target="_blank" rel="noopener">CC BY-SA 2.1 Japon</a>), modifiés par <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>), avec ses noms français (traduction : Gauthier Kervyn), dans l'export web de <a href="https://github.com/jaydenpcastro-ship-it/z-anatomy-atlas" target="_blank" rel="noopener">z-anatomy-atlas</a>. Modèles de référence cités par Z-Anatomy : « Brainder » et « White matter », Anderson Winkler (CC BY-SA 3.0) ; « Cranial Nerves and Foramina », University of Dundee, CAHID (CC BY 4.0) ; « Anatomy of the Inner Ear », University of Dundee School of Medicine (CC BY-NC-SA 4.0) ; « Kidney », Lissie Cowley (CC BY-NC 4.0) ; « Kidney », cgmac (CC BY). Modifications ici : maillages allégés, trajets et muscles corrigés, 59 structures ajoutées.</p>
+  <p><b>Bassin féminin.</b> Human Reference Atlas 3D Reference Object Library (HuBMAP Consortium, <a href="https://humanatlas.io/" target="_blank" rel="noopener">humanatlas.io</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> : bassin v1.3, utérus v1.2, trompes v1.2, ovaires v1.3, vessie v1.2, uretères v1.2, vaisseaux v1.3, d'après le Visible Human Project (National Library of Medicine, corps d'une femme de 59 ans), et gros intestin v1.3 ; formes allégées, recalées et complétées. Muscles, ligaments, vaisseaux et nerfs manquants : ceux du modèle 3D ci-dessus, amenés sur ces os. Vulve, vagin et ligaments de l'utérus : dessinés pour l'atlas, schématiques.</p>
   <p><b>Cerveau</b> (formes recalées et lissées). © 2019 Allen Institute for Brain Science, Allen Human Reference Atlas – 3D, 2020 (Ding et coll., RRID:SCR_017764, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) ; Neudorfer et coll., 2020 (doi 10.5281/zenodo.3942115, CC BY 4.0) ; CIT168, Pauli et coll., 2018 (doi 10.1038/sdata.2018.63, CC BY 4.0) ; HCP1065, Yeh, 2022 (doi 10.1038/s41467-022-32595-4, CC BY-SA 4.0) ; Edlow et coll., 2019 (OpenNeuro ds002179, CC0). Pour HCP1065, Neudorfer et CIT168 : <span lang="en">Data were provided in part by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University.</span></p>
   <p><b>Textes.</b> Descriptions : Wikipédia en anglais, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Fiches en français : rédigées par IA, d'après ces articles (adaptation) et le cours, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> ; à vérifier en cas de doute. Origines, terminaisons, innervations et relations : z-anatomy-atlas, traduites et corrigées.</p>
   <p><b>Logiciels.</b> three.js, © 2010-2024 three.js authors, et three-mesh-bvh, © 2018 Garrett Johnson (MIT) ; Draco, Google (Apache 2.0) ; IBM Plex Sans, © 2017 IBM Corp. (OFL 1.1). Textes complets dans le dossier <a href="https://github.com/BicolourDart968/Atlas-anatomie-3d/tree/main/LICENCES" target="_blank" rel="noopener">LICENCES</a>.</p>
   <p><b>Ce que la licence couvre.</b> CC BY-SA 4.0 vaut pour les modèles 3D, les descriptions et les fiches en français. Elle ne couvre pas l'oreille interne et les reins (licence en cours de vérification), les textes venus de z-anatomy-atlas, ni les questions, QCM et cas cliniques.</p>
   <p><b>Vos données.</b> Votre progression reste sur votre appareil ; vous pouvez l'effacer dans « Ma progression ». Le site est hébergé par GitHub, qui reçoit l'adresse IP des visiteurs.</p>
+  <p><b>Une erreur ?</b> <a href="https://github.com/BicolourDart968/Atlas-anatomie-3d/issues/new" target="_blank" rel="noopener">Signaler une erreur</a> : dites la structure et ce qui est faux, si possible avec une source (compte GitHub nécessaire).</p>
   <p>Outil de révision, pas un avis médical.</p>
 </section>
 
-<div id="fatal" hidden></div>
+<div id="fatal" role="alert" hidden></div>
 
 <script type="module" src="app.js"></script>
 <script type="module" src="ui.js"></script>

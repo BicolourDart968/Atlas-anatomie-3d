@@ -41,6 +41,12 @@ const ANSWERS = [
   ["Pectoralis minor muscle.l", "petit pectoral", "juste"],
   ["Pectoralis minor muscle.l", "grand pectoral", "Presque"],
   ["Sartorius muscle.l", "sartorius", "juste"],
+  ["Vastus lateralis muscle.l", "nerf vaste latéral", "faux"],
+  ["Superficial epigastric artery.l", "veine épigastrique superficielle", "faux"],
+  ["Medial brachial cutaneous nerve.l", "nerf cutané médial", "Incomplet"],
+  ["Medial brachial cutaneous nerve.l", "nerf cutané médial du bras", "juste"],
+  ["Pisiform bone.l", "pisiforme", "juste"],
+  ["Thoracodorsal nerve.l", "nerf thoraco-dorsal", "juste"],
 ];
 // [tronc, branches nées de lui]. Le sciatique longe encore 33 mm la naissance de ses deux branches, à sa fourche : c'est le modèle.
 const TRUNKS = [

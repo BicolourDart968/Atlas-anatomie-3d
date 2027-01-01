@@ -82,8 +82,8 @@
    "vue": [1, 0.1, -0.25],
    "cadre": 0.2,
    "droits": ["Superficial head of pronator teres.l", "Deep head of pronator teres.l"],
-   "moteurs": ["Supinator.l"],
-   "synergistes": ["Long head of biceps brachii.l", "Short head of biceps brachii.l", "Brachioradialis muscle.l"],
+   "moteurs": ["Supinator.l", "Long head of biceps brachii.l", "Short head of biceps brachii.l"],
+   "synergistes": ["Brachioradialis muscle.l"],
    "antagonistes": ["Superficial head of pronator teres.l", "Deep head of pronator teres.l", "Pronator quadratus.l"]
   },
   {

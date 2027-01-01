@@ -65,6 +65,24 @@ def depuis(o, pts, dehors):
     return np.array([o.tir(p + di * .04, -di) for p, di in zip(pts, d)])
 
 
+def bord_trou(o, centre, axe, rayon):
+    """Point du bord d'un trou percé dans l'os : autour du centre de l'orifice, sur la face d'où sort `axe`, le point
+    de la surface tournée vers le dehors le plus près du plan de l'orifice."""
+    c, axe = np.asarray(centre, float), geo.unit(np.asarray(axe, float))
+    u = geo.unit(np.cross(axe, [0, 1, .1]))
+    v = np.cross(axe, u)
+    essais = []
+    for r in (rayon, rayon + .0005, rayon + .001):
+        for t in np.radians(np.arange(0, 360, 10)):
+            try:
+                p = o.tir(c + (np.cos(t) * u + np.sin(t) * v) * r + axe * .02, -axe)
+            except ValueError:  # le rayon passe par le trou
+                continue
+            if o.S.projeter(p[None])[2][0] @ axe > .5:
+                essais.append((abs((p - c) @ axe) + r / 2, tuple(p)))
+    return np.array(min(essais)[1])
+
+
 def miroir(p):
     return np.asarray(p, float) * [-1, 1, 1]
 

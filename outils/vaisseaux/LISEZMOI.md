@@ -28,9 +28,14 @@ python outils/vaisseaux/aligner.py DOSSIER DOSSIER_FLUIDE --essai ESSAI && pytho
 # une seule fois : relancé sur son résultat, il adoucirait encore les axes
 python outils/vaisseaux/calibrer.py DOSSIER DOSSIER_FLUIDE --essai ESSAI
 python outils/tubes/plexus.py ESSAI && python outils/tubes/affiner.py ESSAI
-# enfin, sur un nouveau relevé avec ?calcul (détaillé puis fluide) : les artères reprises une par une (retracer.py une seule fois par relevé), puis les nerfs, sur un autre relevé qui a ces artères
+# puis, sur un nouveau relevé avec ?calcul (détaillé puis fluide) : les artères reprises une par une (retracer.py une seule fois par relevé), puis les nerfs, sur un autre relevé qui a ces artères
 python outils/vaisseaux/retracer.py DOSSIER DOSSIER_FLUIDE
 python outils/tubes/reprises.py NOUVEAU_DOSSIER
+# en tout dernier, jamais avant calibrer.py (ses rayons sont comptés depuis cette limite), sur un nouveau relevé : la limite axillaire / brachiale au bord inférieur du grand rond (y 1296) : même ligne, seuls les deux noms se partagent autrement
+python outils/vaisseaux/limite.py DOSSIER DOSSIER_FLUIDE
+# puis, sur un nouveau relevé, les passages repris à la main (passages.json : ophtalmique dans le canal optique, tibiale antérieure sous le rétinaculum, thoraciques internes devant les poumons)
+python outils/vaisseaux/passages.py DOSSIER DOSSIER_FLUIDE
+python outils/tubes/passages.py  # nerfs repris à la main
 node outils/precalcul.mjs && node outils/versions.mjs
 ```
 

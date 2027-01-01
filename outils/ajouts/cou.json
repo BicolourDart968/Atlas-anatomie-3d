@@ -35,8 +35,8 @@
         }
       ],
       "fiche": {
-        "from": "Nerf vague (X), sous la base du crâne",
-        "course": "Se détache du vague en haut du cou, descend en dedans des artères carotides, contre le pharynx, et se divise au niveau de l'os hyoïde. Le rameau interne perce la membrane thyro-hyoïdienne et se termine sous la muqueuse du récessus piriforme. Le rameau externe, plus fin, suit le muscle constricteur inférieur du pharynx, près de l'artère thyroïdienne supérieure, jusqu'au muscle crico-thyroïdien.",
+        "from": "Nerf vague (X), peu après sa sortie du crâne",
+        "course": "Se détache du vague en haut du cou, descend en dedans des artères carotides, contre le pharynx, et se divise au niveau de l'os hyoïde. Le rameau interne perce la membrane thyro-hyoïdienne et se termine sous la muqueuse du récessus piriforme. Le rameau externe, plus fin, suit le muscle constricteur inférieur du pharynx, près de l'artère thyroïdienne supérieure, jusqu'au muscle crico-thyroïdien. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "motor": "Rameau externe : muscle crico-thyroïdien, qui tend les plis vocaux",
         "sensory": "Rameau interne : muqueuse du larynx au-dessus des plis vocaux, récessus piriforme",
         "muscles": ["Oblique part of cricothyroid muscle", "Straight part of cricothyroid muscle"],
@@ -127,7 +127,7 @@
       },
       "fiche": {
         "from": "Nerf vague (X) : dans le thorax à gauche, à la base du cou à droite",
-        "course": "À gauche, il naît au bord inférieur de l'arc de l'aorte, contourne le ligament artériel par la gauche puis en arrière, et passe sous l'arc. À droite, il contourne par en dessous l'artère subclavière. Les deux remontent dans l'angle entre la trachée et l'œsophage, en arrière de la glande thyroïde, et entrent dans le larynx derrière l'articulation crico-thyroïdienne.",
+        "course": "À gauche, il naît au bord inférieur de l'arc de l'aorte, contourne le ligament artériel par la gauche puis en arrière, et passe sous l'arc. À droite, c'est sous l'artère subclavière qu'il fait sa boucle. Les deux remontent dans l'angle entre la trachée et l'œsophage, en arrière de la glande thyroïde, et entrent dans le larynx derrière l'articulation crico-thyroïdienne. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "motor": "Tous les muscles propres du larynx sauf le crico-thyroïdien",
         "sensory": "Muqueuse du larynx sous les plis vocaux, trachée et œsophage cervicaux",
         "muscles": ["Posterior crico-arytenoid muscle", "Lateral crico-arytenoid muscle"],
@@ -191,7 +191,7 @@
       ],
       "fiche": {
         "from": "Rameau dorsal de C2",
-        "course": "Sort entre l'atlas et l'axis, contourne le bord inférieur du muscle oblique inférieur de la tête, remonte sous les muscles profonds de la nuque, les traverse ainsi que le trapèze, puis devient sous-cutané près de l'artère occipitale et monte vers le vertex.",
+        "course": "Sort entre l'atlas et l'axis, contourne le bord inférieur du muscle oblique inférieur de la tête, remonte sous les muscles profonds de la nuque, les traverse ainsi que le trapèze, puis devient sous-cutané près de l'artère occipitale et monte vers le vertex. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "motor": "Quelques muscles profonds de la nuque",
         "sensory": "Cuir chevelu de l'arrière du crâne jusqu'au vertex",
         "clinical": "Son irritation donne la névralgie d'Arnold : douleur en décharge de la nuque vers le sommet du crâne."
@@ -241,7 +241,7 @@
       ],
       "fiche": {
         "from": "Plexus cervical : rameau ventral de C2 (et C3)",
-        "course": "Apparaît au bord postérieur du muscle sterno-cléido-mastoïdien, où il croise le nerf accessoire, puis longe ce bord en montant jusqu'à la région mastoïdienne, en dehors du nerf grand occipital.",
+        "course": "Apparaît au bord postérieur du muscle sterno-cléido-mastoïdien, où il croise le nerf accessoire, puis longe ce bord en montant jusqu'à la région mastoïdienne, en dehors du nerf grand occipital. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "sensory": "Peau de la région mastoïdienne et du cuir chevelu derrière l'oreille",
         "clinical": "Un bloc du plexus cervical superficiel, au milieu du bord postérieur du sterno-cléido-mastoïdien, l'endort avec les autres branches cutanées."
       },
@@ -295,7 +295,7 @@
       ],
       "fiche": {
         "from": "Plexus cervical : rameaux ventraux de C2 et C3",
-        "course": "Contourne le bord postérieur du muscle sterno-cléido-mastoïdien, puis monte en diagonale sur sa face latérale, sous le platysma et en arrière de la veine jugulaire externe. Il se divise près de l'angle de la mandibule en un rameau antérieur, vers la parotide, et un rameau postérieur, vers l'oreille et la mastoïde.",
+        "course": "Contourne le bord postérieur du muscle sterno-cléido-mastoïdien, puis monte en diagonale sur sa face latérale, sous le platysma et en arrière de la veine jugulaire externe. Il se divise près de l'angle de la mandibule en un rameau antérieur, vers la parotide, et un rameau postérieur, vers l'oreille et la mastoïde. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "sensory": "Peau de l'auricule (surtout le lobule), de l'angle de la mandibule, de la région parotidienne et mastoïdienne",
         "clinical": "Souvent sectionné dans la chirurgie de la parotide : le lobule de l'oreille reste insensible. Il sert aussi de greffon nerveux."
       },
@@ -362,7 +362,7 @@
       ],
       "fiche": {
         "from": "Plexus cervical : rameaux ventraux de C2 et C3, par un tronc commun avec le nerf grand auriculaire",
-        "course": "Contourne le bord postérieur du muscle sterno-cléido-mastoïdien et croise sa face latérale presque à l'horizontale, sous le platysma et la veine jugulaire externe. Il se divise en avant en rameaux supérieurs et inférieurs qui traversent le platysma, sans l'innerver, pour gagner la peau.",
+        "course": "Contourne le bord postérieur du muscle sterno-cléido-mastoïdien et croise sa face latérale presque à l'horizontale, sous le platysma et la veine jugulaire externe. Il se divise en avant en rameaux supérieurs et inférieurs qui traversent le platysma, sans l'innerver, pour gagner la peau. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "sensory": "Peau de la face antérieure du cou, de la mandibule au sternum",
         "clinical": "Les incisions verticales du cou le coupent ; il en reste une zone insensible en avant."
       },
@@ -452,7 +452,7 @@
       ],
       "fiche": {
         "from": "Plexus cervical : rameaux ventraux de C3 et C4",
-        "course": "Un tronc commun sort au bord postérieur du muscle sterno-cléido-mastoïdien et descend sous le platysma dans la région latérale du cou. Il s'ouvre en trois : le nerf médial va vers l'incisure jugulaire, l'intermédiaire croise le milieu de la clavicule, le latéral croise le trapèze et gagne l'acromion.",
+        "course": "Un tronc commun sort au bord postérieur du muscle sterno-cléido-mastoïdien et descend sous le platysma dans la région latérale du cou. Il s'ouvre en trois : le nerf médial va vers l'incisure jugulaire, l'intermédiaire croise le milieu de la clavicule, le latéral croise le trapèze et gagne l'acromion. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "sensory": "Peau de la base du cou, au-dessus et au-dessous de la clavicule, jusqu'au moignon de l'épaule",
         "branches": "Nerfs supraclaviculaires médial, intermédiaire et latéral",
         "clinical": "Exposés dans les fractures de la clavicule et leur ostéosynthèse. Une douleur du diaphragme ou du foie peut se projeter dans leur territoire, qui partage les racines C3 et C4 du nerf phrénique."
@@ -508,7 +508,7 @@
       ],
       "fiche": {
         "from": "Artère carotide externe : première branche antérieure, juste au-dessus de la bifurcation carotidienne",
-        "course": "Se dirige en avant et en dedans, puis descend jusqu'au pôle supérieur de la glande thyroïde, près du rameau externe du nerf laryngé supérieur. Elle suit ensuite le bord antérieur du lobe vers l'isthme.",
+        "course": "Se dirige en avant et en dedans, puis descend jusqu'au pôle supérieur de la glande thyroïde, près du rameau externe du nerf laryngé supérieur. Elle suit ensuite le bord antérieur du lobe vers l'isthme. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "branches": "Artère laryngée supérieure, qui entre dans le larynx juste sous le rameau interne du nerf laryngé supérieur ; rameaux glandulaires",
         "supplies": ["Thyroid gland"],
         "clinical": "On la lie au ras de la glande pendant une thyroïdectomie, pour épargner le rameau externe du nerf laryngé supérieur."
@@ -575,7 +575,7 @@
       ],
       "fiche": {
         "from": "Artère carotide externe, au niveau de la grande corne de l'os hyoïde",
-        "course": "Forme une boucle au-dessus de la grande corne de l'os hyoïde, passe sous les muscles digastrique et stylo-hyoïdien, puis en dedans du muscle hyo-glosse, qui la sépare du nerf hypoglosse. Elle finit sinueuse dans la langue, jusqu'à la pointe.",
+        "course": "Forme une boucle au-dessus de la grande corne de l'os hyoïde, passe sous les muscles digastrique et stylo-hyoïdien, puis en dedans du muscle hyo-glosse, qui la sépare du nerf hypoglosse. Elle finit sinueuse dans la langue, jusqu'à la pointe. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "branches": "Artères dorsales de la langue, artère sublinguale, artère profonde de la langue (terminale)",
         "supplies": ["Tongue", "Sublingual gland"],
         "clinical": "Une plaie de la face inférieure de la langue saigne beaucoup. L'artère se lie au-dessus de la grande corne de l'os hyoïde."
@@ -642,8 +642,8 @@
         }
       ],
       "fiche": {
-        "from": "Artère carotide externe, au-dessus du muscle digastrique",
-        "course": "Monte en arrière, sous la parotide, puis dans le sillon entre l'oreille et le processus mastoïde. Elle s'y divise en rameaux auriculaire et occipital.",
+        "from": "Artère carotide externe, là où elle vient de croiser le muscle digastrique",
+        "course": "Monte en arrière, sous la parotide, puis dans le sillon entre l'oreille et le processus mastoïde. Elle s'y divise en rameaux auriculaire et occipital. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "supplies": "Auricule, cuir chevelu derrière l'oreille, une partie de l'oreille moyenne (artère stylo-mastoïdienne)",
         "clinical": "Elle nourrit les lambeaux pris derrière l'oreille ; on la rencontre dans les incisions rétro-auriculaires."
       },
@@ -683,7 +683,7 @@
       ],
       "fiche": {
         "from": "Artère thyroïdienne inférieure, branche du tronc thyro-cervical",
-        "course": "Remonte sur la face antérieure du muscle scalène antérieur, en dedans du nerf phrénique, puis devant les processus transverses des vertèbres cervicales.",
+        "course": "Remonte sur la face antérieure du muscle scalène antérieur, en dedans du nerf phrénique, puis devant les processus transverses des vertèbres cervicales. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "supplies": "Muscles profonds du cou, vertèbres cervicales et moelle épinière par des rameaux spinaux",
         "clinical": "Elle relie l'artère thyroïdienne inférieure aux artères vertébrale, occipitale et pharyngienne ascendante."
       },

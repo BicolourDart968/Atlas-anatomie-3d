@@ -1,6 +1,6 @@
 # Atlas d'anatomie 3D
 
-Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : 4 131 structures et 1 120 repères osseux nommés en français, latin et anglais.
+Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : plus de 4 300 structures et 1 205 repères osseux nommés en français, latin et anglais.
 
 **Ouvrir l'atlas : https://bicolourdart968.github.io/Atlas-anatomie-3d/**
 
@@ -11,12 +11,14 @@ Atlas d'anatomie humaine en 3D, dans le navigateur, pour réviser : 4 131 struct
 - Groupes : chaque niveau de la hiérarchie (« Compartiment antérieur du bras »…) s'ouvre en fiche de groupe, avec la liste des structures incluses, et peut être isolé, estompé ou cadré d'un coup.
 - Recherche par nom dans les trois langues ; les groupes sont proposés en premier (« œil » se tape aussi « oeil »).
 - Mode Mouvement : 53 mouvements (tête et cou, rachis, épaule, coude, main, hanche, genou, pied) joués sur le modèle, avec les muscles moteurs, synergistes et antagonistes, qui raccourcissent ou s'allongent ; et un quiz « Mouvements ».
-- Neuroanatomie : le bouton « Cerveau » isole l'encéphale. « Lobes » retire un hémisphère entier, un lobe ou tout le cortex d'un coup. « Étudier » ouvre 11 thèmes du cours et 8 coupes frontales et horizontale (ou un plan mobile), dont trois (genou du corps calleux, foramens de Monro, postérieure) qui disent quelles structures médianes et latérales sont visibles ou non et par où elles passent, et montre les rapports de chaque structure, dans la fiche et en 3D.
+- Bassin féminin : le bouton « Bassin ♀ » ouvre un second bassin, avec ses propres os, l'utérus, les trompes, les ovaires, le vagin, la vulve, leurs ligaments, le plancher pelvien, l'uretère et les vaisseaux. « Étudier » y ouvre 6 thèmes, 3 coupes et un quiz. Chaque fiche dit si la forme vient d'un corps réel ou si elle est schématique.
+- Neuroanatomie : le bouton « Cerveau » isole l'encéphale. « Lobes » retire un hémisphère entier, un lobe ou tout le cortex d'un coup. « Étudier » ouvre 12 thèmes du cours et 8 coupes frontales et horizontale (ou un plan mobile), dont trois (genou du corps calleux, foramens de Monro, postérieure) qui disent quelles structures médianes et latérales sont visibles ou non et par où elles passent, et montre les rapports de chaque structure, dans la fiche et en 3D.
 - Vue éclatée : quand une partie est isolée, le curseur « Écarter » écarte les structures pour voir les profondes.
 - Mode dissection, quiz « Localiser », « Nommer » et « Fiches musculaires » (origine, terminaison, action, innervation).
 - « Réviser » est rangé par cours de l'UCLouvain : WMDS1103 (bac 1, par système) et WMDS1258 (bac 2 : neuroanatomie, dissections et cas cliniques). Dans chaque matière, on choisit une région, un chapitre ou tout mélangé, et toutes les structures ou seulement celles qui ne sont pas maîtrisées ; un rapport liste les maîtrisées et les non maîtrisées. « Quiz libre » interroge sur les couches affichées.
 - « Ma progression » : jours d'affilée, réponses et réussite des 7 derniers jours, maîtrise et travail par matière, notes des derniers examens.
-- Fiches en français pour chaque structure : situation, rapports, fonction, vascularisation et innervation, clinique.
+- Fiches en français pour la plupart des structures (plus de 8 sur 10) : situation, rapports, fonction, vascularisation et innervation, clinique.
+- Reliefs osseux : la fiche d'un os liste ses reliefs ; toucher un nom le montre sur l'os.
 - Révision espacée : chaque réponse aux quiz « Localiser », « Nommer » et « Fiches » programme la prochaine révision (1, 3, 7, 16, puis 35 jours) ; « À revoir aujourd'hui » interroge ce qui est dû.
 - Chrono facultatif pour « Nommer » (20, 10 ou 5 secondes par question), réglé dans le menu « Réviser ».
 - « Maîtrise en 3D » : une région ou un chapitre coloré selon le niveau de chaque structure. La progression reste sur l'appareil ; elle s'exporte, s'importe et s'efface.
@@ -56,6 +58,8 @@ puis ouvrir http://localhost:8765/. Sous Windows, `Lancer (Windows).bat` fait la
 **Projet personnel et gratuit.** Il n'est ni produit, ni validé, ni soutenu par l'UCLouvain ou ses enseignants. Les codes de cours servent seulement à se repérer.
 
 **Modèles 3D.** « BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International » ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ; version d'origine : [CC BY-SA 2.1 Japon](https://creativecommons.org/licenses/by-sa/2.1/jp/)), modifiés par [Z-Anatomy](https://www.z-anatomy.com/) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), avec ses noms français (traduction : Gauthier Kervyn), dans l'export web de [z-anatomy-atlas](https://github.com/jaydenpcastro-ship-it/z-anatomy-atlas). Modèles de référence cités par Z-Anatomy : « Brainder » et « White matter », Anderson Winkler (CC BY-SA 3.0) ; « Cranial Nerves and Foramina », University of Dundee, CAHID (CC BY 4.0) ; « Anatomy of the Inner Ear », University of Dundee School of Medicine (CC BY-NC-SA 4.0) ; « Kidney », Lissie Cowley (CC BY-NC 4.0) ; « Kidney », cgmac (CC BY). Modifications ici : maillages allégés, trajets et muscles corrigés, 59 structures ajoutées.
+
+**Bassin féminin.** Human Reference Atlas 3D Reference Object Library (HuBMAP Consortium, [humanatlas.io](https://humanatlas.io/)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) : bassin v1.3, utérus v1.2, trompes v1.2, ovaires v1.3, vessie v1.2, uretères v1.2, vaisseaux v1.3, d'après le Visible Human Project (National Library of Medicine, corps d'une femme de 59 ans), et gros intestin v1.3 ; formes allégées, recalées et complétées. Muscles, ligaments, vaisseaux et nerfs manquants : ceux du modèle 3D ci-dessus, amenés sur ces os. Vulve, vagin et ligaments de l'utérus : dessinés pour l'atlas, schématiques.
 
 **Cerveau** (formes recalées et lissées). © 2019 Allen Institute for Brain Science, Allen Human Reference Atlas – 3D, 2020 (Ding et coll., RRID:SCR_017764, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) ; Neudorfer et coll., 2020 (doi 10.5281/zenodo.3942115, CC BY 4.0) ; CIT168, Pauli et coll., 2018 (doi 10.1038/sdata.2018.63, CC BY 4.0) ; HCP1065, Yeh, 2022 (doi 10.1038/s41467-022-32595-4, CC BY-SA 4.0) ; Edlow et coll., 2019 (OpenNeuro ds002179, CC0). Pour HCP1065, Neudorfer et CIT168 : Data were provided in part by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University.
 

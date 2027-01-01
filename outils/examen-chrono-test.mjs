@@ -86,7 +86,7 @@ async function run([name, viewport]) {
   await page.waitForSelector("#examRes .station");
   await page.waitForTimeout(700);
   await shot("correction");
-  const wait = `Note : ${String(good / 2).replace(".", ",")} / 10 · 5 à juger`;
+  const wait = `Note provisoire : ${String(good / 2).replace(".", ",")} / 10 · 5 à juger`;
   check((await text("#examCount")) === wait, `${name} : « ${await text("#examCount")} », attendu « ${wait} »`);
   let sum = good / 2;
   for (let i = 0; i < 5; i++) {

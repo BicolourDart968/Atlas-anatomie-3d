@@ -7,7 +7,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const body = document.body, menu = $("#quizMenu"), layers = $("#layers"), results = $("#results"), quiz = $("#quiz"), exam = $("#exam"),
   motion = $("#motion"), mastery = $("#mastery"), topo = $("#topo");
-const pops = [$("#help"), $("#settings"), $("#viewMenu"), $("#progress"), $("#lobeMenu"), $("#studyMenu")];
+const pops = [$("#help"), $("#settings"), $("#viewMenu"), $("#progress"), $("#lobeMenu"), $("#studyMenu"), $("#pelvisMenu")];
 // From 1200 px the layers panel is docked beside the 3D view (see the stylesheet): app.js's hidden attribute on it is then ignored.
 const wide = matchMedia("(min-width: 1200px)");
 const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } };
@@ -33,12 +33,46 @@ function sync() {
   // app.js opened one of its overlays (search results, layers sheet, quiz menu): the menus of this file give way.
   (!results.hidden || !menu.hidden || !layers.hidden && !wide.matches) && closePops();
   for (const b of $$("[data-pop][aria-expanded]")) b.setAttribute("aria-expanded", !$("#" + b.dataset.pop).hidden);
+  backSync();
+}
+
+// ---- « Retour » (button or gesture of the phone, of the browser): closes what is open instead of leaving the atlas. While something is
+// open, one entry of ours lies on top of the history; going back takes it off, which closes one thing, and puts it again if something
+// is still open. Closed by hand, the entry is taken off a moment later: a mode that opens as another closes keeps it.
+const back = { held: !!history.state?.atlas, leaving: false, timer: 0 };
+const examTyped = () => !exam.hidden && $("#examRes").hidden && !!window.atlas?.examTyped();
+const soloOn = () => ["#tBrain", "#tFemale"].map(s => $(s)).find(b => b.getAttribute("aria-pressed") === "true"); // « Cerveau » or « Bassin féminin »
+const overlayOpen = () => !results.hidden || !menu.hidden || !layers.hidden && !wide.matches;
+const isOpen = () => body.dataset.mode !== "explore" || pops.some(p => !p.hidden) || overlayOpen() || !$("#sheet").hidden || !!soloOn();
+function backSync() {
+  if (back.leaving) return;
+  clearTimeout(back.timer);
+  if (isOpen()) back.held || (back.held = true, history.pushState({ atlas: 1 }, ""));
+  else if (back.held) back.timer = setTimeout(() => { isOpen() || (back.held = false, back.leaving = true, history.back()) }, 400);
+}
+function backClose() {
+  if (pops.some(p => !p.hidden)) closePops();
+  else if (!menu.hidden && menu.dataset.tab !== "quiz") menu.dataset.tab = menu.dataset.tab === "exam" ? "cours" : "quiz";
+  else if (overlayOpen()) closeOverlays();
+  else if (body.dataset.mode !== "explore") $("#modeQuit").click();
+  else if (!$("#sheet").hidden) $("#sClose").click();
+  else soloOn()?.click();
+}
+function backButton() {
+  addEventListener("popstate", () => {
+    if (back.leaving) back.leaving = false;
+    else if (back.held) back.held = false, backClose();
+    setTimeout(sync);
+  });
+  // Closing or reloading the page in the middle of an exam: the browser asks first.
+  addEventListener("beforeunload", e => { examTyped() && (e.preventDefault(), e.returnValue = "") });
 }
 
 function modes() {
   menu.dataset.tab = "quiz";
   const o = new MutationObserver(sync);
-  for (const el of [quiz, exam, motion, mastery, topo, menu, layers, results, ...pops]) o.observe(el, { attributes: !0, attributeFilter: ["hidden", "data-tab"] });
+  for (const el of [quiz, exam, motion, mastery, topo, menu, layers, results, $("#sheet"), ...pops]) o.observe(el, { attributes: !0, attributeFilter: ["hidden", "data-tab"] });
+  for (const s of ["#tBrain", "#tFemale"]) o.observe($(s), { attributes: !0, attributeFilter: ["aria-pressed"] });
   // #btnQuiz toggles #quizMenu in app.js. Before that handler runs (capture, from the document): back to its first page, and when the
   // menu is open on the exam settings close it first, so that the toggle reopens it on that page instead of closing it.
   document.addEventListener("click", e => {
@@ -58,6 +92,7 @@ function modes() {
   $("#modeQuit").addEventListener("click", () => {
     const plain = !quiz.hidden && !quiz.classList.contains("cas") && !/^À revoir/.test($("#quizMode").textContent);
     $("#mExplore").click(), plain && $("#tReset").click();
+    if (!exam.hidden) return; // the student stayed in the exam
     // app.js shows the result of the session, if there was one.
     document.dispatchEvent(new Event("atlas-quitte"));
   });
@@ -130,6 +165,29 @@ function views() {
   for (const b of $$("[data-view]")) b.addEventListener("click", () => { setView(b.dataset.view), closePops() });
 }
 
+// ---- Keyboard: Enter takes the first result of the search, the arrows move among the results; a panel opened from the keyboard takes the
+// focus (it lies far from its button in the page), and gives it back when Escape closes it.
+function keyboard() {
+  const q = $("#q"), rows = () => [...results.querySelectorAll(".res")].filter(b => b.offsetParent);
+  q.addEventListener("keydown", e => {
+    if (e.key === "Enter") rows()[0]?.click();
+    else if (e.key === "ArrowDown") e.preventDefault(), rows()[0]?.focus();
+  });
+  results.addEventListener("keydown", e => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const l = rows(), k = l.indexOf(document.activeElement) + (e.key === "ArrowDown" ? 1 : -1);
+    e.preventDefault(), k < 0 ? q.focus() : l[k]?.focus();
+  });
+  let opener = null;
+  const enter = (button, panel) => button.addEventListener("click", e => {
+    if (e.detail || panel().hidden) return;
+    opener = button, [...panel().querySelectorAll("button:not([data-close]):not([disabled])")].find(b => b.offsetParent)?.focus();
+  });
+  enter($("#btnQuiz"), () => menu);
+  for (const b of $$("[data-pop]")) enter(b, () => $("#" + b.dataset.pop));
+  addEventListener("keydown", e => { e.key === "Escape" && opener && (opener.focus(), opener = null) });
+}
+
 // ---- Shortcuts. app.js owns the arrows, + = - _, R and Home (and the wheel on the canvas); none of those is used here. Digits are
 // read by key position (e.code), so the top row works without Shift on an AZERTY keyboard.
 function keys() {
@@ -144,6 +202,7 @@ function keys() {
     else if (k === "c") mode !== "exam" && mode !== "quiz" && toggleLayers();
     else if (k === "d") mode === "explore" && $("#tDissect").click();
     else if (k === "e") mode === "explore" && $("#tBrain").click();
+    else if (k === "b") mode === "explore" && $("#tFemale").click();
   });
 }
 
@@ -166,4 +225,4 @@ function layerList() {
   o.observe($("#layerList"), { childList: !0 });
 }
 
-for (const part of [modes, menus, sheetDrag, dock, views, keys, layerList]) try { part() } catch (e) { console.error("ui.js", part.name, e) }
+for (const part of [backButton, modes, menus, sheetDrag, dock, views, keyboard, keys, layerList]) try { part() } catch (e) { console.error("ui.js", part.name, e) }
