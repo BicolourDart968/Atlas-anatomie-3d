@@ -55,7 +55,7 @@
       "etendue": "large, peu marquée",
       "relief": "saillie",
       "intensite": "discrete",
-      "description": "deux bombements arrondis de part et d'autre de la ligne médiane"
+      "description": "une bosse arrondie à droite, une à gauche"
      },
      "relations": [],
      "repere_existant": {
@@ -97,7 +97,7 @@
      "page": 21,
      "position": {
       "face": "antérieure",
-      "niveau": "juste au-dessus du bord supra-orbitaire",
+      "niveau": "immédiatement plus haut que le bord supra-orbitaire",
       "reperes": [
        "glabelle en dedans"
       ],
@@ -134,7 +134,7 @@
        "toit de l'orbite"
       ],
       "orientation": "arqué transversal",
-      "etendue": "toute la largeur de l'orbite",
+      "etendue": "d'un bout à l'autre de l'orbite",
       "relief": "saillie",
       "intensite": "nette",
       "description": "rebord tranchant qui ferme l'orbite en haut"
@@ -327,7 +327,7 @@
       "etendue": "petites",
       "relief": "creux",
       "intensite": "discrete",
-      "description": "petites dépressions de part et d'autre du sillon sagittal"
+      "description": "creux de quelques millimètres, semés le long du sillon sagittal"
      },
      "relations": [],
      "repere_existant": null,
@@ -343,7 +343,7 @@
       "face": "antérieure",
       "niveau": "médian",
       "reperes": [
-       "trace de la fusion des deux moitiés"
+       "reste de la soudure entre frontal droit et frontal gauche"
       ],
       "orientation": "verticale",
       "etendue": "inconstante",
@@ -589,15 +589,15 @@
      "page": 23,
      "position": {
       "face": "supérieure",
-      "niveau": "étage antérieur de la base du crâne",
+      "niveau": "base du crâne, étage antérieur",
       "reperes": [
-       "de part et d'autre de la crista galli"
+       "à droite et à gauche de la crista galli"
       ],
       "orientation": "horizontale",
       "etendue": "étroite",
       "relief": "orifice",
       "intensite": "nette",
-      "description": "lame horizontale percée de nombreux petits trous"
+      "description": "lame horizontale criblée, comme une passoire"
      },
      "relations": [
       {
@@ -621,7 +621,7 @@
      "page": 23,
      "position": {
       "face": "supérieure",
-      "niveau": "médian, au-dessus de la lame criblée",
+      "niveau": "médian ; se dresse sur la lame criblée",
       "reperes": [
        "lame criblée"
       ],
@@ -730,7 +730,7 @@
      "page": 24,
      "position": {
       "face": "médiale",
-      "niveau": "masse latérale, en haut et en arrière",
+      "niveau": "partie postéro-supérieure de la masse latérale",
       "reperes": [
        "fosse nasale"
       ],
@@ -810,7 +810,7 @@
       "reperes": [
        "méat moyen"
       ],
-      "orientation": "oblique en bas et en arrière",
+      "orientation": "descend vers l'arrière",
       "etendue": "lame courbe",
       "relief": "saillie",
       "intensite": "discrete",
@@ -846,7 +846,7 @@
       "etendue": "fente",
       "relief": "creux",
       "intensite": "discrete",
-      "description": "gouttière entre processus unciné et bulle"
+      "description": "fente en croissant, bordée par la bulle et le processus unciné"
      },
      "relations": [],
      "repere_existant": null,
@@ -901,7 +901,7 @@
      "page": 25,
      "position": {
       "face": "supérieure du corps",
-      "niveau": "médian, centre de la base du crâne",
+      "niveau": "médian, au milieu de la base du crâne",
       "reperes": [
        "entre processus clinoïdes"
       ],
@@ -990,7 +990,7 @@
      "page": 23,
      "position": {
       "face": "supérieure",
-      "niveau": "bord postérieur de la petite aile",
+      "niveau": "petite aile, à son bord postérieur",
       "reperes": [
        "de part et d'autre de la selle"
       ],
@@ -1022,7 +1022,7 @@
      "page": 26,
      "position": {
       "face": "supérieure",
-      "niveau": "angles du dos de la selle",
+      "niveau": "dos de la selle, à ses deux coins supérieurs",
       "reperes": [
        "dos de la selle"
       ],
@@ -1054,7 +1054,7 @@
      "page": 26,
      "position": {
       "face": "supérieure",
-      "niveau": "devant le tubercule de la selle",
+      "niveau": "en avant du tubercule de la selle",
       "reperes": [
        "canaux optiques"
       ],
@@ -1176,7 +1176,7 @@
      "page": 25,
      "position": {
       "face": "latérale",
-      "niveau": "de part et d'autre du corps",
+      "niveau": "à droite et à gauche du corps",
       "reperes": [
        "fosse temporale",
        "orbite",
@@ -1243,7 +1243,7 @@
       "etendue": "moyenne",
       "relief": "plan",
       "intensite": "nette",
-      "description": "partie inférieure de la grande aile, tournée vers le bas"
+      "description": "bas de la grande aile ; regarde vers le sol"
      },
      "relations": [
       {
@@ -1413,7 +1413,7 @@
      "page": 25,
      "position": {
       "face": "endocrânienne",
-      "niveau": "grande aile, derrière le foramen ovale",
+      "niveau": "grande aile, plus en arrière que le foramen ovale",
       "reperes": [
        "épine du sphénoïde"
       ],
@@ -1463,7 +1463,7 @@
      "page": 26,
      "position": {
       "face": "antérieure du corps",
-      "niveau": "de part et d'autre de la crête sphénoïdale",
+      "niveau": "à droite et à gauche de la crête sphénoïdale",
       "reperes": [
        "sinus sphénoïdal"
       ],
@@ -1678,7 +1678,7 @@
       "etendue": "petit",
       "relief": "orifice",
       "intensite": "discrete",
-      "description": "petit canal à la base du processus ptérygoïde"
+      "description": "canal étroit, creusé dans la racine du processus ptérygoïde"
      },
      "relations": [],
      "repere_existant": {
@@ -1814,7 +1814,7 @@
      "page": 27,
      "position": {
       "face": "postérieure",
-      "niveau": "au-dessus de la ligne nuchale supérieure",
+      "niveau": "plus haut que la ligne nuchale supérieure",
       "reperes": [
        "POE"
       ],
@@ -1866,7 +1866,7 @@
       "face": "postérieure",
       "niveau": "entre ligne supérieure et foramen magnum",
       "reperes": [
-       "milieu de la crête occipitale externe"
+       "à mi-hauteur de la crête occipitale externe"
       ],
       "orientation": "arquée transversale",
       "etendue": "plus courte",
@@ -1904,7 +1904,7 @@
       "etendue": "grand ovale",
       "relief": "orifice",
       "intensite": "nette",
-      "description": "grand orifice médian de la base du crâne"
+      "description": "le plus large trou du crâne, sur la ligne médiane"
      },
      "relations": [],
      "repere_existant": {
@@ -1961,7 +1961,7 @@
       "etendue": "court",
       "relief": "orifice",
       "intensite": "nette",
-      "description": "canal qui traverse la base du condyle"
+      "description": "court canal foré dans la racine du condyle"
      },
      "relations": [],
      "repere_existant": {
@@ -2095,7 +2095,7 @@
       "etendue": "toute l'écaille",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "relief en croix qui sépare quatre fosses"
+      "description": "croix osseuse ; une fosse dans chacun de ses angles"
      },
      "relations": [
       {
@@ -2716,7 +2716,7 @@
      "page": 20,
      "position": {
       "face": "latérale",
-      "niveau": "tempe, au-dessus de l'arcade zygomatique",
+      "niveau": "tempe, plus haut que l'arcade zygomatique",
       "reperes": [
        "ligne temporale supérieure",
        "arcade zygomatique",
@@ -2859,7 +2859,7 @@
       "etendue": "ovale",
       "relief": "creux",
       "intensite": "nette",
-      "description": "cavité articulaire qui reçoit le condyle de la mandibule"
+      "description": "creux articulaire où tourne le condyle mandibulaire"
      },
      "relations": [
       {
@@ -3206,7 +3206,7 @@
       "etendue": "orifice",
       "relief": "orifice",
       "intensite": "nette",
-      "description": "orifice sur la face postérieure du rocher"
+      "description": "trou du rocher, visible depuis la fosse crânienne postérieure"
      },
      "relations": [
       {
@@ -3476,7 +3476,7 @@
       "reperes": [
        "dents supérieures"
       ],
-      "orientation": "arcade en fer à cheval",
+      "orientation": "courbée en U ouvert en arrière",
       "etendue": "toute l'arcade",
       "relief": "saillie",
       "intensite": "nette",
@@ -3543,7 +3543,7 @@
       "face": "inférieure",
       "niveau": "tiers postérieur du palais",
       "reperes": [
-       "processus palatin / lame horizontale du palatin"
+       "limite entre maxillaire (processus palatin) et os palatin (lame horizontale)"
       ],
       "orientation": "transversale",
       "etendue": "courte",
@@ -3651,7 +3651,7 @@
       "etendue": "triangulaire",
       "relief": "plan",
       "intensite": "nette",
-      "description": "face supérieure qui forme le plancher de l'orbite"
+      "description": "face supérieure ; l'œil repose au-dessus d'elle"
      },
      "relations": [],
      "repere_existant": null,
@@ -3724,7 +3724,7 @@
       "etendue": "moyenne",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "bombement postérieur de la face infratemporale"
+      "description": "renflement en arrière, sur la face infratemporale"
      },
      "relations": [],
      "repere_existant": null,
@@ -3762,7 +3762,7 @@
       "face": "intérieure",
       "niveau": "corps du maxillaire",
       "reperes": [
-       "s'ouvre dans le méat moyen"
+       "débouche au méat moyen"
       ],
       "orientation": "pyramidal",
       "etendue": "grand",
@@ -3827,7 +3827,7 @@
       "etendue": "petite",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "pointe médiane au bord postérieur du palais"
+      "description": "épine impaire qui termine le palais osseux en arrière"
      },
      "relations": [
       {
@@ -3914,7 +3914,7 @@
      "page": 34,
      "position": {
       "face": "supérieure",
-      "niveau": "haut de la lame perpendiculaire, en arrière",
+      "niveau": "lame perpendiculaire, coin postéro-supérieur",
       "reperes": [
        "corps du sphénoïde"
       ],
@@ -3922,7 +3922,7 @@
       "etendue": "petit",
       "relief": "saillie",
       "intensite": "discrete",
-      "description": "petit processus vers le corps du sphénoïde"
+      "description": "petite languette qui monte toucher le corps du sphénoïde"
      },
      "relations": [],
      "repere_existant": null,
@@ -4272,7 +4272,7 @@
      "page": 39,
      "position": {
       "face": "latérale (orbitaire)",
-      "niveau": "paroi médiale de l'orbite, en avant",
+      "niveau": "avant de la paroi médiale de l'orbite",
       "reperes": [
        "processus frontal du maxillaire"
       ],
@@ -4350,13 +4350,13 @@
       "face": "antérieure",
       "niveau": "angles inférieurs de la protubérance",
       "reperes": [
-       "de part et d'autre de la protubérance"
+       "à droite et à gauche de la protubérance"
       ],
       "orientation": "vers l'avant",
       "etendue": "petits",
       "relief": "saillie",
       "intensite": "discrete",
-      "description": "deux petits tubercules aux coins de la protubérance"
+      "description": "petite saillie à chaque coin inférieur de la protubérance"
      },
      "relations": [
       {
@@ -4388,7 +4388,7 @@
       "etendue": "petit",
       "relief": "orifice",
       "intensite": "nette",
-      "description": "orifice de la face latérale du corps"
+      "description": "trou du corps mandibulaire, côté latéral"
      },
      "relations": [
       {
@@ -4498,11 +4498,11 @@
       "reperes": [
        "sous les molaires vers les épines mentonnières"
       ],
-      "orientation": "oblique en bas et en avant",
+      "orientation": "descend vers l'avant",
       "etendue": "longue",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "ligne oblique de la face interne"
+      "description": "crête en pente, côté interne"
      },
      "relations": [
       {
@@ -4552,7 +4552,7 @@
      "page": 41,
      "position": {
       "face": "médiale",
-      "niveau": "au-dessus de la ligne mylo-hyoïdienne, en avant",
+      "niveau": "partie antérieure, plus haut que la ligne mylo-hyoïdienne",
       "reperes": [
        "glande sublinguale"
       ],
@@ -4560,7 +4560,7 @@
       "etendue": "petite",
       "relief": "creux",
       "intensite": "discrete",
-      "description": "dépression antérieure au-dessus de la ligne"
+      "description": "creux peu profond où se loge la glande sublinguale"
      },
      "relations": [],
      "repere_existant": {
@@ -4577,7 +4577,7 @@
      "page": 41,
      "position": {
       "face": "médiale",
-      "niveau": "sous la ligne mylo-hyoïdienne, en arrière",
+      "niveau": "partie postérieure, plus bas que la ligne mylo-hyoïdienne",
       "reperes": [
        "glande submandibulaire"
       ],
@@ -4628,7 +4628,7 @@
       "reperes": [
        "foramen mandibulaire"
       ],
-      "orientation": "oblique en bas et en avant",
+      "orientation": "descend vers l'avant",
       "etendue": "court",
       "relief": "creux",
       "intensite": "discrete",
@@ -4741,7 +4741,7 @@
       "etendue": "lame triangulaire",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "lame triangulaire en avant de l'incisure mandibulaire"
+      "description": "lame en triangle, devant l'incisure mandibulaire"
      },
      "relations": [],
      "repere_existant": null,
@@ -4870,7 +4870,7 @@
       "reperes": [
        "du foramen mandibulaire au foramen mentonnier"
       ],
-      "orientation": "oblique en bas et en avant",
+      "orientation": "descend vers l'avant",
       "etendue": "long",
       "relief": "orifice",
       "intensite": "discrete",
@@ -5105,7 +5105,7 @@
       "face": "postéro-latérale",
       "niveau": "moitié supérieure du corps",
       "reperes": [
-       "unit le corps à l'arc postérieur"
+       "pont osseux du corps vers l'arc postérieur"
       ],
       "orientation": "antéro-postérieur",
       "etendue": "court",
@@ -5255,7 +5255,7 @@
       "reperes": [
        "entre processus articulaires et processus épineux"
       ],
-      "orientation": "oblique en bas et en arrière",
+      "orientation": "descend vers l'arrière",
       "etendue": "plaque",
       "relief": "saillie",
       "intensite": "nette",
@@ -5849,7 +5849,7 @@
       "reperes": [
        "base du sacrum"
       ],
-      "orientation": "oblique en bas et en avant",
+      "orientation": "descend vers l'avant",
       "etendue": "plateau",
       "relief": "plan",
       "intensite": "nette",
@@ -6070,7 +6070,7 @@
       "etendue": "petite, ovale",
       "relief": "creux",
       "intensite": "nette",
-      "description": "facette sur la face postérieure de l'arc antérieur"
+      "description": "petite facette au dos de l'arc antérieur"
      },
      "relations": [
       {
@@ -6350,7 +6350,7 @@
       "reperes": [
        "très antérieurs"
       ],
-      "orientation": "tournés en haut et en dehors",
+      "orientation": "regardent vers le haut et le côté",
       "etendue": "larges",
       "relief": "plan",
       "intensite": "nette",
@@ -6650,7 +6650,7 @@
       "etendue": "en forme d'oreille",
       "relief": "plan",
       "intensite": "nette",
-      "description": "surface articulaire en oreille pour l'ilium"
+      "description": "facette en forme d'oreille, au contact de l'ilium"
      },
      "relations": [
       {
@@ -6703,7 +6703,7 @@
       "reperes": [
        "L5"
       ],
-      "orientation": "tournée en haut et en avant",
+      "orientation": "regarde vers le haut et l'avant",
       "etendue": "réniforme",
       "relief": "plan",
       "intensite": "nette",
@@ -6739,7 +6739,7 @@
       "etendue": "bord",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "bord antérieur saillant de la base"
+      "description": "lèvre osseuse qui déborde en avant de la base"
      },
      "relations": [],
      "repere_existant": {
@@ -6756,9 +6756,9 @@
      "page": 14,
      "position": {
       "face": "supérieure",
-      "niveau": "de part et d'autre de la base",
+      "niveau": "à droite et à gauche de la base",
       "reperes": [
-       "en dehors de la surface de la base"
+       "plus latéral que la surface de la base"
       ],
       "orientation": "presque horizontale",
       "etendue": "large",
@@ -7076,7 +7076,7 @@
       "reperes": [
        "clavicule"
       ],
-      "orientation": "tournée en haut et en dehors",
+      "orientation": "regarde vers le haut et le côté",
       "etendue": "petite",
       "relief": "creux",
       "intensite": "nette",
@@ -7115,7 +7115,7 @@
       "etendue": "toute la largeur",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "saillie transversale entre manubrium et corps"
+      "description": "relief transversal à la jonction du manubrium et du corps"
      },
      "relations": [],
      "repere_existant": {
@@ -7258,11 +7258,11 @@
       "reperes": [
        "demi-fossettes de deux vertèbres"
       ],
-      "orientation": "supérieure et inférieure, séparées par une crête",
+      "orientation": "une en haut, une en bas, crête au milieu",
       "etendue": "petites",
       "relief": "plan",
       "intensite": "nette",
-      "description": "deux facettes de la tête, séparées par une crête"
+      "description": "la tête porte deux facettes ; une crête marque la limite"
      },
      "relations": [
       {
@@ -7439,7 +7439,7 @@
       "etendue": "petit",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "petit tubercule de la 1re côte (ancien tubercule de Lisfranc)"
+      "description": "petite saillie de la 1re côte, autrefois « tubercule de Lisfranc »"
      },
      "relations": [
       {
@@ -7491,7 +7491,7 @@
      "page": 19,
      "position": {
       "face": "supérieure",
-      "niveau": "1re côte, devant le tubercule scalène",
+      "niveau": "1re côte, plus en avant que le tubercule scalène",
       "reperes": [
        "tubercule scalène"
       ],
@@ -7723,7 +7723,7 @@
       "face": "postérieure",
       "niveau": "union quart supérieur-trois quarts inférieurs",
       "reperes": [
-       "du bord médial à l'acromion"
+       "commence au bord médial, finit à l'acromion"
       ],
       "orientation": "oblique en haut et en dehors",
       "etendue": "toute la largeur",
@@ -7760,7 +7760,7 @@
      "page": 48,
      "position": {
       "face": "postérieure",
-      "niveau": "milieu du bord postérieur de l'épine",
+      "niveau": "épine, à mi-longueur du bord postérieur",
       "reperes": [
        "épine"
       ],
@@ -7797,7 +7797,7 @@
       "etendue": "large, aplati",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "prolongement aplati de l'épine qui surplombe l'épaule"
+      "description": "l'épine s'aplatit et forme le toit de l'épaule"
      },
      "relations": [],
      "repere_existant": {
@@ -7882,7 +7882,7 @@
       "etendue": "doigt replié",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "processus en doigt recourbé vers l'avant"
+      "description": "processus crochu, comme un doigt plié pointé en avant"
      },
      "relations": [],
      "repere_existant": {
@@ -7899,7 +7899,7 @@
      "page": 48,
      "position": {
       "face": "supérieure",
-      "niveau": "bord supérieur, à la base du coracoïde",
+      "niveau": "bord supérieur, au pied du coracoïde",
       "reperes": [
        "processus coracoïde"
       ],
@@ -8064,7 +8064,7 @@
       "etendue": "coin",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "coin épais qui porte la cavité glénoïde"
+      "description": "angle le plus épais ; la cavité glénoïde le termine"
      },
      "relations": [],
      "repere_existant": {
@@ -8111,7 +8111,7 @@
       "etendue": "large",
       "relief": "creux",
       "intensite": "nette",
-      "description": "large concavité de la face antérieure"
+      "description": "face antérieure, creusée presque en entier"
      },
      "relations": [],
      "repere_existant": {
@@ -8668,7 +8668,7 @@
       "face": "médiale",
       "niveau": "mi-diaphyse",
       "reperes": [
-       "en regard de la tubérosité deltoïdienne"
+       "à la hauteur de la tubérosité deltoïdienne"
       ],
       "orientation": "allongée",
       "etendue": "petite",
@@ -8817,7 +8817,7 @@
       "etendue": "moyenne",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "crête au-dessus de l'épicondyle médial"
+      "description": "crête qui descend finir sur l'épicondyle médial"
      },
      "relations": [
       {
@@ -9062,7 +9062,7 @@
       "etendue": "petite",
       "relief": "creux",
       "intensite": "nette",
-      "description": "fossette au-dessus de la trochlée"
+      "description": "petit creux qui surmonte la trochlée"
      },
      "relations": [],
      "repere_existant": {
@@ -9624,7 +9624,7 @@
       "etendue": "court",
       "relief": "creux",
       "intensite": "discrete",
-      "description": "gouttière du tendon de l'extenseur ulnaire du carpe"
+      "description": "loge le tendon de l'extenseur ulnaire du carpe"
      },
      "relations": [
       {
@@ -9671,7 +9671,7 @@
       "etendue": "ronde",
       "relief": "creux",
       "intensite": "nette",
-      "description": "dépression articulaire du dessus de la tête"
+      "description": "sommet de la tête, creusé en cupule"
      },
      "relations": [
       {
@@ -9890,7 +9890,7 @@
       "face": "latérale",
       "niveau": "extrémité distale",
       "reperes": [
-       "plus bas que celui de l'ulna"
+       "celui de l'ulna est plus haut"
       ],
       "orientation": "vers le bas",
       "etendue": "pyramidal",
@@ -9918,10 +9918,10 @@
        "scaphoïde et lunatum"
       ],
       "orientation": "concave",
-      "etendue": "deux facettes séparées par une crête",
+      "etendue": "deux facettes, crête au milieu",
       "relief": "creux",
       "intensite": "nette",
-      "description": "surface distale divisée par une crête mousse"
+      "description": "extrémité distale, qu'une crête mousse partage en deux"
      },
      "relations": [
       {
@@ -10122,7 +10122,7 @@
       "face": "palmaire",
       "niveau": "face palmaire",
       "reperes": [
-       "gouttière du fléchisseur radial du carpe"
+       "le tendon du fléchisseur radial du carpe passe dans la gouttière voisine"
       ],
       "orientation": "vertical",
       "etendue": "petit",
@@ -10313,7 +10313,7 @@
       "etendue": "tout le carpe",
       "relief": "creux",
       "intensite": "nette",
-      "description": "concavité palmaire du carpe (canal carpien)"
+      "description": "creux du carpe, côté paume : le futur canal carpien"
      },
      "relations": [
       {
@@ -10464,7 +10464,7 @@
      "page": 66,
      "position": {
       "face": "latérales",
-      "niveau": "de part et d'autre de la tête",
+      "niveau": "à droite et à gauche de la tête",
       "reperes": [
        "ligaments collatéraux"
       ],
@@ -10697,7 +10697,7 @@
       "etendue": "petit",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "renflement de la lèvre externe de la crête iliaque"
+      "description": "crête iliaque : sa lèvre externe s'épaissit ici"
      },
      "relations": [
       {
@@ -10812,7 +10812,7 @@
       "face": "postérieure",
       "niveau": "bord postérieur, sous l'EIPS",
       "reperes": [
-       "au-dessus de la grande échancrure sciatique"
+       "plus haut que la grande échancrure sciatique"
       ],
       "orientation": "en arrière",
       "etendue": "petite",
@@ -10975,7 +10975,7 @@
       "etendue": "moyenne",
       "relief": "plan",
       "intensite": "discrete",
-      "description": "surface entre les lignes antérieure et inférieure"
+      "description": "champ limité par deux lignes, l'antérieure et l'inférieure"
      },
      "relations": [
       {
@@ -11309,7 +11309,7 @@
       "etendue": "petite",
       "relief": "plan",
       "intensite": "nette",
-      "description": "surface médiale du pubis pour la symphyse"
+      "description": "côté médial du pubis, au contact du disque de la symphyse"
      },
      "relations": [
       {
@@ -11443,13 +11443,13 @@
       "face": "inférieure",
       "niveau": "sous le foramen obturé",
       "reperes": [
-       "du corps du pubis à la tubérosité ischiatique"
+       "commence au corps du pubis, finit à la tubérosité ischiatique"
       ],
-      "orientation": "oblique en bas et en arrière",
+      "orientation": "descend vers l'arrière",
       "etendue": "longue",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "branche qui ferme le foramen obturé en bas"
+      "description": "bord inférieur du foramen obturé"
      },
      "relations": [],
      "repere_existant": {
@@ -11524,7 +11524,7 @@
      "page": 71,
      "position": {
       "face": "postérieure",
-      "niveau": "au-dessus de l'épine sciatique",
+      "niveau": "plus haut que l'épine sciatique",
       "reperes": [
        "sous l'EIPI"
       ],
@@ -11551,7 +11551,7 @@
       "face": "postérieure",
       "niveau": "sous l'épine sciatique",
       "reperes": [
-       "au-dessus de la tubérosité ischiatique"
+       "plus haut que la tubérosité ischiatique"
       ],
       "orientation": "concave en arrière",
       "etendue": "petite",
@@ -11576,7 +11576,7 @@
       "face": "médiale (endopelvienne)",
       "niveau": "aile iliaque",
       "reperes": [
-       "au-dessus de la ligne arquée"
+       "plus haut que la ligne arquée"
       ],
       "orientation": "concave",
       "etendue": "grande",
@@ -11687,7 +11687,7 @@
       "etendue": "moyenne",
       "relief": "plan",
       "intensite": "nette",
-      "description": "surface articulaire étirée en forme d'oreille"
+      "description": "facette articulaire allongée, au contour d'oreille"
      },
      "relations": [
       {
@@ -11910,11 +11910,11 @@
       "reperes": [
        "capsule de la hanche"
       ],
-      "orientation": "oblique en bas et en dedans",
+      "orientation": "descend vers la ligne médiane",
       "etendue": "longue",
       "relief": "saillie",
       "intensite": "discrete",
-      "description": "ligne mousse antérieure entre les trochanters"
+      "description": "ligne peu marquée, en avant, d'un trochanter à l'autre"
      },
      "relations": [],
      "repere_existant": {
@@ -12003,7 +12003,7 @@
       "etendue": "tiers moyen",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "lèvre médiale de la ligne âpre"
+      "description": "ligne âpre, bord médial"
      },
      "relations": [
       {
@@ -12042,7 +12042,7 @@
       "etendue": "tiers moyen",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "lèvre latérale de la ligne âpre"
+      "description": "ligne âpre, bord latéral"
      },
      "relations": [
       {
@@ -12104,7 +12104,7 @@
       "face": "postéro-médiale puis antérieure",
       "niveau": "extrémité proximale de la ligne âpre",
       "reperes": [
-       "passe sous le petit trochanter et rejoint la ligne intertrochantérique"
+       "rejoint la ligne intertrochantérique après être passée plus bas que le petit trochanter"
       ],
       "orientation": "spirale",
       "etendue": "moyenne",
@@ -12192,7 +12192,7 @@
       "reperes": [
        "vers le tubercule de l'adducteur"
       ],
-      "orientation": "oblique en bas et en dedans",
+      "orientation": "descend vers la ligne médiane",
       "etendue": "longue",
       "relief": "saillie",
       "intensite": "discrete",
@@ -12315,7 +12315,7 @@
      "page": 77,
      "position": {
       "face": "antérieure",
-      "niveau": "milieu de la trochlée (un peu latéral)",
+      "niveau": "creux de la trochlée, légèrement déporté vers le côté latéral",
       "reperes": [
        "crête de la patella"
       ],
@@ -12344,7 +12344,7 @@
      "page": 77,
      "position": {
       "face": "antérieure",
-      "niveau": "de part et d'autre de la gorge",
+      "niveau": "à droite et à gauche de la gorge",
       "reperes": [
        "le latéral plus haut et plus large"
       ],
@@ -12419,7 +12419,7 @@
       "etendue": "étroit, plus saillant",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "condyle médial, le plus saillant"
+      "description": "condyle médial ; dépasse le latéral"
      },
      "relations": [
       {
@@ -12451,7 +12451,7 @@
       "etendue": "petit",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "ressaut au-dessus du condyle médial"
+      "description": "petite saillie qui surmonte le condyle médial"
      },
      "relations": [
       {
@@ -12558,7 +12558,7 @@
      "page": 79,
      "position": {
       "face": "postérieure",
-      "niveau": "au-dessus de la fosse intercondylaire",
+      "niveau": "plus haut que la fosse intercondylaire",
       "reperes": [
        "limite surface poplitée / fosse"
       ],
@@ -12566,7 +12566,7 @@
       "etendue": "courte",
       "relief": "saillie",
       "intensite": "discrete",
-      "description": "ligne qui ferme la fosse intercondylaire en haut"
+      "description": "limite supérieure de la fosse intercondylaire"
      },
      "relations": [
       {
@@ -12615,7 +12615,7 @@
       "etendue": "toute la face",
       "relief": "saillie",
       "intensite": "discrete",
-      "description": "face rugueuse parcourue de stries longitudinales"
+      "description": "face rugueuse, striée dans le sens de la longueur"
      },
      "relations": [],
      "repere_existant": null,
@@ -12666,7 +12666,7 @@
       "etendue": "latérale plus large",
       "relief": "creux",
       "intensite": "nette",
-      "description": "deux facettes de part et d'autre de la crête"
+      "description": "une facette de chaque côté, la crête au milieu"
      },
      "relations": [
       {
@@ -12987,7 +12987,7 @@
       "etendue": "courte",
       "relief": "creux",
       "intensite": "discrete",
-      "description": "gouttière transversale sur la face postérieure du condyle médial"
+      "description": "condyle médial, face postérieure : rainure transversale"
      },
      "relations": [],
      "repere_existant": null,
@@ -13009,7 +13009,7 @@
       "etendue": "toute la diaphyse",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "bord antérieur tranchant palpable sous la peau"
+      "description": "arête vive ; se suit du doigt sur le devant de la jambe"
      },
      "relations": [],
      "repere_existant": {
@@ -13102,7 +13102,7 @@
       "reperes": [
        "du bas de l'incisure fibulaire vers le bord médial"
       ],
-      "orientation": "oblique en bas et en dedans",
+      "orientation": "descend vers la ligne médiane",
       "etendue": "moyenne",
       "relief": "saillie",
       "intensite": "nette",
@@ -13423,7 +13423,7 @@
       "face": "médiale",
       "niveau": "tête",
       "reperes": [
-       "incisure fibulaire proximale du tibia"
+       "tibia : incisure fibulaire proximale"
       ],
       "orientation": "ovoïde",
       "etendue": "petite",
@@ -13533,7 +13533,7 @@
       "etendue": "ovalaire",
       "relief": "saillie",
       "intensite": "nette",
-      "description": "saillie latérale de la cheville"
+      "description": "cheville, côté latéral"
      },
      "relations": [],
      "repere_existant": {
@@ -13558,7 +13558,7 @@
       "etendue": "petite",
       "relief": "plan",
       "intensite": "nette",
-      "description": "surface triangulaire prolongée par le bord interosseux"
+      "description": "triangle rugueux dans la continuité du bord interosseux"
      },
      "relations": [
       {
@@ -13625,7 +13625,7 @@
       "etendue": "petite",
       "relief": "creux",
       "intensite": "nette",
-      "description": "dépression derrière la facette malléolaire (fosse rétromalléolaire)"
+      "description": "creux en arrière de la facette malléolaire, dit fosse rétromalléolaire"
      },
      "relations": [],
      "repere_existant": {
@@ -13973,7 +13973,7 @@
       "face": "postérieure",
       "niveau": "entre les deux tubercules",
       "reperes": [
-       "tendon du long fléchisseur de l'hallux"
+       "le long fléchisseur de l'hallux y glisse"
       ],
       "orientation": "vertical",
       "etendue": "court",
@@ -14170,7 +14170,7 @@
       "face": "médiale",
       "niveau": "sous le sustentaculum tali",
       "reperes": [
-       "tendon du long fléchisseur de l'hallux"
+       "le long fléchisseur de l'hallux y glisse"
       ],
       "orientation": "oblique en avant",
       "etendue": "longue",
@@ -14234,7 +14234,7 @@
       "face": "latérale",
       "niveau": "entre talus et calcanéus",
       "reperes": [
-       "sillons du talus et du calcanéus"
+       "un sillon sur chaque os, talus et calcanéus"
       ],
       "orientation": "oblique en avant et en dehors",
       "etendue": "tunnel",
@@ -14368,7 +14368,7 @@
       "face": "inférieure",
       "niveau": "face plantaire",
       "reperes": [
-       "en arrière du sillon du long fibulaire"
+       "plus en arrière que le sillon du long fibulaire"
       ],
       "orientation": "transversale",
       "etendue": "petite",

@@ -40,6 +40,7 @@ import {
 } from "./vendor/three.bundle.js";
 import * as leitner from "./leitner.js";
 import * as suivi from "./suivi.js";
+import { grader } from "./reponses.js";
 import * as moteur from "./moteur.js";
 import { FAR_CELL, FAR_THIN, PLACE, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, packVertices, readModel, readPatches, renormal } from "./calculs.js";
 import * as ouvriers from "./ouvriers.js";
@@ -74,6 +75,7 @@ var $ = (i) => document.querySelector(i),
     lymphoid: "#7fbf7a",
     nervous: "#e6c84f",
     visceral: "#b98ad0",
+    female: "#d98aa0",
     regions: "#7f8c99",
     reference: "#5fa8d3",
   },
@@ -302,6 +304,7 @@ function frameWholeBody(i) {
   camGo(n, new Vector3(0, 0.9, e), i);
 }
 var viewOffset = -1;
+var SIDE_PANEL = matchMedia("(max-width: 899px) and (max-height: 480px) and (orientation: landscape)"); // phone on its side, as in index.html
 function updateViewOffset() {
   let i = canvas.clientWidth,
     t = canvas.clientHeight,
@@ -309,7 +312,8 @@ function updateViewOffset() {
     x = 0; // wide screen, brain mode: the model moves out from under the sheet
   if (i < 900) {
     let n = [$("#exam"), $("#motion"), $("#quiz"), $("#mastery"), $("#sheet")].find((x) => !x.hidden);
-    if (n) e = Math.round(n.offsetHeight / 2);
+    if (n && SIDE_PANEL.matches && !n.classList.contains("mini")) x = Math.round(n.offsetWidth / 2);
+    else if (n) e = Math.round(n.offsetHeight / 2);
   } else if (brainSaved && !$("#sheet").hidden) x = Math.round($("#sheet").offsetWidth / 2);
   if (e + x * 1e4 !== viewOffset) {
     viewOffset = e + x * 1e4;
@@ -329,7 +333,7 @@ function frameStructures(i, t = 1.4, hit) {
   let e = unionBoxes(Array.isArray(i) ? i : [i]);
   if (e.isEmpty()) return;
   let n = e.getBoundingSphere(new Sphere());
-  flyTo(n.center, Math.max(n.radius, 0.01) * t, null, hit);
+  flyTo(n.center, Math.max(n.radius, brainSaved?.female ? 0.035 : 0.01) * t, null, hit); // wider in the female pelvis: its vessels would hide an ovary
 }
 
 // ---- Navigation: wheel zoom toward the pointer, keyboard.
@@ -781,7 +785,7 @@ var RUN_LEAST = 8000,
     new Promise((go) => addEventListener("load", () => setTimeout(go, 1500)))
       .then(() => fetch("data/envers.json"))
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
-      .then((ids) => void (openSheets = new Set(ids)))
+      .then(async (ids) => void (openSheets = new Set(ids.concat((await femaleFile)?.ouvertes || []))))
       .catch((e) => console.warn("Faces arrière", e)); // everything keeps its back faces
 // The runs of a view of a chunk: groups (materialIndex 1: with back faces), or a boolean if it is all of one kind (true: no back faces).
 function backRuns(c) {
@@ -1571,7 +1575,9 @@ function labelsPlace() {
   if (markedLandmark) {
     Ji.copy(landmarkMarker.position).project(camera);
     n.hidden = Ji.z > 1;
-    n.style.transform = `translate3d(${(((Ji.x + 1) / 2) * cw).toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(10px,-50%)`;
+    let x = ((Ji.x + 1) / 2) * cw,
+      left = x + 10 + n.offsetWidth > cw - (cw < 900 ? 84 : 8); // it would go under the toolbar: on the other side of the point
+    n.style.transform = `translate3d(${x.toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(${left ? "calc(-100% - 10px)" : "10px"},-50%)`;
   }
   for (let s of examState.pins) {
     Ji.copy(s.p).project(camera);
@@ -2099,6 +2105,29 @@ canvas.addEventListener("webglcontextrestored", () => {
   fibAni = 0;
   coupeJob = null; // its first slices are lost
   requestRender(); // nothing else asks for an image
+});
+// Not given back within a few seconds while the page is in view: say so, and offer to reload where the student was.
+var viewLost = 0;
+function viewLostCheck() {
+  if (!viewLost) return;
+  if (document.hidden) return void (viewLost = setTimeout(viewLostCheck, 2000));
+  atlasFatal(
+    "L'affichage 3D s'est arrêté. Rechargez pour le retrouver, avec les mêmes couches et la même vue.",
+    () => {
+      if (!examState.on) resumeKeep();
+      location.reload();
+    },
+    true,
+  );
+}
+canvas.addEventListener("webglcontextlost", () => {
+  clearTimeout(viewLost);
+  viewLost = setTimeout(viewLostCheck, 4000);
+});
+canvas.addEventListener("webglcontextrestored", () => {
+  clearTimeout(viewLost);
+  viewLost = 0;
+  $("#fatal").hidden = true;
 });
 function farCopy(c, level) {
   let { geo, verts } = c.views[level],
@@ -3585,12 +3614,27 @@ function sceneParts(scene) {
   });
   return list;
 }
+// ---- Progress of the first file, the skeleton: on a slow network it takes seconds, with nothing else on the screen. onReceived is set by main
+// for that file only; the others show their progress in the layers panel.
+var onReceived = null;
+async function receive(r, total, told) {
+  if (!told || !r.body || !total) return r.arrayBuffer();
+  let reader = r.body.getReader(),
+    parts = [],
+    n = 0;
+  for (let c; !(c = await reader.read()).done; told(Math.min(1, n / total))) parts.push(c.value), (n += c.value.length);
+  let all = new Uint8Array(n);
+  n = 0;
+  for (let p of parts) all.set(p, n), (n += p.length);
+  return all.buffer;
+}
 function loadModelFile(i, t) {
+  let told = onReceived;
   if (!Rc[i] && PACKED)
     Rc[i] = fetch("data/modeles/" + atlasIndex.files[i].replace(/^.*\//, "").replace(".glb", ".bin"))
       .then((r) => {
         if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.arrayBuffer();
+        return receive(r, !r.headers.get("content-encoding") && +r.headers.get("content-length"), told);
       })
       .then((b) => {
         startMark("reçu");
@@ -3608,7 +3652,8 @@ function loadModelFile(i, t) {
     Rc[i] = fetch(e + atlasIndex.files[i].replace(".glb", ".json"))
       .then((n) => {
         if (!n.ok) throw new Error("HTTP " + n.status);
-        return n.json();
+        // The size sent is that of the compressed file: the one received is known from the model's, written in base64.
+        return told ? receive(n, (atlasIndex.systems[0].bytes[0] * 4) / 3, told).then((b) => JSON.parse(new TextDecoder().decode(b))) : n.json();
       })
       .then((n) => {
         startMark("reçu");
@@ -3725,6 +3770,26 @@ var added = null,
       urls = q == null ? ["data/ajouts.json"] : q.split(",").flatMap((r) => (/^[\w-]+$/.test(r) ? `outils/ajouts/${r}.json` : []));
     return Promise.all(urls.map((u) => fetch(u).then((r) => (r.ok ? r.json() : null)))).catch((e) => (console.error("Ajouts", e), []));
   })();
+// ---- The female pelvis: a layer of its own (key « female »), put at the end of the index, after everything else, so that no number moves. data/femme.json
+// (names, groups, structures) is read at the start, for the search; the shapes only when the mode opens (section « Female pelvis »).
+var femaleFile = fetch("data/femme.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null),
+  female = { names: Infinity, from: {} }; // names: index of its first name; from: {English name: where its shape comes from}
+async function femaleMerge() {
+  let f = await femaleFile;
+  if (!f) return;
+  let { names: N, groups: G, systems, structs, files } = atlasIndex,
+    n = N.length,
+    g = G.length,
+    sys = systems.length;
+  N.push(...f.names);
+  G.push(...f.groups.map(([k, up]) => [k + n, up < 0 ? -1 : up + g]));
+  structs.push(...f.structs.map(([id, k, side, grp]) => [id, k + n, side, sys, grp + g, files.length]));
+  systems.push({ key: "female", fr: "Bassin féminin", desc: "femme", files: [files.length], bytes: [f.bytes], shared: false, n: f.structs.length });
+  files.push("../data/bassin.glb");
+  female = { names: n, from: f.sources };
+}
 async function addedMerge() {
   atlasIndex.snc.end = atlasIndex.structs.length; // the rebuilt CNS structures stop here
   let F = (await addedFile).filter(Boolean),
@@ -3860,6 +3925,7 @@ function showAllStructures() {
   updateHiddenChip();
 }
 function deselect() {
+  placeUnfade();
   markedLandmark = null;
   landmarkMarker.visible = false;
   $("#mark").hidden = true;
@@ -3868,15 +3934,19 @@ function deselect() {
   requestRender();
 }
 async function selectStructure(i, t = {}) {
-  if (brainKeep && !brainKeep.has(i) && !studyAdd(i)) leaveBrain();
+  if (isFemale(i)) {
+    if (!brainSaved?.female && !(await toggleFemale())) return;
+    studyAdd(i);
+  } else if (brainKeep && !brainKeep.has(i) && !studyAdd(i)) leaveBrain();
   let e = layers[i.sys];
   if (!e.on || e.state !== "on") {
     toast(`Chargement : ${e.fr}\u2026`, 6e4);
     try {
       await setLayer(e, true, true);
-    } finally {
-      toast("");
+    } catch {
+      return; // loadLayer has said it, and its message must stay
     }
+    toast("");
   }
   if (i.hidden) {
     i.hidden = false;
@@ -4071,7 +4141,8 @@ function rlfPick(o, p, tol, nf) {
 // à un échantillon de ses sommets, repère monde). Courbe : le point au 1/6 s'il est aussi sur l'os, sinon son
 // point le plus proche. À une articulation (base d'une phalange contre la trochlée de la précédente), parmi les
 // points à 3 mm près, le premier qui est plus près de cet os que des autres os portant ce relief. Renvoie le
-// point (monde) et le relief.
+// point (monde), ramené sur la surface de l'os (une sphère posée au milieu d'une tête ou d'un trou n'y est pas), la
+// normale de l'os à cet endroit et le relief.
 // Échantillon (~1500) des sommets d'une structure, repère monde, et distance d'un point à cet échantillon.
 function rlfE(s) {
   let m = s.meshes[0],
@@ -4115,7 +4186,13 @@ function rlfVol(o, nom, st, sx, mp) {
     D = rlfD,
     V = E(st),
     W = (p) => [p[0] * sx, p[1], p[2]],
-    K = [];
+    K = [],
+    set = (c) => {
+      let g = st.meshes[0].geometry;
+      if (!g.boundsTree) computeBoundsTree.call(g);
+      if (c) c.p = g.boundsTree.closestPointToPoint(new Vector3().fromArray(c.p)).point.toArray();
+      return c;
+    };
   for (let r of Object.values(o.reliefs)) {
     if (r.nom !== nom) continue;
     for (let e of r.el) {
@@ -4124,7 +4201,8 @@ function rlfVol(o, nom, st, sx, mp) {
           s = Math.max(1, Math.floor(n / 24)),
           L = [];
         for (let j = 0; j < n; j += s) L.push(W(e.ech.slice(j * 3, j * 3 + 3)));
-        let f = W(e.ech.slice(Math.floor(n / 6) * 3, Math.floor(n / 6) * 3 + 3)),
+        let k = Math.floor(n / 6),
+          f = W(e.ech.slice(k * 3, k * 3 + 3)),
           ds = L.map((p) => D(p, V)),
           i = ds.indexOf(Math.min(...ds)),
           d6 = D(f, V);
@@ -4133,20 +4211,27 @@ function rlfVol(o, nom, st, sx, mp) {
             ? {
                 d: d6,
                 p: f,
+                n: e.en && W(e.en.slice(k * 3, k * 3 + 3)),
                 r,
               }
             : {
                 d: ds[i],
                 p: L[i],
+                n: e.en && W(e.en.slice(i * s * 3, i * s * 3 + 3)),
                 r,
               },
         );
       } else
-        for (let q of e.spheres) {
-          let p = W(q);
+        {
+          // The spheres of a process go from its root to its tip: the middle one of those on this bone.
+          let ds = e.spheres.map((q) => D(W(q), V)),
+            d = Math.min(...ds),
+            on = [...ds.keys()].filter((i) => ds[i] <= d + 0.006),
+            i = on[on.length >> 1];
           K.push({
-            d: D(p, V),
-            p,
+            d,
+            p: W(e.spheres[i]),
+            n: e.normales && W(e.normales[i]),
             r,
           });
         }
@@ -4158,23 +4243,55 @@ function rlfVol(o, nom, st, sx, mp) {
     let O = structures
       .filter((s) => s !== st && s.meshes.length && mp.get(s.id) && Object.values(mp.get(s.id).reliefs).some((r) => r.nom === nom))
       .map(E);
-    return A.find((c) => O.every((V) => c.d <= D(c.p, V))) || K[0];
+    return set(A.find((c) => O.every((V) => c.d <= D(c.p, V))) || K[0]);
   }
-  return K[0];
+  return set(K[0]);
 }
 var rlfCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-function rlfShow(nom, p, go) {
+// n : normale de l'os au point ; un relief caché fait tourner la vue vers elle.
+function rlfShow(nom, p, go, n) {
   markedLandmark = {
     p,
   };
   landmarkMarker.visible = true;
   $("#mark").textContent = rlfCap(nom);
   $("#mark").hidden = false;
-  if (go) flyTo(new Vector3().fromArray(p), 0.05);
+  if (go) {
+    let at = new Vector3().fromArray(p),
+      { dir, clear } = rlfView(at, n);
+    flyTo(at, 0.05, dir);
+    // The dot is drawn over what hides it: say so.
+    if (!clear) toast("Caché derrière d'autres structures : touchez « Isoler » pour le voir.", 5000);
+  }
   requestRender();
 }
+// From where to look at a point: as now if nothing hides it, else turned towards the side the bone faces there (n), halfway or fully.
+function rlfView(at, n) {
+  let now = camera.position.clone().sub(controls.target).normalize(),
+    far = fitDistance(0.05) * 1.15,
+    tries = [now],
+    ms = [];
+  if (n) {
+    let d = new Vector3().fromArray(n).normalize();
+    // Never straight from above or below, where the view has no upright.
+    if (Math.hypot(d.x, d.z) < 0.4) d.add(new Vector3(now.x, 0, now.z || 0.01).normalize().multiplyScalar(0.5)).normalize();
+    let half = d.clone().add(now);
+    if (half.length() > 0.2) tries.push(half.normalize());
+    tries.push(d);
+  }
+  for (let l of layers)
+    if (l.on && l.state === "on") for (let m of l.meshes) if (isPickable(m.userData.st) && !isGhosted(m.userData.st)) ms.push(m);
+  for (let dir of tries) {
+    // focusPoint, not firstHit: no raycast tree is built for the meshes the ray enters.
+    let eye = at.clone().addScaledVector(dir, far);
+    raycaster.set(eye, dir.clone().negate());
+    let h = focusPoint(ms);
+    if (!h || h.distanceTo(eye) > far - 0.004) return { dir, clear: true };
+  }
+  return { dir: tries.at(-1), clear: false };
+}
 async function rlfOs(st, hit, tch) {
-  let m = await rlfLoad(),
+  let [m, { relief: same }] = await Promise.all([rlfLoad(), landmarkLoad()]),
     o = m.get(st.id);
   if (!o || selected !== st) return;
   let sx = /\.r$/.test(st.id) ? -1 : 1;
@@ -4199,13 +4316,21 @@ async function rlfOs(st, hit, tch) {
   let V = rlfE(st),
     L = [...new Map(Object.values(o.reliefs).map((r) => [r.nom, r])).values()].filter((r) => rlfLa(o, r.nom, V, sx));
   $("#sheetBody").append(createEl("h3", "", `Reliefs (${L.length})`));
-  let d = createEl("div", "links");
+  let d = createEl("div", "links"),
+    lms = landmarksByStruct.get(st.i) || [];
   for (let r of L) {
-    let b = createEl("button", "link", rlfCap(r.nom));
+    let b = createEl("button", "link", rlfCap(r.nom)),
+      // The landmark that is this relief, for its fiche: the one of the same name first.
+      all = lms.filter((l) => same[names[l.n][0]] === r.nom),
+      lm = all.find((l) => names[l.n].some((x) => x && fold(x) === fold(r.nom))) || all[0];
     b.onclick = () => {
-      let f = rlfVol(o, r.nom, st, sx, m),
-        q = f.r;
-      rlfShow(q.parent && o.reliefs[q.parent] ? o.reliefs[q.parent].nom + " — " + q.nom : q.nom, f.p, true);
+      let p = r.parent && o.reliefs[r.parent],
+        label = p ? p.nom + " — " + r.nom : r.nom;
+      if (lm) return void showLandmark(lm, label);
+      $("#sheetBody .lmcard")?.remove();
+      landmarkShown = null;
+      let f = rlfVol(o, r.nom, st, sx, m);
+      rlfShow(label, f.p, true, f.n);
     };
     d.append(b);
   }
@@ -4213,12 +4338,61 @@ async function rlfOs(st, hit, tch) {
 }
 
 // ---- Structure sheet (fillSheet): layer chip, breadcrumbs, fiche from facts.json, landmarks, description.
-function showLandmark(i) {
-  markedLandmark = i;
-  landmarkMarker.visible = true;
-  $("#mark").textContent = displayName(i.n);
-  $("#mark").hidden = false;
-  flyTo(new Vector3().fromArray(i.p), 0.06);
+// ---- Landmarks. Their positions in data/index.json are those of the labels of the source drawings, up to 7 cm off the bone.
+// data/reperes.json (checked by outils/reperes.mjs) says where a landmark can be shown: « relief », the relief of data/reliefs-geo that is
+// the same thing, or « point », its own position when it is on the structure. Any other shows the whole structure without a point, and
+// says so. The fiche of a landmark goes on top of the sheet of its structure.
+var landmarkData = null,
+  landmarkShown = null;
+function landmarkLoad() {
+  return (landmarkData ||= fetch("data/reperes.json")
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .catch(() => ((landmarkData = null), { relief: {}, point: [] })));
+}
+// Where to show a landmark: {p, n}, or null when the place is not known.
+async function landmarkPlace(lm) {
+  let { relief, point } = await landmarkLoad(),
+    en = names[lm.n][0],
+    st = structures[lm.t];
+  if (point.includes(en)) return { p: lm.p };
+  if (!relief[en]) return null;
+  let m = await rlfLoad(),
+    o = m.get(st.id);
+  return (o && rlfVol(o, relief[en], st, st.side === 2 ? -1 : 1, m)) || null;
+}
+// label: the name of the relief, when it was opened from the list of reliefs.
+async function showLandmark(lm, label = displayName(lm.n)) {
+  let st = structures[lm.t],
+    note = landmarkCard(lm, label);
+  landmarkShown = lm;
+  markedLandmark = null;
+  landmarkMarker.visible = false;
+  $("#mark").hidden = true;
+  requestRender();
+  let f = await landmarkPlace(lm);
+  if (selected !== st || landmarkShown !== lm) return;
+  if (f) return rlfShow(label, f.p, true, f.n);
+  note.hidden = false;
+  toast(`${rlfCap(label)} : emplacement exact non indiqué.`, 4000);
+  frameStructures(st);
+}
+// Name, note and fiche of the landmark; returns the note, shown only when there is no point.
+function landmarkCard(lm, label) {
+  let st = structures[lm.t],
+    layer = layers[st.sys],
+    card = createEl("div", "lmcard"),
+    note = createEl("p", "", `Emplacement exact non indiqué dans l'atlas. Structure montrée en entier : ${structureLabel(st)}.`),
+    fiche = createEl("div", "fiche"),
+    la = names[lm.n][2];
+  $("#sheetBody .lmcard")?.remove();
+  note.hidden = true;
+  card.append(createEl("h4", "", rlfCap(label)));
+  if (la) card.append(createEl("p", "la", la));
+  card.append(note, fiche);
+  $("#sheetBody").prepend(card);
+  $("#sheet").scrollTop = 0;
+  showFiche(fiche, [layer], names[lm.n][0], "h3");
+  return note;
 }
 function structureLink(i, t) {
   let e = structsByEnglishName.get(i);
@@ -4253,10 +4427,11 @@ function fillFicheList(i, t, e) {
 }
 var descCache = {};
 function loadDescriptions(i) {
+  if (i === "femme") return Promise.resolve({}); // the female pelvis has sheets only, no Wikipedia text
   if (!descCache[i])
     descCache[i] = fetch(`data/desc/${i}.json`)
-      .then((t) => (t.ok ? t.json() : {}))
-      .catch(() => ({}));
+      .then((t) => (t.ok ? t.json() : Promise.reject(t.status)))
+      .catch(() => (delete descCache[i], {})); // asked again at the next sheet
   return descCache[i];
 }
 function fillSheet(i) {
@@ -4264,6 +4439,7 @@ function fillSheet(i) {
   let [t, e, n] = names[i.n],
     s = layers[i.sys];
   $("#sheet").hidden = false;
+  $("#sheet").scrollTop = $("#sheetBody").scrollTop = 0;
   $("#sName").textContent = structureLabel(i);
   let r = $("#sSub");
   r.textContent = "";
@@ -4280,6 +4456,7 @@ function fillSheet(i) {
   o.append(a);
   if (i.grp >= 0) o.append(groupCrumbs(groupPath(i.grp)));
   neuroSheet(o, i);
+  femaleSheet(o, i);
   let u = [];
   if (facts.muscles[t]) u.push(facts.muscles[t]);
   for (let d of Object.keys(facts.rel)) {
@@ -4369,8 +4546,8 @@ var ficheFrCache = {};
 function loadFiches(d) {
   if (!ficheFrCache[d])
     ficheFrCache[d] = fetch(`data/fiches/${d}.json`)
-      .then((t) => (t.ok ? t.json() : {}))
-      .catch(() => ({}));
+      .then((t) => (t.ok ? t.json() : Promise.reject(t.status)))
+      .catch(() => (delete ficheFrCache[d], {}));
   return ficheFrCache[d];
 }
 // Fills box with the fiche of an English name, from the first desc file of the layers that has it. factsTitle, the heading of the
@@ -4381,7 +4558,7 @@ function showFiche(box, lays, en, heading, factsTitle) {
     if (!f) return;
     box.append(createEl(heading, "", "Fiche"));
     for (let [k, label] of FICHE_FR_FIELDS) if (f[k]) box.append(createEl("h5", "", label), createEl("p", "", f[k]));
-    box.append(createEl("p", "en", "Fiche rédigée par IA d'après Wikipédia (CC BY-SA) et le cours, à vérifier en cas de doute."));
+    box.append(createEl("p", "en", lays.some((l) => l.key === "female") ? "Fiche rédigée par IA, à vérifier dans un ouvrage d'anatomie en cas de doute." : "Fiche rédigée par IA d'après Wikipédia (CC BY-SA) et le cours, à vérifier en cas de doute."));
     if (factsTitle) {
       factsTitle.textContent = "En résumé";
       factsTitle.hidden = false;
@@ -4431,23 +4608,101 @@ function groupCrumbs(path) {
 async function selectGroup(g, opts = {}) {
   let members = groupMembers(g);
   if (!members.length) return;
-  if (brainKeep && !members.every((s) => brainKeep.has(s) || studyAdd(s))) leaveBrain();
+  await openTogether(members, { g });
+  fillGroupSheet(g);
+  if (opts.focus) frameGroup(members);
+}
+// Several structures chosen together: their layers opened, all of them lit. what goes into selectedGroup.
+async function openTogether(members, what) {
+  if (members.every(isFemale)) {
+    if (!brainSaved?.female && !(await toggleFemale())) return;
+    members.forEach(studyAdd);
+  } else if (brainKeep && !members.every((s) => brainKeep.has(s) || studyAdd(s))) leaveBrain();
   let sys = new Set(members.map((s) => s.sys)),
     need = [...sys].map((k) => layers[k]).filter((l) => !l.on || l.state !== "on");
   if (need.length) {
     toast(`Chargement : ${need.map((l) => l.fr).join(", ")}\u2026`, 6e4);
     try {
       await Promise.all(need.map((l) => setLayer(l, true)));
-    } finally {
-      toast("");
+    } catch {
+      return; // loadLayer has said it, and its message must stay
     }
+    toast("");
   }
   markedLandmark = null;
   landmarkMarker.visible = false;
   $("#mark").hidden = true;
-  setHighlight(null, { g, members: new Set(members), sys });
-  fillGroupSheet(g);
-  if (opts.focus) frameGroup(members);
+  setHighlight(null, { ...what, members: new Set(members), sys });
+}
+// ---- Places of data/recherche.json (carpal tunnel, arteries of the leg…): a text and the structures found there, on the left side. What is
+// not of the place is faded, else it would hide it; placeFaded: until the sheet is closed or something else is searched.
+var placeFaded = false;
+function placeUnfade() {
+  if (!placeFaded) return;
+  placeFaded = false;
+  if (!fadeOthers) return;
+  fadeOthers = false;
+  $("#aFade").setAttribute("aria-pressed", false);
+  markAllChunksDirty();
+  updateHiddenChip();
+}
+async function selectPlace(p) {
+  await openTogether(p.sts, { g: null, place: p });
+  toast("");
+  placeFaded ||= !fadeOthers;
+  fadeOthers = true;
+  markAllChunksDirty();
+  requestRender();
+  $("#sheet").hidden = false;
+  $("#sName").textContent = p.fr;
+  $("#sSub").textContent = "";
+  sheetActions(true);
+  let o = $("#sheetBody");
+  o.textContent = "";
+  o.append(createEl("span", "chip", "R\xE9gion"));
+  if (p.note) o.append(createEl("p", "", p.note));
+  o.append(createEl("h3", "", `${p.note ? "Structures \xE0 voir" : "Structures principales"} (${p.sts.length})`));
+  memberList(o, p.sts);
+  placeFrame(p);
+}
+function placeFrame(p) {
+  let all = unionBoxes(p.sts),
+    box = p.frame && unionBoxes(p.frame);
+  // A region: what its structures take up inside its box (the vessels go on beyond).
+  if (p.box) box = new Box3(new Vector3(p.box[0], p.box[2], p.box[4]), new Vector3(p.box[1], p.box[3], p.box[5])).intersect(all);
+  if (box.isEmpty()) box = all;
+  let ball = box.getBoundingSphere(new Sphere());
+  if (!p.relief) return flyTo(ball.center, Math.max(ball.radius, 0.03) * 1.2, new Vector3().fromArray(p.vue).normalize());
+  // A hole of a bone: the point of its relief.
+  let st = p.frame[0],
+    now = selectedGroup;
+  rlfLoad().then((m) => {
+    let o = m.get(st.id),
+      f = o && rlfVol(o, p.relief[1], st, st.side === 2 ? -1 : 1, m);
+    if (selectedGroup !== now) return;
+    if (f) rlfShow(p.fr, f.p, true, f.n);
+    else frameStructures(st);
+  });
+}
+// The structures of these English names, left side or median, without the muscle attachments; a muscle modelled by its heads gives them.
+function namedStructures(list) {
+  let out = [];
+  for (let en of list) {
+    let some = structures.filter((s) => s.side !== 2 && names[s.n][0] === en && layers[s.sys].key !== "insertions");
+    if (!some.length) {
+      let g = atlasIndex.groups.findIndex(([n]) => names[n][0] === en);
+      if (g >= 0) some = groupMembers(g).filter((s) => s.side !== 2 && layers[s.sys].key !== "insertions");
+    }
+    if (!some.length) {
+      let end = " of " + en.toLowerCase().replace(/ muscle$/, "");
+      some = structures.filter((s) => {
+        let n = names[s.n][0].toLowerCase().replace(/ muscle$/, "");
+        return s.side !== 2 && layers[s.sys].key === "muscular" && n.endsWith(end) && /^(.* )?(head|part) of /.test(n);
+      });
+    }
+    out.push(...some);
+  }
+  return [...new Set(out)];
 }
 // Seen from the side, a left+right group spans the whole chest: frame only the side facing the camera.
 function frameGroup(members) {
@@ -4472,6 +4727,7 @@ function fillGroupSheet(g) {
   let [en, fr, la] = names[atlasIndex.groups[g][0]],
     members = groupMembers(g);
   $("#sheet").hidden = false;
+  $("#sheet").scrollTop = $("#sheetBody").scrollTop = 0;
   $("#sName").textContent = fr || en;
   let sub = $("#sSub");
   sub.textContent = "";
@@ -4494,6 +4750,9 @@ function fillGroupSheet(g) {
     if (d && selectedGroup && selectedGroup.g === g) appendDescription(desc, d);
   });
   o.append(createEl("h3", "", `Structures incluses (${members.length})`));
+  memberList(o, members);
+}
+function memberList(o, members) {
   let list = createEl("div", "glist"),
     rows = members
       .map((st) => {
@@ -4878,7 +5137,7 @@ function buildLayerList() {
     t.bar = createEl("span", "bar");
     e.append(n, s, o, a, t.bar);
     if (t.key === "fascia") p2Slider(e);
-    i.append(e);
+    if (t.key !== "female") i.append(e); // opened by its mode only
   }
 }
 
@@ -4886,7 +5145,8 @@ function buildLayerList() {
 var searchSystem = -1;
 // Last results opened, on this device: "kind|English name" (indices move from one version of the data to the next).
 const RECENT_KEY = "atlas-recherches",
-  recentId = (a) => (a.g != null ? "g" : a.lm ? "l" : layers[a.sys].key) + "|" + names[a.n][0];
+  recentId = (a) => (a.place ? "p|" + a.place.fr : recentName(a)),
+  recentName = (a) => (a.g != null ? "g" : a.lm ? "l" : layers[a.sys].key) + "|" + names[a.n][0];
 function recentList() {
   try {
     let r = JSON.parse(localStorage.getItem(RECENT_KEY));
@@ -4901,24 +5161,59 @@ function recentAdd(a) {
     localStorage.setItem(RECENT_KEY, JSON.stringify([id, ...recentList().filter((x) => x !== id)].slice(0, 5)));
   } catch {}
 }
-// One result: a group, a landmark or a structure.
+// What finds the results (recherche.js) and its words (data/recherche.json), read when the search field is first used.
+var searchFind = null,
+  searchAsked = null;
+function searchLoad() {
+  let words = () => fetch("data/recherche.json").then((r) => (r.ok ? r.json() : Promise.reject()));
+  return (searchAsked ||= Promise.all([import("./recherche.js"), words()])
+    .then(([{ searchTool, regionPlaces }, data]) => {
+      let places = data.lieux.map((l) => {
+        let frame = namedStructures(l.relief ? [l.relief[0]] : l.cadre || []);
+        return { ...l, frame, sts: [...new Set([...namedStructures(l.n), ...frame])] };
+      });
+      if (course) places.push(...regionPlaces(data, course.exam, namedStructures, (s) => layers[s.sys].key));
+      for (let place of places) {
+        let { fr, sts } = place;
+        searchEntries.push({ place, sts, count: sts.length, sysSet: new Set(sts.map((s) => s.sys)), f: fold(fr), k: fold(fr) });
+      }
+      searchFind = searchTool(
+        searchEntries.map((a) => {
+          let p = a.place,
+            kind = p ? "place" : a.g != null ? "group" : a.lm ? "landmark" : layers[a.sys].key === "insertions" ? "insertion" : "part";
+          // « Canal ulnaire (loge de Guyon) » answers to both its names.
+          let all = p ? [p.fr, ...p.fr.split(/ \(|\)/), ...(p.aussi || [])] : names[a.n];
+          return { a, kind, names: all, fr: p ? p.fr : displayName(a.n), more: a.pk, count: a.count };
+        }),
+        data,
+      );
+    })
+    .catch(() => {
+      searchAsked = null;
+    }));
+}
+// One result: a place, a group, a landmark or a structure.
 function searchRow(a) {
-  let [c, l, u] = names[a.n],
+  let [c, l, u] = a.place ? ["", a.place.fr, a.place.note ? "" : "structures principales"] : names[a.n],
     h = createEl("button", "res"),
     f = createEl("span", "", l || c),
-    grp = a.g != null;
+    grp = a.g != null,
+    kind = a.place
+      ? "r\xE9gion"
+      : grp
+        ? `groupe \xB7 ${a.count} structure${a.count > 1 ? "s" : ""}`
+        : (a.lm ? "rep\xE8re \xB7 " : "") + layers[a.sys].fr;
   f.append(createEl("small", "", u || (l ? c : "")));
-  h.append(
-    f,
-    createEl("span", "tag", grp ? `groupe \xB7 ${a.count} structure${a.count > 1 ? "s" : ""}` : (a.lm ? "rep\xE8re \xB7 " : "") + layers[a.sys].fr),
-  );
+  h.append(f, createEl("span", "tag", kind));
   h.onclick = async () => {
     recentAdd(a);
     closeOverlays();
+    placeUnfade();
     searchSystem = -1;
     $("#q").blur();
     $("#q").value = "";
-    if (grp) selectGroup(a.g, { focus: true });
+    if (a.place) selectPlace(a.place);
+    else if (grp) selectGroup(a.g, { focus: true });
     else if (a.lm) {
       await selectStructure(structures[a.lm.t]);
       showLandmark(a.lm);
@@ -4960,26 +5255,33 @@ function renderSearch() {
     return;
   }
   i.append(e);
-  let s = t.split(/\s+/).filter(Boolean),
-    r = [];
-  let gr = [];
-  for (let a of searchEntries) {
-    let grp = a.g != null;
-    if (searchSystem >= 0 && (grp ? !a.sysSet.has(searchSystem) : a.sys !== searchSystem)) continue;
-    if (grp && !t) continue;
-    let own = s.every((l) => a.k.includes(l));
-    // A group also answers through the names of its ancestors (« œil » : Bulbe oculaire), after those that answer by their own.
-    if (!own && !(grp && s.every((l) => a.k.includes(l) || a.pk.includes(l)))) continue;
-    let c = !own ? 3 : t ? (a.f.startsWith(t) ? 0 : a.f.includes(" " + t) ? 1 : 2) : 0;
-    (grp ? gr : r).push([c, a]);
+  let inSystem = (a) => searchSystem < 0 || (a.sysSet ? a.sysSet.has(searchSystem) : a.sys === searchSystem),
+    // Without recherche.js (first letters typed, or no network): the names that contain every word.
+    res = t && searchFind ? searchFind($("#q").value) : null,
+    words = t.split(/\s+/).filter(Boolean),
+    first = (a) => (names[a.n] || []).some((x) => x && fold(x).startsWith(t)), // then the names that begin with the text come first
+    plainFind = () => {
+      let all = searchEntries.filter((a) => (t || (a.g == null && !a.place)) && words.every((w) => a.k.includes(w)));
+      return t ? [...all.filter(first), ...all.filter((a) => !first(a))] : all;
+    },
+    found = (res ? res.found.map((x) => x.a) : plainFind()).filter(inSystem);
+  if (res?.note) i.append(createEl("p", "hint", res.note));
+  if (res?.instead) i.append(createEl("p", "hint", `R\xE9sultats pour \xAB\xA0${res.instead}\xA0\xBB :`));
+  // The muscle attachments repeat the names of the muscles: folded under them.
+  let attached = (a) => a.sts && !a.place && layers[a.sys].key === "insertions",
+    under = t && searchSystem < 0 ? found.filter(attached) : [];
+  if (under.length === found.length) under = [];
+  let groups = 0,
+    list = found.filter((a) => (!under.length || !attached(a)) && (!t || (a.g == null && !a.place) || ++groups <= 10)),
+    o = t ? 80 : 1e3;
+  if (!found.length && !res?.note) i.append(createEl("p", "hint", "Aucune structure ne correspond. Essayez le nom latin ou anglais."));
+  i.append(...list.slice(0, o).map(searchRow));
+  if (list.length > o) i.append(createEl("p", "hint", `${list.length - o} autres r\xE9sultats, pr\xE9cisez la recherche.`));
+  if (under.length) {
+    let d = createEl("details");
+    d.append(createEl("summary", "", `Insertions musculaires (${under.length})`), ...under.slice(0, o).map(searchRow));
+    i.append(d);
   }
-  r.sort((a, c) => a[0] - c[0]);
-  gr.sort((a, c) => a[0] - c[0] || c[1].count - a[1].count);
-  for (let [, a] of gr.slice(0, 6)) i.append(searchRow(a));
-  let o = t ? 80 : 1e3;
-  if (!r.length && !gr.length) i.append(createEl("p", "hint", "Aucune structure ne correspond. Essayez le nom latin ou anglais."));
-  for (let [, a] of r.slice(0, o)) i.append(searchRow(a));
-  if (r.length > o) i.append(createEl("p", "hint", `${r.length - o} autres r\xE9sultats, pr\xE9cisez la recherche.`));
 }
 
 // ---- Wiring of the buttons of index.html.
@@ -4999,6 +5301,7 @@ function wireUi() {
       closeOverlays("#results");
       $("#results").hidden = false;
       renderSearch();
+      if (!searchFind) searchLoad().then(() => searchFind && !$("#results").hidden && renderSearch());
     };
   i.addEventListener("focus", () => {
     // A system chosen in an earlier search must not filter this one unseen.
@@ -5021,6 +5324,7 @@ function wireUi() {
     }
   };
   $("#tBrain").onclick = toggleBrain;
+  $("#tFemale").onclick = toggleFemale;
   lobeMenuBuild();
   wireCut();
   $("#tUndo").onclick = () => {
@@ -5032,7 +5336,7 @@ function wireUi() {
       updateHiddenChip();
     } else if (e) showStructures(e);
   };
-  $("#tReset").onclick = () => (topo.saved ? topoFly(topo.cur) : motion.on ? motionFrame() : brainSaved ? frameBrain() : masteryKeep ? frameMastery() : cases.on ? caseFrame() : frameWholeBody());
+  $("#tReset").onclick = () => (topo.saved ? topoFly(topo.cur) : motion.on ? motionFrame() : brainSaved ? frameBrain() : masteryKeep ? frameMastery() : cases.on ? caseFrame() : examState.on ? examState.frame() : frameWholeBody());
   $("#mMotion").onclick = () => (motion.on ? leaveMotion() : enterMotion());
   $("#mvQuit").onclick = leaveMotion;
   $("#hiddenChip").onclick = showAllStructures;
@@ -5062,6 +5366,7 @@ function wireUi() {
     updateHiddenChip();
   };
   $("#aFade").onclick = () => {
+    placeFaded = false;
     fadeOthers = !fadeOthers;
     if (fadeOthers) undoStack.push(FADE_MARK);
     $("#aFade").setAttribute("aria-pressed", fadeOthers);
@@ -5069,7 +5374,9 @@ function wireUi() {
     updateHiddenChip();
   };
   $("#aFocus").onclick = () =>
-    (selected || selectedGroup) && (selected ? frameStructures(selected) : frameGroup([...selectedGroup.members]));
+    selected
+      ? frameStructures(selected)
+      : selectedGroup && (selectedGroup.place ? placeFrame(selectedGroup.place) : frameGroup([...selectedGroup.members]));
   $("#aOther").onclick = () => {
     if (!selected) return;
     let e = structures.find((n) => n.n === selected.n && n.sys === selected.sys && n.side && n.side !== selected.side);
@@ -5086,7 +5393,7 @@ function wireUi() {
         try {
           localStorage.setItem("atlas-qualite", e.dataset.q);
         } catch {}
-        location.hash = e.dataset.q;
+        history.replaceState(history.state, "", "#" + e.dataset.q); // no entry to come back to
         location.reload();
       }
     };
@@ -5227,7 +5534,30 @@ function nextQuestion() {
   askQuestion(i, t);
 }
 // Shows a Localiser or Nommer question (quizState.mode) about t, an entry of the candidates i.
+// Wrong answers of « Nommer »: the same kind of structure first (nerve for a nerve), from the chapter, then from the same place in the body.
+var structCentre = (s) => (s.box || (s.box = unionBoxes([s]))).getCenter(new Vector3());
+function nearFirst(s, list) {
+  let c = structCentre(s),
+    far = new Map(list.map((u) => [u, Math.round(Math.min(...u.map((x) => (x.meshes.length ? structCentre(x).distanceTo(c) : 9))) / 0.06)]));
+  return list.sort((x, y) => far.get(x) - far.get(y));
+}
+function wrongNames(s, same, others) {
+  let taken = new Set([displayName(s.n)]),
+    out = [],
+    add = (list) => {
+      for (let u of list) {
+        let name = displayName(u[0].n);
+        if (out.length < 3 && !taken.has(name)) taken.add(name), out.push(u);
+      }
+    };
+  add(same);
+  if (out.length < 3)
+    add(nearFirst(s, layers[s.sys].structs.filter((x) => x.meshes.length && !x.veil && !/bursa|sheath/i.test(x.id) && names[x.n][1]).map((x) => [x])));
+  add(others);
+  return out;
+}
 function askQuestion(i, t) {
+  freshScreen();
   Object.assign(quizState, {
     cur: t,
     tries: 0,
@@ -5246,6 +5576,7 @@ function askQuestion(i, t) {
     );
     return;
   }
+  $("#qSkip").hidden = false;
   let s = t[Math.floor(Math.random() * t.length)];
   fadeOthers = true;
   setHighlight(s);
@@ -5254,7 +5585,7 @@ function askQuestion(i, t) {
     o = r.filter((u) => u[0].grp === s.grp),
     a = shuffle(r.filter((u) => u[0].grp !== s.grp)),
     c = shuffle(i.filter((u) => u[0].n !== s.n && u[0].sys !== s.sys)),
-    l = [...shuffle(o), ...a, ...c].slice(0, 3);
+    l = wrongNames(s, [...shuffle(o), ...nearFirst(s, a)], c);
   for (let u of shuffle([t, ...l])) {
     let h = createEl("button", "btn", displayName(u[0].n));
     h.onclick = () => answer(h, u === t);
@@ -5270,7 +5601,13 @@ function askQuestion(i, t) {
     if (h) h.classList.add(f ? "ok" : "bad");
     if (!f) [...n.children].find((d) => d.textContent === displayName(t[0].n)).classList.add("ok");
     $("#quizScore").textContent = `${quizState.score} / ${quizState.total}`;
-    quizState.timer = setTimeout(nextQuestion, f ? 900 : 2200);
+    quizState.timer = setTimeout(nextQuestion, f ? 900 : 6000);
+    if (f) return;
+    // Time to look at the structure and at its name; a button goes on sooner.
+    let on = createEl("button", "btn primary", "Suivante");
+    on.onclick = nextQuestion;
+    $("#qSkip").hidden = true;
+    n.append(on);
   }
   clockStart(() => {
     toast("Temps écoulé.", 1800);
@@ -5311,6 +5648,25 @@ function answerFind(i) {
     if (quizState.tries >= 3) revealAnswer();
   }
 }
+
+// ---- Double taps. The button of the next question lies where the last tap was: a second tap there, before the new screen can be read,
+// would answer it or skip it. Each new question calls freshScreen; that second tap is dropped, a tap anywhere else counts.
+var freshAt = -1e4,
+  lastTap = null,
+  freshScreen = () => (freshAt = performance.now());
+document.addEventListener(
+  "click",
+  (e) => {
+    if (!e.isTrusted || !e.detail) return; // keyboard, or a click made by the code
+    let now = performance.now(),
+      before = lastTap;
+    lastTap = { x: e.clientX, y: e.clientY, t: now };
+    if (!before || before.t > freshAt || now - before.t > 700 || Math.hypot(e.clientX - before.x, e.clientY - before.y) > 40) return;
+    e.preventDefault();
+    e.stopPropagation();
+  },
+  true,
+);
 
 // ---- Time limit of the Nommer questions, those of « À revoir » included (#qClock in the quiz menu, off by default, key atlas-chrono).
 // The clock belongs to one question: it stops by itself once that question is answered, skipped or left. A step counts for 250 ms at most,
@@ -5522,144 +5878,34 @@ function Sm(i, t, e, n, s) {
   }
   return a;
 }
-var YS = new Set(["muscle", "musculus", "m", "le", "la", "les", "du", "de", "des", "d", "l", "of", "the", "gauche", "droit", "droite"]),
-  ZS = {
-    a: "artere",
-    aa: "arteres",
-    v: "veine",
-    vv: "veines",
-    n: "nerf",
-    nn: "nerfs",
-    art: "artere",
-    lig: "ligament",
-    br: "branche",
-    rameau: "branche",
-    rameaux: "branches",
-  };
-// Words that tell two neighbours apart (superficial or deep branch, long or short extensor): one line per meaning. A typing slip is
-// allowed in them, never one for another, however long the rest of the name.
-var PRECISIONS = [
-  "superficiel superficielle superficial superficialis",
-  "profond profonde deep profundus profunda",
-  "anterieur anterieure anterior",
-  "posterieur posterieure posterior",
-  "superieur superieure superior",
-  "inferieur inferieure inferior",
-  "medial mediale medialis",
-  "lateral laterale lateralis",
-  "median mediane medianus",
-  "moyen moyenne medius middle",
-  "long longue longus",
-  "court courte brevis short",
-  "grand grande major magnus great",
-  "petit petite minor minimus small",
-  "interne internal internus",
-  "externe external externus",
-  "commun commune common communis",
-  "palmaire palmar palmaris",
-  "dorsal dorsale dorsalis",
-  "plantaire plantar plantaris",
-  "adducteur adductor",
-  "abducteur abductor",
-].map((l) => l.split(" "));
-function precisionOf(word) {
-  let w = word.replace(/s$/, ""),
-    best = -1,
-    least = w.length >= 7 ? 3 : w.length >= 5 ? 2 : 1; // typing slips allowed: one less
-  PRECISIONS.forEach((l, k) => {
-    for (let x of l) {
-      let d = Tm(w, x.replace(/s$/, ""));
-      if (d < least) [least, best] = [d, k];
-    }
-  });
-  return best;
-}
-// {rest: the other words, has: the meanings of PRECISIONS found}. A word of known (the expected name) that is not one of them is never
-// taken for a slip.
-function precisions(words, known = []) {
-  let has = new Set(),
-    rest = words.filter((w) => {
-      let k = known.includes(w) && !PRECISIONS.some((l) => l.includes(w.replace(/s$/, "")) || l.includes(w)) ? -1 : precisionOf(w);
-      if (k >= 0) has.add(k);
-      return k < 0;
-    });
-  return { rest, has };
-}
-function bm(i) {
-  return fold(i)
-    .replace(/[^a-z0-9]+/g, " ")
-    .split(" ")
-    .map((t) => ZS[t] || t)
-    .filter((t) => t && !YS.has(t));
-}
-function Tm(i, t) {
-  let e = Array.from(
-    {
-      length: t.length + 1,
+// Written answers are corrected by reponses.js. Another structure close to this one that the same words would name as well makes an answer
+// incomplete; place: the region of the exam, which an answer may add.
+var ANSWER_KINDS = { skeletal: "os", muscular: "muscle", arteries: "artere", veins: "veine", nervous: "nerf" },
+  ANSWER_ADVICE = {
+    juste: "",
+    faux: "",
+    voisin: "Presque : ce n'est pas la bonne branche ou la bonne partie.",
+    incomplet: "Incomplet : ce nom ne suffit pas à désigner cette structure.",
+  },
+  answers = null;
+function answerGrade(text, st, list = names[st.n], place = "") {
+  answers ||= grader(names.slice(0, female.names)); // the female pelvis is never asked in an exam
+  let zone = st.box && st.box.clone().expandByScalar(0.05),
+    near = new Map();
+  return answers.grade(text, list, {
+    kind: ANSWER_KINDS[layers[st.sys].key],
+    own: [st.n],
+    place,
+    near: (n) => {
+      if (!near.has(n))
+        near.set(n, !zone || (structsByEnglishName.get(names[n][0]) || []).some((s) => s.box && (s.side === st.side || !s.side || !st.side) && zone.intersectsBox(s.box)));
+      return near.get(n);
     },
-    (n, s) => s,
-  );
-  for (let n = 1; n <= i.length; n++) {
-    let s = e[0];
-    e[0] = n;
-    for (let r = 1; r <= t.length; r++) {
-      let o = e[r];
-      e[r] = Math.min(e[r] + 1, e[r - 1] + 1, s + (i[n - 1] === t[r - 1] ? 0 : 1));
-      s = o;
-    }
-  }
-  return e[t.length];
+  });
 }
-// Every name of the atlas as answers are read: an answer that is exactly the name of another structure is not a slip.
-var knownNames = null;
-function answerMatches(i, t) {
-  return nameMatches(i, names[t.n]);
-}
-function nameMatches(i, list) {
-  let e = bm(i);
-  if (!e.length) return false;
-  let n = e.join(" ");
-  if (list.some((s) => s && bm(s).join(" ") === n)) return true;
-  knownNames ||= new Set(names.flatMap((l) => l.filter(Boolean).map((s) => bm(s).join(" "))));
-  if (knownNames.has(n)) return false;
-  for (let s of list) {
-    if (!s) continue;
-    let r = bm(s),
-      o = r.join(" ");
-    let close =
-        Tm(n, o) <= Math.max(1, Math.floor(o.length * 0.15)) ||
-        (e.length === r.length && e.every((a) => r.includes(a))) ||
-        (e.length >= 2 && e.length >= r.length - 1 && e.every((a) => r.some((c) => Tm(a, c) <= 1))),
-      given = precisions(e, r),
-      due = precisions(r, r);
-    if (given.has.size !== due.has.size || [...given.has].some((k) => !due.has.has(k))) continue;
-    // « Nerf radial superficiel » for « Branche superficielle du nerf radial ».
-    if (close || (due.has.size && sameRest(given.rest, due.rest))) return true;
-  }
-  return false;
-}
-// The words left once the precisions are out: the same, « branche » or « nerf » aside.
-function sameRest(a, b) {
-  let core = (l) => l.filter((w) => !/^(branches?|branch|divisions?|ramus|rami|nerfs?|nerves?|nervus|nervi)$/.test(w)),
-    x = core(a),
-    y = core(b);
-  return x.length > 0 && x.length === y.length && x.every((w) => y.some((v) => Tm(w, v) <= (v.length > 4 ? 1 : 0)));
-}
-// Why a wrong answer was close: the right nerve or muscle, but not the right branch or part. "" when it was not.
-function answerAdvice(text, st) {
-  let e = bm(text);
-  for (let s of names[st.n]) {
-    if (!s) continue;
-    let r = bm(s),
-      given = precisions(e, r),
-      due = precisions(r, r);
-    if (!due.has.size && !given.has.size) continue;
-    if (!sameRest(given.rest, due.rest)) continue;
-    if ([...given.has].some((k) => !due.has.has(k))) return "Presque : ce n'est pas la bonne branche ou la bonne partie.";
-    return "Incomplet : il fallait préciser la branche ou la partie.";
-  }
-  return "";
-}
+// A mode opened while an exam was loading: it stays, the exam does not start over it.
+var otherMode = () => examState.on || motion.on || quizState.on || !!brainSaved || !!masteryKeep || !!topo.saved;
+var examNames = (found) => new Set([...found.keys()].map((s) => s.n)).size;
 async function startExam() {
   leaveMotion();
   let i = examRegions.find((p) => p.id === $("#exRegion").value),
@@ -5669,6 +5915,7 @@ async function startExam() {
   closeOverlays();
   if (quizState.on) quitQuiz();
   deselect();
+  let ask = ++quizAsk;
   toast("Pr\xE9paration de la r\xE9gion, chargement des muscles, vaisseaux et nerfs\u2026", 18e4);
   let ks = new Set(EXAM_LAYERS);
   if (i.ns)
@@ -5683,7 +5930,7 @@ async function startExam() {
   }
   // The pins are set on the surface: wait for the anatomical fixes, which move nerves and vessels by up to 3 cm.
   while (p1Busy || p1Q.length || layers.some((l) => l.state === "loading")) await new Promise((p) => setTimeout(p, 50));
-  // A quiz or another mode opened during the loading would stay on under the exam.
+  if (ask !== quizAsk || otherMode()) return void toast("");
   studyEnter();
   await new Promise((p) => setTimeout(p, 40));
   scene.updateMatrixWorld(true);
@@ -5711,24 +5958,40 @@ async function startExam() {
   let l = Sm(c, a, new Set(), r, o),
     u = l,
     h = new Set();
-  if (e) {
-    for (let [p, y] of l) {
-      if (layers[p.sys].key === "muscular" && y.frac >= 0.25) h.add(p);
+  // Deep: the muscles in front are lifted, then those behind them, as long as that shows more of the structures to know.
+  if (e)
+    for (let pass = 0, off = h; pass < 4 && (!pass || examNames(u) < XS * 1.5); pass++) {
+      off = new Set(off);
+      let muscles = [...a].filter((y) => layers[y.sys].key === "muscular" && !off.has(y));
+      for (let [p, y] of Sm(muscles, a, off, r, o)) if (y.frac >= 0.25) off.add(p);
+      let next = Sm(c, a, off, r, o);
+      if (!pass || examNames(next) > examNames(u)) [h, u] = [off, next];
     }
-    u = Sm(c, a, h, r, o);
-  }
   let f = shuffle([...u.entries()]);
   if (e) f.sort((p, y) => l.has(p[0]) - l.has(y[0]));
+  // The structures were looked for along parallel rays: from the place the camera takes, one in front may still hide the point. The pin
+  // goes to the point nearest the middle of the structure that is seen from there, away from the other pins if one is.
+  let ball = r.getBoundingSphere(new Sphere()),
+    eye = ball.center.clone().addScaledVector(o, -Math.min(4, Math.max(0.05, fitDistance(ball.radius * 0.8) * 1.15))),
+    solid = [...a].filter((y) => !h.has(y)).flatMap((y) => y.meshes),
+    seen = (st, p) => {
+      Mm.set(eye, p.clone().sub(eye).normalize());
+      let hit = Mm.intersectObjects(solid, false).find((k) => r.containsPoint(k.point));
+      return hit && hit.object.userData.st === st && hit.point.distanceTo(p) < 0.004;
+    },
+    apart = (p) => g.every((q) => p.clone().sub(q.p).projectOnPlane(o).length() > ball.radius * 0.07);
   let d = new Set(),
     g = [];
   for (let [p, y] of f) {
     if (d.has(p.n) || g.length >= XS) continue;
-    d.add(p.n);
     let v = y.vis.reduce((T, w) => T.add(w), new Vector3()).divideScalar(y.vis.length),
-      x = y.vis.reduce((T, w) => (w.distanceToSquared(v) < T.distanceToSquared(v) ? w : T));
+      free = y.vis.sort((T, w) => T.distanceToSquared(v) - w.distanceToSquared(v)).filter((w) => seen(p, w)),
+      x = free.find(apart) || free[0];
+    if (!x) continue;
+    d.add(p.n);
     g.push({
       st: p,
-      p: x.clone().addScaledVector(o, -0.002),
+      p: x.clone().addScaledVector(eye.clone().sub(x).normalize(), 0.002),
       ans: "",
       ok: null,
     });
@@ -5745,6 +6008,7 @@ async function startExam() {
     show: a,
     pins: g,
     cur: 0,
+    place: i.fr,
     title: `${i.fr} \xB7 vue ${t.fr} \xB7 plan ${e ? "profond" : "superficiel"}`,
   });
   fadeOthers = false;
@@ -5779,7 +6043,10 @@ async function startExam() {
   viewOffset = -1;
   updateViewOffset();
   let m = r.getBoundingSphere(new Sphere());
-  flyTo(m.center, m.radius * 0.8, o.clone().negate());
+  if (i.ns && g.length < XS)
+    toast(`${plural(g.length, "structure")} à nommer : ce sont les seules bien visibles dans ce plan, sur ${i.ns.size} au programme de la région.`, 5e3);
+  examState.frame = () => flyTo(m.center, m.radius * 0.8, o.clone().negate());
+  examState.frame();
   showPin(0, true);
 }
 function showPin(i, t) {
@@ -5802,6 +6069,26 @@ function updateExamScore() {
   $("#examCount").textContent = `Note : ${i} / ${examState.pins.length}`;
   if (examState.pins.some((t) => t.ans.trim())) studyExam("Entra\xEEnement", examState.title, i, examState.pins.length);
 }
+// The names of a corrected exam go to the spaced repetition and to the statistics; a correction changed by hand replaces the first one.
+function examRecord(rows) {
+  examState.cards = new Map();
+  for (let [n, ok] of rows) {
+    if (n !== null) {
+      if (!examState.cards.has(n)) examState.cards.set(n, reviewCard(n));
+      reviewProgress.set(names[n][0], leitner.answerCard(examState.cards.get(n), ok, reviewToday()));
+    }
+    studyAnswer("tp", ok);
+  }
+  reviewSave();
+}
+function examRevise(n, ok) {
+  if (!examState.cards) return; // a blank exam is not recorded
+  if (n !== null) {
+    reviewProgress.set(names[n][0], leitner.answerCard(examState.cards.get(n), ok, reviewToday()));
+    reviewSave();
+  }
+  studyAnswer("tp", ok ? 1 : -1, 0);
+}
 function finishExam() {
   examState.done = true;
   examState.time = Date.now();
@@ -5811,7 +6098,8 @@ function finishExam() {
   i.hidden = false;
   i.textContent = "";
   examState.pins.forEach((s, r) => {
-    s.ok = answerMatches(s.ans, s.st);
+    let grade = answerGrade(s.ans, s.st, undefined, examState.place);
+    s.ok = grade === "juste";
     let [o, a, c] = names[s.st.n],
       l = createEl("div", "row");
     l.dataset.i = r;
@@ -5822,7 +6110,7 @@ function finishExam() {
       createEl("small", "", [c, layers[s.st.sys].fr].filter(Boolean).join(" \xB7 ")),
       createEl("span", "yours", s.ans.trim() ? `Votre r\xE9ponse : ${s.ans.trim()}` : "Pas de r\xE9ponse"),
     );
-    let advice = s.ok ? "" : answerAdvice(s.ans, s.st);
+    let advice = ANSWER_ADVICE[grade];
     if (advice) h.append(createEl("span", "yours", advice));
     h.onclick = () => showPin(r);
     let f = createEl("button", "verdict"),
@@ -5836,6 +6124,7 @@ function finishExam() {
       };
     f.onclick = () => {
       s.ok = !s.ok;
+      examRevise(s.st.n, s.ok);
       d();
       updateExamScore();
     };
@@ -5852,22 +6141,24 @@ function finishExam() {
   let n = createEl("button", "btn", "Quitter");
   n.onclick = () => quitExam();
   t.append(e, n);
-  i.append(
+  i.prepend(
     createEl(
       "p",
       "en",
-      "La correction automatique tol\xE8re les fautes de frappe et les abr\xE9viations a., v., n. Touchez \xAB Juste \xBB ou \xAB Faux \xBB pour la rectifier, et une ligne pour voir la structure.",
+      "La correction automatique tol\xE8re les fautes de frappe et les abr\xE9viations a., v., n. Touchez \xAB Juste \xBB ou \xAB Faux \xBB pour la rectifier, et une ligne pour voir la structure. Les noms manqu\xE9s reviendront dans \xAB \xC0 revoir aujourd'hui \xBB.",
     ),
-    t,
   );
+  i.append(t);
+  i.scrollTop = 0;
   updateExamScore();
-  if (examState.pins.some((s) => s.ans.trim())) studyAnswer("tp", examState.pins.filter((s) => s.ok).length, examState.pins.length);
+  if (examState.pins.some((s) => s.ans.trim())) examRecord(examState.pins.map((s) => [s.st.n, s.ok]));
   viewOffset = -1;
   showPin(0, true);
 }
 function quitExam(i) {
   if (examState.timed) timedClear();
   examState.on = false;
+  examState.cards = null;
   examState.pins = [];
   renderer.clippingPlanes = [];
   $("#pins").textContent = "";
@@ -5937,6 +6228,7 @@ var STATION = { count: 10, bare: 2, ms: 12e4, layers: ["skeletal", "joints", "mu
   stationSeen = new Set(),
   stationMark = (n) => String(n).replace(".", ","),
   stationNames = (s) => (s.repere ? s.noms : [...names[s.st.n], ...(s.noms || [])]),
+  stationGrade = (text, s) => answerGrade(text, s.st, stationNames(s)),
   stationTitle = (s) => (!s.st ? "Question sans \xE9pingle" : s.repere ? s.noms[0][0].toUpperCase() + s.noms[0].slice(1) : displayName(s.st.n));
 function wireTimed() {
   let set = (timed) => {
@@ -5979,8 +6271,7 @@ async function startTimed() {
     return;
   }
   while (p1Busy || p1Q.length || layers.some((l) => l.state === "loading")) await new Promise((p) => setTimeout(p, 50));
-  // Another mode opened during the loading: it stays, the exam does not start over it.
-  if (ask !== quizAsk || examState.on) return;
+  if (ask !== quizAsk || otherMode()) return void toast("");
   studyEnter();
   let byId = new Map(structures.map((s) => [s.id, s]));
   for (let s of stationBank) if (s.s) s.st = byId.get(s.s);
@@ -5989,6 +6280,7 @@ async function startTimed() {
     on: true,
     done: false,
     timed: true,
+    title,
     list: stationDraw(zone).map((s) => ({ ...s, ans: "", ans2: "", ok: null, pts: null })),
     pins: [],
     cur: 0,
@@ -6016,7 +6308,8 @@ function stationPlace(s) {
   }
   $("#pins").textContent = "";
   examState.pins = [];
-  if (!s.st) return requestRender();
+  examState.frame = () => frameWholeBody();
+  if (!s.st) return examState.frame();
   let el = createEl("div", "pin cur");
   el.innerHTML = '<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M3.5 1.5h27a2 2 0 0 1 1.8 2.9L17 39 1.7 4.4a2 2 0 0 1 1.8-2.9z"/></svg>';
   el.append(createEl("span", "", String(examState.cur + 1)));
@@ -6024,9 +6317,11 @@ function stationPlace(s) {
   let p = new Vector3(...s.p);
   examState.pins = [{ st: s.st, p, el, ans: "" }];
   updateViewOffset();
-  flyTo(p, 0.11, new Vector3(...s.d));
+  examState.frame = () => flyTo(p, 0.11, new Vector3(...s.d));
+  examState.frame();
 }
 function stationShow(i) {
+  freshScreen();
   examState.cur = i;
   let s = examState.list[i],
     last = i === examState.list.length - 1;
@@ -6055,8 +6350,8 @@ function stationScore() {
     sum += (s.ok ? 0.5 : 0) + (s.pts || 0);
     due += s.pts === null;
   }
-  $("#examCount").textContent = `Note : ${stationMark(sum)} / ${examState.list.length}` + (due ? ` \xB7 ${due} \xE0 juger` : "");
-  if (stationTried()) studyExam("Examen", examState.title, sum, examState.list.length);
+  $("#examCount").textContent = `Note${due ? " provisoire" : ""} : ${stationMark(sum)} / ${examState.list.length}` + (due ? ` \xB7 ${due} \xE0 juger` : "");
+  if (stationTried()) studyExam(due ? "Examen, pas entièrement jugé" : "Examen", examState.title, sum, examState.list.length);
 }
 // An exam left blank is not a mark.
 function stationTried() {
@@ -6073,18 +6368,19 @@ function finishTimed() {
     rows = [];
   box.hidden = false;
   box.textContent = "";
-  box.append(createEl("p", "en", "Le nom est corrig\xE9 automatiquement. Pour la question, comparez votre r\xE9ponse \xE0 celle attendue et donnez-vous les points."));
+  box.append(createEl("p", "en", "Le nom est corrig\xE9 automatiquement : touchez \xAB Juste \xBB ou \xAB Faux \xBB pour le rectifier. Les noms manqu\xE9s reviendront dans \xAB \xC0 revoir aujourd'hui \xBB. Pour la question, comparez votre r\xE9ponse \xE0 celle attendue et donnez-vous les points."));
   examState.list.forEach((s, i) => {
     let row = createEl("div", "row station"),
       what = createEl("button", "what"),
       ask = createEl("div", "ask"),
       choice = createEl("div", "marks"),
       full = s.st ? 0.5 : 1;
-    s.ok = s.st ? nameMatches(s.ans, stationNames(s)) : null;
+    let grade = s.st ? stationGrade(s.ans, s) : "";
+    s.ok = s.st ? grade === "juste" : null;
     if (!s.ans2.trim()) s.pts = 0;
     what.append(createEl("b", "", stationTitle(s)));
     if (s.st) what.append(createEl("span", "yours", s.ans.trim() ? `Votre r\xE9ponse : ${s.ans.trim()}` : "Pas de r\xE9ponse"));
-    let advice = s.st && !s.repere && !s.ok ? answerAdvice(s.ans, s.st) : "";
+    let advice = s.st && !s.repere ? ANSWER_ADVICE[grade] : "";
     if (advice) what.append(createEl("span", "yours", advice));
     what.onclick = () => stationSee(i);
     let mine = s.ans2.trim();
@@ -6108,7 +6404,7 @@ function finishTimed() {
         stationScore();
       };
     verdict.title = "Changer la correction";
-    verdict.onclick = () => ((s.ok = !s.ok), draw());
+    verdict.onclick = () => ((s.ok = !s.ok), examRevise(s.repere ? null : s.st.n, s.ok), draw());
     row.append(createEl("span", "num", String(i + 1)), what);
     if (s.st) row.append(verdict);
     else row.classList.add("bare");
@@ -6125,7 +6421,7 @@ function finishTimed() {
   box.append(btns);
   for (let [, draw] of rows) draw();
   let named = examState.list.filter((s) => s.st);
-  if (stationTried()) studyAnswer("tp", named.filter((s) => s.ok).length, named.length);
+  if (stationTried()) examRecord(named.map((s) => [s.repere ? null : s.st.n, s.ok]));
   box.scrollTop = 0;
   viewOffset = -1;
   stationSee(examState.cur);
@@ -6159,6 +6455,11 @@ function initCourse(c) {
   names.forEach((x, k) => by.has(x[0]) || by.set(x[0], k));
   let id = (e) => by.get(e),
     ok = (k) => k != null;
+  // A more precise French name than that of index.json, for two structures that have the same.
+  for (let [e, fr] of Object.entries(c.noms || {})) {
+    let k = id(e);
+    if (ok(k)) names[k][1] = fr;
+  }
   for (let [e, al] of Object.entries(c.alias)) {
     let k = id(e);
     if (ok(k)) names[k].push(...al);
@@ -6261,6 +6562,7 @@ function nextFicheQuestion() {
 }
 // Shows a question about the fiche f; the wrong answers come from P first.
 function askFiche(P, f) {
+  freshScreen();
   Object.assign(quizState, {
     cur: f,
     tries: 0,
@@ -6318,8 +6620,9 @@ function askFiche(P, f) {
   } else {
     e.append(T[1] + " : " + displayName(f.k) + " ?");
     show();
+    // Also left out: the answers of other muscles that would be right here too, or right but less complete (proches, data/cours.json).
     let o = [],
-      seen = new Set([f[T[0]]]);
+      seen = new Set([f[T[0]], ...(course.proches?.[T[0]]?.[names[f.k][0]] || []).map((m) => course.fiches[m]?.[T[0]])]);
     for (let x of shuffle([...P, ...courseFiches])) {
       if (!seen.has(x[T[0]]) && o.length < 3) {
         seen.add(x[T[0]]);
@@ -6370,22 +6673,30 @@ function frameBrain(dir) {
   let b = unionBoxes([...(brainKeep || groupMembers(atlasIndex.groups.findIndex((g) => names[g[0]][0] === "Brain")).filter((s) => s.chunk))]);
   if (b.isEmpty()) return;
   let s = b.getBoundingSphere(new Sphere());
-  flyTo(s.center, s.radius * 0.9, (dir || new Vector3(1, 0.2, 0.5)).normalize());
+  flyTo(s.center, s.radius * 0.9, (dir || (brainSaved?.female ? new Vector3(0.45, 0.5, 1) : new Vector3(1, 0.2, 0.5))).normalize());
+}
+// What « Cerveau » and « Bassin féminin » put away, and leaveBrain gives back.
+function soloState() {
+  return {
+    lay: layers.map((r) => r.on),
+    hid: new Set(structures.filter((s) => s.hidden)),
+    nc: undoStack.slice(),
+    ti: fadeOthers,
+    t: (cameraTween ? cameraTween.toT : controls.target).clone(),
+    p: (cameraTween ? cameraTween.toP : camera.position).clone(),
+  };
 }
 async function toggleBrain() {
-  if (brainSaved) return leaveBrain();
+  if (brainSaved) {
+    let other = brainSaved.female;
+    leaveBrain();
+    if (!other) return;
+  }
   let nv = layers.find((r) => r.key === "nervous");
   if (!nv) return;
   let G = atlasIndex.groups,
     b = G.findIndex((g) => names[g[0]][0] === "Brain"),
-    st = (brainSaved = {
-      lay: layers.map((r) => r.on),
-      hid: new Set(structures.filter((s) => s.hidden)),
-      nc: undoStack.slice(),
-      ti: fadeOthers,
-      t: controls.target.clone(),
-      p: camera.position.clone(),
-    });
+    st = (brainSaved = soloState());
   brainFull = groupMembers(b).filter((s) => s.sys === nv.i);
   brainKeep = new Set(brainFull);
   brainAll = new Set([...brainFull, ...groupMembers(G.findIndex((g) => names[g[0]][0] === "Meninges")).filter((s) => s.sys === nv.i)]);
@@ -6394,26 +6705,32 @@ async function toggleBrain() {
     .catch(() => {});
   $("#tBrain").setAttribute("aria-pressed", true);
   if (selected && !brainKeep.has(selected)) deselect();
-  for (let r of layers) {
-    if (r !== nv && r.on) setLayer(r, false);
-  }
-  undoStack.length = 0;
-  markAllChunksDirty();
-  updateHiddenChip();
-  if (nv.state !== "on") toast(`Chargement : ${nv.fr}\u2026`, 6e4);
-  let face = new Texture();
-  face.colorSpace = "srgb";
-  shaderWarm("cut", [materials.plain, highlightMaterial, cutMaterial(face)], { planes: [new Plane(new Vector3(0, 0, -1), 0)] });
-  try {
-    await setLayer(nv, true);
-  } catch {
-    if (brainSaved === st) leaveBrain();
-    return;
-  }
+  if (!(await soloShow(nv))) return;
   if (brainSaved === st) {
     toast("Encéphale seul. Touchez de nouveau « Cerveau » pour revenir.", 3500);
     frameBrain();
   }
+}
+// Leaves one layer on. False when it could not load, or when the mode was left meanwhile.
+async function soloShow(layer) {
+  let st = brainSaved;
+  for (let r of layers) {
+    if (r !== layer && r.on) setLayer(r, false);
+  }
+  undoStack.length = 0;
+  markAllChunksDirty();
+  updateHiddenChip();
+  if (layer.state !== "on") toast(`Chargement : ${layer.fr}\u2026`, 6e4);
+  let face = new Texture();
+  face.colorSpace = "srgb";
+  shaderWarm("cut", [materials.plain, highlightMaterial, cutMaterial(face)], { planes: [new Plane(new Vector3(0, 0, -1), 0)] });
+  try {
+    await setLayer(layer, true);
+  } catch {
+    if (brainSaved === st) leaveBrain();
+    return false;
+  }
+  return brainSaved === st;
 }
 // ---- Lobes (#tLobes, in brain mode, or whenever the nervous layer is shown among the others; there, « Ouvrir le crâne » takes away what
 // covers the brain: the bones of the vault with their muscles, insertions and regions, the base stays): takes away or puts back at once a whole hemisphere, or one lobe of one side, never gyrus by
@@ -6474,7 +6791,7 @@ function lobeSet(ks, sides, on) {
 }
 function lobeReady() {
   let nv = layers.find((r) => r.key === "nervous");
-  return !!brainKeep || (!!nv && nv.on && nv.state === "on" && !quizState.on && !examState.on && !motion.on && !masteryKeep);
+  return brainSaved ? !brainSaved.female : (!!nv && nv.on && nv.state === "on" && !quizState.on && !examState.on && !motion.on && !masteryKeep);
 }
 var skullParts = null;
 function skullList() {
@@ -6491,8 +6808,13 @@ function skullList() {
 function lobeSync() {
   let ready = lobeReady();
   $("#tLobes").hidden = !ready;
-  $("#tStudy").hidden = !brainKeep;
-  if (!brainKeep) $("#studyMenu").hidden = true;
+  let pelvis = !!brainSaved?.female;
+  $("#tStudy").hidden = !brainKeep || pelvis;
+  if ($("#tStudy").hidden) $("#studyMenu").hidden = true;
+  $("#tPelvis").hidden = !pelvis;
+  if (!pelvis) $("#pelvisMenu").hidden = true;
+  $("#tBrain").hidden = pelvis; // one mode at a time in the toolbar: four buttons at most on a phone
+  $("#tFemale").hidden = !!brainSaved && !pelvis;
   if (!ready) return void ($("#lobeMenu").hidden = true);
   let bones = layers.find((r) => r.key === "skeletal");
   $("#lobeSkull").hidden = !!brainKeep || !bones.on;
@@ -6541,7 +6863,7 @@ function leaveBrain() {
   cutClose();
   brainSaved = brainKeep = brainAll = studyTheme = null;
   toast("");
-  $("#tBrain").setAttribute("aria-pressed", false);
+  for (let id of ["#tBrain", "#tFemale"]) $(id).setAttribute("aria-pressed", false);
   for (let s of structures) {
     if (s.hidden !== b.hid.has(s)) s.hidden = !s.hidden;
   }
@@ -6649,7 +6971,7 @@ async function studyOpen(t) {
   studyTheme = t;
   deselect();
   if (!(await studyShow(new Set(t ? studyMembers(t) : brainFull))) || studyTheme !== t) return;
-  for (let b of document.querySelectorAll("#studyThemes button")) b.setAttribute("aria-pressed", (t ? t.id : "") === b.dataset.t);
+  for (let b of document.querySelectorAll("#studyThemes button, #pelvisThemes button")) b.setAttribute("aria-pressed", (t ? t.id : "") === b.dataset.t);
   if (!t) return frameBrain();
   frameBrain(new Vector3().fromArray(t.vue));
   studySheet(t);
@@ -6677,7 +6999,7 @@ function studyLink(st, txt) {
   return b;
 }
 function studySheet(t) {
-  let o = studyHead(t.fr, `${t.cours} · synthèse corrigée`, "Étude du système nerveux central");
+  let o = brainSaved?.female ? studyHead(t.fr, "Texte rédigé par IA, à vérifier dans un ouvrage d'anatomie", "Bassin féminin") : studyHead(t.fr, `${t.cours} · synthèse corrigée`, "Étude du système nerveux central");
   for (let p of t.txt) o.append(studyText(createEl("p"), p, 1));
   let q = createEl("div", "endBtns");
   for (let [m, fr] of [
@@ -6750,7 +7072,7 @@ function neuroSheet(o, i) {
 }
 // The structure in place among its neighbours, seen through (« Estomper » makes them solid). What contains it stays out of the way.
 async function studyNear(i) {
-  if (!brainSaved) await toggleBrain();
+  if (!brainSaved || brainSaved.female) await toggleBrain();
   let set = new Set([i]);
   for (let [k, sts] of neighbours(i)) for (let s of sts) if (k !== "D" && names[s.n][0] !== "White matter of telencephalon") set.add(s);
   if (!(await studyShow(set))) return;
@@ -7020,9 +7342,79 @@ function cutPick(x, y) {
   return i ? { st: cut.list[i - 1], p } : null;
 }
 function wireCut() {
+  wireFemale();
   $("#cutBar input").oninput = (e) => cutMove(e.target.value / 1e3);
   $("#cutX").onclick = cutClose;
   for (let b of document.querySelectorAll("#cutBar [data-a]")) b.onclick = () => cutOpen(+b.dataset.a);
+}
+
+// ---- Female pelvis (#tFemale), built like « Cerveau » and sharing its state (brainSaved.female, brainKeep, sections, theme sheets, quiz): the
+// body of the atlas is that of a man, so this pelvis stands alone, with its own bones, where his is. Its layer loads on opening. A
+// structure of it chosen from the search opens the mode; a structure of the other body leaves it. Themes and texts: data/femme-etude.json.
+var femaleStudy = null;
+const isFemale = (s) => layers[s.sys].key === "female";
+// Where each shape comes from (data/femme.json, sources, written by outils/femme/generer.py).
+const FEMALE_FROM = {
+  hra: "Forme reconstruite sur le corps d'une femme de 59 ans (Visible Human ; Human Reference Atlas, HuBMAP), allégée. Après la ménopause, l'utérus et les ovaires sont plus petits que chez une jeune adulte.",
+  atlas: "Forme prise au corps masculin de l'atlas et amenée sur les os de ce bassin : attaches et trajet sont justes, épaisseur et courbure approchées.",
+  schema: "Absente de la reconstruction d'origine : forme schématique, dessinée d'après les ouvrages entre les repères de ce bassin.",
+};
+async function toggleFemale() {
+  if (brainSaved) {
+    let other = !brainSaved.female;
+    leaveBrain();
+    if (!other) return false;
+  }
+  let layer = layers.find((l) => l.key === "female");
+  if (!layer) return void toast("Le bassin féminin n'a pas pu être lu. Rechargez la page.", 4000);
+  let st = (brainSaved = { ...soloState(), female: true });
+  brainFull = layer.structs;
+  brainKeep = new Set(brainFull);
+  brainAll = new Set(brainFull);
+  $("#tFemale").setAttribute("aria-pressed", true);
+  if (selected && !isFemale(selected)) deselect();
+  femaleMenu();
+  if (!(await soloShow(layer)) || brainSaved !== st) return false;
+  toast("Bassin féminin seul. Touchez de nouveau « Bassin » pour revenir.", 3500);
+  frameBrain();
+  return true;
+}
+function femaleMenu() {
+  femaleStudy ||= fetch("data/femme-etude.json")
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then(({ themes }) => {
+      for (let t of [...themes, null]) {
+        let b = createEl("button", "", t ? t.fr : "Tout le bassin");
+        b.dataset.t = t ? t.id : "";
+        b.onclick = () => {
+          $("#pelvisMenu").hidden = true;
+          studyOpen(t).catch(() => {});
+        };
+        $("#pelvisThemes").append(b);
+      }
+    })
+    .catch(() => (femaleStudy = null));
+}
+function wireFemale() {
+  let act = (fr, f) => {
+    let b = createEl("button", "", fr);
+    b.onclick = () => (($("#pelvisMenu").hidden = true), f());
+    return b;
+  };
+  for (let [a, fr] of [
+    [0, "Sagittale médiane"],
+    [2, "Frontale"],
+    [1, "Horizontale"],
+  ])
+    $("#pelvisCuts").append(act(fr, () => cutOpen(a)));
+  $("#pelvisQuiz").append(
+    act("Localiser", () => startQuiz("find", true)),
+    act("Nommer", () => startQuiz("name", true)),
+  );
+}
+function femaleSheet(o, i) {
+  let from = isFemale(i) && FEMALE_FROM[female.from[names[i.n][0]]];
+  if (from) o.append(createEl("p", "en", from));
 }
 
 // ---- Exploded view: in isolation, the « Écarter » slider pushes each shown structure away from the centre of the shown set, along
@@ -7408,6 +7800,7 @@ function motionBuild(mv) {
     m.peak = Math.max(0.02, ...s.map(Math.abs));
   }
   motion.cache.set(key, b);
+  if (motion.cache.size > 4) motion.cache.delete(motion.cache.keys().next().value); // 2 to 4 MB each: only the last ones are kept
   return b;
 }
 var mvM = new Matrix4();
@@ -7516,8 +7909,8 @@ async function enterMotion(opts = {}) {
     hid: new Set(structures.filter((s) => s.hidden)),
     nc: undoStack.slice(),
     fade: fadeOthers,
-    t: controls.target.clone(),
-    p: camera.position.clone(),
+    t: (cameraTween ? cameraTween.toT : controls.target).clone(),
+    p: (cameraTween ? cameraTween.toP : camera.position).clone(),
   };
   let entry = motion.saved; // the mode can be left, and entered again, during each wait below: only the latest entry goes on
   Object.assign(motion, { on: true, ready: false, playing: false, quiz: null, card: null, b: null, mv: null });
@@ -7560,6 +7953,8 @@ function leaveMotion() {
   motionU.mvC.value.fill(0);
   motionAttributes(null);
   setMotionDefine(false);
+  motion.cache.clear();
+  for (let c of chunks) c.mvwAttr = null;
   $("#motion").hidden = true;
   $("#bar").hidden = false;
   $("#tools").hidden = false;
@@ -7622,7 +8017,7 @@ async function motionSelect(id, opts = {}) {
   if (motion.quiz) return;
   motionPanel();
   motionSeek(0);
-  motion.playing = !opts.paused;
+  motion.playing = !opts.paused && !camRM.matches; // the device asks for fewer animations: the student starts it
   motionPlayIcon();
 }
 function motionTint(m, a, color) {
@@ -7704,8 +8099,8 @@ function motionPanel() {
   $("#mvTitle").textContent = mv.fr;
   $("#mvZone").textContent = mv.zone;
   $("#mvNote").textContent = mv.segments
-    ? "Angles et longueurs calculés sur un modèle simplifié (axes fixes, longueur suivie le long du muscle)."
-    : "Angles et raccourcissements calculés sur un modèle simplifié (axe fixe, muscle en ligne droite de l'origine à la terminaison).";
+    ? "Pourcentages : longueur du muscle comparée au début du mouvement (− plus court, + plus long). Angles et longueurs calculés sur un modèle simplifié (axes fixes, longueur suivie le long du muscle)."
+    : "Pourcentages : longueur du muscle comparée au début du mouvement (− plus court, + plus long). Angles et longueurs calculés sur un modèle simplifié (axe fixe, muscle en ligne droite de l'origine à la terminaison).";
   let tl = createEl("div", "mvtl"),
     play = createEl("button", "iconb");
   play.id = "mvPlay";
@@ -8483,11 +8878,13 @@ function reviewSave() {
 }
 // id: the subject, given by the exercises that ask about several structures at once.
 function reviewRecord(n, right, id = "") {
+  if (n >= female.names) return void ($("#quizSaid").textContent = right ? "Juste." : `Faux : ${displayName(n)}.`); // its mode is not in the review nor in the statistics
   // Several touches can answer one question: only the first one counts in the log.
   if (id || quizState.told !== quizState.cur) {
     if (!id) {
       quizState.told = quizState.cur;
       quizState.log.set(n, right && quizState.log.get(n) !== false);
+      $("#quizSaid").textContent = right ? "Juste." : `Faux : ${displayName(n)}.`; // for screen readers
     }
     studyAnswer(id || subjectOf(n), right);
   }
@@ -8520,7 +8917,7 @@ function reviewIndex() {
   if (!structures.length) return new Map();
   if (!reviewItems) {
     reviewItems = new Map();
-    let add = (n, sys) => reviewItems.has(names[n][0]) || reviewItems.set(names[n][0], { n, sys });
+    let add = (n, sys) => n >= female.names || reviewItems.has(names[n][0]) || reviewItems.set(names[n][0], { n, sys });
     for (let s of structures) REVIEW_OUT.test(layers[s.sys].key) || add(s.n, s.sys);
     for (let f of courseFiches)
       add(
@@ -8556,9 +8953,9 @@ function reviewLabel() {
     news = `${fresh} nouvelle${fresh > 1 ? "s" : ""}`;
   $("#qReview b").textContent = `\xC0 revoir aujourd'hui (${due})`;
   $("#qReview small").textContent = due
-    ? `${due > REVIEW_DUE ? `Par s\xE9ances de ${REVIEW_DUE}` : "Les structures dont la r\xE9vision est due"}${fresh ? `, puis ${news} de : ${subject.now.t}` : ""}.`
+    ? `${due > REVIEW_DUE ? `Par s\xE9ances de ${REVIEW_DUE}` : "Les structures dont la r\xE9vision est due"}${fresh ? `, puis ${news} dans \xAB ${subject.now.t} \xBB` : ""}.`
     : fresh
-      ? `Rien \xE0 revoir : ${news} de : ${subject.now.t}.`
+      ? `Rien \xE0 revoir. ${news[0].toUpperCase()}${news.slice(1)} \xE0 d\xE9couvrir dans \xAB ${subject.now.t} \xBB.`
       : p
         ? "Rien \xE0 revoir pour l'instant."
         : "Rien \xE0 revoir. Choisissez une mati\xE8re pour commencer.";
@@ -9012,6 +9409,15 @@ function reportList(ns) {
 }
 function wireSubjects() {
   $("#coFree").onclick = () => subjectOpen(SUBJECT_FREE);
+  $("#qExam").onclick = () => {
+    subjectOpen(subjectList().find((m) => m.ex.includes("exam")));
+    menuPage("exam");
+  };
+  // An activity started from the page of a subject goes back to it when it is left.
+  $("#quizMenu").addEventListener("click", (e) => {
+    if (e.target.closest("#coTiles .tile, #coReview, #exStart")) subject.from = subject.now;
+    else if (e.target.closest("#coFree, #qReview")) subject.from = null;
+  });
   $("#coBack").onclick = () => {
     subjectHome();
     menuPage("quiz");
@@ -9031,15 +9437,17 @@ function wireSubjects() {
   $("#coStudy").onclick = async () => {
     closeOverlays();
     leaveMotion();
-    if (!brainSaved) await toggleBrain();
+    if (!brainSaved || brainSaved.female) await toggleBrain();
     if (brainSaved) $("#tStudy").click();
   };
   $("#btnQuiz").addEventListener("click", subjectHome);
   // ui.js, once an activity is left by « Quitter »: the result of a session of three answers or more, and what was missed.
   document.addEventListener("atlas-quitte", () => {
-    let s = subject.last;
-    subject.last = null;
+    let s = subject.last,
+      from = subject.from;
+    subject.last = subject.from = null;
     if (s && s.log.size && s.total >= 3) reportOpen(s);
+    else if (from && from !== SUBJECT_FREE && from === subject.now) subjectOpen(from, $("#qTheme").value);
   });
 }
 // The subject of the last visit: « À revoir » takes its new structures there.
@@ -9109,9 +9517,9 @@ function progressFill() {
     d.append(createEl("b", "", String(value)), createEl("small", "", label));
     box.append(d);
   }
-  subjectRows($("#progList"), (m) => {
+  subjectRows($("#progList"), (m, c) => {
     let r = suivi.sumDays(studyLog, today - 29, today, m.id);
-    return r.n ? `30 jours : ${plural(r.n, "réponse")}, ${suivi.percent(r.ok, r.n)}\xA0% justes` : "Pas de réponse depuis 30 jours";
+    return r.n ? `30 jours : ${plural(r.n, "réponse")}, ${suivi.percent(r.ok, r.n)}\xA0% justes` : sumOf(c) > c[0] ? "Aucune réponse ici ces 30 derniers jours" : "Pas encore commencé";
   });
   let ex = $("#progExams");
   ex.textContent = "";
@@ -9339,7 +9747,7 @@ function casesEnd() {
   cases.token++;
   Object.assign(cases, { on: false, deck: [], cur: null, targets: [], saved: null });
   caseKeep = null;
-  $("#quiz").classList.remove("cas");
+  $("#quiz").classList.remove("cas", "qcm");
   caseButtons(true, false);
   studyRestore(s);
 }
@@ -9353,6 +9761,7 @@ function caseButtons(skip, reveal, next = false) {
 }
 // Empties the panel and writes its head: mode line and one or two paragraphs.
 function caseScreen(mode, ...lines) {
+  freshScreen();
   $("#quizMode").textContent = mode;
   $("#quizScore").textContent = quizState.total ? `${quizState.score} / ${quizState.total}` : "";
   $("#quizPrompt").textContent = "";
@@ -9582,7 +9991,7 @@ async function startQcm() {
   let token = ++qcm.token;
   Object.assign(qcm, { on: true, cur: null, done: false });
   Object.assign(quizState, { on: true, mode: "qcm", th: null, cur: null, score: 0, total: 0, tries: 0, lock: true });
-  $("#quiz").classList.add("cas");
+  $("#quiz").classList.add("cas", "qcm");
   $("#quiz").hidden = false;
   $("#tools").hidden = true;
   $("#bar").hidden = true;
@@ -9607,7 +10016,7 @@ async function startQcm() {
 function qcmEnd() {
   qcm.token++;
   Object.assign(qcm, { on: false, deck: [], cur: null });
-  $("#quiz").classList.remove("cas");
+  $("#quiz").classList.remove("cas", "qcm");
   caseButtons(true, false);
 }
 function qcmMenu() {
@@ -9825,6 +10234,7 @@ async function main() {
   atlasIndex = i;
   facts = t;
   await addedMerge();
+  await femaleMerge();
   names = i.names;
   initCourse(kc);
   i.systems.forEach((n, s) => {
@@ -9870,12 +10280,15 @@ async function main() {
       p: [r, o, a],
     };
     landmarks.push(c);
+    // « Fémur » as a landmark of the femur: the structure itself, offered nowhere.
+    if (n === structures[s].n) continue;
     if (!landmarksByStruct.has(s)) landmarksByStruct.set(s, []);
     landmarksByStruct.get(s).push(c);
   }
   let e = new Map();
   for (let n of structures) {
-    let s = n.n + "|" + n.sys;
+    // By the displayed name: two arteries of the brain have another English name on each side.
+    let s = displayName(n.n) + "|" + n.sys;
     if (e.has(s)) e.get(s).sts.push(n);
     else {
       let r = {
@@ -9887,12 +10300,19 @@ async function main() {
       searchEntries.push(r);
     }
   }
-  for (let n of landmarks)
+  // One entry for the two sides, as for the structures.
+  let seen = new Set();
+  for (let n of landmarks) {
+    let s = structures[n.t],
+      k = n.n + "|" + s.n;
+    if (n.n === s.n || seen.has(k)) continue;
+    seen.add(k);
     searchEntries.push({
       n: n.n,
-      sys: structures[n.t].sys,
+      sys: s.sys,
       lm: n,
     });
+  }
   atlasIndex.groups.forEach(([n], g) => {
     let m = groupMembers(g);
     if (m.length)
@@ -9911,7 +10331,7 @@ async function main() {
   });
   for (let n of searchEntries) {
     n.f = fold(displayName(n.n));
-    n.k = fold(names[n.n].join(" "));
+    n.k = fold(names[n.n].join(" ") + " ") + (n.pk || "");
   }
   searchEntries.sort((n, s) => n.f.localeCompare(s.f));
   buildLayerList();
@@ -9925,6 +10345,8 @@ async function main() {
     S: structures,
     SYS: layers,
     select: selectStructure,
+    search: { load: searchLoad, find: (text) => searchFind(text), entries: searchEntries, names: namedStructures },
+    landmarks: { all: landmarks, place: landmarkPlace, show: showLandmark },
     setSystem: (l, on) => setLayer(l, on, true),
     startQuiz: startQuiz,
     quiz: quizState,
@@ -9936,9 +10358,11 @@ async function main() {
     names: names,
     Raycaster: Raycaster,
     stationSee: stationSee,
-    stationGrade: (text, s) => nameMatches(text, stationNames(s)),
+    stationGrade: (text, s) => stationGrade(text, s) === "juste",
     exam: examState,
-    grade: (text, st) => (answerMatches(text, st) ? "juste" : answerAdvice(text, st) || "faux"),
+    // Has something been written in the exam that is running?
+    examTyped: () => examState.on && !examState.done && (examState.list || examState.pins).some((s) => s.ans.trim() || (s.ans2 || "").trim()),
+    grade: (text, st) => ((g) => ANSWER_ADVICE[g] || g)(answerGrade(text, st)),
     camera: camera,
     controls: controls,
     pick: pickStructure,
@@ -9974,14 +10398,20 @@ async function main() {
   toast("Chargement du squelette\u2026", 6e4);
   let resume = resumeRead();
   if (resume) resumeView(resume);
+  onReceived = (part) => toast(`Chargement du squelette\u2026 ${Math.round(part * 100)}\xA0%`, 6e4);
   try {
-    await setLayer(layers[0], true);
+    let ready = setLayer(layers[0], true);
+    onReceived = null; // read by loadModelFile, already called
+    await ready;
     fibDraw();
     if (resume) return void (await resumeLayers(resume));
     toast("Touchez une structure pour voir son nom.", 3500);
-  } catch {}
+  } catch {
+    toast("");
+    atlasFatal("Le squelette n'a pas pu être chargé. Vérifiez la connexion, puis rechargez la page.");
+  }
 }
 main().catch((i) => {
   console.error(i);
-  toast("Les donn\xE9es de l'atlas n'ont pas pu \xEAtre charg\xE9es. Rechargez la page.", 6e4);
+  atlasFatal("Les données de l'atlas n'ont pas pu être chargées. Vérifiez la connexion, puis rechargez la page.");
 });

@@ -28,6 +28,11 @@ python outils/vaisseaux/aligner.py DOSSIER DOSSIER_FLUIDE --essai ESSAI && pytho
 # une seule fois : relancé sur son résultat, il adoucirait encore les axes
 python outils/vaisseaux/calibrer.py DOSSIER DOSSIER_FLUIDE --essai ESSAI
 python outils/tubes/plexus.py ESSAI && python outils/tubes/affiner.py ESSAI
+# en tout dernier, jamais avant calibrer.py (ses rayons sont comptés depuis cette limite), sur un nouveau relevé : la limite axillaire / brachiale au bord inférieur du grand rond (y 1296) : même ligne, seuls les deux noms se partagent autrement
+python outils/vaisseaux/limite.py DOSSIER DOSSIER_FLUIDE
+# puis, sur un nouveau relevé, les passages repris à la main (passages.json : ophtalmique dans le canal optique, tibiale antérieure sous le rétinaculum, thoraciques internes devant les poumons)
+python outils/vaisseaux/passages.py DOSSIER DOSSIER_FLUIDE
+python outils/tubes/passages.py  # nerfs repris à la main
 node outils/precalcul.mjs && node outils/versions.mjs
 ```
 

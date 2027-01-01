@@ -1,7 +1,8 @@
 """Sphénoïde (os médian, reliefs pairs tracés à gauche avec symetrique=True) : selle turcique et ses
 bords, petites et grandes ailes, crête infratemporale, foramens de la base, face antérieure du corps,
-processus ptérygoïdes, ptérion. Le maillage est grossier (arêtes de 2,5 mm) et n'a pas de trous pour
-les foramens : ceux-ci sont de légers creux."""
+processus ptérygoïdes, ptérion. Le maillage est grossier (arêtes de 2,5 mm). Le conduit optique et le foramen
+rond y sont percés : leur relief est au bord du trou où passe le nerf (centre mesuré sur des coupes
+perpendiculaires au nerf), sans creux. Les autres foramens sont de légers creux."""
 import numpy as np
 from scipy.spatial import cKDTree
 
@@ -45,7 +46,7 @@ def placer(js, b):
 
     # Petite aile, canal optique, fissure orbitaire supérieure (sous la petite aile, vers l'orbite).
     out['petite_aile'] = zone([(p, .007) for p in haut([(.018, .030), (.030, .036), (.042, .042)])], hauteur=0, **sym)
-    out['canal_optique'] = zone([(lm(745), .0035)], hauteur=0, **sym)
+    out['canal_optique'] = zone([(K.bord_trou(S, [.0140, 1.6018, .0327], [.5, -.45, .72], .0022), .0035)], hauteur=0, **sym)
     fos = S.projeter(np.array([[.013, 1.594, .038], [.020, 1.599, .040], [.028, 1.605, .041], [.035, 1.610, .042]]))
     out['fissure_orbitaire_superieure'] = courbe(fos, largeur=.006, hauteur=0, **sym)
 
@@ -63,7 +64,7 @@ def placer(js, b):
     out['crete_infratemporale'] = courbe(cr, largeur=.006, hauteur=.0012, **sym)
 
     # Foramens de la fosse crânienne moyenne (repères ramenés sur l'os).
-    out['foramen_rond'] = zone([(lm(343), .003)], hauteur=-.0012, **sym)
+    out['foramen_rond'] = zone([(K.bord_trou(S, [.0163, 1.5920, .0308], [0, -.2, .98], .0015), .003)], hauteur=0, **sym)
     out['foramen_ovale'] = zone([(lm(342), .004)], hauteur=-.0012, **sym)
     out['foramen_epineux'] = zone([(lm(344), .0025)], hauteur=-.001, **sym)
 

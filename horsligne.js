@@ -131,7 +131,7 @@ async function install() {
   if (!offer)
     return installSays(
       apple
-        ? "Touchez le bouton Partager du navigateur (parfois rangé dans son menu « ⋯ »), puis « Sur l'écran d'accueil », puis « Ajouter ». L'icône a sa propre progression : pour y retrouver la vôtre, exportez-la ici, puis importez-la là-bas (Quiz, « Ma maîtrise »)."
+        ? "Touchez le bouton Partager du navigateur (parfois rangé dans son menu « ⋯ »), puis « Sur l'écran d'accueil », puis « Ajouter ». L'icône a sa propre progression : pour y retrouver la vôtre, exportez-la ici, puis importez-la là-bas (Réviser, « Ma progression »)."
         : "Ouvrez le menu du navigateur (⋮ ou ≡), puis touchez « Ajouter à l'écran d'accueil » ou « Installer ». Si l'icône existe déjà, il n'y a rien à faire.",
     );
   const asked = offer;

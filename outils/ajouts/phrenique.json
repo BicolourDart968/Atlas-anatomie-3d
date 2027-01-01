@@ -89,7 +89,7 @@
       },
       "fiche": {
         "from": "Rameaux ventraux de C3, C4 (le principal) et C5",
-        "course": "Descend sur la face antérieure du scalène antérieur, passe entre la veine et l'artère subclavières, entre dans le thorax en dedans de la première côte, puis longe le médiastin entre la plèvre et le péricarde, en avant du hile du poumon, jusqu'au diaphragme. À droite, il suit la veine brachiocéphalique, la veine cave supérieure et l'atrium droit, et finit près de la veine cave inférieure. À gauche, il croise l'arc de l'aorte puis suit l'atrium et le ventricule gauches.",
+        "course": "Descend sur la face antérieure du scalène antérieur, passe entre la veine et l'artère subclavières, entre dans le thorax en dedans de la première côte, puis longe le médiastin entre la plèvre et le péricarde, en avant du hile du poumon, jusqu'au diaphragme. À droite, il suit la veine brachiocéphalique, la veine cave supérieure et l'atrium droit, et finit près de la veine cave inférieure. À gauche, il croise l'arc de l'aorte puis suit l'atrium et le ventricule gauches. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "motor": "Le diaphragme : chaque nerf commande la coupole de son côté",
         "sensory": "Péricarde, plèvres médiastinale et diaphragmatique, péritoine sous la coupole",
         "muscles": ["Diaphragm"],

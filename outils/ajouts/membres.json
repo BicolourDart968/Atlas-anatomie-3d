@@ -13,7 +13,7 @@
       ],
       "fiche": {
         "from": "Divisions antérieures des troncs supérieur (C5, C6) et moyen (C7)",
-        "course": "Naît derrière la clavicule, descend sur le côté latéral de l'artère axillaire et se divise sous le petit pectoral : le nerf musculo-cutané (jambe latérale du « M » du plexus) et la racine latérale du nerf médian.",
+        "course": "Naît derrière la clavicule, descend sur le côté latéral de l'artère axillaire et se divise sous le petit pectoral : le nerf musculo-cutané (jambe latérale du « M » du plexus) et la racine latérale du nerf médian. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "branches": ["Lateral pectoral nerve","Musculocutaneous nerve","Median nerve"],
         "clinical": "Son atteinte réunit celle du nerf musculo-cutané (flexion du coude, bord latéral de l'avant-bras) et une partie de celle du nerf médian."
       },
@@ -43,7 +43,7 @@
       ],
       "fiche": {
         "from": "Division antérieure du tronc inférieur (C8, T1)",
-        "course": "Descend sur le côté médial de l'artère axillaire, entre elle et la veine, et se divise en nerf ulnaire (jambe médiale du « M » du plexus) et racine médiale du nerf médian, qui croise la face antérieure de l'artère pour rejoindre la racine latérale.",
+        "course": "Descend sur le côté médial de l'artère axillaire, entre elle et la veine, et se divise en nerf ulnaire (jambe médiale du « M » du plexus) et racine médiale du nerf médian, qui croise la face antérieure de l'artère pour rejoindre la racine latérale. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "branches": ["Medial pectoral nerve","Medial brachial cutaneous nerve","Medial antebrachial cutaneous nerve","Ulnar nerve","Median nerve"],
         "clinical": "Son atteinte, comme celle du tronc inférieur, touche surtout les muscles de la main et la sensibilité du bord médial du membre."
       },
@@ -74,10 +74,10 @@
       ],
       "fiche": {
         "from": "Plexus sacral (L5, S1, S2)",
-        "course": "Sort du bassin par la grande ouverture sciatique, sous le muscle piriforme, en dedans du nerf sciatique et avec l'artère glutéale inférieure, puis se divise à la face profonde du grand fessier.",
+        "course": "Sort du bassin par la grande ouverture sciatique, sous le muscle piriforme, en dedans du nerf sciatique et avec l'artère glutéale inférieure, puis se divise à la face profonde du grand fessier. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "motor": "Grand fessier",
         "muscles": ["Gluteus maximus muscle"],
-        "branches": "Rameaux pour le grand fessier ; le nerf cutané postérieur de la cuisse en naît souvent",
+        "branches": "Rameaux pour le grand fessier et, souvent, départ du nerf cutané postérieur de la cuisse",
         "clinical": "Son atteinte affaiblit l'extension de la hanche : difficulté à se relever d'un siège et à monter un escalier."
       },
       "mesure": {
@@ -106,7 +106,7 @@
       ],
       "fiche": {
         "from": "Rameaux postérieurs des nerfs lombaires L1 à L3",
-        "course": "Traversent les muscles érecteurs du rachis, en arrière du carré des lombes, puis le fascia thoraco-lombaire, croisent la crête iliaque à 7 ou 8 cm de la ligne médiane et descendent sous la peau de la fesse.",
+        "course": "Traversent les muscles érecteurs du rachis, en arrière du carré des lombes, puis le fascia thoraco-lombaire, croisent la crête iliaque à 7 ou 8 cm de la ligne médiane et descendent sous la peau de la fesse. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "sensory": "Partie supérieure de la région glutéale, jusqu'au grand trochanter",
         "clinical": "Leur compression au passage de la crête iliaque donne une douleur lombaire basse et fessière ; un prélèvement osseux sur la crête iliaque postérieure peut les léser."
       },
@@ -144,7 +144,7 @@
       ],
       "fiche": {
         "from": "Rameaux postérieurs des nerfs sacraux S1 à S3",
-        "course": "Sortent par les trous sacraux postérieurs, traversent l'origine du grand fessier et deviennent superficiels entre l'épine iliaque postéro-supérieure et le coccyx.",
+        "course": "Sortent par les trous sacraux postérieurs, traversent l'origine du grand fessier et deviennent superficiels entre l'épine iliaque postéro-supérieure et le coccyx. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "sensory": "Partie supéro-médiale de la région glutéale"
       },
       "mesure": {
@@ -176,7 +176,7 @@
       ],
       "fiche": {
         "from": "Nerf cutané postérieur de la cuisse (S1 à S3) : ce sont donc des branches de rameaux antérieurs, contrairement aux autres nerfs cluniaux",
-        "course": "Se détachent sous le grand fessier, contournent son bord inférieur et remontent sous la peau.",
+        "course": "Se détachent sous le grand fessier, contournent son bord inférieur et remontent sous la peau. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "sensory": "Moitié inférieure de la région glutéale"
       },
       "mesure": {
@@ -204,8 +204,8 @@
       ],
       "fiche": {
         "from": "Nerf fibulaire commun, dans la fosse poplitée",
-        "course": "Descend sur le chef latéral du gastrocnémien, traverse le fascia et se ramifie sous la peau.",
-        "sensory": "Face postéro-latérale de la jambe, sur ses deux tiers supérieurs"
+        "course": "Descend sur le chef latéral du gastrocnémien, traverse le fascia et se ramifie sous la peau. Dans l'atlas : forme schématique, ajoutée au modèle.",
+        "sensory": "Peau de la jambe en arrière et en dehors, sauf le tiers inférieur"
       },
       "mesure": {
         "bouts": [["Common fibular nerve",null],["#0",null]],
@@ -230,7 +230,7 @@
       ],
       "fiche": {
         "from": "Nerf pudendal (S2 à S4), dans le canal pudendal",
-        "course": "Se dirige en avant dans le périnée, entre le bulbe du pénis et le corps caverneux, jusqu'au scrotum (ou aux grandes lèvres).",
+        "course": "Se dirige en avant dans le périnée, entre le bulbe du pénis et le corps caverneux, jusqu'au scrotum (ou aux grandes lèvres). Dans l'atlas : forme schématique, ajoutée au modèle.",
         "motor": "Muscles superficiels et profonds du périnée, sphincter externe de l'urètre",
         "sensory": "Face postérieure du scrotum ou des grandes lèvres",
         "branches": "Nerfs scrotaux (ou labiaux) postérieurs, rameaux musculaires"
@@ -259,8 +259,8 @@
       ],
       "fiche": {
         "from": "Branche antérieure du nerf obturateur (L2 à L4)",
-        "course": "Apparaît entre le long adducteur et le gracile, traverse le fascia lata et descend sous la peau.",
-        "sensory": "Face médiale de la cuisse, sur ses deux tiers inférieurs",
+        "course": "Apparaît entre le long adducteur et le gracile, traverse le fascia lata et descend sous la peau. Dans l'atlas : forme schématique, ajoutée au modèle.",
+        "sensory": "Peau de la cuisse en dedans, sauf le tiers supérieur",
         "clinical": "Une douleur de la hanche peut se projeter à la face médiale de la cuisse et du genou par le nerf obturateur."
       },
       "mesure": {
@@ -286,7 +286,7 @@
       ],
       "fiche": {
         "from": "Artère poplitée, dont il est la branche terminale postérieure une fois l'artère tibiale antérieure détachée",
-        "course": "Court, il passe sous l'arcade du muscle soléaire et se divise dans la loge postérieure de la jambe.",
+        "course": "Court, il passe sous l'arcade du muscle soléaire et se divise dans la loge postérieure de la jambe. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "branches": ["Posterior tibial artery","Fibular artery"],
         "supplies": "Loges postérieure et latérale de la jambe"
       },
@@ -313,8 +313,8 @@
       ],
       "fiche": {
         "from": "Artère interosseuse commune, branche de l'artère ulnaire",
-        "course": "Descend sur la face antérieure de la membrane interosseuse avec le nerf interosseux antérieur, entre le fléchisseur profond des doigts et le long fléchisseur du pouce, puis derrière le carré pronateur ; un rameau perfore la membrane pour gagner la face dorsale.",
-        "supplies": "Muscles profonds de la loge antérieure de l'avant-bras, radius et ulna",
+        "course": "Descend sur la face antérieure de la membrane interosseuse avec le nerf interosseux antérieur, entre le fléchisseur profond des doigts et le long fléchisseur du pouce, puis derrière le carré pronateur ; un rameau perfore la membrane pour gagner la face dorsale. Dans l'atlas : forme schématique, ajoutée au modèle.",
+        "supplies": "Radius, ulna et plan profond des fléchisseurs de l'avant-bras",
         "into": "Réseaux carpiens palmaire et dorsal"
       },
       "mesure": {
@@ -340,7 +340,7 @@
       ],
       "fiche": {
         "from": "Artère radiale, juste sous le pli du coude",
-        "course": "Remonte entre le brachio-radial et le brachial, avec le nerf radial, en avant de l'épicondyle latéral.",
+        "course": "Remonte entre le brachio-radial et le brachial, avec le nerf radial, en avant de l'épicondyle latéral. Dans l'atlas : forme schématique, ajoutée au modèle.",
         "supplies": "Muscles latéraux du coude et réseau articulaire du coude",
         "into": ["Radial collateral artery"]
       },
@@ -366,8 +366,8 @@
       ],
       "fiche": {
         "from": "Artère radiale, là où elle devient l'arcade palmaire profonde",
-        "course": "Longe la face palmaire du premier métacarpien, sous l'adducteur du pouce, puis se divise à la base de la phalange proximale, derrière le tendon du long fléchisseur du pouce.",
-        "branches": "Les deux artères digitales palmaires du pouce",
+        "course": "Longe la face palmaire du premier métacarpien, sous l'adducteur du pouce, puis se divise à la base de la phalange proximale, derrière le tendon du long fléchisseur du pouce. Dans l'atlas : forme schématique, ajoutée au modèle.",
+        "branches": "Deux artères digitales palmaires, une par bord du pouce",
         "supplies": "Pouce"
       },
       "mesure": {
