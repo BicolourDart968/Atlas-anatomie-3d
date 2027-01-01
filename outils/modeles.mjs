@@ -26,9 +26,10 @@ const f32 = Math.fround;
 // Couches sans version légère dans lite/ et trop lourdes pour un téléphone : distance permise à la surface d'origine, en mètres.
 const ALLEGER = { insertions: 1e-4 };
 
-// Les modèles que charge la qualité Fluide : la version de lite/ s'il y en a une. Ceux de data/ (snc, écrits par outils/snc/generer.py) sont
+// Les modèles que charge la qualité Fluide : la version de lite/ s'il y en a une. Ceux de data/ (snc, écrits par outils/snc/generer.py ;
+// bassin, le bassin féminin, par outils/femme/generer.py) sont
 // en glTF sans Draco.
-const modeles = () => JSON.parse(fs.readFileSync(path.join(ROOT, "data/index.json"), "utf8")).files.map((f) => {
+const modeles = () => JSON.parse(fs.readFileSync(path.join(ROOT, "data/index.json"), "utf8")).files.concat("../data/bassin.glb").map((f) => {
   const nom = f.replace(/^.*\//, "").replace(".glb", ""), lite = `lite/${nom}.json`;
   return { nom, src: f.includes("/") ? `data/${nom}.json` : fs.existsSync(path.join(ROOT, lite)) ? lite : `models/${nom}.json` };
 });
