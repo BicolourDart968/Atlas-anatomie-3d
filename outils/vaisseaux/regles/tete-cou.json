@@ -708,7 +708,7 @@
   "origine": [{"a": "Inferior alveolar artery"}, {"a": "Inferior labial artery", "pres": {"xyz": [12.4, 1512.4, 78.6]}, "src": "S p.156"}],
   "fin": [{"a": "Inferior labial artery"}],
   "mineur": true,
-  "traverse": ["Mandible", "Mentalis muscle", "Depressor labii inferioris", "Lower first premolar"],
+  "traverse": ["Mandible", "Mentalis muscle", "Depressor labii inferioris", "Orbicularis oris muscle", "Lower first premolar"],
   "libres": 1,
   "rayon_min": 0.3,
   "depart": [{"pres": [11.932720274974903, 1510.1319154103596, 76.70749289294083], "par": [[12.4, 1510.8, 79.1], [13.1, 1510.9, 78.1], [13.7, 1510.9, 77.2], [14.3, 1511.0, 76.1]]}],

@@ -333,7 +333,6 @@
 },
 "Superior medial genicular artery": {
   "origine": [
-    {"a": "Femoral artery", "src": "A Gray"},
     {"a": "Popliteal artery", "pres": {"xyz": [75.3, 503, -32]}, "src": "R p.8"}
   ],
   "fin": [{"a": "Patellar anastomosis", "src": "S p.649"}],
