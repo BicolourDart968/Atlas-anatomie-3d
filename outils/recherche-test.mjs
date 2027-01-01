@@ -96,14 +96,25 @@ triangle omotricipital | Triangle omo-tricipital (espace axillaire médial)
 foramen jugulaire | Foramen jugulaire
 fissure orbitaire supérieure | Fissure orbitaire supérieure
 sinus maxillaire | Sinus maxillaire
-creux poplité | Creux poplité (fosse poplitée)`
+creux poplité | Creux poplité (fosse poplitée)
+utérus, matrice | Utérus
+utér, utérsu | ~Utérus
+ovaire | Ovaire
+vagin | Vagin
+trompe utérine, trompe de Fallope | Trompes et ovaires (annexes)
+vulve, clitoris | Vagin et vulve
+ligament large | Ligament large de l'utérus
+endomètre | Cavité utérine
+col de l'utérus | Col de l'utérus
+cul-de-sac de Douglas | Cul-de-sac recto-utérin (de Douglas)
+bassin féminin, femme | Bassin féminin`
   .trim()
   .split("\n")
   .flatMap((l) => {
     const [asked, name] = l.split(" | ");
     return asked.split(", ").map((q) => (q.includes(">") ? q.split(">") : [q, name]));
   });
-const FEMALE = ["utérus", "utér", "ovaire", "vagin", "trompe utérine", "vulve", "clitoris", "glande mammaire", "sein", "ligament large", "endomètre", "utérsu", "col de l'utérus"];
+const FEMALE = ["glande mammaire", "sein"];
 const NOTHING = ["zzzzz", "<script>alert(1)</script>", "(", "*", "\\", "😀", "...", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"];
 
 const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=d3d11", "--ignore-gpu-blocklist"] });
@@ -145,7 +156,7 @@ console.log(`${good} recherches sur ${LIST.length} trouvent leur structure ; ${F
 // ---- Comme un étudiant : taper, toucher, regarder.
 const shot = async (name) => { await page.waitForTimeout(2200); await page.screenshot({ path: path.join(OUT, `${name}.png`) }); };
 const type = async (q) => { await page.click("#q"); await page.fill("#q", q); };
-for (const [k, q] of ["deltoïde", "humérsu", "utérus"].entries()) {
+for (const [k, q] of ["deltoïde", "humérsu", "sein"].entries()) {
   await type(q);
   await shot(`${k + 1}-${["liste", "faute", "absent"][k]}`);
 }

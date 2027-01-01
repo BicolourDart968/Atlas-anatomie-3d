@@ -1,5 +1,25 @@
 {
 "mots": {
+"Uterus": ["matrice", "utérin", "utérine", "myomètre"],
+"Uterine cavity": ["endomètre"],
+"Cervix of uterus": ["col utérin"],
+"Ovary": ["ovarien", "ovarienne", "gonade féminine"],
+"Uterine adnexa": ["trompe utérine", "trompe de Fallope", "trompes de Fallope", "salpinx", "annexes"],
+"Vagina": ["vaginal", "vaginale", "fornix du vagin"],
+"Infundibulum of uterine tube": ["pavillon de la trompe"],
+"Fimbriae of uterine tube": ["fimbriae"],
+"Vagina and vulva": ["vulve", "clitoris", "organes génitaux externes de la femme"],
+"Labium majus": ["grandes lèvres"],
+"Labium minus": ["petites lèvres"],
+"Greater vestibular gland": ["glandes de Bartholin", "glande vestibulaire"],
+"Broad ligament of uterus": ["ligaments larges", "mésosalpinx", "mésovarium", "mésomètre"],
+"Cardinal ligament": ["paramètre utérin", "ligament de Mackenrodt"],
+"Round ligament of uterus": ["ligament rond"],
+"Suspensory ligament of ovary": ["ligament infundibulo-pelvien"],
+"Recto-uterine pouch": ["cul-de-sac de Douglas", "Douglas"],
+"Ovarian artery": ["artère ovarienne"],
+"Ovarian vein": ["veine ovarienne"],
+"Female pelvis": ["organes génitaux féminins", "appareil génital féminin", "femme"],
 "Anterior compartment of leg": ["jambiers", "loge de devant de la jambe"],
 "Lateral compartment of leg": ["loge péronière", "loge fibulaire", "muscles péroniers"],
 "Posterior compartment of leg": ["mollet"],
@@ -95,14 +115,7 @@
 {"fr": "Paroi abdominale", "de": "de la paroi abdominale", "aussi": ["abdomen"], "exam": ["pa-abdo"], "vue": [0, 0, 1]}
 ],
 "absents": [
-{"mots": ["utérus", "col de l'utérus", "col utérin", "endomètre", "myomètre", "utérin", "utérine", "artère utérine"], "texte": "Le modèle est un corps masculin : l'utérus et ses vaisseaux n'y sont pas."},
-{"mots": ["ovaire", "ovaires", "ovarien", "ovarienne", "artère ovarienne"], "texte": "Le modèle est un corps masculin : les ovaires et leurs vaisseaux n'y sont pas."},
-{"mots": ["trompe utérine", "trompes utérines", "trompe de Fallope", "trompes de Fallope", "salpinx"], "texte": "Le modèle est un corps masculin : la trompe utérine n'y est pas."},
-{"mots": ["vagin", "vaginal", "vaginale", "hymen"], "texte": "Le modèle est un corps masculin : le vagin n'y est pas."},
-{"mots": ["vulve", "clitoris", "grandes lèvres", "petites lèvres", "glande de Bartholin", "glandes de Bartholin", "glande vestibulaire"], "texte": "Le modèle est un corps masculin : la vulve et le clitoris n'y sont pas."},
 {"mots": ["sein", "seins", "glande mammaire", "glandes mammaires", "mamelon"], "texte": "Le modèle est un corps masculin : la glande mammaire n'y est pas."},
-{"mots": ["ligament large", "ligaments larges", "mésosalpinx", "paramètre utérin", "ligament rond", "ligament rond de l'utérus", "cul-de-sac de Douglas"], "texte": "Le modèle est un corps masculin : les ligaments et les replis de l'utérus n'y sont pas."},
-{"mots": ["organes génitaux féminins", "appareil génital féminin", "bassin féminin", "femme"], "texte": "Le modèle est un corps masculin : les organes génitaux féminins n'y sont pas."},
 {"mots": ["péritoine", "mésentère", "bourse omentale", "ligament falciforme", "culs-de-sac pleuraux", "péricarde", "iléon", "caecum", "vésicule séminale", "vésicules séminales", "scrotum", "dartos", "peau", "septum interventriculaire", "nœud sinusal", "faisceau de His", "cône médullaire", "espace épidural", "ganglion stellaire", "muscle petit psoas", "muscle stapédien", "tenseur du tympan", "îlots de Langerhans", "ampoule hépatopancréatique", "aponévrose bicipitale", "point de McBurney", "dermatome", "arcade du soléaire", "centre tendineux du diaphragme", "hiatus œsophagien", "muscle petit scalène", "petit scalène", "diaphragme urogénital"], "texte": "Pas de structure à ce nom dans l'atlas : le modèle ne les contient pas toutes."}
 ]
 }
