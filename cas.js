@@ -1,42 +1,30 @@
-// ---- Clinical cases, taken out of app.js. app.js and this file import each other, and this one is evaluated first: nothing here reads a
-// name of app.js before a function is called.
 import { Se as Sphere, C as Vector3 } from "./vendor/three.bundle.js";
+import { $, THIN_LAYERS, createEl, layers, setFadeOthers, shuffle, structsByEnglishName, structures, toast } from "./src/coeur/etat.js";
+import { caseKeep, cases, quizState, setCaseKeep } from "./src/coeur/modes.js";
+import { canvas, requestRender, setViewOffset } from "./src/coeur/scene.js";
 import {
-  $,
-  THIN_LAYERS,
-  canvas,
-  createEl,
   flyTo,
   frameStructures,
   frameWholeBody,
   freshScreen,
-  layers,
-  markAllChunksDirty,
   quitQuiz,
-  quizState,
   raycastAt,
   raycaster,
-  requestRender,
   reviewIndex,
-  setFadeOthers,
   setHighlight,
   setLayer,
-  setViewOffset,
-  shuffle,
-  structsByEnglishName,
   structureLabel,
-  structures,
   studyAnswer,
   studyEnter,
   studyRestore,
   studyResult,
   studySave,
   subject,
-  toast,
   unionBoxes,
   updateHiddenChip,
   updateViewOffset,
 } from "./app.js";
+import { markAllChunksDirty } from "./src/coeur/visibilite.js";
 
 // ---- Clinical cases (« Cas cliniques »: data/cas.json, made by outils/cas.mjs, fetched only when the quiz is opened). A case is a short
 // patient story, then one question: touch the damaged structure, or choose the deficit among four. Only the structures of the case are
@@ -45,14 +33,11 @@ import {
 // quiz panel (quizState.mode "cas": score and lock are the quiz's own, « Passer » and « Montrer la réponse » too) and gives the explorer
 // back like the review (studySave). Nothing goes into the Leitner boxes.
 var CASE_THEMES = {
-    "membre-superieur": "Membre supérieur",
-    "membre-inferieur": "Membre inférieur",
-    tronc: "Tronc",
-    "tete-cou-neuro": "Tête, cou et neuro",
-  },
-  // token: changes at each screen, so that a loading that finishes late does nothing.
-  cases = { on: false, all: null, theme: "", deck: [], count: 0, cur: null, targets: [], done: false, token: 0, saved: null },
-  caseKeep = null;
+  "membre-superieur": "Membre supérieur",
+  "membre-inferieur": "Membre inférieur",
+  tronc: "Tronc",
+  "tete-cou-neuro": "Tête, cou et neuro",
+};
 async function startCases(theme = "") {
   // studySave would note an atlas without layers, and give that back.
   if (!structures.length) return toast("L'atlas se charge encore. Réessayez dans un instant.");
@@ -84,7 +69,7 @@ function casesEnd() {
   let s = cases.saved;
   cases.token++;
   Object.assign(cases, { on: false, deck: [], cur: null, targets: [], saved: null });
-  caseKeep = null;
+  setCaseKeep(null);
   $("#quiz").classList.remove("cas", "qcm");
   caseButtons(true, false);
   studyRestore(s);
@@ -175,7 +160,7 @@ async function caseNext() {
     return;
   }
   if (token !== cases.token) return;
-  caseKeep = new Set(shown.filter((s) => s.meshes.length));
+  setCaseKeep(new Set(shown.filter((s) => s.meshes.length)));
   cases.targets = targets.filter((s) => s.meshes.length);
   // Nothing to show or to touch: go on to the next one.
   if (!cases.targets.length) return caseNext();
@@ -317,22 +302,4 @@ function caseSummary() {
   setViewOffset(-1);
 }
 
-// What app.js sets here (an import is read-only).
-function setCaseKeep(set) {
-  caseKeep = set;
-}
-
-export {
-  caseAnswer,
-  caseButtons,
-  caseChoice,
-  caseFrame,
-  caseKeep,
-  caseNext,
-  caseScreen,
-  caseTap,
-  cases,
-  casesEnd,
-  setCaseKeep,
-  startCases,
-};
+export { caseAnswer, caseButtons, caseChoice, caseFrame, caseNext, caseScreen, caseTap, casesEnd, startCases };

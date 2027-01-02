@@ -1,59 +1,170 @@
 import {
-  $n as ShaderMaterial,
-  Aa as PlaneGeometry,
-  C as Vector3,
-  Ca as Scene,
-  De as BufferGeometry,
-  Dt as Matrix3,
-  Ee as Plane,
-  Fa as MeshPhongMaterial,
-  He as Texture,
-  Mg as NeutralToneMapping,
-  Mt as Color,
-  Ne as PerspectiveCamera,
-  Oa as SphereGeometry,
-  Qa as GLTFLoader,
-  Ra as WebGLRenderer,
-  Se as Sphere,
-  Va as HemisphereLight,
-  Ve as DoubleSide,
+  hS as acceleratedRaycast,
   Vt as Box3,
   Xt as BufferAttribute,
-  _i as MeshStandardMaterial,
+  De as BufferGeometry,
+  Mt as Color,
   cm as computeBoundsTree,
-  ec as DRACOLoader,
-  fr as DirectionalLight,
-  ge as Mesh,
-  hS as acceleratedRaycast,
-  ja as OrbitControls,
-  mi as WebGLRenderTarget,
-  pt as Vector2,
-  uo as Raycaster,
-  ur as OrthographicCamera,
-  vn as MeshPhysicalMaterial,
   wa as DepthTexture,
-  wn as MeshBasicMaterial,
-  xn as Group,
+  Ve as DoubleSide,
+  ec as DRACOLoader,
   yn as FrontSide,
+  Qa as GLTFLoader,
+  xn as Group,
   ys as MathUtils,
+  Dt as Matrix3,
   yt as Matrix4,
+  ge as Mesh,
+  wn as MeshBasicMaterial,
+  Fa as MeshPhongMaterial,
+  vn as MeshPhysicalMaterial,
+  _i as MeshStandardMaterial,
+  ur as OrthographicCamera,
+  Ee as Plane,
+  Aa as PlaneGeometry,
+  uo as Raycaster,
+  Ca as Scene,
+  $n as ShaderMaterial,
+  Se as Sphere,
+  He as Texture,
+  pt as Vector2,
+  C as Vector3,
+  mi as WebGLRenderTarget,
 } from "./vendor/three.bundle.js";
+import {
+  assemble,
+  FAR_CELL,
+  FAR_THIN,
+  jobs,
+  p1Fix,
+  p2Fix,
+  p2Gen,
+  p3Gen,
+  packVertices,
+  PLACE,
+  readModel,
+  readPatches,
+  renormal,
+} from "./calculs.js";
 import * as leitner from "./leitner.js";
-import * as suivi from "./suivi.js";
 import * as moteur from "./moteur.js";
-import { FAR_CELL, FAR_THIN, PLACE, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, packVertices, readModel, readPatches, renormal } from "./calculs.js";
 import * as ouvriers from "./ouvriers.js";
-import { ANSWER_ADVICE, answerGrade, examRegions, finishExam, startExam, stationGrade, stationSee, wireExamMenu } from "./examens.js";
+import * as suivi from "./suivi.js";
+import {
+  $,
+  FICHE_LABELS,
+  LAYER_COLORS,
+  SIDE_NAMES,
+  SLICE,
+  THIN_LAYERS,
+  atlasIndex,
+  chunks,
+  chunksDirty,
+  course,
+  createEl,
+  dissecting,
+  examState,
+  facts,
+  fadeOthers,
+  femaleFile,
+  fold,
+  groupPath,
+  isFemale,
+  landmarks,
+  landmarksByStruct,
+  layers,
+  markedLandmark,
+  names,
+  p1Busy,
+  p1Q,
+  pointersDown,
+  searchEntries,
+  selected,
+  selectedGroup,
+  setAtlasIndex,
+  setChunksDirty,
+  setCourse,
+  setDissecting,
+  setFacts,
+  setFadeOthers,
+  setMarkedLandmark,
+  setNames,
+  setP1Busy,
+  setPointersDown,
+  setSelected,
+  setSelectedGroup,
+  shuffle,
+  structById,
+  structsByEnglishName,
+  structures,
+  toast,
+  undoStack,
+  yieldMain,
+} from "./src/coeur/etat.js";
+import {
+  brainKeep,
+  brainSaved,
+  caseKeep,
+  cases,
+  cut,
+  exploded,
+  masteryKeep,
+  motion,
+  quizState,
+  setBrainKeep,
+  setBrainSaved,
+  setCaseKeep,
+  setCut,
+  setExploded,
+  setMasteryKeep,
+  topo,
+} from "./src/coeur/modes.js";
+import {
+  Lo,
+  camera,
+  cameraTween,
+  canvas,
+  controls,
+  gS,
+  isLite,
+  isTouch,
+  landmarkMarker,
+  msaa,
+  nearMaterial,
+  needsRender,
+  onResize,
+  one,
+  quality,
+  renderer,
+  requestRender,
+  rsc,
+  scene,
+  setCameraTween,
+  setNeedsRender,
+  setResolutionScale,
+  setViewOffset,
+  viewOffset,
+  xrayMaterial,
+} from "./src/coeur/scene.js";
+import {
+  fadeActive,
+  isGhosted,
+  isPickable,
+  isSelectedLayer,
+  isSelectedPart,
+  isShown,
+  markAllChunksDirty,
+  markChunkDirty,
+  veilsShown,
+} from "./src/coeur/visibilite.js";
 import {
   MV_FRAMES,
   addMotionShader,
   enterMotion,
   leaveMotion,
-  motion,
   motionAt,
   motionFrame,
   motionIntersect,
-  motionKeep,
   motionPlayIcon,
   motionPose,
   motionSeek,
@@ -61,219 +172,8 @@ import {
   motionTap,
   motionTick,
 } from "./mouvement.js";
-import {
-  caseAnswer,
-  caseButtons,
-  caseChoice,
-  caseFrame,
-  caseKeep,
-  caseNext,
-  caseScreen,
-  caseTap,
-  cases,
-  casesEnd,
-  setCaseKeep,
-  startCases,
-} from "./cas.js";
-
-// ---- Shared helpers and global state: structures, layers, names, selection, undo stack (undoStack), exam state.
-var $ = (i) => document.querySelector(i),
-  createEl = (i, t, e) => {
-    let n = document.createElement(i);
-    if (t) n.className = t;
-    if (e != null) n.textContent = e;
-    return n;
-  },
-  // Accents off, lower case, and the ligatures œ æ spelled out: « œil » finds « Oeil ».
-  fold = (i) => i.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae"),
-  shuffle = (i) => {
-    for (let t = i.length - 1; t > 0; t--) {
-      let e = Math.floor(Math.random() * (t + 1));
-      [i[t], i[e]] = [i[e], i[t]];
-    }
-    return i;
-  },
-  SIDE_NAMES = ["", "gauche", "droite"],
-  LAYER_COLORS = {
-    skeletal: "#e9dfc7",
-    joints: "#9fc5d6",
-    insertions: "#d98b5f",
-    muscular: "#c0443a",
-    fascia: "#e2d6c6",
-    arteries: "#d9413d",
-    veins: "#3f6fd8",
-    heart: "#a8323a",
-    lymphoid: "#7fbf7a",
-    nervous: "#e6c84f",
-    visceral: "#b98ad0",
-    female: "#d98aa0",
-    regions: "#7f8c99",
-    reference: "#5fa8d3",
-  },
-  FICHE_LABELS = {
-    o: "Origine",
-    i: "Terminaison",
-    a: "Action",
-    n: "Innervation",
-    nerves: "Nerfs",
-    arteries: "Art\xE8res",
-    roots: "Racines",
-    from: "Provient de",
-    course: "Trajet",
-    sensory: "Sensitif",
-    motor: "Moteur",
-    clinical: "Clinique",
-    branches: "Branches",
-    supplies: "Territoire",
-    type: "Type",
-    articulates: "S'articule avec",
-    features: "Particularit\xE9s",
-    muscles: "Muscles",
-    drains: "Draine",
-    to: "Se jette dans",
-    into: "Se jette dans",
-    tributaries: "Affluents",
-    attach: "Attaches",
-    layers: "Feuillets",
-    compartments: "Loges",
-    perforations: "Perforations",
-    continuity: "Continuité",
-    contents: "Contenu",
-  },
-  atlasIndex,
-  facts,
-  names,
-  structures = [],
-  layers = [],
-  landmarks = [],
-  searchEntries = [],
-  structById = new Map(),
-  structsByEnglishName = new Map(),
-  landmarksByStruct = new Map(),
-  selected = null,
-  fadeOthers = false,
-  dissecting = false,
-  markedLandmark = null,
-  undoStack = [],
-  examState = {
-    time: 0, // when the exam was handed in: names its mark in the log
-    on: false,
-    done: false,
-    show: new Set(),
-    pins: [],
-    cur: 0,
-    title: "",
-  },
-  THIN_LAYERS = new Set(["arteries", "veins", "nervous", "lymphoid"]);
-
-// ---- Quality (Fluide = lite/, Détaillée = models/), renderer, scene, camera, lights and orbit controls.
-// index.html chooses the quality, before anything loads: it already asks for the skeleton of that quality.
-var quality = window.atlasQuality,
-  isLite = quality === "fluide",
-  gS = /^(skeletal|muscular|cardiovascular|nervous|joints|visceral)/,
-  canvas = $("#view"),
-  renderer,
-  isTouch = matchMedia("(pointer: coarse)").matches,
-  msaa = isTouch || (!isLite && Math.min(window.devicePixelRatio || 1, 2) < 1.5),
-  one = !(isTouch && /[?&]deux-passes(&|$)/.test(location.search)); // see Frame pipeline
-try {
-  renderer = new WebGLRenderer({
-    canvas: canvas,
-    antialias: msaa && !one,
-    depth: !one,
-    alpha: true,
-    powerPreference: "high-performance",
-  });
-} catch (i) {
-  let t = $("#fatal");
-  throw (
-    (t.hidden = false),
-    (t.textContent =
-      "Ce navigateur n'arrive pas \xE0 d\xE9marrer WebGL, la vue 3D ne peut pas s'afficher. Essayez avec un autre navigateur ou activez l'acc\xE9l\xE9ration mat\xE9rielle."),
-    i
-  );
-}
-var Lo = Math.min(window.devicePixelRatio || 1, isLite && !isTouch ? 1.5 : 2),
-  rsc = 1;
-renderer.setPixelRatio(Lo);
-function setResolutionScale(i) {
-  if (i !== rsc) {
-    rsc = i;
-    if (!one) renderer.setPixelRatio(Math.max(0.6, Lo * i));
-  }
-}
-renderer.setClearColor(0, 0);
-renderer.toneMapping = NeutralToneMapping;
-var scene = new Scene();
-scene.matrixWorldAutoUpdate = false;
-var camera = new PerspectiveCamera(40, 1, 0.01, 30);
-scene.add(camera);
-scene.add(new HemisphereLight(16775410, 4871528, 1.05));
-var wm = new DirectionalLight(16777215, 2.4);
-wm.position.set(0.4, 0.6, 1);
-camera.add(wm, wm.target);
-var rim = new DirectionalLight(14214399, 2);
-rim.position.set(-0.5, 0.6, -1);
-camera.add(rim, rim.target);
-var controls = new OrbitControls(camera, canvas);
-controls.enableDamping = true;
-controls.dampingFactor = 0.12;
-controls.zoomSpeed = 1.5;
-controls.zoomToCursor = true;
-controls.minDistance = 0.02;
-controls.maxDistance = 8;
-var xrayMaterial = new MeshStandardMaterial({
-    color: 10334920,
-    transparent: true,
-    opacity: 0.07,
-    depthWrite: false,
-    side: DoubleSide,
-    roughness: 1,
-  }),
-  // Brain mode: the structures around the selected one keep their colour, to be told apart.
-  nearMaterial = new MeshStandardMaterial({
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.2,
-    depthWrite: false,
-    roughness: 1,
-  }),
-  landmarkMarker = new Mesh(
-    new SphereGeometry(1, 16, 12),
-    new MeshBasicMaterial({
-      color: 14964526,
-      depthTest: false,
-      transparent: true,
-    }),
-  );
-landmarkMarker.renderOrder = 10;
-landmarkMarker.visible = false;
-scene.add(landmarkMarker);
-var needsRender = true,
-  cameraTween = null,
-  requestRender = () => {
-    needsRender = true;
-  };
-controls.addEventListener("change", requestRender);
-function onResize() {
-  let i = canvas.clientWidth,
-    t = canvas.clientHeight;
-  if (!(!i || !t)) {
-    renderer.setSize(i, t, false);
-    camera.aspect = i / t;
-    viewOffset = -1;
-    camera.updateProjectionMatrix();
-    requestRender();
-  }
-}
-new ResizeObserver(onResize).observe(canvas);
-{
-  let o = new ResizeObserver(() => {
-    viewOffset = -1;
-    requestRender();
-  });
-  for (let k of ["#sheet", "#quiz", "#exam", "#motion"]) o.observe($(k));
-}
+import { ANSWER_ADVICE, answerGrade, examRegions, finishExam, startExam, stationGrade, stationSee, wireExamMenu } from "./examens.js";
+import { caseAnswer, caseButtons, caseChoice, caseFrame, caseNext, caseScreen, caseTap, casesEnd, startCases } from "./cas.js";
 
 // ---- Camera framing and animation (flyTo, frameStructures, frameWholeBody) and the view offset under the bottom panels.
 function fitDistance(i) {
@@ -293,15 +193,15 @@ function camGo(toT, toP, imm) {
   wzP = 0;
   glide = null;
   controls.enabled = false;
-  needsRender = true;
-  cameraTween = {
+  setNeedsRender(true);
+  setCameraTween({
     t0: imm ? -1e9 : null,
     dur: camRM.matches ? 250 : 900 + 400 * Math.min(1, d / 2),
     fromT: controls.target.clone(),
     toT,
     fromP: camera.position.clone(),
     toP,
-  };
+  });
 }
 // The first frame of a flight is the slowest (sheet filled, highlight sent to the graphics chip): by the clock on the wall the second one
 // was up to a third of the way. The clock is held back by what a frame takes over the pace of the last three; while that is not known,
@@ -315,7 +215,7 @@ function flightHold(w, d) {
 }
 function camStop() {
   if (cameraTween) {
-    cameraTween = null;
+    setCameraTween(null);
     controls.enabled = true;
     requestRender();
   }
@@ -334,7 +234,6 @@ function frameWholeBody(i) {
     n = new Vector3(0, 0.9, 0);
   camGo(n, new Vector3(0, 0.9, e), i);
 }
-var viewOffset = -1;
 var SIDE_PANEL = matchMedia("(max-width: 899px) and (max-height: 480px) and (orientation: landscape)"); // phone on its side, as in index.html
 function updateViewOffset() {
   let i = canvas.clientWidth,
@@ -347,7 +246,7 @@ function updateViewOffset() {
     else if (n) e = Math.round(n.offsetHeight / 2);
   } else if (brainSaved && !$("#sheet").hidden) x = Math.round($("#sheet").offsetWidth / 2);
   if (e + x * 1e4 !== viewOffset) {
-    viewOffset = e + x * 1e4;
+    setViewOffset(e + x * 1e4);
     if (e || x) camera.setViewOffset(i, t, x, e, i, t);
     else camera.clearViewOffset();
   }
@@ -385,7 +284,7 @@ canvas.addEventListener(
     wzP += e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1) * (e.ctrlKey ? 10 : 1);
     wzX = e.clientX;
     wzY = e.clientY;
-    needsRender = true;
+    setNeedsRender(true);
   },
   {
     passive: false,
@@ -411,14 +310,14 @@ addEventListener("keydown", (e) => {
         preventDefault() {},
       });
     e.preventDefault();
-    needsRender = true;
+    setNeedsRender(true);
   } else if (e.key === "+" || e.key === "=" || e.key === "-" || e.key === "_") {
     wzP += e.key === "-" || e.key === "_" ? 150 : -150;
     let r = canvas.getBoundingClientRect();
     wzX = r.left + r.width / 2;
     wzY = r.top + r.height / 2;
     zFocus(wzX, wzY);
-    needsRender = true;
+    setNeedsRender(true);
   } else if (c === "KeyR" || c === "Home") $("#tReset").click();
 });
 try {
@@ -501,8 +400,8 @@ var FX = {
     m: {
       value: 0,
     },
-  },
-  aoS = null,
+  };
+var aoS = null,
   mot = false;
 // Passe de profondeur du chemin tactile : écrit alpha .99 sur les os pour que l'AO d'écran y reste léger (comme BONE_MASK).
 function boneDepth() {
@@ -790,7 +689,7 @@ function aoDraw(part) {
   }
 }
 FX.draw = () => {
-  if (coupeJob) needsRender = true; // it drops the still image being built
+  if (coupeJob) setNeedsRender(true); // it drops the still image being built
   aoDraw();
 };
 // ---- Back faces and Veils: what a frame in motion leaves out. motionSides(true) before the scene is drawn, motionSides(false) after it: a
@@ -806,9 +705,9 @@ FX.draw = () => {
 // each time. Once is enough on a picture that moves; that program is asked for as soon as a veil shows, and waited for (veilWarm).
 var RUN_LEAST = 8000,
   openSheets = null, // ids, once read
-  openSheet = (s) => +!!openSheets?.has(s.id),
-  backFront = new Set(), // meshes drawn without back faces, during a frame in motion
-  backMixed = [], // among them, those with groups
+  openSheet = (s) => +!!openSheets?.has(s.id);
+var backFront = new Set(); // meshes drawn without back faces, during a frame in motion
+var backMixed = [], // among them, those with groups
   veilReady = new Set(),
   sheetsRead =
     one &&
@@ -1142,7 +1041,7 @@ function coupeStart() {
     console.warn("Image fixe par tranches", e);
     FX.coupe = false;
     coupeJob = null;
-    needsRender = true;
+    setNeedsRender(true);
   });
   return true;
 }
@@ -1164,7 +1063,7 @@ async function coupeRun(job) {
     if (needsRender || chunksDirty || cameraTween || wzP || !FX.coupe || FX.mot != null) {
       coupeJob = null;
       coupeDrops++;
-      needsRender = true;
+      setNeedsRender(true);
       return;
     }
     if (renderer.getContext().isContextLost()) {
@@ -1363,7 +1262,6 @@ function rsEnd() {
   if ((Math.abs(s.theta) + Math.abs(s.phi)) * k < 1.5e-4) s.set(0, 0, 0);
   if (p.length() * k < 1.5e-4 * camera.position.distanceTo(controls.target)) p.set(0, 0, 0);
 }
-
 // ---- Fingers. OrbitControls damps every movement: under a finger the body trails about 55 ms behind, at any frame rate. With FX.colle a
 // touch is applied whole (damping factor 1), rotation, pan and pinch alike, and what goes on after the release is made here: the glide
 // starts at the speed of the last 60 ms of the finger and dies away with the time constant FX.elan. Taps do not glide, nor does a finger that
@@ -1375,9 +1273,9 @@ var fingers = new Map(), // touch pointers down: id -> [x, y]
   fingerLag = 0, // age of that movement in the frame that showed it
   fingerPath = [], // last movements: [time, x, y, ln of the spread], x and y in the middle of two fingers
   fingerFrom = null, // where a lone finger landed
-  tail = 0, // when the first of two fingers left, while the other one is ignored
-  glide = null, // {t, pan, x, y, z: speeds per ms, cx, cy: centre of the zoom}
-  TAIL = 120;
+  tail = 0; // when the first of two fingers left, while the other one is ignored
+var glide = null; // {t, pan, x, y, z: speeds per ms, cx, cy: centre of the zoom}
+var TAIL = 120;
 function fingerMark(t) {
   let [a, b] = fingers.values();
   if (!a || fingers.size > 2) return void (fingerPath = []);
@@ -1517,10 +1415,10 @@ function frame(i) {
     controls.target.lerpVectors(cameraTween.fromT, cameraTween.toT, r);
     camera.position.lerpVectors(cameraTween.fromP, cameraTween.toP, r);
     if (s === 1) {
-      cameraTween = null;
+      setCameraTween(null);
       controls.enabled = true;
     }
-    needsRender = true;
+    setNeedsRender(true);
   }
   if (wzP) {
     let d = Math.abs(wzP) < 1 ? wzP : wzP * (1 - Math.pow(0.8, Math.min(rfD, 50) / 16.7));
@@ -1530,7 +1428,7 @@ function frame(i) {
       clientY: wzY,
       deltaY: d,
     });
-    needsRender = true;
+    setNeedsRender(true);
   }
   let led = fingerLeads(); // before the glide ends
   if (fingerTime) {
@@ -1541,9 +1439,9 @@ function frame(i) {
   if (
     ((controls.dampingFactor = led ? 1 : 1 - Math.pow(0.88, Math.min(rfD, 50) / 16.7)),
     pointersDown || rsEnd(),
-    controls.update() && (needsRender = true),
-    led && fingerShows() && (needsRender = true),
-    chunksDirty && (updateChunks(), (needsRender = true)),
+    controls.update() && (setNeedsRender(true)),
+    led && fingerShows() && (setNeedsRender(true)),
+    chunksDirty && (updateChunks(), (setNeedsRender(true))),
     !needsRender)
   ) {
     if (net && (fingers.size || i - fingerUp < 250)) return; // the finger may move again, or come back
@@ -1556,11 +1454,11 @@ function frame(i) {
       // The end of a movement, under the threshold of OrbitControls, was not drawn: without this the next frame would be taken for one in motion.
       if (net) camera.updateMatrixWorld(), cmP.copy(camera.matrixWorld);
       if (coupeStart()) return; // the still image, in slices
-      needsRender = true;
+      setNeedsRender(true);
     }
     return;
   }
-  needsRender = false;
+  setNeedsRender(false);
   rfDrawn = true;
   let t = i - Zh,
     learn = FX.appr && isTouch && one && rsPin === null;
@@ -1626,10 +1524,8 @@ ouvriers.warm();
 dracoLoader.setWorkerLimit(Math.min(4, Math.max(2, (navigator.hardwareConcurrency || 2) >> 1))); // each takes tens of MB
 var gltfLoader = new GLTFLoader().setDRACOLoader(dracoLoader),
   displayName = (i) => names[i][1] || names[i][0],
-  structureLabel = (i) => displayName(i.n) + (i.side ? ` (${SIDE_NAMES[i.side]})` : ""),
-  chunks = [],
-  chunksDirty = false,
-  fT = fibTex(),
+  structureLabel = (i) => displayName(i.n) + (i.side ? ` (${SIDE_NAMES[i.side]})` : "");
+var fT = fibTex(),
   fG = (h) => {
     let c = new Color(h);
     return `vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})`;
@@ -1874,15 +1770,24 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
       // vGloss: 1 for vessels, 2 for nerves. A tighter, brighter light, and edges that let some light through instead of going dark; the light is
       // tighter and brighter still on nerves, whose sheath is moist.
       t.fragmentShader = t.fragmentShader
-        .replace("#include <common>", "#include <common>\nvarying float vGloss;\n#define GLOSS min(vGloss, 1.0)\n#define SHEEN clamp(vGloss - 1.0, 0.0, 1.0)")
+        .replace(
+          "#include <common>",
+          "#include <common>\nvarying float vGloss;\n#define GLOSS min(vGloss, 1.0)\n#define SHEEN clamp(vGloss - 1.0, 0.0, 1.0)",
+        )
         .replace(
           "#include <normal_fragment_maps>",
           `#include <normal_fragment_maps>
   float facing = abs(dot(normal, normalize(vViewPosition)));
   diffuseColor.rgb *= mix(mix(0.6, 0.86, GLOSS), 1.0, smoothstep(0.0, 0.65, facing));`,
         )
-        .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n  roughnessFactor = mix(mix(roughnessFactor, 0.3, GLOSS), 0.27, SHEEN);")
-        .replace("#include <lights_physical_fragment>", "#include <lights_physical_fragment>\n  material.specularColor = mix(material.specularColor, vec3(0.16), SHEEN);")
+        .replace(
+          "#include <roughnessmap_fragment>",
+          "#include <roughnessmap_fragment>\n  roughnessFactor = mix(mix(roughnessFactor, 0.3, GLOSS), 0.27, SHEEN);",
+        )
+        .replace(
+          "#include <lights_physical_fragment>",
+          "#include <lights_physical_fragment>\n  material.specularColor = mix(material.specularColor, vec3(0.16), SHEEN);",
+        )
         .replace(
           "#include <lights_phong_fragment>",
           `#include <lights_phong_fragment>
@@ -1971,43 +1876,22 @@ vec3 vxNormal() {
   m.customProgramCacheKey = () => key;
 }
 
-// ---- Visibility and chunks: what is drawn (isShown, isGhosted, isPickable), index rebuild per chunk, highlight, body zones.
+// ---- Visibility and chunks: highlight of the selection (setHighlight), triangle list of a chunk (rebuildChunkIndex).
 // Veils (st.veil, atlasIndex.snc.veils: dura and arachnoid of the head, cisterns) would hide all they wrap: drawn only while selected, alone
 // or with their group, never asked in a quiz.
 var highlightGroup = new Group();
 scene.add(highlightGroup);
-var isShown = (i) =>
-    examState.on ? examState.show.has(i) : !i.hidden && (!i.veil || isSelectedPart(i)) && (!brainKeep || brainKeep.has(i)) && (!motionKeep || motionKeep.has(i)) && (!masteryKeep || masteryKeep.has(i)) && (!caseKeep || caseKeep.has(i)),
-  // The selection is one structure (selected) or one group (selectedGroup, see "Groups"); fading keeps it and its layers.
-  isSelectedPart = (i) => i === selected || (!!selectedGroup && selectedGroup.members.has(i)),
-  isSelectedLayer = (k) => (selected ? selected.sys === k : !!selectedGroup && selectedGroup.sys.has(k)),
-  fadeActive = () => !examState.on && fadeOthers && (!!selected || !!selectedGroup),
-  isGhosted = (i) => !examState.on && !isSelectedPart(i) && (fadeActive() || layers[i.sys].xray),
-  isPickable = (i) => isShown(i) && !(fadeActive() && !brainKeep && !isSelectedPart(i) && !isSelectedLayer(i.sys) && i.sys !== 0);
-function markChunkDirty(i) {
-  if (i.chunk) {
-    i.chunk.dirty = true;
-    chunksDirty = true;
-    requestRender();
-  }
-}
-function markAllChunksDirty() {
-  for (let i of chunks) i.dirty = true;
-  chunksDirty = true;
-  requestRender();
-}
-var veilsShown = () => (selected ? [selected] : selectedGroup ? [...selectedGroup.members] : []).filter((s) => s.veil);
 // group: a selectedGroup to highlight instead of a structure (its shown members); without it a group selection ends.
 function setHighlight(i, group = null) {
   let veils = veilsShown();
-  selected = i;
-  selectedGroup = group;
+  setSelected(i);
+  setSelectedGroup(group);
   for (let s of new Set([...veils, ...veilsShown()])) markChunkDirty(s);
   highlightGroup.clear();
   if (i && i.meshes.length) highlightGroup.add(glowOf(i));
   if (group) for (let s of group.members) if (s.meshes.length && isShown(s)) highlightGroup.add(glowOf(s));
   glowSync();
-  chunksDirty = true;
+  setChunksDirty(true);
   requestRender();
 }
 // A structure highlighted: meshes[0] is for the rays only (Float32 places); its twin, made at the first highlight, draws the same triangles with
@@ -2236,7 +2120,7 @@ function farViews(moving) {
   }
 }
 function updateChunks() {
-  chunksDirty = false;
+  setChunksDirty(false);
   if (vus) vus.renew();
   let i = fadeActive(),
     s = renderer.clippingPlanes.length ? DoubleSide : FrontSide;
@@ -2533,7 +2417,7 @@ function p3Join(st, g) {
     if (/^p[12]c/.test(k) && st[k] === c) st[k] = st.chunk;
   }
   if (selected === st) setHighlight(st);
-  chunksDirty = true;
+  setChunksDirty(true);
 }
 // 4. Courses rebuilt from the relations of the course (dissection file, checked against the synthesis): outils/rapports-liste.js
 // states each relation (between which muscles, under which retinaculum, along which artery), outils/rapports.js measures it on the
@@ -2838,7 +2722,7 @@ function fixAdd(F) {
 }
 function fixStart() {
   if (!p1Q.length || p1Busy) return;
-  p1Busy = true;
+  setP1Busy(true);
   fixPump();
 }
 var fixWait = 0;
@@ -2846,7 +2730,7 @@ function fixPump() {
   if (!p1Q.length) {
     // One frame at the end: each one sends whole chunks to the graphics card again.
     requestRender();
-    p1Busy = false;
+    setP1Busy(false);
     bvWarm();
     ouvriers.forget();
     return p4All();
@@ -2884,9 +2768,7 @@ async function fixLaunch(F) {
   fixPump();
 }
 // The muscles are loaded (hidden) with the nerves and vessels, so their corrected courses do not depend on the layers shown.
-var p1Log = [],
-  p1Q = [],
-  p1Busy = false;
+var p1Log = [];
 function loadFixMuscles() {
   if (layers.some((s) => /^(nervous|arteries|veins)$/.test(s.key) && s.state !== "off" && !s.ready)) {
     let m = layers.find((s) => s.key === "muscular");
@@ -3063,7 +2945,7 @@ function fasciaBuild(st, m) {
   me.updateMatrixWorld();
   st.box = g.boundingBox.clone();
   buildChunk([{ st, parts: [me] }]);
-  chunksDirty = true;
+  setChunksDirty(true);
 }
 function buildProceduralFascias(sd, S, P) {
   for (let [n, G] of p2Gen.entries()) {
@@ -3497,13 +3379,11 @@ function layerReveal(layer) {
   if ((READY.test(layer.key) && !layer.ready) || !layer.files.every((f) => listed.has(f))) return;
   for (let c of chunks)
     if (c.sys === layer.i && (!c.open || !layer.group.visible) && !zoneLeft.get(c.sys + ":" + c.zone)) {
-      c.open = layer.group.visible = chunksDirty = true;
+      c.open = layer.group.visible = setChunksDirty(true);
       requestRender();
     }
 }
-var LS = new Box3(),
-  SLICE = 10,
-  yieldMain = () => (window.scheduler && scheduler.yield ? scheduler.yield() : new Promise((r) => setTimeout(r)));
+var LS = new Box3();
 // A decoded file: its structures are grouped by zone of the body, and each group put together by a worker. Those loaded hidden, for the
 // corrections, wait until no shown layer is loading.
 // i: the structures of the file, [{ id, parts }] (sceneParts, packedParts).
@@ -3541,7 +3421,7 @@ async function ingestModel(i, file) {
     throw e;
   }
   loadFixMuscles();
-  chunksDirty = true;
+  setChunksDirty(true);
   requestRender();
 }
 var bvI = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 400 }) : setTimeout(f, 40)),
@@ -3742,7 +3622,7 @@ function loadLayer(i) {
     .then(() => readyBuild(i))
     .then(() => {
       i.state = "on";
-      chunksDirty = true;
+      setChunksDirty(true);
       for (let l of layers) l.failed = false; // the network is back
       // Once per layer, not per file: with only some of the tendons known, the weights (and their time) were for nothing. Asked for before
       // the fixes, which wait for the round to have read the muscles (fixPump).
@@ -3801,12 +3681,10 @@ var added = null,
       urls = q == null ? ["data/ajouts.json"] : q.split(",").flatMap((r) => (/^[\w-]+$/.test(r) ? `outils/ajouts/${r}.json` : []));
     return Promise.all(urls.map((u) => fetch(u).then((r) => (r.ok ? r.json() : null)))).catch((e) => (console.error("Ajouts", e), []));
   })();
+
 // ---- The female pelvis: a layer of its own (key « female »), put at the end of the index, after everything else, so that no number moves. data/femme.json
 // (names, groups, structures) is read at the start, for the search; the shapes only when the mode opens (section « Female pelvis »).
-var femaleFile = fetch("data/femme.json")
-    .then((r) => (r.ok ? r.json() : null))
-    .catch(() => null),
-  female = { names: Infinity, from: {} }; // names: index of its first name; from: {English name: where its shape comes from}
+var female = { names: Infinity, from: {} }; // names: index of its first name; from: {English name: where its shape comes from}
 async function femaleMerge() {
   let f = await femaleFile;
   if (!f) return;
@@ -3884,7 +3762,7 @@ async function addedBuild(layer) {
     if (full) for (let k of Object.keys(own)) full[k].set(own[k], st.v0 * (k === "fib" ? 4 : 1));
     if (RECORD) st.raw.apw = Float32Array.from(m.apw);
   }
-  chunksDirty = true;
+  setChunksDirty(true);
 }
 // Colour: a.couleur, else that of the structure a.comme, else of the nearest relative in the hierarchy (same layer).
 function addedColor(a, layer) {
@@ -3957,7 +3835,7 @@ function showAllStructures() {
 }
 function deselect() {
   placeUnfade();
-  markedLandmark = null;
+  setMarkedLandmark(null);
   landmarkMarker.visible = false;
   $("#mark").hidden = true;
   setHighlight(null);
@@ -3983,7 +3861,7 @@ async function selectStructure(i, t = {}) {
     i.hidden = false;
     updateHiddenChip();
   }
-  markedLandmark = null;
+  setMarkedLandmark(null);
   landmarkMarker.visible = false;
   $("#mark").hidden = true;
   setHighlight(i);
@@ -4281,9 +4159,9 @@ function rlfVol(o, nom, st, sx, mp) {
 var rlfCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // n : normale de l'os au point ; un relief caché fait tourner la vue vers elle.
 function rlfShow(nom, p, go, n) {
-  markedLandmark = {
+  setMarkedLandmark({
     p,
-  };
+  });
   landmarkMarker.visible = true;
   $("#mark").textContent = rlfCap(nom);
   $("#mark").hidden = false;
@@ -4396,7 +4274,7 @@ async function showLandmark(lm, label = displayName(lm.n)) {
   let st = structures[lm.t],
     note = landmarkCard(lm, label);
   landmarkShown = lm;
-  markedLandmark = null;
+  setMarkedLandmark(null);
   landmarkMarker.visible = false;
   $("#mark").hidden = true;
   requestRender();
@@ -4596,7 +4474,6 @@ function showFiche(box, lays, en, heading, factsTitle) {
     }
   });
 }
-
 // ---- Groups of the hierarchy (atlasIndex.groups) as one selection. A group stands for every structure below it, in every layer but
 // the region and reference outlines. Selecting one loads the layers it needs (as selectStructure does), highlights its shown
 // structures (setHighlight with a group), frames them and opens a group sheet: names, path (clickable, like the breadcrumbs of a
@@ -4604,9 +4481,8 @@ function showFiche(box, lays, en, heading, factsTitle) {
 // group (through hideStructures, so Annuler works), fade the rest (fadeOthers, through isSelectedPart), frame it, and « Réafficher »
 // brings back what the last isolation hid (lastIsolation, one batch of undoStack; also after isolating a structure). A group with no
 // structure is never offered.
-var groupMembersCache = null,
-  selectedGroup = null,
-  lastIsolation = null;
+var groupMembersCache = null;
+var lastIsolation = null;
 function groupMembers(g) {
   if (!groupMembersCache) {
     let G = atlasIndex.groups;
@@ -4617,12 +4493,6 @@ function groupMembers(g) {
     }
   }
   return groupMembersCache[g];
-}
-// Group indices from the root down to g.
-function groupPath(g) {
-  let path = [];
-  for (let k = g; k >= 0; k = atlasIndex.groups[k][1]) path.unshift(k);
-  return path;
 }
 // Breadcrumbs: the closest five levels, each a button that selects its group.
 function groupCrumbs(path) {
@@ -4660,7 +4530,7 @@ async function openTogether(members, what) {
     }
     toast("");
   }
-  markedLandmark = null;
+  setMarkedLandmark(null);
   landmarkMarker.visible = false;
   $("#mark").hidden = true;
   setHighlight(null, { ...what, members: new Set(members), sys });
@@ -4672,7 +4542,7 @@ function placeUnfade() {
   if (!placeFaded) return;
   placeFaded = false;
   if (!fadeOthers) return;
-  fadeOthers = false;
+  setFadeOthers(false);
   $("#aFade").setAttribute("aria-pressed", false);
   markAllChunksDirty();
   updateHiddenChip();
@@ -4681,7 +4551,7 @@ async function selectPlace(p) {
   await openTogether(p.sts, { g: null, place: p });
   toast("");
   placeFaded ||= !fadeOthers;
-  fadeOthers = true;
+  setFadeOthers(true);
   markAllChunksDirty();
   requestRender();
   $("#sheet").hidden = false;
@@ -4981,13 +4851,12 @@ function qThru(x, y) {
   )[0];
   return h ? h.object.userData.st : null;
 }
-var tapStart = null,
-  pointersDown = 0;
+var tapStart = null;
 // A finger whose end was never announced (page left during a gesture) must not count for ever: it would hold the still image and undo the taps.
-document.addEventListener("visibilitychange", () => (pointersDown = 0));
+document.addEventListener("visibilitychange", () => (setPointersDown(0)));
 canvas.addEventListener("pointerdown", (i) => {
-  if (i.isPrimary && i.pointerType === "touch") pointersDown = 0; // the first finger of a gesture
-  pointersDown++;
+  if (i.isPrimary && i.pointerType === "touch") setPointersDown(0); // the first finger of a gesture
+  setPointersDown(pointersDown + 1);
   tapStart =
     pointersDown === 1
       ? {
@@ -4999,7 +4868,7 @@ canvas.addEventListener("pointerdown", (i) => {
   closeOverlays();
 });
 var onTapEnd = (i) => {
-  if (((pointersDown = Math.max(0, pointersDown - 1)), !tapStart || i.type !== "pointerup")) {
+  if (((setPointersDown(Math.max(0, pointersDown - 1))), !tapStart || i.type !== "pointerup")) {
     tapStart = null;
     return;
   }
@@ -5047,17 +4916,6 @@ canvas.addEventListener("pointerup", onTapEnd);
 canvas.addEventListener("pointercancel", onTapEnd);
 
 // ---- Toast, overlays and the layer list.
-var ym;
-function toast(i, t = 2600) {
-  let e = $("#toast");
-  clearTimeout(ym);
-  e.hidden = !i;
-  e.textContent = i;
-  if (i)
-    ym = setTimeout(() => {
-      e.hidden = true;
-    }, t);
-}
 function closeOverlays(i) {
   for (let [t, e] of [
     ["#layers", "#btnLayers"],
@@ -5347,7 +5205,7 @@ function wireUi() {
     }
   });
   $("#tDissect").onclick = () => {
-    dissecting = !dissecting;
+    setDissecting(!dissecting);
     $("#tDissect").setAttribute("aria-pressed", dissecting);
     if (dissecting) {
       deselect();
@@ -5361,7 +5219,7 @@ function wireUi() {
   $("#tUndo").onclick = () => {
     let e = undoStack.pop();
     if (e === FADE_MARK) {
-      fadeOthers = false;
+      setFadeOthers(false);
       $("#aFade").setAttribute("aria-pressed", false);
       markAllChunksDirty();
       updateHiddenChip();
@@ -5398,7 +5256,7 @@ function wireUi() {
   };
   $("#aFade").onclick = () => {
     placeFaded = false;
-    fadeOthers = !fadeOthers;
+    setFadeOthers(!fadeOthers);
     if (fadeOthers) undoStack.push(FADE_MARK);
     $("#aFade").setAttribute("aria-pressed", fadeOthers);
     markAllChunksDirty();
@@ -5460,19 +5318,6 @@ function wireUi() {
 }
 
 // ---- Quiz: Localiser, Nommer (quizState).
-var quizState = {
-  on: false,
-  mode: "",
-  cur: null,
-  score: 0,
-  total: 0,
-  tries: 0,
-  lock: false,
-  timer: 0,
-  only: false,
-  log: new Map(), // name index → right at the first try, for the report of the session
-  told: null,
-};
 function quizCandidates() {
   let i = new Map();
   for (let t of layers)
@@ -5497,7 +5342,7 @@ function startQuiz(i, study, only = false) {
     return;
   }
   deselect();
-  dissecting = false;
+  setDissecting(false);
   $("#tDissect").setAttribute("aria-pressed", "false");
   Object.assign(quizState, {
     on: true,
@@ -5524,7 +5369,7 @@ function quitQuiz() {
       : null;
   quizState.log = new Map();
   quizState.on = false;
-  fadeOthers = false;
+  setFadeOthers(false);
   $("#quiz").hidden = true;
   $("#tools").hidden = false;
   $("#bar").hidden = false;
@@ -5598,7 +5443,7 @@ function askQuestion(i, t) {
   let e = $("#quizPrompt"),
     n = $("#quizChoices");
   if (((n.textContent = ""), (e.textContent = ""), quizState.mode === "find")) {
-    fadeOthers = false;
+    setFadeOthers(false);
     setHighlight(null);
     markAllChunksDirty();
     e.append(
@@ -5609,7 +5454,7 @@ function askQuestion(i, t) {
   }
   $("#qSkip").hidden = false;
   let s = t[Math.floor(Math.random() * t.length)];
-  fadeOthers = true;
+  setFadeOthers(true);
   setHighlight(s);
   e.textContent = "Quelle est cette structure ?";
   let r = i.filter((u) => u[0].n !== s.n && u[0].sys === s.sys),
@@ -5644,7 +5489,7 @@ function askQuestion(i, t) {
     toast("Temps écoulé.", 1800);
     answer(null, false);
   });
-  viewOffset = -1;
+  setViewOffset(-1);
   updateViewOffset();
   frameStructures(s, 2.6);
 }
@@ -5654,7 +5499,7 @@ function revealAnswer() {
   quizState.lock = true;
   quizState.total++;
   reviewRecord(quizState.cur[0].n, false);
-  fadeOthers = true;
+  setFadeOthers(true);
   setHighlight(quizState.cur[0]);
   frameStructures(quizState.cur[0], 2.6);
   $("#quizScore").textContent = `${quizState.score} / ${quizState.total}`;
@@ -5763,11 +5608,10 @@ function clockRun(bar, total, max, alive, over, show) {
 }
 
 // ---- Course chapters (data/cours.json) and the Fiches musculaires quiz.
-var course = null,
-  courseFiches = [];
+var courseFiches = [];
 function initCourse(c) {
   if (!c) return;
-  course = c;
+  setCourse(c);
   shownRead();
   shownApply();
   let by = new Map();
@@ -5911,12 +5755,12 @@ function askFiche(P, f) {
   let s0 = st.find((s) => s.side !== 2) || st[0],
     show = () => {
       if (s0) {
-        fadeOthers = true;
+        setFadeOthers(true);
         setHighlight(s0);
         markAllChunksDirty();
         frameStructures(s0, 2.6);
       } else {
-        fadeOthers = false;
+        setFadeOthers(false);
         setHighlight(null);
         markAllChunksDirty();
       }
@@ -5924,7 +5768,7 @@ function askFiche(P, f) {
     opts;
   if (T[0] === "w") {
     e.append("Quel muscle ?", createEl("small", "", "Origine : " + f.o + " \xB7 Terminaison : " + f.i));
-    fadeOthers = false;
+    setFadeOthers(false);
     setHighlight(null);
     markAllChunksDirty();
     let o = [],
@@ -5982,12 +5826,11 @@ function askFiche(P, f) {
     n.append(h);
   }
 }
+
 // ---- Cerveau (#tBrain) : seul l'encéphale reste (groupe Brain du système nerveux, sans méninges, nerfs, moelle ni organes des sens)
 // et les autres couches s'éteignent. Le filtre passe par tf (brK), pas par hidden : dissection, Annuler et « tout réafficher » ne portent
 // que sur ce que l'on fait dans le mode. Un second appui, un quiz ou un examen rendent l'état d'avant : couches, masquées, annulation,
 // Estomper, caméra. Recentrer y recadre l'encéphale (brFr).
-var brainKeep = null,
-  brainSaved = null;
 function frameBrain(dir) {
   let b = unionBoxes([...(brainKeep || groupMembers(atlasIndex.groups.findIndex((g) => names[g[0]][0] === "Brain")).filter((s) => s.chunk))]);
   if (b.isEmpty()) return;
@@ -6015,9 +5858,9 @@ async function toggleBrain() {
   if (!nv) return;
   let G = atlasIndex.groups,
     b = G.findIndex((g) => names[g[0]][0] === "Brain"),
-    st = (brainSaved = soloState());
+    st = (setBrainSaved(soloState()));
   brainFull = groupMembers(b).filter((s) => s.sys === nv.i);
-  brainKeep = new Set(brainFull);
+  setBrainKeep(new Set(brainFull));
   brainAll = new Set([...brainFull, ...groupMembers(G.findIndex((g) => names[g[0]][0] === "Meninges")).filter((s) => s.sys === nv.i)]);
   loadNeuro()
     .then((d) => d.near.n.forEach((id) => [id, otherSide(id)].forEach((k) => structById.has(k) && brainAll && brainAll.add(structById.get(k)))))
@@ -6180,7 +6023,7 @@ function leaveBrain() {
   if (!b) return;
   if (!selected && !selectedGroup) deselect(); // closes the sheet of a theme or a section
   cutClose();
-  brainSaved = brainKeep = brainAll = studyTheme = null;
+  setBrainSaved(setBrainKeep(brainAll = studyTheme = null));
   toast("");
   for (let id of ["#tBrain", "#tFemale"]) $(id).setAttribute("aria-pressed", false);
   for (let s of structures) {
@@ -6188,7 +6031,7 @@ function leaveBrain() {
   }
   undoStack.length = 0;
   undoStack.push(...b.nc);
-  fadeOthers = b.ti;
+  setFadeOthers(b.ti);
   $("#aFade").setAttribute("aria-pressed", fadeOthers);
   layers.forEach((r, j) => r.on !== b.lay[j] && setLayer(r, b.lay[j]).catch(() => {}));
   if (selected && selected.hidden) deselect();
@@ -6277,10 +6120,10 @@ async function studyShow(set) {
     if (need.length) toast("");
   }
   if (!mode || brainSaved !== mode || n !== studyN) return false;
-  brainKeep = set;
+  setBrainKeep(set);
   for (let s of set) s.hidden = false;
   undoStack.length = 0;
-  fadeOthers = false;
+  setFadeOthers(false);
   markAllChunksDirty();
   updateHiddenChip();
   return true;
@@ -6396,7 +6239,7 @@ async function studyNear(i) {
   for (let [k, sts] of neighbours(i)) for (let s of sts) if (k !== "D" && names[s.n][0] !== "White matter of telencephalon") set.add(s);
   if (!(await studyShow(set))) return;
   await selectStructure(i, {});
-  fadeOthers = true;
+  setFadeOthers(true);
   undoStack.push(FADE_MARK);
   $("#aFade").setAttribute("aria-pressed", true);
   markAllChunksDirty();
@@ -6430,7 +6273,6 @@ function studyMenuBuild() {
 // itself: each shown structure that the plane crosses is filled with its colour in a texture (cutDraw, even-odd fill of its triangles'
 // intersections, the largest first), redrawn by updateChunks, so it follows hiding and selection. Ventricles are dark, as on a scan.
 // cut.id keeps the structure of each pixel: a tap on the section selects it. Seen from the front, from above or from the left.
-var cut = null;
 var cutMaterial = (map) => new MeshBasicMaterial({ map, side: DoubleSide, alphaTest: 0.5, toneMapped: false });
 function cutOpen(a, v) {
   let box = unionBoxes([...brainKeep].filter((s) => isShown(s) && s.meshes.length));
@@ -6450,7 +6292,7 @@ function cutOpen(a, v) {
   let mesh = new Mesh(geo, cutMaterial(map));
   mesh.frustumCulled = false;
   scene.add(mesh);
-  cut = { a, v: MathUtils.clamp(v ?? (a ? (lo + hi) / 2 : 0.001), lo, hi), lo, hi, canvas, map, mesh, list: [] };
+  setCut({ a, v: MathUtils.clamp(v ?? (a ? (lo + hi) / 2 : 0.001), lo, hi), lo, hi, canvas, map, mesh, list: [] });
   renderer.clippingPlanes = [new Plane(new Vector3().setComponent(a, -1), cut.v)];
   let r = $("#cutBar input");
   Object.assign(r, { min: lo * 1e3, max: hi * 1e3, step: 0.5, value: cut.v * 1e3 });
@@ -6464,7 +6306,7 @@ function cutMove(v) {
   if (!cut) return;
   cut.v = v;
   renderer.clippingPlanes[0].constant = v;
-  chunksDirty = true;
+  setChunksDirty(true);
   requestRender();
 }
 function cutClose() {
@@ -6473,9 +6315,9 @@ function cutClose() {
   cut.map.dispose();
   cut.mesh.geometry.dispose();
   cut.mesh.material.dispose();
-  cut = null;
+  setCut(null);
   renderer.clippingPlanes = [];
-  chunksDirty = true;
+  setChunksDirty(true);
   updateHiddenChip();
   requestRender();
 }
@@ -6671,7 +6513,6 @@ function wireCut() {
 // body of the atlas is that of a man, so this pelvis stands alone, with its own bones, where his is. Its layer loads on opening. A
 // structure of it chosen from the search opens the mode; a structure of the other body leaves it. Themes and texts: data/femme-etude.json.
 var femaleStudy = null;
-const isFemale = (s) => layers[s.sys].key === "female";
 // Where each shape comes from (data/femme.json, sources, written by outils/femme/generer.py).
 const FEMALE_FROM = {
   hra: "Forme reconstruite sur le corps d'une femme de 59 ans (Visible Human ; Human Reference Atlas, HuBMAP), allégée. Après la ménopause, l'utérus et les ovaires sont plus petits que chez une jeune adulte.",
@@ -6686,9 +6527,9 @@ async function toggleFemale() {
   }
   let layer = layers.find((l) => l.key === "female");
   if (!layer) return void toast("Le bassin féminin n'a pas pu être lu. Rechargez la page.", 4000);
-  let st = (brainSaved = { ...soloState(), female: true });
+  let st = (setBrainSaved({ ...soloState(), female: true }));
   brainFull = layer.structs;
-  brainKeep = new Set(brainFull);
+  setBrainKeep(new Set(brainFull));
   brainAll = new Set(brainFull);
   $("#tFemale").setAttribute("aria-pressed", true);
   if (selected && !isFemale(selected)) deselect();
@@ -6735,14 +6576,12 @@ function femaleSheet(o, i) {
   let from = isFemale(i) && FEMALE_FROM[female.from[names[i.n][0]]];
   if (from) o.append(createEl("p", "en", from));
 }
-
 // ---- Exploded view: in isolation, the « Écarter » slider pushes each shown structure away from the centre of the shown set, along
 // the line from that centre to its own, up to 1.5 times that distance (attribute xpo, uniform xpK, #define EXPLODE while the slider is above 0, so it costs nothing
 // otherwise). Taps do not select meanwhile: the meshes are hit-tested where they rest. Hiding or showing anything puts it back to 0.
-var explodeU = { xpK: { value: 0 } },
-  exploded = false,
-  explodeCount = -1,
-  explodeZero = null;
+var explodeU = { xpK: { value: 0 } };
+var explodeCount = -1;
+var explodeZero = null;
 function addExplodeShader(m) {
   let prev = m.onBeforeCompile;
   m.onBeforeCompile = (t, r) => {
@@ -6794,7 +6633,7 @@ function explodeSet(k) {
     }
     glowSync();
     explodeDefine(true);
-    exploded = true;
+    setExploded(true);
   } else if (k === 0 && exploded) {
     for (let ch of chunks) {
       ch.geo.deleteAttribute("xpo");
@@ -6802,7 +6641,7 @@ function explodeSet(k) {
     }
     glowSync();
     explodeDefine(false);
-    exploded = false;
+    setExploded(false);
   }
   explodeU.xpK.value = k;
   let r = $("#explode input");
@@ -6954,9 +6793,9 @@ function studySave() {
     p: (cameraTween ? cameraTween.toP : camera.position).clone(),
   };
   deselect();
-  dissecting = false;
+  setDissecting(false);
   $("#tDissect").setAttribute("aria-pressed", "false");
-  fadeOthers = false;
+  setFadeOthers(false);
   for (let x of structures) x.hidden = false;
   for (let r of layers) r.xray = false;
   undoStack.length = 0;
@@ -6971,7 +6810,7 @@ function studyRestore(s) {
   for (let x of structures) x.hidden = s.hid.has(x);
   undoStack.length = 0;
   undoStack.push(...s.undo);
-  fadeOthers = s.fade;
+  setFadeOthers(s.fade);
   layers.forEach((r, j) => {
     r.xray = s.xr[j];
     if (r.on !== s.lay[j]) setLayer(r, s.lay[j]).catch(() => {});
@@ -6980,7 +6819,7 @@ function studyRestore(s) {
   $("#bar").hidden = false;
   markAllChunksDirty();
   updateHiddenChip();
-  viewOffset = -1;
+  setViewOffset(-1);
   camGo(s.t, s.p);
 }
 function reviewFill() {
@@ -7023,7 +6862,7 @@ async function reviewNext() {
   if (review.sys !== q.sys || !l.on) {
     review.loading = quizState.lock = true;
     quizState.cur = null;
-    fadeOthers = false;
+    setFadeOthers(false);
     setHighlight(null);
     $("#quizChoices").textContent = "";
     $("#quizPrompt").textContent = `Chargement : ${l.fr}\u2026`;
@@ -7065,7 +6904,7 @@ function reviewSummary() {
     more = left || reviewFresh().length;
   quizState.lock = true;
   quizState.cur = null;
-  fadeOthers = false;
+  setFadeOthers(false);
   setHighlight(null);
   markAllChunksDirty();
   $("#quizMode").textContent = "À revoir";
@@ -7542,15 +7381,13 @@ function progressFill() {
   }
   $("#prExport").disabled = $("#prErase").disabled = !reviewProgress.size && !Object.keys(studyLog.j).length && !Object.keys(topoScores()).length;
 }
-
 // ---- « Ma maîtrise »: a chapter or a region seen in 3D with each structure painted by its level. Levels are told
 // apart by a pattern as well as a colour, the same in the legend (index.html, .lv0 to .lv3) and on the model: plain grey never asked,
 // orange stripes fragile, yellow dots in progress, green grid known; a touch gives the level in words. In the mode the chunks are drawn
 // with one plain material (masteryMat) that reads the level from the attribute lvl (one byte per vertex, deleted on leaving) and only the
 // structures of the chapter are shown (masteryKeep, a filter of isShown).
-var MASTERY_LEVELS = ["Jamais vu", "Fragile", "En cours", "Maîtrisé"],
-  masteryKeep = null,
-  masterySaved = null,
+var MASTERY_LEVELS = ["Jamais vu", "Fragile", "En cours", "Maîtrisé"];
+var masterySaved = null,
   masteryMaterial = null;
 function masteryMat() {
   if (masteryMaterial) return masteryMaterial;
@@ -7596,12 +7433,12 @@ async function enterMastery(t) {
     items = reviewOfTheme(t),
     sys = new Set(items.map((q) => q.sys)),
     need = layers.filter((r) => sys.has(r.i));
-  masteryKeep = new Set();
+  setMasteryKeep(new Set());
   $("#maTitle").textContent = t.t;
   $("#maLegend").textContent = "";
   $("#maInfo").textContent = `Chargement : ${need.map((r) => r.fr).join(", ")}\u2026`;
   $("#mastery").hidden = false;
-  viewOffset = -1;
+  setViewOffset(-1);
   try {
     await Promise.all(layers.map((r) => setLayer(r, sys.has(r.i))));
   } catch {
@@ -7610,7 +7447,7 @@ async function enterMastery(t) {
   }
   if (masterySaved !== saved) return;
   let ns = new Set(items.map((q) => q.n));
-  masteryKeep = new Set(structures.filter((s) => ns.has(s.n) && sys.has(s.sys) && s.meshes.length));
+  setMasteryKeep(new Set(structures.filter((s) => ns.has(s.n) && sys.has(s.sys) && s.meshes.length)));
   for (let c of chunks) {
     if (!sys.has(c.sys)) continue;
     let a = new Uint8Array(c.pos.length / 3);
@@ -7623,7 +7460,7 @@ async function enterMastery(t) {
     $("#maLegend").append(s);
   });
   $("#maInfo").textContent = "Touchez une structure pour lire son nom et son niveau.";
-  viewOffset = -1;
+  setViewOffset(-1);
   markAllChunksDirty();
   frameMastery();
 }
@@ -7643,13 +7480,13 @@ function masteryTap(st) {
       ` ${MASTERY_LEVELS[leitner.levelOf(c)]}` + (c ? (wait > 0 ? `, à revoir dans ${wait} jour${wait > 1 ? "s" : ""}` : ", à revoir aujourd'hui") : ""),
     );
   }
-  viewOffset = -1;
+  setViewOffset(-1);
   requestRender();
 }
 function leaveMastery() {
   let s = masterySaved;
   if (!s) return;
-  masterySaved = masteryKeep = null;
+  masterySaved = setMasteryKeep(null);
   for (let c of chunks) c.geo.deleteAttribute("lvl");
   $("#mastery").hidden = true;
   studyRestore(s);
@@ -7759,7 +7596,7 @@ function qcmMenu() {
     if (!n) continue;
     caseChoice(`${t ? qcm.all.themes[t] : "Toutes les questions"} · ${n}`, () => qcmStart(t));
   }
-  viewOffset = -1;
+  setViewOffset(-1);
   requestRender();
 }
 function qcmStart(theme) {
@@ -7801,7 +7638,7 @@ function qcmNext() {
   });
   $("#quizChoices").append(check);
   caseButtons(true, true);
-  viewOffset = -1;
+  setViewOffset(-1);
   updateViewOffset();
 }
 // Marks the statements; those left unanswered (« Montrer la réponse ») count as wrong.
@@ -7831,7 +7668,7 @@ function qcmCorrect() {
   box.append(createEl("small", "", q.ref));
   if (q.coupe != null) caseChoice("Voir la coupe en 3D (quitte le quiz)", () => qcmSection(q.coupe).catch(() => {}));
   caseButtons(true, false, true);
-  viewOffset = -1;
+  setViewOffset(-1);
   updateViewOffset();
 }
 async function qcmSection(k) {
@@ -7846,7 +7683,7 @@ function qcmSummary() {
   caseScreen("QCM du SNC", "Série terminée", `${score} proposition${score > 1 ? "s" : ""} juste${score > 1 ? "s" : ""} sur ${total}.`);
   caseChoice("Recommencer cette série", () => qcmStart(qcm.theme));
   caseChoice("Choisir un autre thème", qcmMenu);
-  viewOffset = -1;
+  setViewOffset(-1);
 }
 
 // ---- « Coupes à dessiner » (topo.js and data/topo.json, fetched when the mode is opened ; the menu
@@ -7854,7 +7691,6 @@ function qcmSummary() {
 // anatomy, drawn in chalk. The mode has its own panel over the 3D view, which does not move meanwhile. Here: its way in and out, the link with
 // the Leitner boxes, « Voir en 3D », which isolates on the model, on the right side, what the section crosses, and the same model beside the
 // board (topoModel): the 3D view takes the left of the screen, or its top on a phone (class topo3d), filtered by caseKeep.
-var topo = { module: null, token: 0, saved: null, asked: 0, cur: null };
 async function startTopo() {
   if (!structures.length) return toast("L'atlas se charge encore. Réessayez dans un instant.");
   studyEnter();
@@ -7965,11 +7801,11 @@ async function main() {
       .catch(() => null),
     moteur.start(),
   ]);
-  atlasIndex = i;
-  facts = t;
+  setAtlasIndex(i);
+  setFacts(t);
   await addedMerge();
   await femaleMerge();
-  names = i.names;
+  setNames(i.names);
   initCourse(kc);
   i.systems.forEach((n, s) => {
     let r = new Group();
@@ -8150,44 +7986,21 @@ main().catch((i) => {
   atlasFatal("Les données de l'atlas n'ont pas pu être chargées. Vérifiez la connexion, puis rechargez la page.");
 });
 
-// What the modules taken out of this file set here (an import is read-only).
-function setDissecting(on) {
-  dissecting = on;
-}
-function setFadeOthers(on) {
-  fadeOthers = on;
-}
-function setViewOffset(v) {
-  viewOffset = v;
-}
 function quizAskNext() {
   return ++quizAsk;
 }
 
 export {
-  $,
-  THIN_LAYERS,
   aoS,
-  atlasIndex,
   bi,
-  brainSaved,
   camGo,
   camRM,
-  camera,
-  cameraTween,
-  canvas,
-  chunks,
   clock,
   clockRun,
   closeOverlays,
-  controls,
-  createEl,
   deselect,
   displayName,
-  examState,
   fAt,
-  facts,
-  fadeOthers,
   female,
   fitDistance,
   flyTo,
@@ -8197,44 +8010,25 @@ export {
   glowSync,
   groupMembers,
   highlightMaterial,
-  landmarks,
-  layers,
   leaveBrain,
   loadLayer,
-  markAllChunksDirty,
-  markChunkDirty,
-  masteryKeep,
   materials,
-  names,
-  p1Busy,
-  p1Q,
   plural,
   quitQuiz,
   quizAsk,
   quizAskNext,
-  quizState,
   raycastAt,
   raycaster,
-  renderer,
-  requestRender,
   reviewCard,
   reviewIndex,
   reviewProgress,
   reviewSave,
   reviewToday,
-  scene,
-  setDissecting,
-  setFadeOthers,
   setHighlight,
   setLayer,
-  setViewOffset,
   shaderWarm,
   showFiche,
-  shuffle,
-  structById,
-  structsByEnglishName,
   structureLabel,
-  structures,
   studyAnswer,
   studyEnter,
   studyExam,
@@ -8242,9 +8036,6 @@ export {
   studyResult,
   studySave,
   subject,
-  toast,
-  topo,
-  undoStack,
   unionBoxes,
   updateHiddenChip,
   updateViewOffset,

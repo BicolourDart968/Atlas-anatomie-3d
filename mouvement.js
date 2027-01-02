@@ -1,55 +1,51 @@
-// ---- Motion mode, taken out of app.js: the movements played on the model, their segments and the quiz on them. app.js and this file import
-// each other, and this one is evaluated first: nothing here reads a name of app.js before a function is called.
 import { Vt as Box3, Xt as BufferAttribute, Mt as Color, ys as MathUtils, yt as Matrix4, C as Vector3 } from "./vendor/three.bundle.js";
 import {
   $,
-  aoS,
   atlasIndex,
-  camGo,
-  camRM,
-  camera,
-  cameraTween,
   chunks,
-  closeOverlays,
-  controls,
   createEl,
-  deselect,
-  displayName,
   examState,
-  fAt,
   facts,
   fadeOthers,
+  landmarks,
+  layers,
+  names,
+  setDissecting,
+  setFadeOthers,
+  shuffle,
+  structById,
+  structures,
+  toast,
+  undoStack,
+} from "./src/coeur/etat.js";
+import { motion, quizState, setMotionKeep } from "./src/coeur/modes.js";
+import { camera, cameraTween, controls, requestRender, setViewOffset } from "./src/coeur/scene.js";
+import {
+  aoS,
+  camGo,
+  camRM,
+  closeOverlays,
+  deselect,
+  displayName,
+  fAt,
   flyTo,
   glowSync,
   groupMembers,
   highlightMaterial,
-  landmarks,
-  layers,
   leaveBrain,
-  markAllChunksDirty,
   materials,
-  names,
   quitQuiz,
-  quizState,
   raycaster,
-  requestRender,
-  setDissecting,
-  setFadeOthers,
   setHighlight,
   setLayer,
-  setViewOffset,
   shaderWarm,
   showFiche,
-  shuffle,
-  structById,
   structureLabel,
-  structures,
   studyAnswer,
-  toast,
-  undoStack,
   unionBoxes,
   updateHiddenChip,
 } from "./app.js";
+import { markAllChunksDirty } from "./src/coeur/visibilite.js";
 
 // ---- Motion mode (Mouvement). A movement of data/mouvements.json is played on the real models: the bones of the distal segment
 // turn rigidly about the joint axis; a muscle wholly on the distal side turns with them, one wholly proximal stays, one that crosses
@@ -69,14 +65,12 @@ import {
 // the timeline: under 2 % of the length per run of the timeline, « maintient ».
 // ponytail: one fixed axis per movement, no scapulohumeral rhythm, no patellar track; lengths are chords, not paths around bones.
 var MV_COLORS = { moteur: "#ffb21f", synergiste: "#38b6ff", antagoniste: "#b48cff" },
-  MV_ROLES = { moteur: "Moteur principal", synergiste: "Synergiste", antagoniste: "Antagoniste" },
-  MV_SLOTS = 24,
-  MV_FRAMES = 48,
-  MV_DURATION = 4500,
-  motionU = { mvM: { value: new Float32Array(MV_FRAMES * 12) }, mvC: { value: new Float32Array(MV_SLOTS * 4) } },
-  motion = { on: false, ready: false, playing: false, t: 0, mv: null, defs: null, saved: null, quiz: null, card: null, cache: new Map() },
-  motionKeep = null,
-  motionZero = null,
+  MV_ROLES = { moteur: "Moteur principal", synergiste: "Synergiste", antagoniste: "Antagoniste" };
+var MV_SLOTS = 24,
+  MV_FRAMES = 48;
+var MV_DURATION = 4500;
+var motionU = { mvM: { value: new Float32Array(MV_FRAMES * 12) }, mvC: { value: new Float32Array(MV_SLOTS * 4) } };
+var motionZero = null,
   motionData = null;
 // Adds the MOTION code to a material's shaders (once, at creation); it stays inert until the define is set.
 function addMotionShader(m) {
@@ -499,7 +493,7 @@ function leaveMotion() {
     s = motion.saved;
   Object.assign(motion, { on: false, ready: false, playing: false, quiz: null, card: null, b: null, mv: null });
   clearTimeout(q && q.timer);
-  motionKeep = null;
+  setMotionKeep(null);
   motionU.mvM.value.fill(0);
   motionU.mvC.value.fill(0);
   motionAttributes(null);
@@ -558,7 +552,7 @@ async function motionSelect(id, opts = {}) {
   }
   toast("");
   motion.b = b;
-  motionKeep = b.keep;
+  setMotionKeep(b.keep);
   setHighlight(null);
   motionAttributes(b);
   markAllChunksDirty();
@@ -1412,11 +1406,9 @@ export {
   addMotionShader,
   enterMotion,
   leaveMotion,
-  motion,
   motionAt,
   motionFrame,
   motionIntersect,
-  motionKeep,
   motionPlayIcon,
   motionPose,
   motionSeek,

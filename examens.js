@@ -1,61 +1,54 @@
-// ---- Exams, taken out of app.js: the dissection exam and its timed form. app.js and this file import each other, and this one is evaluated
-// first: nothing here reads a name of app.js before a function is called.
 import { Vt as Box3, Ee as Plane, uo as Raycaster, Se as Sphere, C as Vector3 } from "./vendor/three.bundle.js";
+import { grader } from "./reponses.js";
+import * as leitner from "./leitner.js";
 import {
   $,
+  createEl,
+  examState,
+  layers,
+  names,
+  p1Busy,
+  p1Q,
+  setFadeOthers,
+  shuffle,
+  structsByEnglishName,
+  structures,
+  toast,
+} from "./src/coeur/etat.js";
+import { brainSaved, masteryKeep, motion, quizState, topo } from "./src/coeur/modes.js";
+import { renderer, requestRender, scene, setViewOffset } from "./src/coeur/scene.js";
+import {
   bi,
-  brainSaved,
   clock,
   clockRun,
   closeOverlays,
-  createEl,
   deselect,
   displayName,
-  examState,
   female,
   fitDistance,
   flyTo,
   frameWholeBody,
   freshScreen,
-  layers,
   leaveBrain,
   loadLayer,
-  markAllChunksDirty,
-  markChunkDirty,
-  masteryKeep,
-  names,
-  p1Busy,
-  p1Q,
   plural,
   quitQuiz,
   quizAsk,
   quizAskNext,
-  quizState,
-  renderer,
-  requestRender,
   reviewCard,
   reviewProgress,
   reviewSave,
   reviewToday,
-  scene,
-  setFadeOthers,
   setHighlight,
-  setViewOffset,
-  shuffle,
-  structsByEnglishName,
-  structures,
   studyAnswer,
   studyEnter,
   studyExam,
-  toast,
-  topo,
   unionBoxes,
   updateHiddenChip,
   updateViewOffset,
 } from "./app.js";
-import { grader } from "./reponses.js";
-import { leaveMotion, motion } from "./mouvement.js";
-import * as leitner from "./leitner.js";
+import { markAllChunksDirty, markChunkDirty } from "./src/coeur/visibilite.js";
+import { leaveMotion } from "./mouvement.js";
 
 // ---- Dissection exam: regions, pins, clipping planes, correction (examState).
 var EXAM_VIEWS = {

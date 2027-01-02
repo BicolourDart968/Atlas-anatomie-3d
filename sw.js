@@ -7,7 +7,7 @@
 // (outils/versions.mjs): a changed file has a new key, an unchanged one survives a deployment.
 // GitHub Pages stamps every file of a deployment with the same Last-Modified, within seconds: sameDeploy() relies on it. Other servers
 // (the local ones) carry no such mark, there a file is trusted as it comes.
-const MODULES = []; // outils/modules.mjs
+const MODULES = ["src/coeur/etat.js", "src/coeur/modes.js", "src/coeur/scene.js", "src/coeur/visibilite.js"]; // outils/modules.mjs
 const CORE = ["./", ...MODULES, "app.js", "ui.js", "ajouts.js", "leitner.js", "suivi.js", "reponses.js", "moteur.js", "moteur.wasm", "calculs.js", "ouvriers.js", "mouvement.js", "examens.js", "cas.js", "visibles.js", "entre.js", "topo.js", "recherche.js", "horsligne.js", "data/versions.json", "data/index.json",
   "data/attach.json", "data/facts.json", "data/cours.json", "data/recherche.json", "data/ajouts.json", "data/femme.json", "polices/ibm-plex-sans.woff2", "polices/ibm-plex-sans-italique.woff2"];
 const VERSIONS = "data/versions.json";
