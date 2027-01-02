@@ -45,7 +45,7 @@ export default {
     ["n", "NL4", "Quatrième nerf lombaire", "", "vert", "L10 714,965 711,992 732,1029 762,1058 805,1065; L8 690,965 712,989; L10 864,962 859,998 853,1034 834,1058 813,1067; L8 843,956 859,986", [905, 1090, 24], "De la vertèbre vers le plexus lombal."],
     ["n", "O", "Nerf obturateur", "Obturator nerve", "vert", "O 868,931 9 15 -15", [760, 1268, 44], "Au bord médial du psoas."],
     ["n", "F", "Nerf fémoral", "Femoral nerve", "vert", "O 556,973 22 12; O 1043,993 23 12", [520, 1240, 46], "Le plus gros, entre le psoas et l'iliaque."],
-    ["n", "GFe", "Nerf génito-fémoral", "Genitofemoral nerve", "vert", "D 640,874 11 9; D 940,880 10 8", [390, 1220, 44], "Sur la face antérieure du psoas, sous le fascia, en dedans du nerf fémoral."],
+    ["n", "GFe", "Nerf génito-fémoral", "Genitofemoral nerve", "vert", "D 640,874 11 9; D 940,880 10 8", [645, 1235, 44], "Sur la face antérieure du psoas, sous le fascia, en dedans du nerf fémoral."],
     ["n", "CLC", "Nerf cutané latéral de la cuisse", "Lateral femoral cutaneous nerve", "ciel", "D 268,770 10 7; D 1310,842 10 8", [75, 757, 42], "Dans l'angle entre l'iliaque et le transverse."],
     ["n", "IH", "Nerf ilio-hypogastrique", "Iliohypogastric nerve", "jaune", "D 375,350 11 9", [270, 240, 44], "Entre l'oblique interne et le transverse, en avant."],
     ["n", "II", "Nerf ilio-inguinal", "", "jaune", "D 258,498 12 11", [178, 345, 44], "Dans le même plan, plus bas et plus en arrière."],
