@@ -62,6 +62,12 @@ Installation, une fois : `cd outils && npm ci`, puis `npx playwright install --o
 - N'ajoute un test que pour un bug corrigé ou une logique qui peut vraiment casser. Pas de test pour un texte, un style ou un réglage.
 - Relecture par un autre agent : seulement pour un gros changement.
 
+### Plusieurs agents en parallèle
+
+- **Une seule PR par chantier**, jamais une par agent. Un agent (en général la session principale) a pour tâche de tout réunir.
+- Les autres travaillent dans leur worktree, commitent et rendent la main : ni push, ni PR, et au plus le test court de leur partie.
+- Les tests se lancent une fois, après la réunion. Ensuite, ne relancer que ce qui a échoué.
+
 | Fichier ou partie touchée | Test le plus court (`node outils/…`) |
 |---|---|
 | `leitner.js` / `reponses.js` / `suivi.js` | `leitner.test.mjs` / `reponses.test.mjs` / `suivi.test.mjs` |
