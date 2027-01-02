@@ -1,3 +1,4 @@
 outils/node_modules/
 outils/captures/
 *.pdf
+__pycache__/
