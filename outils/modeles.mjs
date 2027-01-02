@@ -24,16 +24,16 @@ const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE
 const FORMAT = "1", SETS = 54, POS = 0, NOR = 15, REL = 30, VERT = 45, BITS = 52;
 const f32 = Math.fround;
 // Couches sans version légère dans lite/ et trop lourdes pour un téléphone : distance permise à la surface d'origine, en mètres.
-const ALLEGER = { insertions: 1e-4 };
+const ALLEGER = { insertions: 1e-4, visceres: 1.5e-4 };
 
 // Les modèles que charge la qualité Fluide : la version de lite/ s'il y en a une. Ceux de data/ (snc, écrits par outils/snc/generer.py ;
-// bassin, le bassin féminin, par outils/femme/generer.py) sont
+// visceres, par outils/visceres/generer.py ; bassin, le bassin féminin, par outils/femme/generer.py) sont
 // en glTF sans Draco.
 const modeles = () => JSON.parse(fs.readFileSync(path.join(ROOT, "data/index.json"), "utf8")).files.concat("../data/bassin.glb").map((f) => {
   const nom = f.replace(/^.*\//, "").replace(".glb", ""), lite = `lite/${nom}.json`;
   return { nom, src: f.includes("/") ? `data/${nom}.json` : fs.existsSync(path.join(ROOT, lite)) ? lite : `models/${nom}.json` };
 });
-// Les formes que data/snc.json refait (snc.replaced dans data/index.json) ne sont plus lues dans leur ancien fichier : elles n'y restent pas.
+// Les formes que data/snc.json et data/visceres.json refont (snc.replaced dans data/index.json) ne sont plus lues dans leur ancien fichier : elles n'y restent pas.
 const index = () => JSON.parse(fs.readFileSync(path.join(ROOT, "data/index.json"), "utf8"));
 const retires = (nom) => {
   const { files, snc } = index(), k = files.findIndex((f) => f.replace(/^.*\//, "").replace(".glb", "") === nom);
