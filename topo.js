@@ -595,7 +595,7 @@ async function model(c) {
   if (ok !== null) b.textContent = ok ? "Modèle 3D à côté" : "Modèle 3D indisponible"; // null: another request has replaced this one
 }
 function orient(C) {
-  let [up, right] = C.bords,
+  let [up, right, left] = C.bords, // left: only when it is not the opposite of right (both hemispheres)
     other = {
       Antérieur: "Postérieur",
       Postérieur: "Antérieur",
@@ -603,11 +603,12 @@ function orient(C) {
       Latéral: "Médial",
       Supérieur: "Inférieur",
       Gauche: "Droite",
+      Droite: "Gauche",
     };
   $("#tpUp", box).textContent = up;
   $("#tpRight", box).textContent = right;
   $("#tpDown", box).textContent = other[up];
-  $("#tpLeft", box).textContent = other[right];
+  $("#tpLeft", box).textContent = left || other[right];
 }
 function menu() {
   screen = "menu";
@@ -825,7 +826,8 @@ function missing(c) {
     // Which way: « Un peu trop en dehors ». A scheme has no millimetres.
     let dx = x - to[0],
       dy = y - to[1],
-      [up, side] = c.bords,
+      [up, side, both] = c.bords,
+      outward = both && to[0] < c.x + c.w / 2 ? -1 : 1, // left hemisphere of the drawing: outside is on the left
       word = {
         Antérieur: ["en avant", "en arrière"],
         Postérieur: ["en arrière", "en avant"],
@@ -833,8 +835,9 @@ function missing(c) {
         Latéral: ["en dehors", "en dedans"],
         Supérieur: ["haut", "bas"],
         Gauche: ["vers la gauche du sujet", "vers la droite du sujet"],
+        Droite: ["vers la droite du sujet", "vers la gauche du sujet"],
       },
-      way = Math.abs(dx) > Math.abs(dy) ? word[side][dx > 0 ? 0 : 1] : word[up][dy < 0 ? 0 : 1];
+      way = Math.abs(dx) > Math.abs(dy) ? word[side][dx * outward > 0 ? 0 : 1] : word[up][dy < 0 ? 0 : 1];
     return {
       right: false,
       p,

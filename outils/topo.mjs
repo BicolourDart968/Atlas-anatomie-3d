@@ -7,7 +7,7 @@
 //
 // Une coupe : {id, num, page, zone, titre, sous, bords, cote, note, items}. Un élément : [genre, sigle, nom, nom anglais dans l'atlas ou "", couleur ou "",
 // dessin, [x, y, corps] du sigle ou null, rapport, 0 si jamais demandé]. Unités : environ 1500 pour la largeur du tableau, y vers le bas.
-//   bords : ce qui est en haut puis à droite du dessin ; cote, pour « Voir en 3D » : 1 moitié gauche, 0 les deux, absent moitié droite
+//   bords : ce qui est en haut puis à droite du dessin (puis à gauche, si ce n'est pas l'inverse : deux hémisphères) ; cote, pour « Voir en 3D » : 1 moitié gauche, 0 les deux, absent moitié droite
 //   genres : o os, l ligament ou capsule, k cartilage, y bourse ou synoviale, p peau, f fascia ou septum, m muscle ou tendon, a artère, v veine,
 //            n nerf, g nœud lymphatique, s veine superficielle, c nerf cutané, w voie d'abord
 //   dessin : morceaux séparés par « ; », chacun précédé au besoin de « @couleur » :
