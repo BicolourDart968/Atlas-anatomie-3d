@@ -835,7 +835,7 @@ function missing(c) {
       right = d === 0 || (d <= 45 && !other);
       if (other && gap(other) > 20) other = null;
     } else {
-      right = i.areas.length ? board.inside(i, x, y) : board.reach(i, x, y) <= 45;
+      right = board.reach(i, x, y) <= (i.areas.length ? 0 : 45);
       other = c.items.filter((k) => k !== i && board.inside(k, x, y)).at(-1);
     }
     if (right) return { right, p };
