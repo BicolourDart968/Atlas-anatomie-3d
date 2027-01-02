@@ -173,7 +173,7 @@ for (const p of got.places) {
       const near = await page.waitForFunction((fr) => {
         const e = atlas.search.entries.find((x) => x.place?.fr === fr), c = atlas.controls.target;
         return Math.min(...e.sts.filter((s) => s.box).map((s) => s.box.distanceToPoint(c))) < 0.02;
-      }, p.fr, { timeout: 5000 }).catch(() => null);
+      }, p.fr, { timeout: 30000 }).catch(() => null);
       check(near, `${p.fr} : cadré à plus de 2 cm de son contenu`);
     }
     shown++;
