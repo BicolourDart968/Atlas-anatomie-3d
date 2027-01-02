@@ -22,7 +22,7 @@ node outils/smoke.mjs --compare avant apres
 
 - Passes `--tel` et `--bureau` lancées en parallèle : plus vite que l'une après l'autre.
 - Sans `--tel` ni `--bureau`, c'est la suite complète (environ 10 minutes) : pas en local. Ne pas écrire un autre test de non-régression.
-- Il ouvre l'atlas en 390×844 (téléphone, Fluide) et 1440×900, sélectionne l'humérus, cherche « biceps », « œil » et « compartiment antérieur du bras », ouvre, isole et réaffiche un groupe, lance les quatre quiz (dont Mouvements), un examen (et sa correction), le mode Cerveau, chaque mouvement à 0, 50 et 100 % et une fiche de muscle, mesure le temps d'image en rotation et en mode Mouvement (`temps-image.json`) et échoue s'il y a une erreur console.
+- Il ouvre l'atlas en 390×844 (téléphone, Fluide) et 1440×900, sélectionne l'humérus, cherche « biceps », « œil » et « compartiment antérieur du bras », ouvre, isole et réaffiche un groupe, lance les quatre quiz (dont Mouvements), un examen (et sa correction), le mode Cerveau, chaque mouvement à 100 % et une fiche de muscle, mesure le temps d'image en rotation et en mode Mouvement (`temps-image.json`) et échoue s'il y a une erreur console.
 - `Math.random` est rejoué depuis une graine : les quiz sont identiques d'une passe à l'autre ; les épingles d'examen peuvent changer (three.js consomme aussi `Math.random` pendant le chargement).
 - En SwiftShader, les temps d'image ne valent que pour comparer deux passes sur la même machine. `smoke.mjs` et `ajouts-test.mjs` ne prouvent rien sur la fluidité d'un téléphone.
 - Il ne lance ni les coupes à dessiner, ni les QCM, ni les cas cliniques, ni « À revoir », ni « Ma maîtrise », et bloque le service worker.
