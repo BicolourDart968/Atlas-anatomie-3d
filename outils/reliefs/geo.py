@@ -150,7 +150,7 @@ def coupe(pos, idx, origine, normale):
 
 def catmull_rom(pts, pas=0.001):
     """Courbe de Catmull-Rom uniforme passant par les points, échantillonnée environ tous les `pas` m.
-    Même formule que dans app.js (reliefAt)."""
+    Même formule que dans src/ (reliefAt)."""
     p = np.asarray(pts, float)
     if len(p) < 2:
         return p

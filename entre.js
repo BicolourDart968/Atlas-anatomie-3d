@@ -1,4 +1,4 @@
-// ---- Images in between (atlas.fx.entre, off by default, touch screens only). app.js loads this module when the switch is turned on.
+// ---- Images in between (atlas.fx.entre, off by default, touch screens only). src/ loads this module when the switch is turned on.
 // A phone that needs 30 ms for the geometry shows 30 images per second at best, and answers the finger as rarely. Here, during a movement, the
 // geometry is drawn over n displayed frames (a slice of the chunks in each) into a picture of its own, larger than the screen by MARGIN, and
 // every displayed frame shows the last whole picture seen from where the camera is now: each pixel of the screen looks for its
@@ -32,7 +32,7 @@ export function create({ renderer, scene, camera, controls, chunks, live, passes
   let target = () =>
       Object.assign(
         new WebGLRenderTarget(1, 1, { depthTexture: new DepthTexture(1, 1), internalFormat: "RGBA8", colorSpace: renderer.outputColorSpace }),
-        { isXRRenderTarget: true }, // tone-mapped and encoded as on screen, like the targets of app.js
+        { isXRRenderTarget: true }, // tone-mapped and encoded as on screen, like the targets of src/
       ),
     flat = (filter) => new WebGLRenderTarget(1, 1, { depthBuffer: false, ...(filter ? { minFilter: filter, magFilter: filter } : {}) }),
     front = { t: target(), to: new Matrix4(), ok: false, veil: false },
@@ -340,14 +340,14 @@ gl_FragColor=sky?none(air):col(fill,far);}`,
       state.n = fixed || 1;
       lost();
     },
-    // One frame in motion, at the scale k of the adaptive resolution. false: app.js draws it the usual way.
+    // One frame in motion, at the scale k of the adaptive resolution. false: src/ draws it the usual way.
     draw(k, ao, moving) {
       let s = sign(),
         same = s === last,
         now = performance.now();
       last = s;
       if (!fixed) pace(now);
-      // Not to the last digit: OrbitControls may never settle on it (viewMoved in app.js).
+      // Not to the last digit: OrbitControls may never settle on it (viewMoved in src/).
       rested = was && was.p.distanceTo(camera.position) < 1e-9 && was.q.toArray().every((x, i) => Math.abs(x - camera.quaternion.toArray()[i]) < 1e-9) ? rested + 1 : 0;
       let n = moving && same && rested < REST ? state.n : 1;
       if (n === 1) {

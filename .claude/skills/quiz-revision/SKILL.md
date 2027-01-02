@@ -1,10 +1,12 @@
 ---
 name: quiz-revision
-description: Modifier dans app.js les quiz (Localiser, Nommer, Fiches), le chrono, « À revoir », « Réviser » par cours, « Ma maîtrise », « Ma progression », les contenus affichés ou les QCM.
+description: Modifier dans src/etude les quiz (Localiser, Nommer, Fiches), le chrono, « À revoir », « Réviser » par cours, « Ma maîtrise », « Ma progression », les contenus affichés ou les QCM.
 ---
 # Quiz et révision
 
 - Ne pas ajouter d'appel à `Math.random` dans les quiz existants : leurs questions changeraient avec la graine de `smoke.mjs`.
+
+Fichiers de `src/etude/` : `quiz.js` (Localiser, Nommer, chrono), `quiz-fiches.js` (chapitres, Fiches musculaires), `revision.js`, `cours.js`, `progression.js` (suivi, maîtrise, export), `qcm.js`, `coupes.js`.
 
 ## Quiz
 

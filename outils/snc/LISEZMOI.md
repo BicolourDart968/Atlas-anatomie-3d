@@ -30,7 +30,7 @@ hauteur : les colonnes de noyaux sont placées par leur distance à lui. Pour es
 
 Cervelet (`regions/cervelet.py`) : l'enveloppe du modèle ne bouge pas (tente et vaisseaux posés dessus). La substance blanche et le noyau denté
 viennent de l'IRM d'Edlow, recalée d'enveloppe à enveloppe ; les lobules se partagent l'écorce par vote des plus proches ; les folia de surface sont dessinés. Les branches sont DANS les
-lobules : `cutDraw` d'`app.js` peint donc les lobules d'abord.
+lobules : `cutDraw` de `src/` peint donc les lobules d'abord.
 
 Moelle (`regions/moelle.py`, axe, calibre et segments dans `moelle_axe.py`) : la section du modèle est relevée une fois à y = -200, puis conduite
 le long du canal avec la largeur, l'épaisseur et la part de substance grise de chaque segment (Frostell 2016, Gray 1918) ; chaque faisceau s'arrête

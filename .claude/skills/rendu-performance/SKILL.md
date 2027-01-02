@@ -1,10 +1,12 @@
 ---
 name: rendu-performance
-description: Modifier le rendu d'app.js (shaders, matériaux, ombres, vue de loin, image en mouvement ou fixe, gestes au doigt, résolution, atlas.fx) ou mesurer la fluidité, au profileur ou sur un vrai téléphone.
+description: Modifier le rendu (src/rendu) (shaders, matériaux, ombres, vue de loin, image en mouvement ou fixe, gestes au doigt, résolution, atlas.fx) ou mesurer la fluidité, au profileur ou sur un vrai téléphone.
 ---
 # Rendu et performance
 
 Mesurer le temps d'image avant et après.
+
+Fichiers de `src/rendu/` : `reglages.js` (`atlas.fx`), `image.js` (`aoDraw`), `boucle.js` (`frame`), `camera.js`, `doigts.js`, `resolution.js`, `allegements.js` (ce qu'une image en mouvement laisse), `vue-loin.js`, `image-fixe.js`, `materiaux.js`, `fibres.js`, `os.js`, `fascia.js`, `deformations.js`, `prechauffe.js`, `surbrillance.js`.
 
 ## Image
 
@@ -16,7 +18,7 @@ Mesurer le temps d'image avant et après.
 - **Image fixe par tranches** (`atlas.fx.coupe`, inactif par défaut, tactile) : `coupeStart` (appelé par `frame`), `coupeRun`, `coupeSlice` ; abandonnée au premier doigt, mêmes pixels qu'en une fois. Elle se termine toujours : finie, abandonnée (avec une nouvelle image demandée), ou remplacée par l'image ordinaire après 2 s (`coupeWhole`). Une capture attend `atlas.fx.pret` ; durées : `await atlas.fx.still()`, `atlas.fx.coupeT`.
 - **Vue de loin** (`farViews`, `showView`, `farMake`, `farCopy` ; tâche `far` de `calculs.js`) : chaque chunk a une seconde liste de triangles, plus courte, avec une copie de ses seuls sommets utiles (`views[1]` : `geo`, `verts` = leurs numéros dans le chunk ; plages par structure dans `views[1].ranges`). Faite par un worker après l'ouverture des couches, seulement au tactile. `farCopy` recopie tout attribut du chunk qui a changé (`needsUpdate`) : rien à faire pour un nouvel attribut. Au tactile, elle est dessinée pendant le mouvement pour les zones assez loin (`chunk.mesh.geometry` change) ; l'image fixe garde tous les triangles. `atlas.fx.far = true/false/null` la force.
 - Ne dessiner que ce qui se voit (`visibles.js`, `atlas.fx.vus`) et images intermédiaires (`entre.js`, `atlas.fx.entre`) : `.claude/rules/rendu.md`. Un changement de la fin d'`aoDraw` doit être reporté dans `aoShade`.
-- Sommets compacts (`place`, `vx`, `withPlace`) : `.claude/rules/geometrie.md`. Attributs des modes : `.claude/rules/app.md`.
+- Sommets compacts (`place`, `vx`, `withPlace`) : `.claude/rules/geometrie.md`. Attributs des modes : `.claude/rules/src.md`.
 - Les shaders sont demandés avant leur première image (`shaderWarm`) : un nouveau `#define` ou plan de coupe doit y être ajouté.
 
 ## Gestes

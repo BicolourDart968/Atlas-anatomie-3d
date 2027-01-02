@@ -1,18 +1,21 @@
 ---
 paths:
-  - "app.js"
+  - "src/**"
 ---
-# app.js : conventions et carte
+# src/ : conventions et carte
 
-- Module formaté (Prettier, largeur 140), découpé en blocs `// ---- Section` : `grep -n '^// ----' app.js` donne le plan. Ne pas le lire en entier.
-- Importe three.js depuis `vendor/three.bundle.js` sous des alias lisibles (`C as Vector3`…) : r170 + OrbitControls, GLTFLoader, DRACOLoader, three-mesh-bvh, minifiés tels que sortis d'esbuild. Ne pas le modifier ni le remplacer.
-- `mouvement.js`, `examens.js` et `cas.js` importent app.js et réciproquement (imports circulaires) :
-  - ils sont évalués avant app.js : rien n'y lit un nom d'app.js au premier niveau, seulement dans une fonction ;
-  - un `let` importé ne s'affecte pas : passer par une fonction du module qui le déclare (`setViewOffset`, `setFadeOthers`, `setDissecting`, `setCaseKeep`…) ;
-  - un nom utilisé en plus s'ajoute au bloc `export` d'un côté et à l'import de l'autre : un oubli n'échoue qu'à l'exécution ;
-  - app.js exporte par un bloc `export { … }` en fin de fichier, jamais `export function` : `outils/precalcul.mjs` cherche des fonctions par leur nom.
+- Modules ES sans build, démarrés par `src/main.js`. `grep -rn '^// ----' src` donne le plan, `grep -rn 'function nom' src` trouve une fonction.
+- **Couches, de bas en haut** : `coeur` < `rendu` < `geometrie` < `explorer` < `modes` < `etude` < `main.js`. Un fichier n'importe que sa couche ou une couche plus basse.
+- **Modes** : une couche basse qui a besoin d'un mode passe par `src/coeur/modes.js` : elle y lit son état (`brainKeep`, `motion`, `quizState`, `cut`…) et appelle ses fonctions par `modes.leaveBrain()`. Chaque fichier y range les siennes par `registerMode({ … })`. Un nouveau mode y déclare son filtre, ajouté à `isShown` (`src/coeur/visibilite.js`).
+- Dans une même couche, des fichiers s'importent l'un l'autre : au premier niveau d'un fichier, ne lire que des noms de fichiers évalués avant lui (sinon erreur au démarrage, `smoke.mjs --court` la voit). Dans une fonction, tout est permis.
+- Une variable importée ne s'affecte pas : `setNom(v)`, à la fin du fichier qui la déclare.
+- Exports dans un bloc `export { … }` en fin de fichier, jamais `export function` : `outils/precalcul.mjs` cherche des fonctions par leur nom.
+- Deux fichiers de `src/` n'ont jamais le même nom (`outils/profil-page.mjs`). Viser 100 à 400 lignes par fichier.
+- Fichier ajouté, renommé ou retiré : `node outils/modules.mjs` met à jour `sw.js` et les préchargements d'`index.html`.
+- three.js vient de `vendor/three.bundle.js` sous des alias lisibles (`C as Vector3`…) : r170 + OrbitControls, GLTFLoader, DRACOLoader, three-mesh-bvh, minifiés tels que sortis d'esbuild. Ne pas le modifier ni le remplacer.
 - Une fonction ou constante listée dans `outils/precalcul.mjs` (`FONCTIONS`, `CONSTANTES`) a changé : `node outils/tout.mjs`, puis commiter.
-- `window.atlas` garde la même forme : les tests et les outils s'en servent.
+- `window.atlas` (`src/main.js`) garde la même forme : les tests et les outils s'en servent.
+- Un vieux commentaire qui cite `app.js` parle du code de `src/` (c'était un seul fichier) : chercher le nom de la fonction.
 
 À lire avant de toucher à :
 - rendu, shaders, image en mouvement, gestes, `atlas.fx` : skill `rendu-performance` ;

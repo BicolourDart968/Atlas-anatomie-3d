@@ -1,4 +1,4 @@
-// ---- Measurement on a real phone (?mesure in the URL, see outils/mesure.mjs). Loaded by index.html in that mode only, before app.js.
+// ---- Measurement on a real phone (?mesure in the URL, see outils/mesure.mjs). Loaded by index.html in that mode only, before src/.
 // It runs by itself in two page loads: the first measures everything; the second (?mesure=suite) starts at 9 Mb/s.
 // ?mesure=demarrage only starts the atlas, four times (20 seconds); ?mesure=pres only turns close views, with and without the fine fibres (1 minute). The results are sent after each step, so a tab that crashes leaves
 // what came before, and the step it died in.
@@ -697,7 +697,7 @@
   async function atRest() {
     for (let k = 0; k < 3; k++) await raf();
     for (const t0 = performance.now(); (atlas.fx.st[1] || atlas.fx.pret === false) && performance.now() - t0 < 4000; ) await raf();
-    await sleep(200); // over 120 ms: sooner, app.js takes the next image for one that follows (Eo)
+    await sleep(200); // over 120 ms: sooner, src/ takes the next image for one that follows (Eo)
   }
   // Just after a gesture: waits until the page has sent the still image (its first slice, with fx.coupe). The inertia comes first: about 2 s.
   // What follows runs right after that frame, while the graphics chip draws it: swipe(dir, true) puts the finger back on it.
@@ -733,7 +733,7 @@
     const log = record();
     delete canvas().setPointerCapture; // real fingers are captured as usual
     delete canvas().releasePointerCapture;
-    // A gesture goes from the first finger down to the last one up; two fingers at any moment make it a pinch. A tap is what app.js takes for one.
+    // A gesture goes from the first finger down to the last one up; two fingers at any moment make it a pinch. A tap is what src/ takes for one.
     const live = new Map();
     let g = null;
     const watched = (e) => {

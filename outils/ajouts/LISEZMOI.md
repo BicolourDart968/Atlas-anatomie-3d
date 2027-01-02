@@ -51,7 +51,7 @@ Tout est en **millimètres**, dans le repère de l'atlas : `x > 0` = gauche du s
 | `formes` | une ou plusieurs formes, qui se touchent (branches, chefs) |
 | `droite` | corrections du côté droit, voir plus bas |
 | `couleur`, `comme` | facultatifs : `#rrggbb`, ou le nom anglais d'une structure de la même couche dont prendre la couleur. Sinon, celle du plus proche parent dans la hiérarchie |
-| `fiche` | textes courts en français, clés de `FICHE_LABELS` dans `app.js` : `o` `i` `a` `n` (muscle), `from` `course` `motor` `sensory` `branches` `supplies` `muscles` `drains` `into` `clinical`… Une liste de noms **anglais** de l'atlas devient des liens |
+| `fiche` | textes courts en français, clés de `FICHE_LABELS` dans `src/` : `o` `i` `a` `n` (muscle), `from` `course` `motor` `sensory` `branches` `supplies` `muscles` `drains` `into` `clinical`… Une liste de noms **anglais** de l'atlas devient des liens |
 | `mesure`, `note` | pour les outils et les relecteurs, absents du fichier du site |
 
 ### Formes
@@ -115,8 +115,8 @@ node outils/ajouts-test.mjs [région]          intégration dans l'atlas (recher
 
 Dans un navigateur : `http://localhost:8765/?ajouts=cou,tronc` lit directement ces sources, `?ajouts=` aucune.
 
-La géométrie finale (recalages d'`app.js` et `data/trajets.json` compris) est relevée une fois dans `outils/captures/geo-*.bin` ; mesures et
-coupes tournent ensuite sans navigateur. Le relevé se refait seul quand `app.js`, `index.json` ou `trajets.json` changent.
+La géométrie finale (recalages de `src/` et `data/trajets.json` compris) est relevée une fois dans `outils/captures/geo-*.bin` ; mesures et
+coupes tournent ensuite sans navigateur. Le relevé se refait seul quand `src/`, `index.json` ou `trajets.json` changent.
 
 ## Pièges
 

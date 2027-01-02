@@ -8,11 +8,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { mergeIndex, sideShapes, buildMesh } from "../ajouts.js";
 import { ROOT, options, regions } from "./ajouts-geo.mjs";
+import { code } from "./sources.mjs";
 
 const COUCHES = ["skeletal", "joints", "muscular", "fascia", "arteries", "veins", "heart", "lymphoid", "nervous", "visceral"];
 const CHAMPS = ["region", "id", "fr", "la", "alias", "couche", "groupe", "cote", "formes", "droite", "couleur", "comme", "fiche", "mesure", "note"];
-// Clés de fiche affichées par app.js (FICHE_LABELS) ; celles de LIENS sont des listes de noms anglais, montrées comme des liens.
-const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8"), FICHE = [...app.match(/FICHE_LABELS = \{([^}]*)\}/)[1].matchAll(/^\s*"?(\w+)"?:/gm)].map((m) => m[1]);
+// Clés de fiche affichées par l'atlas (FICHE_LABELS) ; celles de LIENS sont des listes de noms anglais, montrées comme des liens.
+const FICHE = [...code().match(/FICHE_LABELS = \{([^}]*)\}/)[1].matchAll(/^\s*"?(\w+)"?:/gm)].map((m) => m[1]);
 
 const o = options(process.argv.slice(2), []), index = () => JSON.parse(fs.readFileSync(path.join(ROOT, "data/index.json"), "utf8"));
 // Pour vérifier une seule région, la source d'une autre peut être en cours d'écriture : elle est alors ignorée.

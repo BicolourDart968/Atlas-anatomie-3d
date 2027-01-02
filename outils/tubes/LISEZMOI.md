@@ -45,7 +45,7 @@ Ne sont pas refaits : ganglions autres que sympathiques, racines et noyaux.
 - tibial, y 526 à 95 : contre la veine poplitée, sous l'arcade du soléaire, puis sur le tibial postérieur, croisant l'artère en arrière ;
 - fémoral, y 936 à 798 : sur le psoas et l'iliaque, près de l'artère ; ses branches suivent.
 
-Un nerf couché s'écrit `{"axe": [x, y, z, r…], "plat": [k, wx, wy, wz…]}` au lieu de `[x, y, z, r…]` : demi-largeur `r × k` le long de `w`, demi-épaisseur `r / k`, donc la même aire qu'un tube rond de rayon `r`. `creux` (facultatif, un nombre par point) courbe ce ruban dans sa largeur, en 1/mm, vers le produit vectoriel ligne × `w` : le nerf épouse l'artère. `tubesAll` (`app.js`) les ouvre ; l'audit compare leur calibre au nerf rond de même section (`aplati`, `outils/nerfs/geo.py`). Les muscles d'abord : si le soléaire ou le carré fémoral change, relancer `coucher.py`.
+Un nerf couché s'écrit `{"axe": [x, y, z, r…], "plat": [k, wx, wy, wz…]}` au lieu de `[x, y, z, r…]` : demi-largeur `r × k` le long de `w`, demi-épaisseur `r / k`, donc la même aire qu'un tube rond de rayon `r`. `creux` (facultatif, un nombre par point) courbe ce ruban dans sa largeur, en 1/mm, vers le produit vectoriel ligne × `w` : le nerf épouse l'artère. `tubesAll` (`src/`) les ouvre ; l'audit compare leur calibre au nerf rond de même section (`aplati`, `outils/nerfs/geo.py`). Les muscles d'abord : si le soléaire ou le carré fémoral change, relancer `coucher.py`.
 
 ## Plexus brachial
 

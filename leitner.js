@@ -1,4 +1,4 @@
-// ---- Spaced repetition: Leitner boxes as pure functions (no DOM, no storage, no clock), used by app.js and tested by
+// ---- Spaced repetition: Leitner boxes as pure functions (no DOM, no storage, no clock), used by src/ and tested by
 // outils/leitner.test.mjs. A card is [box, due]: due is a day number (dayNumber) and box tells the wait after a right answer.
 // A progress is a Map from English structure name to card; a name without a card was never asked.
 

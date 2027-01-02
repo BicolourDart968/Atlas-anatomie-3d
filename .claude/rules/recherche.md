@@ -1,5 +1,6 @@
 ---
 paths:
+  - "src/explorer/barre-recherche.js"
   - "recherche.js"
   - "data/recherche.json"
 ---

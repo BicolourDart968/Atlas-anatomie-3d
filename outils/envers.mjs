@@ -1,5 +1,5 @@
 // Surfaces ouvertes : les structures qu'on ne peut pas dessiner sans leurs faces arrière (feuillets fins, capsules, vaisseaux coupés, maillages
-// retournés). app.js ne dessine pas l'envers des vaisseaux, nerfs, viscères et ligaments pendant le mouvement (atlas.fx.envers), sauf le leur.
+// retournés). src/ ne dessine pas l'envers des vaisseaux, nerfs, viscères et ligaments pendant le mouvement (atlas.fx.envers), sauf le leur.
 //   node outils/geometrie.mjs envers && node outils/geometrie.mjs envers-d --detaille     la géométrie finale des deux qualités
 //   node outils/envers.mjs envers envers-d       écrit data/envers.json (4 minutes, sans navigateur), puis lancer outils/versions.mjs
 // Chaque structure est dessinée seule, en projection, depuis 48 directions (24 et leurs opposées), avec tous ses triangles puis avec ceux de

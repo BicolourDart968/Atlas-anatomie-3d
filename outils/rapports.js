@@ -170,7 +170,7 @@ const R = (id, src, txt, chk, w) => REL.push({ id, src, txt, chk, w });
 export { A, W, C, R, REL, surAxe, squelette, dedans, mesh, pts, verts, near, inside, hits, axis, out, lm, forget, st, ax, sub, dot, len };
 export const cote = s => { SD = s }, charge = async () => { if (!LM) { let j = await (await fetch('data/index.json')).json(); LM = j.landmarks.map(l => ({ n: j.names[l[0]][0], s: j.structs[l[1]][0], p: [l[2], l[3], l[4]] })) } if (!REL.length) (await import('./rapports-liste.js')).default(R, C, W); return REL };
 
-// Charge les couches nécessaires et attend la fin des recalages de app.js (file vide et journal atlas.p1 stable pendant 2 s).
+// Charge les couches nécessaires et attend la fin des recalages de src/ (file vide et journal atlas.p1 stable pendant 2 s).
 export async function couches() { for (let k of ['skeletal', 'muscular', 'nervous', 'arteries', 'veins', 'joints', 'fascia']) await A.setSystem(A.SYS.find(s => s.key === k), true);
   for (let n = -1, t = 0; t < 4; ) { await new Promise(r => setTimeout(r, 500)); !A.p1Busy && A.p1.length === n ? t++ : (t = 0, n = A.p1.length) } }
 export async function rapports(o = {}) {

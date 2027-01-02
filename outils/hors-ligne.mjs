@@ -32,6 +32,7 @@ const base = `http://127.0.0.1:${srv.address().port}/Atlas/`;
 
 let failed = 0;
 const check = (what, ok, detail = "") => { failed += !ok; console.log(`${ok ? "ok   " : "ÉCHEC"} ${what}${ok ? "" : " " + JSON.stringify(detail)}`); };
+const ENTREE = "src/main.js"; // le module de démarrage
 const until = async (f, ms = 60000) => { for (const end = Date.now() + ms; Date.now() < end; await new Promise((ok) => setTimeout(ok, 300))) if (await f()) return true; return false; };
 
 const browser = await launch({ logiciel: true });
@@ -105,7 +106,7 @@ try {
   // ---- Mise en ligne : tout de suite la nouvelle version, sans retélécharger les modèles inchangés.
   site.mode = "ok";
   const modelHits = site.hits["data/modeles/skeletal.bin"];
-  deploy({ "index.html": (s) => s.replace("<title>", '<title data-v="2">'), "app.js": (s) => s + "\nwindow.v = 2;", "data/facts.json": (s) => s.replace("{", '{"v":2,'), "data/desc/skeletal.json": (s) => s.replace("{", '{"v":2,') });
+  deploy({ "index.html": (s) => s.replace("<title>", '<title data-v="2">'), [ENTREE]: (s) => s + "\nwindow.v = 2;", "data/facts.json": (s) => s.replace("{", '{"v":2,'), "data/desc/skeletal.json": (s) => s.replace("{", '{"v":2,') });
   await reload(page);
   const versions = () => page.evaluate(async () => [document.querySelector("title").dataset.v, String(window.v), String((await (await fetch("data/facts.json")).json()).v), String((await (await fetch("data/desc/skeletal.json")).json()).v)].join());
   check("mise en ligne : page, code et données nouveaux au premier rechargement", (await versions()) === "2,2,2,2", await versions());
@@ -133,7 +134,7 @@ try {
   check(`réseau muet : la copie en ${ms} ms`, ms < 6000);
   site.mode = "ok";
   srv.closeAllConnections(); // les requêtes sans réponse occupent les six connexions du navigateur : la suite échouait selon le moment
-  deploy({ "app.js": (s) => s + "\nwindow.v = 3;", "index.html": (s) => s.replace('data-v="2"', 'data-v="3"') });
+  deploy({ [ENTREE]: (s) => s + "\nwindow.v = 3;", "index.html": (s) => s.replace('data-v="2"', 'data-v="3"') });
   site.own.set("data/facts.json", site.stamp - 3600e3);
   await reload(page);
   check("mise en ligne à moitié faite : pas de mélange", (await versions()).startsWith("2,2,2"), await versions());
@@ -155,11 +156,11 @@ try {
   await settled(page);
 
   // ---- Fenêtre restée ouverte : au retour, elle cherche une nouvelle version (deux fois par minute au plus).
-  const back = () => page.evaluate(() => dispatchEvent(new Event("focus"))), code = site.hits["app.js"], pages = site.hits["index.html"];
-  check("retour sans mise en ligne : une seule requête, pas de bandeau", await until(async () => (await back(), site.hits["index.html"] > pages), 45000) && (await page.waitForTimeout(2000), site.hits["index.html"] === pages + 1 && site.hits["app.js"] === code && !(await page.isVisible("#newVersion"))), [pages, site.hits["index.html"], code, site.hits["app.js"]]);
-  deploy({ "app.js": (s) => s + "\nwindow.retour = 1;" });
+  const back = () => page.evaluate(() => dispatchEvent(new Event("focus"))), code = site.hits[ENTREE], pages = site.hits["index.html"];
+  check("retour sans mise en ligne : une seule requête, pas de bandeau", await until(async () => (await back(), site.hits["index.html"] > pages), 45000) && (await page.waitForTimeout(2000), site.hits["index.html"] === pages + 1 && site.hits[ENTREE] === code && !(await page.isVisible("#newVersion"))), [pages, site.hits["index.html"], code, site.hits[ENTREE]]);
+  deploy({ [ENTREE]: (s) => s + "\nwindow.retour = 1;" });
   check("retour après une mise en ligne : le bandeau s'affiche", await until(async () => (await back(), page.isVisible("#newVersion")), 60000));
-  check("la page ouverte garde sa version jusqu'au rechargement", !(await page.evaluate(() => fetch("app.js").then((r) => r.text()))).includes("window.retour"));
+  check("la page ouverte garde sa version jusqu'au rechargement", !(await page.evaluate((f) => fetch(f).then((r) => r.text()), ENTREE)).includes("window.retour"));
   await page.click("#newVersion .btn");
   await page.waitForFunction(() => window.retour === 1);
   await shown(page);
@@ -207,7 +208,7 @@ try {
   check("stockage plein : dit clairement, reprise proposée", await until(async () => /Plus assez de place/.test(await full.page.textContent("#offlineState"))), await full.page.textContent("#offlineState"));
   await full.page.screenshot({ path: path.join(OUT, "plein.png") });
   await quota.send("Storage.overrideQuotaForOrigin", { origin: new URL(base).origin, quotaSize: 1000 });
-  deploy({ "app.js": (s) => s + "\nwindow.v = 4;" });
+  deploy({ [ENTREE]: (s) => s + "\nwindow.v = 4;" });
   await reload(full.page);
   check("stockage plein : la nouvelle version arrive quand même", (await full.page.evaluate(() => window.v)) === 4);
   await full.ctx.close();

@@ -1,11 +1,11 @@
-// Corrections anatomiques calculées d'avance : data/calculs/<fluide|detaille>/<couche>.bin, lus par app.js (« Corrections computed beforehand »)
+// Corrections anatomiques calculées d'avance : data/calculs/<fluide|detaille>/<couche>.bin, lus par l'atlas (« Corrections computed beforehand »)
 // et décodés par moteur.c (patch). L'atlas est ouvert avec ?calcul=releve, qui fait toutes les corrections dans le navigateur ; l'outil garde,
 // pour chaque structure, l'écart entre le modèle assemblé et le résultat, arrondi à PAS mètre.
 //   node outils/precalcul.mjs            refait les fichiers des deux qualités, puis data/versions.json (environ une minute)
 //   node outils/precalcul.mjs --check    échoue si une source de la géométrie a changé depuis (smoke.mjs le vérifie aussi)
 // À relancer après tout changement de calculs.js, moteur.c, moteur.js, ajouts.js, des modèles, de data/index.json, ajouts.json, trajets.json, hors-os.json,
 // nerfs.json, muscles.json, vaisseaux-*.json
-// ou des fonctions d'app.js listées dans FONCTIONS et CONSTANTES. Contrôle : geometrie.mjs, avec CALCUL=1 (calculé) et sans (fichiers), puis --compare.
+// ou des fonctions du site listées dans FONCTIONS et CONSTANTES. Contrôle : geometrie.mjs, avec CALCUL=1 (calculé) et sans (fichiers), puis --compare.
 //
 // Format : « ATC1 », longueur de l'en-tête (u32), en-tête JSON {step, used, list, source}, modèles de départ (un octet chacun, 105 par
 // ensemble de `used`), puis une suite d'octets par structure de `list` : [numéro, what, sommets, indices, octets]. what : 1 écarts de position,
@@ -18,6 +18,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import * as moteur from "../moteur.js";
 import { readPatches } from "../calculs.js";
+import { code } from "./sources.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, ".."), OUT = path.join(ROOT, "data", "calculs");
 const QUALITES = ["fluide", "detaille"], COUCHES = ["muscular", "nervous", "arteries", "veins", "fascia", "lymphoid"];
@@ -31,17 +32,23 @@ const FONCTIONS = ["bodyZone", "chunkSpec", "chunksMake", "chunkPlace", "chunkFi
   "applyTendonWeights", "loadFixMuscles", "p1Part", "CS"];
 // Et le texte de ces constantes, jusqu'à la fin de leur ligne (FIV : de leur accolade).
 const CONSTANTES = [/^  FBR = .*/m, /^  FBX = .*/m, /^  FIV = \{[^}]*\}/m, /^var P1_APO = .*/m];
+// « setX(v); » se lit « x = v; », et un import sans son dossier : changer une fonction de fichier ne change pas la géométrie, ni donc les fichiers à retélécharger.
+const sansDossier = (t) => {
+  t = t.replace(/\bimport\("[./]*\//g, 'import("./');
+  for (const [, nom, x] of t.matchAll(/^function (set\w+)\(v\) \{\n  return \((\w+) = v\);/gm)) t = t.replace(new RegExp(`\\b${nom}\\((.*)\\);$`, "gm"), `${x} = $1;`);
+  return t;
+};
 function source() {
-  const texte = (f) => fs.readFileSync(path.join(ROOT, f), "utf8").replace(/\r/g, ""), app = texte("app.js"), h = crypto.createHash("sha256");
+  const texte = (f) => fs.readFileSync(path.join(ROOT, f), "utf8").replace(/\r/g, ""), site = sansDossier(code()), h = crypto.createHash("sha256");
   for (const f of FICHIERS) h.update(texte(f));
   for (const f of FONCTIONS) {
-    const i = app.search(new RegExp(`^(async )?function ${f}\\(`, "m"));
-    if (i < 0) throw new Error(`app.js : fonction ${f} introuvable (FONCTIONS de precalcul.mjs)`);
-    h.update(app.slice(i, app.indexOf("\n}\n", i)));
+    const i = site.search(new RegExp(`^(async )?function ${f}\\(`, "m"));
+    if (i < 0) throw new Error(`code du site : fonction ${f} introuvable (FONCTIONS de precalcul.mjs)`);
+    h.update(site.slice(i, site.indexOf("\n}\n", i)));
   }
   for (const c of CONSTANTES) {
-    const m = c.exec(app);
-    if (!m) throw new Error(`app.js : ${c} introuvable (CONSTANTES de precalcul.mjs)`);
+    const m = c.exec(site);
+    if (!m) throw new Error(`code du site : ${c} introuvable (CONSTANTES de precalcul.mjs)`);
     h.update(m[0]);
   }
   for (const d of ["lite", "models"]) for (const f of fs.readdirSync(path.join(ROOT, d)).sort()) h.update(f).update(fs.readFileSync(path.join(ROOT, d, f)));
@@ -273,7 +280,7 @@ async function relever(launch, qualite) {
         const apres = [c.pos.slice(s.v0 * 3, s.v1 * 3), c.all.slice(s.i0, s.i1).map((v) => v - s.v0), a ? a.slice(s.v0, s.v1) : new Float32Array(0), Float32Array.from(c.full.normal.subarray(s.v0 * 3, s.v1 * 3))];
         const avant = [s.raw.pos, s.raw.idx, s.raw.apw || new Float32Array(0), new Float32Array(0)];
         if (!couches.includes(couche)) {
-          if (apres.slice(0, 3).some((x, k) => x.length !== avant[k].length || x.some((v, j) => v !== avant[k][j]))) throw new Error(`${s.id} : la couche ${couche} est corrigée, à ajouter à COUCHES et à READY (app.js)`);
+          if (apres.slice(0, 3).some((x, k) => x.length !== avant[k].length || x.some((v, j) => v !== avant[k][j]))) throw new Error(`${s.id} : la couche ${couche} est corrigée, à ajouter à COUCHES et à READY (src/geometrie/chargement.js)`);
           continue;
         }
         tetes.push([s.id, s.i, couche, !!(s.p2g || s.tube), avant.map((x) => x.length), apres.map((x) => x.length)]);

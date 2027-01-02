@@ -11,7 +11,7 @@
 // Chaque rapport tire les nœuds de sa fenêtre vers une position qui le satisfait, sans les faire glisser le long du trajet ; le
 // déplacement est lissé, borné à 3 cm, et s'éteint en quelques centimètres hors des zones corrigées. Les extrémités restent
 // attachées à leur tronc, les branches suivent. Un déplacement qui fait perdre un rapport sans en gagner davantage est refusé
-// (x.journal le dit). Le maillage suit ses nœuds (app.js, p4Move).
+// (x.journal le dit). Le maillage suit ses nœuds (src/, p4Move).
 import { A, squelette as sq0, mesh, near, inside, hits, out, lm, forget, st, ax, sub, dot, len, surAxe, cote, charge, rapports } from './rapports.js';
 
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k], unit = a => { let l = len(a) || 1; return mul(a, 1 / l) };
@@ -146,7 +146,7 @@ export async function trajets(o = {}) {
   return { bilan, ok: [avant.filter(r => r.ok).length, apres.filter(r => r.ok).length, apres.length], deplacees: moved.size, journal: JOUR };
 }
 // Repart des trajets déjà enregistrés (page ouverte avec ?brut) : chaque nœud reprend le déplacement de data/trajets.json, comme le
-// fait app.js pour les sommets. Ensuite trajets({ filtre: /^(Sciatic nerve|Pudendal nerve) / }) ne retravaille que ces structures.
+// fait src/ pour les sommets. Ensuite trajets({ filtre: /^(Sciatic nerve|Pudendal nerve) / }) ne retravaille que ces structures.
 export async function reprendre() { cote('l'); await charge(); let j = await (await fetch('data/trajets.json', { cache: 'reload' })).json();
   for (let id in j) { if (!st(id) || !st(id).chunk) continue; let S = j[id].map(v => v / 1e4), n = S.length / 6;
     for (let N of squelette(id)) { let a = 0, b = -1, da = 1e9, db = 1e9; for (let k = 0; k < n; k++) { let d = (S[k * 6] - N.p[0]) ** 2 + (S[k * 6 + 1] - N.p[1]) ** 2 + (S[k * 6 + 2] - N.p[2]) ** 2; d < da ? (b = a, db = da, a = k, da = d) : d < db && (b = k, db = d) }

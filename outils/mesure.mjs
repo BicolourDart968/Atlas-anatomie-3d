@@ -13,6 +13,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { fichiers } from "./sources.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, ".."), OUT = path.join(HERE, "captures");
 const args = process.argv.slice(2);
@@ -116,7 +117,7 @@ srv.on("error", (e) => {
 });
 srv.listen(port, "0.0.0.0", () => {
   // Compressed ahead: the first request must not wait for the PC.
-  for (const f of ["lite/skeletal.json", "data/index.json", "data/facts.json", "data/cours.json", "vendor/three.bundle.js", "app.js", "draco/draco_decoder.js"]) {
+  for (const f of ["lite/skeletal.json", "data/index.json", "data/facts.json", "data/cours.json", "vendor/three.bundle.js", ...fichiers(), "draco/draco_decoder.js"]) {
     const p = path.join(ROOT, f);
     packed.set(p + fs.statSync(p).mtimeMs, zlib.gzipSync(fs.readFileSync(p), { level: 6 }));
   }

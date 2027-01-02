@@ -9,6 +9,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { launch } from "./navigateur.mjs";
+import { code } from "./sources.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), OFF = process.argv.includes("--sans");
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".wasm": "application/wasm", ".css": "text/css", ".png": "image/png" };
@@ -17,7 +18,7 @@ const check = (ok, text) => { console.log(`  ${ok ? "ok  " : OFF ? "    " : "NON
 
 // ---- Adaptive resolution, without a browser: the real rsScene and rsStep, on a phone whose frames take ms[level].
 function learning() {
-  const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8"), cut = (name) => app.match(new RegExp(`^function ${name}\\([\\s\\S]*?^}`, "m"))[0];
+  const app = code(), cut = (name) => app.match(new RegExp(`^function ${name}\\([\\s\\S]*?^}`, "m"))[0];
   const run = (appr, ms, frames) => {
     const c = vm.createContext({ FX: { appr }, isTouch: true, one: true, RSL: [1, 0.85, 0.72, 0.6], rsl: 1, rsF: [], rsP: 0, rsG: 0, rsW: 4, rsX: 0, rsD: 1, rsPin: null, rsSeen: new Map(), rsKey: null, rsFar: false,
       Eo: 0, p1Busy: false, p1Q: [], layers: [{ on: true, state: "on" }], fadeActive: () => false, controls: {}, camera: { position: { distanceTo: () => 3 } } });

@@ -1,4 +1,4 @@
-// ---- Study log behind « Ma progression »: pure functions (no DOM, no storage, no clock), used by app.js and tested by outils/suivi.test.mjs.
+// ---- Study log behind « Ma progression »: pure functions (no DOM, no storage, no clock), used by src/ and tested by outils/suivi.test.mjs.
 // The Leitner boxes (leitner.js) say what is known now; this log says what was done, day by day and course by course. A log is
 // { j: { day: { course: [answers, right] } }, x: { "qcm:<key>" | "cas:<id>": [right, total, day] }, e: [[time, kind, zone, mark, out of]] }:
 // j the answers of each day (day number of leitner.dayNumber, course id of data/cours.json, "" for none), x the last result of each

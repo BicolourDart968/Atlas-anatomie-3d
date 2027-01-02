@@ -98,7 +98,7 @@ async function run([name, viewport, quality]) {
   await page.click("#qSkip");
   await answer(false);
   await page.click("#qSkip");
-  await page.waitForTimeout(750); // two quick taps at the same place are one: see « Double taps » in app.js
+  await page.waitForTimeout(750); // two quick taps at the same place are one: see « Double taps » in src/
   await page.click("#qReveal");
   check((await page.textContent("#quizScore")) === "5 / 15", `${name} : score ${await page.textContent("#quizScore")}, attendu 5 / 15`);
   await page.click("#qSkip");
