@@ -1,5 +1,5 @@
 export default {
-  id: "temporale", num: 1, page: 15, zone: "Tête", titre: "Fosse temporale", sous: "Coupe frontale, de la peau au crâne", bords: ["Supérieur", "Latéral"], 
+  id: "temporale", num: 1, page: 15, zone: "Tête", titre: "Fosse temporale", sous: "Coupe frontale, de la peau au crâne", bords: ["Supérieur", "Médial"], 
   note: "Six plans numérotés de la peau au muscle temporal ; en jaune, les voies d'abord.",
   items: [
     ["p", "1", "Peau et cheveux", "", "", "L9 605,42 550,58 490,95 430,150 380,220 340,310 312,410 302,500 305,590 325,690 350,780 368,870 375,970 385,1070 410,1160 445,1230 480,1300 495,1383; L12 612,43 685,38; L9 497,73 548,58; L9 448,115 510,92; L9 395,168 470,120; L9 365,210 425,175; L9 340,258 395,210; L9 335,298 362,250; L9 315,350 350,290; L9 303,410 335,340; L9 298,465 320,400; L9 290,512 303,465; L6 218,490 215,530 235,580 232,630 245,640 252,600 265,570 235,520; L6 250,628 275,635 285,675 308,688; L6 262,670 285,710 285,760 300,812 312,800 322,765", [715, 65, 46], "Premier plan ; à droite sur les coupes, le relief de l'oreille."],
