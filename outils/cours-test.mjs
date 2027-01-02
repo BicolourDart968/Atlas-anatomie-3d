@@ -123,6 +123,7 @@ async function run([name, viewport]) {
     await page.click(tile);
     await page.click(`#quizChoices button:has-text("${pick}")`);
     await page.waitForFunction(() => !atlas.quiz.lock, null, { timeout: 90000 });
+    await page.waitForTimeout(800); // un second appui au même endroit en moins de 0,7 s est ignoré par l'atlas
     // Un cas à choix n'a pas de « Montrer la réponse » : on prend la première proposition.
     await page.click((await page.isVisible("#qReveal")) ? "#qReveal" : "#quizChoices .btn");
     const log = await page.evaluate(() => JSON.parse(localStorage.getItem("atlas-suivi")));
