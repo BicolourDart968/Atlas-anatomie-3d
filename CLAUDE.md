@@ -53,7 +53,7 @@ node outils/tout.mjs --check      # vérifie seulement (quelques secondes, sans 
 Installation, une fois : `cd outils && npm ci`, puis `npx playwright install --only-shell chromium`. Dans un conteneur cloud où
 `/opt/pw-browsers/chromium` existe, `npm ci` suffit : `outils/navigateur.mjs` prend ce navigateur.
 
-`tout.mjs` laisse de côté les nerfs, vaisseaux, cas, stations, fiches, `envers.json`, le SNC et le bassin féminin : voir les skills.
+`tout.mjs` laisse de côté les nerfs, vaisseaux, muscles, cas, stations, fiches, `envers.json`, le SNC et le bassin féminin : voir les skills.
 
 ## Tests
 
@@ -80,7 +80,8 @@ Installation, une fois : `cd outils && npm ci`, puis `npx playwright install --o
 | Données seules | `tout.mjs --check` |
 | Reste d'`app.js`, `ui.js` | `smoke.mjs --tel` |
 
-CI (`.github/workflows/ci.yml`), à chaque PR : tests Node et `tout.mjs --check` ; tests navigateur seulement si les fichiers concernés changent.
+CI (`.github/workflows/ci.yml`), à chaque PR : tests Node et `tout.mjs --check` ; tests navigateur seulement si les fichiers
+concernés changent (liste dans `outils/choix-tests.mjs`).
 
 ## Où trouver le reste
 
