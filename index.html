@@ -44,7 +44,7 @@ window.atlasFatal = function (text, reload, later) {
 };
 addEventListener("error", function (e) {
   var src = e.target && e.target.tagName === "SCRIPT" && e.target.src || "";
-  if (/\/(app|ui)\.js/.test(src)) window.atlasFatal("L'atlas n'a pas pu démarrer : un fichier n'est pas arrivé. Vérifiez la connexion, puis rechargez la page.");
+  if (/\/(src\/main|ui)\.js/.test(src)) window.atlasFatal("L'atlas n'a pas pu démarrer : un fichier n'est pas arrivé. Vérifiez la connexion, puis rechargez la page.");
 }, true);
 function early(rel, href, priority) {
   var l = document.createElement("link");
