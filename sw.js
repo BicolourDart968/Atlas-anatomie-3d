@@ -7,8 +7,8 @@
 // (outils/versions.mjs): a changed file has a new key, an unchanged one survives a deployment.
 // GitHub Pages stamps every file of a deployment with the same Last-Modified, within seconds: sameDeploy() relies on it. Other servers
 // (the local ones) carry no such mark, there a file is trusted as it comes.
-const CORE = ["./", "app.js", "ui.js", "ajouts.js", "leitner.js", "suivi.js", "reponses.js", "moteur.js", "moteur.wasm", "calculs.js", "ouvriers.js", "mouvement.js", "examens.js", "cas.js", "visibles.js", "entre.js", "topo.js", "recherche.js", "horsligne.js", "data/versions.json", "data/index.json",
-  "data/attach.json", "data/facts.json", "data/cours.json", "data/recherche.json", "data/ajouts.json", "data/femme.json", "polices/ibm-plex-sans.woff2", "polices/ibm-plex-sans-italique.woff2"];
+const CORE = ["./", "app.js", "ui.js", "ajouts.js", "leitner.js", "suivi.js", "reponses.js", "moteur.js", "moteur.wasm", "calculs.js", "organes.js", "ouvriers.js", "mouvement.js", "examens.js", "cas.js", "visibles.js", "entre.js", "topo.js", "recherche.js", "horsligne.js", "data/versions.json", "data/index.json",
+  "data/attach.json", "data/facts.json", "data/cours.json", "data/recherche.json", "data/ajouts.json", "data/femme.json", "data/axes-visceres.json", "polices/ibm-plex-sans.woff2", "polices/ibm-plex-sans-italique.woff2"];
 const VERSIONS = "data/versions.json";
 const FIRST_ANSWER = 3000, WHOLE_CORE = 10000, ONE_FILE = 4000; // ms before the cached copy is used
 const SCOPE = self.registration.scope;

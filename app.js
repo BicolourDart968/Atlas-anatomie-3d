@@ -43,6 +43,7 @@ import * as suivi from "./suivi.js";
 import * as moteur from "./moteur.js";
 import { FAR_CELL, FAR_THIN, PLACE, assemble, jobs, p1Fix, p2Fix, p2Gen, p3Gen, packVertices, readModel, readPatches, renormal } from "./calculs.js";
 import * as ouvriers from "./ouvriers.js";
+import { ORGAN_SHADER, isOrganLayer, tissueOf } from "./organes.js";
 import { ANSWER_ADVICE, answerGrade, examRegions, finishExam, startExam, stationGrade, stationSee, wireExamMenu } from "./examens.js";
 import {
   MV_FRAMES,
@@ -851,18 +852,18 @@ function backRuns(c) {
   return (w.runs = groups.length > 1 ? groups : !groups[0]?.materialIndex);
 }
 function motionSides(on) {
-  let plain = materials.plain;
+  let plain = [materials.plain, materials.organ]; // the materials that draw back faces
   if (!on) {
     for (let m of backMixed) {
-      m.material = plain;
+      m.material = m.material[0];
       m.geometry.groups = [];
     }
     backMixed.length = 0;
     backFront.clear();
-    plain.side = DoubleSide;
+    for (let m of plain) m.side = DoubleSide;
     for (let [m, usual] of halfDrawn) m.material = usual;
     halfDrawn.clear();
-    if (halves) halves.plain.side = DoubleSide;
+    if (halves) halves.plain.side = halves.organ.side = DoubleSide;
     for (let m of [materials.fascia, xrayMaterial]) {
       if (m.forceSinglePass) m.userData.once = m.version;
       m.forceSinglePass = false;
@@ -872,13 +873,13 @@ function motionSides(on) {
   if (renderer.clippingPlanes.length || motion.on || exploded) return;
   if (FX.envers && openSheets)
     for (let c of chunks) {
-      if (c.empty || !c.mesh.visible || c.mesh.material !== plain) continue;
+      if (c.empty || !c.mesh.visible || !plain.includes(c.mesh.material)) continue;
       let runs = backRuns(c);
       if (!runs) continue;
       backFront.add(c.mesh);
       if (runs === true) continue;
       c.mesh.geometry.groups = runs;
-      c.mesh.material = [plain, plain];
+      c.mesh.material = [c.mesh.material, c.mesh.material];
       backMixed.push(c.mesh);
     }
   if (FX.voile)
@@ -895,7 +896,7 @@ function motionSides(on) {
         kind = halfKind(list ? usual[0] : usual);
       if (!kind || !halfReady.has(kind)) continue;
       c.mesh.material = list ? [halves[kind], halves[kind]] : halves[kind];
-      halfDrawn.set(c.mesh, list ? plain : usual);
+      halfDrawn.set(c.mesh, list ? usual[0] : usual);
     }
 }
 // ---- Half precision (FX.demi): on the graphics chip of a phone, numbers of 16 bits are worked out twice as fast as those of 32, and the
@@ -908,7 +909,7 @@ var halves = null,
   halfReady = new Set(), // kinds whose program is there
   halfAsked = new Set(),
   halfDrawn = new Map(), // mesh: its usual material, during a frame in motion
-  halfKind = (m) => (m === materials.muscle ? "muscle" : m === materials.bone ? "bone" : m === materials.plain ? "plain" : null);
+  halfKind = (m) => (m === materials.muscle ? "muscle" : m === materials.bone ? "bone" : m === materials.plain ? "plain" : m === materials.organ ? "organ" : null);
 function withHalf(m) {
   let prev = m.onBeforeCompile,
     key = m.customProgramCacheKey() + " half";
@@ -924,7 +925,7 @@ function withHalf(m) {
 }
 function halfWarm() {
   if (!one || !isTouch || !FX.demi) return;
-  for (let kind of ["bone", "muscle", "plain"]) {
+  for (let kind of ["bone", "muscle", "plain", "organ"]) {
     if (halfAsked.has(kind) || !chunks.some((c) => c.mesh.visible && c.mesh.material === materials[kind])) continue;
     halfAsked.add(kind);
     let random = Math.random; // see farGeometry
@@ -1093,7 +1094,7 @@ function shaderWarm(key, list, { motion = false, planes = [] } = {}) {
   return done;
 }
 var shaderWarmLayer = (key) => {
-  let k = { skeletal: "bone", muscular: "muscle", fascia: "fascia" }[key] || "plain";
+  let k = { skeletal: "bone", muscular: "muscle", fascia: "fascia" }[key] || (isOrganLayer(key) ? "organ" : "plain");
   return shaderWarm(k, k === "bone" ? [materials.bone, highlightMaterial] : [materials[k]]);
 };
 
@@ -1630,6 +1631,16 @@ var gltfLoader = new GLTFLoader().setDRACOLoader(dracoLoader),
   chunks = [],
   chunksDirty = false,
   fT = fibTex(),
+  // Noise textures of the tissues, in three dimensions. The bundle of three.js does not export Data3DTexture, but its renderer knows one by its flag.
+  tissueTex = Object.fromEntries(
+    ["a", "b"].map((k) => {
+      let t = new Texture();
+      t.isData3DTexture = true;
+      t.wrapS = t.wrapT = t.wrapR = 1000;
+      t.flipY = false;
+      return [k, t];
+    }),
+  ),
   fG = (h) => {
     let c = new Color(h);
     return `vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})`;
@@ -1897,8 +1908,21 @@ vec3 fibTs(vec2 xy, float k) { vec2 v = xy * 2.0 - 1.0; v *= k; return vec3(v, s
     }),
     i
   ),
-  // The three materials of the opaque chunks; made a second time for the frames in motion (see Half precision).
+  // Viscera: the plain material with a tissue (organes.js), its noise textures made by organDraw.
+  organMat = () => {
+    let m = GZ(jh({ shine: 28, spec: 1842204, rough: 0.6 })),
+      key = m.customProgramCacheKey() + " organ1";
+    m.onBeforeCompile = (t) => {
+      t.uniforms.tisA = { value: tissueTex.a };
+      t.uniforms.tisB = { value: tissueTex.b };
+      for (let [stage, from, to] of ORGAN_SHADER) t[stage] = t[stage].replace(from, to);
+    };
+    m.customProgramCacheKey = () => key;
+    return m;
+  },
+  // The four materials of the opaque chunks; made a second time for the frames in motion (see Half precision).
   chunkMaterials = () => ({
+    organ: organMat(),
     plain: GZ(
       jh({
         shine: 28,
@@ -1935,11 +1959,11 @@ highlightMaterial.polygonOffset = true;
 highlightMaterial.polygonOffsetFactor = -1;
 highlightMaterial.polygonOffsetUnits = -1;
 // Shaders that the motion mode turns (inert until #define MOTION, see "Motion mode").
-for (let m of [materials.bone, materials.muscle, materials.plain, highlightMaterial]) addMotionShader(m);
+for (let m of [materials.bone, materials.muscle, materials.plain, materials.organ, highlightMaterial]) addMotionShader(m);
 // ...and that the exploded view pushes apart (inert until #define EXPLODE, see "Exploded view").
-for (let m of [materials.bone, materials.muscle, materials.plain, highlightMaterial]) addExplodeShader(m);
+for (let m of [materials.bone, materials.muscle, materials.plain, materials.organ, highlightMaterial]) addExplodeShader(m);
 // ...and all read the compact vertices.
-for (let m of [materials.bone, materials.muscle, materials.plain, highlightMaterial, xrayMaterial, nearMaterial]) withPlace(m);
+for (let m of [materials.bone, materials.muscle, materials.plain, materials.organ, highlightMaterial, xrayMaterial, nearMaterial]) withPlace(m);
 
 // ---- Compact vertices in the shaders: a chunk gives the card place and vx (packVertices in calculs.js) and no attribute position, normal nor
 // color. Every material that draws a chunk goes through withPlace, last; the vertices are in metres from begin_vertex on.
@@ -2061,6 +2085,7 @@ var FAR_AGAIN = 1.5,
   FAR_PIXELS = isLite ? 5 : 4,
   FAR_FINE = 0.002,
   FAR_FACE = 0.001,
+  FAR_WHOLE = /^(Greater omentum|Liver)$/, // a thin ribbon on a large mass (vessels, falciform ligament): cubes cut it into dashes
   FAR_JOBS = 4,
   farPin = null,
   chunkView = (geo, all, verts) => {
@@ -2099,7 +2124,7 @@ async function farMake() {
     let c = farAsked.shift(),
       level = c.views[1] ? 2 : 1,
       structs = c.structs.slice().sort((a, b) => openSheet(b) - openSheet(a)), // two draws at most, see Back faces
-      msg = { ranges: structs.map((s) => [s.v0, s.v1, s.i0, s.i1]), size: farSize(c) * (level > 1 ? FAR_AGAIN : 1), least: FAR_THIN[layers[c.sys].key] ? 0.0015 : 0.001 };
+      msg = { ranges: structs.map((s) => [s.v0, s.v1, s.i0, s.i1, FAR_WHOLE.test(s.id) ? 5e-4 : 0]), size: farSize(c) * (level > 1 ? FAR_AGAIN : 1), least: FAR_THIN[layers[c.sys].key] ? 0.0015 : 0.001 };
     // Up to 15 MB to copy for a chunk of the head: one array per task with FX.etale.
     for (let [k, a] of [["pos", c.pos], ["vx", c.vx], ["index", c.all]]) {
       msg[k] = a.slice();
@@ -2367,6 +2392,15 @@ highp vec4 bNoise(highp vec3 x){highp vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f)
   vec3 bGr=(bG.yzw-bD*dot(bG.yzw,bD)*.88)*(mix(.05,.24,bRug)+.06*bSh)*bFade+bM.yzw*.06*(1.-bCart);
   vec3 bGv=(viewMatrix*vec4(bGr,0.)).xyz;
   normal=normalize(normal-(bGv-dot(bGv,normal)*normal));
+  // Cartilage: pearl, faintly marbled, its wet light broken by a fine grain (bWet, in BONE_RAKE).
+  float bWet=.5+.5*bFade*smoothstep(.5,1.1,bG.x);
+  if(bCart>.01){
+    highp vec3 bP=vWp*260.;
+    vec4 bF=mix(vec4(.5,0.,0.,0.),bNoise(bP),1.-smoothstep(1.,3.,length(fwidth(vWp))*1000.));
+    vec3 bFv=(viewMatrix*vec4(bF.yzw*.05+bM.yzw*.07,0.)).xyz*bCart;
+    normal=normalize(normal-(bFv-dot(bFv,normal)*normal));
+    bWet=mix(bWet,.45+.9*bF.x,bCart);
+  }
   float bL=bNoise(vWp*13.).x*.6+bM.x*.4;
   vec3 bTint=mix(vec3(1.),vec3(.94,.84,.66),smoothstep(.38,.8,bL)*.85)*(1.+.05*(bL-.5));
   bTint*=mix(vec3(1.),vec3(.95,.9,.8),.6*bEp)*(1.-.07*bSh*bFade*smoothstep(.6,1.2,bG.x));
@@ -2390,17 +2424,12 @@ highp vec4 bNoise(highp vec3 x){highp vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f)
   { vec3 bLd=normalize(vec3(-.55,.75,.35)); outgoingLight+=diffuseColor.rgb*max(dot(normal,bLd),0.)*.32*(1.-.5*bCav);
     vec3 bB=max(diffuseColor.rgb,vec3(.02)),bX=outgoingLight/bB;
     outgoingLight=mix(outgoingLight,bB*(min(bX,1.)+.3*(1.-exp(-max(bX-1.,0.)/.3))),1.-.5*bCart); }
+  #if NUM_DIR_LIGHTS > 0
+  { float bH=max(dot(normal,normalize(directionalLights[0].direction+normalize(vViewPosition))),0.),bS=pow(bH,mix(45.,80.,bCart));
+    outgoingLight+=directionalLights[0].color*bWet*(mix(.03,.07,bCart)*bS+mix(.045,.26,bCart)*smoothstep(.35,.85,bS)); }
+  #endif
 #include <opaque_fragment>
   #ifdef BONE_MASK
-  // Cartilage: pearl, faintly marbled, its wet light broken by a fine grain (bWet, in BONE_RAKE).
-  float bWet=.5+.5*bFade*smoothstep(.5,1.1,bG.x);
-  if(bCart>.01){
-    highp vec3 bP=vWp*260.;
-    vec4 bF=mix(vec4(.5,0.,0.,0.),bNoise(bP),1.-smoothstep(1.,3.,length(fwidth(vWp))*1000.));
-    vec3 bFv=(viewMatrix*vec4(bF.yzw*.05+bM.yzw*.07,0.)).xyz*bCart;
-    normal=normalize(normal-(bFv-dot(bFv,normal)*normal));
-    bWet=mix(bWet,.45+.9*bF.x,bCart);
-  }
   gl_FragColor.a=.99;
   #endif`;
 function boneMat() {
@@ -2424,10 +2453,6 @@ function boneMat() {
     if (one) t.fragmentShader = "#define BONE_MASK\n" + t.fragmentShader;
     t.vertexShader = t.vertexShader.replace(BONE_V[0], BONE_V[1]).replace(BONE_V[2], BONE_V[3]);
     t.fragmentShader = t.fragmentShader
-  #if NUM_DIR_LIGHTS > 0
-  { float bH=max(dot(normal,normalize(directionalLights[0].direction+normalize(vViewPosition))),0.),bS=pow(bH,mix(45.,80.,bCart));
-    outgoingLight+=directionalLights[0].color*bWet*(mix(.03,.07,bCart)*bS+mix(.045,.26,bCart)*smoothstep(.35,.85,bS)); }
-  #endif
       .replace("#include <common>", "#include <common>\n" + BONE_F)
       .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>" + BONE_N)
       .replace("#include <clearcoat_normal_fragment_begin>", "#include <clearcoat_normal_fragment_begin>\n  clearcoatNormal=normal;")
@@ -3114,6 +3139,22 @@ function fibTex() {
   };
   return { a: tx(true), n: tx(), ta: tx(true), tn: tx(), f: tx() };
 }
+// Textures of the viscera, and the axes of the hollow organs (data/axes-visceres.json, metres): both before the first chunk of an organ.
+var organP, organAxes;
+function organDraw() {
+  return (organP ||= Promise.all([
+    ouvriers.run("tissus", null, { rank: () => 0 }).then(({ out }) => {
+      for (let k of ["a", "b"]) {
+        tissueTex[k].image = { data: out[k], width: out.size, height: out.size, depth: out.size };
+        tissueTex[k].needsUpdate = true;
+      }
+    }),
+    fetch("data/axes-visceres.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
+      .then((axes) => (organAxes = new Map(Object.entries(axes).map(([id, L]) => [id, Float32Array.from(L, (x) => x / 1e4)]))))
+      .catch((e) => console.warn("Axes des viscères", e)), // without them, the grain of a solid organ
+  ]));
+}
 var fibP; // no initial value: a var is only set when its line is reached, and main() may come first
 function fibDraw() {
   return (fibP ||= ouvriers
@@ -3293,19 +3334,22 @@ var glossOf = (st) => (isNerve(st) ? 254 : /^(arteries|veins)$/.test(layers[st.s
 function chunkSpec(i) {
   let t = layers[i[0].st.sys],
     muscle = t.key === "muscular" || i[0].st.id === "Linea alba",
-    bone = t.key === "skeletal";
+    bone = t.key === "skeletal",
+    organ = !muscle && isOrganLayer(t.key);
   return {
     muscle,
     bone,
+    organ,
     vessel: isVessel(i[0].st),
     keep: KEEP || (!t.ready && READY.test(t.key)),
     structs: i.map(({ st, parts }) => ({
       id: st.id,
+      ...(organ && { tissue: tissueOf(names[st.n][0]).tissue, line: organAxes?.get(st.id) }),
       attach: muscle ? fibAt(st.id) : null,
       patch: patchOf(st, 7),
       parts: parts.map((T) => {
         let { position, normal, _relief: U } = T.packed ? {} : T.geometry.attributes,
-          { r, g, b, amp, fb } = (isNerve(st) && NERVE_TINT) || (FBR.test(st.id) && !FBX.test(st.id) ? FIV : CS(T.material, muscle));
+          { r, g, b, amp, fb } = (isNerve(st) && NERVE_TINT) || (FBR.test(st.id) && !FBX.test(st.id) ? FIV : organ ? organTint(st, T.material) : CS(T.material, muscle));
         return {
           ...(T.packed ? { packed: T.packed } : { position: floats(position), normal: floats(normal), index: T.geometry.index.array }),
           matrix: Float64Array.from(T.matrixWorld.elements),
@@ -3318,6 +3362,15 @@ function chunkSpec(i) {
       }),
     })),
   };
+}
+// Colour of an organ: that of its tissue, but for the pale part of the liver (falciform ligament).
+function organTint(st, material) {
+  let own = CS(material, false),
+    { colour, shade } = tissueOf(names[st.n][0]);
+  if (!colour || /^propre /.test(material.name)) return own;
+  let pale = st.id === "Liver" && Math.min(own.r, own.g, own.b) > 130,
+    c = new Color(pale ? "#d9b39a" : colour).multiplyScalar(shade);
+  return { r: Math.round(Math.min(1, c.r) * 255), g: Math.round(Math.min(1, c.g) * 255), b: Math.round(Math.min(1, c.b) * 255), amp: 0, fb: 0 };
 }
 // What was computed for the vertices before they were packed (chunk.full: normal, color, fib, apw, bo, ba): thrown away, but for a layer still to be
 // corrected here, or for the tools (?tableaux).
@@ -3354,7 +3407,7 @@ function chunkFinish(i, { pos: r, place, vx, full, index: l, ranges, boxes }) {
   g.setIndex(view.attr);
   g.boundingBox = f;
   g.boundingSphere = f.getBoundingSphere(new Sphere());
-  let m = t.key === "muscular" || i[0].st.id === "Linea alba" ? materials.muscle : t.key === "skeletal" ? materials.bone : t.key === "fascia" ? materials.fascia : materials.plain,
+  let m = t.key === "muscular" || i[0].st.id === "Linea alba" ? materials.muscle : t.key === "skeletal" ? materials.bone : t.key === "fascia" ? materials.fascia : isOrganLayer(t.key) ? materials.organ : materials.plain,
     p = new Mesh(g, m);
   p.matrixAutoUpdate = false;
   p.raycast = () => {};
@@ -3543,6 +3596,7 @@ async function ingestModel(i, file) {
   lists.sort((a, b) => order[a.zone] - order[b.zone]);
   for (let L of lists) zoneCount(L, 1);
   let users = layers.filter((l) => l.files.includes(file));
+  if (users.some((l) => isOrganLayer(l.key))) await organDraw();
   await Promise.all(users.map(readyLoad));
   let apart = !COMPUTE && users.every((l) => l.ready || !READY.test(l.key));
   listed.set(file, apart);
@@ -3734,7 +3788,7 @@ function loadLayer(i) {
   n(0.03);
   i.promise = Promise.all([
     addedMake(i),
-    Promise.all([shaderWarmLayer(i.key).then(() => startMark("shaders")), i.key === "muscular" && fibDraw()]).then(() => {
+    Promise.all([shaderWarmLayer(i.key).then(() => startMark("shaders")), i.key === "muscular" && fibDraw(), isOrganLayer(i.key) && organDraw()]).then(() => {
       i.look = true;
       layerReveal(i);
     }),
@@ -6055,7 +6109,7 @@ async function soloShow(layer) {
   if (layer.state !== "on") toast(`Chargement : ${layer.fr}\u2026`, 6e4);
   let face = new Texture();
   face.colorSpace = "srgb";
-  shaderWarm("cut", [materials.plain, highlightMaterial, cutMaterial(face)], { planes: [new Plane(new Vector3(0, 0, -1), 0)] });
+  shaderWarm("cut", [materials.plain, materials.organ, highlightMaterial, cutMaterial(face)], { planes: [new Plane(new Vector3(0, 0, -1), 0)] });
   try {
     await setLayer(layer, true);
   } catch {
@@ -6767,7 +6821,7 @@ function addExplodeShader(m) {
   };
 }
 function explodeMaterials() {
-  return [materials.bone, materials.muscle, materials.plain, materials.fascia, highlightMaterial].filter(Boolean);
+  return [materials.bone, materials.muscle, materials.plain, materials.organ, materials.fascia, highlightMaterial].filter(Boolean);
 }
 function explodeSet(k) {
   k = Math.min(1, Math.max(0, k));

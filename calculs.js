@@ -2510,7 +2510,7 @@ export function readModel(buffer) {
 // ---- Assembly of a chunk (chunkSpec in app.js says what comes in): the structures one after the other in the same arrays. A generator, which
 // stops after each structure: the page, when it has to do it itself, stays responsive. at (of a structure): the number of its first vertex in
 // the chunk, when it is not its place here (chunksMake in app.js); its triangles count from there. A mesh that serves both sides is opened once.
-export function* assemble({ muscle, bone, vessel, structs, keep }) {
+export function* assemble({ muscle, bone, organ, vessel, structs, keep }) {
   let n = 0,
     s = 0;
   for (let v of structs)
@@ -2525,6 +2525,8 @@ export function* assemble({ muscle, bone, vessel, structs, keep }) {
     apw = muscle ? new Float32Array(n) : null,
     bo = bone ? new Uint8Array(n * 3) : null,
     ba = bone && new Int8Array(n * 4),
+    org = organ ? new Float32Array(n * 3) : null,
+    tis = organ ? new Uint8Array(n * 2) : null,
     index = new Uint32Array(s),
     ranges = [],
     boxes = [],
@@ -2532,7 +2534,7 @@ export function* assemble({ muscle, bone, vessel, structs, keep }) {
     open = (packed) => opened.get(packed) || opened.set(packed, moteur.openMesh(packed)).get(packed),
     u = 0,
     h = 0;
-  for (let { id, attach, parts, patch } of structs) {
+  for (let { id, attach, parts, patch, tissue, line } of structs) {
     let v0 = u,
       i0 = h;
     for (let part of parts) {
@@ -2574,11 +2576,12 @@ export function* assemble({ muscle, bone, vessel, structs, keep }) {
     }
     boxes.push(patch ? patched(patch, id, pos, index, apw, v0, u, i0, h) : null);
     if (vessel && patch && patch.what & 1) renormal(pos, normal, index, v0, u, i0, h);
+    if (organ) organField({ pos, normal, index, org, tis }, v0, u, i0, h, tissue, line);
     yield;
   }
   let place = new Uint16Array(n * 4),
-    vx = new Uint32Array(n * (muscle || bone ? 3 : 2)),
-    full = { normal, color, ...(muscle && { fib, apw }), ...(bone && { bo, ba }) };
+    vx = new Uint32Array(n * (muscle || bone || organ ? 3 : 2)),
+    full = { normal, color, ...(muscle && { fib, apw }), ...(bone && { bo, ba }), ...(organ && { org, tis }) };
   packVertices({ place, vx }, 0, n, { pos, ...full });
   structs.forEach(({ at }, k) => {
     let [v0, , i0, i1] = ranges[k],
@@ -2595,11 +2598,13 @@ export function* assemble({ muscle, bone, vessel, structs, keep }) {
 // - vx, Uint32 x 2 or 3. First word: the normal, octahedral, 2 x 14 bits (0.01 degree), and for a muscle fib.w x 5 in the 4 bits left (-2 to
 //   2). Second: the colour, and in its last byte the cartilage of a bone (bo.z) or the tendon weight of a muscle (apw). Third: the axis of a
 //   bone (ba), or the fibres of a muscle.
+// An organ (organField) has three words too: its tissue in the 4 bits left of the first, its hollows in the last byte of the second, its place along
+// its axis (0.1 mm) in place.w, and the two across it in the third.
 // Fibres: on a sheet (fib.w >= 0) the shader does not read fib.z, so it is not kept; fib.x has 32 bits (word 3, low half, then place.w), fib.y
 // 16. On a round muscle (fib.w < 0) fib.x is a radius (place.w), and y and z are kept relative to it. The shaders open this in withPlace (app.js).
 export const PLACE = { min: [-0.45, -0.1, -0.45], size: [0.9, 1.9, 0.9] };
 // Writes the vertices v0..v1 of a chunk; src: the arrays given, among pos, normal, color, fib, apw, bo, ba, are read from vertex `at` on.
-export function packVertices({ place, vx }, v0, v1, { pos, normal, color, fib, apw, bo, ba }, at = v0) {
+export function packVertices({ place, vx }, v0, v1, { pos, normal, color, fib, apw, bo, ba, org, tis }, at = v0) {
   let words = (vx.length / place.length) * 4,
     n = v1 - v0,
     fit = (x, top) => (x > 0 ? (x < top ? Math.floor(x + 0.5) : top) : 0),
@@ -2639,6 +2644,16 @@ export function packVertices({ place, vx }, v0, v1, { pos, normal, color, fib, a
       place[(v0 + i) * 4 + 3] = bo[k] | (bo[k + 1] << 8);
       vx[o] = (vx[o] & 0xffffff) | (bo[k + 2] << 24);
     }
+  if (org)
+    for (let i = 0, k = at * 3; i < n; i++, k += 3) {
+      place[(v0 + i) * 4 + 3] = fit(org[k] * 1e4, 65535);
+      vx[(v0 + i) * words + 2] = (snorm(org[k + 1] * 8) & 65535) | (snorm(org[k + 2] * 8) << 16);
+    }
+  if (tis)
+    for (let i = 0, o = v0 * words, k = at * 2; i < n; i++, o += words, k += 2) {
+      vx[o] = (vx[o] & 0xfffffff) | (tis[k] << 28);
+      vx[o + 1] = (vx[o + 1] & 0xffffff) | (tis[k + 1] << 24);
+    }
   if (ba)
     for (let i = 0, o = v0 * words + 2, k = at * 4; i < n; i++, o += words, k += 4)
       vx[o] = (ba[k] & 255) | ((ba[k + 1] & 255) << 8) | ((ba[k + 2] & 255) << 16) | (ba[k + 3] << 24);
@@ -2664,6 +2679,159 @@ export function packVertices({ place, vx }, v0, v1, { pos, normal, color, fib, a
       vx[o + 2] = (a & 65535) | (b << 16);
     }
 }
+// ---- Tissues of the viscera (shader: organes.js). For each vertex of an organ, tis: its tissue and its hollows (128 on a flat place, more in a
+// groove, less on a crest), and for a hollow organ, whose axis is given (line: x, y, z… in metres, data/visceres.json), org: its distance
+// along that axis and its two coordinates across it, in a frame carried along without twist. Zero everywhere on a solid organ.
+function organField({ pos, normal, index, org, tis }, v0, v1, i0, i1, tissue, line) {
+  let n = v1 - v0,
+    sum = new Float32Array(n * 4),
+    size = new Float32Array(n),
+    bend = new Float32Array(n);
+  for (let j = i0; j < i1; j += 3)
+    for (let k = 0; k < 3; k++) {
+      let a = index[j + k],
+        b = index[j + ((k + 1) % 3)],
+        dx = pos[b * 3] - pos[a * 3],
+        dy = pos[b * 3 + 1] - pos[a * 3 + 1],
+        dz = pos[b * 3 + 2] - pos[a * 3 + 2],
+        d = dx * dx + dy * dy + dz * dz;
+      for (let [v, s] of [[a, 1], [b, -1]]) {
+        let o = (v - v0) * 4;
+        sum[o] += dx * s;
+        sum[o + 1] += dy * s;
+        sum[o + 2] += dz * s;
+        sum[o + 3]++;
+        size[v - v0] += d;
+      }
+    }
+  // Curvature, in 1/mm, above zero in a hollow; then smoothed over the neighbours.
+  for (let i = 0, k = v0 * 3; i < n; i++, k += 3)
+    bend[i] = size[i] ? ((sum[i * 4] * normal[k] + sum[i * 4 + 1] * normal[k + 1] + sum[i * 4 + 2] * normal[k + 2]) / 32767 / size[i]) * 2e-3 : 0;
+  for (let round = 0; round < 3; round++) {
+    let t = bend.slice(),
+      w = new Float32Array(n).fill(1);
+    for (let j = i0; j < i1; j += 3)
+      for (let k = 0; k < 3; k++) {
+        let a = index[j + k] - v0,
+          b = index[j + ((k + 1) % 3)] - v0;
+        t[a] += bend[b];
+        t[b] += bend[a];
+        w[a]++;
+        w[b]++;
+      }
+    for (let i = 0; i < n; i++) bend[i] = t[i] / w[i];
+  }
+  for (let i = 0; i < n; i++) {
+    tis[(v0 + i) * 2] = tissue;
+    tis[(v0 + i) * 2 + 1] = Math.max(0, Math.min(255, Math.round(128 + 700 * (bend[i] + 0.02))));
+  }
+  if (!line) return;
+  let m = line.length / 3,
+    P = (i) => [line[i * 3], line[i * 3 + 1], line[i * 3 + 2]],
+    T = [],
+    A = [],
+    B = [],
+    S = [0.01], // not zero: see vAt
+    dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+    unit = (a) => a.map((x) => x / (Math.hypot(...a) || 1));
+  for (let i = 0; i < m; i++) {
+    let a = P(Math.max(0, i - 1)),
+      b = P(Math.min(m - 1, i + 1)),
+      c = P(i),
+      t = unit(b.map((x, k) => x - a[k])),
+      e = A[i - 1] || (Math.abs(t[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]),
+      d = dot(e, t);
+    T.push(t);
+    A.push((e = unit(e.map((x, k) => x - d * t[k]))));
+    B.push([t[1] * e[2] - t[2] * e[1], t[2] * e[0] - t[0] * e[2], t[0] * e[1] - t[1] * e[0]]);
+    if (i) S.push(S[i - 1] + Math.hypot(...c.map((x, k) => x - line[(i - 1) * 3 + k])));
+  }
+  for (let v = v0; v < v1; v++) {
+    let x = pos[v * 3],
+      y = pos[v * 3 + 1],
+      z = pos[v * 3 + 2],
+      best = Infinity,
+      at = 0;
+    for (let i = 0, k = 0; i < m; i++, k += 3) {
+      let d = (x - line[k]) ** 2 + (y - line[k + 1]) ** 2 + (z - line[k + 2]) ** 2;
+      if (d < best) (best = d), (at = i);
+    }
+    // On the tangent of the nearest point, then between its frame and that of the neighbour it leans to.
+    let d = [x - line[at * 3], y - line[at * 3 + 1], z - line[at * 3 + 2]],
+      s = dot(d, T[at]),
+      o = Math.max(0, Math.min(m - 1, at + Math.sign(s))),
+      w = o === at ? 0 : Math.min(0.5, Math.abs(s) / Math.abs(S[o] - S[at])),
+      e = [x - line[o * 3], y - line[o * 3 + 1], z - line[o * 3 + 2]];
+    org[v * 3] = Math.max(1e-4, S[at] + s);
+    org[v * 3 + 1] = dot(d, A[at]) * (1 - w) + dot(e, A[o]) * w;
+    org[v * 3 + 2] = dot(d, B[at]) * (1 - w) + dot(e, B[o]) * w;
+  }
+}
+// The two noise textures of these tissues, 48 texels a side, which repeat: slope in the three directions (128: none) and height. a: soft grain, three
+// octaves; b: lobules, domes that meet in grooves (distance to the two nearest points of a jittered grid).
+export function tissueNoise() {
+  let N = 48,
+    seed = 7,
+    rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296),
+    pack = (h) => {
+      let out = new Uint8Array(N ** 3 * 4),
+        at = (x, y, z) => h[(((z + N) % N) * N + ((y + N) % N)) * N + ((x + N) % N)],
+        b = (v) => Math.max(0, Math.min(255, Math.round(v * 255)));
+      for (let z = 0, o = 0; z < N; z++)
+        for (let y = 0; y < N; y++)
+          for (let x = 0; x < N; x++, o += 4) {
+            // Slopes in heights per tile, divided by 16: times 8 in the shader, after the 2 of the decoding.
+            out[o] = b(0.5 + ((at(x + 1, y, z) - at(x - 1, y, z)) * N) / 32);
+            out[o + 1] = b(0.5 + ((at(x, y + 1, z) - at(x, y - 1, z)) * N) / 32);
+            out[o + 2] = b(0.5 + ((at(x, y, z + 1) - at(x, y, z - 1)) * N) / 32);
+            out[o + 3] = b(at(x, y, z));
+          }
+      return out;
+    },
+    soft = new Float32Array(N ** 3);
+  for (let [cells, gain] of [[4, 0.55], [8, 0.3], [16, 0.15]]) {
+    let g = Float32Array.from({ length: cells ** 3 }, rnd),
+      axis = Array.from({ length: N }, (_, i) => {
+        let t = (i / N) * cells,
+          k = Math.floor(t),
+          u = t - k;
+        return [k, (k + 1) % cells, u * u * (3 - 2 * u)];
+      });
+    for (let z = 0, o = 0; z < N; z++)
+      for (let y = 0; y < N; y++)
+        for (let x = 0; x < N; x++, o++) {
+          let [x0, x1, u] = axis[x],
+            [y0, y1, v] = axis[y],
+            [z0, z1, w] = axis[z],
+            row = (Y, Z) => g[(Z * cells + Y) * cells + x0] * (1 - u) + g[(Z * cells + Y) * cells + x1] * u;
+          soft[o] += gain * ((row(y0, z0) * (1 - v) + row(y1, z0) * v) * (1 - w) + (row(y0, z1) * (1 - v) + row(y1, z1) * v) * w);
+        }
+  }
+  for (let i = 0; i < soft.length; i++) soft[i] = Math.max(0, Math.min(1, 0.5 + (soft[i] - 0.5) * 1.9));
+  let C = 4,
+    at = Float32Array.from({ length: C ** 3 * 3 }, () => 0.15 + 0.7 * rnd()),
+    dome = new Float32Array(N ** 3),
+    mod = (i) => (i + C) % C;
+  for (let z = 0, o = 0; z < N; z++)
+    for (let y = 0; y < N; y++)
+      for (let x = 0; x < N; x++, o++) {
+        let [X, Y, Z] = [x, y, z].map((i) => (i / N) * C),
+          [i, j, k] = [X, Y, Z].map(Math.floor),
+          near = 9,
+          next = 9;
+        for (let c = -1; c < 2; c++)
+          for (let b = -1; b < 2; b++)
+            for (let a = -1; a < 2; a++) {
+              let q = ((mod(k + c) * C + mod(j + b)) * C + mod(i + a)) * 3,
+                d = Math.hypot(i + a + at[q] - X, j + b + at[q + 1] - Y, k + c + at[q + 2] - Z);
+              if (d < near) (next = near), (near = d);
+              else if (d < next) next = d;
+            }
+        let e = Math.min(1, (next - near) * 1.7);
+        dome[o] = e * (2 - e);
+      }
+  return { size: N, a: pack(soft), b: pack(dome) };
+}
 // The normals of packed vertices, as whole numbers (Int16, 32767 for 1): what is left of them when chunk.full is not kept.
 function unpackNormals(vx, n) {
   let normal = new Int16Array(n * 3),
@@ -2687,7 +2855,8 @@ function unpackNormals(vx, n) {
 // structure in one cube, on one side of it (normals within a right angle), are drawn at the place of a single one of them, the nearest
 // to their mean, and the triangles left without surface go. No new vertex: colours, fibres and movements work unchanged.
 // The cube is FAR_CELL, less for what is thin (a vessel would lose its roundness): thickness from volume / area, r / 2 for a tube.
-// Loop: far in moteur.c. normal, or vx (packVertices).
+// Loop: far in moteur.c. normal, or vx (packVertices). ranges: first and last vertex, first and last index, and the cube of a structure that
+// needs its own.
 // The layers of vessels and nerves have a cube of 3 mm: almost everything in them is thinner than that, so they have as few triangles,
 // and are drawn so from twice as near. Below 1.5 mm (a pixel, from as far as the cubes serve) a cube saves nothing that shows.
 export const FAR_CELL = 0.006,
@@ -2697,8 +2866,8 @@ export function* farIndex({ pos, normal, vx, index, ranges, size: large = FAR_CE
     far = new Uint32Array(index.length),
     farRanges = [],
     f = 0;
-  for (let [v0, v1, i0, i1] of ranges) {
-    let part = moteur.farTriangles(pos, nor, index, v0, v1, i0, i1, large, least);
+  for (let [v0, v1, i0, i1, cube] of ranges) {
+    let part = moteur.farTriangles(pos, nor, index, v0, v1, i0, i1, cube || large, cube || least);
     far.set(part, f);
     farRanges.push([f, (f += part.length)]);
     yield;
@@ -3082,6 +3251,7 @@ function muscleMove({ pos, idx, base, field: { h, n: K }, sg }) {
 }
 export var jobs = {
   fibres,
+  tissus: tissueNoise,
   assemble,
   far: farIndex,
   // Fix n of a list on its targets: one as it is, a group gathered into one array (who[k] = which of ids) and scattered back.

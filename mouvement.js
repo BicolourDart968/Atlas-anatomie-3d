@@ -109,7 +109,7 @@ function addMotionShader(m) {
   };
 }
 function motionMaterials() {
-  let L = [materials.bone, materials.muscle, materials.plain, highlightMaterial];
+  let L = [materials.bone, materials.muscle, materials.plain, materials.organ, highlightMaterial];
   if (aoS && aoS.dm) L.push(aoS.dm);
   return L;
 }
