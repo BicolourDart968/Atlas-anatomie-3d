@@ -25,6 +25,7 @@ Les formes masculines viennent de l'atlas : voir l'en-tête de `recaler.py`.
 ```
 python -X utf8 outils/femme/recaler.py DOSSIER    # os, muscles, vaisseaux et nerfs de l'atlas amenés sur les os féminins
 python -X utf8 outils/femme/generer.py DOSSIER    # une minute
+python outils/femme/vaisseaux.py                  # aorte, veine cave, vaisseaux iliaques et uretères redessinés en tubes continus (--voir : ce qui se touche)
 node outils/modeles.mjs && node outils/versions.mjs
 node outils/femme-test.mjs                        # mode, thèmes, coupes, quiz, recherche ; captures à regarder
 ```
@@ -34,8 +35,11 @@ Un nom ajouté ou changé : sa fiche dans `data/fiches/femme.json`, ses thèmes 
 ## Trois origines
 
 - `hra` : reconstruit sur le corps d'une femme de 59 ans (Visible Human). Os, utérus, trompes, ovaires, vessie, uretères ; le gros intestin vient d'un autre corps.
-- `atlas` : forme de l'atlas, amenée sur ces os. Plancher pelvien, ligaments, vaisseaux iliaques (calibre réduit), nerfs.
+- `atlas` : forme de l'atlas, amenée sur ces os. Plancher pelvien, ligaments, nerfs.
+  Les vaisseaux iliaques en viennent aussi, mais leur ligne est redessinée d'un seul tenant par `vaisseaux.py` : pliés morceau par morceau, ils faisaient des bourrelets.
 - `schema` : dessiné d'après les ouvrages entre les repères des deux autres. Vagin, vulve, ligaments de l'utérus et de l'ovaire, artère utérine, cul-de-sac.
+
+Les sources ne sont nécessaires que pour `recaler.py` et `generer.py` ; `vaisseaux.py` repart de `data/bassin.json`.
 
 ## Limites
 
