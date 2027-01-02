@@ -15,6 +15,7 @@ const TESTS = [
   ["cours-test.mjs", /^(suivi\.js|data\/cours\.json)$/],
   ["coupes-qcm.mjs", /^data\/(qcm|neuro)\.json$/],
   ["topo-test.mjs", /^(topo\.js|data\/topo\.json)$/],
+  ["muettes-test.mjs", /^(muettes\.js|topo\.js|data\/muettes)/],
   ["femme-test.mjs", /^data\/(femme.*|bassin|fiches\/femme)\.json$/],
   ["recherche-test.mjs", /^(recherche\.js|data\/recherche\.json)$/],
   ["reperes.mjs", /^data\/(reperes\.json|reliefs-geo.*)$/],

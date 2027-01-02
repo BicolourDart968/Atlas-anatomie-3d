@@ -5443,6 +5443,7 @@ function wireUi() {
   $("#qCases").onclick = () => startCases(subject.now?.cas);
   $("#qQcm").onclick = startQcm;
   $("#qTopo").onclick = startTopo;
+  $("#qMuettes").onclick = startMuettes;
   $("#tpQuit").onclick = leaveTopo;
   $("#qMastery").onclick = progressFill;
   $("#maQuit").onclick = leaveMastery;
@@ -6439,7 +6440,8 @@ function studyMenuBuild() {
 // cut.id keeps the structure of each pixel: a tap on the section selects it. Seen from the front, from above or from the left.
 var cut = null;
 var cutMaterial = (map) => new MeshBasicMaterial({ map, side: DoubleSide, alphaTest: 0.5, toneMapped: false });
-function cutOpen(a, v) {
+// slope: for a horizontal plane only, metres gained in height per metre towards the front.
+function cutOpen(a, v, slope = 0) {
   let box = unionBoxes([...brainKeep].filter((s) => isShown(s) && s.meshes.length));
   if (box.isEmpty()) return;
   if (cut) cutClose();
@@ -6457,8 +6459,9 @@ function cutOpen(a, v) {
   let mesh = new Mesh(geo, cutMaterial(map));
   mesh.frustumCulled = false;
   scene.add(mesh);
-  cut = { a, v: MathUtils.clamp(v ?? (a ? (lo + hi) / 2 : 0.001), lo, hi), lo, hi, canvas, map, mesh, list: [] };
-  renderer.clippingPlanes = [new Plane(new Vector3().setComponent(a, -1), cut.v)];
+  cut = { a, v: MathUtils.clamp(v ?? (a ? (lo + hi) / 2 : 0.001), lo, hi), slope, lo, hi, canvas, map, mesh, list: [] };
+  cut.unit = 1 / Math.hypot(1, slope);
+  renderer.clippingPlanes = [new Plane(new Vector3(0, 0, slope).setComponent(a, -1).normalize(), cut.v * cut.unit)];
   let r = $("#cutBar input");
   Object.assign(r, { min: lo * 1e3, max: hi * 1e3, step: 0.5, value: cut.v * 1e3 });
   for (let b of document.querySelectorAll("#cutBar [data-a]")) b.setAttribute("aria-pressed", +b.dataset.a === a);
@@ -6470,7 +6473,7 @@ function cutOpen(a, v) {
 function cutMove(v) {
   if (!cut) return;
   cut.v = v;
-  renderer.clippingPlanes[0].constant = v;
+  renderer.clippingPlanes[0].constant = v * cut.unit;
   chunksDirty = true;
   requestRender();
 }
@@ -6490,7 +6493,7 @@ function cutClose() {
 async function studyCut(c) {
   await studyOpen(null);
   if (!brainSaved) return;
-  cutOpen("xyz".indexOf(c.axe), c.axe === "y" ? 1.6 + c.v / 1e3 : c.v / 1e3);
+  cutOpen("xyz".indexOf(c.axe), c.axe === "y" ? 1.6 + c.v / 1e3 : c.v / 1e3, c.pente);
   // cadre: [height, radius] in mm, a closer view of the midline of a frontal section, too small on a phone when the whole brain is in view.
   if (c.cadre && cut) flyTo(new Vector3(0, 1.6 + c.cadre[0] / 1e3, cut.v), c.cadre[1] / 1e3, new Vector3(0, 0.02, 1).normalize());
   updateChunks();
@@ -6545,12 +6548,12 @@ function cutSummary(o, k) {
   o.append(d);
 }
 function cutDraw() {
-  let { a, v, canvas } = cut,
+  let { a, v, slope, canvas } = cut,
     U = a === 0 ? 2 : 0,
     W = a === 1 ? 2 : 1,
     res = isLite ? 4000 : 7000,
     white = (s) => (s.veil && atlasIndex.snc.fill?.includes(s.id) ? structById.get("White matter of telencephalon" + s.id.slice(-2)) : null), // see below
-    sts = [...brainKeep].filter((s) => s.chunk && isShown(white(s) || s) && s.box.min.getComponent(a) < v && s.box.max.getComponent(a) > v),
+    sts = [...brainKeep].filter((s) => s.chunk && isShown(white(s) || s) && s.box.min.getComponent(a) - Math.abs(slope) * 0.1 < v && s.box.max.getComponent(a) + Math.abs(slope) * 0.1 > v),
     box = unionBoxes(sts),
     u0 = box.min.getComponent(U) - 1e-3,
     w0 = box.min.getComponent(W) - 1e-3,
@@ -6562,12 +6565,13 @@ function cutDraw() {
   for (let s of sts) {
     let p = s.chunk.pos,
       t = s.chunk.all,
+      over = slope ? (i) => p[i * 3 + a] - slope * p[i * 3 + 2] - v : (i) => p[i * 3 + a] - v,
       rows = [];
     for (let k = s.i0; k < s.i1; k += 3) {
-      let up = p[t[k] * 3 + a] > v;
-      if (up === p[t[k + 1] * 3 + a] > v && up === p[t[k + 2] * 3 + a] > v) continue;
+      let d = [over(t[k]), over(t[k + 1]), over(t[k + 2])],
+        up = d[0] > 0;
+      if (up === d[1] > 0 && up === d[2] > 0) continue;
       let q = [t[k] * 3, t[k + 1] * 3, t[k + 2] * 3],
-        d = q.map((j) => p[j + a] - v),
         x = [];
       for (let e = 0; e < 3; e++) {
         let i = q[e],
@@ -6648,9 +6652,9 @@ function cutDraw() {
     [0, 1],
   ].forEach(([m, n], k) => {
     let c = [];
-    c[a] = v - 5e-5;
     c[U] = u0 + (m * nu) / res;
     c[W] = w0 + (n * nw) / res;
+    c[a] = v + (a === 1 ? slope * c[2] : 0) - 5e-5;
     g.setXYZ(k, ...c);
   });
   packVertices({ place: place.array, vx: [] }, 0, 4, { pos: g.array });
@@ -6661,7 +6665,7 @@ function cutDraw() {
 function cutPick(x, y) {
   let n = canvas.getBoundingClientRect(),
     p = new Vector3();
-  if (camera.position.getComponent(cut.a) < cut.v) return null;
+  if (renderer.clippingPlanes[0].distanceToPoint(camera.position) > 0) return null;
   pointerNdc.set(((x - n.left) / n.width) * 2 - 1, -((y - n.top) / n.height) * 2 + 1);
   raycaster.setFromCamera(pointerNdc, camera);
   if (!raycaster.ray.intersectPlane(renderer.clippingPlanes[0], p)) return null;
@@ -7961,11 +7965,44 @@ async function startTopo() {
     toast("Les coupes n'ont pas pu être chargées.", 4e3);
   }
 }
+// ---- « Coupes muettes » (muettes.js, data/muettes.json and data/muettes/*.png, fetched when the mode is opened): the sections of the examination of
+// neuroanatomy, without names. Same panel as « Coupes à dessiner » (#topo) and same way out, leaveTopo.
+async function startMuettes() {
+  if (!structures.length) return toast("L'atlas se charge encore. Réessayez dans un instant.");
+  studyEnter();
+  deselect();
+  let token = ++topo.token;
+  try {
+    topo.muettes ||= await import("./muettes.js");
+    if (token !== topo.token) return;
+    await topo.muettes.open({
+      box: $("#topo"),
+      record: (en, right) => reviewRecord(structsByEnglishName.get(en)[0].n, right, "neu"),
+      answer: (right, total) => studyAnswer("neu", right, total),
+      result: (id, right, total) => studyResult("muette:" + id, right, total),
+      last: (id) => studyLog.x["muette:" + id],
+      view3d: (c) => muetteIn3d(c).catch(() => toast("La vue 3D n'a pas pu être chargée.", 4e3)),
+      fresh: freshScreen,
+    });
+    if (token === topo.token) $("#tools").hidden = $("#bar").hidden = true;
+  } catch {
+    if (token !== topo.token) return;
+    leaveTopo();
+    toast("Les coupes n'ont pas pu être chargées.", 4e3);
+  }
+}
+async function muetteIn3d(c) {
+  leaveTopo();
+  await toggleBrain();
+  await loadNeuro();
+  if (brainSaved) await studyCut({ ...c, fr: c.fr.match(/^Coupe \S+/)[0], titre: c.court, txt: c.fr + "." });
+}
 function leaveTopo() {
   topo.token++;
   if ($("#topo").hidden) return;
   topoModel(null);
-  topo.module.close();
+  topo.module?.close();
+  topo.muettes?.close();
   $("#tools").hidden = $("#bar").hidden = false;
 }
 // Female sections: the organs of the drawing are not in this model, which is a man's.

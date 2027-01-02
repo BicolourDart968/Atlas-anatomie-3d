@@ -1051,3 +1051,4 @@ export function close() {
 export const touched = (en) => screen === "voir" && board.fromModel?.(en);
 export const state = () => ({ screen, board, twin, coupes });
 export { drawSection, prepare }; // outils/topo/voir.mjs
+export { Board }; // muettes.js

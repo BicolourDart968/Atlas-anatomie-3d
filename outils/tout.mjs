@@ -28,6 +28,7 @@ const ETAPES = [
   ["moteur", "moteur.mjs", []],
   ["modeles", "modeles.mjs", ["moteur"]],
   ["precalcul", "precalcul.mjs", ["ajouts", "attaches", "moteur", "modeles"]],
+  ["muettes", "muettes.mjs", ["precalcul"]],
   ["versions", "versions.mjs", []],
 ];
 const args = (commande) => { const [outil, ...reste] = commande.split(" "); return [path.join(ROOT, "outils", outil), ...reste]; };

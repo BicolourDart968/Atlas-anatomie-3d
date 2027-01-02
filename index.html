@@ -713,12 +713,12 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 #quiz.cas summary { padding: 6px 0; cursor: pointer; }
 #quiz.cas #quizBtns { position: sticky; bottom: -14px; background: var(--surface); margin: 2px 0 -14px; padding: 5px 0 9px; }
 /* QCM d'annales : une proposition par ligne, deux boutons ; à la correction, un filet vert ou rouge. */
-#quiz.cas .qcmp { padding: 6px 0; border-bottom: 1px solid var(--line); }
+#quiz.cas .qcmp, #tpBody .qcmp { padding: 6px 0; border-bottom: 1px solid var(--line); }
 @media (max-width: 899px) and (orientation: portrait) { #quiz.cas.qcm { max-height: 88%; } } /* rien à voir en 3D : la place va aux questions */
 #quiz.cas .qcmp.ok, #quiz.cas .qcmp.bad { padding-left: 9px; border-left: 3px solid var(--ok); margin-bottom: 5px; }
 #quiz.cas .qcmp.bad { border-left-color: var(--bad); }
 .qcmvf { display: flex; gap: 6px; margin-top: 4px; }
-#quiz.cas .qcmvf .btn { flex: 1; min-height: 38px; text-align: center; }
+#quiz.cas .qcmvf .btn, #tpBody .qcmvf .btn { flex: 1; min-height: 38px; text-align: center; }
 .qcmvf .btn[aria-pressed="true"] { background: var(--solid); border-color: var(--solid); color: var(--on-solid); }
 @media (max-width: 899px) and (min-height: 481px) {
   #quiz.cas { max-height: 62%; }
@@ -728,6 +728,11 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 #topo:not([hidden]) ~ #toast { display: none; }
 #tpStage { position: relative; flex: 1 1 56%; min-height: 0; background: #17211b; overflow: hidden; }
 #tpBoard { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+/* « Coupes muettes » (muettes.js) : son image prend la place du tableau. .muAsk : la question porte sur les côtés. */
+#muBoard { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#topo.muettes #tpStage { background: #20262b; }
+#topo.muettes #tpBoard, #topo:not(.muettes) #muBoard { display: none; }
+#tpStage.muAsk > span { font-size: 15px; font-weight: 600; opacity: 1; }
 #tpTwin { position: absolute; top: 0; right: 0; width: 50%; height: 100%; touch-action: none; box-shadow: -1px 0 var(--line); }
 #tpTwin[hidden] { display: none; }
 #tpStage > b { position: absolute; top: 8px; left: 10px; color: #d9dcd6; font-size: 13px; font-weight: 600; pointer-events: none; }
@@ -1172,6 +1177,7 @@ body.topoSplit #topo:not(.tpStacked) #tpRight { right: calc(50% + 6px); }
       <button class="opt tile" data-ex="motion" data-mode="motion"><svg class="ic"><use href="#i-motion"/></svg><b>Mouvements</b><small>Trouver les muscles qui agissent</small></button>
       <button class="opt tile" data-ex="study" id="coStudy"><svg class="ic"><use href="#i-brain"/></svg><b>Étudier</b><small>Thèmes et coupes du cours, en 3D</small></button>
       <button class="opt tile" data-ex="qcm" id="qQcm"><svg class="ic"><use href="#i-cards"/></svg><b>QCM du SNC</b><small>Vrai ou faux</small></button>
+      <button class="opt tile" data-ex="muettes" id="qMuettes"><svg class="ic"><use href="#i-brain"/></svg><b>Coupes muettes</b><small>Le cerveau en coupe, sans légende</small></button>
       <button class="opt tile" data-ex="exam" id="btnExam"><svg class="ic"><use href="#i-exam"/></svg><b>Examen de TP</b><small>Épingles à nommer, corrigées</small></button>
       <button class="opt tile" data-ex="coupes" id="qTopo"><svg class="ic"><use href="#i-pen"/></svg><b>Coupes à dessiner</b><small>Nommer, compléter, dessiner</small></button>
       <button class="opt tile" data-ex="cas" id="qCases"><svg class="ic"><use href="#i-case"/></svg><b>Cas cliniques</b><small>Un patient, une lésion</small></button>

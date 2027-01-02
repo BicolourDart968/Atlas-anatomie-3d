@@ -23,7 +23,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages, utilisé surt
 | `index.html`, `ui.js` | HTML, CSS, préchargements ; coquille : navigation, menus, fiche, « Retour » |
 | `app.js` | Rendu, couches, sélection, fiches, recherche, quiz, révision, cerveau, bassin féminin |
 | `mouvement.js`, `examens.js`, `cas.js` | Mode Mouvement et son quiz ; examens de dissection ; cas cliniques |
-| `topo.js` | Coupes à dessiner |
+| `topo.js`, `muettes.js` | Coupes à dessiner ; coupes muettes du cerveau |
 | `leitner.js`, `suivi.js`, `reponses.js`, `recherche.js` | Fonctions pures : révision, statistiques, correction, recherche |
 | `calculs.js`, `moteur.js`, `ouvriers.js`, `ajouts.js` | Géométrie, corrections, workers, structures ajoutées |
 | `visibles.js`, `entre.js` | Options de rendu en mouvement |
@@ -75,6 +75,7 @@ Installation, une fois : `cd outils && npm ci`, puis `npx playwright install --o
 | `mouvement.js` / `outils/mouvements/*.json` | `smoke.mjs --court` / `mouvements.mjs <région> [id…]` |
 | `cas.js` | pas de test propre ; `hors-ligne.mjs` joue un cas |
 | `topo.js` / QCM, coupes frontales commentées | `topo-test.mjs` / `coupes-qcm.mjs` |
+| `muettes.js`, `outils/muettes/source.mjs` | `muettes-test.mjs` |
 | « Réviser » par cours, progression, maîtrise | `cours-test.mjs` |
 | Chrono de « Nommer » | `chrono-test.mjs` |
 | « Retour », double appui, pannes | `retour-test.mjs` |

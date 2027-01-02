@@ -28,7 +28,7 @@ const MATIERES = [
   { id: "ner", ue: 0, t: "Système nerveux", ch: ["Neurologie"], par: "Par partie du système", reg: 1, ex: [] },
   { id: "vai", ue: 0, t: "Cœur et vaisseaux", ch: ["Cœur", "Artères", "Veines", "Lymphatique"], par: "Par partie du système", reg: 1, ex: [] },
   { id: "vis", ue: 0, t: "Viscères", ch: ["Appareil"], par: "Par appareil", reg: 1, ex: [] },
-  { id: "neu", ue: 1, t: "Neuroanatomie", ch: ["Cours "], par: "Par leçon", ex: ["study", "qcm", "cas"], cas: "tete-cou-neuro", nb: ["qcm", "cas"], ...(ANNALES && { annales: ANNALES }) },
+  { id: "neu", ue: 1, t: "Neuroanatomie", ch: ["Cours "], par: "Par leçon", ex: ["study", ...(has("muettes.json") ? ["muettes"] : []), "qcm", "cas"], cas: "tete-cou-neuro", nb: ["qcm", "cas"], ...(ANNALES && { annales: ANNALES }) },
   { id: "tp", ue: 1, t: "Dissections", ch: ["Membre pelvien", "Membre thoracique", "Examen de surface"], par: "Par abord", ex: ["fiche", "exam", ...(STATIONS ? ["stations"] : [])] },
   ...(COUPES ? [{ id: "topo", ue: 1, t: "Coupes à dessiner", ch: [], par: "", ex: ["coupes"], nb: ["coupes"] }] : []),
   { id: "cas", ue: 1, t: "Cas cliniques", ch: [], par: "", ex: ["cas"], nb: ["cas"] },
