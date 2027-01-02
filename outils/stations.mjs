@@ -1,4 +1,3 @@
-// Les questions (outils/stations/source.mjs) ne sont pas dans le dépôt : sans elles, l'atlas ne propose que l'entraînement.
 // Écrit data/stations.json, les stations de l'examen chronométré, depuis outils/stations/source.mjs (environ 1 minute, carte graphique) :
 //   node outils/stations.mjs            écrit le fichier, puis relancer node outils/versions.mjs
 //   node outils/stations.mjs --voir     en plus, une image par station dans outils/captures/stations
@@ -84,7 +83,9 @@ const found = await page.evaluate((wanted) => {
       if (turn < 0) continue;
       const here = pts.map((p) => {
         const { own, block } = cast(p, d);
-        return { d, q: own || p, block, base: Math.abs(d.y) * 0.8 + (d.x && d.z ? 0.1 : 0) + (1 - turn) * 4 };
+        // Un relief : le rayon doit arriver sur lui, pas sur l'autre face du même os.
+        const off = w.at && (!own || own.distanceTo(p) > 0.005) ? 50 : 0;
+        return { d, q: off ? p : own || p, block, base: off + Math.abs(d.y) * 0.8 + (d.x && d.z ? 0.1 : 0) + (1 - turn) * 4 };
       });
       for (const c of here) c.sum = c.base + [...new Set(c.block)].reduce((a, s) => a + cost(s), 0);
       first.push(...here.sort((a, b) => a.sum - b.sum).slice(0, 4));

@@ -15,6 +15,10 @@ const TER = (sauf) => ["musculo-cutané", "médian", "ulnaire", "radial", "axill
 // Vue imposée quand le choix automatique n'est pas celui de la dissection (x > 0 : de sa gauche, y : d'en haut, z : de devant) ;
 // de, a : part de la plus grande longueur où poser l'épingle (0 : en bas, vers la ligne médiane ou en arrière).
 export const VUES = {
+  "calcaneus/sustentaculum_tali": { d: [-1, 0, -1] },
+  "Anterior branch of obturator nerve": { d: [0, 0, 1], de: 0.45, a: 0.85 },
+  "Sural nerve": { d: [1, 0, -1], de: 0.05, a: 0.3 },
+  "Obturator nerve": { d: [-0.3, 0.6, 1], de: 0.2, a: 0.35 },
   "Psoas major": { d: [0, 0, 1] },
   "Flexor digitorum brevis": { d: [0, -1, 0.35] },
   "Axillary nerve": { d: [0, 0, -1], de: 0.6, a: 0.95 },
@@ -22,6 +26,7 @@ export const VUES = {
   "Lateral circumflex femoral veins": { d: [0, 0, 1] },
   "Superficial palmar arch": { d: [0, 0, 1], de: 0, a: 0.12 },
   "scapula/angle_inferieur_scapula": { d: [0, 0, -1] },
+  "Posterior branch of obturator nerve": { d: [0, 0, 1], de: 0.1, a: 0.5 },
 };
 
 export const AVEC = [
@@ -167,7 +172,7 @@ export const AVEC = [
   ["i", "Sacrotuberous ligament", "Citez trois autres ligaments du bassin.", "Ligaments sacro-épineux, sacro-iliaques antérieur et postérieur (aussi : ilio-lombaire).", "4"],
   ["i", "Flexor retinaculum of ankle", "Quelles structures passent dessous ?", "Tendons du tibial postérieur, du long fléchisseur des orteils et du long fléchisseur de l'hallux, vaisseaux tibiaux postérieurs et nerf tibial.", "2"],
   ["s", "scapula/processus_coracoide", "sur", "Petit pectoral, coraco-brachial et chef court du biceps brachial.", "134", ["processus coracoïde", "coracoïde", "processus coracoïde de la scapula"]],
-  ["s", "scapula/angle_inferieur_scapula", "sur", "Grand rond, partie basse du dentelé antérieur et, souvent, quelques fibres du grand dorsal.", "5", ["angle inférieur de la scapula", "angle inféro-latéral de la scapula"]],
+  ["s", "scapula/angle_inferieur_scapula", "sur", "Grand rond, partie basse du dentelé antérieur, extrémité basse du grand rhomboïde et, souvent, quelques fibres du grand dorsal.", "5", ["angle inférieur de la scapula", "angle inféro-latéral de la scapula"]],
   ["s", "radius/tubercule_dorsal", "Quels tendons sont en rapport avec lui ?", "Long extenseur du pouce, qui tourne en dedans de lui ; long et court extenseurs radiaux du carpe, en dehors.", "2", ["tubercule de Lister", "tubercule dorsal du radius", "tubercule dorsal"]],
   ["i", "calcaneus/sustentaculum_tali", "À quel os appartient-il, et quel tendon passe dessous ?", "Au calcanéus. Le tendon du long fléchisseur de l'hallux glisse sous lui ; les ligaments deltoïde et calcanéo-naviculaire plantaire s'y attachent.", "2345", ["sustentaculum tali"]],
   ["i", "metatarsiens/processus_styloide_m5", "sur", "Court fibulaire et, sur la base, troisième fibulaire ; l'aponévrose plantaire y envoie une bandelette.", "124", ["base du 5e métatarsien", "base du cinquième métatarsien", "cinquième métatarsien", "5e métatarsien", "tubérosité du 5e métatarsien", "processus styloïde du 5e métatarsien"]],
