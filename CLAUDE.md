@@ -24,6 +24,7 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages, utilisé surt
 | `app.js` | Rendu, couches, sélection, fiches, recherche, quiz, révision, cerveau, bassin féminin |
 | `mouvement.js`, `examens.js`, `cas.js` | Mode Mouvement et son quiz ; examens de dissection ; cas cliniques |
 | `topo.js` | Coupes à dessiner |
+| `organes.js` | Tissus et couleurs des viscères, leur shader (`outils/visceres/LISEZMOI.md`) |
 | `leitner.js`, `suivi.js`, `reponses.js`, `recherche.js` | Fonctions pures : révision, statistiques, correction, recherche |
 | `calculs.js`, `moteur.js`, `ouvriers.js`, `ajouts.js` | Géométrie, corrections, workers, structures ajoutées |
 | `visibles.js`, `entre.js` | Options de rendu en mouvement |

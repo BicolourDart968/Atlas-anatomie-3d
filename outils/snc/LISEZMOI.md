@@ -45,6 +45,8 @@ modèle le pont touche le clivus.
 Compléments (`regions/complements.py`) : les structures absentes du modèle qui se posent d'après d'autres. Construits en second, ils lisent les
 régions déjà faites (`fait(nom)`) : après un changement ailleurs, relancer aussi `complements`. Une forme déjà allégée s'inscrit dans `FINES`.
 
+`generer.py` remet `snc.replaced` à ses seules structures : relancer ensuite `outils/visceres/generer.py`, qui y inscrit les organes redessinés.
+
 Une structure du modèle redessinée est inscrite dans `snc.replaced` de `data/index.json` : `id: [fichier neuf, fichier d'origine]`. L'atlas ignore
 alors son ancien maillage, et `modeles.mjs` ne le garde pas en qualité Fluide. `snc.sources` dit d'où vient la forme ; la fiche l'affiche.
 
