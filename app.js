@@ -2368,7 +2368,7 @@ highp vec4 bNoise(highp vec3 x){highp vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f)
   vec3 bGv=(viewMatrix*vec4(bGr,0.)).xyz;
   normal=normalize(normal-(bGv-dot(bGv,normal)*normal));
   float bL=bNoise(vWp*13.).x*.6+bM.x*.4;
-  vec3 bTint=mix(vec3(1.),vec3(.95,.87,.72),smoothstep(.4,.8,bL)*.7)*(1.+.05*(bL-.5));
+  vec3 bTint=mix(vec3(1.),vec3(.94,.84,.66),smoothstep(.38,.8,bL)*.85)*(1.+.05*(bL-.5));
   bTint*=mix(vec3(1.),vec3(.95,.9,.8),.6*bEp)*(1.-.07*bSh*bFade*smoothstep(.6,1.2,bG.x));
   bTint=mix(bTint,bTint*vec3(.9,.82,.66),bCav*.7);
   float bPo=0.;
@@ -2379,7 +2379,7 @@ highp vec4 bNoise(highp vec3 x){highp vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f)
     bPo=smoothstep(bPr,bPr*.4,length(fract(bPc)-.5-bPj*.5))*bFade;
   }
   bTint*=1.-.3*bPo;
-  diffuseColor.rgb=mix(mix(diffuseColor.rgb,vec3(.7,.77,.79),.55)*(1.-.2*bCav),diffuseColor.rgb*bTint,1.-bCart);
+  diffuseColor.rgb=mix(mix(diffuseColor.rgb,vec3(.84,.79,.74),.9)*(1.-.2*bCav)*mix(vec3(.9,.86,.84),vec3(1.03),smoothstep(.25,.75,bL)),diffuseColor.rgb*bTint,1.-bCart);
   #ifdef STANDARD
   roughnessFactor=clamp(roughnessFactor+.12*bRug-.12*bCart+.08*bPo,.05,1.);
   #endif
@@ -2392,6 +2392,15 @@ highp vec4 bNoise(highp vec3 x){highp vec3 i=floor(x),f=fract(x),u=f*f*(3.-2.*f)
     outgoingLight=mix(outgoingLight,bB*(min(bX,1.)+.3*(1.-exp(-max(bX-1.,0.)/.3))),1.-.5*bCart); }
 #include <opaque_fragment>
   #ifdef BONE_MASK
+  // Cartilage: pearl, faintly marbled, its wet light broken by a fine grain (bWet, in BONE_RAKE).
+  float bWet=.5+.5*bFade*smoothstep(.5,1.1,bG.x);
+  if(bCart>.01){
+    highp vec3 bP=vWp*260.;
+    vec4 bF=mix(vec4(.5,0.,0.,0.),bNoise(bP),1.-smoothstep(1.,3.,length(fwidth(vWp))*1000.));
+    vec3 bFv=(viewMatrix*vec4(bF.yzw*.05+bM.yzw*.07,0.)).xyz*bCart;
+    normal=normalize(normal-(bFv-dot(bFv,normal)*normal));
+    bWet=mix(bWet,.45+.9*bF.x,bCart);
+  }
   gl_FragColor.a=.99;
   #endif`;
 function boneMat() {
@@ -2415,13 +2424,17 @@ function boneMat() {
     if (one) t.fragmentShader = "#define BONE_MASK\n" + t.fragmentShader;
     t.vertexShader = t.vertexShader.replace(BONE_V[0], BONE_V[1]).replace(BONE_V[2], BONE_V[3]);
     t.fragmentShader = t.fragmentShader
+  #if NUM_DIR_LIGHTS > 0
+  { float bH=max(dot(normal,normalize(directionalLights[0].direction+normalize(vViewPosition))),0.),bS=pow(bH,mix(45.,80.,bCart));
+    outgoingLight+=directionalLights[0].color*bWet*(mix(.03,.07,bCart)*bS+mix(.045,.26,bCart)*smoothstep(.35,.85,bS)); }
+  #endif
       .replace("#include <common>", "#include <common>\n" + BONE_F)
       .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>" + BONE_N)
       .replace("#include <clearcoat_normal_fragment_begin>", "#include <clearcoat_normal_fragment_begin>\n  clearcoatNormal=normal;")
       .replace("#include <aomap_fragment>", "#include <aomap_fragment>" + BONE_AO)
       .replace("#include <opaque_fragment>", BONE_RAKE);
   };
-  m.customProgramCacheKey = () => "bone5";
+  m.customProgramCacheKey = () => "bone6";
   return m;
 }
 function CS(i, t) {
