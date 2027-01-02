@@ -732,15 +732,22 @@ body.topo3d #topo { top: 36%; }
 .tpPen { width: 38px; height: 40px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
 .tpPen::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: var(--c); }
 .tpPen[aria-pressed="true"]::before { outline: 2px solid var(--solid); outline-offset: 3px; }
-#tpPanel { flex: 0 0 42%; overflow: auto; overscroll-behavior: contain; padding: 10px 14px 0; border-top: 1px solid var(--line); }
+/* Le panneau ne change pas de taille d'une question ou d'une étape à l'autre : seul #tpScroll défile, les boutons (#tpFoot) restent à la même place. */
+#tpPanel { flex: 0 0 42%; display: flex; flex-direction: column; min-height: 0; padding: 10px 14px 0; border-top: 1px solid var(--line); }
+#tpScroll { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; margin: 0 -14px; padding: 0 14px; }
 #topo.tpDraw #tpPanel { flex: 0 1 auto; max-height: 44%; }
+@media (max-width: 899px) and (min-height: 481px) { #topo.tpDraw.tpSteps #tpPanel { flex: 0 0 40%; } }
 #tpSub { color: var(--text-2); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 #tpTitle { font: 600 18px/1.25 var(--body); margin: 2px 0 4px; text-wrap: balance; }
 #tpText { margin: 0 0 8px; color: var(--text-2); font-size: 13.5px; }
 #tpBody { font-size: 13.5px; }
 #tpBody p { margin: 2px 0 8px; }
-#tpFoot { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 10px; background: var(--surface); }
+#tpFoot { flex: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 10px; }
 #tpFoot .btn { flex: 1 1 auto; }
+.tpSteps #tpFoot .btn { flex: 1 1 0; }
+#tpFoot .btn:disabled { opacity: .4; }
+#tpSplit { flex: 1 1 100%; }
+#tpSplit button { flex: 1; min-height: 34px; padding: 0 6px; font-size: 13px; }
 #topo.tpMenu #tpStage { display: none; }
 #topo.tpMenu #tpPanel, #topo.tpMenu.tpDraw #tpPanel { flex: 1; max-height: none; border: 0; padding-top: 14px; }
 .tpHow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
@@ -770,12 +777,16 @@ body.topo3d #topo { top: 36%; }
   body.topo3d #view { height: 100%; width: calc((100% - min(372px, 46%)) / 2); }
   body.topo3d #topo { top: 0; left: calc((100% - min(372px, 46%)) / 2); border-left: 1px solid var(--line); }
 }
-/* Le dessin et le corrigé côte à côte (grand écran) ; avec le modèle, trois colonnes égales. */
-@media (max-width: 899px) { #tpSplit { display: none !important; } }
+/* Le dessin et le corrigé séparés : côte à côte sur un tableau large, l'un au-dessus de l'autre (.tpStacked) sur un tableau haut ; avec le
+   modèle sur grand écran, trois colonnes égales. */
+body.topoSplit #topo:not(.tpStacked) #tpBoard { width: 50%; }
+body.topoSplit #topo:not(.tpStacked) :is(#tpUp, #tpDown) { left: 25%; }
+body.topoSplit #topo:not(.tpStacked) #tpRight { right: calc(50% + 6px); }
+#topo.tpStacked #tpBoard { height: 50%; }
+#topo.tpStacked #tpTwin { top: 50%; width: 100%; height: 50%; box-shadow: 0 -1px var(--line-2); }
+#topo.tpStacked #tpStage > #tpTrue { top: calc(50% + 8px); left: 10px; }
+#topo.tpStacked :is(#tpDown, #tpLeft, #tpRight) { bottom: calc(50% + 5px); }
 @media (min-width: 900px) {
-  body.topoSplit #tpBoard { width: 50%; }
-  body.topoSplit :is(#tpUp, #tpDown) { left: 25%; }
-  body.topoSplit #tpRight { right: calc(50% + 6px); }
   body.topo3d.topoSplit #view { width: calc((100% - 372px) / 3); }
   body.topo3d.topoSplit #topo { left: calc((100% - 372px) / 3); }
 }
@@ -1054,11 +1065,13 @@ body.topo3d #topo { top: 36%; }
       <div id="tpTools" hidden><div></div><button class="btn sm" id="tpUndo">Annuler</button><button class="btn sm" id="tpClear">Effacer</button></div>
     </div>
     <div id="tpPanel">
-      <div id="tpViews" hidden><button class="btn sm" id="tpModel" aria-pressed="false">Modèle 3D à côté</button><button class="btn sm" id="tpSplit" aria-pressed="false" hidden>Mon dessin à gauche, corrigé à droite</button></div>
+      <div id="tpViews" hidden><button class="btn sm" id="tpModel" aria-pressed="false">Modèle 3D à côté</button><div class="seg2" id="tpSplit" role="group" aria-label="Comparer le dessin et le corrigé" hidden><button data-v="beside">Séparés</button><button data-v="over">Superposés</button><button data-v="alone">Corrigé seul</button></div></div>
+      <div id="tpScroll">
       <div id="tpSub"></div>
       <h2 id="tpTitle" aria-live="polite"></h2>
       <p id="tpText"></p>
       <div id="tpBody"></div>
+      </div>
       <div id="tpFoot"></div>
     </div>
     <button id="tpQuit" hidden>Quitter</button>

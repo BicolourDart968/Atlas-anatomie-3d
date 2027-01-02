@@ -134,21 +134,30 @@ async function run([name, viewport]) {
   await shot("dessiner");
   await foot("Corriger");
   await page.locator(".tpTicks input").first().check();
-  // Le corrigé à côté du dessin, sur grand écran : le dessin seul à gauche, l'étape à droite, le même cadrage.
-  const large = name === "bureau", halves = () => page.evaluate(() => { const { board: b, twin: t } = T(); return { two: !!t.coupe && t.canvas.clientWidth === b.canvas.clientWidth, left: b.show.upto, right: t.show.upto, mine: b.strokes.length, same: b.zoom.s === t.zoom.s }; });
-  check((await page.isVisible("#tpSplit")) === large, `${name} : bouton du corrigé à côté`);
-  if (large) await page.click("#tpSplit");
-  for (let k = 0; k < 3; k++) await foot("Étape suivante");
-  if (large) {
-    await page.mouse.move(box.x + 100, box.y + 300), await page.mouse.wheel(0, -200), await page.waitForTimeout(200);
-    const h = await halves();
-    check(h.two && h.left === 0 && h.right === 4 && h.mine === 1 && h.same, `corrigé à côté : ${JSON.stringify(h)}`);
-  }
+  // Le dessin et le corrigé séparés, côte à côte ou l'un au-dessus de l'autre selon l'écran : le dessin seul d'un côté, l'étape de l'autre, le même cadrage.
+  const tall = name === "telephone", halves = () => page.evaluate(() => { const { board: b, twin: t } = T(); return { two: !!t.coupe, w: t.canvas.clientWidth === b.canvas.clientWidth, h: t.canvas.clientHeight === b.canvas.clientHeight, left: b.show.upto, right: t.show.upto, mine: b.strokes.length, same: b.zoom.s === t.zoom.s }; });
+  check((await page.evaluate(() => document.querySelector("#topo").classList.contains("tpStacked"))) === tall, `${name} : sens de la séparation`);
+  // « Étape suivante » ne bouge pas d'une étape à l'autre : appuyée deux fois au même endroit, elle avance de deux.
+  const next = async () => { const b = await page.locator("#tpFoot .btn.primary").boundingBox(); return [b.x, b.y, b.width].map(Math.round).join(); }, where = await next();
+  const b0 = await page.locator("#tpFoot .btn.primary").boundingBox();
+  await page.waitForTimeout(750);
+  await page.mouse.dblclick(b0.x + b0.width / 2, b0.y + b0.height / 2);
+  check((await halves()).right === 3, `${name} : deux appuis, étape ${(await halves()).right} au lieu de 3`);
+  check((await next()) === where, `${name} : « Étape suivante » a bougé : ${where} puis ${await next()}`);
+  await foot("Étape suivante");
+  await page.mouse.move(box.x + 100, box.y + 100), await page.mouse.wheel(0, -200), await page.waitForTimeout(200);
+  const h = await halves();
+  check(h.two && h.w && h.h && h.left === 0 && h.right === 4 && h.mine === 1 && h.same, `${name}, dessin et corrigé séparés : ${JSON.stringify(h)}`);
+  await shot("separes");
+  await page.click('#tpSplit [data-v="over"]');
+  check(!(await halves()).two && (await halves()).left === 4, `${name} : dessin et corrigé superposés`);
+  await page.click('#tpSplit [data-v="beside"]');
   await shot("etape");
-  while (await page.isVisible('#tpFoot button:text-is("Étape suivante")')) await foot("Étape suivante");
+  while (await page.isVisible('#tpFoot button:text-is("Étape suivante")')) { await foot("Étape suivante"); check((await next()) === where, `${name} : « Étape suivante » a bougé`); }
   await foot("Terminer");
   check(/^1 sur \d+$/.test(await title()), `${name} : dessiner, ${await title()}`);
   await shot("dessiner-fin");
+  await page.waitForTimeout(750); // un second appui au même endroit en moins de 0,7 s est ignoré par l'atlas
 
   // Le modèle à côté du tableau, filtré, puis rendu ; une structure touchée sur la coupe s'y allume.
   await foot("Autre coupe");

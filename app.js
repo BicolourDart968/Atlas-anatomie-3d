@@ -10260,6 +10260,7 @@ async function startTopo() {
       view3d: (c) => topoIn3d(c).catch(() => toast("La vue 3D n'a pas pu être chargée.", 4e3)),
       model: topoModel,
       light: topoLight,
+      fresh: freshScreen,
     });
     if (token === topo.token) $("#tools").hidden = $("#bar").hidden = true;
   } catch {

@@ -1,6 +1,6 @@
 // ---- « Coupes à dessiner »: the sections asked at the examination of topographic anatomy, drawn in chalk as on the board of the course, from
 // data/topo.json (written by outils/topo.mjs, which gives the format). Loaded by app.js (startTopo) when the mode is opened; knows neither
-// three.js nor app.js: open(api) is given what it needs, {box, record(english name, right), view3d(section)}. Four ways in: look at the section,
+// three.js nor app.js: open(api) is given what it needs, {box, record(english name, right), view3d(section), fresh() (drops a double tap)}. Four ways in: look at the section,
 // name its structures, put back what is missing, draw it whole and check it step by step. Nothing is judged in a free drawing: the student ticks.
 const $ = (s, from = document) => from.querySelector(s);
 const el = (tag, cls = "", text = "") => Object.assign(document.createElement(tag), { className: cls, textContent: text });
@@ -99,7 +99,10 @@ class Board {
     canvas.addEventListener("wheel", (e) => (e.preventDefault(), this.scale(Math.exp(-e.deltaY / 400), e.offsetX, e.offsetY)), {
       passive: false,
     });
-    this.watch = new ResizeObserver(() => this.draw());
+    this.watch = new ResizeObserver(() => {
+      if (this.mate && this === board) box.classList.toggle("tpStacked", stacked()); // the phone was turned
+      this.draw();
+    });
     this.watch.observe(canvas);
   }
   set(coupe) {
@@ -559,7 +562,8 @@ const EXERCISES = [
   ["completer", "Compléter", "Il manque des structures, d'abord des vaisseaux, des nerfs et des muscles : remettez-les à leur place."],
   ["dessiner", "Dessiner", "Tableau vide : dessinez, puis comparez étape par étape."],
 ];
-let choice = { zone: "", how: "nommer", model: false, split: false };
+// view: how the student's drawing and the section are compared, « beside » one another, « over » one another, or the section « alone ».
+let choice = { zone: "", how: "nommer", model: false, view: "beside" };
 function panel(title, sub, text) {
   $("#tpTitle", box).textContent = title;
   $("#tpSub", box).textContent = sub || "";
@@ -569,21 +573,27 @@ function panel(title, sub, text) {
   p.textContent = text || "";
   p.hidden = !text;
   body.textContent = foot.textContent = "";
-  $("#tpPanel", box).scrollTop = 0;
+  $("#tpScroll", box).scrollTop = 0;
   return { body, foot };
 }
 function onBoard(yes) {
   box.classList.toggle("tpMenu", !yes);
   box.classList.toggle("tpDraw", choice.how === "dessiner"); // the board as large as the text allows
+  box.classList.remove("tpSteps");
   $("#tpTools", box).hidden = true;
   $("#tpViews", box).hidden = !yes;
   $("#tpSplit", box).hidden = true;
   splitBoard(null);
 }
-// The board in two (wide screens): the student's drawing on the left, the section on the right with what show says. show null: one board again.
-const wide = matchMedia("(min-width: 900px)");
+// The board in two: the student's drawing and the section with what show says, side by side on a wide board, one above the other on a tall one
+// (a phone held upright). Zoom and moves are shared. show null: one board again.
+const stacked = () => {
+  let s = $("#tpStage", box);
+  return s.clientHeight > s.clientWidth * 0.95;
+};
 function splitBoard(show) {
   document.body.classList.toggle("topoSplit", !!show);
+  box.classList.toggle("tpStacked", !!show && stacked());
   $("#tpTwin", box).hidden = $("#tpMine", box).hidden = $("#tpTrue", box).hidden = !show;
   board.mate = show ? twin : null;
   twin.mate = show ? board : null;
@@ -727,6 +737,7 @@ function naming(c) {
   let next = () => {
     let i = deck[n++];
     if (!i) return end();
+    api.fresh(); // « Suivante » touched twice must not answer « Je ne sais pas »
     let show = n % 2 === 1,
       done = false;
     let answer = (pick) => {
@@ -768,6 +779,7 @@ function naming(c) {
     foot.append(button("Je ne sais pas", () => answer(null)));
   };
   let end = () => {
+    api.fresh();
     keepScore(c.id, "nommer", good, deck.length);
     board.show = {};
     board.draw();
@@ -862,6 +874,7 @@ function missing(c) {
     };
   };
   let correct = () => {
+    api.fresh();
     board.tap = null;
     let good = 0,
       rows = gone.map((i) => {
@@ -914,7 +927,8 @@ function drawing(c) {
     pens.append(b);
   });
   choose(0);
-  board.show = { upto: 0 };
+  let given = { upto: 0 }; // what is under the student's strokes: nothing, or the bones asked for
+  board.show = given;
   board.draw();
   $("#tpUndo", box).onclick = () => (board.strokes.pop(), board.draw());
   $("#tpClear", box).onclick = () => {
@@ -926,7 +940,8 @@ function drawing(c) {
       "Au doigt ici, ou sur une feuille. Dans l'ordre du cours : os, peau et fascias, muscles, vaisseaux, nerfs, puis ce qui est sous la peau.",
     ),
     help = button("Me donner les os", () => {
-      board.show = { upto: 1, names: "none" };
+      given = { upto: 1, names: "none" };
+      board.show = given;
       board.draw();
       help.disabled = true;
     });
@@ -936,17 +951,21 @@ function drawing(c) {
     button("Corriger", () => compare(1), "btn primary"),
   );
 
-  // What the correction shows, over the student's drawing or beside it.
+  // What the correction shows, and the three ways to compare it with the drawing (#tpSplit), offered only when something was drawn here.
   let shown = {},
     split = $("#tpSplit", box),
     view = () => {
-      let two = choice.split && wide.matches && board.strokes.length > 0;
-      split.hidden = !board.strokes.length;
-      split.setAttribute("aria-pressed", two);
-      board.show = two ? { upto: 0 } : shown;
+      let drawn = board.strokes.length > 0,
+        two = drawn && choice.view === "beside";
+      split.hidden = !drawn;
+      for (let b of split.children) {
+        b.setAttribute("aria-pressed", b.dataset.v === choice.view);
+        b.onclick = () => ((choice.view = b.dataset.v), view());
+      }
+      board.hideStrokes = choice.view === "alone";
+      board.show = two ? given : shown;
       splitBoard(two ? shown : null);
       board.draw();
-      return two;
     };
   let had = new Set();
   let steps = [1, 2, 3, 4, 5, 6, 7].filter((e) => c.items.some((i) => i.e === e));
@@ -955,9 +974,7 @@ function drawing(c) {
     board.pen = null;
     board.free = true;
     shown = { upto: e };
-    split.onclick = () => ((choice.split = !choice.split), (board.hideStrokes = false), compare(e));
-    let two = view(),
-      k = steps.indexOf(e),
+    let k = steps.indexOf(e),
       { body, foot } = panel(
         STEPS[e],
         `Étape ${k + 1} sur ${steps.length} · ${c.titre}`,
@@ -974,23 +991,14 @@ function drawing(c) {
       list.append(l);
     }
     body.append(list);
-    if (board.strokes.length && !two) {
-      let b = button("Masquer mon dessin", () => {
-        board.hideStrokes = !board.hideStrokes;
-        b.textContent = board.hideStrokes ? "Montrer mon dessin" : "Masquer mon dessin";
-        board.draw();
-      });
-      b.textContent = board.hideStrokes ? "Montrer mon dessin" : "Masquer mon dessin";
-      foot.append(b);
-    }
-    if (k) foot.append(button("Précédente", () => compare(steps[k - 1])));
-    foot.append(
-      button(
-        k + 1 < steps.length ? "Étape suivante" : "Terminer",
-        () => (k + 1 < steps.length ? compare(steps[k + 1]) : end()),
-        "btn primary",
-      ),
-    );
+    // The same two buttons at every step, at the same place: pressed twice, « Étape suivante » goes two steps on.
+    let before = button("Précédente", () => compare(steps[k - 1])),
+      last = k + 1 === steps.length;
+    before.disabled = !k;
+    foot.append(before, button(last ? "Terminer" : "Étape suivante", () => (last ? end() : compare(steps[k + 1])), "btn primary"));
+    if (!box.classList.contains("tpSteps")) api.fresh();
+    box.classList.add("tpSteps");
+    view();
   };
   let end = () => {
     let all = asked(c),
@@ -998,12 +1006,7 @@ function drawing(c) {
     for (let i of all) if (i.en) api.record(i.en, had.has(i));
     keepScore(c.id, "dessiner", had.size, all.length);
     shown = { marks: new Map(out.map((i) => [i, "bad"])) };
-    split.onclick = () => {
-      choice.split = !choice.split;
-      board.hideStrokes = !choice.split;
-      view();
-    };
-    board.hideStrokes = !(choice.split && wide.matches);
+    api.fresh();
     view();
     let { body, foot } = panel(
       `${had.size} sur ${all.length}`,
