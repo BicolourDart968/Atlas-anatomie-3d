@@ -2,6 +2,7 @@
 // l'atlas (format, commandes, pièges : outils/ajouts/LISEZMOI.md).
 //   node outils/ajouts.mjs                      vérifie toutes les régions, puis écrit data/ajouts.json
 //   node outils/ajouts.mjs --verifie [région]   vérifie sans écrire (toutes les régions, ou une)
+//   node outils/ajouts.mjs --check              échoue si data/ajouts.json n'est pas à jour, sans écrire
 // Code de sortie 1 si une source est fautive ; rien n'est alors écrit.
 import fs from "node:fs";
 import path from "node:path";
@@ -64,11 +65,17 @@ if (fautes.length) {
   console.error(fautes.join("\n") + `\n${fautes.length} faute(s), rien n'est écrit.`);
   process.exit(1);
 }
-console.log(`${src.ajouts.length} ajout(s) vérifié(s) : ${src.ajouts.map((a) => a.fr).join(", ")}`);
+if (!process.argv.includes("--check")) console.log(`${src.ajouts.length} ajout(s) vérifié(s) : ${src.ajouts.map((a) => a.fr).join(", ")}`);
 if (!o.verifie) {
   // Le fichier du site : sans les champs de travail, au dixième de millimètre.
   const propre = ({ region, mesure, note, droite, ...a }) => ({ ...a, ...(droite && { droite: { ...(droite.points && { points: droite.points }), ...(droite.formes && { formes: droite.formes }) } }) });
   const t = JSON.stringify({ ...(toutes.groupes.length && { groupes: toutes.groupes }), ajouts: toutes.ajouts.map(propre) }, (k, v) => (typeof v === "number" ? +v.toFixed(2) : v));
-  fs.writeFileSync(path.join(ROOT, "data/ajouts.json"), t + "\n");
+  const sortie = path.join(ROOT, "data/ajouts.json");
+  if (process.argv.includes("--check")) {
+    const juste = fs.existsSync(sortie) && fs.readFileSync(sortie, "utf8").trim() === t;
+    console.log(juste ? "data/ajouts.json est à jour." : "data/ajouts.json ne correspond plus à outils/ajouts : lancez node outils/ajouts.mjs");
+    process.exit(juste ? 0 : 1);
+  }
+  fs.writeFileSync(sortie, t + "\n");
   console.log(`data/ajouts.json : ${(t.length / 1024).toFixed(1)} Ko`);
 }

@@ -1,0 +1,64 @@
+# Contrôles d'une PR. « rapide » tourne toujours ; les tests dans un navigateur, seulement si les fichiers qu'ils couvrent changent.
+# Une nouvelle version de la PR annule le passage précédent.
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch: # à la main : tous les tests
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rapide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      tests: ${{ steps.choix.outputs.tests }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2 # la fusion essayée par GitHub et son parent, pour la liste des fichiers changés
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Choix des tests dans un navigateur
+        id: choix
+        run: node outils/choix-tests.mjs ${{ github.event_name == 'pull_request' && 'HEAD^1' || '--tous' }} >> "$GITHUB_OUTPUT"
+      - name: Fichiers produits à jour
+        run: node outils/tout.mjs --check
+      - name: Tests sans navigateur
+        if: ${{ !cancelled() }}
+        run: node --test outils/leitner.test.mjs outils/suivi.test.mjs outils/reponses.test.mjs
+
+  navigateur:
+    needs: rapide
+    if: ${{ !cancelled() && needs.rapide.outputs.tests != '' && needs.rapide.outputs.tests != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        test: ${{ fromJSON(needs.rapide.outputs.tests) }}
+    name: ${{ matrix.test }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci --prefix outils
+      - run: npx playwright install --with-deps --only-shell chromium
+        working-directory: outils
+      - run: node outils/${{ matrix.test }}
+      - name: Captures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures-${{ strategy.job-index }}
+          path: outils/captures
+          retention-days: 5
+          if-no-files-found: ignore

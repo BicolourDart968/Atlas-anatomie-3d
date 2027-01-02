@@ -5,7 +5,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { launch } from "./navigateur.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), OUT = path.join(ROOT, "outils", "captures", "hors-ligne");
 fs.mkdirSync(OUT, { recursive: true });
@@ -34,7 +34,7 @@ let failed = 0;
 const check = (what, ok, detail = "") => { failed += !ok; console.log(`${ok ? "ok   " : "ÉCHEC"} ${what}${ok ? "" : " " + JSON.stringify(detail)}`); };
 const until = async (f, ms = 60000) => { for (const end = Date.now() + ms; Date.now() < end; await new Promise((ok) => setTimeout(ok, 300))) if (await f()) return true; return false; };
 
-const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const browser = await launch({ logiciel: true });
 async function open() {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
   const page = await ctx.newPage();

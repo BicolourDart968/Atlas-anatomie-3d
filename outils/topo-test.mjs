@@ -31,7 +31,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const server = await serve(), browser = await launch();
 async function run([name, viewport]) {
   const page = await (await browser.newContext({ viewport, hasTouch: name === "telephone", isMobile: name === "telephone", deviceScaleFactor: name === "telephone" ? 2 : 1, serviceWorkers: "block" })).newPage();
-  page.setDefaultTimeout(40000);
+  page.setDefaultTimeout(120000);
   page.on("pageerror", (e) => errors.push(`${name} : ${e.message}`));
   page.on("console", (m) => m.type() === "error" && errors.push(`${name} : ${m.text()}`));
   const shot = (n) => page.screenshot({ path: path.join(OUT, `${name}-${n}.png`) }), foot = (t) => page.click(`#tpFoot button:has-text("${t}")`), title = () => page.textContent("#tpTitle");

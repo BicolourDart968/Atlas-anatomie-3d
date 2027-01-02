@@ -18,7 +18,7 @@ if (args[0] === "--compare") compare(args[1], args[2]);
 else await dump(args.find((a) => !a.startsWith("--")) || "reference");
 
 async function dump(name) {
-  const { chromium } = await import("playwright");
+  const { launch } = await import("./navigateur.mjs");
   fs.mkdirSync(OUT, { recursive: true });
   const srv = http.createServer((req, res) => {
     if (req.method === "POST") return void req.pipe(fs.createWriteStream(file(name, "bin"), { flags: "a" })).on("finish", () => res.end());
@@ -30,7 +30,7 @@ async function dump(name) {
   });
   await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
   fs.rmSync(file(name, "bin"), { force: true });
-  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=d3d11", "--ignore-gpu-blocklist"] });
+  const browser = await launch();
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: "block" });
   page.setDefaultTimeout(120000);
   page.on("pageerror", (e) => { console.log("ERREUR", e.message); process.exitCode = 1; });

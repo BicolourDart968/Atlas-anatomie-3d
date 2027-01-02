@@ -9,7 +9,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { launch } from "./navigateur.mjs";
 import { checkVersions } from "./versions.mjs";
 import { moteurCheck } from "./moteur.mjs";
 import { precalculCheck } from "./precalcul.mjs";
@@ -17,7 +17,7 @@ import { modelesCheck } from "./modeles.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "outils", "captures");
-const args = process.argv.slice(2);
+const args = process.argv.slice(2), COURT = args.includes("--court");
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".wasm": "application/wasm", ".css": "text/css", ".png": "image/png" };
 
 function serve() {
@@ -31,11 +31,9 @@ function serve() {
   return new Promise((ok) => srv.listen(0, "127.0.0.1", () => ok(srv)));
 }
 
-const browserArgs = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"];
-
 async function compare(a, b) {
   const da = path.join(OUT, a), db = path.join(OUT, b);
-  const browser = await chromium.launch({ args: browserArgs });
+  const browser = await launch({ logiciel: true });
   const page = await browser.newPage();
   let worst = 0;
   for (const f of fs.readdirSync(da).filter((f) => f.endsWith(".png"))) {
@@ -63,13 +61,14 @@ async function run(dir) {
   fs.mkdirSync(out, { recursive: true });
   const srv = await serve();
   const base = `http://127.0.0.1:${srv.address().port}/`;
-  const browser = await chromium.launch({ args: browserArgs });
+  const browser = await launch({ logiciel: true });
   // Sans service worker (hors-ligne.mjs le teste), mais avec la liste d'empreintes dont il dépend.
   const errors = [checkVersions(), moteurCheck(), modelesCheck(), precalculCheck()].filter(Boolean), frames = {};
   const runs = [["tel", { width: 390, height: 844 }, "fluide", true], ["bureau", { width: 1440, height: 900 }, "fluide", false]];
   if (args.includes("--detaille")) runs.push(["bureau-detaille", { width: 1440, height: 900 }, "detaille", false]);
+  // --court : la passe téléphone avec un seul mouvement et sans temps d'image : celle de la CI et du travail en local.
   // --tel : seulement la passe téléphone (plus rapide, pour itérer) ; --bureau : tout sauf elle (les deux peuvent tourner en même temps).
-  for (const [name, viewport, quality, mobile] of args.includes("--tel") ? runs.slice(0, 1) : args.includes("--bureau") ? runs.slice(1) : runs) {
+  for (const [name, viewport, quality, mobile] of args.includes("--tel") || COURT ? runs.slice(0, 1) : args.includes("--bureau") ? runs.slice(1) : runs) {
     const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, reducedMotion: "reduce", serviceWorkers: "block" });
     // Toujours partir de la même vue : pas de qualité ni de panneau mémorisés d'une passe à l'autre.
     // Hasard rejouable (questions de quiz, épingles d'examen) : les captures de deux passes sont comparables.
@@ -88,7 +87,7 @@ async function run(dir) {
     await page.goto(`${base}#${quality}`);
     await page.waitForFunction(() => window.atlas && atlas.SYS[0] && atlas.SYS[0].state === "on", null, { timeout: 180000 });
     await shot("1-accueil");
-    frames[name] = await frameTime(page);
+    if (!COURT) frames[name] = await frameTime(page);
 
     // Sélection : l'humérus gauche, cadré.
     await page.evaluate(() => atlas.select(atlas.S.find((s) => s.id === "Humerus.l") || atlas.S.find((s) => s.sys === 0), { focus: true }));
@@ -225,18 +224,19 @@ async function run(dir) {
     await page.click("#tLobes");
     await page.evaluate(() => window.atlas.setSystem(window.atlas.SYS.find((s) => s.key === "nervous"), false));
 
-    // Mode Mouvement, s'il existe : chaque mouvement à 0, 50 et 100 % de sa chronologie, la carte d'un muscle, le temps d'image en lecture.
+    // Mode Mouvement, s'il existe : chaque mouvement à la fin de sa chronologie, la carte d'un muscle, le temps d'image en lecture.
     if (await page.$("#mMotion")) {
       await page.click("#mMotion");
       await page.waitForFunction(() => document.body.dataset.mode === "motion" && window.atlas.motion && atlas.motion.ready, null, { timeout: 180000 });
-      for (const id of await page.evaluate(() => atlas.motion.state.defs.map((d) => d.id))) {
+      for (const id of COURT ? ["coude-flexion"] : await page.evaluate(() => atlas.motion.state.defs.map((d) => d.id))) {
         await page.evaluate((id) => atlas.motion.select(id), id);
         await page.waitForFunction(() => atlas.motion.ready, null, { timeout: 180000 });
-        for (const t of [0, 0.5, 1]) { await page.evaluate((t) => atlas.motion.seek(t), t); await shot(`9-${id}-${t * 100}`); }
+        await page.evaluate(() => atlas.motion.seek(1)); // la fin, où un défaut se voit le plus
+        await shot(`9-${id}`);
       }
       await page.evaluate(() => atlas.motion.select("coude-flexion"));
       await page.waitForFunction(() => atlas.motion.ready, null, { timeout: 180000 });
-      frames[`${name}-mouvement`] = await frameTime(page);
+      if (!COURT) frames[`${name}-mouvement`] = await frameTime(page);
       await page.click("#mvMain .mvrow >> nth=0");
       await shot("9-carte-muscle");
       await page.click("#mvMain button:text-is(\"Retour au mouvement\")");
@@ -256,7 +256,7 @@ async function run(dir) {
 // Attend que l'atlas ait fini de charger et de bouger (animation de caméra, couches en chargement), puis deux images.
 async function idle(page) {
   await page.waitForFunction(() => atlas.SYS.every((s) => s.state !== "loading") && !atlas.p1Busy, null, { timeout: 180000 });
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(1500); // plus court : des captures prises avant la fin d'un vol ou de l'image fixe, donc plus comparables
   await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
 }
 

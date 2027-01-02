@@ -7,7 +7,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { launch } from "./navigateur.mjs";
 import { AVEC, Q, SANS, VUES } from "./stations/source.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), OUT = path.join(ROOT, "outils", "captures", "stations");
@@ -28,7 +28,7 @@ const wanted = [...new Set(AVEC.map((x) => x[1]))].map((key) => {
   return { key, id: (r.maillages || [file.noeud]).find((m) => m.endsWith(".l")), at: pts[n].slice(0, 3), normal: r.normales?.[Math.min(n, r.normales.length - 1)], ...VUES[key] };
 });
 
-const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=d3d11", "--ignore-gpu-blocklist"] });
+const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 700, height: 700 } });
 page.setDefaultTimeout(90000);
 page.on("pageerror", (e) => console.error(e.message));

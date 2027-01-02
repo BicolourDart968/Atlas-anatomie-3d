@@ -6,8 +6,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(HERE, "captures");
-let src = [];
-const readSrc = (file = path.join(HERE, "..", "app.js")) => (src = fs.readFileSync(file, "utf8").split("\n"));
+// app.js et les modules qui en sont sortis, lus à côté de lui (un app.js d'avant le découpage n'en a pas).
+const MODULES = ["app.js", "mouvement.js", "examens.js", "cas.js"];
+let src = {};
+const readSrc = (file = path.join(HERE, "..", "app.js")) => {
+  for (const m of MODULES) {
+    const f = m === "app.js" ? file : path.join(path.dirname(file), m);
+    src[m] = m === "app.js" || fs.existsSync(f) ? fs.readFileSync(f, "utf8").split("\n") : [];
+  }
+};
 
 // Noms lisibles des fonctions minifiées de vendor/three.bundle.js (fichier figé), par ligne:colonne.
 const THREE = {
@@ -17,18 +24,18 @@ const THREE = {
   "3573:13755": "VAO setup", "3826:125714": "raycast intersect", "3827:51333": "acceleratedRaycast",
 };
 // Une fonction anonyme prend le nom de la déclaration de premier niveau qui la contient.
-const owner = (line) => {
+const owner = (file, line) => {
   for (let k = line - 1; k >= 0; k--) {
-    const m = /^(?:async )?function (\w+)|^(?:var|let|const) (\w+)|^  (\w+) = /.exec(src[k] || "");
+    const m = /^(?:async )?function (\w+)|^(?:var|let|const) (\w+)|^  (\w+) = /.exec(src[file][k] || "");
     if (m) return m[1] || m[2] || m[3];
   }
-  return "app.js";
+  return file;
 };
 const label = (n) => {
   if (n === "(program)") return "natif (navigateur, pilote graphique)";
   if (n === "(garbage collector)") return "ramasse-miettes";
-  let m = /^(.*) app\.js:(\d+)$/.exec(n);
-  if (m) return m[1] === "(anonyme)" ? `${owner(+m[2])} › anonyme :${m[2]}` : `${m[1]} :${m[2]}`;
+  let m = /^(.*) ((?:app|mouvement|examens|cas)\.js):(\d+)$/.exec(n);
+  if (m) return m[1] === "(anonyme)" ? `${owner(m[2], +m[3])} › anonyme :${m[3]}` : `${m[1]} :${m[3]}`;
   m = /^(.*) three\.bundle\.js:(\d+:\d+)$/.exec(n);
   return m ? THREE[m[2]] || `${m[1]} (three)` : n;
 };
@@ -41,9 +48,9 @@ const catOf = (n, up) => {
   if (/^(getProgramInfoLog|linkProgram|compileShader)|3774:297$|3767:284$/.test(n)) return "sha";
   if (up !== "aut" && up !== "ren") return up;
   if (n === "(program)") return "nat";
-  const m = /^(\S+) app\.js:(\d+)$/.exec(n);
+  const m = /^(\S+) ((?:app|mouvement|examens|cas)\.js):(\d+)$/.exec(n);
   if (!m) return up;
-  const f = m[1] === "(anonyme)" || m[1] === "step" ? owner(+m[2]) : m[1];
+  const f = m[1] === "(anonyme)" || m[1] === "step" ? owner(m[2], +m[3]) : m[1];
   if (/^(applyPhase|fix|part|p1|p2|p3|p4)/.test(f)) return "fix";
   if (/^(applyTendonWeights|tendonRounds)$/.test(f)) return "ten";
   if (/^(ingest|chunkSpec|chunkFinish|buildChunk|loadModelFile|addedBuild)/.test(f)) return "geo";

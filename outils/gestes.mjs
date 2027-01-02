@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { launch } from "./navigateur.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), OFF = process.argv.includes("--sans");
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".wasm": "application/wasm", ".css": "text/css", ".png": "image/png" };
@@ -70,7 +70,7 @@ const srv = http.createServer((req, res) => {
   fs.readFile(f, (e, b) => (e ? res.writeHead(404).end() : res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }).end(b)));
 });
 await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
-const browser = await chromium.launch({ args: ["--use-gl=angle", "--ignore-gpu-blocklist"] });
+const browser = await launch();
 try {
   const H = 844, ctx = await browser.newContext({ viewport: { width: 390, height: H }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, serviceWorkers: "block" });
   await ctx.addInitScript(record);

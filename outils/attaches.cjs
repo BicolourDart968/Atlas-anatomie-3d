@@ -2,7 +2,7 @@
 // et de terminaison, tirées de la couche Insertions, avec leur rayon (écart quadratique moyen au centre) :
 // [ox, oy, oz, or, ex, ey, ez, er], null pour une attache absente.
 // L'app s'en sert pour orienter les fibres : de l'origine vers la terminaison, en éventail vers l'attache la plus étroite.
-// Usage : node outils/attaches.cjs
+// Usage : node outils/attaches.cjs            --check : échoue si le fichier n'est pas à jour, sans écrire
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const Draco = require(path.join(root, 'draco/draco_decoder.js'));
@@ -39,7 +39,13 @@ Draco().then(D => {
   };
   const out = {};
   for (const [k, v] of Object.entries(patches)) out[k] = [...mid(v.o), ...mid(v.e)];
-  fs.writeFileSync(path.join(root, 'data/attach.json'), JSON.stringify(out));
+  const sortie = path.join(root, 'data/attach.json');
+  if (process.argv.includes('--check')) {
+    const juste = fs.existsSync(sortie) && fs.readFileSync(sortie, 'utf8').trim() === JSON.stringify(out);
+    console.log(juste ? 'data/attach.json est à jour.' : 'data/attach.json ne vient pas de models/insertions.json : lancez node outils/attaches.cjs');
+    process.exit(juste ? 0 : 1);
+  }
+  fs.writeFileSync(sortie, JSON.stringify(out));
   console.log(Object.keys(out).length, 'muscles,', fs.statSync(path.join(root, 'data/attach.json')).size, 'octets');
   for (const k of ['Gluteus maximus muscle.l', 'Ascending part of trapezius muscle.l', 'Descending part of trapezius muscle.l', 'Pectoralis major muscle.l', 'Sternocostal head of pectoralis major muscle.l', 'Latissimus dorsi muscle.l', 'Deltoid muscle.l', 'Temporalis muscle.l', 'Gluteus medius muscle.l']) console.log(k, JSON.stringify(out[k]));
 });

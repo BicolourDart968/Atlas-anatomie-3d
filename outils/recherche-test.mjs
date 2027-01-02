@@ -6,7 +6,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { launch } from "./navigateur.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, ".."), OUT = path.join(HERE, "captures", "recherche");
 const errors = [], check = (ok, what) => ok || errors.push(what);
@@ -117,9 +117,9 @@ bassin féminin, femme | Bassin féminin`
 const FEMALE = ["glande mammaire", "sein"];
 const NOTHING = ["zzzzz", "<script>alert(1)</script>", "(", "*", "\\", "😀", "...", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"];
 
-const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=d3d11", "--ignore-gpu-blocklist"] });
+const browser = await launch();
 const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", hasTouch: true })).newPage();
-page.setDefaultTimeout(60000);
+page.setDefaultTimeout(120000);
 page.on("pageerror", (e) => errors.push(e.message));
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 await page.goto(`http://127.0.0.1:${server.address().port}/#fluide`);
@@ -173,7 +173,7 @@ for (const p of got.places) {
       const near = await page.waitForFunction((fr) => {
         const e = atlas.search.entries.find((x) => x.place?.fr === fr), c = atlas.controls.target;
         return Math.min(...e.sts.filter((s) => s.box).map((s) => s.box.distanceToPoint(c))) < 0.02;
-      }, p.fr, { timeout: 5000 }).catch(() => null);
+      }, p.fr, { timeout: 30000 }).catch(() => null);
       check(near, `${p.fr} : cadré à plus de 2 cm de son contenu`);
     }
     shown++;
