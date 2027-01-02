@@ -22,7 +22,7 @@ const browser = await launch();
 
 async function run([name, viewport]) {
   const page = await (await browser.newContext({ viewport, serviceWorkers: "block", hasTouch: name === "telephone" })).newPage();
-  page.setDefaultTimeout(15000);
+  page.setDefaultTimeout(120000);
   page.on("pageerror", (e) => errors.push(`${name} : ${e.message}`));
   page.on("console", (m) => m.type() === "error" && errors.push(`${name} : ${m.text()}`));
   const ready = () => page.waitForFunction(() => window.atlas && atlas.SYS && atlas.SYS.some((l) => l.key === "skeletal" && l.state === "on"));

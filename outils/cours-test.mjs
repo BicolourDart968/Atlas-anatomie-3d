@@ -28,7 +28,7 @@ const names = index.names;
 
 async function run([name, viewport]) {
   const page = await (await browser.newContext({ viewport, serviceWorkers: "block", hasTouch: name === "telephone", acceptDownloads: true })).newPage();
-  page.setDefaultTimeout(30000);
+  page.setDefaultTimeout(120000);
   page.on("pageerror", (e) => errors.push(`${name} : ${e.message}`));
   page.on("console", (m) => m.type() === "error" && errors.push(`${name} : ${m.text()}`));
   page.on("dialog", (d) => d.accept());

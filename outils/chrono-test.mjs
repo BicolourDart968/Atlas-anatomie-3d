@@ -6,7 +6,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { launch } from "./navigateur.mjs";
+import { launch, sansDessin } from "./navigateur.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, ".."), OUT = path.join(HERE, "captures", "chrono");
 const errors = [], check = (ok, what) => ok || errors.push(what);
@@ -22,7 +22,7 @@ const browser = await launch();
 
 async function run([name, viewport]) {
   const page = await (await browser.newContext({ viewport, serviceWorkers: "block", hasTouch: name === "telephone" })).newPage();
-  page.setDefaultTimeout(15000);
+  page.setDefaultTimeout(120000);
   page.on("pageerror", (e) => errors.push(`${name} : ${e.message}`));
   page.on("console", (m) => m.type() === "error" && errors.push(`${name} : ${m.text()}`));
   const ready = () => page.waitForFunction(() => window.atlas && atlas.SYS && atlas.SYS.some((l) => l.key === "skeletal" && l.state === "on"));
@@ -35,6 +35,7 @@ async function run([name, viewport]) {
   };
   await page.goto(`http://127.0.0.1:${server.address().port}/#fluide`);
   await ready();
+  await sansDessin(page);
 
   await start("name");
   check(!(await running()), `${name} : chrono présent sans réglage`);
@@ -47,6 +48,7 @@ async function run([name, viewport]) {
   await page.screenshot({ path: path.join(OUT, `${name}-reglage.png`) });
   await page.reload();
   await ready();
+  await sansDessin(page);
   check((await page.getAttribute('#qClock [data-s="5"]', "aria-pressed")) === "true", `${name} : réglage perdu au rechargement`);
 
   await start("find");

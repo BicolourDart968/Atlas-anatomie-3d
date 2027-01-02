@@ -15,3 +15,5 @@ export const launch = ({ logiciel } = {}) => chromium.launch(options(logiciel ||
 // Navigateur partagé par plusieurs connexions (mouvements.mjs).
 export const launchServer = ({ logiciel } = {}) => chromium.launchServer(options(logiciel || undefined));
 export const connect = (adresse) => chromium.connect(adresse);
+// Pour un test qui mesure des délais : sans carte graphique, une image de la 3D peut prendre plus d'une seconde et les fausse tous.
+export const sansDessin = (page) => FORCE && page.evaluate(() => { atlas.renderer.render = () => {}; });

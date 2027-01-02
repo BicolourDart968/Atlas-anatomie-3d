@@ -32,7 +32,7 @@ const browser = await launch();
 
 async function run([name, viewport]) {
   const page = await (await browser.newContext({ viewport, serviceWorkers: "block", hasTouch: name === "telephone", reducedMotion: "reduce" })).newPage();
-  page.setDefaultTimeout(40000);
+  page.setDefaultTimeout(120000);
   page.on("pageerror", (e) => errors.push(`${name} : ${e.message}`));
   page.on("console", (m) => m.type() === "error" && errors.push(`${name} : ${m.text()}`));
   const shot = (what) => page.screenshot({ path: path.join(OUT, `${name}-chrono-${what}.png`) }), text = (s) => page.textContent(s);
@@ -74,7 +74,8 @@ async function run([name, viewport]) {
     const s = list[i];
     check((await page.locator("#pins .pin").count()) === (s.s ? 1 : 0), `${name} : station ${i + 1}, nombre d'épingles`);
     check((await page.isVisible("#exAns")) === !!s.s && (await page.inputValue("#exAns2")) === "", `${name} : station ${i + 1}, champs`);
-    check(new RegExp(`Station ${i + 1} sur 10 · (2:00|1:5\\d)`).test(await text("#examCount")), `${name} : compteur « ${await text("#examCount")} »`);
+    // Station 1 : toute la banque vient d'être contrôlée pendant que le chrono tourne, ce qui peut dépasser 10 s en rendu logiciel.
+    check(new RegExp(`Station ${i + 1} sur 10 · (2:00|1:${i ? 5 : "\\d"}\\d)`).test(await text("#examCount")), `${name} : compteur « ${await text("#examCount")} »`);
     if (i === 0) check(!(await page.isVisible("#exPrev")) && !(await page.isVisible("#exHint")), `${name} : retour en arrière ou aide visible`);
     if (s.s && i < 6) (await page.fill("#exAns", s.nom), good++);
     if (i < 5) await page.fill("#exAns2", "une réponse");

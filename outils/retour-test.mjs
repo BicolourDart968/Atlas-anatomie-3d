@@ -22,7 +22,7 @@ const HOME = `http://127.0.0.1:${server.address().port}/`;
 const browser = await launch();
 async function tab() {
   const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, serviceWorkers: "block" })).newPage();
-  page.setDefaultTimeout(40000);
+  page.setDefaultTimeout(120000);
   return page;
 }
 const ready = (page) => page.waitForFunction(() => window.atlas?.SYS?.some((l) => l.key === "skeletal" && l.state === "on"));
@@ -92,7 +92,7 @@ async function retour() {
   await page.evaluate(() => document.querySelector("#sClose").click());
   await page.waitForTimeout(700);
   await page.evaluate(() => history.back()).catch(() => {});
-  await page.waitForTimeout(700);
+  await page.waitForURL((u) => !u.href.startsWith(HOME), { timeout: 10000 }).catch(() => {});
   check(!page.url().startsWith(HOME), "Retour ne quitte plus l'atlas quand rien n'est ouvert");
 }
 

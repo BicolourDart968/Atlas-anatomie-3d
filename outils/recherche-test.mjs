@@ -119,7 +119,7 @@ const NOTHING = ["zzzzz", "<script>alert(1)</script>", "(", "*", "\\", "😀", "
 
 const browser = await launch();
 const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", hasTouch: true })).newPage();
-page.setDefaultTimeout(60000);
+page.setDefaultTimeout(120000);
 page.on("pageerror", (e) => errors.push(e.message));
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
 await page.goto(`http://127.0.0.1:${server.address().port}/#fluide`);

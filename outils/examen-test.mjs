@@ -59,7 +59,7 @@ const TRUNKS = [
 
 async function open(name, viewport) {
   const page = await (await browser.newContext({ viewport, serviceWorkers: "block", hasTouch: name === "telephone" })).newPage();
-  page.setDefaultTimeout(40000);
+  page.setDefaultTimeout(120000);
   page.on("pageerror", (e) => errors.push(`${name} : ${e.message}`));
   page.on("console", (m) => m.type() === "error" && errors.push(`${name} : ${m.text()}`));
   await page.goto(`http://127.0.0.1:${server.address().port}/#fluide`);

@@ -42,7 +42,7 @@ const browser = await launch();
 
 async function run([name, viewport, quality]) {
   const page = await (await browser.newContext({ viewport, serviceWorkers: "block", hasTouch: name === "telephone" })).newPage();
-  page.setDefaultTimeout(40000);
+  page.setDefaultTimeout(120000);
   page.on("pageerror", (e) => errors.push(`${name} : ${e.message}`));
   page.on("console", (m) => m.type() === "error" && errors.push(`${name} : ${m.text()}`));
   const shot = async (n) => (await page.waitForTimeout(900), page.screenshot({ path: path.join(OUT, `${name}-${n}.png`) }));
