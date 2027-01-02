@@ -238,7 +238,7 @@ function relire(b, list, structures) {
 
 // ---- Relevé dans le navigateur.
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".wasm": "application/wasm" };
-async function relever(chromium, qualite) {
+async function relever(launch, qualite) {
   let recu;
   const srv = http.createServer((req, res) => {
     if (req.method === "POST") {
@@ -250,7 +250,7 @@ async function relever(chromium, qualite) {
       e ? res.writeHead(404).end() : res.writeHead(200, { "Content-Type": TYPES[path.extname(new URL(req.url, "http://x").pathname) || ".html"] || "application/octet-stream" }).end(b));
   });
   await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
-  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=d3d11", "--ignore-gpu-blocklist"] });
+  const browser = await launch();
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" }), erreurs = [];
     page.setDefaultTimeout(180000);
@@ -258,6 +258,8 @@ async function relever(chromium, qualite) {
     page.on("console", (m) => m.type() === "error" && erreurs.push(m.text()));
     await page.goto(`http://127.0.0.1:${srv.address().port}/?calcul=releve#${qualite}`);
     await page.waitForFunction(() => window.atlas && atlas.SYS[0]?.state === "on");
+    // Rien à voir ici : sans dessin, un rendu logiciel ne prend pas le temps des calculs.
+    await page.evaluate(() => { atlas.renderer.render = () => {}; });
     const tetes = await page.evaluate(async (couches) => {
       const pause = (ms) => new Promise((ok) => setTimeout(ok, ms));
       for (const s of atlas.SYS) {
@@ -304,11 +306,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.log(e || "data/calculs est à jour.");
     process.exit(e ? 1 : 0);
   }
-  const { chromium } = await import("playwright");
+  const { launch } = await import("./navigateur.mjs");
   await moteur.start(new WebAssembly.Module(fs.readFileSync(path.join(ROOT, "moteur.wasm"))));
   const empreinte = source();
   for (const q of QUALITES) {
-    const S = await relever(chromium, q);
+    const S = await relever(launch, q);
     fs.mkdirSync(path.join(OUT, q), { recursive: true });
     let total = 0;
     const tailles = COUCHES.map((c) => {

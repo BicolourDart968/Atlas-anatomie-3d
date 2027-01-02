@@ -6,7 +6,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { launch } from "./navigateur.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, ".."), OUT = path.join(HERE, "captures", "retour");
 const errors = [], check = (ok, what) => ok || errors.push(what);
@@ -19,10 +19,10 @@ const server = http.createServer((q, r) => {
 await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 fs.mkdirSync(OUT, { recursive: true });
 const HOME = `http://127.0.0.1:${server.address().port}/`;
-const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=d3d11", "--ignore-gpu-blocklist"] });
+const browser = await launch();
 async function tab() {
   const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, serviceWorkers: "block" })).newPage();
-  page.setDefaultTimeout(40000);
+  page.setDefaultTimeout(120000);
   return page;
 }
 const ready = (page) => page.waitForFunction(() => window.atlas?.SYS?.some((l) => l.key === "skeletal" && l.state === "on"));
@@ -92,7 +92,7 @@ async function retour() {
   await page.evaluate(() => document.querySelector("#sClose").click());
   await page.waitForTimeout(700);
   await page.evaluate(() => history.back()).catch(() => {});
-  await page.waitForTimeout(700);
+  await page.waitForURL((u) => !u.href.startsWith(HOME), { timeout: 10000 }).catch(() => {});
   check(!page.url().startsWith(HOME), "Retour ne quitte plus l'atlas quand rien n'est ouvert");
 }
 
@@ -105,6 +105,8 @@ async function doubleAppui() {
   await page.waitForSelector("#quizChoices .btn");
   // « Passer » deux fois au même endroit : une seule question passée. Plus tard : comptée.
   const total = () => page.evaluate(() => atlas.quiz.total);
+  // Sans dessin : en rendu logiciel, une image lente écarterait les deux appuis de plus que le délai d'un double appui (700 ms).
+  await page.evaluate(() => { window.requestAnimationFrame = () => 0; });
   const b = await page.locator("#qSkip").boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2;
   await page.mouse.click(x, y);
   await page.waitForTimeout(120);
