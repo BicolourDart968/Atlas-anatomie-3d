@@ -158,10 +158,11 @@ async function run(dir) {
 
     // Examen de dissection : première région, puis correction et sortie.
     await page.click("#btnQuiz");
+    await page.click('#ueTabs [data-ue="1"]');
     await page.click('[data-cours="tp"]');
     await page.click("#btnExam");
     await page.click("#exStart");
-    await page.waitForFunction(() => !document.querySelector("#exam").hidden && document.querySelectorAll("#pins > *").length > 0, null, { timeout: 180000 });
+    await page.waitForFunction(() => !document.querySelector("#exam").hidden && document.querySelectorAll("#pins .pin").length > 0, null, { timeout: 180000 });
     await shot("5-examen");
     await page.click("#exEnd");
     await shot("6-examen-correction");
