@@ -110,6 +110,18 @@ async function run([name, viewport]) {
   await shot("corrige");
   await foot("Autre coupe");
 
+  // Peu de vaisseaux ou de muscles, ou la droite à droite : au moins cinq structures, toutes justes à leur place, et une faute expliquée.
+  for (const id of ["globe", "mesencephale", "parotide", "frontal"]) {
+    await section(id);
+    const all = await page.evaluate(() => [...T().board.show.hide].map((i) => ({ fr: i.fr, c: i.c })));
+    check(all.length >= 5, `${name}, ${id} : ${all.length} structures à placer`);
+    for (const [k, i] of all.entries()) { const p = at(i); await tap(k ? p[0] : 30, k ? p[1] : 30); }
+    await foot("Corriger");
+    check((await title()) === `${all.length - 1} sur ${all.length}`, `${name}, ${id} : compléter, ${await title()}`);
+    check(/Posé .*trop /.test(await page.textContent("#topo .tpAnswer.bad")), `${name}, ${id} : faute sans explication`);
+    await foot("Autre coupe");
+  }
+
   // Dessiner : un trait, la comparaison, le score.
   await how("Dessiner");
   await section("genou");
