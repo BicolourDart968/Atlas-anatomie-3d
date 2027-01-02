@@ -105,6 +105,8 @@ async function doubleAppui() {
   await page.waitForSelector("#quizChoices .btn");
   // « Passer » deux fois au même endroit : une seule question passée. Plus tard : comptée.
   const total = () => page.evaluate(() => atlas.quiz.total);
+  // Sans dessin : en rendu logiciel, une image lente écarterait les deux appuis de plus que le délai d'un double appui (700 ms).
+  await page.evaluate(() => { window.requestAnimationFrame = () => 0; });
   const b = await page.locator("#qSkip").boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2;
   await page.mouse.click(x, y);
   await page.waitForTimeout(120);
