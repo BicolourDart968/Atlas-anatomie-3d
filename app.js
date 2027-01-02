@@ -7861,13 +7861,72 @@ function muscleEnds(st, u, ins, org) {
   return [far(e1), e1];
 }
 // Everything a movement needs, computed once per movement while its layers stay loaded: shown structures, weights, listed muscles.
-function motionBuild(mv) {
-  let key = mv.id + ":" + chunks.length;
-  if (motion.cache.has(key)) return motion.cache.get(key);
+// A chain takes a second or more on a phone: motionMake is a generator that stops every few thousand vertices, so that the movement on
+// screen goes on meanwhile. It first yields the place of the movement ({ mv, ax, radius }, enough for the camera), then its progress, 0 to 1.
+// Between two steps other code runs: nothing of it may stay in the shared vectors (mvV, mvW, mvM).
+var motionKey = (mv) => mv.id + ":" + chunks.length;
+// Works on a movement for about ms, returns it when it is done. One movement at a time is in the making: asking for the one prepared
+// in advance goes on with it.
+function motionWork(mv, ms) {
+  let key = motionKey(mv),
+    b = motion.cache.get(key),
+    job = motion.job;
+  if (b) {
+    motion.cache.delete(key); // last used, last to leave
+    motion.cache.set(key, b);
+    return b;
+  }
+  if (job?.key !== key) {
+    job = motion.job = { key, steps: motionMake(mv), part: 0 };
+    job.place = job.steps.next().value;
+  }
+  for (let t = performance.now(); ; ) {
+    let { done, value } = job.steps.next();
+    if (done) {
+      motion.job = null;
+      motion.cache.set(key, value);
+      if (motion.cache.size > 6) motion.cache.delete(motion.cache.keys().next().value); // 2 to 4 MB each: only the last ones are kept
+      return value;
+    }
+    if (value) job.part = value;
+    if (performance.now() - t > ms) return null;
+  }
+}
+// Lets the page draw and answer, then goes on at once (a timer would wait 4 ms more each time).
+var motionGap = new MessageChannel(),
+  motionPause = () =>
+    new Promise((r) => {
+      motionGap.port1.addEventListener("message", () => r(), { once: true });
+      motionGap.port2.postMessage(0);
+    });
+motionGap.port1.start();
+// The next movement of the list, prepared while nothing else is asked of the phone: « Suivant » then answers at once.
+function motionAhead() {
+  clearTimeout(motion.ahead);
+  if (!motion.on || motion.quiz) return;
+  let b = motion.b,
+    mv = motion.defs[(motion.defs.indexOf(b.mv) + 1) % motion.defs.length],
+    step = () => {
+      if (!motion.on || motion.quiz || motion.b !== b || motion.mv !== b.mv) return;
+      if (cameraTween || pointersDown) return void (motion.ahead = setTimeout(step, 300));
+      try {
+        if (!motionWork(mv, 3)) motion.ahead = setTimeout(step, 30);
+      } catch {
+        motion.job = null; // said when it is chosen
+      }
+    };
+  if (motionBones(mv).every((s) => layers[s.sys].state === "on")) motion.ahead = setTimeout(step, 1200);
+}
+function* motionMake(mv) {
   let segs = motionSegments(mv),
     ax = segs[1].ax,
     distal = new Set(motionBones(mv).filter((s) => s.meshes.length)),
-    keep = new Set(structures.filter((s) => layers[s.sys].key === "skeletal" && s.meshes.length));
+    keep = new Set(structures.filter((s) => layers[s.sys].key === "skeletal" && s.meshes.length)),
+    // Frame: the joint and every place the distal bones sweep through.
+    r = 0.05;
+  for (let s of distal) for (let c of [s.box.min, s.box.max]) r = Math.max(r, c.distanceTo(ax.o));
+  let radius = mv.cadre || Math.min(r, 0.9);
+  yield { mv, ax, radius };
   for (let s of distal) keep.add(s);
   for (let gn of mv.region) {
     let g = atlasIndex.groups.findIndex((x) => names[x[0]][0] === gn);
@@ -7897,11 +7956,14 @@ function motionBuild(mv) {
     }
   let sec = mv.secondaire,
     secSet = new Set(sec ? [...sec.os, ...sec.muscles].map((id) => structById.get(id)).filter(Boolean) : []),
-    skin = mv.segments && motionSkin(segs, cands, keep, mv.fixes, mv.tendus),
+    skin = mv.segments && (yield* motionSkin(segs, cands, keep, mv.fixes, mv.tendus)),
     weights = new Map(),
+    count = 0,
     muscles = [],
     slots = new Map();
   for (let st of keep) {
+    yield count / (keep.size + 12 * roles.size); // the path of a muscle takes as long as a dozen bones
+    count += roles.has(st) ? 13 : 1;
     let arr = weights.get(st.chunk);
     if (!arr) weights.set(st.chunk, (arr = new Uint8Array((st.chunk.pos.length / 3) * 4)));
     // One slot per muscle and role: the left and right muscles of a bilateral movement share theirs.
@@ -7912,10 +7974,11 @@ function motionBuild(mv) {
     if (role && !slots.has(sk) && slots.size < MV_SLOTS - 1) slots.set(sk, slots.size + 1);
     if (role) k = slots.get(sk) || 0;
     if (skin) {
-      skin(st, arr);
+      yield* skin(st, arr);
+      yield;
       if (role && layers[st.sys].key === "muscular") {
         let far = [],
-          path = motionPath(st, motionEnds(mv, st, cands, skin.trees, far), arr);
+          path = yield* motionPath(st, yield* motionEnds(mv, st, cands, skin.trees, far), arr);
         if (mv.droits && mv.droits.includes(st.id)) path = [path[0], path[path.length - 1]];
         // An end given as a point is on a bone: when the mesh stops short of it, the path goes on to it.
         far.forEach((p, j) => {
@@ -7963,12 +8026,19 @@ function motionBuild(mv) {
       arr[v * 4 + 3] = secSet.has(st) ? 2 : 1;
     }
   }
-  // Frame: the joint and every place the distal bones sweep through.
-  let r = 0.05;
-  for (let s of distal) for (let c of [s.box.min, s.box.max]) r = Math.max(r, c.distanceTo(ax.o));
-  let b = { mv, ax, segs, keep, weights, muscles, radius: mv.cadre || Math.min(r, 0.9), F: [0, 0, 0].map(() => new Float32Array(MV_FRAMES * 12)) };
+  let b = { mv, ax, segs, keep, weights, muscles, radius, moves: new Set(), F: [0, 0, 0].map(() => new Float32Array(MV_FRAMES * 12)) };
   for (let m of b.muscles) m.curve = [];
+  // The pieces of the body that something moves: the others can be left out when they are out of sight.
+  for (let [c, w] of weights) {
+    yield;
+    for (let v = 0; v < w.length; v += 4)
+      if (w[v + 2] || (w[v] && w[v + 3])) {
+        b.moves.add(c);
+        break;
+      }
+  }
   for (let j = 0; j <= 48; j++) {
+    yield;
     let F = motionPose(b, motionAngle(mv, j / 48), b.F[0]);
     for (let m of b.muscles) m.curve.push(motionLength(m, F));
   }
@@ -7977,8 +8047,6 @@ function motionBuild(mv) {
     let s = m.curve.map((L) => 1 - L / m.L0);
     m.peak = Math.max(0.02, ...s.map(Math.abs));
   }
-  motion.cache.set(key, b);
-  if (motion.cache.size > 4) motion.cache.delete(motion.cache.keys().next().value); // 2 to 4 MB each: only the last ones are kept
   return b;
 }
 var mvM = new Matrix4();
@@ -8015,7 +8083,7 @@ function motionAttributes(b) {
     }
     if (b) c.geo.setAttribute("mvw", a);
     else c.geo.deleteAttribute("mvw");
-    c.mesh.frustumCulled = !b;
+    c.mesh.frustumCulled = !b || !b.moves.has(c);
   }
   glowSync();
 }
@@ -8065,14 +8133,12 @@ function motionIntersect(list) {
   raycaster.ray.copy(ray);
   return hits.sort((a, c) => a.distance - c.distance);
 }
-function motionFrame(imm) {
-  let b = motion.b;
+function motionFrame(b = motion.b) {
   if (!b) return;
   let d = b.ax.d.clone(),
     dir = Math.abs(d.y) > 0.7 ? new Vector3(0, 0.15, 1) : d.multiplyScalar(d.x < 0 ? -1 : 1).add(new Vector3(0, 0.15, 0.45));
   if (b.mv.vue) dir.fromArray(b.mv.vue);
   flyTo(b.ax.o.clone(), b.radius * 1.15, dir.normalize());
-  if (imm && cameraTween) cameraTween.t0 = -1e9;
 }
 async function enterMotion(opts = {}) {
   if (motion.on || examState.on) return;
@@ -8132,6 +8198,9 @@ function leaveMotion() {
   motionAttributes(null);
   setMotionDefine(false);
   motion.cache.clear();
+  motion.job = null;
+  clearTimeout(motion.ahead);
+  $("#mvMain").classList.remove("wait");
   for (let c of chunks) c.mvwAttr = null;
   $("#motion").hidden = true;
   $("#bar").hidden = false;
@@ -8153,9 +8222,14 @@ async function motionSelect(id, opts = {}) {
   let mv = motion.defs.find((m) => m.id === id);
   if (!mv || !motion.on) return;
   motion.mv = mv;
-  motion.ready = false;
-  motion.playing = false;
   motion.card = null;
+  clearTimeout(motion.ahead);
+  // The movement on screen goes on until the new one is ready, except in the quiz, whose next question it is not.
+  if (motion.quiz) motion.playing = false;
+  let main = $("#mvMain"),
+    stop = () => (main.classList.remove("wait"), toast(""));
+  main.classList.add("wait");
+  if (!motion.quiz) motionTitle(mv);
   for (let c of $("#mvList").querySelectorAll(".chip")) c.setAttribute("aria-pressed", c.dataset.id === id);
   motionMenu(false);
   let need = new Set(["skeletal", "muscular"]);
@@ -8165,25 +8239,34 @@ async function motionSelect(id, opts = {}) {
   try {
     await Promise.all(layers.map((r) => setLayer(r, need.has(r.key))));
   } catch {
-    toast("");
+    if (motion.mv === mv) stop();
     return;
   }
-  toast("");
+  // Left, or another movement picked, during a wait: nothing of this one may stay in the shaders.
   if (!motion.on || motion.mv !== mv) return;
-  // The skinning of a chain takes a second or more on a phone, once per movement.
-  if (mv.segments && !motion.cache.has(mv.id + ":" + chunks.length)) toast("Préparation du mouvement…", 6e4);
-  await new Promise((r) => setTimeout(r, 30));
-  // Left, or another movement picked, during the wait: nothing of this one may stay in the shaders.
-  if (!motion.on || motion.mv !== mv) return toast("");
-  let b;
+  toast("");
+  let b,
+    bar = $("#mvWait");
   try {
-    b = motionBuild(mv);
+    for (let t0 = performance.now(), flown = false; !(b = motionWork(mv, 8)); ) {
+      // The camera leaves at once.
+      if (!flown && !opts.keepCamera) motionFrame(motion.job.place);
+      flown = opts.keepCamera = true;
+      if (performance.now() - t0 > 150) bar.style.transform = `scaleX(${motion.job.part})`;
+      await motionPause();
+      if (!motion.on || motion.mv !== mv) return;
+    }
   } catch (e) {
     console.error("Mouvement", e);
+    motion.job = null;
+    stop();
     toast("Ce mouvement n'a pas pu être préparé.");
+    if (motion.b) motionTitle((motion.mv = motion.b.mv));
     return;
+  } finally {
+    bar.style.transform = "";
   }
-  toast("");
+  stop();
   motion.b = b;
   motionKeep = b.keep;
   setHighlight(null);
@@ -8197,6 +8280,11 @@ async function motionSelect(id, opts = {}) {
   motionSeek(0);
   motion.playing = !opts.paused && !camRM.matches; // the device asks for fewer animations: the student starts it
   motionPlayIcon();
+  motionAhead();
+}
+function motionTitle(mv) {
+  $("#mvTitle").textContent = mv.fr;
+  $("#mvZone").textContent = mv.zone;
 }
 function motionTint(m, a, color) {
   let c = new Color(color || MV_COLORS[m.role]),
@@ -8274,8 +8362,7 @@ function motionPanel() {
     main = $("#mvMain");
   main.textContent = "";
   $("#mvPick").disabled = false;
-  $("#mvTitle").textContent = mv.fr;
-  $("#mvZone").textContent = mv.zone;
+  motionTitle(mv);
   $("#mvNote").textContent = mv.segments
     ? "Pourcentages : longueur du muscle comparée au début du mouvement (− plus court, + plus long). Angles et longueurs calculés sur un modèle simplifié (axes fixes, longueur suivie le long du muscle)."
     : "Pourcentages : longueur du muscle comparée au début du mouvement (− plus court, + plus long). Angles et longueurs calculés sur un modèle simplifié (axe fixe, muscle en ligne droite de l'origine à la terminaison).";
@@ -8457,7 +8544,7 @@ function motionMenu(open) {
 }
 // Tap on the 3D view in the mode.
 function motionTap(st) {
-  if (!motion.ready) return;
+  if (!motion.ready || motion.b.mv !== motion.mv) return;
   if (motion.quiz) return motionQuizTap(st);
   if (st && layers[st.sys].key === "muscular") motionCard(st);
   else if (motion.card) $("#mvMain .mvcard .btn")?.click();
@@ -8568,6 +8655,12 @@ function motionRigid(st, A) {
 // Nearest-vertex search in the bones of a list (kd-tree over a copy of their vertices, median splits in place). Returns the squared
 // distance to (x, y, z), or max when nothing is nearer. One vertex is kept per cell of 2 mm.
 function boneTree(list) {
+  for (let make = boneTreeMake(list); ; ) {
+    let { done, value } = make.next();
+    if (done) return value;
+  }
+}
+function* boneTreeMake(list) {
   let P = new Float32Array(list.reduce((n, s) => n + s.v1 - s.v0, 0) * 3),
     box = unionBoxes(list),
     cell = 0.002,
@@ -8576,9 +8669,8 @@ function boneTree(list) {
     swap = (i, j) => {
       for (let k = 0; k < 3; k++) [P[i * 3 + k], P[j * 3 + k]] = [P[j * 3 + k], P[i * 3 + k]];
     },
-    split = (l, r, a) => {
-      if (r - l < 8) return;
-      let m = (l + r) >> 1;
+    // Puts the median of a range at its middle, the smaller ones before it.
+    halve = (l, r, a, m) => {
       for (let lo = l, hi = r - 1; lo < hi; ) {
         let p = P[((lo + hi) >> 1) * 3 + a],
           i = lo,
@@ -8592,8 +8684,20 @@ function boneTree(list) {
         else if (m >= i) lo = i;
         else break;
       }
-      split(l, m, (a + 1) % 3);
-      split(m + 1, r, (a + 1) % 3);
+    },
+    split = function* (l, r, a) {
+      for (let todo = [[l, r, a]], n = 0; todo.length; ) {
+        [l, r, a] = todo.pop();
+        if (r - l < 8) continue;
+        let m = (l + r) >> 1;
+        halve(l, r, a, m);
+        todo.push([l, m, (a + 1) % 3], [m + 1, r, (a + 1) % 3]);
+        n += r - l;
+        if (n > 8000) {
+          n = 0;
+          yield;
+        }
+      }
     },
     q = [0, 0, 0],
     best = 0,
@@ -8614,14 +8718,16 @@ function boneTree(list) {
       else find(m + 1, r, c);
       if (d * d < best) d < 0 ? find(m + 1, r, c) : find(l, m, c);
     };
-  for (let s of list)
+  for (let s of list) {
+    yield;
     for (let v = s.v0 * 3, A = s.chunk.pos; v < s.v1 * 3; v += 3) {
       let k = (Math.floor((A[v] + 2) / cell) * 8192 + Math.floor((A[v + 1] + 2) / cell)) * 8192 + Math.floor((A[v + 2] + 2) / cell);
       if (seen.has(k)) continue;
       seen.add(k);
       for (let j = 0; j < 3; j++) P[o++] = A[v + j];
     }
-  split(0, o / 3, 0);
+  }
+  yield* split(0, o / 3, 0);
   return (x, y, z, max) => {
     q[0] = x;
     q[1] = y;
@@ -8644,7 +8750,7 @@ var motionNamed = (list = []) =>
 // those parents: through the frame of the clavicle, turned about the sternum, the flesh behind the ribs swung 5 cm aside.
 // tendus: muscles that touch only their two ends (sternocleidomastoid): each point goes from the body to the last segment by its place
 // between the ends, not by the vertebrae it passes. The half turn between C1 and C2 folded it in two.
-function motionSkin(segs, bones, keep, still, taut = []) {
+function* motionSkin(segs, bones, keep, still, taut = []) {
   let moving = segs.slice(1),
     box = unionBoxes(moving.flatMap((s) => [...s.bones])).expandByScalar(0.1),
     bends = (s) => layers[s.sys].key === "muscular" && s.box.intersectsBox(box),
@@ -8653,8 +8759,9 @@ function motionSkin(segs, bones, keep, still, taut = []) {
     owner = new Map();
   moving.forEach((s, i) => s.bones.forEach((b) => owner.set(b, i + 1)));
   let rides = new Map([...owner, ...motionNamed(still).map((s) => [s, 0]), ...moving.flatMap((s, i) => motionNamed(s.flesh).map((x) => [x, i + 1]))]);
-  let trees = [boneTree(bones.filter((s) => !owner.has(s) && s.box.intersectsBox(near))), ...moving.map((s) => boneTree([...s.bones]))],
-    // One chain per last segment: the frames from the fixed part to it, and the place of each segment in them.
+  let trees = [];
+  for (let list of [bones.filter((s) => !owner.has(s) && s.box.intersectsBox(near)), ...moving.map((s) => [...s.bones])]) trees.push(yield* boneTreeMake(list));
+  let // One chain per last segment: the frames from the fixed part to it, and the place of each segment in them.
     chains = moving
       .map((s, i) => i + 1)
       .filter((i) => !moving.some((s) => s.parent === i))
@@ -8760,7 +8867,7 @@ function motionSkin(segs, bones, keep, still, taut = []) {
       pos = sum;
       chain = same;
     };
-  let skin = (st, arr) => {
+  let skin = function* (st, arr) {
     let P = st.chunk.pos,
       own = rides.get(st);
     if (taut.includes(st.id) && fAt[st.id]) {
@@ -8782,6 +8889,7 @@ function motionSkin(segs, bones, keep, still, taut = []) {
     for (let v = st.v0 * 3; v < st.v1 * 3; v += 3) used.add(key(...[0, 1, 2].map((j) => Math.floor((P[v + j] + 2) / cell))));
     let place = st.v1 - st.v0 > 4 * used.size ? onGrid : field;
     for (let v = st.v0; v < st.v1; v++) {
+      if (!(v & 15)) yield;
       place(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]);
       let i = Math.min(chain.frames.length - 2, Math.floor(pos));
       arr[v * 4] = Math.round((pos - i) * 255);
@@ -8793,12 +8901,13 @@ function motionSkin(segs, bones, keep, still, taut = []) {
   return skin;
 }
 // Where a muscle meets the bones: its vertex nearest to them. Of several trees, the first that it touches (4 mm), else the nearest.
-function motionTouch(st, trees) {
+function* motionTouch(st, trees) {
   let P = st.chunk.pos,
     best = 1e9,
     out = null;
   for (let near of trees) {
     for (let v = st.v0; v < st.v1; v++) {
+      if (!(v & 255)) yield;
       let d = near(P[v * 3], P[v * 3 + 1], P[v * 3 + 2], best);
       if (d < best) {
         best = d;
@@ -8811,21 +8920,24 @@ function motionTouch(st, trees) {
 }
 // Origin and insertion of a muscle in a movement with segments: the movement's own (those given as a point go into far as well), else
 // attach.json, else where it meets the last moving bone and its vertex farthest from there.
-function motionEnds(mv, st, bones, trees, far) {
-  let [org, ins] = ["origines", "terminaisons"].map((f, j) => {
+function* motionEnds(mv, st, bones, trees, far) {
+  let out = [];
+  for (let [j, f] of ["origines", "terminaisons"].entries()) {
     let e = mv[f] && mv[f][st.id],
       a = (fAt[st.id] || []).slice(j * 4, j * 4 + 3);
-    if (e && e.os && !e.vers) return motionTouch(st, [boneTree([structById.get(e.os)])]);
-    if (e) return (far[j] = motionEnd(e, bones));
-    return a[0] != null ? new Vector3().fromArray(a) : null;
-  });
-  ins ||= motionTouch(st, trees.slice(1).reverse());
+    if (e && e.os && !e.vers) out.push(yield* motionTouch(st, [boneTree([structById.get(e.os)])]));
+    else if (e) out.push((far[j] = motionEnd(e, bones)));
+    else out.push(a[0] != null ? new Vector3().fromArray(a) : null);
+  }
+  let [org, ins] = out;
+  ins ||= yield* motionTouch(st, trees.slice(1).reverse());
+  yield;
   return [org || muscleEnds(st, null, ins)[0], ins];
 }
 // Path of a muscle from its origin to its insertion, along its surface (shortest way over the mesh edges, a point kept every 6 mm or
 // more): it bends with the tendon at each joint, so an extensor over the back of a joint lengthens, which a straight line would not
 // show. Points {p, a, b, w} with their skinning. If the mesh is in several pieces, the way jumps between them.
-function motionPath(st, [from, to], arr) {
+function* motionPath(st, [from, to], arr) {
   let P = st.chunk.pos,
     ix = st.chunk.all,
     n = st.v1 - st.v0,
@@ -8843,13 +8955,25 @@ function motionPath(st, [from, to], arr) {
     adj = Array.from({ length: n }, () => []),
     link = (a, b) => a !== b && (adj[a].push(b), adj[b].push(a)),
     cell = (v, h, f) => {
-      let [x, y, z] = [0, 1, 2].map((j) => Math.floor((P[(v + st.v0) * 3 + j] + 1.5) * 1e3 + (h & (1 << j) ? 0.5 : -0.5) * f));
-      return (x * 32768 + y) * 32768 + z;
+      let at = (j) => Math.floor((P[(v + st.v0) * 3 + j] + 1.5) * 1e3 + (h & (1 << j) ? 0.5 : -0.5) * f);
+      return (at(0) * 32768 + at(1)) * 32768 + at(2);
     };
-  for (let i = st.i0; i < st.i1; i++) link(ix[i] - st.v0, ix[(i - st.i0) % 3 === 2 ? i - 2 : i + 1] - st.v0);
+  for (let i = st.i0; i < st.i1; i++) {
+    if (!(i & 2047)) yield;
+    link(ix[i] - st.v0, ix[(i - st.i0) % 3 === 2 ? i - 2 : i + 1] - st.v0);
+  }
+  yield;
   // Seams, and the 0.4 mm step between flesh and tendon: vertices within half a millimetre are joined (cells of 1 mm).
-  for (let v = 0; v < n; v++) if (!cells.has(cell(v, 0, 0))) cells.set(cell(v, 0, 0), v);
-  for (let v = 0; v < n; v++) for (let h = 0; h < 8; h++) link(v, cells.get(cell(v, h, 1)) ?? v);
+  for (let v = 0; v < n; v++) {
+    if (!(v & 1023)) yield;
+    let c = cell(v, 0, 0);
+    if (!cells.has(c)) cells.set(c, v);
+  }
+  for (let v = 0; v < n; v++) {
+    if (!(v & 1023)) yield;
+    for (let h = 0; h < 8; h++) link(v, cells.get(cell(v, h, 1)) ?? v);
+  }
+  yield;
   let s = nearest(from),
     e = nearest(to),
     dist = new Float64Array(n).fill(Infinity),
@@ -8857,20 +8981,19 @@ function motionPath(st, [from, to], arr) {
     // Buckets of 0.25 mm stand for the priority queue.
     todo = [[s]];
   dist[s] = 0;
-  let run = () => {
-    for (let k = 0; k < todo.length; k++)
-      for (let u of todo[k] || []) {
-        if (Math.floor(dist[u] * 4000) !== k) continue;
-        for (let v of adj[u]) {
-          let d = dist[u] + Math.hypot(P[(u + st.v0) * 3] - P[(v + st.v0) * 3], P[(u + st.v0) * 3 + 1] - P[(v + st.v0) * 3 + 1], P[(u + st.v0) * 3 + 2] - P[(v + st.v0) * 3 + 2]);
-          if (d >= dist[v]) continue;
-          dist[v] = d;
-          prev[v] = u;
-          (todo[Math.floor(d * 4000)] ||= []).push(v);
-        }
+  for (let k = 0; k < todo.length; k++) {
+    if (!(k & 15)) yield;
+    for (let u of todo[k] || []) {
+      if (Math.floor(dist[u] * 4000) !== k) continue;
+      for (let v of adj[u]) {
+        let d = dist[u] + Math.hypot(P[(u + st.v0) * 3] - P[(v + st.v0) * 3], P[(u + st.v0) * 3 + 1] - P[(v + st.v0) * 3 + 1], P[(u + st.v0) * 3 + 2] - P[(v + st.v0) * 3 + 2]);
+        if (d >= dist[v]) continue;
+        dist[v] = d;
+        prev[v] = u;
+        (todo[Math.floor(d * 4000)] ||= []).push(v);
       }
-  };
-  run();
+    }
+  }
   let line = [];
   if (dist[e] < Infinity) for (let v = e; v >= 0; v = prev[v]) line.unshift(v);
   else line = [s, e];
@@ -8910,7 +9033,7 @@ async function motionQuizNext() {
   motionU.mvC.value.fill(0);
   await motionSelect(q.mv.id, { paused: true });
   // « Suivante » pressed again meanwhile: the later call asks the question.
-  if (motion.quiz !== q || q.mv !== mv || !motion.ready) return;
+  if (motion.quiz !== q || q.mv !== mv || motion.b?.mv !== mv) return;
   let b = motion.b,
     movers = b.muscles.filter((m, i, all) => m.role === "moteur" && all.findIndex((x) => x.slot === m.slot) === i);
   if (!movers.length) return motionQuizNext();
@@ -10678,7 +10801,7 @@ async function main() {
     fx: FX,
     motion: {
       get ready() {
-        return motion.ready;
+        return motion.ready && motion.b.mv === motion.mv;
       },
       get state() {
         return motion;

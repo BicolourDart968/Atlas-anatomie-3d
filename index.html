@@ -604,6 +604,10 @@ button.link { min-height: 30px; }
 #mvList summary::-webkit-details-marker { display: none; }
 #mvList summary::after { grid-column: 3; grid-row: 1; }
 #mvList summary small { color: var(--text-3); font-variant-numeric: tabular-nums; }
+/* Mouvement suivant en préparation : celui d'avant continue, son panneau s'estompe, la barre avance. */
+#mvWait { height: 2px; margin-top: 4px; border-radius: 1px; background: var(--text); transform: scaleX(0); transform-origin: left; }
+#mvMain { transition: opacity .15s; }
+#mvMain.wait { opacity: .45; pointer-events: none; }
 .mvzone { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0 12px; }
 .mvzone .chip { min-height: 40px; padding: 4px 14px; font-size: 14px; }
 .mvtl { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; }
@@ -1112,6 +1116,7 @@ body.topoSplit #topo:not(.tpStacked) #tpRight { right: calc(50% + 6px); }
 
   <div id="motion" hidden aria-label="Mode Mouvement">
     <div id="mvTop"><button id="mvPick" aria-expanded="false" aria-controls="mvList" title="Choisir un mouvement"><span id="mvTitle">Mouvement</span><small id="mvZone"></small></button><button class="iconb" id="mvQuit" aria-label="Quitter le mode Mouvement" title="Quitter"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div id="mvWait" aria-hidden="true"></div>
     <div id="mvList" role="group" aria-label="Mouvements" hidden></div>
     <div id="mvMain"></div>
     <p id="mvNote"></p>
