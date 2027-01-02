@@ -1,5 +1,5 @@
 export default {
-  id: "pelvisf", num: 44, page: 518, zone: "Pelvis", titre: "Pelvis féminin", sous: "Cloisons et loges, coupe transversale", bords: ["Antérieur", "Gauche"], cote: 0,
+  id: "pelvisf", num: 44, page: 518, zone: "Pelvis", titre: "Pelvis féminin", sous: "Cloisons et loges, coupe transversale", bords: ["Antérieur", "Gauche"], femme: 1, cote: 0,
   note: "Dessin en relief : à gauche de l'image, la cloison et ses tentes ; à droite, l'élévateur de l'anus et les loges.",
   items: [
     ["o", "OC", "Os coxal", "Hip bone", "", "L14 640,122 580,130 520,118 480,155 400,185 320,215 260,250 200,295 135,335 132,400 100,470 80,560 78,680 100,780 150,850 250,910 350,965 430,1010 495,1085; L14 690,120 740,118 780,90 850,130 940,145 1020,190 1100,240 1200,280 1205,350 1250,420 1300,510 1315,620 1300,740 1250,850 1150,930 1040,1000 940,1050 850,1115; L10 640,155 520,175 380,215 290,275 200,350 140,430 112,540 112,660 150,760 240,835 340,880 440,900 545,912; L10 690,150 800,155 920,175 1040,240 1140,340 1220,450 1262,570 1265,700 1220,820 1120,900 1000,940 880,948 790,948; L10 818,1043 835,1071 849,1117; L10 508,1022 505,1058 497,1086", [115, 295, 36], "Bord inférieur et ligne arquée : la cavité féminine est ovale."],

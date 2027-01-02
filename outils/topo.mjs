@@ -5,7 +5,7 @@
 // Ce sont des schémas composés à la main, dans la disposition et avec les couleurs et les sigles du cours (synthèse corrigée, cours 44 à 50) : une coupe
 // du modèle 3D n'a ni les fascias, ni les bourses, ni les branches que le cours demande de dessiner, et ne passe qu'à un seul niveau.
 //
-// Une coupe : {id, num, page, zone, titre, sous, bords, cote, note, items}. Un élément : [genre, sigle, nom, nom anglais dans l'atlas ou "", couleur ou "",
+// Une coupe : {id, num, page, zone, titre, sous, bords, cote, femme (1 : organes absents du modèle masculin), note, items}. Un élément : [genre, sigle, nom, nom anglais dans l'atlas ou "", couleur ou "",
 // dessin, [x, y, corps] du sigle ou null, rapport, 0 si jamais demandé]. Unités : environ 1500 pour la largeur du tableau, y vers le bas.
 //   bords : ce qui est en haut puis à droite du dessin (puis à gauche, si ce n'est pas l'inverse : deux hémisphères) ; cote, pour « Voir en 3D » : 1 moitié gauche, 0 les deux, absent moitié droite
 //   genres : o os, l ligament ou capsule, k cartilage, y bourse ou synoviale, p peau, f fascia ou septum, m muscle ou tendon, a artère, v veine,
@@ -126,7 +126,7 @@ async function build() {
       for (const [t, , w, p] of i.d) if (t === "A" || t === "AA" || t === "L" || t === "W") for (let j = 0; j < p.length; j += 2) put(p[j], p[j + 1], w / 2 + 6);
     }
     const x = Math.min(...xs), y = Math.min(...ys), { p, r, ens } = plans[C.id];
-    coupes.push({ id: C.id, num: C.num, zone: C.zone, titre: C.titre, sous: C.sous, bords: C.bords || ["Antérieur", "Médial"], note: C.note, cote: C.cote, p, r, ens: [...new Set([...ens, ...items.map((i) => i.en).filter(Boolean)])], x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y, items });
+    coupes.push({ id: C.id, num: C.num, zone: C.zone, titre: C.titre, sous: C.sous, bords: C.bords || ["Antérieur", "Médial"], note: C.note, cote: C.cote, femme: C.femme, p, r, ens: [...new Set([...ens, ...items.map((i) => i.en).filter(Boolean)])], x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y, items });
   }
   if (errors.length) return console.log(errors.join("\n")), (process.exitCode = 1);
   fs.writeFileSync(OUT, JSON.stringify({ recettes: key, coupes }) + "\n");

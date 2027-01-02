@@ -1,5 +1,5 @@
 export default {
-  id: "uterus", num: 53, page: 560, zone: "Pelvis", titre: "Utérus, vagin et périnée", sous: "Coupe frontale de synthèse chez la femme", bords: ["Supérieur", "Gauche"], cote: 0,
+  id: "uterus", num: 53, page: 560, zone: "Pelvis", titre: "Utérus, vagin et périnée", sous: "Coupe frontale de synthèse chez la femme", bords: ["Supérieur", "Gauche"], femme: 1, cote: 0,
   note: "Suivez les loges de haut en bas : pelvi-sous-péritonéale, génitale, ischio-rectale, urogénitale puis clitoridienne.",
   items: [
     ["p", "", "Peau : grande et petite lèvres", "", "", "L11 342,1260 370,1190 380,1100 390,1055 410,1042 460,1060 500,1120 530,1200 570,1280 630,1335 680,1342 720,1325 710,1270 692,1220 700,1212 730,1260 760,1295 768,1260 750,1190 755,1110 730,1050 722,1005; L11 805,1015 830,1015 840,1060 830,1120 835,1200 825,1280 830,1300 870,1240 895,1235 900,1270 880,1330 900,1370 945,1375", null, "La grande lèvre, puis la petite, autour de la fente vulvaire."],

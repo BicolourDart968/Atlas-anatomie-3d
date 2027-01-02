@@ -1,5 +1,5 @@
 export default {
-  id: "sagittalf", num: 52, page: 557, zone: "Pelvis", titre: "Pelvis féminin sagittal", sous: "Coupe sagittale de synthèse", bords: ["Supérieur", "Postérieur"], cote: 0,
+  id: "sagittalf", num: 52, page: 557, zone: "Pelvis", titre: "Pelvis féminin sagittal", sous: "Coupe sagittale de synthèse", bords: ["Supérieur", "Postérieur"], femme: 1, cote: 0,
   note: "En jaune : laparotomie sous-ombilicale, incision de Pfannenstiel, toucher vaginal et toucher rectal.",
   items: [
     ["p", "", "Peau et mont de Vénus", "", "", "L10 318,165 300,280 300,420 320,560 360,690 390,790 385,840 420,875; L10 1255,60 1270,140 1330,220 1410,320 1465,420 1485,520 1470,640 1440,770 1430,820 1340,890 1260,935 1175,945; L10 1430,820 1410,890 1340,960 1300,1060 1285,1160 1300,1280; L10 410,890 430,960 455,1060 460,1180 560,1240 700,1275 900,1285 1100,1280 1285,1245; L9 1190,1015 1240,1006 1290,986 1332,968", null, "Du mont de Vénus au relief glutéal."],

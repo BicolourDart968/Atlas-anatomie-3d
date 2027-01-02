@@ -10153,6 +10153,8 @@ function leaveTopo() {
   topo.module.close();
   $("#tools").hidden = $("#bar").hidden = false;
 }
+// Female sections: the organs of the drawing are not in this model, which is a man's.
+const TOPO_MALE = "Modèle masculin : utérus, vagin, trompes et ovaires n'y sont pas. Ils sont dans « Bassin », le bassin féminin.";
 function topoStructures(c) {
   let wanted = new Set(c.ens),
     other = c.cote === 1 ? 2 : c.cote === 0 ? 0 : 1; // the side left out: cote 1 = left half, 0 = both, none = right half
@@ -10185,6 +10187,7 @@ async function topoModel(c) {
   topoFly(c);
   await Promise.all(layers.map((l, k) => setLayer(l, need.has(k))));
   if (asked !== topo.asked) return null;
+  if (c.femme) toast(TOPO_MALE, 7e3);
   markAllChunksDirty();
   return true;
 }
@@ -10206,7 +10209,7 @@ async function topoIn3d(c) {
   let keep = new Set(sts);
   hideStructures(structures.filter((s) => need.has(s.sys) && !keep.has(s)));
   topoFly(c);
-  toast("Ce que la coupe traverse, seul. « Réafficher » rend le reste du corps.", 5e3);
+  toast(c.femme ? TOPO_MALE : "Ce que la coupe traverse, seul. « Réafficher » rend le reste du corps.", c.femme ? 7e3 : 5e3);
 }
 
 // ---- Startup: data files, structures, landmarks, search entries, window.atlas, skeleton.
