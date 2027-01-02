@@ -1,10 +1,11 @@
-// Liste des modules de src/, écrite dans sw.js (MODULES, gardés hors ligne) et dans index.html (modulepreload : sans elle, le navigateur
+// Liste des modules de src/, et contrôle de leurs noms. La liste est écrite dans sw.js (MODULES, gardés hors ligne) et dans index.html (modulepreload : sans elle, le navigateur
 // découvrirait les modules import après import). Un fichier ajouté ou renommé dans src/ n'a donc rien à déclarer.
+// Contrôle : une fonction appelée sans être importée ni déclarée dans le fichier ne se verrait qu'au moment de l'appel, dans le navigateur.
 //   node outils/modules.mjs [--check]
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { fichiers } from "./sources.mjs";
+import { fichiers, lire } from "./sources.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), liste = fichiers();
 const CIBLES = [
@@ -21,4 +22,16 @@ for (const [f, ligne, voulu] of CIBLES) {
   if (process.argv.includes("--check")) console.log(`${f} : la liste des modules de src/ n'est pas à jour, lancez node outils/modules.mjs`);
   else fs.writeFileSync(p, texte.replace(ligne, () => voulu)), console.log(`${f} : ${liste.length} modules`);
 }
-process.exit(perime && process.argv.includes("--check") ? 1 : 0);
+// ---- Noms appelés : importés, déclarés dans le fichier, ou donnés par le navigateur.
+const NAVIGATEUR = new Set("if for while switch catch return typeof await function super import of in async Boolean Number String addEventListener atlasFatal atob clearInterval clearTimeout confirm fetch matchMedia removeEventListener requestAnimationFrame requestIdleCallback setInterval setTimeout".split(" "));
+const inconnus = [];
+for (const f of liste) {
+  const nu = lire(f).replace(/`(?:\\[^]|[^`\\])*`/g, (t) => (t.match(/\$\{[^{}]*\}/g) || []).join(";") || '""').replace(/"(?:\\.|[^"\\\n])*"/g, '""').replace(/\/\*[^]*?\*\/|(?<![:\\/\[])\/\/.*$/gm, "")
+    .replace(/(?<=[(,=:!|&>] ?)\/(?![/*])(?:\\.|\[[^\]]*\]|[^/\\\n[])+\/[a-z]*/g, '""');
+  for (const n of new Set([...nu.matchAll(/(?<![\w$#\]]|(?<!\.\.)\.|function |new )([A-Za-z_$][\w$]*)\(/g)].map((m) => m[1]))) {
+    const e = n.replace(/\$/g, "\\$&");
+    if (!NAVIGATEUR.has(n) && !new RegExp(`(function |async )${e}\\(|(?<![.\\w$])${e}\\([^()]*\\) \\{|(?<![.\\w$])${e}(?![\\w$])\\s*(=(?!=)|[,)}\\]])`).test(nu)) inconnus.push(`${f} : ${n}() n'est ni importé ni déclaré`);
+  }
+}
+if (inconnus.length) console.log(inconnus.join("\n"));
+process.exit(inconnus.length || perime && process.argv.includes("--check") ? 1 : 0);
