@@ -2,29 +2,25 @@ import { Se as Sphere, C as Vector3 } from "./vendor/three.bundle.js";
 import { $, THIN_LAYERS, createEl, layers, setFadeOthers, shuffle, structsByEnglishName, structures, toast } from "./src/coeur/etat.js";
 import { caseKeep, cases, quizState, setCaseKeep } from "./src/coeur/modes.js";
 import { canvas, requestRender, setViewOffset } from "./src/coeur/scene.js";
+import { flyTo, frameStructures, frameWholeBody, unionBoxes, updateViewOffset } from "./src/rendu/camera.js";
+import { structureLabel } from "./src/rendu/materiaux.js";
+import { setHighlight } from "./src/rendu/surbrillance.js";
+import { markAllChunksDirty } from "./src/coeur/visibilite.js";
+import { setLayer } from "./src/geometrie/chargement.js";
 import {
-  flyTo,
-  frameStructures,
-  frameWholeBody,
   freshScreen,
   quitQuiz,
   raycastAt,
   raycaster,
   reviewIndex,
-  setHighlight,
-  setLayer,
-  structureLabel,
   studyAnswer,
   studyEnter,
   studyRestore,
   studyResult,
   studySave,
   subject,
-  unionBoxes,
   updateHiddenChip,
-  updateViewOffset,
 } from "./app.js";
-import { markAllChunksDirty } from "./src/coeur/visibilite.js";
 
 // ---- Clinical cases (« Cas cliniques »: data/cas.json, made by outils/cas.mjs, fetched only when the quiz is opened). A case is a short
 // patient story, then one question: touch the damaged structure, or choose the deficit among four. Only the structures of the case are

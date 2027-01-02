@@ -17,20 +17,20 @@ import {
 } from "./src/coeur/etat.js";
 import { brainSaved, masteryKeep, motion, quizState, topo } from "./src/coeur/modes.js";
 import { renderer, requestRender, scene, setViewOffset } from "./src/coeur/scene.js";
+import { fitDistance, flyTo, frameWholeBody, unionBoxes, updateViewOffset } from "./src/rendu/camera.js";
+import { displayName } from "./src/rendu/materiaux.js";
+import { setHighlight } from "./src/rendu/surbrillance.js";
+import { markAllChunksDirty, markChunkDirty } from "./src/coeur/visibilite.js";
+import { bi } from "./src/geometrie/assemblage.js";
+import { loadLayer } from "./src/geometrie/chargement.js";
+import { female } from "./src/geometrie/structures-ajoutees.js";
 import {
-  bi,
   clock,
   clockRun,
   closeOverlays,
   deselect,
-  displayName,
-  female,
-  fitDistance,
-  flyTo,
-  frameWholeBody,
   freshScreen,
   leaveBrain,
-  loadLayer,
   plural,
   quitQuiz,
   quizAsk,
@@ -39,15 +39,11 @@ import {
   reviewProgress,
   reviewSave,
   reviewToday,
-  setHighlight,
   studyAnswer,
   studyEnter,
   studyExam,
-  unionBoxes,
   updateHiddenChip,
-  updateViewOffset,
 } from "./app.js";
-import { markAllChunksDirty, markChunkDirty } from "./src/coeur/visibilite.js";
 import { leaveMotion } from "./mouvement.js";
 
 // ---- Dissection exam: regions, pins, clipping planes, correction (examState).
