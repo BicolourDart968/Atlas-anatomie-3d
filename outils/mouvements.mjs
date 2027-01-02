@@ -3,6 +3,7 @@
 //        --sans-captures  --profil                         sans images ; une seconde rangée d'images, vue tournée de 90°
 //   node outils/mouvements.mjs <région> --recaler id[:n]    cherche l'axe du segment n (1 par défaut) par congruence
 //   node outils/mouvements.mjs --assembler                  écrit data/mouvements.json (mouvements d'origine, puis chaque région)
+//   (--assembler --check : échoue si le fichier n'est pas à jour, sans écrire)
 // Le contrôle n'écrit que dans outils/captures/mouvements-<région>/ : on peut en lancer plusieurs à la fois, un par région.
 import http from "node:http";
 import fs from "node:fs";
@@ -295,7 +296,12 @@ if (flag("--assembler")) {
     for (const e of err) bad++, console.log(`${r} / ${m.id} : ${e}`);
   }
   if (bad) process.exit(1);
-  const crlf = fs.readFileSync(DATA, "utf8").includes("\r\n");
+  const avant = fs.readFileSync(DATA, "utf8"), crlf = avant.includes("\r\n");
+  if (flag("--check")) {
+    const juste = avant.replace(/\r/g, "") === assembled(names);
+    console.log(juste ? "data/mouvements.json est à jour." : "data/mouvements.json ne correspond plus à outils/mouvements : lancez node outils/mouvements.mjs --assembler");
+    process.exit(juste ? 0 : 1);
+  }
   fs.writeFileSync(DATA, crlf ? assembled(names).replace(/\n/g, "\r\n") : assembled(names));
   console.log(`data/mouvements.json : ${read(DATA).mouvements.length} mouvements (${names.join(", ")})`);
 } else if (!name || (name !== "base" && !regions().includes(name))) {

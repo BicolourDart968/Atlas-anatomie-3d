@@ -4,14 +4,15 @@
 // muscles découpés en chefs ou en parties dans l'atlas (biceps, triceps, deltoïde, grand pectoral, masséter) n'étaient jamais trouvés.
 // Règles : un chapitre = des branches de la hiérarchie (chemin « A > B > C »), plus des noms ajoutés ou retirés à la main.
 // Les fascias déjà rangés dans un chapitre y restent. Les thèmes de TP et les régions d'examen ne sont pas touchés.
-// Usage : node outils/themes.cjs
+// Usage : node outils/themes.cjs            --check : échoue si le fichier n'est pas à jour, sans écrire
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const idx = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'));
 // Les structures ajoutées (data/ajouts.json, fait par outils/ajouts.mjs) suivent les mêmes règles que celles des modèles.
 const ajouts = path.join(root, 'data/ajouts.json');
 if (fs.existsSync(ajouts)) require('../ajouts.js').mergeIndex(idx, JSON.parse(fs.readFileSync(ajouts, 'utf8')));
-const file = path.join(root, 'data/cours.json'), cours = JSON.parse(fs.readFileSync(file, 'utf8'));
+const file = path.join(root, 'data/cours.json'), cours = JSON.parse(fs.readFileSync(file, 'utf8')), verifier = process.argv.includes('--check');
+const pareil = JSON.stringify(cours.themes);
 
 const N = idx.names, G = idx.groups, chemin = g => { const p = []; for (let c = g, n = 0; c >= 0 && n < 40; c = G[c][1], n++) p.unshift(N[G[c][0]][0]); return p.join(' > '); };
 const S = {}, tous = new Map(); // S[système] : nom anglais -> chemin ; tous : nom -> systèmes
@@ -105,7 +106,11 @@ for (const t of cours.themes) {
   for (const n of noms) connu.has(n) || absents.push(t.id + ' : ' + n);
   const avant = t.n.length;
   t.n = [...fascias, ...[...new Set(noms)].filter(n => connu.has(n) && !fascias.includes(n)).sort((a, b) => a.localeCompare(b))];
-  console.log(t.id.padEnd(12), String(avant).padStart(3), '->', String(t.n.length).padStart(3), t.t);
+  if (!verifier) console.log(t.id.padEnd(12), String(avant).padStart(3), '->', String(t.n.length).padStart(3), t.t);
 }
 if (absents.length) console.log('\nNoms absents de l\'index (ignorés) :\n  ' + absents.join('\n  '));
-fs.writeFileSync(file, JSON.stringify(cours));
+if (verifier) {
+  const juste = JSON.stringify(cours.themes) === pareil;
+  console.log(juste ? 'Chapitres : à jour.' : 'Les chapitres de data/cours.json ne sont plus à jour : lancez node outils/themes.cjs');
+  process.exitCode = juste ? 0 : 1;
+} else fs.writeFileSync(file, JSON.stringify(cours));
