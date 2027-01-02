@@ -9584,9 +9584,9 @@ function progressFill() {
   $("#prExport").disabled = $("#prErase").disabled = !reviewProgress.size && !Object.keys(studyLog.j).length && !Object.keys(topoScores()).length;
 }
 
-// ---- « Ma maîtrise »: a chapter or a region seen in 3D with each structure painted by its level. Levels are told
-// apart by a pattern as well as a colour, the same in the legend (index.html, .lv0 to .lv3) and on the model: plain grey never asked,
-// orange stripes fragile, yellow dots in progress, green grid known; a touch gives the level in words. In the mode the chunks are drawn
+// ---- « Ma maîtrise »: a chapter or a region seen in 3D with each structure painted by its level, in
+// the plain colours of the legend (index.html, --lv0 to --lv3): grey never asked, red fragile, yellow in progress, green known; they stay
+// apart for the common forms of colour blindness, and a touch gives the level in words. In the mode the chunks are drawn
 // with one plain material (masteryMat) that reads the level from the attribute lvl (one byte per vertex, deleted on leaving) and only the
 // structures of the chapter are shown (masteryKeep, a filter of isShown).
 var MASTERY_LEVELS = ["Jamais vu", "Fragile", "En cours", "Maîtrisé"],
@@ -9597,28 +9597,23 @@ function masteryMat() {
   if (masteryMaterial) return masteryMaterial;
   let m = (masteryMaterial = new MeshPhongMaterial({ side: DoubleSide, shininess: 20, specular: 0x222222 }));
   m.onBeforeCompile = (t) => {
-    // The pattern is laid on the screen (its step is a fraction of the height of the view), so that it stays readable at any zoom.
     t.vertexShader = t.vertexShader
-      .replace("#include <common>", "#include <common>\nattribute float lvl;\nvarying float vLvl;\nvarying vec4 vPat;")
-      .replace(
-        "#include <project_vertex>",
-        "#include <project_vertex>\nvLvl = lvl;\nvPat = vec4(gl_Position.x * projectionMatrix[1][1] / projectionMatrix[0][0], gl_Position.yzw);",
-      );
+      .replace("#include <common>", "#include <common>\nattribute float lvl;\nvarying float vLvl;")
+      .replace("#include <project_vertex>", "#include <project_vertex>\nvLvl = lvl;");
     t.fragmentShader = t.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying float vLvl;\nvarying vec4 vPat;")
+      .replace("#include <common>", "#include <common>\nvarying float vLvl;")
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
 {
-  vec2 p = vPat.xy / vPat.w * 45.0;
-  if (vLvl < 0.5) diffuseColor.rgb = ${fG("#7d8894")};
-  else if (vLvl < 1.5) diffuseColor.rgb = fract((p.x + p.y) * 0.6) < 0.45 ? ${fG("#5a1608")} : ${fG("#f26b3a")};
-  else if (vLvl < 2.5) diffuseColor.rgb = length(fract(p * 0.8) - 0.5) < 0.27 ? ${fG("#4a3300")} : ${fG("#f2c14e")};
-  else diffuseColor.rgb = min(fract(p.x * 0.7), fract(p.y * 0.7)) < 0.2 ? ${fG("#e9fff2")} : ${fG("#3aa874")};
+  if (vLvl < 0.5) diffuseColor.rgb = ${fG("#59646f")};
+  else if (vLvl < 1.5) diffuseColor.rgb = ${fG("#d9503f")};
+  else if (vLvl < 2.5) diffuseColor.rgb = ${fG("#f2c55c")};
+  else diffuseColor.rgb = ${fG("#3fbf9b")};
 }`,
       );
   };
-  m.customProgramCacheKey = () => "maitrise1";
+  m.customProgramCacheKey = () => "maitrise2";
   withPlace(m);
   return m;
 }

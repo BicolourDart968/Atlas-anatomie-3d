@@ -609,12 +609,14 @@ button.link { min-height: 30px; }
 .mvchoices .btn.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 25%, var(--surface)); }
 .mvchoices .btn.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 25%, var(--surface)); }
 body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { display: none !important; }
-/* Ma maîtrise. Les quatre niveaux ont une couleur et un motif, les mêmes que sur le modèle (masteryMat dans app.js). */
-.lv0 { background: #7d8894; }
-.lv1 { background: repeating-linear-gradient(135deg, #f26b3a 0 4px, #5a1608 4px 7px); }
-.lv2 { background: radial-gradient(circle, #4a3300 1.6px, transparent 2px) 0 0 / 6px 6px #f2c14e; }
-.lv3 { background: linear-gradient(#e9fff2 1.5px, transparent 1.5px) 0 0 / 7px 7px, linear-gradient(90deg, #e9fff2 1.5px, transparent 1.5px) 0 0 / 7px 7px, #3aa874; }
-.sw { display: inline-block; width: 22px; height: 14px; border-radius: 4px; flex: none; }
+/* Ma maîtrise : une couleur unie par niveau, les mêmes que sur le modèle (masteryMat dans app.js). Choisies pour rester distinctes dans
+   les formes courantes de daltonisme ; le nombre ou le nom du niveau est toujours écrit à côté. */
+:root { --lv0: #59646f; --lv1: #d9503f; --lv2: #f2c55c; --lv3: #3fbf9b; }
+.lv0 { background: var(--lv0); }
+.lv1 { background: var(--lv1); }
+.lv2 { background: var(--lv2); }
+.lv3 { background: var(--lv3); }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .levels { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0 16px 8px; font-size: 13.5px; }
 .levels dt { display: flex; align-items: center; gap: 8px; }
 .levels dd { margin: 0; color: var(--text-2); }
@@ -648,9 +650,9 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 #progStats b { display: block; font: 600 22px/1.2 var(--body); font-variant-numeric: tabular-nums; }
 .exrow { display: flex; justify-content: space-between; gap: 12px; margin: 0 16px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
 .exrow b { flex: none; font-variant-numeric: tabular-nums; }
-.pbar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
+.pbar { display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; }
 .pbar span { min-width: 4px; flex: 0 1 0; }
-.pbar .lv0 { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line-2); } /* jamais vu : le fond de la barre, pas un progrès */
+.pbar .lv0 { background: var(--line-2); } /* jamais vu : le fond de la barre, pas un progrès */
 #mastery { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: var(--surface); max-height: 52%; overflow: auto;
   border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; padding: 10px 16px 12px; box-shadow: var(--shadow); }
 #maTop { display: flex; align-items: center; gap: 8px; }
