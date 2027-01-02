@@ -11,6 +11,7 @@ python -X utf8 outils/snc/recaler.py DOSSIER      # 3,5 min, une fois : amène l
 python -X utf8 outils/snc/projeter_hcp.py DOSSIER      # 15 s, une fois : cartes des faisceaux (DOSSIER/hcp.npz)
 python -X utf8 outils/snc/recaler_cervelet.py DOSSIER  # 20 s, une fois : arbre de vie et noyau denté (DOSSIER/cervelet.npz)
 python -X utf8 outils/snc/generer.py DOSSIER      # data/snc.json, data/snc-vaisseaux.json, fin de data/index.json
+python -X utf8 outils/snc/completer.py DOSSIER    # 35 s, toujours après generer.py : cornes frontales, gyrus du cingulum antérieur, substance blanche manquante
 python -X utf8 outils/snc/voisins.py DOSSIER
 node outils/modeles.mjs && node outils/precalcul.mjs
 ```
@@ -23,6 +24,10 @@ Sources à placer soi-même dans `DOSSIER/sources` (liens, tailles et licences d
 - `edlow/mni_500um.nii.gz` (CC0), pour le cervelet et pour contrôler le tronc en image.
 
 `generer.py` garde la préparation des champs dans `DOSSIER/prepares.pkl` ; elle est refaite (2 min) dès que `formes.py`, `profonds.py` ou le recalage change.
+
+`completer.py` part de `data/snc.json` et n'a besoin d'aucun atlas publié (extraire `nervous` suffit) : il bouche ce que le modèle laissait vide sur les
+coupes. La substance blanche ajoutée (`snc.fill` de `data/index.json`) est un voile, que seule `cutDraw` d'`app.js` peint, sous tout le reste. Après l'avoir
+changé, regarder les coupes : un sillon ou une citerne doit rester vide.
 
 Tronc cérébral (`regions/tronc.py`) : l'enveloppe du modèle (mésencéphale, pont, moelle allongée) ne bouge pas, car les nerfs crâniens et les
 vaisseaux sont posés dessus ; tout l'intérieur est redessiné. `SOL` donne le plancher médian (aqueduc, 4e ventricule, canal central) selon la

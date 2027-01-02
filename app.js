@@ -6549,7 +6549,8 @@ function cutDraw() {
     U = a === 0 ? 2 : 0,
     W = a === 1 ? 2 : 1,
     res = isLite ? 4000 : 7000,
-    sts = [...brainKeep].filter((s) => s.chunk && isShown(s) && s.box.min.getComponent(a) < v && s.box.max.getComponent(a) > v),
+    white = (s) => (s.veil && atlasIndex.snc.fill?.includes(s.id) ? structById.get("White matter of telencephalon" + s.id.slice(-2)) : null), // see below
+    sts = [...brainKeep].filter((s) => s.chunk && isShown(white(s) || s) && s.box.min.getComponent(a) < v && s.box.max.getComponent(a) > v),
     box = unionBoxes(sts),
     u0 = box.min.getComponent(U) - 1e-3,
     w0 = box.min.getComponent(W) - 1e-3,
@@ -6608,9 +6609,11 @@ function cutDraw() {
   }
   // The largest first, but what bridges the third ventricle goes over it, however small the ventricle is there.
   // The cerebellar lobules go first: the branches of their white matter, inside them, cover more than one lobule and would be hidden.
-  let bridge = ({ s }) => /^(Anterior commissure|Posterior commissure|Interthalamic adhesion)$/.test(names[s.n][0]),
+  // Under everything, the deep white matter that the model lacks (snc.fill, outils/snc/completer.py): a pixel of it is white matter.
+  let fill = ({ s }) => !!white(s),
+    bridge = ({ s }) => /^(Anterior commissure|Posterior commissure|Interthalamic adhesion)$/.test(names[s.n][0]),
     lobule = ({ s }) => /^(Vermis of cerebellum|Cerebellar hemisphere)$/.test(names[atlasIndex.groups[s.grp]?.[0]]?.[0]);
-  fills.sort((m, n) => bridge(m) - bridge(n) || lobule(n) - lobule(m) || n.area - m.area);
+  fills.sort((m, n) => fill(n) - fill(m) || bridge(m) - bridge(n) || lobule(n) - lobule(m) || n.area - m.area);
   fills.forEach(({ spans }, k) => {
     for (let j = 0; j < spans.length; j += 2) id.fill(k + 1, spans[j], spans[j + 1]);
   });
@@ -6652,7 +6655,7 @@ function cutDraw() {
   });
   packVertices({ place: place.array, vx: [] }, 0, 4, { pos: g.array });
   g.needsUpdate = place.needsUpdate = true;
-  Object.assign(cut, { id, nu, nw, u0, w0, U, W, res, list: fills.map((f) => f.s) });
+  Object.assign(cut, { id, nu, nw, u0, w0, U, W, res, list: fills.map((f) => white(f.s) || f.s) });
 }
 // The structure under a tap on the section, or null (also when the section is seen from behind).
 function cutPick(x, y) {

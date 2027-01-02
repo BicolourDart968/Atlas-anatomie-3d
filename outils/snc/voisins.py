@@ -16,6 +16,7 @@ VAISSEAUX=("Anterior cerebral artery|Anterior communicating artery|Posterior cer
  "Callosomarginal artery|Internal carotid artery|Superior cerebellar artery|Anterior inferior cerebellar artery|Posterior inferior cerebellar artery|"
  "Vertebral artery|Straight sinus|Inferior sagittal sinus|Pineal gland|Adenohypophysis|Neurohypophysis").split('|')
 def dans(s):
+    if s[0] in X['snc'].get('fill',()): return False # la substance blanche ajoutée pour les coupes n'est pas une voisine
     if N[s[1]][0] in VAISSEAUX: return True
     k=s[4]
     while k>=0:
