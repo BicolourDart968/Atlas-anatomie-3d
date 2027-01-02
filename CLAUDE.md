@@ -66,7 +66,7 @@ Installation, une fois : `cd outils && npm ci`, puis `npx playwright install --o
 |---|---|
 | `leitner.js` / `reponses.js` / `suivi.js` | `leitner.test.mjs` / `reponses.test.mjs` / `suivi.test.mjs` |
 | `examens.js` : examen / examen chronométré | `examen-test.mjs` / `examen-chrono-test.mjs` |
-| `mouvement.js` / `outils/mouvements/*.json` | `smoke.mjs --tel` / `mouvements.mjs <région> [id…]` |
+| `mouvement.js` / `outils/mouvements/*.json` | `smoke.mjs --court` / `mouvements.mjs <région> [id…]` |
 | `cas.js` | pas de test propre ; `hors-ligne.mjs` joue un cas |
 | `topo.js` / QCM, coupes frontales commentées | `topo-test.mjs` / `coupes-qcm.mjs` |
 | « Réviser » par cours, progression, maîtrise | `cours-test.mjs` |
@@ -78,7 +78,7 @@ Installation, une fois : `cd outils && npm ci`, puis `npx playwright install --o
 | `sw.js`, `horsligne.js` | `hors-ligne.mjs` |
 | Code de géométrie, sans rien déplacer | `geometrie.mjs <nom>` avant et après, puis `--compare` |
 | Données seules | `tout.mjs --check` |
-| Reste d'`app.js`, `ui.js` | `smoke.mjs --tel` |
+| Reste d'`app.js`, `ui.js` | `smoke.mjs --court` |
 
 CI (`.github/workflows/ci.yml`), à chaque PR : tests Node et `tout.mjs --check` ; tests navigateur seulement si les fichiers
 concernés changent (liste dans `outils/choix-tests.mjs`).

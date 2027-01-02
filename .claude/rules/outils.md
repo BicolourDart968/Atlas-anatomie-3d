@@ -14,6 +14,7 @@ paths:
 ## smoke.mjs
 
 ```
+node outils/smoke.mjs apres --court        # passe téléphone avec un seul mouvement : celle à lancer en local
 node outils/smoke.mjs apres --tel          # passe téléphone ; --bureau : seulement le bureau
 node outils/smoke.mjs apres --detaille     # ajoute une passe bureau en qualité Détaillée
 node outils/smoke.mjs --compare avant apres

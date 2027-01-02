@@ -17,7 +17,7 @@ import { modelesCheck } from "./modeles.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "outils", "captures");
-const args = process.argv.slice(2);
+const args = process.argv.slice(2), COURT = args.includes("--court");
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".wasm": "application/wasm", ".css": "text/css", ".png": "image/png" };
 
 function serve() {
@@ -66,8 +66,9 @@ async function run(dir) {
   const errors = [checkVersions(), moteurCheck(), modelesCheck(), precalculCheck()].filter(Boolean), frames = {};
   const runs = [["tel", { width: 390, height: 844 }, "fluide", true], ["bureau", { width: 1440, height: 900 }, "fluide", false]];
   if (args.includes("--detaille")) runs.push(["bureau-detaille", { width: 1440, height: 900 }, "detaille", false]);
+  // --court : la passe téléphone avec un seul mouvement, pour vérifier en local.
   // --tel : seulement la passe téléphone (plus rapide, pour itérer) ; --bureau : tout sauf elle (les deux peuvent tourner en même temps).
-  for (const [name, viewport, quality, mobile] of args.includes("--tel") ? runs.slice(0, 1) : args.includes("--bureau") ? runs.slice(1) : runs) {
+  for (const [name, viewport, quality, mobile] of args.includes("--tel") || COURT ? runs.slice(0, 1) : args.includes("--bureau") ? runs.slice(1) : runs) {
     const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, reducedMotion: "reduce", serviceWorkers: "block" });
     // Toujours partir de la même vue : pas de qualité ni de panneau mémorisés d'une passe à l'autre.
     // Hasard rejouable (questions de quiz, épingles d'examen) : les captures de deux passes sont comparables.
@@ -226,7 +227,7 @@ async function run(dir) {
     if (await page.$("#mMotion")) {
       await page.click("#mMotion");
       await page.waitForFunction(() => document.body.dataset.mode === "motion" && window.atlas.motion && atlas.motion.ready, null, { timeout: 180000 });
-      for (const id of await page.evaluate(() => atlas.motion.state.defs.map((d) => d.id))) {
+      for (const id of COURT ? ["coude-flexion"] : await page.evaluate(() => atlas.motion.state.defs.map((d) => d.id))) {
         await page.evaluate((id) => atlas.motion.select(id), id);
         await page.waitForFunction(() => atlas.motion.ready, null, { timeout: 180000 });
         for (const t of [0, 0.5, 1]) { await page.evaluate((t) => atlas.motion.seek(t), t); await shot(`9-${id}-${t * 100}`); }

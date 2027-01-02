@@ -9,4 +9,4 @@ paths:
 - **Mouvement bilatéral** : un moteur ou synergiste montré d'un seul côté, dont l'autre côté est dans `aussi`, s'affiche « des deux côtés ».
 - Attributs du mode : `mvw`, uniforms `mvR`, `mvR2`, `mvC`, `#define MOTION` (détail dans `.claude/rules/app.md`).
 - Données, axes, rôles des muscles : skill `mouvements`.
-- Test : `node outils/smoke.mjs --tel` joue chaque mouvement à 0, 50 et 100 % et le quiz Mouvements.
+- Test : `node outils/smoke.mjs --court` joue un mouvement et le quiz Mouvements ; la CI les joue tous (`--tel`).
