@@ -244,7 +244,7 @@ function inPage() {
 
 // ---- Navigateur : sert le dépôt, avec data/mouvements.json assemblé en mémoire pour la seule région contrôlée.
 async function open(text) {
-  const { chromium } = await import("playwright");
+  const { connect, launchServer } = await import("./navigateur.mjs");
   const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".css": "text/css", ".png": "image/png" };
   const srv = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
@@ -256,8 +256,8 @@ async function open(text) {
   });
   await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
   // Fenêtre minuscule : le rendu logiciel de l'atlas prendrait tout le temps des calculs. Les images ont leur propre taille.
-  const server = await chromium.launchServer({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
-  const ctx = await (await chromium.connect(server.wsEndpoint())).newContext({ viewport: { width: 100, height: 200 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+  const server = await launchServer({ logiciel: true });
+  const ctx = await (await connect(server.wsEndpoint())).newContext({ viewport: { width: 100, height: 200 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
   await ctx.addInitScript(() => { try { localStorage.clear(); localStorage.setItem("atlasHint2", "1"); } catch {} });
   const page = await ctx.newPage(), errors = [];
   page.setDefaultTimeout(180000);

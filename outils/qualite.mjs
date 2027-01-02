@@ -1,11 +1,11 @@
 // Le changement de qualité (panneau « Couches ») garde les couches, la transparence, les structures masquées et la vue ; une page simplement
 // rechargée repart du squelette. node outils/qualite.mjs [tel|petit|bureau] : 1 minute. Captures dans outils/captures/qualite.
-import { chromium } from "./node_modules/playwright/index.mjs"; import fs from "node:fs"; import http from "node:http"; import path from "node:path"; import { fileURLToPath } from "node:url";
+import { launch } from "./navigateur.mjs"; import fs from "node:fs"; import http from "node:http"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), T = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".wasm": "application/wasm" }, out = path.join(root, "outils/captures/qualite");
 fs.mkdirSync(out, { recursive: true });
 const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(new URL(q.url, "http://x").pathname).replace(/\/$/, "/index.html")); fs.readFile(f, (e, b) => e ? r.writeHead(404).end() : r.writeHead(200, { "Content-Type": T[path.extname(f)] || "application/octet-stream" }).end(b)); }).listen(0);
 await new Promise((o) => srv.on("listening", o)); const base = `http://127.0.0.1:${srv.address().port}/`;
-const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=d3d11", "--ignore-gpu-blocklist"] }); let bad = 0; const ok = (n, v, x = "") => { v || bad++; console.log(v ? "ok   " : "FAUX ", n, x); };
+const b = await launch(); let bad = 0; const ok = (n, v, x = "") => { v || bad++; console.log(v ? "ok   " : "FAUX ", n, x); };
 const only = process.argv[2]; for (const [name, viewport, mobile] of [["tel", { width: 390, height: 844 }, true], ["petit", { width: 360, height: 640 }, true], ["bureau", { width: 1440, height: 900 }, false]].filter((x) => !only || x[0] === only)) {
   const c = await b.newContext({ viewport, isMobile: mobile, hasTouch: mobile, serviceWorkers: "block", reducedMotion: "reduce" }), p = await c.newPage(); p.setDefaultTimeout(40000);
   p.on("pageerror", (e) => ok("erreur " + e.message, false)); p.on("console", (m) => m.type() === "error" && ok("console " + m.text(), false));

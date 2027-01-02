@@ -8,7 +8,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { launch } from "./navigateur.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, ".."), OUT = path.join(HERE, "captures", "reperes");
 const errors = [], check = (ok, what) => ok || errors.push(what);
@@ -25,7 +25,7 @@ const known = new Set(index.landmarks.map(([n]) => index.names[n][0]));
 for (const en of [...Object.keys(data.relief), ...data.point]) check(known.has(en), `${en} : aucun repère de ce nom`);
 for (const en of data.point) check(!data.relief[en], `${en} : relief et point à la fois`);
 
-const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=d3d11", "--ignore-gpu-blocklist"] });
+const browser = await launch();
 for (const quality of ["fluide", "detaille"]) {
   const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", hasTouch: true })).newPage();
   page.setDefaultTimeout(90000);

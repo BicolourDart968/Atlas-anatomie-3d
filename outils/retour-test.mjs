@@ -6,7 +6,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { launch } from "./navigateur.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, ".."), OUT = path.join(HERE, "captures", "retour");
 const errors = [], check = (ok, what) => ok || errors.push(what);
@@ -19,7 +19,7 @@ const server = http.createServer((q, r) => {
 await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 fs.mkdirSync(OUT, { recursive: true });
 const HOME = `http://127.0.0.1:${server.address().port}/`;
-const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=d3d11", "--ignore-gpu-blocklist"] });
+const browser = await launch();
 async function tab() {
   const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, serviceWorkers: "block" })).newPage();
   page.setDefaultTimeout(40000);

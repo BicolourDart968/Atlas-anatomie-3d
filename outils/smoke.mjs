@@ -9,7 +9,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { launch } from "./navigateur.mjs";
 import { checkVersions } from "./versions.mjs";
 import { moteurCheck } from "./moteur.mjs";
 import { precalculCheck } from "./precalcul.mjs";
@@ -31,11 +31,9 @@ function serve() {
   return new Promise((ok) => srv.listen(0, "127.0.0.1", () => ok(srv)));
 }
 
-const browserArgs = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"];
-
 async function compare(a, b) {
   const da = path.join(OUT, a), db = path.join(OUT, b);
-  const browser = await chromium.launch({ args: browserArgs });
+  const browser = await launch({ logiciel: true });
   const page = await browser.newPage();
   let worst = 0;
   for (const f of fs.readdirSync(da).filter((f) => f.endsWith(".png"))) {
@@ -63,7 +61,7 @@ async function run(dir) {
   fs.mkdirSync(out, { recursive: true });
   const srv = await serve();
   const base = `http://127.0.0.1:${srv.address().port}/`;
-  const browser = await chromium.launch({ args: browserArgs });
+  const browser = await launch({ logiciel: true });
   // Sans service worker (hors-ligne.mjs le teste), mais avec la liste d'empreintes dont il dépend.
   const errors = [checkVersions(), moteurCheck(), modelesCheck(), precalculCheck()].filter(Boolean), frames = {};
   const runs = [["tel", { width: 390, height: 844 }, "fluide", true], ["bureau", { width: 1440, height: 900 }, "fluide", false]];

@@ -7,7 +7,7 @@ import http from "node:http";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { launch } from "./navigateur.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, ".."), OUT = path.join(HERE, "captures", "cours");
 const errors = [], check = (ok, what) => ok || errors.push(what);
@@ -19,7 +19,7 @@ const server = http.createServer((q, r) => {
 });
 await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 fs.mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=d3d11", "--ignore-gpu-blocklist"] });
+const browser = await launch();
 
 const cours = JSON.parse(fs.readFileSync(path.join(ROOT, "data/cours.json")));
 const index = JSON.parse(fs.readFileSync(path.join(ROOT, "data/index.json")));

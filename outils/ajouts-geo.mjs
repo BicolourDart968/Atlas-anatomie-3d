@@ -65,8 +65,8 @@ export async function navigateur(recu) {
     fs.readFile(f, (e, b) => (e ? res.writeHead(404).end() : res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }).end(b)));
   });
   await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
-  const { chromium } = await import("playwright");
-  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+  const { launch } = await import("./navigateur.mjs");
+  const browser = await launch({ logiciel: true });
   return { browser, base: `http://127.0.0.1:${srv.address().port}/`, fin: async () => (await browser.close(), srv.close()) };
 }
 // Ouvre l'atlas (requete : « ?ajouts=… ») et charge des couches, sans rien dessiner : atlas.renderer.render = atlas.dessin pour dessiner.
@@ -255,7 +255,7 @@ async function image(R, axe, cadre, fichier) {
   });
   const L = Math.round((a1 - a0) * k), H = Math.round((b1 - b0) * k);
   const html = `<body style="margin:0;background:#fff"><svg width="${L}" height="${H}" font-family="sans-serif">${f.join("")}<g stroke="#0002" font-size="10" fill="#0008">${g.join("").replace(/<text/g, '<text stroke="none"')}</g><g font-size="11" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${t.join("")}</g></svg>`;
-  const p = await (dessinateur ||= await (await import("playwright")).chromium.launch()).newPage({ viewport: { width: L, height: H } });
+  const p = await (dessinateur ||= await (await import("./navigateur.mjs")).launch({ logiciel: true })).newPage({ viewport: { width: L, height: H } });
   await p.setContent(html);
   await p.screenshot({ path: fichier });
   await p.close();

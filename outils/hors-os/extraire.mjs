@@ -1,6 +1,6 @@
 // Extrait la géométrie chargée dans la page (positions corrigées) pour les outils Python : meta.json, v.bin (float32), i.bin (uint32).
 // node outils/hors-os/extraire.mjs DOSSIER ["?avant-os"] [detaille|fluide] [couches,séparées,par,des,virgules]
-import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { chromium } from "playwright";
+import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { launch } from "../navigateur.mjs";
 const [,, out, query="", q="detaille", keys="skeletal,muscular,nervous,arteries,veins,joints,visceral"] = process.argv;
 fs.mkdirSync(out,{recursive:true});
 const ROOT=path.resolve("."); const T={".html":"text/html; charset=utf-8",".js":"text/javascript",".json":"application/json",".css":"text/css"};
@@ -10,7 +10,7 @@ const modele=(b)=>{const s=String(b).replace(/"External segment of (globus palli
  const d=JSON.parse(s); for(const p of Object.values(d.snc.replaced||{}))p[0]=p[1]; return JSON.stringify(d)};
 const srv=http.createServer((a,r)=>{let p=decodeURIComponent(new URL(a.url,"http://x").pathname); if(p.endsWith("/"))p+="index.html"; fs.readFile(path.join(ROOT,p),(e,b)=>e?r.writeHead(404).end():(p==="/data/index.json"&&(b=modele(b)),r.writeHead(200,{"Content-Type":T[path.extname(p)]||"application/octet-stream"}).end(b)))});
 await new Promise(ok=>srv.listen(0,"127.0.0.1",ok));
-const b=await chromium.launch({args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]});
+const b=await launch({logiciel:true});
 const pg=await b.newPage({viewport:{width:300,height:300}}); pg.setDefaultTimeout(600000);
 pg.on("pageerror",e=>console.log("ERR",e.message));
 await pg.goto(`http://127.0.0.1:${srv.address().port}/${query}#${q}`);
