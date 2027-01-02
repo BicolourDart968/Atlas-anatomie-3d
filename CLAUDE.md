@@ -81,7 +81,8 @@ Installation, une fois : `cd outils && npm ci`, puis `npx playwright install --o
 | Reste d'`app.js`, `ui.js` | `smoke.mjs --court` |
 
 CI (`.github/workflows/ci.yml`), à chaque PR : tests Node et `tout.mjs --check` ; tests navigateur seulement si les fichiers
-concernés changent (liste dans `outils/choix-tests.mjs`).
+concernés changent (liste dans `outils/choix-tests.mjs`). Pour app.js, seulement `smoke.mjs --court`. Toute la suite se lance à la main
+(onglet Actions de GitHub, « CI », « Run workflow »), avant une grosse fusion.
 
 ## Où trouver le reste
 
