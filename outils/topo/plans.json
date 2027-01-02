@@ -1,0 +1,1018 @@
+{
+ "aisselle": {
+  "p": [
+   -0.13,
+   1.352,
+   -0.02
+  ],
+  "ens": [
+   "Scapula",
+   "Clavicle",
+   "Clavicular head of pectoralis major muscle",
+   "Sternocostal head of pectoralis major muscle",
+   "(Abdominal part of pectoralis major muscle)",
+   "Pectoralis minor muscle",
+   "Scapular spinal part of deltoid muscle",
+   "Clavicular part of deltoid muscle",
+   "Transverse part of trapezius muscle",
+   "Descending part of trapezius muscle",
+   "Ascending part of trapezius muscle",
+   "Supraspinatus muscle",
+   "Infraspinatus muscle",
+   "Teres minor muscle",
+   "Subscapularis muscle",
+   "Teres major muscle",
+   "Latissimus dorsi muscle",
+   "Axillary artery",
+   "Subscapular artery",
+   "Lateral thoracic artery",
+   "Suprascapular artery",
+   "Axillary vein",
+   "Thoracodorsal vein",
+   "Musculocutaneous nerve",
+   "Median nerve",
+   "Ulnar nerve",
+   "Radial nerve",
+   "Axillary nerve",
+   "Suprascapular nerve",
+   "Thoracodorsal nerve",
+   "Lateral pectoral nerve",
+   "Medial antebrachial cutaneous nerve",
+   "Cephalic vein",
+   "Clavipectoral fascia"
+  ]
+ },
+ "bras": {
+  "p": [
+   -0.202,
+   1.23,
+   -0.037
+  ],
+  "ens": [
+   "Humerus",
+   "Long head of biceps brachii",
+   "Short head of biceps brachii",
+   "Brachialis muscle",
+   "Lateral head of triceps brachii",
+   "Medial head of triceps brachii",
+   "Long head of triceps brachii",
+   "Brachial artery",
+   "Deep brachial artery",
+   "Median nerve",
+   "Ulnar nerve",
+   "Radial nerve",
+   "Musculocutaneous nerve",
+   "Cephalic vein",
+   "Basilic vein",
+   "Medial antebrachial cutaneous nerve",
+   "Medial brachial cutaneous nerve",
+   "Medial intermuscular septum of arm",
+   "Lateral intermuscular septum of arm"
+  ]
+ },
+ "coude": {
+  "p": [
+   -0.22,
+   1.106,
+   -0.036
+  ],
+  "ens": [
+   "Humerus",
+   "Ulna",
+   "Brachioradialis muscle",
+   "Extensor carpi radialis longus",
+   "Extensor carpi radialis brevis",
+   "Brachialis muscle",
+   "Long head of biceps brachii",
+   "Superficial head of pronator teres",
+   "Flexor carpi radialis",
+   "Palmaris longus muscle",
+   "Humero-ulnar head of flexor digitorum superficialis",
+   "Extensor digitorum",
+   "Anconeus muscle",
+   "Long head of triceps brachii",
+   "Lateral head of triceps brachii",
+   "Brachial artery",
+   "Radial collateral artery",
+   "Superior ulnar collateral artery",
+   "Median nerve",
+   "Radial nerve",
+   "Ulnar nerve",
+   "Cephalic vein",
+   "Median cubital vein",
+   "Basilic vein",
+   "Musculocutaneous nerve",
+   "Anterior branch of medial antebrachial cutaneous nerve",
+   "Posterior antebrachial cutaneous nerve"
+  ]
+ },
+ "avantbras1": {
+  "p": [
+   -0.237,
+   1.053,
+   -0.024
+  ],
+  "ens": [
+   "Radius",
+   "Ulna",
+   "Brachioradialis muscle",
+   "Extensor carpi radialis longus",
+   "Extensor carpi radialis brevis",
+   "Supinator",
+   "Superficial head of pronator teres",
+   "Deep head of pronator teres",
+   "Flexor carpi radialis",
+   "Palmaris longus muscle",
+   "Humeral head of flexor carpi ulnaris",
+   "Ulnar head of flexor carpi ulnaris",
+   "Humero-ulnar head of flexor digitorum superficialis",
+   "Flexor digitorum profundus",
+   "Extensor digitorum",
+   "Extensor digiti minimi",
+   "Humeral head of extensor carpi ulnaris",
+   "Anconeus muscle",
+   "Long head of biceps brachii",
+   "Radial artery",
+   "Ulnar artery",
+   "Recurrent interosseous artery",
+   "Median nerve",
+   "Ulnar nerve",
+   "Superficial branch of radial nerve",
+   "Deep branch of radial nerve",
+   "Anterior interosseous nerve of forearm",
+   "Cephalic vein",
+   "Median antebrachial vein",
+   "Basilic vein",
+   "Lateral antebrachial cutaneous nerve",
+   "Anterior branch of medial antebrachial cutaneous nerve",
+   "Posterior antebrachial cutaneous nerve"
+  ]
+ },
+ "avantbras2": {
+  "p": [
+   -0.245,
+   0.975,
+   -0.011
+  ],
+  "ens": [
+   "Radius",
+   "Ulna",
+   "Brachioradialis muscle",
+   "Extensor carpi radialis longus",
+   "Extensor carpi radialis brevis",
+   "Flexor carpi radialis",
+   "Palmaris longus muscle",
+   "Humeral head of flexor carpi ulnaris",
+   "Ulnar head of flexor carpi ulnaris",
+   "Humero-ulnar head of flexor digitorum superficialis",
+   "Radial head of flexor digitorum superficialis",
+   "Flexor digitorum profundus",
+   "Flexor pollicis longus",
+   "Abductor pollicis longus",
+   "Extensor pollicis longus",
+   "Extensor digitorum",
+   "Extensor digiti minimi",
+   "Humeral head of extensor carpi ulnaris",
+   "Ulnar head of extensor carpi ulnaris",
+   "Interosseous membrane of forearm",
+   "Radial artery",
+   "Ulnar artery",
+   "Anterior interosseous artery",
+   "Posterior interosseous artery",
+   "Median nerve",
+   "Ulnar nerve",
+   "Superficial branch of radial nerve",
+   "Deep branch of radial nerve",
+   "Anterior interosseous nerve of forearm",
+   "Cephalic vein",
+   "Median antebrachial vein",
+   "Basilic vein",
+   "Lateral antebrachial cutaneous nerve",
+   "Anterior branch of medial antebrachial cutaneous nerve",
+   "Posterior antebrachial cutaneous nerve"
+  ]
+ },
+ "hanche": {
+  "p": [
+   -0.086,
+   0.839,
+   -0.014
+  ],
+  "ens": [
+   "Femur",
+   "Hip bone",
+   "Sartorius muscle",
+   "Tensor fasciae latae",
+   "Rectus femoris muscle",
+   "Iliacus muscle",
+   "Psoas major",
+   "Pectineus muscle",
+   "Adductor longus",
+   "Obturator externus",
+   "Obturator internus",
+   "Inferior gemellus muscle",
+   "Gluteus medius muscle",
+   "Gluteus maximus muscle",
+   "Iliotibial tract",
+   "Sacrotuberous ligament",
+   "Obturator membrane",
+   "Femoral artery",
+   "Deep femoral artery",
+   "Lateral circumflex femoral artery",
+   "Medial circumflex femoral artery",
+   "Inferior gluteal artery",
+   "Internal pudendal artery",
+   "Femoral vein",
+   "Femoral nerve",
+   "Sciatic nerve",
+   "Pudendal nerve",
+   "Posterior femoral cutaneous nerve",
+   "Anterior branch of obturator nerve",
+   "Great saphenous vein",
+   "Lateral femoral cutaneous nerve",
+   "Iliopsoas fascia"
+  ]
+ },
+ "cuisse": {
+  "p": [
+   -0.089,
+   0.658,
+   -0.021
+  ],
+  "ens": [
+   "Femur",
+   "Rectus femoris muscle",
+   "Vastus lateralis muscle",
+   "Vastus intermedius muscle",
+   "Vastus medialis muscle",
+   "Sartorius muscle",
+   "Gracilis muscle",
+   "Adductor longus",
+   "Adductor magnus",
+   "Semimembranosus muscle",
+   "Semitendinosus muscle",
+   "Long head of biceps femoris",
+   "Short head of biceps femoris",
+   "Iliotibial tract",
+   "Femoral artery",
+   "Deep femoral artery",
+   "Descending branch of lateral circumflex femoral artery",
+   "Femoral vein",
+   "Deep femoral vein",
+   "Sciatic nerve",
+   "Saphenous nerve",
+   "Anterior branch of obturator nerve",
+   "Great saphenous vein",
+   "Lateral femoral cutaneous nerve",
+   "Posterior femoral cutaneous nerve",
+   "Lateral femoral intermuscular septum",
+   "Medial femoral intermuscular septum"
+  ]
+ },
+ "genou": {
+  "p": [
+   -0.076,
+   0.444,
+   -0.031
+  ],
+  "ens": [
+   "Femur",
+   "Patella",
+   "Iliotibial tract",
+   "Long head of biceps femoris",
+   "Short head of biceps femoris",
+   "Lateral head of gastrocnemius",
+   "Medial head of gastrocnemius",
+   "Plantaris muscle",
+   "Popliteus muscle",
+   "Semimembranosus muscle",
+   "Semitendinosus muscle",
+   "Gracilis muscle",
+   "Sartorius muscle",
+   "Anterior cruciate ligament",
+   "Posterior cruciate ligament",
+   "Lateral patellar retinaculum",
+   "Medial patellar retinaculum",
+   "Popliteal artery",
+   "Popliteal vein",
+   "Tibial nerve",
+   "Common fibular nerve",
+   "Saphenous nerve",
+   "Great saphenous vein",
+   "Small saphenous vein",
+   "Medial sural cutaneous nerve"
+  ]
+ },
+ "epaule": {
+  "p": [
+   -0.17,
+   1.372,
+   -0.02
+  ],
+  "ens": [
+   "Scapular spinal part of deltoid muscle",
+   "Clavicular part of deltoid muscle",
+   "Clavicular head of pectoralis major muscle",
+   "Glenoid labrum",
+   "Coracohumeral ligament",
+   "Clavicle"
+  ]
+ },
+ "poignet": {
+  "p": [
+   -0.258,
+   0.845,
+   0.022
+  ],
+  "ens": [
+   "Scaphoid bone",
+   "Lunate bone",
+   "Hamate bone",
+   "Extensor carpi radialis brevis",
+   "Extensor indicis",
+   "Humeral head of flexor carpi ulnaris",
+   "Ulnar head of flexor carpi ulnaris",
+   "Humero-ulnar head of flexor digitorum superficialis",
+   "Radial head of flexor digitorum superficialis",
+   "Humeral head of extensor carpi ulnaris",
+   "Ulnar head of extensor carpi ulnaris",
+   "Opponens pollicis muscle",
+   "Opponens digiti minimi muscle of hand",
+   "Flexor digiti minimi of hand"
+  ]
+ },
+ "paume": {
+  "p": [
+   -0.265,
+   0.802,
+   0.028
+  ],
+  "ens": [
+   "Deep head of flexor pollicis brevis",
+   "Oblique head of adductor pollicis",
+   "Humero-ulnar head of flexor digitorum superficialis",
+   "Radial head of flexor digitorum superficialis",
+   "Common palmar digital arteries",
+   "Common palmar digital branches of median nerve",
+   "Common palmar digital branches of ulnar nerve"
+  ]
+ },
+ "doigt": {
+  "p": [
+   -0.277,
+   0.752,
+   0.05
+  ],
+  "ens": [
+   "Middle phalanx of third finger of hand",
+   "Distal phalanx of third finger of hand",
+   "Humero-ulnar head of flexor digitorum superficialis",
+   "Radial head of flexor digitorum superficialis",
+   "Proper palmar digital branches of ulnar nerve",
+   "Dorsal digital branches of ulnar nerve",
+   "Palmar interossei muscles"
+  ]
+ },
+ "cou5": {
+  "p": [
+   0.02,
+   1.475,
+   0
+  ],
+  "r": 0.11,
+  "ens": [
+   "Vertebra C4",
+   "Vertebra C6",
+   "Hyoid bone",
+   "Cricoid cartilage",
+   "External carotid artery",
+   "Internal carotid artery",
+   "Middle trunk of brachial plexus"
+  ]
+ },
+ "cou7": {
+  "p": [
+   0.02,
+   1.445,
+   0
+  ],
+  "r": 0.12,
+  "ens": [
+   "Vertebra C6",
+   "Vertebra T1",
+   "First rib",
+   "Clavicle",
+   "Cricoid cartilage",
+   "Middle trunk of brachial plexus",
+   "Left subclavian vein"
+  ]
+ },
+ "supraclaviculaire": {
+  "p": [
+   -0.04,
+   1.42,
+   0
+  ],
+  "r": 0.13,
+  "ens": [
+   "Second rib",
+   "Third rib",
+   "Costal cartilage of second rib",
+   "Costal cartilage of third rib",
+   "Superior lobe of right lung",
+   "Scalenus anterior muscle",
+   "Scalenus medius muscle",
+   "Vertebra C7",
+   "Vertebra T1",
+   "Superior trunk of brachial plexus",
+   "Middle trunk of brachial plexus",
+   "Inferior trunk of brachial plexus"
+  ]
+ },
+ "thorax": {
+  "p": [
+   0.09,
+   1.33,
+   0.02
+  ],
+  "r": 0.2,
+  "ens": [
+   "Third rib",
+   "Fifth rib",
+   "Costal cartilage of third rib",
+   "Costal cartilage of fifth rib",
+   "Clavicle",
+   "Clavicular head of pectoralis major muscle",
+   "Sternocostal head of pectoralis major muscle",
+   "Acromial part of deltoid muscle",
+   "Clavicular part of deltoid muscle",
+   "Scapular spinal part of deltoid muscle",
+   "Lateral cord of brachial plexus",
+   "Medial cord of brachial plexus",
+   "Rhomboid minor muscle",
+   "Thoracodorsal artery"
+  ]
+ },
+ "sein": {
+  "p": [
+   -0.08,
+   1.31,
+   0.06
+  ],
+  "r": 0.17,
+  "ens": [
+   "Second rib",
+   "Third rib",
+   "Fourth rib",
+   "Sixth rib",
+   "Costal cartilage of second rib",
+   "Costal cartilage of third rib",
+   "Costal cartilage of fourth rib",
+   "Costal cartilage of sixth rib",
+   "Clavicular head of pectoralis major muscle",
+   "Sternocostal head of pectoralis major muscle",
+   "Superior lobe of right lung",
+   "Lateral thoracic artery",
+   "Interpectoral nodes"
+  ]
+ },
+ "mediastin": {
+  "p": [
+   0.01,
+   1.29,
+   0
+  ],
+  "r": 0.2,
+  "ens": [
+   "Vertebra T1",
+   "Vertebra T3",
+   "Vertebra T5",
+   "Vertebra T7",
+   "Right atrium",
+   "Right ventricle",
+   "Pulmonary trunk",
+   "Superior vena cava"
+  ]
+ },
+ "thorax3": {
+  "p": [
+   0,
+   1.36,
+   0
+  ],
+  "r": 0.2,
+  "ens": [
+   "Second rib",
+   "Fourth rib",
+   "Costal cartilage of second rib",
+   "Costal cartilage of fourth rib",
+   "Vertebra T3",
+   "Right main bronchus",
+   "Left main bronchus",
+   "Sternocostal head of pectoralis major muscle",
+   "Superior lobe of left lung",
+   "Inferior lobe of left lung"
+  ]
+ },
+ "thorax6": {
+  "p": [
+   0,
+   1.31,
+   0
+  ],
+  "r": 0.16,
+  "ens": [
+   "Vertebra T5",
+   "Right pulmonary artery",
+   "Left pulmonary artery",
+   "Right superior pulmonary vein",
+   "Body of sternum",
+   "Third rib",
+   "Fourth rib",
+   "Costal cartilage of third rib",
+   "Costal cartilage of fourth rib"
+  ]
+ },
+ "thorax7": {
+  "p": [
+   0,
+   1.28,
+   0.02
+  ],
+  "r": 0.2,
+  "ens": [
+   "Fourth rib",
+   "Fifth rib",
+   "Sixth rib",
+   "Costal cartilage of fourth rib",
+   "Costal cartilage of fifth rib",
+   "Costal cartilage of sixth rib",
+   "Vertebra T8",
+   "Right inferior pulmonary vein",
+   "Inferior vena cava (thoracic part)",
+   "Left coronary artery",
+   "Coronary sinus",
+   "Sternocostal head of pectoralis major muscle"
+  ]
+ },
+ "temporale": {
+  "p": [
+   -0.06,
+   1.6,
+   0.02
+  ],
+  "r": 0.1,
+  "ens": []
+ },
+ "voute": {
+  "p": [
+   0,
+   1.66,
+   0
+  ],
+  "r": 0.13,
+  "ens": []
+ },
+ "orbitaire": {
+  "p": [
+   0.03,
+   1.62,
+   0.08
+  ],
+  "r": 0.1,
+  "ens": []
+ },
+ "frontal": {
+  "p": [
+   0,
+   1.62,
+   0.04
+  ],
+  "r": 0.11,
+  "ens": []
+ },
+ "charcot": {
+  "p": [
+   0,
+   1.62,
+   0.01
+  ],
+  "r": 0.11,
+  "ens": []
+ },
+ "occipital": {
+  "p": [
+   0.03,
+   1.61,
+   -0.06
+  ],
+  "r": 0.1,
+  "ens": []
+ },
+ "flechsig": {
+  "p": [
+   0,
+   1.62,
+   0
+  ],
+  "r": 0.12,
+  "ens": []
+ },
+ "bulbe": {
+  "p": [
+   0,
+   1.545,
+   -0.02
+  ],
+  "r": 0.08,
+  "ens": []
+ },
+ "pont": {
+  "p": [
+   0,
+   1.565,
+   -0.01
+  ],
+  "r": 0.08,
+  "ens": []
+ },
+ "vieussens": {
+  "p": [
+   0,
+   1.575,
+   -0.01
+  ],
+  "r": 0.08,
+  "ens": []
+ },
+ "mesinf": {
+  "p": [
+   0,
+   1.585,
+   -0.01
+  ],
+  "r": 0.08,
+  "ens": []
+ },
+ "mesencephale": {
+  "p": [
+   0,
+   1.59,
+   -0.01
+  ],
+  "r": 0.08,
+  "ens": []
+ },
+ "posterieure": {
+  "p": [
+   0,
+   1.56,
+   -0.03
+  ],
+  "r": 0.12,
+  "ens": []
+ },
+ "parotide": {
+  "p": [
+   -0.055,
+   1.535,
+   -0.005
+  ],
+  "r": 0.07,
+  "ens": []
+ },
+ "infratemporale": {
+  "p": [
+   -0.045,
+   1.54,
+   0.025
+  ],
+  "r": 0.07,
+  "ens": []
+ },
+ "massif": {
+  "p": [
+   -0.03,
+   1.56,
+   0.06
+  ],
+  "r": 0.08,
+  "ens": []
+ },
+ "olfactif": {
+  "p": [
+   -0.015,
+   1.58,
+   0.055
+  ],
+  "r": 0.05,
+  "ens": []
+ },
+ "paupiere": {
+  "p": [
+   -0.032,
+   1.6,
+   0.085
+  ],
+  "r": 0.04,
+  "ens": []
+ },
+ "limbe": {
+  "p": [
+   -0.032,
+   1.59,
+   0.085
+  ],
+  "r": 0.03,
+  "ens": []
+ },
+ "globe": {
+  "p": [
+   -0.032,
+   1.59,
+   0.075
+  ],
+  "r": 0.04,
+  "ens": []
+ },
+ "orbite": {
+  "p": [
+   -0.032,
+   1.59,
+   0.06
+  ],
+  "r": 0.05,
+  "ens": []
+ },
+ "plancher": {
+  "p": [
+   0,
+   1.49,
+   0.05
+  ],
+  "r": 0.07,
+  "ens": []
+ },
+ "bouche": {
+  "p": [
+   -0.025,
+   1.51,
+   0.06
+  ],
+  "r": 0.06,
+  "ens": []
+ },
+ "orale": {
+  "p": [
+   0.02,
+   1.52,
+   0.06
+  ],
+  "r": 0.06,
+  "ens": []
+ },
+ "joue": {
+  "p": [
+   -0.03,
+   1.52,
+   0.065
+  ],
+  "r": 0.07,
+  "ens": []
+ },
+ "langue": {
+  "p": [
+   0,
+   1.51,
+   0.055
+  ],
+  "r": 0.06,
+  "ens": []
+ },
+ "cou1": {
+  "p": [
+   -0.03,
+   1.51,
+   0.02
+  ],
+  "r": 0.07,
+  "ens": []
+ },
+ "paquet": {
+  "p": [
+   -0.035,
+   1.44,
+   0.01
+  ],
+  "r": 0.06,
+  "ens": []
+ },
+ "canal": {
+  "p": [
+   -0.07,
+   0.93,
+   0.06
+  ],
+  "r": 0.1,
+  "ens": []
+ },
+ "abdomen": {
+  "p": [
+   0,
+   1.05,
+   0.02
+  ],
+  "r": 0.32,
+  "ens": []
+ },
+ "bourse": {
+  "p": [
+   0.09,
+   1.16,
+   0.01
+  ],
+  "r": 0.2,
+  "ens": []
+ },
+ "winslow": {
+  "p": [
+   -0.04,
+   1.13,
+   0.03
+  ],
+  "r": 0.2,
+  "ens": []
+ },
+ "t11": {
+  "p": [
+   0,
+   1.2,
+   0
+  ],
+  "r": 0.2,
+  "ens": []
+ },
+ "t12": {
+  "p": [
+   0,
+   1.16,
+   0
+  ],
+  "r": 0.2,
+  "ens": []
+ },
+ "l1": {
+  "p": [
+   0,
+   1.12,
+   0
+  ],
+  "r": 0.2,
+  "ens": []
+ },
+ "l2": {
+  "p": [
+   0,
+   1.09,
+   0
+  ],
+  "r": 0.2,
+  "ens": []
+ },
+ "l4": {
+  "p": [
+   0,
+   1.03,
+   0
+  ],
+  "r": 0.2,
+  "ens": []
+ },
+ "l5": {
+  "p": [
+   0,
+   0.99,
+   0
+  ],
+  "r": 0.2,
+  "ens": []
+ },
+ "reingauche": {
+  "p": [
+   0.09,
+   1.12,
+   0
+  ],
+  "r": 0.22,
+  "ens": []
+ },
+ "reindroit": {
+  "p": [
+   -0.09,
+   1.1,
+   0
+  ],
+  "r": 0.22,
+  "ens": []
+ },
+ "pelvisf": {
+  "p": [
+   0,
+   0.93,
+   0
+  ],
+  "r": 0.18,
+  "ens": []
+ },
+ "pelvism": {
+  "p": [
+   0,
+   0.9,
+   0
+  ],
+  "r": 0.18,
+  "ens": []
+ },
+ "canalanal": {
+  "p": [
+   0,
+   0.85,
+   -0.03
+  ],
+  "r": 0.16,
+  "ens": [
+   "Pubococcygeus muscle",
+   "Iliococcygeus muscle",
+   "Pubo-analis muscle",
+   "External anal sphincter",
+   "Internal pudendal artery",
+   "Obturator internus",
+   "Sacrum",
+   "Coccyx",
+   "Hip bone"
+  ]
+ },
+ "rectum": {
+  "p": [
+   0,
+   0.89,
+   -0.04
+  ],
+  "r": 0.16,
+  "ens": []
+ },
+ "prostate": {
+  "p": [
+   0,
+   0.87,
+   0
+  ],
+  "r": 0.16,
+  "ens": []
+ },
+ "sagittalm": {
+  "p": [
+   0,
+   0.9,
+   0
+  ],
+  "r": 0.16,
+  "ens": []
+ },
+ "perineem": {
+  "p": [
+   0,
+   0.88,
+   0.02
+  ],
+  "r": 0.16,
+  "ens": []
+ },
+ "scrotum": {
+  "p": [
+   -0.02,
+   0.8,
+   0.05
+  ],
+  "r": 0.16,
+  "ens": []
+ },
+ "sagittalf": {
+  "p": [
+   0,
+   0.9,
+   0
+  ],
+  "r": 0.18,
+  "ens": []
+ },
+ "uterus": {
+  "p": [
+   0,
+   0.88,
+   0.01
+  ],
+  "r": 0.16,
+  "ens": []
+ }
+}
