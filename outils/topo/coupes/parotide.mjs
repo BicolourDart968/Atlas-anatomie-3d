@@ -25,7 +25,7 @@ export default {
     ["g", "PA", "Nœud pré-auriculaire", "", "lig", "@blanc QQ7 327,502 15 25; @lig QQ5 327,502 9 17", [303, 440, 40], "En dehors de la loge."],
     ["g", "PP", "Nœud pré-parotidien", "", "lig", "@blanc QQ7 377,590 11 24; @lig QQ5 377,590 7 16", [310, 572, 40], "Entre la paroi et le lobe superficiel."],
     ["g", "iPS", "Nœud intra-parotidien superficiel", "", "lig", "D 426,618 11 22; @blanc QQ6 426,618 12 23", [418, 690, 34], "Dans le lobe superficiel."],
-    ["g", "iPP", "Nœuds intra-parotidiens profonds", "", "lig", "Q 553,622 10 14; Q 612,645 11 25; @blanc QQ6 612,645 12 26", [636, 605, 32], "Dans le lobe profond ; « D » sur le tableau."],
+    ["g", "iPP", "Nœuds intra-parotidiens profonds", "", "lig", "Q 527,700 7 11; Q 612,645 11 25; @blanc QQ6 612,645 12 26", [636, 605, 32], "Dans le lobe profond ; « D » sur le tableau."],
     ["g", "SP", "Nœud sub-parotidien", "", "lig", "D 533,785 18 23; @blanc O 533,785 19 24", [515, 743, 38], "Sous le lobe profond."],
     ["g", "NJ", "Nœuds jugulaires", "", "lig", "Q 533,1212 7 26; Q 534,1264 5 18", null, "Le long de la veine jugulaire interne."],
     ["n", "IX", "Nerf glosso-pharyngien", "Glossopharyngeal nerve (IX)", "vert", "L9 672,820 655,850 630,905; L8 668,740 632,830; L9 600,935 620,965 662,993; L9 748,573 729,624 709,666; L8 746,638 729,669", [252, 875, 48], "Il contourne la carotide externe vers le pharynx."],
