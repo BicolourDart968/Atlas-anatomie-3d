@@ -216,17 +216,25 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none;
   background: radial-gradient(closest-side at 50% 46%, #252c33 0%, #191e23 55%, var(--bg) 100%); }
 #pins { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
-.pin { position: absolute; left: 0; top: 0; will-change: transform; transform: translate(-50%, -100%); width: 34px; height: 40px;
-  padding: 0; border: 0; background: none; color: var(--bg); --pin: var(--text); pointer-events: auto; }
-.pin svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.pin path { fill: var(--pin); stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: round; }
-.pin span { position: absolute; left: 0; right: 0; top: 5px; text-align: center; font: 700 13px/1 var(--body); font-variant-numeric: tabular-nums; }
+/* Épingles de l'examen : un point sur la structure, un trait fin, le numéro au bout, à côté du corps (pinsPlace dans app.js). */
+#pins svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#pins .edge { stroke: rgb(8 11 14 / .7); stroke-width: 3.4; }
+#pins .ink { stroke: #fff; stroke-width: 1.2; opacity: .75; }
+#pins .dot { r: 2.8px; fill: #fff; stroke: #0b0e11; stroke-width: 1.4; }
+#pins .cur.ink { stroke-width: 1.8; opacity: 1; }
+#pins .cur.dot { r: 3.4px; fill: var(--accent); stroke: #fff; stroke-width: 1.5; }
+/* Vue d'ici, la structure est cachée : le trait en pointillé ne désigne rien de visible. */
+#pins .away.edge { opacity: 0; }
+#pins .away.ink { stroke-dasharray: 3 4; opacity: .5; }
+#pins .away.dot { fill: none; stroke: #fff; opacity: .6; }
+.pin { position: absolute; left: 0; top: 0; will-change: transform; transform: translate(-50%, -50%); min-width: 28px; height: 28px; padding: 0 4px;
+  border: 1.5px solid var(--bg); border-radius: 14px; background: var(--pin); color: var(--bg); --pin: var(--text); pointer-events: auto;
+  font: 700 13.5px/1 var(--body); font-variant-numeric: tabular-nums; text-align: center; }
 .pin.filled { --pin: #b9c4cf; }
 .pin.ok { --pin: var(--ok); }
 .pin.bad { --pin: var(--bad); }
-.pin.cur { --pin: var(--accent); color: #fff; width: 41px; height: 48px; z-index: 1; }
-.pin.cur path { stroke: #fff; }
-.pin.cur span { top: 6px; font-size: 15px; }
+.pin.cur { border-color: #fff; z-index: 1; }
+.pin.cur:not(.ok, .bad) { --pin: var(--accent); color: #fff; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #mark { position: absolute; left: 0; top: 0; will-change: transform; z-index: 3; transform: translate(10px, -50%);
   background: var(--accent); color: #fff; padding: 2px 8px; border-radius: var(--r1); font-size: 13px; pointer-events: none;
@@ -1086,6 +1094,7 @@ body.topoSplit #topo:not(.tpStacked) #tpRight { right: calc(50% + 6px); }
       <label id="exQ" for="exAns2" hidden></label>
       <textarea id="exAns2" rows="2" hidden placeholder="Votre réponse, en quelques mots" autocomplete="off" spellcheck="false"></textarea>
       <div id="examBtns">
+        <button class="btn" id="exNear">Voir de près</button>
         <button class="btn" id="exPrev">Précédente</button>
         <button class="btn" id="exNext">Suivante</button>
         <button class="btn primary" id="exEnd">Terminer et corriger</button>

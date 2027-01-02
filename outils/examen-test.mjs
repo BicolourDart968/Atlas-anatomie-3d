@@ -100,15 +100,41 @@ async function run([name, viewport]) {
   await menu(page, "cuisse");
   await begin(page);
   await page.screenshot({ path: path.join(OUT, `${name}-entrainement.png`) });
-  // Pointe de l'épingle : au pixel près, là où se projette le point choisi sur la structure.
-  const off = await page.evaluate(() => {
-    const c = document.querySelector("#view").getBoundingClientRect();
-    return atlas.exam.pins.map((p) => {
-      const v = p.p.clone().project(atlas.camera), r = p.el.getBoundingClientRect();
-      return Math.hypot(r.left + r.width / 2 - c.left - ((v.x + 1) / 2) * c.width, r.bottom - c.top - ((1 - v.y) / 2) * c.height);
-    });
+  // Le point, au pixel près là où se projette la place choisie ; rien devant lui ; et les numéros ne se chevauchent pas.
+  const look = () => page.evaluate(() => {
+    const c = document.querySelector("#view").getBoundingClientRect(), mid = (r) => [(r.left + r.right) / 2, (r.top + r.bottom) / 2], pins = atlas.exam.pins.filter((p) => !p.el.hidden);
+    const panel = document.querySelector("#exam").getBoundingClientRect(), labels = pins.map((p) => p.el.getBoundingClientRect());
+    return {
+      off: Math.max(...pins.map((p) => {
+        const v = p.p.clone().project(atlas.camera), [x, y] = mid(p.dot.getBoundingClientRect());
+        return Math.hypot(x - c.left - ((v.x + 1) / 2) * c.width, y - c.top - ((1 - v.y) / 2) * c.height);
+      })),
+      hidden: pins.filter((p) => p.away).map((p) => p.st.id),
+      over: labels.some((a, i) => labels.some((b, k) => k > i && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)),
+      under: labels.some((a) => a.left < panel.right && panel.left < a.right && a.top < panel.bottom && panel.top < a.bottom),
+      out: labels.some((a) => a.left < 0 || a.top < 0 || a.right > innerWidth || a.bottom > innerHeight),
+      count: pins.length,
+    };
   });
-  check(Math.max(...off) < 2, `${name} : pointe d'épingle à ${Math.max(...off).toFixed(1)} px de la structure`);
+  // Le vol de la caméra suit les images : en rendu logiciel il dure plus que son temps.
+  const landed = (want) => page.waitForFunction((want) => { const d = atlas.camera.position.distanceTo(atlas.exam.pins[atlas.exam.cur].p), still = d === window.lastFar ? ++window.lastSame : (window.lastSame = 0); window.lastFar = d; return still > 6 && (!want || d < want); }, want, { polling: 400, timeout: 20000 }).catch(() => {});
+  await landed();
+  await page.waitForTimeout(600);
+  const wide = await look();
+  check(wide.count > 2 && wide.off < 1.5, `${name} : point à ${wide.off.toFixed(1)} px de la structure (${wide.count} épingles)`);
+  check(!wide.hidden.length, `${name} : point caché par autre chose : ${wide.hidden.join(", ")}`);
+  check(!wide.over && !wide.under && !wide.out, `${name} : numéros superposés, sous le panneau ou hors de l'écran (${JSON.stringify(wide)})`);
+  // « Voir de près » va à l'épingle en cours, puis revient.
+  const far = () => page.evaluate(() => atlas.camera.position.distanceTo(atlas.exam.pins[atlas.exam.cur].p));
+  const before = await far();
+  await page.click("#exNear");
+  await landed(before * 0.6);
+  const near = await far();
+  await page.screenshot({ path: path.join(OUT, `${name}-de-pres.png`) });
+  check(near < before * 0.6 && (await look()).off < 1.5, `${name} : « Voir de près » : ${before.toFixed(2)} m, puis ${near.toFixed(2)} m`);
+  await page.click("#exNear");
+  await page.waitForFunction((b) => Math.abs(atlas.camera.position.distanceTo(atlas.exam.pins[atlas.exam.cur].p) - b) < 0.01, before, { timeout: 20000 }).catch(() => {});
+  check(Math.abs((await far()) - before) < 0.02, `${name} : « Voir la région » ne revient pas (${(await far()).toFixed(2)} m, ${before.toFixed(2)} au départ)`);
   if (name === "bureau") {
     const ends = await page.evaluate((trunks) => trunks.flatMap(([trunk, ...branches]) => ["l", "r"].map((side) => {
       const low = (id) => { const s = atlas.S.find((x) => x.id === id); let a = 9, b = -9; for (let v = s.v0; v < s.v1; v++) { const y = s.chunk.pos[v * 3 + 1]; a = Math.min(a, y); b = Math.max(b, y); } return [a, b]; };

@@ -315,6 +315,7 @@ function updateViewOffset() {
     if (n && SIDE_PANEL.matches && !n.classList.contains("mini")) x = Math.round(n.offsetWidth / 2);
     else if (n) e = Math.round(n.offsetHeight / 2);
   } else if (brainSaved && !$("#sheet").hidden) x = Math.round($("#sheet").offsetWidth / 2);
+  examState.area = null;
   if (e + x * 1e4 !== viewOffset) {
     viewOffset = e + x * 1e4;
     if (e || x) camera.setViewOffset(i, t, x, e, i, t);
@@ -1579,11 +1580,7 @@ function labelsPlace() {
       left = x + 10 + n.offsetWidth > cw - (cw < 900 ? 84 : 8); // it would go under the toolbar: on the other side of the point
     n.style.transform = `translate3d(${x.toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(${left ? "calc(-100% - 10px)" : "10px"},-50%)`;
   }
-  for (let s of examState.pins) {
-    Ji.copy(s.p).project(camera);
-    s.el.hidden = Ji.z > 1;
-    s.el.style.transform = `translate3d(${(((Ji.x + 1) / 2) * cw).toFixed(1)}px,${(((1 - Ji.y) / 2) * ch).toFixed(1)}px,0) translate(-50%,-100%)`;
-  }
+  if (examState.pins.length) pinsPlace(cw, ch);
 }
 
 // ---- Loaders and materials: glTF/Draco, the muscle fibre shader (withFibreShader), plain, bone, highlight and x-ray materials.
@@ -5878,6 +5875,168 @@ function Sm(i, t, e, n, s) {
   }
   return a;
 }
+// ---- Exam pins, as on the plates of an atlas: a small dot on the structure, a thin line across the picture, the number at its end, beside the
+// body, where it hides nothing. A pin is {st, p (place on the structure), el (the number, a button), dot, ink, edge (svg)}. pinsPlace follows the
+// camera; pinsSettle, once it is still, shares the numbers between the two sides and dims the pins whose place has gone behind something else:
+// seen from there, their dot would point at the wrong structure.
+var PIN_GAP = 32, // between two numbers of a side
+  PIN_OUT = 84, // from the outermost dot to the numbers
+  pinTimer = 0;
+function pinsClear() {
+  clearTimeout(pinTimer);
+  examState.pins = [];
+  examState.solid = examState.area = null;
+  let lines = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  lines.setAttribute("aria-hidden", "true");
+  $("#pins").replaceChildren(lines);
+}
+function pinAdd(pin, number, onclick) {
+  let lines = $("#pins svg"),
+    part = (tag, cls) => lines.appendChild(document.createElementNS("http://www.w3.org/2000/svg", tag)).setAttribute("class", cls) || lines.lastChild;
+  Object.assign(pin, { edge: part("line", "edge"), ink: part("line", "ink"), dot: part("circle", "dot"), side: 0, away: false });
+  pin.el = createEl("button", "pin", String(number));
+  pin.el.setAttribute("aria-label", `\xC9pingle ${number}`);
+  pin.el.onclick = onclick;
+  $("#pins").append(pin.el);
+  examState.pins.push(pin);
+}
+// The part of the view that no panel covers: left, right, bottom, and the top of each side (the toolbar is over one of them).
+function pinArea(cw, ch) {
+  let o = canvas.getBoundingClientRect(),
+    panel = $("#exam").getBoundingClientRect(),
+    bar = $("#toolbar").getBoundingClientRect(),
+    beside = panel.left - o.left > cw * 0.4, // a panel on the right, else at the bottom
+    over = (bar.left + bar.right) / 2 - o.left < cw / 2 ? -1 : 1,
+    top = bar.bottom - o.top + 26;
+  return { l: 22, r: (beside ? panel.left - o.left : cw) - 22, b: (beside ? ch : panel.top - o.top) - 22, t: { [-1]: over < 0 ? top : 22, 1: over > 0 ? top : 22 } };
+}
+function pinsPlace(cw, ch) {
+  let A = (examState.area ||= pinArea(cw, ch)),
+    shown = [];
+  for (let s of examState.pins) {
+    Ji.copy(s.p).project(camera);
+    s.x = ((Ji.x + 1) / 2) * cw;
+    s.y = ((1 - Ji.y) / 2) * ch;
+    let out = Ji.z > 1 || s.x < 0 || s.x > cw || s.y < 0 || s.y > ch;
+    s.el.hidden = out;
+    for (let q of [s.edge, s.ink, s.dot]) q.style.display = out ? "none" : "";
+    if (!out) shown.push(s);
+  }
+  if (shown.some((s) => !s.side)) pinsSides(shown);
+  for (let side of [-1, 1]) {
+    let list = shown.filter((s) => s.side === side).sort((a, b) => a.y - b.y),
+      x = side < 0 ? Math.max(A.l, Math.min(...list.map((s) => s.x)) - PIN_OUT) : Math.min(A.r, Math.max(...list.map((s) => s.x)) + PIN_OUT),
+      last = (list.length - 1) * PIN_GAP,
+      // Each number at the height of its dot; those too close together are spread evenly above and below their mean height.
+      packs = [];
+    list.forEach((s, i) => {
+      let pack = { at: s.y - i * PIN_GAP, n: 1 };
+      for (let q; (q = packs[packs.length - 1]) && q.at > pack.at; packs.pop()) pack = { at: (q.at * q.n + pack.at * pack.n) / (q.n + pack.n), n: q.n + pack.n };
+      packs.push(pack);
+    });
+    packs.flatMap((q) => Array(q.n).fill(q.at)).forEach((at, i) => (list[i].ly = Math.max(A.t[side], Math.min(A.b - last, at)) + i * PIN_GAP));
+    // Two lines that cross exchange their numbers.
+    for (let n = list.length, turn = 0; turn < n; turn++)
+      for (let i = 1; i < n; i++) {
+        let [a, b] = [list[i - 1], list[i]];
+        // a is above at the edge: below the line of the other, at the nearer of the two dots, means that they cross.
+        let near = Math.abs(a.x - x) < Math.abs(b.x - x),
+          [q, w] = near ? [a, b] : [b, a],
+          y = w.ly + ((w.y - w.ly) * (q.x - x)) / (w.x - x || 1);
+        if (near ? q.y > y : q.y < y) {
+          [a.ly, b.ly] = [b.ly, a.ly];
+          [list[i - 1], list[i]] = [b, a];
+        }
+      }
+    for (let s of list) {
+      let f = (v) => v.toFixed(1);
+      s.el.style.transform = `translate3d(${f(x)}px,${f(s.ly)}px,0) translate(-50%,-50%)`;
+      for (let q of [s.edge, s.ink]) q.setAttribute("x1", f(x)), q.setAttribute("y1", f(s.ly)), q.setAttribute("x2", f(s.x)), q.setAttribute("y2", f(s.y));
+      s.dot.setAttribute("cx", f(s.x));
+      s.dot.setAttribute("cy", f(s.y));
+    }
+  }
+  clearTimeout(pinTimer);
+  pinTimer = setTimeout(pinsSettle, 200);
+}
+// The dots on the left have their number on the left; a pin alone has it where there is more room.
+function pinsSides(list) {
+  let A = examState.area;
+  if (list.length === 1) list[0].side = list[0].x > (A.l + A.r) / 2 ? -1 : 1;
+  else [...list].sort((a, b) => a.x - b.x).forEach((s, i) => (s.side = i < list.length / 2 ? -1 : 1));
+}
+function pinsSettle() {
+  if (!examState.on || !examState.pins.length) return;
+  if (cameraTween || pointersDown) return void (pinTimer = setTimeout(pinsSettle, 200));
+  examState.solid ||= [...examState.show].flatMap((s) => s.meshes);
+  let shown = examState.pins.filter((s) => !s.el.hidden),
+    before = shown.map((s) => s.side).join();
+  for (let s of shown) {
+    let hit = pinRay(camera.position, s.p, examState.solid);
+    s.away = !hit || hit.object.userData.st !== s.st;
+    for (let q of [s.el, s.edge, s.ink, s.dot]) q.classList.toggle("away", s.away);
+  }
+  if (examState.area) pinsSides(shown);
+  if (shown.map((s) => s.side).join() !== before) {
+    pinsPlace(canvas.clientWidth, canvas.clientHeight);
+    clearTimeout(pinTimer);
+  }
+}
+// First thing met from a place toward a point, in what the clipping planes leave.
+function pinRay(from, to, meshes) {
+  Mm.set(from, to.clone().sub(from).normalize());
+  return Mm.intersectObjects(meshes, false).find((h) => renderer.clippingPlanes.every((q) => q.distanceToPoint(h.point) >= 0) && !(h.distance > 1e3));
+}
+// Moves a point of a thin structure to the middle of its width as seen from `eye`, so that the dot is on the artery and not between it and the
+// vein. Returns { p, room }: room, in metres, is how far around the dot there is nothing but the structure. keeps(point): inside the region.
+var PIN_STEPS = [0.0004, 0.0008, 0.0013, 0.0019, 0.0026, 0.0035, 0.0046, 0.006];
+function pinCentre(st, p, eye, solid, keeps = () => true) {
+  let d = p.clone().sub(eye).normalize(),
+    u = new Vector3(0, 1, 0).cross(d),
+    near = new Box3(),
+    ray = new Raycaster(eye, d).ray;
+  if (u.lengthSq() < 1e-6) u.set(1, 0, 0);
+  u.normalize();
+  let v = d.clone().cross(u),
+    // The bounds of a mesh are found once by three.js for its own rays.
+    meshes = solid.filter((m) => {
+      let s = m.userData.st;
+      if (!s.box) s.box = unionBoxes([s]);
+      return s === st || s.box.isEmpty() || ray.intersectsBox(near.copy(s.box).expandByScalar(0.02));
+    }),
+    on = (q) => {
+      Mm.set(eye, q.clone().sub(eye).normalize());
+      let h = Mm.intersectObjects(meshes, false).find((k) => keeps(k.point));
+      return h && h.object.userData.st === st ? h.point : null;
+    },
+    at = on(p);
+  if (!at) return { p, room: 0 };
+  let room = 0;
+  for (let turn = 0; turn < 3; turn++) {
+    let best = null;
+    for (let k = 0; k < 4; k++) {
+      let a = (k / 4) * Math.PI,
+        w = u.clone().multiplyScalar(Math.cos(a)).addScaledVector(v, Math.sin(a)),
+        reach = (sign) => {
+          let far = 0;
+          for (let x of PIN_STEPS) {
+            if (!on(at.clone().addScaledVector(w, sign * x))) break;
+            far = x;
+          }
+          return far;
+        },
+        r = reach(1),
+        l = reach(-1);
+      if (!best || r + l < best.r + best.l) best = { w, r, l };
+    }
+    room = Math.min(best.r, best.l);
+    let shift = (best.r - best.l) / 2,
+      next = Math.abs(shift) > 2e-4 && on(at.clone().addScaledVector(best.w, shift));
+    if (!next) break;
+    at = next;
+  }
+  return { p: at.clone(), room };
+}
 // Written answers are corrected by reponses.js. Another structure close to this one that the same words would name as well makes an answer
 // incomplete; place: the region of the exam, which an answer may add.
 var ANSWER_KINDS = { skeletal: "os", muscular: "muscle", arteries: "artere", veins: "veine", nervous: "nerf" },
@@ -5933,6 +6092,9 @@ async function startExam() {
   if (ask !== quizAsk || otherMode()) return void toast("");
   studyEnter();
   await new Promise((p) => setTimeout(p, 40));
+  // The exam has no navigation: the view takes its final size first, since the place of the camera, hence what is seen from it, depends on it.
+  document.body.dataset.mode = "exam";
+  onResize();
   scene.updateMatrixWorld(true);
   let s = i.box,
     r = new Box3(new Vector3(s[0], s[2], s[4]), new Vector3(s[1], s[3], s[5])),
@@ -5986,17 +6148,23 @@ async function startExam() {
     if (d.has(p.n) || g.length >= XS) continue;
     let v = y.vis.reduce((T, w) => T.add(w), new Vector3()).divideScalar(y.vis.length),
       free = y.vis.sort((T, w) => T.distanceToSquared(v) - w.distanceToSquared(v)).filter((w) => seen(p, w)),
-      x = free.find(apart) || free[0];
+      lone = free.filter(apart),
+      // Among the places nearest the middle, the one with the most room around it.
+      x = (lone.length ? lone : free)
+        .slice(0, 5)
+        .map((w) => pinCentre(p, w, eye, solid, (k) => r.containsPoint(k)))
+        .reduce((best, w) => (!best || w.room > best.room + 3e-4 ? w : best), null)?.p;
     if (!x) continue;
     d.add(p.n);
     g.push({
       st: p,
-      p: x.clone().addScaledVector(eye.clone().sub(x).normalize(), 0.002),
+      p: x,
       ans: "",
       ok: null,
     });
   }
   if ((toast(""), g.length < 3)) {
+    document.body.dataset.mode = "explore";
     toast("Trop peu de structures visibles dans cette r\xE9gion avec ces r\xE9glages. Essayez un autre plan.", 5e3);
     return;
   }
@@ -6005,8 +6173,8 @@ async function startExam() {
   Object.assign(examState, {
     on: true,
     done: false,
+    near: false,
     show: a,
-    pins: g,
     cur: 0,
     place: i.fr,
     title: `${i.fr} \xB7 vue ${t.fr} \xB7 plan ${e ? "profond" : "superficiel"}`,
@@ -6022,17 +6190,8 @@ async function startExam() {
     new Plane(new Vector3(0, 0, -1), s[5]),
   ];
   markAllChunksDirty();
-  let _ = $("#pins");
-  _.textContent = "";
-  g.forEach((p, y) => {
-    // A triangle on its tip: the tip touches the structure, the wide side carries the number.
-    p.el = createEl("button", "pin");
-    p.el.innerHTML = '<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M3.5 1.5h27a2 2 0 0 1 1.8 2.9L17 39 1.7 4.4a2 2 0 0 1 1.8-2.9z"/></svg>';
-    p.el.append(createEl("span", "", String(y + 1)));
-    p.el.setAttribute("aria-label", `\xC9pingle ${y + 1}`);
-    p.el.onclick = () => showPin(y);
-    _.append(p.el);
-  });
+  pinsClear();
+  g.forEach((p, y) => pinAdd(p, y + 1, () => (y === examState.cur && !examState.done ? pinNear() : showPin(y))));
   $("#bar").hidden = true;
   $("#tools").hidden = true;
   $("#hiddenChip").hidden = true;
@@ -6045,14 +6204,28 @@ async function startExam() {
   let m = r.getBoundingSphere(new Sphere());
   if (i.ns && g.length < XS)
     toast(`${plural(g.length, "structure")} à nommer : ce sont les seules bien visibles dans ce plan, sur ${i.ns.size} au programme de la région.`, 5e3);
-  examState.frame = () => flyTo(m.center, m.radius * 0.8, o.clone().negate());
+  examState.frame = () => (pinNear(false), flyTo(m.center, m.radius * 0.8, o.clone().negate()));
   examState.frame();
   showPin(0, true);
+}
+// « Voir de près »: the camera goes to the current pin, from where it is ; again, back to the region. on: undefined to change.
+function pinNear(on) {
+  let was = examState.near;
+  examState.near = on ?? !was;
+  $("#exNear").textContent = examState.near ? (examState.timed ? "Reculer" : "Voir la r\xE9gion") : "Voir de pr\xE8s";
+  if (on === false) return;
+  if (examState.near) flyTo(examState.pins[examState.cur] ? examState.pins[examState.cur].p : examState.pins[0].p, 0.035);
+  else examState.frame();
+}
+// The current pin: its number, its line and its dot, drawn over the others.
+function pinCurrent(e) {
+  for (let s of examState.pins) for (let q of [s.el, s.edge, s.ink, s.dot]) q.classList.toggle("cur", s === e);
+  e.edge.parentNode.append(e.edge, e.ink, e.dot);
 }
 function showPin(i, t) {
   examState.cur = (i + examState.pins.length) % examState.pins.length;
   let e = examState.pins[examState.cur];
-  if ((examState.pins.forEach((s, r) => s.el.classList.toggle("cur", r === examState.cur)), examState.done)) {
+  if ((pinCurrent(e), examState.done)) {
     setHighlight(e.st);
     for (let s of $("#examRes").querySelectorAll(".row")) s.classList.toggle("cur", +s.dataset.i === examState.cur);
     if (!t) flyTo(e.p, 0.09);
@@ -6062,6 +6235,7 @@ function showPin(i, t) {
   $("#examCount").textContent = `\xC9pingle ${examState.cur + 1} sur ${examState.pins.length} \xB7 ${n} r\xE9ponse${n > 1 ? "s" : ""}`;
   $("#exAns").value = e.ans;
   $("#exHint").hidden = !/^\(?(Branche|Rameau|Division)/.test(displayName(e.st.n));
+  if (examState.near) pinNear(true);
   requestRender();
 }
 function updateExamScore() {
@@ -6159,9 +6333,8 @@ function quitExam(i) {
   if (examState.timed) timedClear();
   examState.on = false;
   examState.cards = null;
-  examState.pins = [];
+  pinsClear();
   renderer.clippingPlanes = [];
-  $("#pins").textContent = "";
   $("#exam").hidden = true;
   $("#bar").hidden = false;
   $("#tools").hidden = false;
@@ -6212,6 +6385,7 @@ function wireExamMenu() {
     n.preventDefault();
     $("#exAns2").focus();
   });
+  $("#exNear").onclick = () => pinNear();
   $("#exPrev").onclick = () => showPin(examState.cur - 1);
   $("#exNext").onclick = () => (examState.timed ? stationNext() : showPin(examState.cur + 1));
   $("#exEnd").onclick = () => (examState.timed ? finishTimed() : finishExam());
@@ -6306,18 +6480,20 @@ function stationPlace(s) {
     else examState.show.add(t);
     markChunkDirty(t);
   }
-  $("#pins").textContent = "";
-  examState.pins = [];
+  pinsClear();
+  examState.near = false;
   examState.frame = () => frameWholeBody();
+  $("#exNear").hidden = !s.st;
   if (!s.st) return examState.frame();
-  let el = createEl("div", "pin cur");
-  el.innerHTML = '<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M3.5 1.5h27a2 2 0 0 1 1.8 2.9L17 39 1.7 4.4a2 2 0 0 1 1.8-2.9z"/></svg>';
-  el.append(createEl("span", "", String(examState.cur + 1)));
-  $("#pins").append(el);
-  let p = new Vector3(...s.p);
-  examState.pins = [{ st: s.st, p, el, ans: "" }];
+  let p = new Vector3(...s.p),
+    dir = new Vector3(...s.d),
+    eye = p.clone().addScaledVector(dir.clone().normalize(), 0.35);
+  // A landmark of a bone has one place; anything else is pinned in the middle of its width.
+  if (!s.repere) p = pinCentre(s.st, p, eye, [...examState.show].flatMap((q) => q.meshes)).p;
+  pinAdd({ st: s.st, p, ans: "" }, examState.cur + 1, () => examState.done || pinNear());
+  pinCurrent(examState.pins[0]);
   updateViewOffset();
-  examState.frame = () => flyTo(p, 0.11, new Vector3(...s.d));
+  examState.frame = () => (pinNear(false), flyTo(p, 0.11, dir.clone()));
   examState.frame();
 }
 function stationShow(i) {
@@ -6441,7 +6617,7 @@ function timedClear() {
   examState.timed = false;
   examState.list = examState.all = examState.byId = null;
   for (let q of ["#examClock", "#exAns2", "#exQ"]) $(q).hidden = true;
-  for (let q of ["#exAns", "#exPrev", "#exEnd"]) $(q).hidden = false;
+  for (let q of ["#exAns", "#exPrev", "#exEnd", "#exNear"]) $(q).hidden = false;
   $("#exNext").textContent = "Suivante";
 }
 
