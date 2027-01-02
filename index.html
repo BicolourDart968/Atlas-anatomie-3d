@@ -359,13 +359,35 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 .opt b { display: block; font-weight: 600; }
 .opt small { display: block; color: var(--text-2); font-size: 13px; line-height: 1.35; }
 /* La révision du jour passe avant tout le reste quand il y en a une ; sinon elle s'efface. */
-#qReview, #qMastery, #qExam, #coReview, #coFree, #btnHelp { width: calc(100% - 32px); margin: 0 16px; border-radius: var(--r2); background: var(--raised); }
+#qReview, #qExam, #coReview, #btnHelp { width: calc(100% - 32px); margin: 0 16px; border-radius: var(--r2); background: var(--raised); }
 :is(#qReview, #coReview):not(:disabled) { background: var(--solid); color: var(--on-solid); }
 :is(#qReview, #coReview):not(:disabled) :is(small, .ic) { color: #4c565f; }
 :is(#qReview, #coReview):disabled { background: none; border: 1px solid var(--line); }
 :is(#qReview, #coReview):disabled b { color: var(--text-2); }
-#qMastery, #qExam { margin: 8px 16px 0; }
-#coFree { margin-bottom: 16px; }
+/* Les deux années : deux onglets larges, et une seule liste de matières à la fois. */
+#ueTabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 18px; padding: 0 16px; border-bottom: 1px solid var(--line-2); }
+#ueTabs button { min-height: 48px; padding: 0; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; color: var(--text-2);
+  font: 600 17px/1.2 var(--body); }
+#ueTabs button[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--solid); }
+#ueHead { display: grid; gap: 2px; padding: 14px 16px 12px; }
+#ueHead b { font: 600 15.5px/1.3 var(--body); }
+#ueHead small { color: var(--text-2); font-size: 13px; }
+/* Une matière : une carte, son pourcentage en grand. */
+.ccards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 16px; }
+.ccards .prow { align-content: start; gap: 8px; padding: 12px; border: 0; border-radius: var(--r2); background: var(--raised); }
+.ccards .prow:active, #exerciseList .opt:active { background: var(--hover); }
+.ccards .phd { display: grid; gap: 4px; }
+.ccards .phd b { line-height: 1.2; }
+.ccards .phd > span { color: var(--text); font: 600 22px/1.1 var(--body); }
+#exerciseList .opt { width: calc(100% - 32px); margin: 8px 16px 0; border-radius: var(--r2); background: var(--raised); }
+#homeMore { margin-bottom: 16px; }
+/* Ma progression : chaque année sous son titre, en clair. */
+.uehead { display: flex; align-items: baseline; gap: 10px; }
+.pop h3.uehead { margin: 24px 16px 10px; color: var(--text); font-size: 15.5px; }
+.uehead i { flex: none; padding: 3px 9px; border-radius: var(--r1); background: var(--solid); color: var(--on-solid); font: 600 13px/1.2 var(--body); }
+/* Légende des niveaux : une pastille, un nombre, un mot. */
+.lvkey { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--text-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.lvkey > span { display: inline-flex; align-items: center; gap: 6px; }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 16px; }
 .tiles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tile { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; padding: 12px; border-radius: var(--r2);
@@ -623,22 +645,21 @@ body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { displa
 #prBtns { margin: 0 16px 10px; }
 .prow { display: grid; gap: 6px; width: 100%; min-height: 60px; text-align: left; background: none; border: 0;
   border-top: 1px solid var(--line); padding: 10px 16px; }
-.prow:active { background: var(--raised); }
+.prow:active, .prow[aria-pressed="true"] { background: var(--raised); }
 .prow b { font-weight: 600; }
 .prow small { color: var(--text-2); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .phd { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
 .phd > span { flex: none; color: var(--text-2); }
 /* Réviser, par cours : la liste des matières, une matière, le rapport ; et les chiffres de « Ma progression ». */
-.code { float: right; font-weight: 400; }
 #coOnly { grid-column: 1 / -1; }
 #coOnly button, #rpBody .seg2 button { flex: 1; padding: 0 8px; }
-#coStat { display: grid; gap: 6px; margin: 0 16px 14px; }
+#coStat { display: grid; gap: 8px; margin: 0 16px 16px; }
+#coStat b { font: 600 22px/1.1 var(--body); }
 #coStat:empty { display: none; }
 #coStat small, #progStats small { color: var(--text-2); font-size: 13px; line-height: 1.35; }
-#coUe:has(+ #coPick:not([hidden])) { margin-bottom: 10px; }
-#coClock { margin-top: 16px; }
+#coClock { margin: 16px 0; }
 #rpBody { padding-bottom: 12px; }
-#rpBody :is(.pbar, .seg2, .endBtns) { margin: 0 16px 12px; }
+#rpBody :is(.pbar, .lvkey, .seg2, .endBtns) { margin: 0 16px 12px; }
 #rpBody .big { color: var(--text); font: 600 28px/1.2 var(--body); margin-bottom: 4px; }
 #rpBody summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border-top: 1px solid var(--line); cursor: pointer; }
 .rplist { list-style: none; margin: 0 0 8px; padding: 0; }
@@ -1082,11 +1103,19 @@ body.topo3d #topo { top: 36%; }
   <section data-pane="quiz">
     <div class="phead"><h2>Réviser</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
     <button class="opt" id="qReview" disabled><svg class="ic"><use href="#i-review"/></svg><span><b>À revoir aujourd'hui</b><small>Les structures dont la révision est due.</small></span></button>
-    <button class="opt" id="qMastery" data-pop="progress" aria-expanded="false" aria-controls="progress"><svg class="ic"><use href="#i-bars"/></svg><span><b>Ma progression</b><small>Jours de travail, réussite et maîtrise par matière.</small></span></button>
-    <button class="opt" id="qExam"><svg class="ic"><use href="#i-exam"/></svg><span><b>Examen de TP</b><small>Des épingles à nommer, région par région.</small></span></button>
-    <div id="courseList"></div>
-    <h3>Sans cours</h3>
-    <button class="opt" id="coFree" data-cours="libre"><svg class="ic"><use href="#i-layers"/></svg><span><b>Quiz libre</b><small>Sur les couches affichées à l'écran.</small></span></button>
+    <div id="ueTabs" role="group" aria-label="Année d'étude"></div>
+    <div id="ueHead"></div>
+    <div id="courseList" class="ccards"></div>
+    <div id="ueMore">
+      <h3>S'entraîner</h3>
+      <button class="opt" id="qExam"><svg class="ic"><use href="#i-exam"/></svg><span><b>Examen de TP</b><small>Des épingles à nommer, région par région.</small></span></button>
+      <div id="exerciseList"></div>
+    </div>
+    <h3>Toutes années</h3>
+    <div class="tiles two" id="homeMore">
+      <button class="opt tile" id="qMastery" data-pop="progress" aria-expanded="false" aria-controls="progress"><svg class="ic"><use href="#i-bars"/></svg><b>Ma progression</b><small>Jours de travail, réussite et maîtrise par matière.</small></button>
+      <button class="opt tile" id="coFree" data-cours="libre"><svg class="ic"><use href="#i-layers"/></svg><b>Quiz libre</b><small>Sur les couches affichées à l'écran.</small></button>
+    </div>
     <div id="shownSet">
       <h3>Contenus affichés</h3>
       <div class="setting" data-c="coupes"><span id="shCoupes">Coupes à dessiner</span><div class="seg2" role="group" aria-labelledby="shCoupes"><button data-v="1">Afficher</button><button data-v="0">Cacher</button></div></div>
@@ -1097,11 +1126,11 @@ body.topo3d #topo { top: 36%; }
   <section data-pane="cours">
     <div class="phead"><button class="iconb" id="coBack" aria-label="Retour aux matières" title="Retour"><svg class="ic"><use href="#i-back"/></svg></button><h2 id="coTitle"></h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>
     <p id="coUe"></p>
+    <div id="coStat"></div>
     <div id="coPick">
-      <div class="form"><label for="qTheme">Réviser</label><select id="qTheme"></select></div>
+      <div class="form"><label for="qTheme">Partie</label><select id="qTheme"></select></div>
       <div class="form"><div class="seg2" id="coOnly" role="group" aria-label="Structures interrogées"><button data-o="0" aria-pressed="true">Toutes</button><button data-o="1" aria-pressed="false">Non maîtrisées</button></div></div>
     </div>
-    <div id="coStat"></div>
     <button class="opt" id="coReview"><svg class="ic"><use href="#i-review"/></svg><span><b>Séance guidée</b><small></small></span></button>
     <h3>S'exercer</h3>
     <div class="tiles two" id="coTiles">
@@ -1114,15 +1143,20 @@ body.topo3d #topo { top: 36%; }
       <button class="opt tile" data-ex="exam" id="btnExam"><svg class="ic"><use href="#i-exam"/></svg><b>Examen de TP</b><small>Épingles à nommer, corrigées</small></button>
       <button class="opt tile" data-ex="coupes" id="qTopo"><svg class="ic"><use href="#i-pen"/></svg><b>Coupes à dessiner</b><small>Nommer, compléter, dessiner</small></button>
       <button class="opt tile" data-ex="cas" id="qCases"><svg class="ic"><use href="#i-case"/></svg><b>Cas cliniques</b><small>Un patient, une lésion</small></button>
+    </div>
+    <div id="coSum">
+      <h3>Faire le point</h3>
+      <div class="tiles two">
       <button class="opt tile" data-ex="3d" id="coReport"><svg class="ic"><use href="#i-bars"/></svg><b>Rapport</b><small>Structures maîtrisées ou non</small></button>
       <button class="opt tile" data-ex="3d" id="co3d"><svg class="ic"><use href="#i-cube"/></svg><b>Maîtrise en 3D</b><small>Le modèle coloré par niveau</small></button>
+      </div>
     </div>
+    <div id="coParts"></div>
     <div id="coClock"><div class="setting" id="qClock">
       <h3 id="hClock">Chrono de « Nommer »</h3>
       <div class="seg2" role="group" aria-labelledby="hClock"><button data-s="0">Sans</button><button data-s="20">20 s</button><button data-s="10">10 s</button><button data-s="5">5 s</button></div>
       <small>Temps par question, aussi dans « À revoir ». Temps écoulé : réponse fausse.</small>
     </div></div>
-    <div id="coParts"></div>
   </section>
   <section data-pane="rapport">
     <div class="phead"><button class="iconb" id="rpBack" aria-label="Retour à la matière" title="Retour"><svg class="ic"><use href="#i-back"/></svg></button><h2 id="rpTitle">Rapport</h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>

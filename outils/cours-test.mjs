@@ -49,13 +49,20 @@ async function run([name, viewport]) {
   await ready();
   await page.click("#btnQuiz");
   await shot("accueil");
-  check((await page.locator("#courseList .prow").count()) === cours.matieres.length, `${name} : matières manquantes`);
+  // Une année à la fois : sa matière s'ouvre après son onglet.
+  const go = async (id) => { await page.click(`#ueTabs [data-ue="${cours.matieres.find((m) => m.id === id).ue}"]`); await page.click(`#quizMenu [data-cours="${id}"]`); };
+  for (const k of [0, 1]) {
+    await page.click(`#ueTabs [data-ue="${k}"]`);
+    check((await page.locator("#courseList .prow, #exerciseList .opt").count()) === cours.matieres.filter((m) => m.ue === k).length, `${name} : matières manquantes en ${cours.ues[k].an}`);
+  }
+  await shot("accueil-bac2");
   check(/2 jours d'affilée · 30 réponses/.test(await text("#qMastery small")), `${name} : résumé « ${await text("#qMastery small")} »`);
 
   for (const m of cours.matieres) {
-    await page.click(`#courseList [data-cours="${m.id}"]`);
+    if (!m.ch.length) continue; // une ligne qui lance son exercice, voir plus bas
+    await go(m.id);
     check((await text("#coTitle")) === m.t, `${name} : ${m.t} ne s'ouvre pas`);
-    const tiles = await page.locator("#coTiles .tile:visible").count();
+    const tiles = await page.locator("#coTiles .tile:visible, #coSum .tile:visible").count();
     check(tiles === m.ex.filter((x) => x !== "stations").length + (m.ch.length ? 4 : 0), `${name} : ${m.t}, ${tiles} exercices`);
     const wide = await page.evaluate(() => { const q = document.querySelector("#quizMenu"); return q.scrollWidth - q.clientWidth; });
     check(wide <= 0, `${name} : ${m.t} déborde de ${wide} px`);
@@ -65,7 +72,7 @@ async function run([name, viewport]) {
   }
 
   // Par région, puis limité aux non maîtrisées : seules les quatre qui restent sont demandées.
-  await page.click('#courseList [data-cours="os"]');
+  await go("os");
   await page.selectOption("#qTheme", { label: "Membre supérieur" });
   await page.click('#coOnly [data-o="1"]');
   await shot("matiere-os");
@@ -98,7 +105,7 @@ async function run([name, viewport]) {
 
   // Un quiz de vaisseaux par région ne montre que cette région.
   await page.click("#btnQuiz");
-  await page.click('#courseList [data-cours="vai"]');
+  await go("vai");
   await page.selectOption("#qTheme", "r:s");
   await page.click('#coOnly [data-o="0"]');
   await page.click('#coTiles [data-mode="find"]');
@@ -110,7 +117,7 @@ async function run([name, viewport]) {
 
   // Séance guidée, dans la matière seulement.
   await page.click("#btnQuiz");
-  await page.click('#courseList [data-cours="vis"]');
+  await go("vis");
   await page.click("#coReview");
   await page.waitForFunction(() => atlas.review.on && atlas.review.cur, null, { timeout: 90000 });
   check(await page.evaluate(() => atlas.review.queue.length === 4), `${name} : la séance guidée n'a pas 5 nouvelles structures`);
@@ -119,8 +126,8 @@ async function run([name, viewport]) {
   // Un QCM et un cas comptent dans leur matière.
   for (const [id, tile, pick, key] of [["neu", "#qQcm", "Toutes les questions", "qcm:"], ["cas", "#qCases", "Tous les thèmes", "cas:"]]) {
     await page.click("#btnQuiz");
-    await page.click(`#courseList [data-cours="${id}"]`);
-    await page.click(tile);
+    await go(id);
+    if (id === "neu") await page.click(tile);
     await page.click(`#quizChoices button:has-text("${pick}")`);
     await page.waitForFunction(() => !atlas.quiz.lock, null, { timeout: 90000 });
     await page.waitForTimeout(800); // un second appui au même endroit en moins de 0,7 s est ignoré par l'atlas
@@ -129,28 +136,30 @@ async function run([name, viewport]) {
     const log = await page.evaluate(() => JSON.parse(localStorage.getItem("atlas-suivi")));
     check(Object.keys(log.x).filter((k) => k.startsWith(key)).length === 1 && log.j[day]?.[id]?.[0] === (id === "neu" ? 5 : 1), `${name} : ${key} non compté, ${JSON.stringify(log.j[day])}`);
     await page.click("#modeQuit");
-    await page.click("#btnQuiz");
-    await page.click(`#courseList [data-cours="${id}"]`);
-    check(/^1 fait sur \d+/.test(await text(tile + " small")), `${name} : « ${await text(tile + " small")} »`);
+    // Quitter les cas ramène à la première page du menu, quitter un QCM à sa matière.
+    if (id === "neu") await page.click("#btnQuiz");
+    const line = id === "neu" ? tile + " small" : '#exerciseList [data-cours="cas"] small';
+    id === "neu" ? await go(id) : await page.click('#ueTabs [data-ue="1"]');
+    check(/1 fait( sur \d+|$)/.test(await text(line)), `${name} : « ${await text(line)} »`);
     await page.keyboard.press("Escape");
   }
 
   // Contenus affichés : coupes puis annales cachées, gardées après rechargement, rendues. Un QCM d'annales de plus est simulé.
   const box = (k) => page.locator(`#shownSet [data-c="${k}"]`), setTo = (k, v) => box(k).locator(`[data-v="${v}"]`).click();
   const reopen = async () => { await page.reload(); await ready(); await page.click("#btnQuiz"); };
-  const tile = async (id, sel) => { await page.click(`#courseList [data-cours="${id}"]`); const seen = await page.isVisible(sel); await page.click("#coBack"); return seen; };
   await page.click("#btnQuiz");
+  await page.click('#ueTabs [data-ue="1"]');
   const hasCoupes = cours.matieres.some((m) => m.ex.includes("coupes")), hasAnnales = cours.matieres.some((m) => m.annales || m.ex.includes("stations"));
   check((await box("coupes").isVisible()) === hasCoupes && (await box("annales").isVisible()) === hasAnnales, `${name} : réglage des contenus absents`);
   if (hasCoupes) {
-    const row = '#courseList [data-cours="topo"]';
+    const row = '#exerciseList [data-cours="topo"]';
     await box("coupes").scrollIntoViewIfNeeded(), await shot("contenus");
     await setTo("coupes", 0);
-    check(!/coupe/i.test(await text(row)) && !/undefined/.test(await text(row)) && !(await tile("topo", "#qTopo")), `${name} : coupes pas cachées, « ${await text(row)} »`);
+    check((await page.locator(row).count()) === 0 && (await page.isVisible('#exerciseList [data-cours="cas"]')), `${name} : coupes pas cachées, ou cas cachés avec elles`);
     await reopen();
-    check(!/coupe/i.test(await text(row)), `${name} : coupes cachées oubliées au rechargement`);
+    check((await page.locator(row).count()) === 0, `${name} : coupes cachées oubliées au rechargement`);
     await setTo("coupes", 1);
-    check(/coupe/i.test(await text(row)) && (await tile("topo", "#qTopo")), `${name} : coupes pas rendues`);
+    check(await page.isVisible(row), `${name} : coupes pas rendues`);
   }
   const fake = { ...cours, matieres: cours.matieres.map((m) => (m.id === "neu" ? { ...m, annales: (m.annales || 0) + 1, nb: { ...m.nb, qcm: m.nb.qcm + 1 } } : m.id === "tp" ? { ...m, ex: [...new Set([...m.ex, "stations"])] } : m)) };
   const qcms = JSON.parse(fs.readFileSync(path.join(ROOT, "data/qcm.json"))), total = qcms.questions.length, past = qcms.questions.filter((q) => /annales|tutorat/i.test(q.ref)).length;
@@ -165,7 +174,7 @@ async function run([name, viewport]) {
     if (v) await page.click("#exMode [data-m='1']");
     await page.click("#examBack");
     await page.click("#coBack").catch(() => {});
-    await page.click('#courseList [data-cours="neu"]');
+    await go("neu");
     await page.click("#qQcm");
     const all = await page.textContent('#quizChoices button:has-text("Toutes les questions")');
     check(all.endsWith(`· ${v ? total + 1 : total - past}`), `${name} : « ${all} », annales ${v ? "affichées" : "cachées"}`);

@@ -38,7 +38,7 @@ async function retour() {
   await page.goto(HOME + "#fluide");
   await ready(page);
   await page.click("#btnQuiz");
-  await page.click('[data-cours="tp"]');
+  await page.click('#ueTabs [data-ue="1"]'), await page.click('[data-cours="tp"]');
   await page.click("#btnExam");
   await back(page);
   check((await page.$eval("#quizMenu", (e) => e.dataset.tab)) === "cours" && !(await hidden(page, "#quizMenu")), "Retour depuis les réglages de l'examen : la page de la matière était attendue");
@@ -57,7 +57,7 @@ async function retour() {
 
   // Examen : confirmation, réponse gardée si l'on reste, révision.
   await page.click("#btnQuiz");
-  await page.click('[data-cours="tp"]');
+  await page.click('#ueTabs [data-ue="1"]'), await page.click('[data-cours="tp"]');
   await page.click("#btnExam");
   await page.selectOption("#exRegion", "cuisse");
   await page.click("#exStart");

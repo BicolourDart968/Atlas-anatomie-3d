@@ -39,7 +39,7 @@ async function run([name, viewport]) {
   await page.goto(`http://127.0.0.1:${server.address().port}/#fluide`);
   await page.waitForFunction(() => window.atlas?.SYS?.some((l) => l.key === "skeletal" && l.state === "on"));
   await page.click("#btnQuiz");
-  await page.click('[data-cours="tp"]'); await page.click("#btnExam");
+  await page.click('#ueTabs [data-ue="1"]'), await page.click('[data-cours="tp"]'); await page.click("#btnExam");
   check(await page.isVisible("#exRegion") && !(await page.isVisible("#exZone")), `${name} : l'entraînement doit être le réglage de départ`);
   await page.click('#exMode [data-m="1"]');
   check(await page.isVisible("#exZone") && !(await page.isVisible("#exRegion")), `${name} : réglages du mode Examen`);
@@ -101,7 +101,7 @@ async function run([name, viewport]) {
   check(marks.length === 1 && marks[0][3] === sum && marks[0][4] === 10, `${name} : note gardée ${JSON.stringify(marks)}, attendu une seule, ${sum}`);
   await page.click('#examRes button:text-is("Quitter")');
   await page.click("#btnQuiz");
-  await page.click('[data-cours="tp"]'); await page.click("#btnExam");
+  await page.click('#ueTabs [data-ue="1"]'), await page.click('[data-cours="tp"]'); await page.click("#btnExam");
   await page.click('#exMode [data-m="0"]');
   await page.click("#exStart");
   await page.waitForFunction(() => document.querySelectorAll("#pins .pin").length > 2);

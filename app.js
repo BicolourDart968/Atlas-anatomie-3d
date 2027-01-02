@@ -9133,7 +9133,8 @@ function reviewSummary() {
 }
 
 // ---- Courses (« Réviser »). The chapters are filed under the subjects of the two anatomy courses of UCLouvain (data/cours.json: ues, matieres,
-// regions; outils/matieres.mjs). The first page of #quizMenu lists the subjects with their mastery, the second one is a subject: which part
+// regions; outils/matieres.mjs). The first page of #quizMenu has a tab per year (#ueTabs, year.now) and shows its subjects with their mastery,
+// then the exercises that stand alone (sections to draw, clinical cases), started at once (subjectGo). The second one is a subject: which part
 // of it (#qTheme: everything mixed, a region, a chapter), on which structures (#coOnly: all, or not known yet), then its exercises; the third
 // one is the report, known and not known yet. ui.js shows the page named by data-tab. A structure has one level whatever the course: what is
 // known in Ostéologie is known in Dissections too. subject.now: the subject open in the menu, SUBJECT_FREE for the layers on screen.
@@ -9244,39 +9245,108 @@ function levelRow(title, c, note, onclick) {
   let b = createEl("button", "prow"),
     head = createEl("span", "phd");
   head.append(createEl("b", "", title), createEl("span", "", knownShare(c)));
-  b.append(head, levelBar(c), createEl("small", "", note));
+  b.append(head, levelBar(c), typeof note === "string" ? createEl("small", "", note) : note);
   b.onclick = onclick;
   return b;
 }
-// The subjects under the name of their course; note(m, count) writes the small line.
+// The four levels with their colour; words: false leaves the numbers alone, for the rows of a list.
+function levelKey(c, words = true) {
+  let box = createEl("span", "lvkey");
+  box.title = masteryWords(c);
+  for (let [k, one, many] of [
+    [3, "maîtrisé", "maîtrisés"],
+    [2, "en cours", "en cours"],
+    [1, "fragile", "fragiles"],
+    [0, "jamais vu", "jamais vus"],
+  ]) {
+    let s = createEl("span");
+    s.append(createEl("span", "sw lv" + k), words ? `${c[k]} ${c[k] > 1 ? many : one}` : `${c[k]}`);
+    box.append(s);
+  }
+  return box;
+}
+// « Ma progression »: the subjects under the name of their year; note(m, count) writes the small line.
 function subjectRows(box, note) {
   box.textContent = "";
   course?.ues.forEach((u, k) => {
-    let h = createEl("h3", "", `${u.an} \xB7 ${u.t}`);
-    h.append(createEl("span", "code", u.code));
+    let h = createEl("h3", "uehead");
+    h.append(createEl("i", "", u.an), u.t);
     box.append(h);
-    for (let m of subjectList()) {
-      if (m.ue !== k) continue;
-      let c = subjectCount(m),
-        b = levelRow(m.t, c, note(m, c), () => subjectOpen(m));
-      b.dataset.cours = m.id;
-      box.append(b);
-    }
+    for (let m of subjectList()) if (m.ue === k) box.append(subjectRow(m, note));
   });
+}
+function subjectRow(m, note) {
+  let c = subjectCount(m),
+    b = levelRow(m.t, c, note(m, c), () => subjectGo(m));
+  b.dataset.cours = m.id;
+  return b;
+}
+// The year shown on the first page: the one chosen last (key atlas-annee).
+var YEAR_KEY = "atlas-annee",
+  year = { now: 0 };
+function yearSet(k) {
+  year.now = k;
+  try {
+    localStorage.setItem(YEAR_KEY, k);
+  } catch {}
+  subjectHome();
+}
+// An exercise of a subject that has nothing else (sections to draw, clinical cases): a line of its own, which starts it.
+var EXERCISE_IC = { coupes: "#i-pen", cas: "#i-case" };
+function exerciseRow(m) {
+  let c = subjectCount(m),
+    done = sumOf(c) - c[0],
+    b = createEl("button", "opt"),
+    s = createEl("span");
+  b.innerHTML = `<svg class="ic"><use href="${EXERCISE_IC[m.ex[0]]}"/></svg>`;
+  s.append(
+    createEl("b", "", m.t),
+    createEl("small", "", (m.nb.coupes ? plural(m.nb.coupes, "coupe") : `${m.nb.cas} cas`) + (done ? ` \xB7 ${plural(done, m.nb.coupes ? "travaillée" : "fait")}` : "")),
+  );
+  b.append(s);
+  b.dataset.cours = m.id;
+  b.onclick = () => subjectGo(m);
+  return b;
+}
+// Opens the page of a subject; one without chapters starts its exercise at once.
+function subjectGo(m) {
+  if (m.ch.length || m === SUBJECT_FREE) return subjectOpen(m);
+  $("#progress").hidden = true;
+  subject.now = subject.from = m;
+  document.querySelector(`#coTiles [data-ex="${m.ex[0]}"]`).click();
 }
 // First page of the menu, filled each time it is opened.
 function subjectHome() {
-  if (!atlasIndex) return;
-  let due = reviewDue();
-  subjectRows($("#courseList"), (m, c) => {
-    if (!m.ch.length) {
-      let done = sumOf(c) - c[0];
-      return m.nb.coupes ? `${plural(m.nb.coupes, "coupe")}, ${plural(done, "travaillée")}` : `${m.nb.cas} cas, ${plural(done, "fait")}`;
-    }
-    let set = subjectParts(m)[0].set,
-      d = due.filter((q) => set.has(q.n)).length;
-    return `${plural(sumOf(c), "structure")}${d ? ` \xB7 ${d} à revoir` : ""}`;
+  if (!atlasIndex || !course?.ues) return;
+  let due = reviewDue(),
+    tabs = $("#ueTabs"),
+    u = course.ues[year.now],
+    list = subjectList().filter((m) => m.ue === year.now),
+    cards = list.filter((m) => m.ch.length),
+    alone = list.filter((m) => !m.ch.length),
+    sum = [0, 0, 0, 0];
+  tabs.textContent = "";
+  course.ues.forEach((x, k) => {
+    let b = createEl("button", "", x.an);
+    b.dataset.ue = k;
+    b.setAttribute("aria-pressed", k === year.now);
+    b.onclick = () => yearSet(k);
+    tabs.append(b);
   });
+  $("#courseList").replaceChildren(
+    ...cards.map((m) =>
+      subjectRow(m, (m, c) => {
+        let set = subjectParts(m)[0].set,
+          d = due.filter((q) => set.has(q.n)).length;
+        c.forEach((v, k) => (sum[k] += v));
+        return d ? `${d} à revoir sur ${sumOf(c)}` : plural(sumOf(c), "structure");
+      }),
+    ),
+  );
+  $("#ueHead").replaceChildren(createEl("b", "", u.t), createEl("small", "", `${u.code} \xB7 ${knownShare(sum)} maîtrisé`));
+  $("#exerciseList").replaceChildren(...alone.map(exerciseRow));
+  $("#qExam").hidden = !cards.some((m) => m.ex.includes("exam"));
+  $("#ueMore").hidden = $("#qExam").hidden && !alone.length;
   let k = suivi.streak(studyLog, reviewToday()),
     week = suivi.sumDays(studyLog, reviewToday() - 6, reviewToday());
   $("#qMastery small").textContent = week.n
@@ -9308,7 +9378,8 @@ function subjectOpen(m, key) {
   $("#coUe").textContent = u ? `${u.an} \xB7 ${u.t} (${u.code})` : "Sur les couches affichées à l'écran, sans cours.";
   $("#coPick").hidden = !m.ch.length;
   $("#coClock").hidden = !m.ch.length && m !== SUBJECT_FREE;
-  for (let b of document.querySelectorAll("#coTiles .tile")) {
+  $("#coSum").hidden = !m.ch.length;
+  for (let b of document.querySelectorAll("#coTiles .tile, #coSum .tile")) {
     let ex = b.dataset.ex;
     b.hidden = ex === "base" ? !m.ch.length && m !== SUBJECT_FREE : ex === "3d" ? !m.ch.length : !m.ex.includes(ex);
   }
@@ -9336,7 +9407,7 @@ function subjectFill() {
     box.append(
       createEl("b", "", `${knownShare(c)} maîtrisé`),
       levelBar(c),
-      createEl("small", "", masteryWords(c)),
+      levelKey(c),
       createEl(
         "small",
         "",
@@ -9356,13 +9427,15 @@ function subjectFill() {
   if (!p) return;
   let group = "";
   for (let x of subjectParts(m)) {
+    if (!x.g) continue; // the whole subject is at the top of the page
     if (x.g !== group) list.append(createEl("h3", "", (group = x.g)));
-    let c = masteryCount(reviewOfTheme(x));
-    let b = levelRow(x.t, c, masteryWords(c), () => {
-      $("#qTheme").value = x.key;
-      subjectFill();
-      reportOpen();
-    });
+    let c = masteryCount(reviewOfTheme(x)),
+      b = levelRow(x.t, c, levelKey(c, false), () => {
+        $("#qTheme").value = p === x ? "" : x.key; // a second touch: the whole subject again
+        subjectFill();
+        $("#quizMenu").scrollTop = 0;
+      });
+    b.setAttribute("aria-pressed", p === x);
     list.append(b);
   }
 }
@@ -9431,7 +9504,7 @@ function reportOpen(session = null) {
     };
     see.onclick = () => enterMastery({ t: p.full, set: p.set });
     btns.append(go, see);
-    box.append(createEl("h3", "", p.full), levelBar(c), btns, seg, lists);
+    box.append(createEl("h3", "", p.full), levelBar(c), levelKey(c), btns, seg, lists);
     show(false);
   }
   menuPage("rapport");
@@ -9458,20 +9531,23 @@ function reportList(ns) {
 function wireSubjects() {
   wireShown();
   $("#coFree").onclick = () => subjectOpen(SUBJECT_FREE);
+  try {
+    year.now = localStorage.getItem(YEAR_KEY) === "1" ? 1 : 0;
+  } catch {}
   $("#qExam").onclick = () => {
     subjectOpen(subjectList().find((m) => m.ex.includes("exam")));
     menuPage("exam");
   };
   // An activity started from the page of a subject goes back to it when it is left.
   $("#quizMenu").addEventListener("click", (e) => {
-    if (e.target.closest("#coTiles .tile, #coReview, #exStart")) subject.from = subject.now;
+    if (e.target.closest("#coTiles .tile, #coSum .tile, #coReview, #exStart")) subject.from = subject.now;
     else if (e.target.closest("#coFree, #qReview")) subject.from = null;
   });
   $("#coBack").onclick = () => {
     subjectHome();
     menuPage("quiz");
   };
-  $("#rpBack").onclick = () => (subject.now ? subjectOpen(subject.now, $("#qTheme").value) : (subjectHome(), menuPage("quiz")));
+  $("#rpBack").onclick = () => (subject.now?.ch.length ? subjectOpen(subject.now, $("#qTheme").value) : (subjectHome(), menuPage("quiz")));
   $("#qTheme").onchange = subjectFill;
   for (let b of document.querySelectorAll("#coOnly button"))
     b.onclick = () => {
@@ -9496,7 +9572,7 @@ function wireSubjects() {
       from = subject.from;
     subject.last = subject.from = null;
     if (s && s.log.size && s.total >= 3) reportOpen(s);
-    else if (from && from !== SUBJECT_FREE && from === subject.now) subjectOpen(from, $("#qTheme").value);
+    else if (from && from !== SUBJECT_FREE && from === subject.now) from.ch.length ? subjectOpen(from, $("#qTheme").value) : (subjectHome(), menuPage("quiz"));
   });
 }
 // The subject of the last visit: « À revoir » takes its new structures there.

@@ -80,7 +80,7 @@ async function run([name, viewport, quality]) {
 
   // QCM : tout juste, tout faux, réponse montrée.
   await page.click("#btnQuiz");
-  await page.click('[data-cours="neu"]');
+  await page.click('#ueTabs [data-ue="1"]'), await page.click('[data-cours="neu"]');
   await page.click("#qQcm");
   await page.click('#quizChoices button:has-text("Toutes les questions")');
   await page.waitForSelector(".qcmp");
