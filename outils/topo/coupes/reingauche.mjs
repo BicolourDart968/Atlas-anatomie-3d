@@ -38,7 +38,7 @@ export default {
     ["n", "IH", "Nerf ilio-hypogastrique", "Iliohypogastric nerve", "vert", "L16 806,620 803,645", [1110, 635, 34], "Derrière le rein : d'où des douleurs après lombotomie."],
     ["n", "II", "Nerf ilio-inguinal", "", "vert", "L16 799,685 796,710; L16 795,755 795,783", [1110, 765, 34], "Contre le carré des lombes."],
     ["n", "CLC", "Nerf cutané latéral de la cuisse", "Lateral femoral cutaneous nerve", "ciel", "L14 775,863 775,890", [1110, 985, 34], "Il gagne la fosse iliaque."],
-    ["n", "GFe", "Nerf génito-fémoral", "Genitofemoral nerve", "vert", "L12 645,1048 657,1036", [970, 1120, 34], "Devant l'iliaque, sous le fascia transversalis."],
+    ["n", "GFe", "Nerf génito-fémoral", "Genitofemoral nerve", "vert", "L12 645,1048 657,1036", [970, 1120, 34], "Ce schéma le reporte devant l'iliaque ; en réalité il descend plus en dedans, sur la face antérieure du psoas."],
     ["m", "CL", "Muscle carré des lombes", "Quadratus lumborum muscle", "brun", "A 855,530! 872,540 868,620 850,750 830,880 800,980! 782,955! 805,850 825,700 838,580", [838, 700, 28], "De la crête iliaque à la douzième côte."],
     ["f", "FTL", "Fascia thoraco-lombaire", "", "bleu", "L13 865,505 830,570 820,700 800,850 773,950; L13 865,505 890,490 905,520 895,590 870,660 860,750 835,880 800,985; A 868,505 890,490 905,515 895,590 872,655! 878,600 878,550", [1110, 1050, 34], "Deux feuillets autour du carré des lombes ; épaissi en haut : ligament lombo-costal de Henlé."],
     ["m", "DPI", "Muscle dentelé postérieur inférieur", "Serratus posterior inferior muscle", "olive", "L11 935,365 930,450 922,532", [1085, 310, 34], "Il borde en haut le quadrilatère de Grynfelt."],

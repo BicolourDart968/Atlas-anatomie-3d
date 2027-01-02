@@ -385,6 +385,7 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 .setting[hidden] { display: none; }
 .setting > :is(h3, small, progress) { flex-basis: 100%; }
 .setting h3 { margin: 16px 0 0; }
+#shownSet .setting > span { flex: 1; }
 .setting small { color: var(--text-2); font-size: 12.5px; }
 #offline progress { height: 6px; accent-color: var(--solid); }
 .seg2 { display: flex; padding: 2px; gap: 2px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r2); }
@@ -1084,6 +1085,12 @@ body.topo3d #topo { top: 36%; }
     <div id="courseList"></div>
     <h3>Sans cours</h3>
     <button class="opt" id="coFree" data-cours="libre"><svg class="ic"><use href="#i-layers"/></svg><span><b>Quiz libre</b><small>Sur les couches affichées à l'écran.</small></span></button>
+    <div id="shownSet">
+      <h3>Contenus affichés</h3>
+      <div class="setting" data-c="coupes"><span id="shCoupes">Coupes à dessiner</span><div class="seg2" role="group" aria-labelledby="shCoupes"><button data-v="1">Afficher</button><button data-v="0">Cacher</button></div></div>
+      <div class="setting" data-c="annales"><span id="shAnnales">Questions d'annales</span><div class="seg2" role="group" aria-labelledby="shAnnales"><button data-v="1">Afficher</button><button data-v="0">Cacher</button></div></div>
+      <div class="setting"><small>Réglage gardé sur cet appareil. Vos scores ne sont pas effacés.</small></div>
+    </div>
   </section>
   <section data-pane="cours">
     <div class="phead"><button class="iconb" id="coBack" aria-label="Retour aux matières" title="Retour"><svg class="ic"><use href="#i-back"/></svg></button><h2 id="coTitle"></h2><button class="iconb" data-close aria-label="Fermer" title="Fermer"><svg class="ic"><use href="#i-close"/></svg></button></div>

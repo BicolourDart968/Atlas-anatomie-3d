@@ -1,5 +1,5 @@
 export default {
-  id: "occipital", num: 6, page: 85, zone: "Tête", titre: "Cerveau, lobe occipital", sous: "Coupe frontale CF4, atrium et corne occipitale", bords: ["Supérieur", "Latéral"], cote: 0,
+  id: "occipital", num: 6, page: 85, zone: "Tête", titre: "Cerveau, lobe occipital", sous: "Coupe frontale CF4, atrium et corne occipitale", bords: ["Supérieur", "Médial"], cote: 0,
   note: "La paroi latérale du ventricule a trois plans : tapetum, radiation optique, puis faisceaux longitudinaux.",
   items: [
     ["l", "Cx", "Cortex cérébral", "", "blanc", "L18 750,195 680,205 580,250 460,320 360,390 318,430 325,470 370,505; L18 320,465 290,475 240,550 180,680 145,820 135,930 150,950; L16 145,950 200,935 225,925; L18 140,960 135,1050 150,1150 190,1240 250,1305 320,1340 380,1330 410,1280; L14 410,1280 395,1240 388,1210; L18 410,1280 460,1220 540,1155 640,1110; L18 640,1110 710,1085 755,1010 765,920 750,840 715,740 690,640 680,520 700,400 725,300 750,195; @gris L26 400,400 500,330 620,270 700,240 690,350 670,440; @gris L22 350,420 385,525 360,505; @gris L30 310,520 240,620 200,730 170,880 220,900; @gris L26 165,1000 180,1120 230,1240 300,1300 360,1270 370,1180 420,1190; @gris L26 440,1200 540,1130 600,1060 600,980; @gris L20 670,1060 720,1010 735,900 710,790", null, "Le pôle est concave en bas : il repose sur la tente du cervelet."],
