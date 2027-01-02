@@ -10118,7 +10118,7 @@ function qcmSummary() {
   viewOffset = -1;
 }
 
-// ---- « Coupes à dessiner » (topo.js and data/topo.json, fetched when the mode is opened ; the sections are not in the repository, the menu
+// ---- « Coupes à dessiner » (topo.js and data/topo.json, fetched when the mode is opened ; the menu
 // offers the mode only when the file is there): the sections of the examination of topographic
 // anatomy, drawn in chalk. The mode has its own panel over the 3D view, which does not move meanwhile. Here: its way in and out, the link with
 // the Leitner boxes, « Voir en 3D », which isolates on the model, on the right side, what the section crosses, and the same model beside the
