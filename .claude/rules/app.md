@@ -7,8 +7,9 @@ paths:
 - Module formaté (Prettier, largeur 140), découpé en blocs `// ---- Section` : `grep -n '^// ----' app.js` donne le plan. Ne pas le lire en entier.
 - Importe three.js depuis `vendor/three.bundle.js` sous des alias lisibles (`C as Vector3`…) : r170 + OrbitControls, GLTFLoader, DRACOLoader, three-mesh-bvh, minifiés tels que sortis d'esbuild. Ne pas le modifier ni le remplacer.
 - `mouvement.js`, `examens.js` et `cas.js` importent app.js et réciproquement (imports circulaires) :
-  - rien qui touche à app.js au premier niveau de ces modules ; leur initialisation passe par une fonction appelée par app.js ;
-  - un `let` importé ne s'affecte pas : passer par une fonction du module qui le déclare ;
+  - ils sont évalués avant app.js : rien n'y lit un nom d'app.js au premier niveau, seulement dans une fonction ;
+  - un `let` importé ne s'affecte pas : passer par une fonction du module qui le déclare (`setViewOffset`, `setFadeOthers`, `setDissecting`, `setCaseKeep`…) ;
+  - un nom utilisé en plus s'ajoute au bloc `export` d'un côté et à l'import de l'autre : un oubli n'échoue qu'à l'exécution ;
   - app.js exporte par un bloc `export { … }` en fin de fichier, jamais `export function` : `outils/precalcul.mjs` cherche des fonctions par leur nom.
 - Une fonction ou constante listée dans `outils/precalcul.mjs` (`FONCTIONS`, `CONSTANTES`) a changé : `node outils/tout.mjs`, puis commiter.
 - `window.atlas` garde la même forme : les tests et les outils s'en servent.
