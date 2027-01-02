@@ -6218,7 +6218,7 @@ function wireExamMenu() {
   $("#exQuit").onclick = () => quitExam();
 }
 
-// ---- Timed dissection exam (data/stations.json, made by outils/stations.mjs ; not in the repository: the menu
+// ---- Timed dissection exam (data/stations.json, made by outils/stations.mjs ; the menu
 // offers this exam only when the file is there). Ten
 // stations, one at a time, two minutes each, no way back: name the pinned structure (0.5) and answer its question (0.5); two of them have
 // no pin (dermatome, space, contents) and count 1 for the question alone. The name is corrected here, the question by the student,

@@ -9,10 +9,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const data = path.join(path.dirname(fileURLToPath(import.meta.url)), "../data"), read = (f) => fs.readFileSync(path.join(data, f), "utf8");
-// Coupes à dessiner et stations de l'examen chronométré (celles-ci absentes du dépôt) : leur entrée du menu n'est là que si leur fichier l'est.
+// Coupes à dessiner et stations de l'examen chronométré : leur entrée du menu n'est là que si leur fichier l'est.
 const has = (f) => fs.existsSync(path.join(data, f)), COUPES = has("topo.json"), STATIONS = has("stations.json");
 const before = read("cours.json"), cours = JSON.parse(before), cases = JSON.parse(read("cas.json")), count = { cas: (m) => cases.filter((c) => !m.cas || c.theme === m.cas).length, coupes: () => JSON.parse(read("topo.json")).coupes.length, qcm: () => JSON.parse(read("qcm.json")).questions.length };
-// QCM repris d'annales (leur « ref » le dit) : le réglage « Questions d'annales » du menu les cache. Aucun dans le dépôt aujourd'hui.
+// QCM repris d'annales (leur « ref » le dit) : le réglage « Questions d'annales » du menu les cache.
 const ANNALES = JSON.parse(read("qcm.json")).questions.filter((q) => /annales|tutorat/i.test(q.ref)).length;
 
 const UES = [
