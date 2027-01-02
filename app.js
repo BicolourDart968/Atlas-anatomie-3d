@@ -7696,12 +7696,12 @@ function explodeDefine(on) {
 // the timeline: under 2 % of the length per run of the timeline, « maintient ».
 // ponytail: one fixed axis per movement, no scapulohumeral rhythm, no patellar track; lengths are chords, not paths around bones.
 var MV_COLORS = { moteur: "#ffb21f", synergiste: "#38b6ff", antagoniste: "#b48cff" },
-  MV_ROLES = { moteur: "Moteur principal", synergiste: "Synergiste", antagoniste: "Antagoniste" },
+  MV_ROLES = { moteur: "Moteurs principaux", synergiste: "Synergistes", antagoniste: "Antagonistes" },
   MV_SLOTS = 24,
   MV_FRAMES = 48,
   MV_DURATION = 4500,
   motionU = { mvM: { value: new Float32Array(MV_FRAMES * 12) }, mvC: { value: new Float32Array(MV_SLOTS * 4) } },
-  motion = { on: false, ready: false, playing: false, t: 0, mv: null, defs: null, saved: null, quiz: null, card: null, cache: new Map() },
+  motion = { on: false, ready: false, playing: false, t: 0, mv: null, defs: null, saved: null, quiz: null, card: null, cache: new Map(), speed: 1 },
   motionKeep = null,
   motionZero = null,
   motionData = null;
@@ -7900,12 +7900,14 @@ var motionGap = new MessageChannel(),
       motionGap.port2.postMessage(0);
     });
 motionGap.port1.start();
+// The movement before (-1) or after (1) the current one, in the order of the list.
+var motionNext = (way) => motion.order[(motion.order.indexOf(motion.mv) + way + motion.order.length) % motion.order.length];
 // The next movement of the list, prepared while nothing else is asked of the phone: « Suivant » then answers at once.
 function motionAhead() {
   clearTimeout(motion.ahead);
   if (!motion.on || motion.quiz) return;
   let b = motion.b,
-    mv = motion.defs[(motion.defs.indexOf(b.mv) + 1) % motion.defs.length],
+    mv = motionNext(1),
     step = () => {
       if (!motion.on || motion.quiz || motion.b !== b || motion.mv !== b.mv) return;
       if (cameraTween || pointersDown) return void (motion.ahead = setTimeout(step, 300));
@@ -8164,7 +8166,7 @@ async function enterMotion(opts = {}) {
   $("#motion").hidden = false;
   $("#bar").hidden = true;
   $("#tools").hidden = true;
-  $("#mvNote").textContent = "";
+  $("#mvNote").hidden = true;
   $("#mvMain").textContent = "";
   updateHiddenChip();
   viewOffset = -1;
@@ -8230,7 +8232,7 @@ async function motionSelect(id, opts = {}) {
     stop = () => (main.classList.remove("wait"), toast(""));
   main.classList.add("wait");
   if (!motion.quiz) motionTitle(mv);
-  for (let c of $("#mvList").querySelectorAll(".chip")) c.setAttribute("aria-pressed", c.dataset.id === id);
+  motionZone(mv.zone);
   motionMenu(false);
   let need = new Set(["skeletal", "muscular"]);
   for (let s of motionBones(mv)) need.add(layers[s.sys].key);
@@ -8322,7 +8324,7 @@ function motionTick(now) {
   }
   let dt = motion.last ? Math.min(100, now - motion.last) : 0;
   motion.last = now;
-  let t = motion.t + dt / MV_DURATION;
+  let t = motion.t + (dt * motion.speed) / MV_DURATION;
   motionSeek(t >= 1 ? 0 : t);
 }
 function motionPlayIcon() {
@@ -8332,40 +8334,19 @@ function motionPlayIcon() {
   b.setAttribute("aria-label", motion.playing ? "Pause" : "Lecture");
   b.title = b.getAttribute("aria-label");
 }
-function sparkline(curve, peak) {
-  let NS = "http://www.w3.org/2000/svg",
-    s = document.createElementNS(NS, "svg"),
-    pl = document.createElementNS(NS, "polyline"),
-    z = document.createElementNS(NS, "line"),
-    cur = document.createElementNS(NS, "line"),
-    L0 = curve[0],
-    y = (L) => 10 - (8 * (1 - L / L0)) / peak;
-  s.setAttribute("viewBox", "0 0 60 20");
-  s.setAttribute("class", "spark");
-  s.setAttribute("aria-hidden", "true");
-  z.setAttribute("x1", 0);
-  z.setAttribute("x2", 60);
-  z.setAttribute("y1", 10);
-  z.setAttribute("y2", 10);
-  z.setAttribute("class", "zero");
-  pl.setAttribute("points", curve.map((L, j) => `${((j / (curve.length - 1)) * 60).toFixed(1)},${y(L).toFixed(1)}`).join(" "));
-  cur.setAttribute("y1", 0);
-  cur.setAttribute("y2", 20);
-  cur.setAttribute("class", "cur");
-  s.append(z, pl, cur);
-  return s;
-}
-// Panel of the current movement: timeline with phases, angle, one row per listed muscle.
+// Panel of the current movement: timeline with phases, angle, and the listed muscles under their role. Each has a gauge, drawn from the middle
+// (its length at the start of the movement): to the left it gets shorter, to the right longer, on one scale for all of them.
 function motionPanel() {
   let b = motion.b,
     mv = b.mv,
     main = $("#mvMain");
   main.textContent = "";
-  $("#mvPick").disabled = false;
+  for (let k of ["#mvPick", "#mvPrev", "#mvNext"]) $(k).disabled = false;
   motionTitle(mv);
-  $("#mvNote").textContent = mv.segments
-    ? "Pourcentages : longueur du muscle comparée au début du mouvement (− plus court, + plus long). Angles et longueurs calculés sur un modèle simplifié (axes fixes, longueur suivie le long du muscle)."
-    : "Pourcentages : longueur du muscle comparée au début du mouvement (− plus court, + plus long). Angles et longueurs calculés sur un modèle simplifié (axe fixe, muscle en ligne droite de l'origine à la terminaison).";
+  $("#mvNote").hidden = false;
+  $("#mvNote p").textContent = mv.segments
+    ? "Barre et pourcentage : longueur du muscle comparée au début du mouvement (vers la gauche, −, plus court ; vers la droite, +, plus long). Angles et longueurs calculés sur un modèle simplifié (axes fixes, longueur suivie le long du muscle)."
+    : "Barre et pourcentage : longueur du muscle comparée au début du mouvement (vers la gauche, −, plus court ; vers la droite, +, plus long). Angles et longueurs calculés sur un modèle simplifié (axe fixe, muscle en ligne droite de l'origine à la terminaison).";
   let tl = createEl("div", "mvtl"),
     play = createEl("button", "iconb");
   play.id = "mvPlay";
@@ -8395,9 +8376,15 @@ function motionPanel() {
     ph.append(s);
   }
   track.append(seek, ph);
-  let ang = createEl("b", "mvangle");
+  let ang = createEl("b", "mvangle"),
+    slow = createEl("button", "chip", "Ralenti");
   ang.id = "mvAngle";
-  tl.append(play, track, ang);
+  slow.setAttribute("aria-pressed", motion.speed < 1);
+  slow.onclick = () => {
+    motion.speed = motion.speed < 1 ? 1 : 0.4;
+    slow.setAttribute("aria-pressed", motion.speed < 1);
+  };
+  tl.append(play, track, ang, slow);
   main.append(tl);
   let rows = createEl("div", "mvrows");
   if (!b.muscles.length) rows.append(createEl("p", "hint", "Aucun muscle de ce mouvement n'est chargé."));
@@ -8407,19 +8394,28 @@ function motionPanel() {
     twin = (m, x) => x.st.n === m.st.n && x.role === m.role;
   b.rows = b.muscles.filter((m, i) => b.muscles.findIndex((x) => twin(m, x)) === i);
   // Prime movers first: on a phone only six rows show without scrolling.
-  let rank = (m) => Object.keys(MV_ROLES).indexOf(m.role);
+  let rank = (m) => Object.keys(MV_ROLES).indexOf(m.role),
+    role = "";
   b.rows.sort((x, y) => rank(x) - rank(y));
+  b.scale = Math.max(...b.rows.map((m) => m.peak));
   for (let m of b.rows) {
+    if (m.role !== role) {
+      role = m.role;
+      let h = createEl("h4", "mvrole", MV_ROLES[role]);
+      h.style.setProperty("--c", MV_COLORS[role]);
+      rows.append(h);
+    }
     let r = createEl("button", "mvrow"),
-      dot = createEl("span", "dot"),
       pair = b.muscles.filter((x) => twin(m, x)).length > 1 || (mv.bilateral && m.role !== "antagoniste" && mv.aussi?.includes(other(m.st))),
-      nm = createEl("span", "mvname", mv.bilateral && !pair ? structureLabel(m.st) : displayName(m.st.n));
-    dot.style.setProperty("--c", MV_COLORS[m.role]);
-    nm.append(createEl("small", "", MV_ROLES[m.role] + (pair ? " \xB7 des deux côtés" : "")));
-    m.elState = createEl("span", "mvstate");
+      nm = createEl("span", "mvname", mv.bilateral && !pair ? structureLabel(m.st) : displayName(m.st.n)),
+      gauge = createEl("span", "mvgauge");
+    if (pair) nm.append(createEl("small", "", "des deux côtés"));
+    r.style.setProperty("--c", MV_COLORS[m.role]);
+    m.elState = createEl("small", "mvstate");
     m.elPct = createEl("span", "mvpct");
-    m.elSpark = sparkline(m.curve, m.peak);
-    r.append(dot, nm, m.elState, m.elPct, m.elSpark);
+    m.elBar = gauge.appendChild(createEl("i"));
+    gauge.setAttribute("aria-hidden", "true");
+    r.append(nm, gauge, m.elPct, m.elState);
     r.onclick = () => motionCard(m.st);
     rows.append(r);
   }
@@ -8431,19 +8427,18 @@ function motionPanelUpdate(deg) {
     a = $("#mvAngle"),
     seek = $("#mvSeek");
   if (!a || motion.card) return;
+  for (let m of b.rows) m.elBar.style.transform = `scaleX(${(-m.now / b.scale).toFixed(3)})`;
+  if (document.activeElement !== seek) seek.value = Math.round(motion.t * 1000);
+  // The figures change ten times a second while it plays: faster, they cannot be read, and each one costs a layout.
+  let now = performance.now();
+  if (motion.playing && now - (b.told || 0) < 100) return;
+  b.told = now;
   a.textContent = `${Math.round(deg)}${b.mv.unite || "\xB0"}`;
   a.title = `${b.mv.articulation} : ${a.textContent}`;
-  if (document.activeElement !== seek) seek.value = Math.round(motion.t * 1000);
   for (let m of b.rows) {
     let p = Math.round(m.now * 100);
-    if (m.elState.textContent !== m.state) {
-      m.elState.textContent = m.state;
-      m.elState.dataset.s = m.state === "maintient" ? "0" : m.state === "s'allonge" ? "-" : "+";
-    }
+    if (m.elState.textContent !== m.state) m.elState.textContent = m.state;
     m.elPct.textContent = `${p > 0 ? "−" : p < 0 ? "+" : ""}${Math.abs(p)} %`;
-    m.elPct.title = p >= 0 ? "Raccourcissement depuis le début du mouvement" : "Allongement depuis le début du mouvement";
-    m.elSpark.querySelector(".cur").setAttribute("x1", (motion.t * 60).toFixed(1));
-    m.elSpark.querySelector(".cur").setAttribute("x2", (motion.t * 60).toFixed(1));
   }
 }
 // The movements a muscle takes part in, by role.
@@ -8507,39 +8502,41 @@ function motionCard(st) {
   viewOffset = -1;
   requestRender();
 }
-// Menu of the movements: the title of the panel unfolds it, in place of the panel. One fold per body region (data.zones, in their
-// order), one open at a time, so that forty movements stay within reach of a thumb.
+// Menu of the movements: the title of the panel unfolds it, in place of the panel. The regions of the body (data.zones, in their order), then
+// the movements of the one chosen. The arrows beside the title go through the same list.
 function motionMenuBuild(zones) {
-  let list = $("#mvList");
-  list.textContent = "";
+  let bar = createEl("div", "mvzones");
+  motion.order = zones.flatMap((z) => motion.defs.filter((d) => d.zone === z));
   for (let z of zones) {
-    let defs = motion.defs.filter((d) => d.zone === z),
-      fold = createEl("details"),
-      head = createEl("summary", "", z),
-      box = createEl("div", "mvzone");
-    if (!defs.length) continue;
-    fold.name = "mvzone";
-    head.append(createEl("small", "", defs.length));
-    for (let mv of defs) {
-      let c = createEl("button", "chip", mv.fr);
-      c.dataset.id = mv.id;
-      c.onclick = () => motionSelect(mv.id);
-      box.append(c);
-    }
-    fold.append(head, box);
-    list.append(fold);
+    if (!motion.defs.some((d) => d.zone === z)) continue;
+    let c = createEl("button", "chip", z);
+    c.onclick = () => motionZone(z);
+    bar.append(c);
   }
+  $("#mvList").replaceChildren(bar, createEl("div", "mvitems"));
   $("#mvPick").onclick = () => motionMenu($("#mvList").hidden);
+  $("#mvPrev").onclick = () => motionSelect(motionNext(-1).id);
+  $("#mvNext").onclick = () => motionSelect(motionNext(1).id);
+}
+function motionZone(z) {
+  let [bar, items] = $("#mvList").children;
+  for (let c of bar.children) c.setAttribute("aria-pressed", c.textContent === z);
+  items.replaceChildren(
+    ...motion.order
+      .filter((d) => d.zone === z)
+      .map((mv) => {
+        let c = createEl("button", "mvitem", mv.fr);
+        c.setAttribute("aria-pressed", mv === motion.mv);
+        c.onclick = () => motionSelect(mv.id);
+        return c;
+      }),
+  );
 }
 function motionMenu(open) {
   let list = $("#mvList");
   list.hidden = !open;
   $("#mvPick").setAttribute("aria-expanded", open);
-  if (open) {
-    let c = list.querySelector("[aria-pressed=true]");
-    for (let d of list.children) d.open = d.contains(c);
-    c?.scrollIntoView({ block: "nearest" });
-  }
+  if (open) motionZone(motion.mv.zone);
   viewOffset = -1;
 }
 // Tap on the 3D view in the mode.
@@ -9011,6 +9008,7 @@ function* motionPath(st, [from, to], arr) {
 // an error; 3 errors or « Montrer » show the answer. « Quel mouvement fait ce muscle ? »: a prime mover is lit, 4 movements to pick
 // from. Score in quizState (score, total), toasted when the mode is left.
 function motionQuizStart() {
+  $("#mvNote").hidden = true;
   motion.quiz = { n: 0 };
   Object.assign(quizState, { mode: "mouvements", score: 0, total: 0 });
   motionQuizNext();
@@ -9055,7 +9053,7 @@ function motionQuizPanel() {
     main = $("#mvMain");
   main.textContent = "";
   // The list of movements would give the answer away.
-  $("#mvPick").disabled = true;
+  for (let k of ["#mvPick", "#mvPrev", "#mvNext"]) $(k).disabled = true;
   let top = createEl("div", "mvqtop");
   top.append(
     createEl("span", "", q.kind === "find" ? "Touchez les muscles" : "Quel mouvement ?"),
