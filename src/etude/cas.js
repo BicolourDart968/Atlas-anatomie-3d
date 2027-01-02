@@ -1,26 +1,18 @@
-import { Se as Sphere, C as Vector3 } from "./vendor/three.bundle.js";
-import { $, THIN_LAYERS, createEl, layers, setFadeOthers, shuffle, structsByEnglishName, structures, toast } from "./src/coeur/etat.js";
-import { caseKeep, cases, quizState, setCaseKeep } from "./src/coeur/modes.js";
-import { canvas, requestRender, setViewOffset } from "./src/coeur/scene.js";
-import { flyTo, frameStructures, frameWholeBody, unionBoxes, updateViewOffset } from "./src/rendu/camera.js";
-import { structureLabel } from "./src/rendu/materiaux.js";
-import { setHighlight } from "./src/rendu/surbrillance.js";
-import { markAllChunksDirty } from "./src/coeur/visibilite.js";
-import { setLayer } from "./src/geometrie/chargement.js";
-import {
-  freshScreen,
-  quitQuiz,
-  raycastAt,
-  raycaster,
-  reviewIndex,
-  studyAnswer,
-  studyEnter,
-  studyRestore,
-  studyResult,
-  studySave,
-  subject,
-  updateHiddenChip,
-} from "./app.js";
+import { Se as Sphere, C as Vector3 } from "../../vendor/three.bundle.js";
+import { $, THIN_LAYERS, createEl, layers, setFadeOthers, shuffle, structsByEnglishName, structures, toast } from "../coeur/etat.js";
+import { caseKeep, cases, quizState, registerMode, setCaseKeep } from "../coeur/modes.js";
+import { canvas, requestRender, setViewOffset } from "../coeur/scene.js";
+import { flyTo, frameStructures, frameWholeBody, unionBoxes, updateViewOffset } from "../rendu/camera.js";
+import { structureLabel } from "../rendu/materiaux.js";
+import { setHighlight } from "../rendu/surbrillance.js";
+import { markAllChunksDirty } from "../coeur/visibilite.js";
+import { setLayer } from "../geometrie/chargement.js";
+import { updateHiddenChip } from "../explorer/selection.js";
+import { raycastAt, raycaster } from "../explorer/toucher.js";
+import { freshScreen, quitQuiz } from "./quiz.js";
+import { reviewIndex, studyEnter, studyRestore, studySave } from "./revision.js";
+import { subject } from "./cours.js";
+import { studyAnswer, studyResult } from "./progression.js";
 
 // ---- Clinical cases (« Cas cliniques »: data/cas.json, made by outils/cas.mjs, fetched only when the quiz is opened). A case is a short
 // patient story, then one question: touch the damaged structure, or choose the deficit among four. Only the structures of the case are
@@ -298,4 +290,7 @@ function caseSummary() {
   setViewOffset(-1);
 }
 
-export { caseAnswer, caseButtons, caseChoice, caseFrame, caseNext, caseScreen, caseTap, casesEnd, startCases };
+// What the lower layers call here (see modes in coeur/modes.js).
+registerMode({ caseTap });
+
+export { caseAnswer, caseButtons, caseChoice, caseFrame, caseNext, caseScreen, casesEnd, startCases };

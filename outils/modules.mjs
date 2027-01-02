@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { fichiers } from "./sources.mjs";
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), liste = fichiers().filter((f) => f.startsWith("src/"));
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), liste = fichiers();
 const CIBLES = [
   ["sw.js", /^const MODULES = .*$/m, `const MODULES = ${JSON.stringify(liste).replaceAll(",", ", ")}; // outils/modules.mjs`],
   ["index.html", /^\[.*\]\.forEach\(function \(f\) \{ early\("modulepreload", "src\/" \+ f\); \}\);.*$/m,

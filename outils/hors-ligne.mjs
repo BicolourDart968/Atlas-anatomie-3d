@@ -32,7 +32,7 @@ const base = `http://127.0.0.1:${srv.address().port}/Atlas/`;
 
 let failed = 0;
 const check = (what, ok, detail = "") => { failed += !ok; console.log(`${ok ? "ok   " : "ÉCHEC"} ${what}${ok ? "" : " " + JSON.stringify(detail)}`); };
-const ENTREE = "app.js"; // le module de démarrage
+const ENTREE = "src/main.js"; // le module de démarrage
 const until = async (f, ms = 60000) => { for (const end = Date.now() + ms; Date.now() < end; await new Promise((ok) => setTimeout(ok, 300))) if (await f()) return true; return false; };
 
 const browser = await launch({ logiciel: true });
