@@ -618,7 +618,7 @@ function menu() {
   let { body, foot } = panel(
       "Coupes à dessiner",
       "",
-      `${coupes.length} des 68 coupes demandées à l'examen d'anatomie topologique, dessinées à la manière du cours. Les coupes transversales se regardent d'en dessous, comme un scanner ; les membres sont ceux du côté droit.`,
+      `${coupes.length} coupes d'anatomie topologique, dessinées à la manière du cours. Les coupes transversales se regardent d'en dessous, comme un scanner ; les membres sont ceux du côté droit.`,
     ),
     how = el("div", "tpHow"),
     say = el("p", "tpSay"),
