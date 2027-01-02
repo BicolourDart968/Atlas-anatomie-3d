@@ -6,7 +6,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { launch } from "./navigateur.mjs";
+import { launch, sansDessin } from "./navigateur.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, ".."), OUT = path.join(HERE, "captures", "examen");
 const errors = [], check = (ok, what) => ok || errors.push(what);
@@ -38,6 +38,7 @@ async function run([name, viewport]) {
   const shot = (what) => page.screenshot({ path: path.join(OUT, `${name}-chrono-${what}.png`) }), text = (s) => page.textContent(s);
   await page.goto(`http://127.0.0.1:${server.address().port}/#fluide`);
   await page.waitForFunction(() => window.atlas?.SYS?.some((l) => l.key === "skeletal" && l.state === "on"));
+  await sansDessin(page);
   await page.click("#btnQuiz");
   await page.click('[data-cours="tp"]'); await page.click("#btnExam");
   check(await page.isVisible("#exRegion") && !(await page.isVisible("#exZone")), `${name} : l'entraînement doit être le réglage de départ`);
