@@ -30,7 +30,8 @@ const MATIERES = [
   { id: "vis", ue: 0, t: "Viscères", ch: ["Appareil"], par: "Par appareil", reg: 1, ex: [] },
   { id: "neu", ue: 1, t: "Neuroanatomie", ch: ["Cours "], par: "Par leçon", ex: ["study", "qcm", "cas"], cas: "tete-cou-neuro", nb: ["qcm", "cas"], ...(ANNALES && { annales: ANNALES }) },
   { id: "tp", ue: 1, t: "Dissections", ch: ["Membre pelvien", "Membre thoracique", "Examen de surface"], par: "Par abord", ex: ["fiche", "exam", ...(STATIONS ? ["stations"] : [])] },
-  { id: "topo", ue: 1, t: COUPES ? "Coupes et cas cliniques" : "Cas cliniques", ch: [], par: "", ex: [...(COUPES ? ["coupes"] : []), "cas"], nb: [...(COUPES ? ["coupes"] : []), "cas"] },
+  ...(COUPES ? [{ id: "topo", ue: 1, t: "Coupes à dessiner", ch: [], par: "", ex: ["coupes"], nb: ["coupes"] }] : []),
+  { id: "cas", ue: 1, t: "Cas cliniques", ch: [], par: "", ex: ["cas"], nb: ["cas"] },
 ];
 
 // Région d'une structure : la première règle qui va ; sinon celle qui termine la liste de son chapitre. t tête et cou, r tronc, s et i membres.

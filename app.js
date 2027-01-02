@@ -9141,10 +9141,11 @@ var SUBJECT_KEY = "atlas-cours",
   REGION_FR = { t: "Tête et cou", r: "Tronc", s: "Membre supérieur", i: "Membre inférieur" },
   SUBJECT_FREE = { id: "libre", t: "Quiz libre", ch: [], ex: ["fiche", "motion"] },
   subject = { now: null, only: false, last: null };
-var subjectList = () => course?.matieres || [];
+// A subject whose only exercise is hidden (#shownSet) is left out of every menu.
+var subjectList = () => (course?.matieres || []).filter((m) => m.ch.length || m.ex.length);
 // ---- Contents shown or not (#shownSet, first page of « Réviser », key atlas-contenus, all shown by default): the sections to draw, and the
 // questions of past exams (timed exam, and the QCM whose `ref` says so). A choice is offered only when the atlas has the content. Hiding
-// takes it out of the subjects (ex, nb, title), which all the menus read; m.full keeps what the file says. Scores are never erased.
+// takes it out of the subjects (ex, nb), which all the menus read; m.full keeps what the file says. Scores are never erased.
 var SHOWN_KEY = "atlas-contenus",
   shown = { coupes: true, annales: true },
   isAnnale = (q) => /annales|tutorat/i.test(q.ref);
@@ -9156,15 +9157,13 @@ function shownRead() {
 }
 function shownApply() {
   let has = { coupes: false, annales: false };
-  for (let m of subjectList()) {
-    let { t, ex, nb } = (m.full ||= { t: m.t, ex: m.ex, nb: m.nb });
+  for (let m of course?.matieres || []) {
+    let { ex, nb } = (m.full ||= { ex: m.ex, nb: m.nb });
     has.coupes ||= ex.includes("coupes");
     has.annales ||= ex.includes("stations") || !!m.annales;
     m.ex = ex.filter((x) => (x !== "coupes" || shown.coupes) && (x !== "stations" || shown.annales));
     m.nb = nb && { ...nb };
-    if (nb?.coupes && !shown.coupes) delete m.nb.coupes;
     if (m.annales && !shown.annales) m.nb.qcm -= m.annales;
-    m.t = nb?.coupes && !shown.coupes ? "Cas cliniques" : t;
   }
   $("#shownSet").hidden = !has.coupes && !has.annales;
   for (let row of document.querySelectorAll("#shownSet [data-c]")) {
@@ -9219,8 +9218,8 @@ function subjectCount(m) {
   if (m.ch.length) return masteryCount(reviewOfTheme(subjectParts(m)[0]));
   let c = [0, 0, 0, 0];
   if (m.nb.coupes) for (let s of Object.values(topoScores())) c[Math.max(0, ...Object.values(s)) >= 80 ? 3 : 2]++;
-  for (let [k, v] of Object.entries(studyLog.x)) if (k.startsWith("cas:")) c[v[0] ? 3 : 1]++;
-  c[0] = Math.max(0, (m.nb.coupes || 0) + m.nb.cas - c[1] - c[2] - c[3]);
+  if (m.nb.cas) for (let [k, v] of Object.entries(studyLog.x)) if (k.startsWith("cas:")) c[v[0] ? 3 : 1]++;
+  c[0] = Math.max(0, (m.nb.coupes || 0) + (m.nb.cas || 0) - c[1] - c[2] - c[3]);
   return c;
 }
 var plural = (n, one, many = one + "s") => `${n} ${n > 1 ? many : one}`,
@@ -9256,7 +9255,7 @@ function subjectRows(box, note) {
     let h = createEl("h3", "", `${u.an} \xB7 ${u.t}`);
     h.append(createEl("span", "code", u.code));
     box.append(h);
-    for (let m of course.matieres) {
+    for (let m of subjectList()) {
       if (m.ue !== k) continue;
       let c = subjectCount(m),
         b = levelRow(m.t, c, note(m, c), () => subjectOpen(m));
@@ -9270,7 +9269,10 @@ function subjectHome() {
   if (!atlasIndex) return;
   let due = reviewDue();
   subjectRows($("#courseList"), (m, c) => {
-    if (!m.ch.length) return `${m.nb.coupes ? `${plural(m.nb.coupes, "coupe")} et ` : ""}${m.nb.cas} cas, ${sumOf(c) - c[0]} faits`;
+    if (!m.ch.length) {
+      let done = sumOf(c) - c[0];
+      return m.nb.coupes ? `${plural(m.nb.coupes, "coupe")}, ${plural(done, "travaillée")}` : `${m.nb.cas} cas, ${plural(done, "fait")}`;
+    }
     let set = subjectParts(m)[0].set,
       d = due.filter((q) => set.has(q.n)).length;
     return `${plural(sumOf(c), "structure")}${d ? ` \xB7 ${d} à revoir` : ""}`;
@@ -9993,7 +9995,7 @@ function caseAnswer(right) {
   quizState.total++;
   if (right) quizState.score++;
   studyResult("cas:" + c.id, right ? 1 : 0, 1);
-  studyAnswer(subject.now?.cas === c.theme ? subject.now.id : "topo", !!right);
+  studyAnswer(subject.now?.cas === c.theme ? subject.now.id : "cas", !!right);
   for (let r of layers) r.xray = [...caseKeep].some((s) => s.sys === r.i);
   setHighlight(null, { members: new Set(cases.targets), sys: new Set(cases.targets.map((s) => s.sys)) });
   markAllChunksDirty();

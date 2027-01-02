@@ -117,7 +117,7 @@ async function run([name, viewport]) {
   await page.click("#modeQuit");
 
   // Un QCM et un cas comptent dans leur matière.
-  for (const [id, tile, pick, key] of [["neu", "#qQcm", "Toutes les questions", "qcm:"], ["topo", "#qCases", "Tous les thèmes", "cas:"]]) {
+  for (const [id, tile, pick, key] of [["neu", "#qQcm", "Toutes les questions", "qcm:"], ["cas", "#qCases", "Tous les thèmes", "cas:"]]) {
     await page.click("#btnQuiz");
     await page.click(`#courseList [data-cours="${id}"]`);
     await page.click(tile);
