@@ -113,7 +113,7 @@ _ca=_ca+[(38.5,12.8,-6),(43,10.5,-11)] # jusqu'à la substance blanche temporale
 # Les bras s'ouvrent en éventail : pôle temporal et gyrus supérieur, moyen et inférieur (Gray 1918 ; Kier 2004)
 EVENTAIL=[[(30,13.8,2.5),(35.5,9.5,9),(38,5,18),(38,3,27)],[(33,13,-1),(41,11.5,0),(47,9.5,2),(51.5,7.5,2)],[(38.5,12.8,-6),(46,9,-10),(51.5,5,-13)],[(40,11.8,-8),(44,5,-14),(47,-2,-19)],[(41,11.2,-9.5),(44.5,11,-20),(47,12,-32)]]
 COMMISSURE=[(-a,b,c) for a,b,c in _ca[:0:-1]]+_ca
-# D'où vient chaque forme : la fiche le dit (SNC_FROM dans app.js).
+# D'où vient chaque forme : la fiche le dit (SNC_FROM dans src/).
 SOURCES={**{n:'allen' for n in ('Lateral ventricle','Caudate nucleus','Nucleus accumbens','External segment of globus pallidus','Internal segment of globus pallidus','Anterior nuclei of thalamus','Mediodorsal nucleus of thalamus','Centromedian nucleus','Ventral anterior nucleus of thalamus',
     'Ventral lateral nucleus of thalamus','Ventral posterolateral nucleus','Ventral posteromedial nucleus','Pulvinar','Lateral dorsal nucleus of thalamus','Lateral posterior nucleus of thalamus','Internal medullary lamina of thalamus','Hypothalamus')},
     **{n:'neudorfer' for n in ('Preoptic nucleus','Supraoptic nucleus','Paraventricular nucleus of hypothalamus','Anterior nucleus of hypothalamus','Dorsomedial nucleus of hypothalamus','Ventromedial nucleus of hypothalamus','Arcuate nucleus','Posterior nucleus of hypothalamus',

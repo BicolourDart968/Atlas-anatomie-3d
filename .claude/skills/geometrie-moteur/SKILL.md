@@ -17,7 +17,7 @@ Règles tenues par le code : assemblage, corrections et tendons se font dans les
 
 ## Régénérer
 
-- Géométrie changée (`calculs.js`, `moteur.js`, `outils/moteur.c`, `ajouts.js`, modèles, `data/index.json`, `ajouts.json`, `trajets.json`, `hors-os.json`, `nerfs.json`, `tubes.json`, `muscles.json`, `vaisseaux-*.json`, ou une fonction ou constante d'`app.js` listée dans `outils/precalcul.mjs`), ou codage des modèles changé (`mesh` de `moteur.c`, `coder` de `outils/modeles.mjs`) : `node outils/tout.mjs`, puis commiter `data/calculs/`, `data/modeles/` et `data/versions.json`. La CI échoue sinon.
+- Géométrie changée (`calculs.js`, `moteur.js`, `outils/moteur.c`, `ajouts.js`, modèles, `data/index.json`, `ajouts.json`, `trajets.json`, `hors-os.json`, `nerfs.json`, `tubes.json`, `muscles.json`, `vaisseaux-*.json`, ou une fonction ou constante de `src/` listée dans `outils/precalcul.mjs`), ou codage des modèles changé (`mesh` de `moteur.c`, `coder` de `outils/modeles.mjs`) : `node outils/tout.mjs`, puis commiter `data/calculs/`, `data/modeles/` et `data/versions.json`. La CI échoue sinon.
 - Un format de modèle différent : changer `FORMAT` dans `outils/modeles.mjs`.
 - Une structure dont la forme change : refaire aussi `data/envers.json` (skill `structures-ajoutees`) et, si elle sert à l'examen chronométré, les stations (skill `contenus-etude`).
 

@@ -1,6 +1,6 @@
 // ---- « Coupes à dessiner »: the sections asked at the examination of topographic anatomy, drawn in chalk as on the board of the course, from
-// data/topo.json (written by outils/topo.mjs, which gives the format). Loaded by app.js (startTopo) when the mode is opened; knows neither
-// three.js nor app.js: open(api) is given what it needs, {box, record(english name, right), view3d(section)}. Four ways in: look at the section,
+// data/topo.json (written by outils/topo.mjs, which gives the format). Loaded by src/ (startTopo) when the mode is opened; knows neither
+// three.js nor src/: open(api) is given what it needs, {box, record(english name, right), view3d(section)}. Four ways in: look at the section,
 // name its structures, put back what is missing, draw it whole and check it step by step. Nothing is judged in a free drawing: the student ticks.
 const $ = (s, from = document) => from.querySelector(s);
 const el = (tag, cls = "", text = "") => Object.assign(document.createElement(tag), { className: cls, textContent: text });
@@ -593,7 +593,7 @@ function splitBoard(show) {
   twin.zoom = board.zoom;
   twin.draw();
 }
-// The 3D model of the region beside the board, in any exercise: app.js shows it in the place left by the class topo3d.
+// The 3D model of the region beside the board, in any exercise: src/ shows it in the place left by the class topo3d.
 async function model(c) {
   let b = $("#tpModel", box);
   b.setAttribute("aria-pressed", choice.model);

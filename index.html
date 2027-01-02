@@ -9,9 +9,9 @@
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script>
-/* ---- Early requests. Everything the first image needs is asked for at once, before app.js has even arrived: found one after the other
-   (page, app.js, three.js, index, skeleton, decoder), these files cost a phone several round trips. The quality is chosen here because
-   the skeleton's address depends on it; app.js reads window.atlasQuality. A link must match its later fetch (as, crossorigin), or the
+/* ---- Early requests. Everything the first image needs is asked for at once, before src/ has even arrived: found one after the other
+   (page, src/, three.js, index, skeleton, decoder), these files cost a phone several round trips. The quality is chosen here because
+   the skeleton's address depends on it; src/ reads window.atlasQuality. A link must match its later fetch (as, crossorigin), or the
    file is downloaded twice. The skeleton, much the largest, is asked for at low priority: the code goes first. */
 window.atlasQuality = (function () {
   var h = location.hash.replace("#", "");
@@ -27,7 +27,7 @@ window.atlasQuality = (function () {
 ["moteur.wasm", "data/index.json", "data/ajouts.json", "data/femme.json", "data/facts.json", "data/cours.json", "data/attach.json"].forEach(function (f) { early("preload", f); });
 if (window.atlasQuality === "detaille" || /[?&]draco(&|$)/.test(location.search)) early("preload", "draco/draco_decoder.js");
 early("preload", /[?&]draco(&|$)/.test(location.search) && window.atlasQuality === "fluide" ? "lite/skeletal.json" : window.atlasQuality === "fluide" ? "data/modeles/skeletal.bin" : "models/skeletal.json", "low");
-/* ---- What stops the atlas is said, and stays on screen with a button: a file that does not arrive (this handler also sees the ones app.js
+/* ---- What stops the atlas is said, and stays on screen with a button: a file that does not arrive (this handler also sees the ones src/
    imports), data missing, 3D view lost. later: the message can be put away. */
 window.atlasFatal = function (text, reload, later) {
   if (document.readyState === "loading") return document.addEventListener("DOMContentLoaded", function () { window.atlasFatal(text, reload, later); });
@@ -55,7 +55,7 @@ function early(rel, href, priority) {
   l.href = href;
   document.head.appendChild(l);
 }
-/* ?mesure: the measurement on a real phone (outils/mesure.mjs). Written, so that it runs before app.js; nothing is loaded without it. */
+/* ?mesure: the measurement on a real phone (outils/mesure.mjs). Written, so that it runs before src/; nothing is loaded without it. */
 if (/[?&]mesure(=|&|$)/.test(location.search)) document.write('<script src="outils/mesure-page.js"><\/script>');
 /* ?essai=a,b : turns these switches of atlas.fx on, to try on a phone what is off by default. A name that is not a switch (true or false) is ignored. Nothing runs without it. */
 (function (m) {
@@ -77,9 +77,9 @@ if (/[?&]mesure(=|&|$)/.test(location.search)) document.write('<script src="outi
    Grand écran : barre du haut (nom, couches, recherche, modes, aide, réglages), panneau « Couches » ancré à gauche, scène 3D,
    et à droite, posés sur la scène, la fiche de la structure, le quiz ou l'examen.
    Téléphone : barre du haut (recherche), scène, barre de navigation en bas (sous le pouce) ; tout le reste monte du bas en feuille.
-   La scène (#stage) porte le canvas, les épingles et le repère : app.js calcule leurs positions dans le repère du canvas, ils
+   La scène (#stage) porte le canvas, les épingles et le repère : src/ calcule leurs positions dans le repère du canvas, ils
    doivent donc partager sa boîte.
-   Largeurs : app.js (fonction cf) décale la vue vers le haut dès que le canvas fait moins de 900 px de large, en supposant une
+   Largeurs : src/ (fonction cf) décale la vue vers le haut dès que le canvas fait moins de 900 px de large, en supposant une
    feuille en bas. Le panneau ancré n'existe donc qu'à partir de 1200 px (1200 - 264 = 936 px de canvas) : ne pas élargir
    --dock-w ni abaisser ce seuil sans revoir cf.
    Performance : le canvas est redessiné jusqu'en 2400 x 1350 sur une carte intégrée. Rien de flou ni d'animé au-dessus de lui
@@ -171,7 +171,7 @@ kbd { font: 500 11px/1 var(--body); padding: 3px 5px; border: 1px solid var(--li
 #btnDock { display: none; }
 .util { display: flex; flex: none; margin-left: auto; }
 
-/* Recherche : #bar est masqué par app.js pendant l'examen, il ne contient donc que la recherche et ses résultats. */
+/* Recherche : #bar est masqué par src/ pendant l'examen, il ne contient donc que la recherche et ses résultats. */
 #bar { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; }
 #bar > .ic { position: absolute; left: 10px; color: var(--text-3); }
 #q { width: 100%; height: 40px; padding: 0 10px 0 34px; background: var(--bg); border: 1px solid var(--line);
@@ -244,7 +244,7 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 #fatal > div { max-width: 440px; }
 #fatal .btn { margin: 14px 5px 0; }
 
-/* Barre d'outils de la vue : icône et nom. #tools (dissection, cerveau) est masqué par app.js pendant quiz et examen ; recentrer et
+/* Barre d'outils de la vue : icône et nom. #tools (dissection, cerveau) est masqué par src/ pendant quiz et examen ; recentrer et
    les vues restent. À droite sous le pouce sur téléphone, en rang en haut à gauche sur grand écran (la droite reçoit la fiche). */
 #toolbar { position: absolute; top: 8px; right: 8px; z-index: 4; display: flex; flex-direction: column; padding: 3px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
@@ -395,7 +395,7 @@ body[data-mode="quiz"], body[data-mode="exam"] { --nav: 0px; }
 .seg2 button[aria-pressed="true"] { background: var(--solid); color: var(--on-solid); }
 
 /* Fiche de la structure. #sheet défile en entier et #sheetBody se dissout (display: contents) : la pastille du système et le
-   fil d'Ariane, qu'app.js écrit dans le corps, remontent ainsi au-dessus des actions. Ordre : nom, latin, système et
+   fil d'Ariane, que src/ écrit dans le corps, remontent ainsi au-dessus des actions. Ordre : nom, latin, système et
    emplacement, actions, puis le contenu. Sur téléphone la fiche s'ouvre réduite (.mini : nom et actions). */
 #sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; max-height: 46%; display: flex; flex-direction: column;
   overflow: auto; overscroll-behavior: contain; background: var(--surface); border-top: 1px solid var(--line);
@@ -610,7 +610,7 @@ button.link { min-height: 30px; }
 .mvchoices .btn.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 25%, var(--surface)); }
 .mvchoices .btn.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 25%, var(--surface)); }
 body[data-mode="motion"] #hiddenChip, body[data-mode="motion"] #explode { display: none !important; }
-/* Ma maîtrise. Les quatre niveaux ont une couleur et un motif, les mêmes que sur le modèle (masteryMat dans app.js). */
+/* Ma maîtrise. Les quatre niveaux ont une couleur et un motif, les mêmes que sur le modèle (masteryMat dans src/). */
 .lv0 { background: #7d8894; }
 .lv1 { background: repeating-linear-gradient(135deg, #f26b3a 0 4px, #5a1608 4px 7px); }
 .lv2 { background: radial-gradient(circle, #4a3300 1.6px, transparent 2px) 0 0 / 6px 6px #f2c14e; }
@@ -758,7 +758,7 @@ body.topo3d #topo { top: 36%; }
   body.topo3d.topoSplit #topo { left: calc((100% - 372px) / 3); }
 }
 /* Téléphone couché : la scène est basse, les feuilles se rangent à droite et le modèle reste entier à gauche (SIDE_PANEL et
-   updateViewOffset dans app.js le recentrent, même condition). */
+   updateViewOffset dans src/ le recentrent, même condition). */
 @media (max-width: 899px) and (max-height: 480px) and (orientation: landscape) {
   #sheet, #quiz, #quiz.cas, #exam, #motion, #mastery { left: auto; right: 0; top: 0; bottom: 0; width: min(46%, 372px); max-height: none;
     border-top: 0; border-left: 1px solid var(--line); border-radius: 0; }
@@ -834,7 +834,7 @@ body.topo3d #topo { top: 36%; }
   #q:focus ~ kbd, #q:not(:placeholder-shown) ~ kbd { display: none; }
 }
 @media (min-width: 1100px) { .brand-name { display: block; } }
-/* Panneau « Couches » ancré : il reste ouvert pendant qu'on manipule le modèle. app.js referme #layers (attribut hidden) à chaque
+/* Panneau « Couches » ancré : il reste ouvert pendant qu'on manipule le modèle. src/ referme #layers (attribut hidden) à chaque
    appui sur le canvas ; ici cet attribut est donc ignoré et c'est ui.js (classe dock-off sur body, bouton #btnDock) qui replie. */
 @media (min-width: 1200px) {
   :root { --dock: var(--dock-w); }

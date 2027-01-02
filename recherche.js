@@ -1,4 +1,4 @@
-// Search: what a typed text finds. Pure functions, no DOM and no three.js: app.js (section « Search ») draws the results. Read when the
+// Search: what a typed text finds. Pure functions, no DOM and no three.js: src/ (section « Search ») draws the results. Read when the
 // search field is first used, with data/recherche.json (checked by outils/recherche-test.mjs):
 //   mots      {English name: [words]}: other words that find a structure, a group or a landmark. For the search only: the names accepted as
 //             quiz answers are those of data/index.json and of « alias » in data/cours.json, where a name must mean one structure.

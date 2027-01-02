@@ -280,7 +280,7 @@ async function relever(launch, qualite) {
         const apres = [c.pos.slice(s.v0 * 3, s.v1 * 3), c.all.slice(s.i0, s.i1).map((v) => v - s.v0), a ? a.slice(s.v0, s.v1) : new Float32Array(0), Float32Array.from(c.full.normal.subarray(s.v0 * 3, s.v1 * 3))];
         const avant = [s.raw.pos, s.raw.idx, s.raw.apw || new Float32Array(0), new Float32Array(0)];
         if (!couches.includes(couche)) {
-          if (apres.slice(0, 3).some((x, k) => x.length !== avant[k].length || x.some((v, j) => v !== avant[k][j]))) throw new Error(`${s.id} : la couche ${couche} est corrigée, à ajouter à COUCHES et à READY (app.js)`);
+          if (apres.slice(0, 3).some((x, k) => x.length !== avant[k].length || x.some((v, j) => v !== avant[k][j]))) throw new Error(`${s.id} : la couche ${couche} est corrigée, à ajouter à COUCHES et à READY (src/geometrie/chargement.js)`);
           continue;
         }
         tetes.push([s.id, s.i, couche, !!(s.p2g || s.tube), avant.map((x) => x.length), apres.map((x) => x.length)]);

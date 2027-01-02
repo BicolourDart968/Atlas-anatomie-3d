@@ -21,8 +21,13 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages, utilisé surt
 | Chemin | Rôle |
 |---|---|
 | `index.html`, `ui.js` | HTML, CSS, préchargements ; coquille : navigation, menus, fiche, « Retour » |
-| `app.js` | Rendu, couches, sélection, fiches, recherche, quiz, révision, cerveau, bassin féminin |
-| `mouvement.js`, `examens.js`, `cas.js` | Mode Mouvement et son quiz ; examens de dissection ; cas cliniques |
+| `src/main.js` | Démarrage, boutons, `window.atlas` |
+| `src/coeur/` | État partagé, scène, visibilité, inscription des modes (`modes.js`) |
+| `src/rendu/` | Caméra, gestes, image, matériaux, résolution, vue de loin |
+| `src/geometrie/` | Chargement des couches, assemblage, corrections, structures ajoutées |
+| `src/explorer/` | Sélection, fiches, groupes, reliefs, recherche, toucher, couches |
+| `src/modes/` | Mouvement, cerveau, bassin féminin, vue éclatée |
+| `src/etude/` | Quiz, révision, cours, progression, QCM, examens, cas cliniques, coupes à dessiner |
 | `topo.js` | Coupes à dessiner |
 | `leitner.js`, `suivi.js`, `reponses.js`, `recherche.js` | Fonctions pures : révision, statistiques, correction, recherche |
 | `calculs.js`, `moteur.js`, `ouvriers.js`, `ajouts.js` | Géométrie, corrections, workers, structures ajoutées |
@@ -32,7 +37,9 @@ Atlas d'anatomie 3D en français, servi tel quel par GitHub Pages, utilisé surt
 | `models/`, `lite/` | Modèles d'origine, qualités Détaillée et Fluide |
 | `outils/` | Générateurs et tests, avec un `LISEZMOI.md` par chantier |
 
-Un nouveau module `.js` du site va dans `CORE` de `sw.js` et, s'il est lu au démarrage, dans les préchargements en tête d'`index.html`.
+Couches de `src/`, de bas en haut : `coeur` < `rendu` < `geometrie` < `explorer` < `modes` < `etude` < `main.js`. Un fichier n'importe
+jamais plus haut que lui (`.claude/rules/src.md`). Fichier ajouté ou renommé dans `src/` : `node outils/modules.mjs`. Module ajouté à la racine :
+l'ajouter à `CORE` de `sw.js` et, s'il est lu au démarrage, aux préchargements d'`index.html`.
 
 ## Glossaire
 
@@ -71,9 +78,9 @@ Installation, une fois : `cd outils && npm ci`, puis `npx playwright install --o
 | Fichier ou partie touchée | Test le plus court (`node outils/…`) |
 |---|---|
 | `leitner.js` / `reponses.js` / `suivi.js` | `leitner.test.mjs` / `reponses.test.mjs` / `suivi.test.mjs` |
-| `examens.js` : examen / examen chronométré | `examen-test.mjs` / `examen-chrono-test.mjs` |
-| `mouvement.js` / `outils/mouvements/*.json` | `smoke.mjs --court` / `mouvements.mjs <région> [id…]` |
-| `cas.js` | pas de test propre ; `hors-ligne.mjs` joue un cas |
+| `src/etude/examen.js` / `examen-chrono.js` | `examen-test.mjs` / `examen-chrono-test.mjs` |
+| `src/modes/mouvement*.js` / `outils/mouvements/*.json` | `smoke.mjs --court` / `mouvements.mjs <région> [id…]` |
+| `src/etude/cas.js` | pas de test propre ; `hors-ligne.mjs` joue un cas |
 | `topo.js` / QCM, coupes frontales commentées | `topo-test.mjs` / `coupes-qcm.mjs` |
 | « Réviser » par cours, progression, maîtrise | `cours-test.mjs` |
 | Chrono de « Nommer » | `chrono-test.mjs` |
@@ -84,10 +91,10 @@ Installation, une fois : `cd outils && npm ci`, puis `npx playwright install --o
 | `sw.js`, `horsligne.js` | `hors-ligne.mjs` |
 | Code de géométrie, sans rien déplacer | `geometrie.mjs <nom>` avant et après, puis `--compare` |
 | Données seules | `tout.mjs --check` |
-| Reste d'`app.js`, `ui.js` | `smoke.mjs --court` |
+| Reste de `src/`, `ui.js` | `smoke.mjs --court` |
 
 CI (`.github/workflows/ci.yml`), à chaque PR : tests Node et `tout.mjs --check` ; tests navigateur seulement si les fichiers
-concernés changent (liste dans `outils/choix-tests.mjs`). Pour app.js, seulement `smoke.mjs --court`. Toute la suite se lance à la main
+concernés changent (liste dans `outils/choix-tests.mjs`). Pour le reste de `src/`, seulement `smoke.mjs --court`. Toute la suite se lance à la main
 (onglet Actions de GitHub, « CI », « Run workflow »), avant une grosse fusion.
 
 ## Où trouver le reste

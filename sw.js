@@ -144,7 +144,7 @@ async function tidyUp() {
   await saveState();
 }
 
-// Every file of a quality kept offline, as [path, bytes]. A layer without a light version uses the detailed one, as in app.js. The light
+// Every file of a quality kept offline, as [path, bytes]. A layer without a light version uses the detailed one, as in src/. The light
 // quality reads the rebuilt nerves and vessels (data/snc*.json) and the female pelvis (data/bassin.json) in data/modeles.
 function wanted(man, quality) {
   return [...Object.entries(man.files).map(([p, f]) => [p, f[0]]).filter(([p]) =>

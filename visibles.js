@@ -1,4 +1,4 @@
-// ---- Only what can be seen (atlas.fx.vus, off by default; app.js loads this file the first time it is on). Seen from near with several layers,
+// ---- Only what can be seen (atlas.fx.vus, off by default; src/ loads this file the first time it is on). Seen from near with several layers,
 // most vessels, nerves and viscera lie behind the muscles: the graphics chip works for structures that own no pixel. While the view moves,
 // a structure that cannot be seen is not drawn. The still image keeps everything.
 // - A worker holds a light copy of the opaque structures (their triangles from afar, chunk.views[1]). For a place of the eye it draws them in a small
@@ -7,7 +7,7 @@
 //   for is where the view should be when the answer comes, `move` what it covers until the next one.
 // - No answer that holds, a structure hidden or shown since (renew), a mode that moves or cuts the structures (idle): everything is drawn.
 // - A chunk keeps its list of triangles. Its parts to draw go to the chip in one call (WEBGL_multi_draw) from the hooks around its drawing,
-//   which put the geometry back as it was: app.js sees no change.
+//   which put the geometry back as it was: src/ sees no change.
 const PIXELS = 26000, // of the image of depths, whatever the shape of the screen
   WIDE = [1.3, 1.22], // it shows more than the screen, for the view that turns
   SLACK = 0.004, // metres: the triangles from afar are off by less
@@ -217,7 +217,7 @@ export function visibles(atlas) {
       else if (!last?.moving && !atlas.idle()) (rounds = 0), ask(false);
     }, 40);
   }
-  // m: what is being drawn; the mesh may carry a list of materials for the time of a frame (motionSides, in app.js).
+  // m: what is being drawn; the mesh may carry a list of materials for the time of a frame (motionSides, in src/).
   const opaque = (c, m = c.mesh.material) => !m.transparent && m.depthWrite;
   function roles() {
     const r = new Uint8Array(number);
@@ -302,7 +302,7 @@ export function visibles(atlas) {
   }
 
   // ---- Drawing. The parts of a chunk for an answer, made once. group: only those of a stretch of its list, when a frame in motion draws the chunk
-  // in several (Back faces, in app.js).
+  // in several (Back faces, in src/).
   function parts(c, a, group) {
     const lists = (a.lists ||= new Map()),
       key = c.far + (group ? " " + group.start + " " + group.count : ""),
@@ -334,7 +334,7 @@ export function visibles(atlas) {
       const [i0, i1] = c.far ? w.ranges.get(s) : [s.i0, s.i1],
         from = whole ? i0 : n,
         k = known.get(s);
-      // Triangles that no structure claims any more (p3Join) are drawn as app.js draws them.
+      // Triangles that no structure claims any more (p3Join) are drawn as src/ draws them.
       if (whole && from > n) draw(n, from - n);
       n = whole ? i1 : n + i1 - i0;
       if (i1 > i0 && (!(k >= 0) || (a.out[k] & 3) === 1 || atlas.kept(s))) draw(from, i1 - i0);

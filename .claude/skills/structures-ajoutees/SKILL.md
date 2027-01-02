@@ -14,7 +14,7 @@ node outils/ajouts-test.mjs --rapide     # recherche, fiche, isolement, groupe, 
 ```
 
 - Les muscles et les nerfs entrent seuls dans les chapitres, par leur groupe ; les artères, veines, conduits et ligaments s'écrivent dans `AJOUTER` de `themes.cjs`.
-- Si `app.js`, `data/index.json` ou `data/trajets.json` déplacent la géométrie d'origine, relancer `node outils/ajouts-mesure.mjs tout`.
+- Si `src/geometrie/`, `data/index.json` ou `data/trajets.json` déplacent la géométrie d'origine, relancer `node outils/ajouts-mesure.mjs tout`.
 - Structures ajoutées (`// ---- Added structures`) : `addedMerge`, `addedBuild`, `addedColor`. `?ajouts=cou,tronc` dans l'URL lit les sources de ces régions, `?ajouts=` n'en charge aucune.
 
 ## Surfaces ouvertes (data/envers.json), hors de tout.mjs

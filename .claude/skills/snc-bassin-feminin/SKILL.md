@@ -6,6 +6,8 @@ description: Travailler sur le mode Cerveau (lobes, étude du SNC, coupes du cer
 
 Les générateurs Python de ces deux chantiers sont hors de `tout.mjs`.
 
+Code dans `src/modes/` : `cerveau.js` (mode, lobes), `etude-snc.js` (étude, rapports), `coupes-cerveau.js`, `bassin.js`.
+
 ## Mode Cerveau
 
 - Neuroanatomie : `toggleBrain`, `leaveBrain`, `brainKeep` (filtre de `isShown`). Lobes (mode cerveau, ou dès que le système nerveux est affiché avec le reste : `lobeReady` ; « Ouvrir le crâne » : `skullList`) : `lobeSet(lobes, côtés, en place)`, `lobeList`, `LOBE_OF` (sillons entre deux lobes).

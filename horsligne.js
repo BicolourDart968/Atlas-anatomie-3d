@@ -1,6 +1,6 @@
 // ---- Offline use: registers sw.js, runs « Garder l'atlas hors ligne » in the settings and tells when a new version is ready; and the icon on the
 // home screen, at the end. The caches and
-// the versions are the business of sw.js; this file only sends it messages. Loaded after app.js, which does not know it exists.
+// the versions are the business of sw.js; this file only sends it messages. Loaded after src/, which does not know it exists.
 const $ = (s) => document.querySelector(s);
 const sw = navigator.serviceWorker;
 const usable = !!sw && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname));

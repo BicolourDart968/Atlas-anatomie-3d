@@ -93,7 +93,7 @@ def index():
     for s in S:
         v=s[4]!='nervous';a=nom(*s[:3]) if s[0]+('.l' if s[6] else '') not in place else 0
         vieux=[(x,i) for x in ('','.l','.r') for i in [place.get(s[0]+x)] if i is not None]
-        if vieux: # une forme du modèle remplacée : même place dans l'index, autre fichier ; app.js laisse l'ancien maillage (snc.replaced)
+        if vieux: # une forme du modèle remplacée : même place dans l'index, autre fichier ; src/ laisse l'ancien maillage (snc.replaced)
             for x,i in vieux: k['replaced'][s[0]+x]=[n0+v,modele(d['structs'][i])];d['structs'][i][5]=n0+v
             continue
         if s[0] in REPRIS:

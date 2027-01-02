@@ -1,4 +1,4 @@
-// Modèles de la qualité Fluide dans le format de l'atlas : data/modeles/<nom>.bin, lus par app.js (« Model files ») et décodés dans les workers par
+// Modèles de la qualité Fluide dans le format de l'atlas : data/modeles/<nom>.bin, lus par src/ (« Model files ») et décodés dans les workers par
 // moteur.c (mesh). Même géométrie que lite/ (ou models/ pour les couches sans version légère, data/ pour les structures reconstruites), au bit près : l'outil décode chaque fichier et le
 // compare à ce que donne Draco. Plus petit que le JSON d'origine, et bien plus vite décodé sur un téléphone.
 //   node outils/modeles.mjs            refait les fichiers, puis data/versions.json (moins d'une minute)

@@ -1,5 +1,7 @@
 ---
 paths:
+  - "src/etude/revision.js"
+  - "src/etude/progression.js"
   - "leitner.js"
   - "suivi.js"
 ---

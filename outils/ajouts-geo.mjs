@@ -1,7 +1,7 @@
 // Géométrie de l'atlas hors du navigateur, pour poser les ajouts (outils/ajouts/LISEZMOI.md).
 // La géométrie finale (recalages de l'atlas et data/trajets.json appliqués, sans aucun ajout) est relevée une fois avec Playwright, environ
 // une minute par qualité, et gardée dans outils/captures/geo-<qualité>-<clé>.bin ; les questions se posent ensuite dans Node, en une seconde.
-// Le relevé se refait seul quand app.js, calculs.js, moteur.js, moteur.wasm, index.json ou trajets.json changent. Coordonnées en millimètres : x > 0 = gauche du sujet,
+// Le relevé se refait seul quand src/, calculs.js, moteur.js, moteur.wasm, index.json ou trajets.json changent. Coordonnées en millimètres : x > 0 = gauche du sujet,
 // y = haut, z > 0 = avant.
 //   node outils/ajouts-geo.mjs cherche <mots>              structures et groupes dont le nom (anglais, français, latin) contient ces mots
 //   node outils/ajouts-geo.mjs structure "<id>"            boîte, centre, sections de 10 en 10 mm ; ligne centrale d'un nerf ou vaisseau
