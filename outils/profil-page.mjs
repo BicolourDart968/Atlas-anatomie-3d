@@ -1,19 +1,16 @@
 // Flame graph (page HTML autonome) des rapports écrits par profil.mjs.
 //   node outils/profil-page.mjs <nom> [nom…]     lit outils/captures/profil-<nom>.json, écrit outils/captures/flamegraph.html
-//   nom=Titre@chemin/app.js                      titre de la mesure, et l'app.js qu'elle a mesuré s'il a changé depuis
+//   nom=Titre@dossier                            titre de la mesure, et le dossier de l'atlas qu'elle a mesuré si le code a changé depuis
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { fichiers, lire } from "./sources.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(HERE, "captures");
-// app.js et les modules qui en sont sortis, lus à côté de lui (un app.js d'avant le découpage n'en a pas).
-const MODULES = ["app.js", "mouvement.js", "examens.js", "cas.js"];
+// Le code du site, par nom de fichier (deux modules n'ont jamais le même), dans la version de l'atlas qui a été mesurée.
 let src = {};
-const readSrc = (file = path.join(HERE, "..", "app.js")) => {
-  for (const m of MODULES) {
-    const f = m === "app.js" ? file : path.join(path.dirname(file), m);
-    src[m] = m === "app.js" || fs.existsSync(f) ? fs.readFileSync(f, "utf8").split("\n") : [];
-  }
+const readSrc = (racine) => {
+  src = Object.fromEntries(fichiers(racine).map((f) => [path.basename(f), lire(f, racine).split("\n")]));
 };
 
 // Noms lisibles des fonctions minifiées de vendor/three.bundle.js (fichier figé), par ligne:colonne.
@@ -26,7 +23,7 @@ const THREE = {
 // Une fonction anonyme prend le nom de la déclaration de premier niveau qui la contient.
 const owner = (file, line) => {
   for (let k = line - 1; k >= 0; k--) {
-    const m = /^(?:async )?function (\w+)|^(?:var|let|const) (\w+)|^  (\w+) = /.exec(src[file][k] || "");
+    const m = /^(?:async )?function (\w+)|^(?:var|let|const) (\w+)|^  (\w+) = /.exec(src[file]?.[k] || "");
     if (m) return m[1] || m[2] || m[3];
   }
   return file;
@@ -34,7 +31,7 @@ const owner = (file, line) => {
 const label = (n) => {
   if (n === "(program)") return "natif (navigateur, pilote graphique)";
   if (n === "(garbage collector)") return "ramasse-miettes";
-  let m = /^(.*) ((?:app|mouvement|examens|cas)\.js):(\d+)$/.exec(n);
+  let m = /^(.*) ([\w-]+\.js):(\d+)$/.exec(n);
   if (m) return m[1] === "(anonyme)" ? `${owner(m[2], +m[3])} › anonyme :${m[3]}` : `${m[1]} :${m[3]}`;
   m = /^(.*) three\.bundle\.js:(\d+:\d+)$/.exec(n);
   return m ? THREE[m[2]] || `${m[1]} (three)` : n;
@@ -48,8 +45,8 @@ const catOf = (n, up) => {
   if (/^(getProgramInfoLog|linkProgram|compileShader)|3774:297$|3767:284$/.test(n)) return "sha";
   if (up !== "aut" && up !== "ren") return up;
   if (n === "(program)") return "nat";
-  const m = /^(\S+) ((?:app|mouvement|examens|cas)\.js):(\d+)$/.exec(n);
-  if (!m) return up;
+  const m = /^(\S+) ([\w-]+\.js):(\d+)$/.exec(n);
+  if (!m || !src[m[2]]) return up;
   const f = m[1] === "(anonyme)" || m[1] === "step" ? owner(m[2], +m[3]) : m[1];
   if (/^(applyPhase|fix|part|p1|p2|p3|p4)/.test(f)) return "fix";
   if (/^(applyTendonWeights|tendonRounds)$/.test(f)) return "ten";

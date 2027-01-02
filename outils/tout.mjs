@@ -18,6 +18,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), verifier = process.argv.includes("--check");
 // [nom, commande, étapes dont le résultat est lu]. versions.mjs en dernier : il relève l'empreinte des autres fichiers.
 const ETAPES = [
+  ["modules", "modules.mjs", []],
   ["attaches", "attaches.cjs", []],
   ["mouvements", "mouvements.mjs --assembler", []],
   ["ajouts", "ajouts.mjs", []],

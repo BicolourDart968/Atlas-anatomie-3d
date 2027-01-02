@@ -71,7 +71,7 @@ function digest(ev) {
   const profs = new Map();
   for (const e of ev) if (e.name === "Profile") profs.set(e.pid + ":" + e.id, { tid: e.pid + ":" + e.tid, t: e.args.data.startTime, nodes: new Map(), total: 0 });
   const chunks = ev.filter((e) => e.name === "ProfileChunk").sort((a, b) => a.ts - b.ts);
-  const pageUrl = (p) => [...p.nodes.values()].some((n) => /\/app\.js/.test(n.url));
+  const pageUrl = (p) => [...p.nodes.values()].some((n) => /\/(app|main)\.js/.test(n.url));
   for (const e of chunks) {
     const p = profs.get(e.pid + ":" + e.id), d = e.args.data;
     if (!p) continue;

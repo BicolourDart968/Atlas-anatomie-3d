@@ -1,5 +1,5 @@
 // Géométrie de l'atlas hors du navigateur, pour poser les ajouts (outils/ajouts/LISEZMOI.md).
-// La géométrie finale (recalages d'app.js et data/trajets.json appliqués, sans aucun ajout) est relevée une fois avec Playwright, environ
+// La géométrie finale (recalages de l'atlas et data/trajets.json appliqués, sans aucun ajout) est relevée une fois avec Playwright, environ
 // une minute par qualité, et gardée dans outils/captures/geo-<qualité>-<clé>.bin ; les questions se posent ensuite dans Node, en une seconde.
 // Le relevé se refait seul quand app.js, calculs.js, moteur.js, moteur.wasm, index.json ou trajets.json changent. Coordonnées en millimètres : x > 0 = gauche du sujet,
 // y = haut, z > 0 = avant.
@@ -17,6 +17,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { mergeIndex, buildMesh } from "../ajouts.js";
+import { code } from "./sources.mjs";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const CAPTURES = path.join(ROOT, "outils", "captures");
@@ -73,7 +74,7 @@ export async function navigateur(recu) {
 export async function atlas(browser, base, requete, qualite, couches, viewport = { width: 300, height: 300 }) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1, reducedMotion: "reduce" });
   page.setDefaultTimeout(600000);
-  // Les recalages d'app.js attendent chacun un moment libre : sans dessin à protéger, ils s'enchaînent.
+  // Les recalages de l'atlas attendent chacun un moment libre : sans dessin à protéger, ils s'enchaînent.
   await page.addInitScript(() => (window.requestIdleCallback = (f) => setTimeout(() => f({ didTimeout: false, timeRemaining: () => 50 }), 0)));
   page.on("console", (m) => m.type() === "error" && console.error("console : " + m.text()));
   page.on("pageerror", (e) => console.error("page : " + e.message));
@@ -138,11 +139,11 @@ async function relever(qualite, fichier) {
 }
 
 // ---- charger(qualite, { groupes, ajouts }) : { idx (index avec ajouts), S (structures), ajoutes, G (fonctions de rapports.js) }.
-// Une structure a la même forme que dans app.js : { i, id, n, side, sys, grp, chunk: { pos, all }, v0, v1, i0, i1 }, plus cle (couche), fr.
+// Une structure a la même forme que dans l'atlas : { i, id, n, side, sys, grp, chunk: { pos, all }, v0, v1, i0, i1 }, plus cle (couche), fr.
 export async function charger(qualite = "detaille", source = regions()) {
-  // La section des ajouts d'app.js ne change pas la géométrie d'origine : la retoucher ne périme pas le relevé.
-  const texte = (f) => fs.readFileSync(path.join(ROOT, f), "utf8").replace(/\r/g, "").replace(/\/\/ ---- Added structures[^]*?(?=\n\/\/ ---- )/, "");
-  const cle = createHash("sha1").update(["app.js", "calculs.js", "moteur.js", "moteur.wasm", "data/index.json", "data/trajets.json", "data/hors-os.json", "data/nerfs.json", "data/tubes.json", "data/muscles.json", "data/vaisseaux-detaille.json", "data/vaisseaux-fluide.json"].map(texte).join()).digest("hex");
+  // Le fichier des structures ajoutées ne change pas la géométrie d'origine : le retoucher ne périme pas le relevé.
+  const texte = (f) => fs.readFileSync(path.join(ROOT, f), "utf8").replace(/\r/g, "");
+  const cle = createHash("sha1").update(["calculs.js", "moteur.js", "moteur.wasm", "data/index.json", "data/trajets.json", "data/hors-os.json", "data/nerfs.json", "data/tubes.json", "data/muscles.json", "data/vaisseaux-detaille.json", "data/vaisseaux-fluide.json"].map(texte).concat(code((f) => !f.endsWith("structures-ajoutees.js"))).join()).digest("hex");
   const fichier = path.join(CAPTURES, `geo-${qualite}-${cle.slice(0, 8)}.bin`);
   if (!fs.existsSync(fichier)) await relever(qualite, fichier);
   const ouvrir = () => {
