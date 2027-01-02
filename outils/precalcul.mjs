@@ -258,6 +258,8 @@ async function relever(launch, qualite) {
     page.on("console", (m) => m.type() === "error" && erreurs.push(m.text()));
     await page.goto(`http://127.0.0.1:${srv.address().port}/?calcul=releve#${qualite}`);
     await page.waitForFunction(() => window.atlas && atlas.SYS[0]?.state === "on");
+    // Rien à voir ici : sans dessin, un rendu logiciel ne prend pas le temps des calculs.
+    await page.evaluate(() => { atlas.renderer.render = () => {}; });
     const tetes = await page.evaluate(async (couches) => {
       const pause = (ms) => new Promise((ok) => setTimeout(ok, ms));
       for (const s of atlas.SYS) {
