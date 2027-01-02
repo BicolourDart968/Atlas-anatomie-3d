@@ -6233,7 +6233,7 @@ var STATION = { count: 10, bare: 2, ms: 12e4, layers: ["skeletal", "joints", "mu
 function wireTimed() {
   let set = (timed) => {
     for (let b of document.querySelectorAll("#exMode button")) b.setAttribute("aria-pressed", (b.dataset.m === "1") === timed);
-    for (let e of document.querySelectorAll("#quizMenu [data-ex]")) e.hidden = (e.dataset.ex === "1") !== timed;
+    for (let e of document.querySelectorAll("#quizMenu [data-pane='exam'] [data-ex]")) e.hidden = (e.dataset.ex === "1") !== timed;
   };
   for (let b of document.querySelectorAll("#exMode button")) b.onclick = () => set(b.dataset.m === "1");
   set(false);
@@ -6451,6 +6451,8 @@ var course = null,
 function initCourse(c) {
   if (!c) return;
   course = c;
+  shownRead();
+  shownApply();
   let by = new Map();
   names.forEach((x, k) => by.has(x[0]) || by.set(x[0], k));
   let id = (e) => by.get(e),
@@ -9140,6 +9142,48 @@ var SUBJECT_KEY = "atlas-cours",
   SUBJECT_FREE = { id: "libre", t: "Quiz libre", ch: [], ex: ["fiche", "motion"] },
   subject = { now: null, only: false, last: null };
 var subjectList = () => course?.matieres || [];
+// ---- Contents shown or not (#shownSet, first page of « Réviser », key atlas-contenus, all shown by default): the sections to draw, and the
+// questions of past exams (timed exam, and the QCM whose `ref` says so). A choice is offered only when the atlas has the content. Hiding
+// takes it out of the subjects (ex, nb, title), which all the menus read; m.full keeps what the file says. Scores are never erased.
+var SHOWN_KEY = "atlas-contenus",
+  shown = { coupes: true, annales: true },
+  isAnnale = (q) => /annales|tutorat/i.test(q.ref);
+function shownRead() {
+  try {
+    let kept = JSON.parse(localStorage.getItem(SHOWN_KEY)) || {};
+    for (let k in shown) shown[k] = kept[k] !== false;
+  } catch {}
+}
+function shownApply() {
+  let has = { coupes: false, annales: false };
+  for (let m of subjectList()) {
+    let { t, ex, nb } = (m.full ||= { t: m.t, ex: m.ex, nb: m.nb });
+    has.coupes ||= ex.includes("coupes");
+    has.annales ||= ex.includes("stations") || !!m.annales;
+    m.ex = ex.filter((x) => (x !== "coupes" || shown.coupes) && (x !== "stations" || shown.annales));
+    m.nb = nb && { ...nb };
+    if (nb?.coupes && !shown.coupes) delete m.nb.coupes;
+    if (m.annales && !shown.annales) m.nb.qcm -= m.annales;
+    m.t = nb?.coupes && !shown.coupes ? "Cas cliniques" : t;
+  }
+  $("#shownSet").hidden = !has.coupes && !has.annales;
+  for (let row of document.querySelectorAll("#shownSet [data-c]")) {
+    let k = row.dataset.c;
+    row.hidden = !has[k];
+    for (let b of row.querySelectorAll("button")) b.setAttribute("aria-pressed", (b.dataset.v === "1") === shown[k]);
+  }
+}
+function wireShown() {
+  for (let b of document.querySelectorAll("#shownSet button"))
+    b.onclick = () => {
+      shown[b.closest("[data-c]").dataset.c] = b.dataset.v === "1";
+      try {
+        localStorage.setItem(SHOWN_KEY, JSON.stringify(shown));
+      } catch {}
+      shownApply();
+      subjectHome();
+    };
+}
 // Parts of a subject: { key, g (heading), t (short name), full (title), set (name indexes) }. The first one is the whole subject.
 function subjectParts(m) {
   if (m.parts) return m.parts;
@@ -9226,7 +9270,7 @@ function subjectHome() {
   if (!atlasIndex) return;
   let due = reviewDue();
   subjectRows($("#courseList"), (m, c) => {
-    if (!m.ch.length) return `${plural(m.nb.coupes, "coupe")} et ${m.nb.cas} cas, ${sumOf(c) - c[0]} faits`;
+    if (!m.ch.length) return `${m.nb.coupes ? `${plural(m.nb.coupes, "coupe")} et ` : ""}${m.nb.cas} cas, ${sumOf(c) - c[0]} faits`;
     let set = subjectParts(m)[0].set,
       d = due.filter((q) => set.has(q.n)).length;
     return `${plural(sumOf(c), "structure")}${d ? ` \xB7 ${d} à revoir` : ""}`;
@@ -9266,7 +9310,9 @@ function subjectOpen(m, key) {
     let ex = b.dataset.ex;
     b.hidden = ex === "base" ? !m.ch.length && m !== SUBJECT_FREE : ex === "3d" ? !m.ch.length : !m.ex.includes(ex);
   }
-  $("#exMode").parentElement.hidden = !m.ex.includes("stations"); // the timed exam needs data/stations.json (outils/matieres.mjs)
+  let timed = m.ex.includes("stations"); // the timed exam needs data/stations.json (outils/matieres.mjs)
+  $("#exMode").parentElement.hidden = !timed;
+  if (!timed) $("#exMode [data-m='0']").click(); // the choice made before it was hidden
   subjectFill();
   menuPage("cours");
   try {
@@ -9408,6 +9454,7 @@ function reportList(ns) {
   return ul;
 }
 function wireSubjects() {
+  wireShown();
   $("#coFree").onclick = () => subjectOpen(SUBJECT_FREE);
   $("#qExam").onclick = () => {
     subjectOpen(subjectList().find((m) => m.ex.includes("exam")));
@@ -10023,9 +10070,11 @@ function qcmMenu() {
   qcm.cur = null;
   quizState.lock = true;
   quizState.score = quizState.total = 0;
+  qcm.list = qcm.all.questions.filter((q) => shown.annales || !isAnnale(q));
   caseScreen("QCM du SNC", "Système nerveux central", "Jugez chaque proposition vraie ou fausse : la correction justifie les cinq.");
   for (let t of ["", ...Object.keys(qcm.all.themes)]) {
-    let n = qcm.all.questions.filter((q) => !t || q.theme === t).length;
+    let n = qcm.list.filter((q) => !t || q.theme === t).length;
+    if (!n) continue;
     caseChoice(`${t ? qcm.all.themes[t] : "Toutes les questions"} · ${n}`, () => qcmStart(t));
   }
   viewOffset = -1;
@@ -10034,7 +10083,7 @@ function qcmMenu() {
 function qcmStart(theme) {
   quizState.score = quizState.total = 0;
   qcm.theme = theme;
-  qcm.deck = shuffle(qcm.all.questions.filter((q) => !theme || q.theme === theme));
+  qcm.deck = shuffle(qcm.list.filter((q) => !theme || q.theme === theme));
   qcm.count = qcm.deck.length;
   qcmNext();
 }

@@ -134,6 +134,47 @@ async function run([name, viewport]) {
     await page.keyboard.press("Escape");
   }
 
+  // Contenus affichés : coupes puis annales cachées, gardées après rechargement, rendues. Le dépôt n'a pas d'annales : on en simule.
+  const box = (k) => page.locator(`#shownSet [data-c="${k}"]`), setTo = (k, v) => box(k).locator(`[data-v="${v}"]`).click();
+  const reopen = async () => { await page.reload(); await ready(); await page.click("#btnQuiz"); };
+  const tile = async (id, sel) => { await page.click(`#courseList [data-cours="${id}"]`); const seen = await page.isVisible(sel); await page.click("#coBack"); return seen; };
+  await page.click("#btnQuiz");
+  const hasCoupes = cours.matieres.some((m) => m.ex.includes("coupes")), hasAnnales = cours.matieres.some((m) => m.annales || m.ex.includes("stations"));
+  check((await box("coupes").isVisible()) === hasCoupes && (await box("annales").isVisible()) === hasAnnales, `${name} : réglage des contenus absents`);
+  if (hasCoupes) {
+    const row = '#courseList [data-cours="topo"]';
+    await box("coupes").scrollIntoViewIfNeeded(), await shot("contenus");
+    await setTo("coupes", 0);
+    check(!/coupe/i.test(await text(row)) && !/undefined/.test(await text(row)) && !(await tile("topo", "#qTopo")), `${name} : coupes pas cachées, « ${await text(row)} »`);
+    await reopen();
+    check(!/coupe/i.test(await text(row)), `${name} : coupes cachées oubliées au rechargement`);
+    await setTo("coupes", 1);
+    check(/coupe/i.test(await text(row)) && (await tile("topo", "#qTopo")), `${name} : coupes pas rendues`);
+  }
+  const fake = { ...cours, matieres: cours.matieres.map((m) => (m.id === "neu" ? { ...m, annales: 1, nb: { ...m.nb, qcm: m.nb.qcm + 1 } } : m.id === "tp" ? { ...m, ex: [...new Set([...m.ex, "stations"])] } : m)) };
+  const qcms = JSON.parse(fs.readFileSync(path.join(ROOT, "data/qcm.json"))), total = qcms.questions.length;
+  qcms.questions.push({ ...qcms.questions[0], ref: "Adapté des annales (essai)" });
+  await page.route("**/data/cours.json*", (r) => r.fulfill({ json: fake }));
+  await page.route("**/data/qcm.json*", (r) => r.fulfill({ json: qcms }));
+  await reopen();
+  for (const v of [0, 1]) {
+    await setTo("annales", v);
+    await page.click("#qExam");
+    check((await page.isVisible("#exMode")) === !!v, `${name} : examen chronométré ${v ? "pas rendu" : "pas caché"}`);
+    if (v) await page.click("#exMode [data-m='1']");
+    await page.click("#examBack");
+    await page.click("#coBack").catch(() => {});
+    await page.click('#courseList [data-cours="neu"]');
+    await page.click("#qQcm");
+    const all = await page.textContent('#quizChoices button:has-text("Toutes les questions")');
+    check(all.endsWith(`· ${total + v}`), `${name} : « ${all} », attendu ${total + v}`);
+    await page.click("#modeQuit");
+    await page.click("#btnQuiz");
+    if (await page.isVisible("#coBack")) await page.click("#coBack");
+  }
+  await page.unroute("**/data/cours.json*"), await page.unroute("**/data/qcm.json*");
+  await page.reload(), await ready();
+
   // Progression : chiffres, export, effacement, import.
   await page.click("#btnQuiz");
   await page.click("#qMastery");
