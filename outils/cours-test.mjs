@@ -153,7 +153,7 @@ async function run([name, viewport]) {
     check(/coupe/i.test(await text(row)) && (await tile("topo", "#qTopo")), `${name} : coupes pas rendues`);
   }
   const fake = { ...cours, matieres: cours.matieres.map((m) => (m.id === "neu" ? { ...m, annales: (m.annales || 0) + 1, nb: { ...m.nb, qcm: m.nb.qcm + 1 } } : m.id === "tp" ? { ...m, ex: [...new Set([...m.ex, "stations"])] } : m)) };
-  const qcms = JSON.parse(fs.readFileSync(path.join(ROOT, "data/qcm.json"))), total = qcms.questions.length, old = qcms.questions.filter((q) => /annales|tutorat/i.test(q.ref)).length;
+  const qcms = JSON.parse(fs.readFileSync(path.join(ROOT, "data/qcm.json"))), total = qcms.questions.length, past = qcms.questions.filter((q) => /annales|tutorat/i.test(q.ref)).length;
   qcms.questions.push({ ...qcms.questions[0], ref: "Adapté des annales (essai)" });
   await page.route("**/data/cours.json*", (r) => r.fulfill({ json: fake }));
   await page.route("**/data/qcm.json*", (r) => r.fulfill({ json: qcms }));
@@ -168,7 +168,7 @@ async function run([name, viewport]) {
     await page.click('#courseList [data-cours="neu"]');
     await page.click("#qQcm");
     const all = await page.textContent('#quizChoices button:has-text("Toutes les questions")');
-    check(all.endsWith(`· ${v ? total + 1 : total - old}`), `${name} : « ${all} », annales ${v ? "affichées" : "cachées"}`);
+    check(all.endsWith(`· ${v ? total + 1 : total - past}`), `${name} : « ${all} », annales ${v ? "affichées" : "cachées"}`);
     await page.click("#modeQuit");
     await page.click("#btnQuiz");
     if (await page.isVisible("#coBack")) await page.click("#coBack");
