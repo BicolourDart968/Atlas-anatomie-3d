@@ -224,6 +224,15 @@ class Board {
       return g.isPointInStroke(t === "AA" ? closed(d) : open2(d), x, y);
     });
   }
+  // How far a point is from a structure: 0 inside it or on its line, Infinity beyond `most`. By steps: a scheme has no millimetres.
+  reach(i, x, y, most = 200) {
+    if (i.o) return Math.max(0, Math.hypot(x - i.o[0], y - i.o[1]) - (i.o[2] + i.o[3]) / 2);
+    if (this.inside(i, x, y)) return 0;
+    let g = this.canvas.getContext("2d"),
+      edge = (m) => ((g.lineWidth = 2 * m), i.areas.some((d) => g.isPointInStroke(closed(d), x, y)));
+    for (let m = 3; m <= most; m += m < 45 ? 6 : 30) if (this.onLine(i, x, y, m) || edge(m)) return m === 3 ? 0 : m;
+    return Infinity;
+  }
   // The structure under a point: a vessel or nerve right there, a line, the surface around, then what is only near.
   hit(x, y) {
     let px = 1 / this.fit().s,
@@ -547,7 +556,7 @@ function keepScore(id, what, good, total) {
 const EXERCISES = [
   ["voir", "Observer", "La coupe légendée : touchez une structure pour son nom et ses rapports."],
   ["nommer", "Nommer", "La coupe sans légende : nommez la structure montrée, ou touchez celle qu'on demande."],
-  ["completer", "Compléter", "Il manque des vaisseaux, des nerfs et des muscles : remettez-les à leur place."],
+  ["completer", "Compléter", "Il manque des structures, d'abord des vaisseaux, des nerfs et des muscles : remettez-les à leur place."],
   ["dessiner", "Dessiner", "Tableau vide : dessinez, puis comparez étape par étape."],
 ];
 let choice = { zone: "", how: "nommer", model: false, split: false };
@@ -774,11 +783,18 @@ function naming(c) {
 }
 
 // ---- Put back what is missing. A place is right inside the structure or close to it, provided that no other vessel or nerve is closer.
+const vessel = (i) => i.o || "avngsc".includes(i.k), // vessels, nerves and nodes, cut across or drawn along
+  placeable = (i) => i.o || i.areas.length || i.d.some(([t]) => ["L", "AA", "T", "H"].includes(t));
 function missing(c) {
-  let all = asked(c).filter((i) => i.s && (i.o || (i.k === "m" && i.areas.length))),
-    gone = [...shuffle(all.filter((i) => i.o)).slice(0, 5), ...shuffle(all.filter((i) => !i.o)).slice(0, 2)],
+  let all = asked(c).filter((i) => i.s && placeable(i)),
+    main = shuffle(all.filter(vessel)).slice(0, 5),
+    muscles = shuffle(all.filter((i) => i.k === "m" && i.areas.length)).slice(0, 2),
+    gone = [...main, ...muscles],
     put = new Map(),
-    now = gone[0];
+    now;
+  // Brain, eye, pelvis: too few vessels and muscles, the other structures complete the exercise.
+  if (gone.length < 5) gone.push(...shuffle(all.filter((i) => !gone.includes(i))).slice(0, 5 - gone.length));
+  now = gone[0];
   board.show = { hide: new Set(gone) };
   let page = () => {
     let left = gone.filter((i) => !put.has(i)),
@@ -805,7 +821,6 @@ function missing(c) {
     now = gone.find((i) => !put.has(i)) || null;
     page();
   };
-  let gap = (i, x, y) => Math.max(0, Math.hypot(x - i.o[0], y - i.o[1]) - (i.o[2] + i.o[3]) / 2);
   let judge = (i) => {
     let p = put.get(i);
     if (!p) return { right: false, why: "Pas placé." };
@@ -813,13 +828,14 @@ function missing(c) {
       to = i.c,
       other = null,
       right;
-    if (i.o) {
-      let d = gap(i, x, y);
-      other = c.items.filter((k) => k.o && k !== i && gap(k, x, y) < d).sort((a, b) => gap(a, x, y) - gap(b, x, y))[0];
+    if (vessel(i)) {
+      let gap = (k) => board.reach(k, x, y),
+        d = gap(i);
+      other = c.items.filter((k) => vessel(k) && k !== i && gap(k) < d).sort((a, b) => gap(a) - gap(b))[0];
       right = d === 0 || (d <= 45 && !other);
-      if (other && gap(other, x, y) > 20) other = null;
+      if (other && gap(other) > 20) other = null;
     } else {
-      right = board.inside(i, x, y);
+      right = i.areas.length ? board.inside(i, x, y) : board.reach(i, x, y) <= 45;
       other = c.items.filter((k) => k !== i && board.inside(k, x, y)).at(-1);
     }
     if (right) return { right, p };
